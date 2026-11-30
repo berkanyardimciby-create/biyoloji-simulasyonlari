@@ -1,0 +1,2617 @@
+/* style.css — Fotosentez Simülatörü */
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    background: #c9e9fa;
+    overflow: hidden;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Konum çubuğu (üst) · sahne (ortada, alanın çoğu) · alt şerit */
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.stage {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ---- Konum çubuğu ---- */
+.breadcrumb {
+    flex: none;
+    background: #fff;
+    padding: 4px 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.breadcrumb li + li::before {
+    content: "›";
+    margin: 0 2px;
+    color: #8a9a8a;
+    font-size: 18px;
+}
+
+.crumb {
+    min-height: 36px;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #2b5a2b;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.crumb[aria-current="page"] {
+    background: #3f9136;
+    color: #fff;
+    font-weight: 700;
+}
+
+.crumb:disabled {
+    color: #9aa59a;
+    cursor: not-allowed;
+}
+
+/* ---- Alt şerit ---- */
+.control-strip {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #fff;
+    box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.strip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.strip-button {
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid #c9d6c4;
+    border-radius: 8px;
+    background: #f4f8f1;
+    color: #24421f;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.strip-button:hover {
+    background: #e6f0df;
+}
+
+.strip-button[aria-pressed="true"] {
+    background: #3f9136;
+    border-color: #3f9136;
+    color: #fff;
+}
+
+.crumb:focus-visible,
+.strip-button:focus-visible {
+    outline: 3px solid #f4a62a;
+    outline-offset: 2px;
+}
+
+/* Sahne görünüm alanının dışına taşan gökyüzü ve toprak da çizilsin */
+#scene {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ---- Gökyüzü ---- */
+.cloud ellipse,
+.cloud circle {
+    fill: #fff;
+}
+
+.cloud {
+    opacity: 0.95;
+}
+
+.sun-ray {
+    stroke: #f4a62a;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+/* ---- Toprak ---- */
+.grass-band {
+    fill: none;
+    stroke: var(--grass, #5f9e3f);
+    stroke-width: 10;
+}
+
+.grass-blade {
+    fill: none;
+    stroke: var(--grass, #4f8f34);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.soil-speck {
+    fill: #2e1b0e;
+    opacity: 0.3;
+}
+
+.soil-speck.light {
+    fill: #b88a5c;
+    opacity: 0.35;
+}
+
+.pebble {
+    fill: #9b8a78;
+    stroke: #6d5f52;
+    stroke-width: 1.5;
+}
+
+/* ---- Kök ---- */
+.root-outline,
+.root-body,
+.root-xylem,
+.rootlet,
+.root-hair {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.root-outline {
+    stroke: #5e4122;
+}
+
+.root-body {
+    stroke: #e6cf9e;
+}
+
+.root-xylem {
+    stroke: #8fd0f0;
+    stroke-width: 2;
+    opacity: 0.8;
+}
+
+.rootlet {
+    stroke: #d9bf8a;
+    stroke-width: 2.5;
+}
+
+.root-hair {
+    stroke: #eadab5;
+    stroke-width: 1.2;
+    opacity: 0.9;
+}
+
+/* ---- Gövde ve yaprak ---- */
+.stem-outline,
+.stem-body,
+.stem-xylem {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.stem-outline {
+    stroke: #2f5e22;
+    stroke-width: 26;
+}
+
+.stem-body {
+    stroke: #5fa83c;
+    stroke-width: 20;
+}
+
+.stem-xylem {
+    stroke: #a8def7;
+    stroke-width: 5;
+    opacity: 0.85;
+}
+
+.stem-bud {
+    fill: #7cc957;
+    stroke: #2f5e22;
+    stroke-width: 3;
+}
+
+.petiole {
+    stroke: #4b8a2e;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.leaf-blade {
+    fill: url(#leaf-gradient);
+    stroke: #2f6e22;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.leaf-midrib {
+    stroke: #b5e3d6;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+}
+
+.leaf-vein {
+    stroke: #cfeaa8;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.9;
+}
+
+/* ---- Su damlacıkları ---- */
+.droplet-body {
+    fill: url(#drop-gradient);
+    stroke: #0d5fa8;
+    stroke-width: 1.2;
+}
+
+.droplet-shine {
+    fill: #fff;
+    opacity: 0.85;
+}
+
+/* ---- Mineraller (Mg, N) ---- */
+.mineral-body {
+    fill: #f39c12;
+    stroke: #a85c08;
+    stroke-width: 1.5;
+}
+
+.mineral-text {
+    fill: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+/* ---- Bilgi notu ---- */
+#scene [hidden] {
+    display: none;
+}
+
+.info-trigger {
+    cursor: pointer;
+}
+
+.info-trigger:focus {
+    outline: none;
+}
+
+.info-trigger:focus-visible .label {
+    stroke: #f4a62a;
+}
+
+.info-card {
+    cursor: pointer;
+}
+
+.info-card rect {
+    fill: rgba(255, 255, 255, 0.97);
+    stroke: #f39c12;
+    stroke-width: 2.5;
+}
+
+.info-card-text {
+    fill: #3a2a12;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.info-card-close {
+    fill: #8a6a3e;
+    font-size: 16px;
+}
+
+/* ---- Etiketler ---- */
+.label {
+    font-size: 22px;
+    font-weight: 700;
+    fill: #1f3a1a;
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.88);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+}
+
+.label.soil {
+    fill: #fff6e6;
+    stroke: rgba(40, 22, 10, 0.75);
+}
+
+/* Henüz içi dolmamış şerit grubu yer kaplamasın */
+.strip-group:empty {
+    display: none;
+}
+
+.control-strip .strip-group:last-child {
+    margin-left: auto;
+}
+
+/* ---- Güneş yayı ve gece (Aşama 3) ---- */
+.sun-arc {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-dasharray: 3 9;
+    stroke-linecap: round;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.sky-body {
+    cursor: grab;
+    touch-action: none;
+}
+
+.sky-body.dragging {
+    cursor: grabbing;
+}
+
+.sky-body:focus {
+    outline: none;
+}
+
+.sky-body:focus-visible .drag-halo {
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-dasharray: 6 6;
+}
+
+.drag-halo {
+    fill: transparent;
+}
+
+.sun-glow,
+#clouds,
+#stars,
+#light-beams,
+#night-shade {
+    pointer-events: none;
+}
+
+.moon-body {
+    fill: #f4f1d8;
+    stroke: #d8d2a8;
+    stroke-width: 1.5;
+}
+
+.star {
+    fill: #fffbe6;
+}
+
+.light-beam {
+    stroke: #ffe27a;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 16 22;
+}
+
+#night-shade {
+    fill: #0a1638;
+}
+
+.strip-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #24421f;
+    font-size: 15px;
+}
+
+.strip-field input[type="range"] {
+    width: 170px;
+    max-width: 40vw;
+    accent-color: #f4a62a;
+}
+
+.strip-field output {
+    min-width: 3.2em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+/* ---- Toprak nemi ve yağmur (Aşama 4) ---- */
+.soil-crack {
+    fill: none;
+    stroke: #6e5a44;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#soil-cracks,
+#rain {
+    pointer-events: none;
+}
+
+.rain-drop {
+    stroke: #4fa8e8;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+#rain-cloud {
+    cursor: pointer;
+}
+
+#rain-cloud ellipse,
+#rain-cloud circle {
+    fill: #9aa7b4;
+    stroke: #7d8a97;
+    stroke-width: 2;
+}
+
+#rain-cloud.raining ellipse,
+#rain-cloud.raining circle {
+    fill: #7c8896;
+}
+
+#rain-cloud:focus {
+    outline: none;
+}
+
+#rain-cloud:focus-visible ellipse {
+    stroke: #fff;
+    stroke-width: 4;
+}
+
+.rain-cloud-label {
+    fill: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: rgba(60, 72, 86, 0.8);
+    stroke-width: 4px;
+}
+
+#rain-cloud.raining .rain-cloud-label {
+    display: none;
+}
+
+.strip-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* ---- Stoma büyüteci ---- */
+#stoma-lens {
+    pointer-events: none;
+}
+
+.lens-leader {
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-dasharray: 5 5;
+}
+
+.lens-ring {
+    fill: #e9f6dc;
+    stroke: #fff;
+    stroke-width: 5;
+}
+
+.stoma-pore {
+    fill: #2b3d22;
+}
+
+.guard-cell {
+    fill: #86c45f;
+    stroke: #3f7a2c;
+    stroke-width: 2;
+}
+
+.lens-label {
+    fill: #1f3a1a;
+    font-size: 18px;
+    font-weight: 700;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+}
+
+/* Gündüz O₂ çıkmıyorsa nedeni (büyüteçteki "Stoma kapalı"nın altında) */
+.lens-label.o2-note {
+    font-size: 15px;
+    fill: #0b4f5a;
+    pointer-events: none;
+}
+
+.label.note {
+    font-size: 17px;
+    fill: #ffd9a0;
+}
+
+/* ---- İnek ve CO₂ (Aşama 5) ---- */
+#cow {
+    cursor: grab;
+    touch-action: none;
+}
+
+.label.cow-tag {
+    font-size: 17px;
+    pointer-events: none;
+}
+
+#cow.dragging {
+    cursor: grabbing;
+}
+
+#cow:focus {
+    outline: none;
+}
+
+#cow:focus-visible .cow-body {
+    stroke: #f4a62a;
+    stroke-width: 5;
+}
+
+.cow-body,
+.cow-head {
+    fill: #fff;
+    stroke: #4a3f36;
+    stroke-width: 3;
+}
+
+.cow-patch,
+.cow-tuft {
+    fill: #3d3530;
+}
+
+.cow-leg-outline {
+    stroke: #4a3f36;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.cow-leg {
+    stroke: #fff;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.cow-hoof {
+    fill: #3d3530;
+}
+
+.cow-tail {
+    fill: none;
+    stroke: #4a3f36;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.cow-udder,
+.cow-snout {
+    fill: #f6b3c0;
+    stroke: #c97f8f;
+    stroke-width: 2;
+}
+
+.cow-ear {
+    fill: #fff;
+    stroke: #4a3f36;
+    stroke-width: 2.5;
+}
+
+.cow-horn {
+    fill: #4a3b30;
+    stroke: #2b221c;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.cow-nostril,
+.cow-eye {
+    fill: #2b2420;
+}
+
+#co2-haze,
+#co2-layer,
+#night-respiration-note {
+    pointer-events: none;
+}
+
+.co2-body {
+    fill: #8a9096;
+    stroke: #5d6368;
+    stroke-width: 1.5;
+}
+
+.co2-text {
+    fill: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.co2.faint .co2-body {
+    fill: #a3a9ae;
+}
+
+.co2.respired .co2-body {
+    fill: #9ba1a7;
+    stroke: #e8ecef;
+}
+
+/* Yapraklardan çıkan O₂ (fotosentezin ürünü): yaprak kesitindeki O₂ ile aynı renk ailesi;
+   açık mavi gökyüzünde kaybolmasın diye kenarı koyu ve kalın */
+.o2-body {
+    fill: #c9f6fa;
+    stroke: #138ea2;
+    stroke-width: 2.5;
+}
+
+.o2-text {
+    fill: #0b4f5a;
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.label.night-note {
+    font-size: 19px;
+    fill: #e8eef8;
+    stroke: rgba(10, 22, 56, 0.85);
+}
+
+/* Şirin inek ayrıntıları */
+.cow-ear-inner {
+    fill: #f7b6c4;
+}
+
+.cow-hair {
+    fill: #3d3530;
+}
+
+.cow-eye-white {
+    fill: #fff;
+    stroke: #3d3530;
+    stroke-width: 2;
+}
+
+.cow-eye-shine {
+    fill: #fff;
+}
+
+.cow-lash,
+.cow-smile {
+    fill: none;
+    stroke: #3d3530;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.cow-smile {
+    stroke: #a8495e;
+    stroke-width: 2.5;
+}
+
+.cow-blush {
+    fill: #f59aae;
+    opacity: 0.55;
+}
+
+.cow-snout {
+    stroke-width: 2.5;
+}
+
+.cow-nostril {
+    fill: #b5576b;
+}
+
+.cow-collar {
+    fill: none;
+    stroke: #c0392b;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.cow-bell {
+    fill: #f6c443;
+    stroke: #b8860b;
+    stroke-width: 1.5;
+}
+
+.cow-bell-clapper {
+    fill: #b8860b;
+}
+
+/* ---- Sahne geçişi (Aşama 6) ---- */
+/* Sahneler üst üste durur: geçişte ikisi birden görünür */
+.stage {
+    position: relative;
+}
+
+.scene-svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* will-change kullanılmaz: telefonda büyük sahne katmanı belleği doldurup yarım çizime yol açıyordu */
+}
+
+.scene-svg[hidden],
+#scene[hidden] {
+    display: none;
+}
+
+.leaf,
+#stoma-lens-body {
+    cursor: zoom-in;
+}
+
+#stoma-lens-body {
+    pointer-events: auto;
+}
+
+.label.hint {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ---- Yaprak kesiti ---- */
+.leaf-page {
+    fill: #f3f6ef;
+}
+
+.leaf-air {
+    fill: #c9e9fa;
+}
+
+.leaf-air-bottom {
+    fill: #eaf4f8;
+}
+
+.leaf-interior {
+    fill: #f6fbf1;
+}
+
+.cuticle {
+    fill: #f2e49a;
+    stroke: #d6c46a;
+    stroke-width: 1;
+}
+
+.epidermis-cell {
+    fill: #eef6e6;
+    stroke: #93b97c;
+    stroke-width: 2;
+}
+
+.palisade-cell {
+    fill: #d3ebb8;
+    stroke: #6fa356;
+    stroke-width: 2;
+}
+
+.spongy-cell {
+    fill: #dcefc6;
+    stroke: #77a85d;
+    stroke-width: 2;
+}
+
+.chloroplast {
+    fill: #3f9136;
+}
+
+.sheath-cell {
+    fill: #e7f0d4;
+    stroke: #8aa86e;
+    stroke-width: 2;
+}
+
+.xylem-cell {
+    fill: #d9eef9;
+    stroke: #3f6f8f;
+    stroke-width: 4;
+}
+
+.phloem-cell {
+    fill: #f0e1c8;
+    stroke: #a0855f;
+    stroke-width: 2;
+}
+
+.guard-cell-section {
+    fill: #9fd27a;
+    stroke: #3f7a2c;
+    stroke-width: 3;
+}
+
+.cut-edge {
+    fill: none;
+    stroke: #b9cfaa;
+    stroke-width: 3;
+}
+
+.leaf-beam {
+    stroke: #fff3b0;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-dasharray: 22 18;
+    pointer-events: none;
+}
+
+#leaf-particles,
+#leaf-beams {
+    pointer-events: none;
+}
+
+.leaf-molecule-body {
+    stroke-width: 1.5;
+}
+
+.leaf-molecule.co2 .leaf-molecule-body,
+.leaf-molecule.respired .leaf-molecule-body {
+    fill: #8a9096;
+    stroke: #5d6368;
+}
+
+.leaf-molecule.o2 .leaf-molecule-body {
+    fill: #b8f0f5;
+    stroke: #3fb8c9;
+}
+
+.leaf-molecule.vapor .leaf-molecule-body {
+    fill: rgba(170, 214, 245, 0.75);
+    stroke: #4fa8e8;
+    stroke-dasharray: 3 2;
+}
+
+.leaf-molecule-text {
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: #fff;
+}
+
+.leaf-molecule.o2 .leaf-molecule-text,
+.leaf-molecule.vapor .leaf-molecule-text {
+    fill: #0f4f66;
+}
+
+.leaf-status {
+    font-size: 18px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #1f3a1a;
+}
+
+.leaf-env-label {
+    font-size: 17px;
+    font-weight: 600;
+    fill: #35503a;
+}
+
+.leaf-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-anchor: end;
+    fill: #24421f;
+}
+
+.leaf-label {
+    cursor: pointer;
+}
+
+.leaf-label:focus {
+    outline: none;
+}
+
+.leaf-leader {
+    stroke: #6b7f63;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+
+.leaf-leader-dot {
+    fill: #6b7f63;
+}
+
+.leaf-label-text {
+    font-size: 17px;
+    font-weight: 700;
+    fill: #24421f;
+}
+
+.leaf-label:hover .leaf-label-text,
+.leaf-label:focus-visible .leaf-label-text {
+    fill: #c26a00;
+    text-decoration: underline;
+}
+
+.leaf-info-title {
+    font-size: 19px;
+    font-weight: 700;
+    fill: #24421f;
+}
+
+.leaf-info-text {
+    font-size: 17px;
+    fill: #3a2a12;
+}
+
+#scene-leaf [hidden] {
+    display: none;
+}
+
+.leaf-water-body {
+    fill: #4fb3f6;
+    stroke: #0d5fa8;
+    stroke-width: 1.2;
+}
+
+/* Gece koyu havada da okunsun diye beyaz hale */
+.leaf-title,
+.leaf-env-label,
+.leaf-label-text,
+.leaf-status {
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.92);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+}
+
+/* ---- Kloroplasta odaklanma (Aşama 7) ---- */
+.meso-cell {
+    cursor: zoom-in;
+}
+
+.palisade-cell.focused,
+.spongy-cell.focused {
+    stroke: #f4a62a;
+    stroke-width: 4;
+}
+
+.focus-ring {
+    fill: none;
+    stroke: #f4a62a;
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+}
+
+.leaf-hint {
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: end;
+    fill: #8a5a00;
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.92);
+    stroke-width: 5px;
+}
+
+/* ---- Kloroplast sahnesi ---- */
+#scene-membrane {
+    background: #f4f7f0;
+}
+
+.chloro-title {
+    font-size: 22px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #24421f;
+}
+
+.chloro-outer {
+    fill: #e9f3d6;
+    stroke: #159ec4;
+    stroke-width: 5;
+}
+
+.chloro-inner {
+    fill: none;
+    stroke: #7ccddd;
+    stroke-width: 3;
+}
+
+.lamella {
+    stroke: #5aa84f;
+    stroke-width: 4;
+}
+
+.thylakoid-disc {
+    fill: #3f9136;
+    stroke: #2b6b2a;
+    stroke-width: 1.5;
+}
+
+.thylakoid-disc.focus {
+    stroke: #f4a62a;
+    stroke-width: 3;
+}
+
+.zoom-line {
+    stroke: #f4a62a;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+}
+
+.chloro-leader {
+    stroke: #6b7f63;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+
+.chloro-leader-dot {
+    fill: #6b7f63;
+}
+
+.chloro-label {
+    font-size: 16px;
+    font-weight: 700;
+    fill: #24421f;
+}
+
+.o2-card-box {
+    fill: #fff;
+    stroke: #3fb8c9;
+    stroke-width: 2.5;
+}
+
+.o2-card-title {
+    font-size: 19px;
+    font-weight: 700;
+    fill: #0f4f66;
+}
+
+.o2-card-text {
+    font-size: 16px;
+    fill: #24421f;
+}
+
+.o2-card-equation {
+    font-size: 16px;
+    font-weight: 700;
+    fill: #0f4f66;
+}
+
+.o2-bubble circle {
+    fill: #b8f0f5;
+    stroke: #3fb8c9;
+    stroke-width: 1.5;
+}
+
+.o2-bubble text,
+.cm-label,
+.proton-text {
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.o2-bubble text {
+    fill: #0f4f66;
+}
+
+.stroma-bg {
+    fill: #eef5dc;
+}
+
+.lumen-bg {
+    fill: #e2f0f5;
+}
+
+.membrane-core {
+    fill: #f7e3bd;
+}
+
+.lipid-head {
+    fill: #f0b866;
+    stroke: #c98f3b;
+    stroke-width: 1;
+}
+
+.lipid-tail {
+    stroke: #d9b277;
+    stroke-width: 1.5;
+}
+
+.panel-frame {
+    fill: none;
+    stroke: #f4a62a;
+    stroke-width: 2.5;
+}
+
+.photon {
+    fill: none;
+    stroke: #ffc83d;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 14 10;
+}
+
+.photon-label {
+    font-size: 16px;
+    font-weight: 700;
+    fill: #b8860b;
+}
+
+.electron-path {
+    fill: none;
+    stroke: #e0a800;
+    stroke-width: 2;
+    stroke-dasharray: 3 5;
+    opacity: 0.8;
+}
+
+.photosystem {
+    fill: #6ab04c;
+    stroke: #2f6e22;
+    stroke-width: 2.5;
+}
+
+.cytochrome {
+    fill: #c97b63;
+    stroke: #8a4a36;
+    stroke-width: 2.5;
+}
+
+.carrier {
+    fill: #e8c35a;
+    stroke: #a8862c;
+    stroke-width: 2;
+}
+
+.reductase {
+    fill: #a98bd6;
+    stroke: #6d4fa0;
+    stroke-width: 2.5;
+}
+
+.synthase {
+    fill: #e2b04a;
+    stroke: #9c7520;
+    stroke-width: 2.5;
+}
+
+.synthase-lobe {
+    fill: #f2cf7a;
+    stroke: #9c7520;
+    stroke-width: 1.5;
+}
+
+.ps-flash {
+    fill: #fff3a3;
+}
+
+.protein-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #24421f;
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 4px;
+}
+
+.region-label {
+    font-size: 15px;
+    font-weight: 700;
+    fill: #5a6b4f;
+    font-style: italic;
+}
+
+.equation-label {
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #0f4f66;
+}
+
+.depot-title {
+    font-size: 13px;
+    font-weight: 700;
+    fill: #5a3a2a;
+}
+
+.chloro-status {
+    font-size: 14px;
+    font-weight: 700;
+    fill: #7a4b00;
+}
+
+/* ATP / NADPH rozetleri: dolu = ATP (kırmızı) / NADPH (mor), boş = ADP / NADP⁺ (soluk) */
+.badge rect {
+    stroke-width: 1.5;
+}
+
+.badge text {
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.badge.atp rect {
+    fill: #f6c9c4;
+    stroke: #d99a93;
+}
+
+.badge.atp text {
+    fill: #a15a52;
+}
+
+.badge.atp.filled rect {
+    fill: #e53935;
+    stroke: #9e1f1b;
+}
+
+.badge.nadph rect {
+    fill: #e3d9f2;
+    stroke: #b8a6d6;
+}
+
+.badge.nadph text {
+    fill: #7b62a3;
+}
+
+.badge.nadph.filled rect {
+    fill: #7e57c2;
+    stroke: #4a2d85;
+}
+
+.badge.filled text {
+    fill: #fff;
+}
+
+/* Atom görünümü (CPK renkleri) */
+.atom-o {
+    fill: #e53935;
+    stroke: #9e1f1b;
+    stroke-width: 1.5;
+}
+
+.atom-h {
+    fill: #fff;
+    stroke: #8a8a8a;
+    stroke-width: 1.5;
+}
+
+.bond {
+    stroke: #9a9a9a;
+    stroke-width: 3;
+}
+
+.bond.double {
+    stroke-width: 6;
+}
+
+.water-ball {
+    fill: #4fb3f6;
+    stroke: #0d5fa8;
+    stroke-width: 1.5;
+}
+
+.o2-ball {
+    fill: #b8f0f5;
+    stroke: #3fb8c9;
+    stroke-width: 1.5;
+}
+
+.cm-label {
+    fill: #1f3a1a;
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 3px;
+}
+
+.proton {
+    fill: #f06292;
+    stroke: #ad1457;
+    stroke-width: 1;
+}
+
+.proton-text {
+    fill: #fff;
+    stroke: none;
+    font-size: 11px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.electron {
+    fill: #ffd60a;
+    stroke: #c99700;
+    stroke-width: 1;
+}
+
+.electron-glow {
+    fill: #fff59d;
+    opacity: 0.6;
+}
+
+.electron-text {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #7a5c00;
+}
+
+#chloro-particles,
+#o2-bubbles,
+#photons {
+    pointer-events: none;
+}
+
+/* ---- Konum çubuğu: sondaki "Ek" düğmesi ---- */
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.crumb-extra {
+    font-size: 13px;
+    color: #7a8a7a;
+    border: 1px dashed #b9c4b4;
+}
+
+/* ---- Ortak moleküller (ders kitabı biçimleri) ---- */
+.mol-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: #2b2b2b;
+    pointer-events: none;
+}
+
+.mol-atp-body {
+    fill: #f2ea3a;
+    stroke: #a9a226;
+    stroke-width: 2;
+}
+
+.mol-adp-body {
+    fill: #ef9ab0;
+    stroke: #c96a83;
+    stroke-width: 2;
+}
+
+.mol-pi-body {
+    fill: #e8dc3a;
+    stroke: #a59a1f;
+    stroke-width: 2;
+}
+
+.mol-nadph-body {
+    fill: #cfc8ee;
+    stroke: #8e83c9;
+    stroke-width: 2;
+}
+
+.mol-nadp-body {
+    fill: #ebe8f6;
+    stroke: #c3bde0;
+    stroke-width: 2;
+}
+
+.mol-nadp .mol-label {
+    fill: #8a84a8;
+}
+
+.mol-water .mol-label,
+.mol-o2 .mol-label,
+.mol-co2 .mol-label {
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 3px;
+}
+
+.mol-bond {
+    stroke: #9a9a9a;
+    stroke-width: 3;
+}
+
+.mol-bond.double {
+    stroke-width: 6;
+}
+
+.atom-c {
+    fill: #333;
+    stroke: #111;
+    stroke-width: 1.5;
+}
+
+.mol-o-atom .mol-label,
+.mol-proton .mol-label {
+    fill: #fff;
+    font-size: 11px;
+}
+
+.co2-ball {
+    fill: #8a9096;
+    stroke: #5d6368;
+    stroke-width: 1.5;
+}
+
+.mol-co2:not(:has(.atom-c)) .mol-label {
+    fill: #fff;
+    stroke: none;
+}
+
+.proton-body {
+    fill: #f06292;
+    stroke: #ad1457;
+    stroke-width: 1;
+}
+
+.electron-body {
+    fill: #ffd60a;
+    stroke: #c99700;
+    stroke-width: 1;
+}
+
+.electron-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #a33a10;
+}
+
+.mol-glucose-body {
+    fill: #f6c443;
+    stroke: #b8860b;
+    stroke-width: 2;
+}
+
+.mol-glucose .mol-label {
+    font-size: 14px;
+    fill: #6b4a00;
+}
+
+.energy-spark {
+    fill: #fff36b;
+    stroke: #f4a62a;
+    stroke-width: 1.5;
+}
+
+.energy-flash {
+    fill: #fff7b0;
+    pointer-events: none;
+}
+
+.energy-flash.blue {
+    fill: #c9f1ff;
+}
+
+/* ---- Kloroplast sahnesi (Görsel 1.7) ---- */
+.kp-page,
+.lr-page {
+    fill: #f6f7f2;
+}
+
+.kp-envelope {
+    fill: #b8e6f2;
+    stroke: #29a9e1;
+    stroke-width: 4;
+}
+
+.kp-stroma {
+    fill: #f0f2ec;
+    stroke: #29a9e1;
+    stroke-width: 4;
+}
+
+.kp-label,
+.lr-label {
+    font-size: 18px;
+    font-style: italic;
+    fill: #222;
+}
+
+.kp-formula {
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 600;
+    text-anchor: middle;
+    fill: #222;
+}
+
+.kp-leader {
+    stroke: #222;
+    stroke-width: 1.2;
+}
+
+.kp-arrow {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.kp-arrow.light {
+    stroke: #f4a62a;
+    stroke-width: 5;
+}
+
+.kp-arrow.water {
+    stroke: #1f7fc4;
+    stroke-width: 9;
+}
+
+.kp-arrow.olive {
+    stroke: #6b7f2a;
+    stroke-width: 3.5;
+}
+
+.kp-arrow.teal {
+    stroke: #2a8a86;
+    stroke-width: 3.5;
+}
+
+.kp-arrow.cycle {
+    stroke: #1f7fc4;
+    stroke-width: 22;
+}
+
+.kp-region {
+    cursor: pointer;
+    transition: opacity 0.6s ease;
+}
+
+.kp-region.dim {
+    opacity: 0.3;
+}
+
+.kp-glow {
+    fill: url(#kp-focus-glow);
+    pointer-events: none;
+    transition: cx 0.6s ease, cy 0.6s ease;
+}
+
+.kp-disc-top {
+    fill: #8fd36a;
+    stroke: #3f9136;
+    stroke-width: 1;
+}
+
+.kp-disc-bottom {
+    fill: #2f7a2c;
+}
+
+.kp-granum-text {
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 600;
+    text-anchor: middle;
+    fill: #fff;
+    paint-order: stroke;
+    stroke: rgba(30, 90, 30, 0.6);
+    stroke-width: 3px;
+    pointer-events: none;
+}
+
+.kp-granum-flash {
+    fill: #fff59d;
+    pointer-events: none;
+}
+
+.kp-bracket {
+    fill: none;
+    stroke: #222;
+    stroke-width: 1.5;
+}
+
+.kp-calvin-hit {
+    fill: transparent;
+}
+
+.kp-calvin-text {
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #222;
+    pointer-events: none;
+}
+
+.kp-hint {
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+    fill: #8a5a00;
+}
+
+.kp-status {
+    font-size: 17px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #a33a10;
+}
+
+/* ---- Işık tepkimeleri sahnesi (Görsel 1.8) ---- */
+.lr-title {
+    font-size: 22px;
+    font-weight: 700;
+    fill: #24421f;
+}
+
+.lr-label.italic {
+    font-style: italic;
+}
+
+.lr-label {
+    font-style: normal;
+}
+
+.lr-label.small {
+    font-size: 15px;
+}
+
+.lr-sun-ray {
+    stroke: #f4b400;
+    stroke-width: 3;
+}
+
+.lr-chlorophyll {
+    fill: #d3d65a;
+}
+
+.lr-chlorophyll-glow {
+    fill: none;
+    stroke: #fff36b;
+    stroke-width: 10;
+}
+
+.lr-water-box,
+.lr-o2-spot,
+.lr-carrier {
+    fill: #9fd9e3;
+}
+
+.lr-arrow {
+    fill: none;
+    stroke-width: 4;
+}
+
+.lr-arrow.red { stroke: #f0603a; }
+.lr-arrow.green { stroke: #8aa83a; }
+.lr-arrow.blue { stroke: #1f7fc4; stroke-width: 5; }
+.lr-arrow.sun { stroke: #f4b400; stroke-width: 6; }
+.lr-arrow.black { stroke: #222; stroke-width: 3.5; }
+.lr-arrow.energy { stroke: #1f8fd6; stroke-width: 2.5; }
+
+.lr-electron-route {
+    fill: none;
+    stroke: #f0603a;
+    stroke-width: 6;
+    stroke-linejoin: miter;
+}
+
+.lr-atp-spot {
+    fill: #fff200;
+    stroke: #b5a800;
+    stroke-width: 2;
+}
+
+.lr-nadph-spot {
+    fill: #c8c8c0;
+}
+
+.lr-label.faint {
+    fill: #5d8f99;
+    font-size: 16px;
+}
+
+/* Işık tepkimeleri: ATP ve NADPH Calvin döngüsüne gider */
+.lr-to-calvin-text {
+    font-size: 17px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #2a6a2a;
+}
+
+.lr-to-calvin-arrow {
+    fill: #cfe8b8;
+    stroke: #6b9a3a;
+    stroke-width: 2;
+}
+
+/* ---- Calvin döngüsü (Görsel 1.9) ---- */
+.cv-to-products {
+    cursor: pointer;
+}
+
+.cv-to-products:hover .lr-to-calvin-arrow,
+.cv-to-products:focus-visible .lr-to-calvin-arrow {
+    fill: #b5dc95;
+    stroke: #f4a62a;
+    stroke-width: 3;
+}
+
+.cv-to-products:focus {
+    outline: none;
+}
+
+.cv-circle {
+    fill: url(#cv-teal);
+    stroke: #1a1a1a;
+    stroke-width: 5;
+}
+
+
+.cv-rim-head {
+    fill: #1a1a1a;
+}
+
+.cv-rim-glow {
+    fill: #fff59d;
+    stroke: #f4c430;
+    stroke-width: 2;
+}
+
+.cv-title {
+    font-size: 20px;
+    text-anchor: middle;
+    fill: #1f3a3a;
+}
+
+.cv-slot {
+    fill: rgba(255, 255, 255, 0.35);
+    stroke: #1f3a3a;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+
+.cv-wait-ring {
+    fill: none;
+    stroke: #3f8f88;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.cv-inside {
+    font-size: 16px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #7a2a10;
+}
+
+.cv-label {
+    font-size: 19px;
+    fill: #222;
+}
+
+.cv-arrow {
+    fill: none;
+    stroke: #1a1a1a;
+    stroke-width: 3;
+}
+
+.cv-plus {
+    font-size: 22px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #222;
+}
+
+.cv-small {
+    font-size: 15px;
+    fill: #333;
+}
+
+.cv-note {
+    font-size: 14px;
+    font-style: italic;
+    fill: #6b6b6b;
+}
+
+.cv-counter-box {
+    fill: #fff;
+    stroke: #2e7d32;
+    stroke-width: 2;
+}
+
+.cv-counter {
+    font-size: 18px;
+    font-weight: 700;
+    fill: #24421f;
+}
+
+.cv-net {
+    font-size: 15px;
+    font-style: italic;
+    fill: #44624a;
+}
+
+.atom-p {
+    fill: #f39c12;
+    stroke: #a85c08;
+    stroke-width: 1.5;
+}
+
+.phosphate-label,
+.carbon-label {
+    fill: #fff;
+    font-size: 10px;
+}
+
+.carbon-glow {
+    fill: #fff59d;
+    opacity: 0.85;
+}
+
+.mol-pgal-body {
+    fill: #2e7d32;
+    stroke: #1b5e20;
+    stroke-width: 2;
+}
+
+.mol-pgal:not(:has(.atom-c)) .mol-label {
+    fill: #fff;
+}
+
+.mol-pgal .mol-label {
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 3px;
+}
+
+.kp-status.left {
+    text-anchor: start;
+}
+
+/* ---- PGAL'den organik moleküller (karbon iskeleti gösterimi) ---- */
+.cv-pgal-hit {
+    fill: transparent;
+    cursor: zoom-in;
+}
+
+.sk-c {
+    fill: #7d7d7d;
+    stroke: #3f3f3f;
+    stroke-width: 1.5;
+}
+
+.sk-p {
+    fill: #f6b443;
+    stroke: #b7791f;
+    stroke-width: 1.5;
+}
+
+.sk-n {
+    fill: #3f7fd6;
+    stroke: #1f4f99;
+    stroke-width: 1.5;
+}
+
+.sk-o {
+    fill: #e53935;
+    stroke: #9e1f1b;
+    stroke-width: 1.2;
+}
+
+.sk-letter {
+    font-size: 10px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: #fff;
+    pointer-events: none;
+}
+
+.sk-bond {
+    fill: none;
+    stroke: #555;
+    stroke-width: 3;
+}
+
+.sk-ring {
+    fill: #f6e7b0;
+    stroke: #555;
+    stroke-width: 2.5;
+}
+
+.pr-band {
+    fill: #eef3e6;
+    stroke: #d5e0c8;
+    stroke-width: 1.5;
+}
+
+.pr-band-title {
+    font-size: 16px;
+    font-weight: 700;
+    fill: #5a7a4a;
+}
+
+.pr-name {
+    font-size: 16px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #24421f;
+}
+
+.pr-small {
+    font-size: 14px;
+    text-anchor: middle;
+    fill: #55685b;
+}
+
+.pr-name.left,
+.pr-small.left {
+    text-anchor: start;
+}
+
+.pr-count {
+    font-size: 17px;
+    font-weight: 700;
+    fill: #b8860b;
+}
+
+.pr-arrow {
+    fill: none;
+    stroke: #4a4a4a;
+    stroke-width: 2.5;
+}
+
+.pr-hit {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.pr-hit:hover {
+    fill: rgba(244, 166, 42, 0.12);
+}
+
+.pr-bead {
+    stroke: #444;
+    stroke-width: 1.2;
+}
+
+#scene-products .info-card rect {
+    fill: rgba(255, 255, 255, 0.98);
+}
+
+/* Sahnelerin içindeki gizli öğeler (bilgi kartları vb.) */
+.scene-svg [hidden] {
+    display: none;
+}
+
+/* ---- Işık rengi filtresi (Aşama 9) ---- */
+.light-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.light-picker-label {
+    font-size: 14px;
+    color: #24421f;
+    margin-right: 2px;
+}
+
+.light-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 4px 10px;
+    border: 1px solid #c9d6c4;
+    border-radius: 8px;
+    background: #f4f8f1;
+    color: #24421f;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.light-option[aria-pressed="true"] {
+    border: 2px solid #24421f;
+    background: #fff;
+    font-weight: 700;
+}
+
+.light-option:focus-visible {
+    outline: 3px solid #f4a62a;
+    outline-offset: 2px;
+}
+
+.swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #555;
+}
+
+.swatch.white { background: #fffbe6; }
+.swatch.red { background: #ff5a4f; }
+.swatch.green { background: #3dbb4f; }
+.swatch.blue-violet { background: #7067ff; }
+
+.filter-glass {
+    fill-opacity: 0.6;
+    stroke: #fff;
+    stroke-width: 3;
+}
+
+#light-filter {
+    pointer-events: none;
+}
+
+.label.filter-label {
+    font-size: 17px;
+    text-anchor: middle;
+}
+
+.label.filter-note {
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+/* ---- Hız göstergesi ve sınırlayan etken (konum çubuğunda) ---- */
+.rate-gauge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    font-size: 14px;
+    color: #24421f;
+}
+
+.rate-bar {
+    position: relative;
+    width: 110px;
+    height: 12px;
+    border-radius: 6px;
+    background: #e3eadc;
+    border: 1px solid #b9c8ae;
+    overflow: hidden;
+}
+
+.rate-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, #8bc34a, #2e7d32);
+    transition: width 0.4s ease;
+}
+
+.rate-limit {
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #fff3d6;
+    border: 1px solid #f4a62a;
+}
+
+/* Hız düşünce çıkan uyarı (sahnenin sağ üstü, hız göstergesinin altı) */
+.rate-alert {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: min(360px, calc(100% - 24px));
+    padding: 10px 36px 10px 14px;
+    border-radius: 12px;
+    background: #fff8e8;
+    border: 2px solid #e0702a;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    color: #3b2412;
+    font-size: 16px;
+    line-height: 1.35;
+    animation: rate-alert-in 0.35s ease-out;
+    transition: opacity 0.8s ease;
+}
+
+.rate-alert[hidden] {
+    display: none;
+}
+
+.rate-alert.fading {
+    opacity: 0;
+}
+
+.rate-alert-title {
+    font-size: 17px;
+    color: #b0441a;
+}
+
+.rate-alert-limit {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7a5a1a;
+}
+
+.rate-alert-close {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: none;
+    font-size: 16px;
+    color: #7a5a1a;
+    cursor: pointer;
+}
+
+@keyframes rate-alert-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Uyarı çıkınca "Sınırlayan" rozeti kısa bir an parlar */
+.rate-limit.flash {
+    animation: rate-limit-flash 0.6s ease-in-out 3;
+}
+
+@keyframes rate-limit-flash {
+    50% { background: #f4a62a; color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rate-alert,
+    .rate-limit.flash {
+        animation: none;
+    }
+}
+
+.crumb-graphs {
+    font-size: 14px;
+    border: 1px solid #b9c8ae;
+}
+
+.temperature-value {
+    min-width: 3.4em;
+    font-weight: 700;
+    color: #b54a12;
+}
+
+.climate-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.climate-option {
+    min-height: 44px;
+    padding: 4px 10px;
+    border: 1px solid #c9d6c4;
+    border-radius: 8px;
+    background: #f4f8f1;
+    color: #24421f;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.climate-option[aria-pressed="true"] {
+    border: 2px solid #b54a12;
+    background: #fff;
+    font-weight: 700;
+}
+
+/* ---- Sınırlayıcı etkenler grafikleri ---- */
+.gr-headline {
+    font-size: 19px;
+    font-weight: 700;
+    fill: #b54a12;
+}
+
+.gr-advice {
+    font-size: 16px;
+    fill: #24421f;
+}
+
+.gr-frame {
+    fill: #fff;
+    stroke: #c9d6c4;
+    stroke-width: 2;
+}
+
+.gr-frame.limiting {
+    stroke: #f4a62a;
+    stroke-width: 4;
+    fill: #fffaf0;
+}
+
+.gr-title {
+    font-size: 18px;
+    font-weight: 700;
+    fill: #24421f;
+}
+
+.gr-badge rect {
+    fill: #f4a62a;
+}
+
+.gr-badge text {
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: #fff;
+}
+
+.gr-axis {
+    stroke: #333;
+    stroke-width: 2;
+}
+
+.gr-axis-label {
+    font-size: 14px;
+    text-anchor: middle;
+    fill: #55685b;
+}
+
+.gr-tick {
+    font-size: 12px;
+    text-anchor: middle;
+    fill: #55685b;
+}
+
+.gr-mark {
+    stroke: #9aa59a;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+}
+
+.gr-mark-label {
+    font-size: 12px;
+    fill: #6b7f63;
+}
+
+.gr-curve {
+    fill: none;
+    stroke: #2e7d32;
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.gr-ref {
+    fill: none;
+    stroke: #8aa0b8;
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+}
+
+.gr-ref-label {
+    font-size: 12px;
+    fill: #5f7690;
+}
+
+.gr-note {
+    font-size: 13px;
+    font-style: italic;
+    fill: #2e7d32;
+}
+
+.gr-guide {
+    stroke: #f4a62a;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+}
+
+.gr-dot {
+    fill: #f4a62a;
+    stroke: #fff;
+    stroke-width: 3;
+}
+
+.gr-dot-label {
+    font-size: 13px;
+    font-weight: 700;
+    fill: #b54a12;
+}
+
+.gr-footer {
+    font-size: 14px;
+    font-style: italic;
+    text-anchor: middle;
+    fill: #55685b;
+}
+
+/* ---- Hakkında ve kaynak notu ---- */
+.crumb-about {
+    font-size: 14px;
+    border: 1px solid #b9c8ae;
+}
+
+.scene-credit {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    z-index: 5;
+    max-width: min(330px, calc(100% - 16px));
+    margin: 0;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #5b6b5e;
+    font-size: 13px;
+    font-style: italic;
+    text-align: right;
+    pointer-events: none;
+}
+
+.about-dialog {
+    width: min(560px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 20px 24px 16px;
+    border: 2px solid #3f9136;
+    border-radius: 14px;
+    color: #24421f;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-y: auto;
+}
+
+.about-dialog::backdrop {
+    background: rgba(20, 40, 20, 0.45);
+}
+
+.about-dialog h2 {
+    margin: 0 32px 8px 0;
+    font-size: 22px;
+    color: #2e6b29;
+}
+
+.about-dialog h3 {
+    margin: 14px 0 4px;
+    font-size: 17px;
+    color: #2e6b29;
+}
+
+.about-dialog ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.about-author {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #eef6e8;
+}
+
+.about-sources {
+    font-size: 15px;
+}
+
+.about-note {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: #5b6b5e;
+}
+
+.about-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    font-size: 20px;
+    color: #24421f;
+    cursor: pointer;
+}
+
+.about-close:hover {
+    background: #eef6e8;
+}
+
+/* ---- Telefon: dikey (dar ekran) ---- */
+/* Konum çubuğu tek satırda yana kayar; alt şerit sıkışır, sahneye daha çok yer kalır */
+@media (max-width: 640px) {
+    .breadcrumb {
+        padding: 2px 6px;
+        gap: 2px 4px;
+    }
+
+    .breadcrumb ol {
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .breadcrumb ol::-webkit-scrollbar {
+        display: none;
+    }
+
+    .crumb {
+        min-height: 34px;
+        padding: 2px 8px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .rate-gauge {
+        margin-left: 0;
+    }
+
+    .rate-gauge-label {
+        display: none;
+    }
+
+    .rate-bar {
+        width: 64px;
+    }
+
+    .control-strip {
+        gap: 4px;
+        padding: 4px 6px;
+    }
+
+    .strip-group {
+        gap: 4px;
+    }
+
+    .strip-button,
+    .light-option,
+    .climate-option {
+        min-height: 40px;
+        padding: 3px 8px;
+        font-size: 14px;
+    }
+
+    .strip-field {
+        min-height: 40px;
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    .strip-field input[type="range"] {
+        width: 120px;
+    }
+
+    .scene-credit {
+        display: none;
+    }
+}
+
+/* ---- Telefon: yatay (alçak ekran) ---- */
+/* Kontroller sağda kayan bir sütun olur; sahne ekranın yüksekliğini kullanır */
+@media (max-height: 500px) and (orientation: landscape) {
+    .app {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 200px;
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .breadcrumb {
+        grid-column: 1 / -1;
+        flex-wrap: nowrap;
+        padding: 2px 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .breadcrumb::-webkit-scrollbar {
+        display: none;
+    }
+
+    .breadcrumb ol {
+        flex-wrap: nowrap;
+    }
+
+    .crumb {
+        min-height: 32px;
+        padding: 2px 8px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .rate-gauge-label {
+        display: none;
+    }
+
+    .rate-gauge {
+        flex: none;
+    }
+
+    .rate-bar {
+        width: 64px;
+    }
+
+    .crumb-graphs,
+    .crumb-extra,
+    .crumb-about {
+        flex: none;
+    }
+
+    .stage {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .control-strip {
+        grid-column: 2;
+        grid-row: 2;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 6px;
+        padding: 6px;
+        overflow-y: auto;
+        box-shadow: -1px 0 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .control-strip .strip-group:last-child {
+        margin-left: 0;
+    }
+
+    .strip-group {
+        gap: 4px;
+    }
+
+    .strip-group > .strip-button {
+        flex: 1 1 100%;
+    }
+
+    .control-strip .strip-group:last-child .strip-button {
+        flex: 1 1 auto;
+        padding: 3px 4px;
+    }
+
+    .strip-button,
+    .light-option,
+    .climate-option {
+        min-height: 38px;
+        padding: 3px 8px;
+        font-size: 14px;
+    }
+
+    .strip-field {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        font-size: 14px;
+    }
+
+    .strip-field input[type="range"] {
+        width: 100%;
+        max-width: none;
+        order: 3;
+    }
+
+    .scene-credit {
+        display: none;
+    }
+}

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biyoloji Simülasyonları</title>
+<meta name="description" content="Lise biyolojisi (9–12. sınıf) için etkileşimli simülasyonlar. TYMM programına göre düzenlenmiştir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* --- ortak/stil.css kopyası: ana sayfa tek başına açıldığında da aynı görünsün diye --- */
+/* Biyoloji Simülasyonları – ortak stil
+   Ana sayfa ve tüm simülasyonlar bu dosyayı kullanır. */
+
+:root {
+  --zemin: #F6F7F4;
+  --kart: #FFFFFF;
+  --kart-acik: #FAFBF9;
+  --metin: #16211C;
+  --metin-2: #3A4540;
+  --metin-3: #55605A;
+  --cizgi: #E3E6E1;
+  --cizgi-2: #C9CFC9;
+  --vurgu: #1E6B4E;
+  --vurgu-koyu: #134733;
+
+  /* Sınıf renkleri: açık zemin / koyu yazı / dolu renk */
+  --s9-acik: #E3F0FB;  --s9-yazi: #123F66;  --s9: #1D5FA8;
+  --s10-acik: #E6F4E6; --s10-yazi: #1B5326; --s10: #2E7D3A;
+  --s11-acik: #F3E8FB; --s11-yazi: #4E2368; --s11: #7B3FA0;
+  --s12-acik: #FDE8F0; --s12-yazi: #7A1A43; --s12: #B0306A;
+  --sek-acik: #ECEEF0; --sek-yazi: #3D4650; --sek: #55605A;
+
+  --yazi-govde: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --yazi-baslik: "Space Grotesk", Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--metin); font-family: var(--yazi-govde); font-size: 16px; line-height: 1.5; }
+a { color: var(--vurgu); }
+a:hover { color: var(--vurgu-koyu); }
+h1, h2, h3, h4 { font-family: var(--yazi-baslik); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
+
+.kap { max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* Butonlar */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-ana { background: var(--vurgu); color: #fff; }
+.btn-ana:hover { background: var(--vurgu-koyu); color: #fff; }
+.btn-ikincil { background: #fff; color: var(--metin); border-color: var(--cizgi-2); }
+
+/* Simülasyon sayfalarındaki üst bar (ortak.js ekler) */
+.ortak-ust-bar { background: #fff; border-bottom: 1px solid var(--cizgi); font-family: var(--yazi-govde); }
+.ortak-ust-bar .kap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.ortak-ust-bar a { text-decoration: none; font-weight: 600; padding: 10px 0; }
+.ortak-ust-bar span { color: var(--metin-3); font-size: 14px; }
+
+/* --- ana sayfaya özel --- */
+  header.ust { background: #fff; border-bottom: 1px solid var(--cizgi); }
+  header.ust .kap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--metin); font-family: var(--yazi-baslik); font-weight: 700; font-size: 20px; }
+  nav.menu { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav.menu a { padding: 10px 14px; border-radius: 8px; text-decoration: none; color: var(--metin-2); font-weight: 500; }
+  nav.menu a:hover { background: var(--zemin); }
+
+  .giris { padding-top: 48px; padding-bottom: 40px; }
+  .ust-etiket { margin: 0 0 24px; font-weight: 600; color: var(--vurgu); letter-spacing: .04em; text-transform: uppercase; font-size: 13px; text-align: center; }
+  .giris-orta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .giris h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.08; letter-spacing: -.02em; text-align: right; }
+  .pars-kutu { margin: 0; text-align: center; }
+  .pars { width: 100%; height: auto; display: block; }
+  .pars-kutu figcaption { margin-top: 4px; font-size: 13px; color: var(--metin-3); }
+  .giris-sag p.alt { margin: 0 0 24px; font-size: 19px; color: var(--metin-2); max-width: 420px; }
+  .giris-butonlar { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sayilar { margin-top: 36px; background: #fff; border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; }
+  .sayi-satir { display: flex; align-items: baseline; gap: 12px; color: var(--metin-2); }
+  .sayi-satir strong { font-family: var(--yazi-baslik); font-size: 32px; }
+  .sayilar p { margin: 0 0 0 auto; font-size: 14px; color: var(--metin-3); }
+  @media (max-width: 900px) {
+    .giris-orta { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+    .pars-kutu { order: -1; max-width: 260px; margin: 0 auto; }
+    .giris h1 { text-align: center; }
+    .giris-sag p.alt { margin-left: auto; margin-right: auto; }
+    .giris-butonlar { justify-content: center; }
+    .sayilar p { margin-left: 0; }
+  }
+
+  .filtreler { background: #fff; border: 1px solid var(--cizgi); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+  .filtreler label { font-weight: 600; font-size: 14px; }
+  .arama { display: flex; align-items: center; gap: 10px; border: 1px solid var(--cizgi-2); border-radius: 10px; padding: 0 14px; background: var(--kart-acik); }
+  .arama input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 13px 0; font: inherit; color: var(--metin); outline: none; }
+  .filtre-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filtre-satir > span { font-size: 14px; font-weight: 600; width: 64px; }
+  .cip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--cizgi-2); background: #fff; color: var(--metin); font-size: 14px; font-weight: 500; cursor: pointer; }
+
+  .sonuc-satir { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--metin-2); }
+  .sonuc-satir p { margin: 0; }
+  .temizle { min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: var(--vurgu); font-weight: 600; cursor: pointer; }
+  .bos { background: #fff; border: 1px dashed var(--cizgi-2); border-radius: 16px; padding: 40px; text-align: center; color: var(--metin-2); }
+
+  .sutunlar { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .sutun { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .sutun.genis { flex-basis: 100%; }
+  .sutun-baslik { color: #fff; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; }
+  .sutun-baslik h3 { margin: 0; font-size: 20px; }
+  .sutun-baslik span { font-size: 14px; font-weight: 600; }
+  .kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+
+  .kart { background: #fff; border: 1px solid var(--cizgi); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .kart-tema { padding: 8px 16px; font-size: 13px; font-weight: 600; }
+  .kart-govde { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .kart h4 { margin: 0; font-size: 18px; line-height: 1.25; }
+  .kart p { margin: 0; font-size: 14px; color: var(--metin-2); flex: 1; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .etiket { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #F0F2EE; color: var(--metin-2); }
+  .kart-alt { padding: 0 16px 16px; }
+  .kart-alt .btn { width: 100%; }
+  .yakinda { display: flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 10px; background: #F0F2EE; color: var(--metin-3); font-weight: 600; }
+
+  section h2 { margin: 0 0 6px; font-size: 32px; }
+  section .bolum-alt { margin: 0 0 20px; color: var(--metin-2); max-width: 640px; }
+  .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .kutu { background: #fff; border: 1px solid var(--cizgi); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .kutu h3 { margin: 0; font-size: 20px; }
+  .kutu p { margin: 0; font-size: 14px; color: var(--metin-2); }
+  .ilerleme { height: 8px; background: #EDEFEA; border-radius: 99px; overflow: hidden; }
+  .ilerleme div { height: 8px; background: var(--vurgu); border-radius: 99px; }
+  .ogretmen { background: #fff; border-top: 1px solid var(--cizgi); border-bottom: 1px solid var(--cizgi); margin-top: 24px; }
+  .ogretmen .kutu { background: var(--kart-acik); }
+  .ogretmen .kutu p { flex: 1; }
+  footer.alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--metin-3); padding-top: 28px; padding-bottom: 40px; }
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="./">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1E6B4E" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="19" cy="13" r="4.5"/><circle cx="10" cy="19" r="1.5"/><circle cx="15" cy="23" r="1.2"/></svg>
+      Biyoloji Simülasyonları
+    </a>
+    <nav class="menu" aria-label="Ana menü">
+      <a href="#liste">Simülasyonlar</a>
+      <a href="#seriler">Seriler</a>
+      <a href="#ogretmen">Öğretmen köşesi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="kap giris">
+    <p class="ust-etiket">Lise biyolojisi · 9–12. sınıf · TYMM programına göre</p>
+    <div class="giris-orta">
+      <h1>Biyolojiyi izleme,<br>dene.</h1>
+      <figure class="pars-kutu">
+        <svg class="pars" viewBox="48 44 304 318" role="img" aria-label="Anadolu parsı başı çizimi" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="pars-bas"><path d="M200 66 C272 66 322 108 332 170 C342 232 322 284 292 314 C266 340 236 354 200 356 C164 354 134 340 108 314 C78 284 58 232 68 170 C78 108 128 66 200 66 Z"/></clipPath></defs>
+<path d="M92 132 C80 90 92 58 118 52 C140 48 160 66 168 84 Z" fill="#C98A2E" stroke="#2B1D12" stroke-width="3"/>
+<path d="M308 132 C320 90 308 58 282 52 C260 48 240 66 232 84 Z" fill="#C98A2E" stroke="#2B1D12" stroke-width="3"/>
+<path d="M104 118 C98 90 106 70 122 66 C136 64 148 76 152 88 Z" fill="#2B1D12"/>
+<path d="M296 118 C302 90 294 70 278 66 C264 64 252 76 248 88 Z" fill="#2B1D12"/>
+<path d="M112 110 C110 92 116 80 126 78 C136 78 142 86 144 94 Z" fill="#EBD3A6"/>
+<path d="M288 110 C290 92 284 80 274 78 C264 78 258 86 256 94 Z" fill="#EBD3A6"/>
+<path d="M200 66 C272 66 322 108 332 170 C342 232 322 284 292 314 C266 340 236 354 200 356 C164 354 134 340 108 314 C78 284 58 232 68 170 C78 108 128 66 200 66 Z" fill="#D9A043"/>
+<g clip-path="url(#pars-bas)">
+<path d="M60 240 C100 250 130 280 140 340 L60 360 Z" fill="#E8C27C" opacity=".7"/>
+<path d="M340 240 C300 250 270 280 260 340 L340 360 Z" fill="#E8C27C" opacity=".7"/>
+<ellipse cx="154.9" cy="116.0" rx="4.7" ry="4.0" fill="#2B1D12"/><circle cx="90.5" cy="213.0" r="5.1" fill="#B9761F"/><path d="M86.5 219.0 A7.2 7.2 0 0 1 83.3 213.1 M84.5 209.0 A7.2 7.2 0 0 1 90.5 205.8 M94.6 207.0 A7.2 7.2 0 0 1 97.8 213.0 M96.5 217.1 A7.2 7.2 0 0 1 90.6 220.3" stroke="#2B1D12" stroke-width="3.2" stroke-linecap="round" fill="none"/><ellipse cx="183.0" cy="95.6" rx="4.0" ry="3.4" fill="#2B1D12"/><circle cx="103.7" cy="134.3" r="5.0" fill="#B9761F"/><path d="M100.0 128.1 A7.2 7.2 0 0 1 106.7 127.8 M109.8 130.6 A7.2 7.2 0 0 1 110.2 137.3 M107.4 140.4 A7.2 7.2 0 0 1 100.7 140.7 M97.6 137.9 A7.2 7.2 0 0 1 97.2 131.3" stroke="#2B1D12" stroke-width="3.1" stroke-linecap="round" fill="none"/><circle cx="314.6" cy="223.4" r="5.4" fill="#B9761F"/><path d="M315.0 231.1 A7.7 7.7 0 0 1 307.4 225.9 M307.8 220.0 A7.7 7.7 0 0 1 316.1 215.9 M321.0 219.3 A7.7 7.7 0 0 1 320.4 228.5" stroke="#2B1D12" stroke-width="3.4" stroke-linecap="round" fill="none"/><ellipse cx="291.8" cy="151.0" rx="4.7" ry="4.0" fill="#2B1D12"/><circle cx="102.2" cy="155.7" r="5.2" fill="#B9761F"/><path d="M101.3 163.1 A7.4 7.4 0 0 1 94.9 156.8 M96.3 151.3 A7.4 7.4 0 0 1 104.8 148.9 M108.9 152.9 A7.4 7.4 0 0 1 106.8 161.5" stroke="#2B1D12" stroke-width="3.2" stroke-linecap="round" fill="none"/><ellipse cx="118.3" cy="224.6" rx="5.6" ry="4.8" fill="#2B1D12"/><circle cx="124.7" cy="249.5" r="4.9" fill="#B9761F"/><path d="M117.9 250.9 A7.0 7.0 0 0 1 119.7 244.6 M123.3 242.6 A7.0 7.0 0 0 1 129.6 244.4 M131.6 248.0 A7.0 7.0 0 0 1 129.8 254.3 M126.2 256.3 A7.0 7.0 0 0 1 119.9 254.5" stroke="#2B1D12" stroke-width="3.1" stroke-linecap="round" fill="none"/><ellipse cx="152.4" cy="225.6" rx="4.5" ry="3.8" fill="#2B1D12"/><ellipse cx="250.9" cy="139.5" rx="4.2" ry="3.6" fill="#2B1D12"/><ellipse cx="258.7" cy="150.6" rx="5.0" ry="4.2" fill="#2B1D12"/><ellipse cx="102.2" cy="183.4" rx="5.8" ry="4.9" fill="#2B1D12"/><ellipse cx="110.9" cy="201.2" rx="4.5" ry="3.8" fill="#2B1D12"/><ellipse cx="224.2" cy="224.1" rx="4.0" ry="3.4" fill="#2B1D12"/><circle cx="87.5" cy="254.8" r="6.1" fill="#B9761F"/><path d="M82.3 261.8 A8.7 8.7 0 0 1 78.8 254.4 M80.6 249.5 A8.7 8.7 0 0 1 88.0 246.1 M92.8 247.8 A8.7 8.7 0 0 1 96.3 255.2 M94.5 260.0 A8.7 8.7 0 0 1 87.1 263.5" stroke="#2B1D12" stroke-width="3.8" stroke-linecap="round" fill="none"/><ellipse cx="243.2" cy="83.7" rx="5.3" ry="4.5" fill="#2B1D12"/><ellipse cx="115.0" cy="107.5" rx="4.9" ry="4.2" fill="#2B1D12"/><ellipse cx="268.7" cy="110.6" rx="4.7" ry="4.0" fill="#2B1D12"/><circle cx="298.1" cy="284.5" r="6.7" fill="#B9761F"/><path d="M295.4 293.6 A9.6 9.6 0 0 1 288.6 284.2 M291.6 277.5 A9.6 9.6 0 0 1 303.1 276.3 M307.5 282.3 A9.6 9.6 0 0 1 302.7 292.9" stroke="#2B1D12" stroke-width="4.2" stroke-linecap="round" fill="none"/><ellipse cx="179.3" cy="171.1" rx="3.0" ry="2.5" fill="#2B1D12"/><circle cx="316.0" cy="252.0" r="6.0" fill="#B9761F"/><path d="M317.2 260.4 A8.5 8.5 0 0 1 308.2 255.4 M308.1 248.8 A8.5 8.5 0 0 1 316.9 243.5 M322.7 246.7 A8.5 8.5 0 0 1 322.9 257.0" stroke="#2B1D12" stroke-width="3.7" stroke-linecap="round" fill="none"/><ellipse cx="276.3" cy="176.9" rx="4.5" ry="3.8" fill="#2B1D12"/><circle cx="98.5" cy="237.8" r="4.8" fill="#B9761F"/><path d="M104.9 235.4 A6.8 6.8 0 0 1 102.6 243.3 M97.4 244.6 A6.8 6.8 0 0 1 91.7 238.6 M93.2 233.6 A6.8 6.8 0 0 1 101.2 231.6" stroke="#2B1D12" stroke-width="3.0" stroke-linecap="round" fill="none"/><ellipse cx="113.5" cy="163.7" rx="4.3" ry="3.6" fill="#2B1D12"/><ellipse cx="98.0" cy="169.6" rx="4.7" ry="4.0" fill="#2B1D12"/><ellipse cx="295.8" cy="232.7" rx="5.3" ry="4.5" fill="#2B1D12"/><ellipse cx="136.6" cy="165.5" rx="4.0" ry="3.4" fill="#2B1D12"/><circle cx="103.4" cy="291.9" r="7.0" fill="#B9761F"/><path d="M94.9 286.7 A10.0 10.0 0 0 1 103.0 281.9 M108.7 283.4 A10.0 10.0 0 0 1 113.5 291.4 M112.0 297.2 A10.0 10.0 0 0 1 103.9 301.9 M98.2 300.5 A10.0 10.0 0 0 1 93.4 292.4" stroke="#2B1D12" stroke-width="4.4" stroke-linecap="round" fill="none"/><ellipse cx="159.7" cy="144.7" rx="4.3" ry="3.6" fill="#2B1D12"/><ellipse cx="211.1" cy="84.8" rx="5.0" ry="4.3" fill="#2B1D12"/><circle cx="114.8" cy="272.5" r="5.7" fill="#B9761F"/><path d="M108.0 277.2 A8.2 8.2 0 0 1 108.5 267.3 M114.1 264.4 A8.2 8.2 0 0 1 122.5 269.7 M122.2 276.0 A8.2 8.2 0 0 1 113.4 280.6" stroke="#2B1D12" stroke-width="3.6" stroke-linecap="round" fill="none"/><ellipse cx="271.4" cy="161.1" rx="4.1" ry="3.5" fill="#2B1D12"/><ellipse cx="163.0" cy="85.3" rx="4.4" ry="3.8" fill="#2B1D12"/><ellipse cx="143.5" cy="143.3" rx="4.5" ry="3.8" fill="#2B1D12"/><circle cx="316.9" cy="190.7" r="5.9" fill="#B9761F"/><path d="M322.7 184.6 A8.4 8.4 0 0 1 324.3 194.7 M319.2 198.8 A8.4 8.4 0 0 1 309.7 195.1 M308.7 188.7 A8.4 8.4 0 0 1 316.6 182.3" stroke="#2B1D12" stroke-width="3.7" stroke-linecap="round" fill="none"/><ellipse cx="165.3" cy="133.6" rx="3.4" ry="2.9" fill="#2B1D12"/><circle cx="122.4" cy="129.5" r="4.6" fill="#B9761F"/><path d="M116.1 127.8 A6.5 6.5 0 0 1 122.3 123.0 M127.0 124.9 A6.5 6.5 0 0 1 128.0 132.7 M124.0 135.8 A6.5 6.5 0 0 1 116.7 132.8" stroke="#2B1D12" stroke-width="2.9" stroke-linecap="round" fill="none"/><ellipse cx="194.4" cy="123.0" rx="4.2" ry="3.6" fill="#2B1D12"/><ellipse cx="283.5" cy="131.2" rx="4.8" ry="4.1" fill="#2B1D12"/><circle cx="313.2" cy="143.4" r="5.3" fill="#B9761F"/><path d="M320.6 144.8 A7.6 7.6 0 0 1 316.3 150.3 M311.8 150.9 A7.6 7.6 0 0 1 306.3 146.5 M305.8 142.1 A7.6 7.6 0 0 1 310.1 136.5 M314.6 136.0 A7.6 7.6 0 0 1 320.1 140.4" stroke="#2B1D12" stroke-width="3.3" stroke-linecap="round" fill="none"/><ellipse cx="184.8" cy="82.6" rx="4.8" ry="4.1" fill="#2B1D12"/><ellipse cx="271.4" cy="146.2" rx="4.0" ry="3.4" fill="#2B1D12"/><ellipse cx="140.6" cy="110.6" rx="5.0" ry="4.2" fill="#2B1D12"/><ellipse cx="151.9" cy="154.9" rx="4.2" ry="3.6" fill="#2B1D12"/><ellipse cx="252.9" cy="238.3" rx="4.8" ry="4.1" fill="#2B1D12"/><ellipse cx="297.0" cy="176.2" rx="5.1" ry="4.3" fill="#2B1D12"/><ellipse cx="285.8" cy="302.8" rx="7.5" ry="6.4" fill="#2B1D12"/><circle cx="286.0" cy="218.7" r="4.9" fill="#B9761F"/><path d="M280.6 223.2 A7.0 7.0 0 0 1 280.2 214.8 M284.8 211.9 A7.0 7.0 0 0 1 292.3 215.8 M292.5 221.2 A7.0 7.0 0 0 1 285.4 225.7" stroke="#2B1D12" stroke-width="3.1" stroke-linecap="round" fill="none"/><circle cx="268.3" cy="233.5" r="4.8" fill="#B9761F"/><path d="M269.4 226.8 A6.8 6.8 0 0 1 275.1 232.7 M273.6 237.8 A6.8 6.8 0 0 1 265.6 239.7 M262.0 235.9 A6.8 6.8 0 0 1 264.3 228.0" stroke="#2B1D12" stroke-width="3.0" stroke-linecap="round" fill="none"/><circle cx="299.0" cy="255.2" r="5.2" fill="#B9761F"/><path d="M295.1 248.9 A7.5 7.5 0 0 1 304.1 249.8 M306.5 255.0 A7.5 7.5 0 0 1 301.2 262.4 M295.5 261.8 A7.5 7.5 0 0 1 291.7 253.6" stroke="#2B1D12" stroke-width="3.3" stroke-linecap="round" fill="none"/><ellipse cx="301.8" cy="200.5" rx="4.9" ry="4.1" fill="#2B1D12"/><circle cx="72.9" cy="201.9" r="5.6" fill="#B9761F"/><path d="M75.6 194.4 A7.9 7.9 0 0 1 80.6 199.9 M80.4 204.6 A7.9 7.9 0 0 1 74.9 209.6 M70.2 209.4 A7.9 7.9 0 0 1 65.2 203.9 M65.4 199.2 A7.9 7.9 0 0 1 70.9 194.2" stroke="#2B1D12" stroke-width="3.5" stroke-linecap="round" fill="none"/><ellipse cx="286.8" cy="108.3" rx="6.3" ry="5.4" fill="#2B1D12"/><ellipse cx="222.8" cy="168.9" rx="2.8" ry="2.4" fill="#2B1D12"/><ellipse cx="142.4" cy="90.2" rx="4.7" ry="4.0" fill="#2B1D12"/><ellipse cx="239.9" cy="153.8" rx="3.7" ry="3.1" fill="#2B1D12"/><ellipse cx="173.0" cy="120.2" rx="3.5" ry="3.0" fill="#2B1D12"/><ellipse cx="168.5" cy="163.2" rx="2.5" ry="2.2" fill="#2B1D12"/><circle cx="136.5" cy="238.3" r="4.8" fill="#B9761F"/><path d="M142.3 242.0 A6.9 6.9 0 0 1 136.8 245.3 M132.8 244.2 A6.9 6.9 0 0 1 129.6 238.7 M130.6 234.7 A6.9 6.9 0 0 1 136.1 231.4 M140.1 232.5 A6.9 6.9 0 0 1 143.4 238.0" stroke="#2B1D12" stroke-width="3.0" stroke-linecap="round" fill="none"/><ellipse cx="193.7" cy="137.2" rx="2.9" ry="2.4" fill="#2B1D12"/><ellipse cx="179.5" cy="142.8" rx="3.6" ry="3.0" fill="#2B1D12"/><circle cx="310.5" cy="161.0" r="4.6" fill="#B9761F"/><path d="M309.2 167.4 A6.6 6.6 0 0 1 304.4 163.5 M304.0 159.6 A6.6 6.6 0 0 1 308.0 154.9 M311.8 154.5 A6.6 6.6 0 0 1 316.6 158.4 M317.0 162.3 A6.6 6.6 0 0 1 313.0 167.1" stroke="#2B1D12" stroke-width="2.9" stroke-linecap="round" fill="none"/><circle cx="79.8" cy="181.5" r="5.8" fill="#B9761F"/><path d="M81.0 173.4 A8.3 8.3 0 0 1 87.2 178.0 M87.9 182.8 A8.3 8.3 0 0 1 83.3 189.0 M78.5 189.7 A8.3 8.3 0 0 1 72.3 185.1 M71.6 180.3 A8.3 8.3 0 0 1 76.2 174.1" stroke="#2B1D12" stroke-width="3.6" stroke-linecap="round" fill="none"/><ellipse cx="227.5" cy="160.6" rx="2.8" ry="2.4" fill="#2B1D12"/><ellipse cx="242.1" cy="108.5" rx="5.2" ry="4.4" fill="#2B1D12"/><ellipse cx="326.1" cy="205.8" rx="6.0" ry="5.1" fill="#2B1D12"/><ellipse cx="82.3" cy="152.0" rx="5.4" ry="4.6" fill="#2B1D12"/><ellipse cx="238.8" cy="129.3" rx="3.2" ry="2.8" fill="#2B1D12"/><ellipse cx="170.2" cy="109.0" rx="4.0" ry="3.4" fill="#2B1D12"/><ellipse cx="152.0" cy="78.5" rx="4.8" ry="4.1" fill="#2B1D12"/><ellipse cx="206.0" cy="144.9" rx="3.3" ry="2.8" fill="#2B1D12"/><ellipse cx="218.0" cy="155.6" rx="2.5" ry="2.1" fill="#2B1D12"/><circle cx="231.4" cy="97.6" r="4.7" fill="#B9761F"/><path d="M234.4 103.7 A6.8 6.8 0 0 1 228.1 103.5 M225.3 100.6 A6.8 6.8 0 0 1 225.5 94.3 M228.4 91.6 A6.8 6.8 0 0 1 234.7 91.7 M237.4 94.6 A6.8 6.8 0 0 1 237.3 100.9" stroke="#2B1D12" stroke-width="3.0" stroke-linecap="round" fill="none"/><ellipse cx="265.9" cy="129.7" rx="4.4" ry="3.7" fill="#2B1D12"/><ellipse cx="209.7" cy="132.6" rx="4.0" ry="3.4" fill="#2B1D12"/><ellipse cx="199.6" cy="105.7" rx="4.5" ry="3.8" fill="#2B1D12"/><circle cx="124.8" cy="144.3" r="4.7" fill="#B9761F"/><path d="M130.1 140.2 A6.8 6.8 0 0 1 131.2 146.5 M128.9 149.7 A6.8 6.8 0 0 1 122.6 150.7 M119.4 148.4 A6.8 6.8 0 0 1 118.4 142.2 M120.7 138.9 A6.8 6.8 0 0 1 126.9 137.9" stroke="#2B1D12" stroke-width="3.0" stroke-linecap="round" fill="none"/><circle cx="298.3" cy="136.9" r="4.8" fill="#B9761F"/><path d="M298.4 143.7 A6.9 6.9 0 0 1 292.7 140.8 M291.4 136.9 A6.9 6.9 0 0 1 294.4 131.2 M298.2 130.0 A6.9 6.9 0 0 1 303.9 132.9 M305.2 136.8 A6.9 6.9 0 0 1 302.2 142.5" stroke="#2B1D12" stroke-width="3.0" stroke-linecap="round" fill="none"/><ellipse cx="220.3" cy="109.8" rx="4.2" ry="3.6" fill="#2B1D12"/><ellipse cx="183.3" cy="127.4" rx="3.9" ry="3.3" fill="#2B1D12"/><ellipse cx="182.1" cy="222.6" rx="4.4" ry="3.7" fill="#2B1D12"/><ellipse cx="233.2" cy="141.0" rx="3.5" ry="3.0" fill="#2B1D12"/><ellipse cx="211.1" cy="118.5" rx="4.4" ry="3.7" fill="#2B1D12"/><ellipse cx="87.0" cy="195.7" rx="5.4" ry="4.6" fill="#2B1D12"/><circle cx="79.3" cy="231.6" r="6.0" fill="#B9761F"/><path d="M82.9 239.4 A8.6 8.6 0 0 1 72.7 237.2 M70.8 230.8 A8.6 8.6 0 0 1 77.8 223.2 M84.3 224.6 A8.6 8.6 0 0 1 87.4 234.5" stroke="#2B1D12" stroke-width="3.8" stroke-linecap="round" fill="none"/><ellipse cx="215.9" cy="143.0" rx="2.9" ry="2.5" fill="#2B1D12"/><ellipse cx="180.0" cy="158.3" rx="2.8" ry="2.4" fill="#2B1D12"/><ellipse cx="222.9" cy="125.7" rx="3.3" ry="2.8" fill="#2B1D12"/><ellipse cx="138.0" cy="128.8" rx="4.4" ry="3.7" fill="#2B1D12"/><ellipse cx="254.2" cy="127.6" rx="3.7" ry="3.2" fill="#2B1D12"/><circle cx="256.7" cy="92.0" r="5.1" fill="#B9761F"/><path d="M255.0 84.9 A7.3 7.3 0 0 1 263.1 88.4 M263.7 94.0 A7.3 7.3 0 0 1 256.6 99.2 M251.5 97.0 A7.3 7.3 0 0 1 250.5 88.2" stroke="#2B1D12" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="224.3" cy="79.2" r="4.6" fill="#B9761F"/><path d="M219.2 75.0 A6.6 6.6 0 0 1 226.9 73.1 M230.4 76.8 A6.6 6.6 0 0 1 228.2 84.5 M223.3 85.7 A6.6 6.6 0 0 1 217.8 79.9" stroke="#2B1D12" stroke-width="2.9" stroke-linecap="round" fill="none"/><circle cx="103.1" cy="117.5" r="5.4" fill="#B9761F"/><path d="M107.4 123.9 A7.7 7.7 0 0 1 100.2 124.7 M96.7 121.8 A7.7 7.7 0 0 1 95.9 114.6 M98.8 111.1 A7.7 7.7 0 0 1 106.0 110.3 M109.5 113.2 A7.7 7.7 0 0 1 110.3 120.4" stroke="#2B1D12" stroke-width="3.4" stroke-linecap="round" fill="none"/><ellipse cx="283.4" cy="166.5" rx="4.5" ry="3.8" fill="#2B1D12"/>
+</g>
+<path d="M188 140 C190 180 186 220 180 248 L220 248 C214 220 210 180 212 140 C206 136 194 136 188 140 Z" fill="#E3B562"/>
+<path d="M200 230 C238 230 270 250 272 284 C274 316 242 342 200 342 C158 342 126 316 128 284 C130 250 162 230 200 230 Z" fill="#F4E6C8"/>
+<path d="M120 180 C132 162 180 164 194 196 C178 216 132 212 120 180 Z" fill="#F4E6C8"/>
+<path d="M280 180 C268 162 220 164 206 196 C222 216 268 212 280 180 Z" fill="#F4E6C8"/>
+<path d="M130 184 C142 172 174 176 186 198 C172 210 142 206 130 184 Z" fill="#C7BE4E" stroke="#2B1D12" stroke-width="4" stroke-linejoin="round"/>
+<path d="M270 184 C258 172 226 176 214 198 C228 210 258 206 270 184 Z" fill="#C7BE4E" stroke="#2B1D12" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="160" cy="191" rx="6" ry="11" fill="#1A120B"/>
+<ellipse cx="240" cy="191" rx="6" ry="11" fill="#1A120B"/>
+<circle cx="155" cy="188" r="2.5" fill="#FFFFFF"/>
+<circle cx="237" cy="188" r="2.5" fill="#FFFFFF"/>
+<path d="M184 196 C188 214 182 232 176 244" stroke="#2B1D12" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M216 196 C212 214 218 232 224 244" stroke="#2B1D12" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M178 248 Q200 240 222 248 Q218 266 200 274 Q182 266 178 248 Z" fill="#A85F52" stroke="#2B1D12" stroke-width="3" stroke-linejoin="round"/>
+<path d="M200 274 L200 290 M200 290 Q188 304 170 298 M200 290 Q212 304 230 298" stroke="#2B1D12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g fill="#5A4030"><circle cx="164" cy="280" r="2"/><circle cx="154" cy="288" r="2"/><circle cx="166" cy="292" r="2"/><circle cx="150" cy="276" r="2"/><circle cx="236" cy="280" r="2"/><circle cx="246" cy="288" r="2"/><circle cx="234" cy="292" r="2"/><circle cx="250" cy="276" r="2"/></g>
+<g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".9" fill="none"><path d="M150 284 C120 278 92 280 60 288"/><path d="M150 290 C118 292 90 300 64 312"/><path d="M152 296 C126 304 104 318 84 334"/><path d="M250 284 C280 278 308 280 340 288"/><path d="M250 290 C282 292 310 300 336 312"/><path d="M248 296 C274 304 296 318 316 334"/></g>
+<path d="M200 66 C272 66 322 108 332 170 C342 232 322 284 292 314 C266 340 236 354 200 356 C164 354 134 340 108 314 C78 284 58 232 68 170 C78 108 128 66 200 66 Z" fill="none" stroke="#2B1D12" stroke-width="3"/>
+</svg>
+        <figcaption>Anadolu parsı · <i>Panthera pardus tulliana</i></figcaption>
+      </figure>
+      <div class="giris-sag">
+        <p class="alt">Değişkeni değiştir, önce tahmin et, sonra sonucu kendi gözünle gör. Akıllı tahtada, bilgisayarda ve telefonda çalışan etkileşimli simülasyonlar.</p>
+        <div class="giris-butonlar">
+          <a class="btn btn-ana" href="#liste">Simülasyonlara göz at</a>
+          <a class="btn btn-ikincil" href="#ogretmen">Öğretmenler için</a>
+        </div>
+      </div>
+    </div>
+    <div class="sayilar" aria-label="Simülasyon sayıları">
+      <div class="sayi-satir"><span id="etiket-acik">Hazır</span><strong id="sayi-acik" style="color:#14532D">0</strong></div>
+      <div class="sayi-satir"><span>Hazırlanıyor</span><strong id="sayi-hazirlaniyor" style="color:#7A4A00">0</strong></div>
+      <div class="sayi-satir"><span>Planlanan</span><strong id="sayi-planlanan" style="color:#3D4650">0</strong></div>
+      <p>Her simülasyon aynı akışı izler: Giriş → Tahmin → Deney → Sonuç → Kısa test</p>
+    </div>
+  </section>
+
+  <section id="liste" class="kap" style="padding-bottom:48px">
+    <div class="filtreler">
+      <label for="ara">Simülasyon ara</label>
+      <div class="arama">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55605A" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="ara" type="search" placeholder="örn. osmoz, kalp, tayin anahtarı" autocomplete="off">
+      </div>
+      <div class="filtre-satir" role="group" aria-label="Sınıf"><span>Sınıf</span><div id="f-sinif" style="display:contents"></div></div>
+      <div class="filtre-satir" role="group" aria-label="Tema"><span>Tema</span><div id="f-tema" style="display:contents"></div></div>
+      <div class="filtre-satir" role="group" aria-label="Durum"><span>Durum</span><div id="f-durum" style="display:contents"></div></div>
+    </div>
+
+    <div class="sonuc-satir">
+      <p><strong id="sonuc-sayi" style="color:var(--metin)">0</strong> simülasyon gösteriliyor</p>
+      <button class="temizle" type="button" id="temizle">Filtreleri temizle</button>
+    </div>
+
+    <div id="bos" class="bos" hidden>Bu filtrelere uyan simülasyon yok. Bir konu önermek ister misin? <a href="#ogretmen">Öğretmen köşesi</a></div>
+    <div id="sutunlar" class="sutunlar"></div>
+  </section>
+
+  <section id="seriler" class="kap" style="padding-top:24px;padding-bottom:48px">
+    <h2>Seriler</h2>
+    <p class="bolum-alt">Birbirini tamamlayan simülasyonlar, aynı yapıda.</p>
+    <div class="izgara">
+      <div class="kutu">
+        <h3>Bilim Tarihinden Klasik Deneyler</h3>
+        <p>Araştırmacının yerine geç, düzeneği kur, sonucu sen yorumla.</p>
+        <p style="color:var(--metin)">Koleoptil ✓ · Pasteur · Engelmann · Redi · Mendel · Meselson-Stahl</p>
+        <div class="ilerleme"><div style="width:17%"></div></div>
+        <span style="font-size:13px;color:var(--metin-3)">1 / 6 hazır</span>
+      </div>
+      <div class="kutu">
+        <h3>Tayin Anahtarları</h3>
+        <p>Sorularla ilerle, canlıyı adım adım tanımla.</p>
+        <p style="color:var(--metin)">Arthropoda ✓ · Omurgalılar · Bitki grupları · Yapraklar</p>
+        <div class="ilerleme"><div style="width:25%"></div></div>
+        <span style="font-size:13px;color:var(--metin-3)">1 / 4 hazır</span>
+      </div>
+      <div class="kutu">
+        <h3>Duyu Organları</h3>
+        <p>Uyarının algıya dönüşmesini her organda izle.</p>
+        <p style="color:var(--metin)">Göz ✓ · Kulak ✓ · Deri · Dil ve burun</p>
+        <div class="ilerleme"><div style="width:50%"></div></div>
+        <span style="font-size:13px;color:var(--metin-3)">2 / 4 hazır</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ogretmen" class="ogretmen">
+    <div class="kap" style="padding-top:56px;padding-bottom:56px">
+      <h2>Öğretmen köşesi</h2>
+      <p class="bolum-alt">Simülasyonları derste kullanmak, yenisini önermek ya da bir sorunu bildirmek için.</p>
+      <div class="izgara">
+        <div class="kutu">
+          <h3>Sınıfında kullan</h3>
+          <p>Her simülasyonda kazanım, süre ve kavram yanılgılarını içeren öğretmen notu, yazdırılabilir çalışma kâğıdı ve öğrenciler için QR kod.</p>
+          <a href="#" style="font-weight:600">Örnek öğretmen notunu gör →</a>
+        </div>
+        <div class="kutu">
+          <h3>Simülasyon öner</h3>
+          <p>Hangi konuda simülasyon görmek istersin? Önerin listeye "Planlanan" olarak eklenir.</p>
+          <a href="#" id="link-oneri" style="font-weight:600">Öneri gönder →</a>
+        </div>
+        <div class="kutu">
+          <h3>Hata bildir</h3>
+          <p>Bir simülasyon çalışmıyor ya da bilimsel bir hata mı var? Hangi simülasyon ve hangi adım olduğunu yazman yeterli.</p>
+          <a href="#" id="link-hata" style="font-weight:600">Bildir →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="kap alt">
+  <span>Mustafa Berkan Yardımcı · Mezitli 100. Yıl Anadolu Lisesi</span>
+  <span><a href="https://github.com/berkanyardimciby-create/biyoloji-simulasyonlari">Kaynak kod GitHub'da</a> · Lisans: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.tr" rel="license">CC BY-NC-SA 4.0</a></span>
+</footer>
+
+<script src="simulasyonlar.js"></script>
+<script>
+(function () {
+  // ---- Ayarlar ----
+  var SINIFLAR = {
+    "9":  { ad: "9. sınıf",  acik: "var(--s9-acik)",  yazi: "var(--s9-yazi)",  dolu: "var(--s9)" },
+    "10": { ad: "10. sınıf", acik: "var(--s10-acik)", yazi: "var(--s10-yazi)", dolu: "var(--s10)" },
+    "11": { ad: "11. sınıf", acik: "var(--s11-acik)", yazi: "var(--s11-yazi)", dolu: "var(--s11)" },
+    "12": { ad: "12. sınıf", acik: "var(--s12-acik)", yazi: "var(--s12-yazi)", dolu: "var(--s12)" },
+    "ek": { ad: "Program dışı · Meraklısına", kisa: "Program dışı", acik: "var(--sek-acik)", yazi: "var(--sek-yazi)", dolu: "var(--sek)" }
+  };
+  // Temanın şerit rengi kendi sınıfının renk ailesinden
+  var TEMALAR = {
+    yasam:        { ad: "Yaşam",        zemin: "#E3F0FB", yazi: "#123F66" },
+    organizasyon: { ad: "Organizasyon", zemin: "#CFE3F7", yazi: "#123F66" },
+    enerji:       { ad: "Enerji",       zemin: "#E6F4E6", yazi: "#1B5326" },
+    ekoloji:      { ad: "Ekoloji",      zemin: "#D2EBD3", yazi: "#1B5326" },
+    tepki:        { ad: "Tepki",        zemin: "#F3E8FB", yazi: "#4E2368" },
+    homeostazi:   { ad: "Homeostazi",   zemin: "#E6D5F5", yazi: "#4E2368" },
+    ureme:        { ad: "Üreme",        zemin: "#FDE8F0", yazi: "#7A1A43" },
+    gen:          { ad: "Gen",          zemin: "#F8D5E3", yazi: "#7A1A43" },
+    ek:           { ad: "Meraklısına",  zemin: "#ECEEF0", yazi: "#3D4650" }
+  };
+  var DURUMLAR = {
+    yayinda:      { ad: "Yayında",      zemin: "#DDF3E4", yazi: "#14532D", acik: true },
+    hazir:        { ad: "Hazır",        zemin: "#DDF3E4", yazi: "#14532D", acik: true },
+    hazirlaniyor: { ad: "Hazırlanıyor", zemin: "#FDF0D5", yazi: "#7A4A00", acik: false },
+    planlanan:    { ad: "Planlanan",    zemin: "#ECEEF0", yazi: "#3D4650", acik: false }
+  };
+  // Geri bildirim: Google Form (yanıtlar formun "Yanıtlar" sekmesinde ve bağlı e-tabloda)
+  var GERI_BILDIRIM_ADRESI = "https://forms.gle/YY1DXHaL1a7kteJq7";
+
+  var veri = (typeof SIMULASYONLAR !== "undefined" ? SIMULASYONLAR : []);
+  var durum = { q: "", sinif: "all", tema: "all", durum: "all" };
+
+  function sinifAnahtari(s) { return s == null ? "ek" : String(s); }
+  function el(etiket, sinif, metin) {
+    var e = document.createElement(etiket);
+    if (sinif) e.className = sinif;
+    if (metin != null) e.textContent = metin;
+    return e;
+  }
+
+  // ---- Sayılar ----
+  var acikSayi = veri.filter(function (d) { return DURUMLAR[d.durum] && DURUMLAR[d.durum].acik; }).length;
+  var yayindaVar = veri.some(function (d) { return d.durum === "yayinda"; });
+  document.getElementById("etiket-acik").textContent = yayindaVar ? "Yayında" : "Hazır";
+  document.getElementById("sayi-acik").textContent = acikSayi;
+  document.getElementById("sayi-hazirlaniyor").textContent = veri.filter(function (d) { return d.durum === "hazirlaniyor"; }).length;
+  document.getElementById("sayi-planlanan").textContent = veri.filter(function (d) { return d.durum === "planlanan"; }).length;
+
+  if (GERI_BILDIRIM_ADRESI) {
+    ["link-oneri", "link-hata"].forEach(function (id) {
+      var a = document.getElementById(id);
+      a.href = GERI_BILDIRIM_ADRESI;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
+
+  // ---- Filtre çipleri ----
+  function cipler(kapId, anahtar, secenekler) {
+    var kap = document.getElementById(kapId);
+    kap.innerHTML = "";
+    secenekler.forEach(function (s) {
+      var b = el("button", "cip", s.ad);
+      b.type = "button";
+      var secili = durum[anahtar] === s.deger;
+      b.setAttribute("aria-pressed", secili ? "true" : "false");
+      if (secili) {
+        b.style.background = s.dolu || "var(--vurgu)";
+        b.style.borderColor = s.dolu || "var(--vurgu)";
+        b.style.color = "#fff";
+      } else if (s.acik) {
+        b.style.background = s.acik;
+        b.style.borderColor = s.acik;
+        b.style.color = s.yazi;
+      }
+      b.addEventListener("click", function () { durum[anahtar] = s.deger; ciz(); });
+      kap.appendChild(b);
+    });
+  }
+
+  function kart(d) {
+    var t = TEMALAR[d.tema] || TEMALAR.ek;
+    var du = DURUMLAR[d.durum] || DURUMLAR.planlanan;
+    var k = el("article", "kart");
+    var serit = el("div", "kart-tema", t.ad);
+    serit.style.background = t.zemin; serit.style.color = t.yazi;
+    k.appendChild(serit);
+    var g = el("div", "kart-govde");
+    g.appendChild(el("h4", null, d.baslik));
+    g.appendChild(el("p", null, d.aciklama));
+    var et = el("div", "etiketler");
+    et.appendChild(el("span", "etiket", d.tur));
+    var de = el("span", "etiket", du.ad);
+    de.style.background = du.zemin; de.style.color = du.yazi;
+    et.appendChild(de);
+    g.appendChild(et);
+    k.appendChild(g);
+    var alt = el("div", "kart-alt");
+    if (du.acik) {
+      var a = el("a", "btn btn-ana", "Simülasyonu aç");
+      a.href = "simulasyonlar/" + d.id + "/";
+      alt.appendChild(a);
+    } else {
+      alt.appendChild(el("span", "yakinda", "Yakında"));
+    }
+    k.appendChild(alt);
+    return k;
+  }
+
+  function ciz() {
+    // çipler
+    cipler("f-sinif", "sinif", [{ deger: "all", ad: "Tümü" }].concat(["9", "10", "11", "12", "ek"].map(function (s) {
+      var c = SINIFLAR[s];
+      return { deger: s, ad: c.kisa || c.ad, acik: c.acik, yazi: c.yazi, dolu: c.dolu };
+    })));
+    cipler("f-tema", "tema", [{ deger: "all", ad: "Tümü" }].concat(Object.keys(TEMALAR).map(function (k) {
+      return { deger: k, ad: TEMALAR[k].ad };
+    })));
+    var durumSecenek = [{ deger: "all", ad: "Tümü" }];
+    Object.keys(DURUMLAR).forEach(function (k) {
+      if (veri.some(function (d) { return d.durum === k; })) durumSecenek.push({ deger: k, ad: DURUMLAR[k].ad });
+    });
+    cipler("f-durum", "durum", durumSecenek);
+
+    // filtreleme
+    var q = durum.q.trim().toLocaleLowerCase("tr");
+    var liste = veri.filter(function (d) {
+      return (durum.sinif === "all" || sinifAnahtari(d.sinif) === durum.sinif) &&
+             (durum.tema === "all" || d.tema === durum.tema) &&
+             (durum.durum === "all" || d.durum === durum.durum) &&
+             (!q || (d.baslik + " " + d.aciklama).toLocaleLowerCase("tr").indexOf(q) !== -1);
+    });
+    var sira = { yayinda: 0, hazir: 0, hazirlaniyor: 1, planlanan: 2 };
+    liste.sort(function (a, b) { return (sira[a.durum] || 0) - (sira[b.durum] || 0); });
+
+    document.getElementById("sonuc-sayi").textContent = liste.length;
+    document.getElementById("bos").hidden = liste.length !== 0;
+
+    // sütunlar: 9 → 12, en altta program dışı
+    var kap = document.getElementById("sutunlar");
+    kap.innerHTML = "";
+    ["9", "10", "11", "12", "ek"].forEach(function (s) {
+      var its = liste.filter(function (d) { return sinifAnahtari(d.sinif) === s; });
+      if (!its.length) return;
+      var c = SINIFLAR[s];
+      var sutun = el("div", "sutun" + (s === "ek" ? " genis" : ""));
+      var bas = el("div", "sutun-baslik");
+      bas.style.background = c.dolu;
+      bas.appendChild(el("h3", null, c.ad));
+      bas.appendChild(el("span", null, its.length + " simülasyon"));
+      sutun.appendChild(bas);
+      var kartlar = el("div", "kartlar");
+      its.forEach(function (d) { kartlar.appendChild(kart(d)); });
+      sutun.appendChild(kartlar);
+      kap.appendChild(sutun);
+    });
+  }
+
+  document.getElementById("ara").addEventListener("input", function (e) { durum.q = e.target.value; ciz(); });
+  document.getElementById("temizle").addEventListener("click", function () {
+    durum = { q: "", sinif: "all", tema: "all", durum: "all" };
+    document.getElementById("ara").value = "";
+    ciz();
+  });
+
+  ciz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Kaynaklar ve Lisanslar
+
+Dışarıdan alınan her görsel, ses, veri ya da kütüphane buraya yazılır:
+simülasyon | dosya | kaynak | yazar | lisans | durum.
+
+## kulak
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `kulak-anatomi.svg` | Özgün çizim, SVG kodu ile üretildi (`_uretim/kulak_svg_uret.py`). Dış görsel kullanılmadı. | Proje yazarı | Depo lisansı | ✅ |
+| (eski) gömülü `kulak.jpg` | Bilinmiyor, ticari stok görsel olabilir | ? | ? | ❌ Yayınlanmayacak, yerine `kulak-anatomi.svg` geçti |
+
+## goz
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| Ekstraoküler kaslar görseli (Kürtüncü e-kitabından uyarlanmış) ve sağdaki YZ görünümleri | — | — | — | ✅ Kaldırıldı: "Gözün Dış Yapısı" sekmesi `goz.html` sürümünde yok (2026-11-30). Orijinal dosyada duruyor, yayınlanmayacak |
+| Makro göz videosu (`Göz_Kırpma_Videosu_Oluşturuldu.mp4`) | Yapay zekâ ile üretildi. Başlangıç görseli tek bir göz görselinin Canva'da aynalanmasıyla hazırlandı; bu tek göz görselinin de yapay zekâ üretimi olduğu değerlendiriliyor (görsel inceleme, kesin değil) | — | — | 🟡 Düşük risk. Sayfada "yapay zekâ destekli" notu var; korunmalı |
+
+## arthropoda-anahtari
+54 fotoğraf Wikimedia Commons'tan (CC BY / CC BY-SA / kamu malı). Fotoğrafçı adı ve lisans her fotoğrafta ekranda gösteriliyor. ✅
+
+## siniflandirma
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `tailwind-3.4.17.js` | https://cdn.tailwindcss.com/3.4.17 (okul ağında CDN engellenebildiği için depoya kondu) | Tailwind Labs | MIT | ✅ |
+| Wikipedia'dan anlık yüklenen canlı görselleri | en.wikipedia.org API (pageimages; yalnız özgür lisanslı görseller döner) | Her görselin kendi yazarı | Wikimedia Commons'taki kendi lisansı | 🟡 Görsel altına kaynak bağlantısı eklenmesi önerilir |
+
+## Ortak
+| dosya | kaynak | lisans |
+|---|---|---|
+| `LICENSE` | Creative Commons resmî metni: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt | CC BY-NC-SA 4.0 |

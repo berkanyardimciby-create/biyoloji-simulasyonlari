@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotosentez Simülatörü</title>
+    <link rel="stylesheet" href="css/style.css?v=73">
+<style id="ortak-bar-uyumu">
+/* "← Tüm simülasyonlar" barı için yerleşim uyumu (ortak.js ekler) */
+html.ortak-bar .app { height: calc(100vh - var(--ortak-bar-h)); height: calc(100dvh - var(--ortak-bar-h)); }
+</style>
+</head>
+<body>
+  <div class="app">
+    <nav class="breadcrumb" aria-label="Konum">
+        <ol>
+            <li><button class="crumb" type="button" data-scene="plant">Bitki</button></li>
+            <li><button class="crumb" type="button" data-scene="leaf">Yaprak</button></li>
+            <li><button class="crumb" type="button" data-scene="chloroplast">Kloroplast</button></li>
+            <li><button class="crumb" type="button" data-scene="light">Işık tepkimeleri</button></li>
+            <li><button class="crumb" type="button" data-scene="calvin">Calvin döngüsü</button></li>
+            <li><button class="crumb" type="button" data-scene="products">Ürünler</button></li>
+        </ol>
+        <div class="rate-gauge" aria-live="polite">
+            <span class="rate-gauge-label">Fotosentez hızı</span>
+            <span class="rate-bar" aria-hidden="true"><span id="rate-fill" class="rate-fill"></span></span>
+            <span id="rate-limit" class="rate-limit">Sınırlayan: IŞIK</span>
+        </div>
+        <button class="crumb crumb-graphs" type="button" data-scene="graphs">📈 Sınırlayıcı etkenler</button>
+        <!-- Müfredat dışı ayrıntı: yalnızca isteyene -->
+        <button class="crumb crumb-extra" type="button" data-scene="membrane"
+                title="Müfredat dışı ayrıntı: fotosistem I-II, ETS, ATP sentaz">Ek: Tilakoit zarı</button>
+    </nav>
+
+    <main class="stage">
+        <!-- Hız belirgin düşünce sebebini söyleyen uyarı (birkaç saniye görünür) -->
+        <div id="rate-alert" class="rate-alert" role="status" hidden>
+            <button class="rate-alert-close" type="button" aria-label="Uyarıyı kapat">✕</button>
+            <strong class="rate-alert-title">⬇ Fotosentez hızı düştü</strong>
+            <span class="rate-alert-reason"></span>
+            <span class="rate-alert-limit"></span>
+        </div>
+        <!-- Kitaptan uyarlanan şema düzenleri için kaynak notu (sahneye göre değişir) -->
+        <p id="scene-credit" class="scene-credit" hidden></p>
+        <svg id="scene" class="scene-svg" viewBox="0 -110 1000 810" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-labelledby="scene-title scene-desc">
+            <title id="scene-title">Bitki, kök ve toprak</title>
+            <desc id="scene-desc">Topraktaki su damlacıkları kökten girer, gövdedeki ksilem
+                boyunca yukarı çıkar ve yapraklara ulaşır.</desc>
+
+            <defs>
+                <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="460">
+                    <stop id="sky-top" offset="0" stop-color="#7fc4ef"/>
+                    <stop id="sky-mid" offset="0.75" stop-color="#c9e9fa"/>
+                    <stop id="sky-bottom" offset="1" stop-color="#eef8fd"/>
+                </linearGradient>
+                <radialGradient id="sun-glow">
+                    <stop offset="0" stop-color="#fff3b0" stop-opacity="0.95"/>
+                    <stop offset="0.45" stop-color="#ffe27a" stop-opacity="0.35"/>
+                    <stop offset="1" stop-color="#ffe27a" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="soil" gradientUnits="userSpaceOnUse" x1="0" y1="448" x2="0" y2="700">
+                    <stop id="soil-top" offset="0" stop-color="#8a5d3a"/>
+                    <stop id="soil-mid" offset="0.4" stop-color="#6b4429"/>
+                    <stop id="soil-bottom" offset="1" stop-color="#4a2e1a"/>
+                </linearGradient>
+                <linearGradient id="leaf-gradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop id="leaf-top" offset="0" stop-color="#7cc957"/>
+                    <stop id="leaf-bottom" offset="1" stop-color="#3f9136"/>
+                </linearGradient>
+                <radialGradient id="co2-haze-gradient">
+                    <stop offset="0" stop-color="#8d9399" stop-opacity="0.6"/>
+                    <stop offset="0.6" stop-color="#9aa0a6" stop-opacity="0.3"/>
+                    <stop offset="1" stop-color="#9aa0a6" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="drop-gradient" cx="0.35" cy="0.35" r="0.75">
+                    <stop offset="0" stop-color="#e3f6ff"/>
+                    <stop offset="0.45" stop-color="#4fb3f6"/>
+                    <stop offset="1" stop-color="#1565c0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Gökyüzü (görünüm alanının dışına taşar; geniş ekranda boşluk kalmaz) -->
+            <rect x="-2000" y="-2000" width="5000" height="2460" fill="url(#sky)"/>
+
+            <!-- Gece gökyüzü: yıldızlar ve ay -->
+            <g id="stars"></g>
+            <g id="moon" class="sky-body" role="slider" tabindex="0"
+               aria-label="Ay. Gece saatini değiştirmek için yay üzerinde sürükleyin"
+               aria-valuemin="0" aria-valuemax="24">
+                <circle class="drag-halo" r="56"/>
+                <path class="moon-body" d="M8,-30 A30,30 0 1,0 8,30 A18,30 0 0,1 8,-30 Z"/>
+            </g>
+
+            <!-- Güneş: doğudan (sol) batıya (sağ) yay üzerinde sürüklenir -->
+            <path id="sun-arc" class="sun-arc"/>
+            <g id="sun" class="sky-body" role="slider" tabindex="0"
+               aria-label="Güneş. Gün saatini değiştirmek için yay üzerinde sürükleyin"
+               aria-valuemin="6" aria-valuemax="18">
+                <circle class="sun-glow" r="105" fill="url(#sun-glow)"/>
+                <circle class="drag-halo" r="62"/>
+                <g id="sun-rays"></g>
+                <circle id="sun-core" r="44" fill="#ffd54a" stroke="#f4a62a" stroke-width="4"/>
+            </g>
+
+            <g id="clouds">
+                <g class="cloud" data-speed="7" data-x="720" data-y="95">
+                    <ellipse cx="0" cy="12" rx="72" ry="24"/>
+                    <circle cx="-32" cy="0" r="26"/>
+                    <circle cx="6" cy="-12" r="34"/>
+                    <circle cx="42" cy="2" r="24"/>
+                </g>
+                <g class="cloud" data-speed="4" data-x="420" data-y="55" data-scale="0.65">
+                    <ellipse cx="0" cy="12" rx="72" ry="24"/>
+                    <circle cx="-32" cy="0" r="26"/>
+                    <circle cx="6" cy="-12" r="34"/>
+                    <circle cx="42" cy="2" r="24"/>
+                </g>
+                <g class="cloud" data-speed="5" data-x="910" data-y="180" data-scale="0.55">
+                    <ellipse cx="0" cy="12" rx="72" ry="24"/>
+                    <circle cx="-32" cy="0" r="26"/>
+                    <circle cx="6" cy="-12" r="34"/>
+                    <circle cx="42" cy="2" r="24"/>
+                </g>
+            </g>
+
+            <!-- Yağmur bulutu: tıklanınca bitkinin üstüne gelip yağdırır -->
+            <g id="rain-cloud" role="button" tabindex="0" aria-label="Yağmur bulutu. Yağmur yağdırmak için dokunun">
+                <ellipse cx="0" cy="14" rx="96" ry="30"/>
+                <circle cx="-44" cy="0" r="34"/>
+                <circle cx="6" cy="-18" r="44"/>
+                <circle cx="54" cy="2" r="32"/>
+                <text class="rain-cloud-label" y="62">yağmur</text>
+            </g>
+
+            <!-- Uzak tepeler -->
+            <path d="M-2000,440 L0,422 C140,396 260,404 380,420 C520,438 640,400 780,408 C880,414 950,404 1000,400 L3000,420 L3000,452 L-2000,452 Z"
+                  fill="#cfe6b8"/>
+            <path d="M-2000,446 L0,436 C150,404 300,414 430,428 C560,442 700,402 1000,422 L3000,434 L3000,452 L-2000,452 Z"
+                  fill="#a9d08e"/>
+
+            <!-- Toprak (kesit görünümü) -->
+            <rect x="-2000" y="448" width="5000" height="2500" fill="url(#soil)"/>
+            <g id="soil-texture"></g>
+            <g id="soil-cracks"></g>
+            <path class="grass-band"
+                  d="M-2000,448 L0,448 C120,440 240,455 360,448 C480,441 620,454 760,447 C860,442 940,450 1000,446 L3000,446"/>
+            <g id="grass"></g>
+
+            <!-- İnek (sürüklenebilir) ve solunumla verdiği CO₂ bulutu -->
+            <ellipse id="co2-haze" fill="url(#co2-haze-gradient)" rx="80" ry="45"/>
+            <g id="cow" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100"
+               aria-label="İnek. Bitkiye yaklaştırmak ya da uzaklaştırmak için yatay sürükleyin"></g>
+
+            <g id="root-layer"></g>
+            <g id="soil-water-layer"></g>
+            <g id="leaf-layer"></g>
+            <!-- Işık huzmeleri yaprakların önünde: ışığın yaprağa çarptığı görünsün -->
+            <g id="light-beams"></g>
+            <g id="stem-layer"></g>
+            <g id="droplet-layer"></g>
+            <g id="rain" aria-hidden="true"></g>
+
+            <!-- Gece karartması: yalnızca toprağın üstünü kaplar -->
+            <rect id="night-shade" x="-2000" y="-2000" width="5000" height="2450" opacity="0"/>
+
+            <!-- CO₂ molekülleri gece karartmasının üstünde: karanlıkta da seçilsin -->
+            <g id="co2-layer" aria-hidden="true"></g>
+            <text id="night-respiration-note" class="label night-note" x="30" y="-82" opacity="0">Gece: fotosentez yok, yapraklar solunumla CO₂ verir</text>
+
+            <!-- Stoma büyüteci: yaprağın suyu azalınca stoma kapanır -->
+            <g id="stoma-lens" aria-hidden="true">
+                <line id="stoma-leader" class="lens-leader"/>
+                <g id="stoma-lens-body" transform="translate(872 262)">
+                    <circle class="lens-ring" r="46"/>
+                    <ellipse id="stoma-pore" class="stoma-pore" rx="8" ry="20"/>
+                    <ellipse id="guard-left" class="guard-cell" cx="-19" rx="12" ry="25"/>
+                    <ellipse id="guard-right" class="guard-cell" cx="19" rx="12" ry="25"/>
+                    <text id="stoma-text" class="lens-label" y="72">Stoma açık</text>
+                </g>
+            </g>
+
+            <g id="label-layer" aria-hidden="true">
+                <text class="label" x="530" y="425">Gövde</text>
+                <text class="label" x="610" y="335">Yaprak</text>
+                <text class="label hint" x="610" y="358">içini görmek için dokun 🔍</text>
+                <text class="label soil" x="612" y="606">Kök</text>
+                <text class="label soil" x="36" y="596">Topraktaki su (H₂O)</text>
+                <text class="label soil" x="36" y="682">Toprak</text>
+            </g>
+
+            <g id="mineral-label" class="info-trigger" role="button" tabindex="0"
+               aria-expanded="false" aria-controls="mineral-info">
+                <text id="mineral-note" class="label soil note" x="752" y="612" opacity="0">birikiyor · köke giremiyor</text>
+                <text class="label soil" x="752" y="640">Mineraller (Mg, N) ⓘ</text>
+            </g>
+            <g id="mineral-info" class="info-card" hidden>
+                <rect x="604" y="478" width="388" height="94" rx="12"/>
+                <text class="info-card-text" x="624" y="514">Mg → klorofil molekülünün merkezinde</text>
+                <text class="info-card-text" x="624" y="550">N → amino asit (protein) yapımında</text>
+                <text class="info-card-close" x="970" y="500">✕</text>
+            </g>
+        </svg>
+
+        <!-- Sahne 2: yaprak enine kesiti (scene-leaf.js çizer) -->
+        <svg id="scene-leaf" class="scene-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Yaprak enine kesiti: stomalardan CO₂ girer, O₂ ve su buharı çıkar" hidden></svg>
+
+        <!-- Sahne 3: kloroplast — ışığın kullanıldığı ve kullanılmadığı tepkimeler (Görsel 1.7) -->
+        <svg id="scene-chloroplast" class="scene-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Kloroplast: granumda ışığın kullanıldığı tepkimeler, stromada Calvin döngüsü" hidden></svg>
+
+        <!-- Sahne 3b: ışığın kullanıldığı tepkimelerin ayrıntısı (Görsel 1.8) -->
+        <svg id="scene-light" class="scene-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Işığın kullanıldığı tepkimeler: suyun fotolizi, ETS, ATP ve NADPH oluşumu" hidden></svg>
+
+        <!-- Sahne 4: Calvin döngüsü (Görsel 1.9) -->
+        <svg id="scene-calvin" class="scene-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Calvin döngüsü: CO₂ girer, ATP ve NADPH harcanır, 3 CO₂'den 1 PGAL oluşur" hidden></svg>
+
+        <!-- Sahne 5: PGAL'den organik moleküller -->
+        <svg id="scene-products" class="scene-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="PGAL'den glikoz, nişasta, sükroz, selüloz, yağ ve protein yapımı" hidden></svg>
+
+        <!-- Sınırlayıcı etkenler: ışık, CO₂, sıcaklık, su grafikleri -->
+        <svg id="scene-graphs" class="scene-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Işık, CO₂, sıcaklık ve suyun fotosentez hızına etkisini gösteren grafikler" hidden></svg>
+
+        <!-- Ek (müfredat dışı): tilakoit zarı ayrıntısı -->
+        <svg id="scene-membrane" class="scene-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="Ek: tilakoit zarında fotosistem I-II, elektron taşıma sistemi ve ATP sentaz" hidden></svg>
+    </main>
+
+    <footer class="control-strip">
+        <!-- Işık rengi düğmeleri ve hız göstergesi sonraki aşamalarda bu gruba eklenecek -->
+        <div class="strip-group" id="strip-environment">
+            <button id="btn-rain" class="strip-button" type="button">🌧 Yağmur yağdır</button>
+            <button id="btn-cow" class="strip-button" type="button" title="İnek solunumla CO₂ verir; yaklaşınca bitkinin çevresindeki CO₂ artar">🐄 İneği yaklaştır (CO₂ artır)</button>
+            <div class="light-picker" role="group" aria-label="Işık rengi filtresi">
+                <span class="light-picker-label">Işık rengi</span>
+                <button class="light-option" type="button" data-light="white"><span class="swatch white"></span>Beyaz</button>
+                <button class="light-option" type="button" data-light="red"><span class="swatch red"></span>Kırmızı</button>
+                <button class="light-option" type="button" data-light="green"><span class="swatch green"></span>Yeşil</button>
+                <button class="light-option" type="button" data-light="blue-violet"><span class="swatch blue-violet"></span>Mavi-mor</button>
+            </div>
+            <button id="btn-atom-view" class="strip-button" type="button" hidden>⚛ Atom görünümü</button>
+            <label class="strip-field" for="sun-hour">
+                <span>☀ Saat</span>
+                <input id="sun-hour" type="range" min="0" max="24" step="0.25" value="12">
+                <output id="sun-hour-value" for="sun-hour">12:00</output>
+                <output id="temperature-value" class="temperature-value">27 °C</output>
+            </label>
+            <div class="climate-picker" role="group" aria-label="Hava (günün en yüksek sıcaklığı)">
+                <span class="light-picker-label">🌡 Hava</span>
+                <button class="climate-option" type="button" data-climate="cool">Serin</button>
+                <button class="climate-option" type="button" data-climate="mild">Ilık</button>
+                <button class="climate-option" type="button" data-climate="hot">Sıcak</button>
+                <button class="climate-option" type="button" data-climate="veryhot">Çok sıcak</button>
+            </div>
+        </div>
+        <div class="strip-group">
+            <button id="btn-pause" class="strip-button" type="button">⏸ Duraklat</button>
+            <button id="btn-speed" class="strip-button" type="button">⏩ Hızlandır</button>
+            <button id="btn-reset" class="strip-button" type="button">⟲ Sıfırla</button>
+            <button id="btn-about" class="strip-button" type="button" aria-haspopup="dialog">ⓘ Hakkında</button>
+        </div>
+    </footer>
+  </div>
+
+    <!-- Hakkında: hazırlayan, okul, kaynaklar -->
+    <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+        <button class="about-close" type="button" aria-label="Kapat">✕</button>
+        <h2 id="about-title">🌿 Fotosentez Simülatörü</h2>
+        <p class="about-author">
+            <strong>M.Berkan YARDIMCI</strong> (Biyoloji Öğretmeni)<br>
+            MEZİTLİ 100.YIL ANADOLU LİSESİ
+        </p>
+        <p>Fotosentezin yalnızca sonucunu değil, <strong>nasıl gerçekleştiğini</strong> gösterir:
+            su ve mineraller kökten yaprağa nasıl çıkar, CO₂ stomadan nasıl girer, kloroplastta
+            ışık tepkimeleri ve Calvin döngüsü nasıl işler, PGAL'den hangi organik maddeler yapılır.</p>
+        <h3>Nasıl kullanılır?</h3>
+        <ul>
+            <li>Yaprağa, kloroplasta, döngülere dokunarak <strong>içeri yakınlaş</strong>; üstteki konum çubuğuyla geri dön.</li>
+            <li>Güneşi sürükle, yağmur yağdır, ineği yaklaştır, ışık rengini ve havayı değiştir: hızın nasıl değiştiğini izle.</li>
+            <li>📈 <strong>Sınırlayıcı etkenler</strong> sahnesinde aynı değişiklikleri grafiklerde gör.</li>
+        </ul>
+        <h3>Kaynaklar</h3>
+        <ul class="about-sources">
+            <li>Kloroplast, ışığın kullanıldığı tepkimeler ve Calvin döngüsü sahnelerinin şema düzeni:
+                MEB Biyoloji ders kitabı, Görsel 1.7, 1.8 ve 1.9'dan uyarlanmıştır.</li>
+            <li>Ürünler sahnesindeki karbon iskeleti gösterimi: biyolojidersim.com'daki Kalvin devri
+                şemasından esinlenilmiştir.</li>
+            <li>Tüm çizimler ve canlandırmalar kodla (SVG) özgün olarak hazırlanmıştır; hazır görsel
+                kullanılmamıştır.</li>
+        </ul>
+        <p class="about-note">Eğitim amaçlıdır, ticari değildir. © 2026 M.Berkan YARDIMCI</p>
+        <!-- Sürüm: ?v= sayısıyla birlikte artırılır (hangi sürümün açık olduğu anlaşılsın) -->
+        <p class="about-note">Sürüm 73 · 12.10.2026 (O₂ çıkışı belirgin)</p>
+    </dialog>
+
+    <script src="js/state.js?v=73"></script>
+    <script src="js/model.js?v=73"></script>
+    <script src="js/scene-outdoor.js?v=73"></script>
+    <script src="js/scene-leaf.js?v=73"></script>
+    <script src="js/molecules.js?v=73"></script>
+    <script src="js/scene-chloroplast.js?v=73"></script>
+    <script src="js/scene-light.js?v=73"></script>
+    <script src="js/scene-calvin.js?v=73"></script>
+    <script src="js/scene-products.js?v=73"></script>
+    <script src="js/scene-membrane.js?v=73"></script>
+    <script src="js/scene-graphs.js?v=73"></script>
+    <script src="js/ui.js?v=73"></script>
+    <script src="js/main.js?v=73"></script>
+</body>
+</html>

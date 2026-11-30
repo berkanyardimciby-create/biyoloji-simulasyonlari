@@ -1,0 +1,51 @@
+// SİMÜLASYON LİSTESİ
+// Ana sayfa bu listeyi okur. Yeni simülasyon eklemek için listeye bir kayıt eklemen yeterli.
+//
+// Alanlar:
+//   id       : klasör adıyla aynı (küçük harf, Türkçe karakter yok, tire ile)
+//   baslik   : kartta görünen ad
+//   aciklama : kartta görünen 1 cümlelik açıklama
+//   sinif    : 9 | 10 | 11 | 12 | null (null = program dışı, "Meraklısına")
+//   tema     : "yasam" | "organizasyon" | "enerji" | "ekoloji" | "tepki" | "homeostazi" | "ureme" | "gen" | "ek"
+//   tur      : "Süreç" | "Deney" | "Klasik deney" | "Model" | "Karşılaştırma" | "Sınıflandırma" | "Tayin anahtarı"
+//   durum    : "yayinda" | "hazir" | "hazirlaniyor" | "planlanan"
+//              (yayinda/hazir olanlarda "Simülasyonu aç" butonu çıkar, diğerlerinde "Yakında")
+
+const SIMULASYONLAR = [
+  // ---- Hazır ----
+  { id: "protein-sentezi", baslik: "Protein Sentezi", aciklama: "DNA'dan mRNA'ya, oradan proteine. Tek bir bazı değiştir, mutasyonun etkisini gör.", sinif: 12, tema: "gen", tur: "Süreç", durum: "yayinda" },
+  { id: "fotosentez", baslik: "Fotosentez", aciklama: "Bitkiden kloroplasta yakınlaş; ışık tepkimelerini, Calvin döngüsünü ve sınırlayıcı etkenleri (ışık, CO₂, sıcaklık) keşfet.", sinif: 10, tema: "enerji", tur: "Deney", durum: "yayinda" },
+  { id: "goz", baslik: "Göz ve Görme", aciklama: "Işığın gözde kırılması ve görüntünün oluşumu.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
+  { id: "kulak", baslik: "Kulak ve İşitme", aciklama: "Ses dalgasının kulakta sinir uyarısına dönüşmesi.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
+  { id: "koleoptil", baslik: "Koleoptil Yönelme Deneyi", aciklama: "Işığın yönünü değiştir, oksinin bitkiyi nasıl büktüğünü izle.", sinif: 11, tema: "tepki", tur: "Klasik deney", durum: "yayinda" },
+  { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "Canlıları ortak özelliklerine göre doğru gruplara yerleştir.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "yayinda" },
+  { id: "arthropoda-anahtari", baslik: "Arthropoda Tayin Anahtarı", aciklama: "Eklem bacaklıları sorularla adım adım tanımla.", sinif: 9, tema: "organizasyon", tur: "Tayin anahtarı", durum: "yayinda" },
+
+  // ---- Hazırlanıyor ----
+  { id: "menstrual-dongu", baslik: "Menstrual Döngü", aciklama: "Hormon düzeylerini, yumurtalık ve rahimdeki değişimleri eşzamanlı izle.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "mitoz-mayoz", baslik: "Mitoz ve Mayoz", aciklama: "Evreleri karşılaştır; kromozomlarda ayrılmamanın sonucunu gör.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "sinirsel-iletim", baslik: "Sinirsel İletim", aciklama: "Aksiyon potansiyeli, miyelinin etkisi ve sinapsta iletim.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "sindirim", baslik: "Besinlerin Sindirimi", aciklama: "Besinin sindirim kanalındaki yolculuğu, sindirim ve emilim.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "seker-metabolizmasi", baslik: "İnsanda Şeker Metabolizması", aciklama: "İnsülin-glukagon dengesi; tip 1 ve tip 2 diyabet senaryoları.", sinif: 11, tema: "homeostazi", tur: "Model", durum: "hazirlaniyor" },
+  { id: "ekosistem", baslik: "Ekosistem Ekolojisi", aciklama: "Besin ağı, ekolojik piramit ve istilacı bir türün etkisi.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "hazirlaniyor" },
+  { id: "ureme-cesitleri", baslik: "Canlılarda Üreme Çeşitleri", aciklama: "Eşeyli ve eşeysiz üremeyi örneklerle karşılaştır.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
+
+  // ---- Planlanan ----
+  { id: "enzim-aktivitesi", baslik: "Enzim Aktivitesi", aciklama: "Sıcaklık, pH ve substrat derişiminin tepkime hızına etkisi.", sinif: 9, tema: "yasam", tur: "Deney", durum: "planlanan" },
+  { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "planlanan" },
+  { id: "caprazlama", baslik: "Çaprazlama Laboratuvarı", aciklama: "Mendel çaprazlamaları, kan grupları, eşeye bağlı kalıtım ve soyağacı.", sinif: 12, tema: "gen", tur: "Model", durum: "planlanan" },
+  { id: "engelmann", baslik: "Engelmann Deneyi", aciklama: "Fotosentez hangi ışık renginde daha hızlı? Bakterilerle kanıtla.", sinif: 10, tema: "enerji", tur: "Klasik deney", durum: "planlanan" },
+  { id: "bagisiklik-salgin", baslik: "Bağışıklık ve Salgın", aciklama: "Aktif ve pasif bağışıklık; aşılanma oranını değiştir, salgını izle.", sinif: 11, tema: "tepki", tur: "Model", durum: "planlanan" },
+  { id: "kalp-dongusu", baslik: "Kalp Döngüsü", aciklama: "Kapakçıklar, basınç değişimi ve EKG eşzamanlı.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
+  { id: "embriyonik-gelisim", baslik: "Embriyonik Gelişim", aciklama: "Döllenmeden doğuma: bölünme, blastula, gastrula ve organ oluşumunu haftalara göre izle.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
+  { id: "bitkilerde-eseyli-ureme", baslik: "Bitkilerde Eşeyli Üreme", aciklama: "Çiçeğin kısımları, tozlaşma, döllenme, tohum ve meyve oluşumu.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
+  { id: "hayvanlarda-sindirim", baslik: "Hayvanlarda Sindirim Yapıları", aciklama: "İnsan, kuş, etçil ve otçul memelilerde sindirim yapılarını ve görevlerini karşılaştır: kursak, taşlık, işkembe, sekum.", sinif: 10, tema: "enerji", tur: "Karşılaştırma", durum: "planlanan" },
+  { id: "madde-donguleri", baslik: "Madde Döngüleri", aciklama: "Su, karbon ve azot döngüsünde bir halkayı kaldır, sistemin nasıl bozulduğunu gör.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "planlanan" },
+  { id: "fermantasyon", baslik: "Fermantasyon", aciklama: "Laktik asit ve alkol fermantasyonunu karşılaştır; mayalı balon deneyi.", sinif: 10, tema: "enerji", tur: "Deney", durum: "planlanan" },
+  { id: "hucresel-solunum", baslik: "Hücresel Solunum", aciklama: "Glikoliz, Krebs döngüsü ve ETS; oksijenli ve oksijensiz solunumda ATP kazancını karşılaştır.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "planlanan" },
+
+  // ---- Program dışı (Meraklısına) ----
+  { id: "dogal-secilim", baslik: "Doğal Seçilim", aciklama: "Ortamın rengini değiştir, kuşaklar boyunca fenotip oranlarını izle.", sinif: null, tema: "ek", tur: "Model", durum: "planlanan" },
+  { id: "pasteur", baslik: "Pasteur'ün Kuğu Boyunlu Şişesi", aciklama: "Kendiliğinden oluş görüşünün deneyle çürütülmesi.", sinif: null, tema: "ek", tur: "Klasik deney", durum: "planlanan" },
+  { id: "terleme-stoma", baslik: "Terleme ve Stoma", aciklama: "Işık, nem ve rüzgârın bitkideki su kaybına etkisi.", sinif: null, tema: "ek", tur: "Deney", durum: "planlanan" }
+];

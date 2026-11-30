@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biyoloji Atlası - Proje Sürümü</title>
+    <script src="tailwind-3.4.17.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0f172a; color: white; font-family: 'Inter', sans-serif; }
+        .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; opacity: 0; transform: translateY(10px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        /* Rozetler */
+        .badge-vert { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #34d399; }
+        .badge-invert { background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; color: #fbbf24; }
+        .badge-plant { background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #86efac; }
+        .badge-fungi { background: rgba(168, 85, 247, 0.2); border: 1px solid #a855f7; color: #d8b4fe; }
+        .badge-micro { background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; color: #93c5fd; }
+
+        .timeline-line { position: absolute; left: 23px; top: 35px; bottom: -25px; width: 2px; background: #334155; z-index: 0; }
+        .last-item .timeline-line { display: none; }
+        .loader { border: 3px solid rgba(255,255,255,0.1); border-left-color: #10b981; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+<style id="ortak-bar-uyumu">
+/* "← Tüm simülasyonlar" barı için yerleşim uyumu (ortak.js ekler) */
+html.ortak-bar { overflow-x: clip; }
+html.ortak-bar .ortak-ust-bar { width: 100vw; margin: -1rem 0 1rem calc(50% - 50vw); }
+@media (min-width: 768px) { html.ortak-bar .ortak-ust-bar { margin-top: -2rem; margin-bottom: 1.5rem; } }
+</style>
+</head>
+<body class="p-4 md:p-8 max-w-4xl mx-auto min-h-screen flex flex-col">
+
+    <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-5xl font-black mb-1 text-white tracking-tight uppercase italic">Canlı Sistematiği</h1>
+        <p class="text-orange-400 text-xs tracking-[0.2em] uppercase font-bold">biyoloji öğretmeni MUSTAFA BERKAN YARDIMCI</p>
+    </div>
+
+    <!-- Arama -->
+    <div class="bg-slate-800 p-6 rounded-[2rem] border border-slate-700 shadow-xl mb-8">
+        <div class="flex gap-3">
+            <input type="text" id="searchInput" placeholder="Aradığınız canlıyı yazın (Örn: Havuç, Mavi Balina, Çam...)" 
+                   class="flex-1 bg-slate-900 border border-slate-600 rounded-xl p-4 text-white outline-none focus:border-emerald-500 transition-colors text-lg"
+                   autocomplete="off">
+            <button onclick="analyze()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 rounded-xl font-bold tracking-wider transition-colors shadow-lg">
+                BUL
+            </button>
+        </div>
+        
+        <!-- Dinamik Bilgi / Hata Alanı -->
+        <div id="statusArea" class="mt-4">
+            <div class="flex justify-between items-center">
+                <p id="dbCount" class="text-slate-400 text-xs text-right w-full">
+                    <!-- Sayaç -->
+                </p>
+            </div>
+            <!-- Bulunamadı Mesajı ve Google Butonu Buraya Gelecek -->
+            <div id="notFoundBox" class="hidden bg-slate-700/50 p-4 rounded-xl border border-slate-600 mt-2 fade-in-up">
+                <!-- JS ile doldurulacak -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SONUÇ EKRANI -->
+    <div id="resultArea" class="hidden pb-10">
+        
+        <!-- Üst Kart -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+            <!-- Resim -->
+            <div class="md:col-span-5 h-64 md:h-auto bg-slate-900 rounded-3xl overflow-hidden border border-slate-700 relative group">
+                <img id="wikiImage" src="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-0" onload="this.classList.remove('opacity-0')">
+                <div id="imageLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-800 z-10">
+                    <div class="loader mb-2"></div><span class="text-xs text-slate-500">Görsel aranıyor...</span>
+                </div>
+                <div id="imageError" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-800 hidden z-20">
+                    <span class="text-xs text-slate-500 mb-2">Otomatik görsel yok</span>
+                    <a id="googleLink" href="#" target="_blank" class="bg-emerald-600/20 text-emerald-400 border border-emerald-600/50 py-1 px-3 rounded-full text-xs font-bold hover:bg-emerald-600 hover:text-white transition">Google'da Gör</a>
+                </div>
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/90 to-transparent p-4">
+                    <span id="groupBadge" class="px-2 py-1 rounded text-[9px] font-black uppercase tracking-widest border"></span>
+                </div>
+            </div>
+
+            <!-- Bilgi -->
+            <div class="md:col-span-7 flex flex-col justify-center">
+                <div class="bg-slate-800/50 p-6 rounded-3xl border border-slate-700 h-full flex flex-col justify-center">
+                    <h2 id="speciesName" class="text-3xl md:text-4xl font-black text-white capitalize leading-none mb-2"></h2>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Bilimsel Adı</p>
+                    <p id="latinName" class="text-emerald-400 italic font-serif text-2xl mb-6"></p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-700">
+                            <span class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Solunum</span>
+                            <span id="respText" class="font-bold text-white"></span>
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-700">
+                            <span class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Üreme</span>
+                            <span id="repoText" class="font-bold text-white"></span>
+                        </div>
+                        <div id="tempBox" class="bg-slate-900/50 p-3 rounded-xl border border-slate-700 col-span-2 hidden">
+                            <span class="text-[9px] text-slate-400 uppercase font-bold block mb-1">Vücut Isısı</span>
+                            <span id="tempText" class="font-bold text-orange-400"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hiyerarşi Tablosu -->
+        <div class="bg-slate-900/50 p-6 rounded-[2rem] border border-slate-800 mb-8">
+            <h3 class="text-slate-500 font-bold uppercase text-xs tracking-[0.3em] mb-6 text-center border-b border-slate-800 pb-4">Taksonomik Sınıflandırma</h3>
+            <div id="hierarchyList" class="space-y-0 pl-2"></div>
+        </div>
+
+        <!-- GRUP ÖZELLİKLERİ KARTI -->
+        <div id="groupInfoArea" class="bg-gradient-to-br from-indigo-900/40 to-slate-900/40 p-6 rounded-[2rem] border border-indigo-500/30 hidden fade-in-up">
+            <h3 class="text-indigo-300 font-bold uppercase text-xs tracking-[0.3em] mb-4 flex items-center gap-2">
+                <span class="text-xl">ℹ️</span>
+                <span id="groupTitle">GRUP ÖZELLİKLERİ</span>
+            </h3>
+            <div id="groupFeaturesList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-300 font-medium">
+                <!-- JS ile doldurulacak -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function cleanText(text) {
+            return text.toLocaleLowerCase('tr').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c').trim();
+        }
+
+        const GROUP_INFO = {
+            "Mammalia": { title: "Memeliler (Mammalia)", features: ["Süt bezleri vardır, yavrularını emzirirler.", "Vücutları genellikle kıl/post ile kaplıdır.", "Akciğer solunumu yaparlar.", "Sıcakkanlı (Sabit ısılı) canlılardır.", "Olgun alyuvarları çekirdeksizdir.", "Genellikle doğurarak çoğalırlar."] },
+            "Aves": { title: "Kuşlar (Aves)", features: ["Vücutları tüylerle kaplıdır.", "Ağızları gaga şeklindedir, dişsizdir.", "Akciğerlerinde hava keseleri vardır.", "Sıcakkanlı (Sabit ısılı) canlılardır.", "Yumurta ile çoğalırlar.", "Kalpleri 4 odacıklıdır."] },
+            "Reptilia": { title: "Sürüngenler (Reptilia)", features: ["Vücutları keratin pullarla kaplıdır.", "Soğukkanlı (Değişken ısılı) canlılardır.", "Akciğer solunumu yaparlar.", "Yumurta ile çoğalırlar.", "Kalpleri genellikle 3 odacıklıdır."] },
+            "Amphibia": { title: "İki Yaşamlılar (Amphibia)", features: ["Başkalaşım (metamorfoz) geçirirler.", "Derileri nemli ve kaygandır.", "Hem deri hem akciğer solunumu yaparlar.", "Soğukkanlı canlılardır.", "Yumurtalarını suya bırakırlar."] },
+            "Insecta": { title: "Böcekler (Insecta)", features: ["Vücutları 3 kısımdır (Baş, Göğüs, Karın).", "3 çift (6 adet) bacakları vardır.", "Genellikle kanatları bulunur.", "Trake solunumu yaparlar.", "Kitin yapılı dış iskeletleri vardır."] },
+            "Arachnida": { title: "Örümceğimsiler (Arachnida)", features: ["Vücutları 2 kısımdır.", "4 çift (8 adet) bacakları vardır.", "Antenleri yoktur.", "Kitapsı akciğer solunumu yaparlar."] },
+            "Actinopterygii": { title: "Kemikli Balıklar", features: ["İskeletleri kemik yapılıdır.", "Vücutları pullarla kaplıdır.", "Solungaç solunumu yaparlar.", "Kalpleri 2 odacıklıdır.", "Soğukkanlıdırlar."] },
+            "Chondrichthyes": { title: "Kıkırdaklı Balıklar", features: ["İskeletleri kıkırdaktır.", "Yüzme keseleri yoktur.", "İç döllenme görülür.", "Pulları sert ve zımpara gibidir."] },
+            "Plantae": { title: "Bitkiler Alemi", features: ["Hücre çeperleri selüloz yapılıdır.", "Fotosentez yaparlar (Ototrof).", "Pasif hareket ederler.", "Nişasta depolarlar."] },
+            "Pinopsida": { title: "Açık Tohumlular (Çamgiller)", features: ["Tohumları kozalaklarda açıkta bulunur.", "Genellikle her dem yeşildirler.", "Yaprakları iğne şeklindedir.", "Gerçek meyveleri yoktur."] },
+            "Fungi": { title: "Mantarlar Alemi", features: ["Hücre çeperleri kitin yapılıdır.", "Fotosentez yapamazlar (Heterotrof).", "Sporla çoğalırlar.", "Glikojen depolarlar."] }
+        };
+
+        const DATABASE = [
+            // === 1. MEMELİLER (EVCİL & TEMEL) ===
+            { k: ["kedi", "ev kedisi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Felis", t: "Ev Kedisi", l: "Felis catus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["köpek", "evcil köpek", "sivas kangalı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Canidae", c: "Canis", t: "Köpek", l: "Canis lupus familiaris", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["at", "yarış atı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Perissodactyla", fam: "Equidae", c: "Equus", t: "At", l: "Equus caballus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["eşek"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Perissodactyla", fam: "Equidae", c: "Equus", t: "Eşek", l: "Equus asinus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["inek", "sığır"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Bos", t: "Sığır (İnek)", l: "Bos taurus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["koyun"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Ovis", t: "Koyun", l: "Ovis aries", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["keçi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Capra", t: "Keçi", l: "Capra hircus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["tavşan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Lagomorpha", fam: "Leporidae", c: "Lepus", t: "Tavşan", l: "Lepus europaeus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["insan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Hominidae", c: "Homo", t: "İnsan", l: "Homo sapiens", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+
+            // === 2. MEMELİLER (VAHŞİ, EGLOTİK & SU) ===
+            { k: ["misk faresi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Rodentia", fam: "Cricetidae", c: "Ondatra", t: "Misk Faresi", l: "Ondatra zibethicus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["fındık faresi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Rodentia", fam: "Gliridae", c: "Muscardinus", t: "Fındık Faresi", l: "Muscardinus avellanarius", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["mavi balina"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Cetacea", fam: "Balaenopteridae", c: "Balaenoptera", t: "Mavi Balina", l: "Balaenoptera musculus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["akdeniz foku"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Phocidae", c: "Monachus", t: "Akdeniz Foku", l: "Monachus monachus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["gergedan", "beyaz gergedan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Perissodactyla", fam: "Rhinocerotidae", c: "Ceratotherium", t: "Beyaz Gergedan", l: "Ceratotherium simum", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+
+            // --- YENİ EKLENEN SEBZELER & MEYVELER ---
+            { k: ["havuç"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Apiales", fam: "Apiaceae", c: "Daucus", t: "Havuç", l: "Daucus carota", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["soğan"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Asparagales", fam: "Amaryllidaceae", c: "Allium", t: "Soğan", l: "Allium cepa", sol: "Stoma", ure: "Soğan/Tohum", isi: null },
+            { k: ["sarımsak"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Asparagales", fam: "Amaryllidaceae", c: "Allium", t: "Sarımsak", l: "Allium sativum", sol: "Stoma", ure: "Diş/Tohum", isi: null },
+            { k: ["ıspanak"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Caryophyllales", fam: "Amaranthaceae", c: "Spinacia", t: "Ispanak", l: "Spinacia oleracea", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["lahana"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Brassicales", fam: "Brassicaceae", c: "Brassica", t: "Lahana", l: "Brassica oleracea", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["marul"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Asterales", fam: "Asteraceae", c: "Lactuca", t: "Marul", l: "Lactuca sativa", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["böğürtlen"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Rubus", t: "Böğürtlen", l: "Rubus fruticosus", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["ahududu"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Rubus", t: "Ahududu", l: "Rubus idaeus", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+
+            // --- BİTKİLER (AĞAÇLAR) ---
+            { k: ["kestane"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fagales", fam: "Fagaceae", c: "Castanea", t: "Anadolu Kestanesi", l: "Castanea sativa", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["ladin"], g: "Bitkiler", a: "Plantae", s: "Pinophyta", sn: "Pinopsida", tk: "Pinales", fam: "Pinaceae", c: "Picea", t: "Ladin", l: "Picea abies", sol: "Stoma", ure: "Tohum (Kozalak)", isi: null },
+            { k: ["köknar", "göknar"], g: "Bitkiler", a: "Plantae", s: "Pinophyta", sn: "Pinopsida", tk: "Pinales", fam: "Pinaceae", c: "Abies", t: "Köknar", l: "Abies nordmanniana", sol: "Stoma", ure: "Tohum (Kozalak)", isi: null },
+            { k: ["kızılçam", "kızıl çam"], g: "Bitkiler", a: "Plantae", s: "Pinophyta", sn: "Pinopsida", tk: "Pinales", fam: "Pinaceae", c: "Pinus", t: "Kızılçam", l: "Pinus brutia", sol: "Stoma", ure: "Tohum (Kozalak)", isi: null },
+            { k: ["sarıçam", "sarı çam"], g: "Bitkiler", a: "Plantae", s: "Pinophyta", sn: "Pinopsida", tk: "Pinales", fam: "Pinaceae", c: "Pinus", t: "Sarıçam", l: "Pinus sylvestris", sol: "Stoma", ure: "Tohum (Kozalak)", isi: null },
+            { k: ["karaçam", "kara çam", "çam"], g: "Bitkiler", a: "Plantae", s: "Pinophyta", sn: "Pinopsida", tk: "Pinales", fam: "Pinaceae", c: "Pinus", t: "Karaçam", l: "Pinus nigra", sol: "Stoma", ure: "Tohum (Kozalak)", isi: null },
+            { k: ["meşe"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fagales", fam: "Fagaceae", c: "Quercus", t: "Saplı Meşe", l: "Quercus robur", sol: "Stoma", ure: "Tohum (Palamut)", isi: null },
+            { k: ["gürgen"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fagales", fam: "Betulaceae", c: "Carpinus", t: "Adi Gürgen", l: "Carpinus betulus", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["kavak"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Malpighiales", fam: "Salicaceae", c: "Populus", t: "Kavak", l: "Populus", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["söğüt"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Malpighiales", fam: "Salicaceae", c: "Salix", t: "Salkım Söğüt", l: "Salix babylonica", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["çınar"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Proteales", fam: "Platanaceae", c: "Platanus", t: "Doğu Çınarı", l: "Platanus orientalis", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["ceviz"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fagales", fam: "Juglandaceae", c: "Juglans", t: "Ceviz Ağacı", l: "Juglans regia", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["zeytin"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Lamiales", fam: "Oleaceae", c: "Olea", t: "Zeytin Ağacı", l: "Olea europaea", sol: "Stoma", ure: "Tohum (Çekirdek)", isi: null },
+
+            // --- BİTKİLER (ÇİÇEKLER & ÇALILAR) ---
+            { k: ["papatya"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Asterales", fam: "Asteraceae", c: "Matricaria", t: "Papatya", l: "Matricaria chamomilla", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["lale"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Liliales", fam: "Liliaceae", c: "Tulipa", t: "Lale", l: "Tulipa gesneriana", sol: "Stoma", ure: "Soğan/Tohum", isi: null },
+            { k: ["gül"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Rosa", t: "Gül", l: "Rosa", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["karanfil"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Caryophyllales", fam: "Caryophyllaceae", c: "Dianthus", t: "Karanfil", l: "Dianthus caryophyllus", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["menekşe"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Malpighiales", fam: "Violaceae", c: "Viola", t: "Menekşe", l: "Viola odorata", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["lavanta"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Lamiales", fam: "Lamiaceae", c: "Lavandula", t: "Lavanta", l: "Lavandula angustifolia", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+
+            // --- BİTKİLER (TARIM & MEYVE) ---
+            { k: ["buğday"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Poales", fam: "Poaceae", c: "Triticum", t: "Ekmeklik Buğday", l: "Triticum aestivum", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["mısır"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Poales", fam: "Poaceae", c: "Zea", t: "Mısır", l: "Zea mays", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["arpa"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Poales", fam: "Poaceae", c: "Hordeum", t: "Arpa", l: "Hordeum vulgare", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["yulaf"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Poales", fam: "Poaceae", c: "Avena", t: "Yulaf", l: "Avena sativa", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["pirinç"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Poales", fam: "Poaceae", c: "Oryza", t: "Pirinç", l: "Oryza sativa", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["nohut"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fabales", fam: "Fabaceae", c: "Cicer", t: "Nohut", l: "Cicer arietinum", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["mercimek"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fabales", fam: "Fabaceae", c: "Lens", t: "Mercimek", l: "Lens culinaris", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["fasulye"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fabales", fam: "Fabaceae", c: "Phaseolus", t: "Fasulye", l: "Phaseolus vulgaris", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["bezelye"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fabales", fam: "Fabaceae", c: "Pisum", t: "Bezelye", l: "Pisum sativum", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["domates"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Solanales", fam: "Solanaceae", c: "Solanum", t: "Domates", l: "Solanum lycopersicum", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["biber"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Solanales", fam: "Solanaceae", c: "Capsicum", t: "Biber", l: "Capsicum annuum", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["patlıcan"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Solanales", fam: "Solanaceae", c: "Solanum", t: "Patlıcan", l: "Solanum melongena", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["patates"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Solanales", fam: "Solanaceae", c: "Solanum", t: "Patates", l: "Solanum tuberosum", sol: "Stoma", ure: "Yumru", isi: null },
+            { k: ["salatalık"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Cucurbitales", fam: "Cucurbitaceae", c: "Cucumis", t: "Salatalık", l: "Cucumis sativus", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["kabak"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Cucurbitales", fam: "Cucurbitaceae", c: "Cucurbita", t: "Kabak", l: "Cucurbita pepo", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["karpuz"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Cucurbitales", fam: "Cucurbitaceae", c: "Citrullus", t: "Karpuz", l: "Citrullus lanatus", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["kavun"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Cucurbitales", fam: "Cucurbitaceae", c: "Cucumis", t: "Kavun", l: "Cucumis melo", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["elma"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Malus", t: "Elma", l: "Malus domestica", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["armut"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Pyrus", t: "Armut", l: "Pyrus communis", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["ayva"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Cydonia", t: "Ayva", l: "Cydonia oblonga", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["kiraz"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Prunus", t: "Kiraz", l: "Prunus avium", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["vişne"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Prunus", t: "Vişne", l: "Prunus cerasus", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["kayısı"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Prunus", t: "Kayısı", l: "Prunus armeniaca", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["şeftali"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Prunus", t: "Şeftali", l: "Prunus persica", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["erik"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Prunus", t: "Erik", l: "Prunus domestica", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["badem"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Prunus", t: "Badem", l: "Prunus dulcis", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["portakal"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Sapindales", fam: "Rutaceae", c: "Citrus", t: "Portakal", l: "Citrus sinensis", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["limon"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Sapindales", fam: "Rutaceae", c: "Citrus", t: "Limon", l: "Citrus limon", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["mandalina"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Sapindales", fam: "Rutaceae", c: "Citrus", t: "Mandalina", l: "Citrus reticulata", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["greyfurt"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Sapindales", fam: "Rutaceae", c: "Citrus", t: "Greyfurt", l: "Citrus paradisi", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["incir"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Moraceae", c: "Ficus", t: "İncir", l: "Ficus carica", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["dut"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Moraceae", c: "Morus", t: "Dut", l: "Morus", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["üzüm"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Vitales", fam: "Vitaceae", c: "Vitis", t: "Üzüm", l: "Vitis vinifera", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["çilek"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Rosales", fam: "Rosaceae", c: "Fragaria", t: "Çilek", l: "Fragaria", sol: "Stoma", ure: "Sürünücü Gövde", isi: null },
+            { k: ["muz"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Liliopsida", tk: "Zingiberales", fam: "Musaceae", c: "Musa", t: "Muz", l: "Musa", sol: "Stoma", ure: "Rizom", isi: null },
+            { k: ["kivi", "kivi meyvesi"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Ericales", fam: "Actinidiaceae", c: "Actinidia", t: "Kivi", l: "Actinidia deliciosa", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["ayçiçeği"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Asterales", fam: "Asteraceae", c: "Helianthus", t: "Ayçiçeği", l: "Helianthus annuus", sol: "Stoma", ure: "Tohum", isi: null },
+            { k: ["fındık"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Fagales", fam: "Betulaceae", c: "Corylus", t: "Fındık", l: "Corylus avellana", sol: "Stoma", ure: "Tohum/Dip Sürgünü", isi: null },
+            { k: ["antep fıstığı"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Sapindales", fam: "Anacardiaceae", c: "Pistacia", t: "Antep Fıstığı", l: "Pistacia vera", sol: "Stoma", ure: "Tohum/Aşı", isi: null },
+            { k: ["çay"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Ericales", fam: "Theaceae", c: "Camellia", t: "Çay", l: "Camellia sinensis", sol: "Stoma", ure: "Tohum/Çelik", isi: null },
+            { k: ["pamuk"], g: "Bitkiler", a: "Plantae", s: "Tracheophyta", sn: "Magnoliopsida", tk: "Malvales", fam: "Malvaceae", c: "Gossypium", t: "Pamuk", l: "Gossypium", sol: "Stoma", ure: "Tohum", isi: null },
+
+            // --- BÖCEKLER VE EKLEM BACAKLILAR (DEV LİSTE) ---
+            { k: ["uğur böceği", "ugur bocegi"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Coleoptera", fam: "Coccinellidae", c: "Coccinella", t: "Uğur Böceği", l: "Coccinella septempunctata", sol: "Trake", ure: "Metamorfoz", isi: null },
+            { k: ["peygamber devesi", "mantis"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Mantodea", fam: "Mantidae", c: "Mantis", t: "Peygamber Devesi", l: "Mantis religiosa", sol: "Trake", ure: "Eşeyli", isi: null },
+            { k: ["ipek böceği"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Lepidoptera", fam: "Bombycidae", c: "Bombyx", t: "İpek Böceği", l: "Bombyx mori", sol: "Trake", ure: "Metamorfoz", isi: null },
+            { k: ["gübre böceği", "bok böceği"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Coleoptera", fam: "Scarabaeidae", c: "Scarabaeus", t: "Gübre Böceği", l: "Scarabaeus sacer", sol: "Trake", ure: "Eşeyli", isi: null },
+            { k: ["akrep"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Arachnida", tk: "Scorpiones", fam: "Scorpionidae", c: "-", t: "Akrep", l: "Scorpiones", sol: "Kitapsı Akciğer", ure: "Canlı Doğurur", isi: null },
+            { k: ["arı", "bal arısı"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Hymenoptera", fam: "Apidae", c: "Apis", t: "Bal Arısı", l: "Apis mellifera", sol: "Trake", ure: "Partenogenez", isi: null },
+            { k: ["eşek arısı"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Hymenoptera", fam: "Vespidae", c: "Vespa", t: "Eşek Arısı", l: "Vespa crabro", sol: "Trake", ure: "Başkalaşım", isi: null },
+            { k: ["kelebek"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Lepidoptera", fam: "-", c: "Danaus", t: "Kelebek", l: "Danaus plexippus", sol: "Trake", ure: "Metamorfoz", isi: null },
+            { k: ["örümcek"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Arachnida", tk: "Araneae", fam: "-", c: "Araneus", t: "Örümcek", l: "Araneae", sol: "Kitapsı Akciğer", ure: "Eşeyli", isi: null },
+            { k: ["sivrisinek"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Diptera", fam: "Culicidae", c: "-", t: "Sivrisinek", l: "Culicidae", sol: "Trake", ure: "Metamorfoz", isi: null },
+            { k: ["cırcır böceği"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Orthoptera", fam: "Gryllidae", c: "Gryllus", t: "Cırcır Böceği", l: "Gryllus campestris", sol: "Trake", ure: "Yumurta", isi: null },
+            { k: ["at sineği"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Diptera", fam: "Tabanidae", c: "Tabanus", t: "At Sineği", l: "Tabanidae", sol: "Trake", ure: "Başkalaşım", isi: null },
+            { k: ["tahta kurusu"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Hemiptera", fam: "Cimicidae", c: "Cimex", t: "Tahta Kurusu", l: "Cimex lectularius", sol: "Trake", ure: "Yumurta", isi: null },
+            { k: ["pire"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Siphonaptera", fam: "-", c: "-", t: "Pire", l: "Siphonaptera", sol: "Trake", ure: "Başkalaşım", isi: null },
+            { k: ["bit"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Insecta", tk: "Phthiraptera", fam: "-", c: "-", t: "Bit", l: "Phthiraptera", s_wiki: "Louse", sol: "Trake", ure: "Yumurta", isi: null },
+            
+            // --- MEMELİLER ---
+            { k: ["orangutan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Hominidae", c: "Pongo", t: "Orangutan", l: "Pongo pygmaeus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["vaşak"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Lynx", t: "Vaşak", l: "Lynx lynx", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["karakulak"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Caracal", t: "Karakulak", l: "Caracal caracal", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["jaguar"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Panthera", t: "Jaguar", l: "Panthera onca", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["çakal"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Canidae", c: "Canis", t: "Altın Çakal", l: "Canis aureus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kokarca"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Mephitidae", c: "Mephitis", t: "Kokarca", l: "Mephitis mephitis", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["porsuk"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Mustelidae", c: "Meles", t: "Porsuk", l: "Meles meles", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["mirket"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Herpestidae", c: "Suricata", t: "Mirket", l: "Suricata suricatta", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["lama"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Camelidae", c: "Lama", t: "Lama", l: "Lama glama", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["alpaka"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Camelidae", c: "Vicugna", t: "Alpaka", l: "Vicugna pacos", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["çift hörgüçlü deve"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Camelidae", c: "Camelus", t: "Çift Hörgüçlü Deve", l: "Camelus bactrianus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["ren geyiği"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Cervidae", c: "Rangifer", t: "Ren Geyiği", l: "Rangifer tarandus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["alageyik"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Cervidae", c: "Dama", t: "Alageyik", l: "Dama dama", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["dağ keçisi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Capra", t: "Dağ Keçisi", l: "Capra ibex", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kapibara"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Rodentia", fam: "Caviidae", c: "Hydrochoerus", t: "Kapibara", l: "Hydrochoerus hydrochaeris", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["oklu kirpi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Rodentia", fam: "Hystricidae", c: "Hystrix", t: "Oklu Kirpi", l: "Hystrix cristata", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["sincap"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Rodentia", fam: "Sciuridae", c: "Sciurus", t: "Kızıl Sincap", l: "Sciurus vulgaris", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["uçan sincap"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Rodentia", fam: "Sciuridae", c: "Pteromys", t: "Uçan Sincap", l: "Pteromys volans", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["köstebek"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Eulipotyphla", fam: "Talpidae", c: "Talpa", t: "Köstebek", l: "Talpa europaea", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["karınca yiyen"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Pilosa", fam: "Myrmecophagidae", c: "Myrmecophaga", t: "Dev Karıncayiyen", l: "Myrmecophaga tridactyla", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["armadillo"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Cingulata", fam: "Dasypodidae", c: "Dasypus", t: "Armadillo", l: "Dasypodidae", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["tasmanya canavarı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Dasyuromorphia", fam: "Dasyuridae", c: "Sarcophilus", t: "Tasmanya Canavarı", l: "Sarcophilus harrisii", sol: "Akciğer", ure: "Doğurarak (Kese)", isi: "Sabit" },
+            { k: ["keseli sıçan", "opossum"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Didelphimorphia", fam: "Didelphidae", c: "Didelphis", t: "Keseli Sıçan", l: "Didelphis virginiana", sol: "Akciğer", ure: "Doğurarak (Kese)", isi: "Sabit" },
+            { k: ["şempanze"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Hominidae", c: "Pan", t: "Şempanze", l: "Pan troglodytes", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["goril"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Hominidae", c: "Gorilla", t: "Goril", l: "Gorilla gorilla", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["lemur"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Lemuridae", c: "Lemur", t: "Halka Kuyruklu Lemur", l: "Lemur catta", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["babun"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Cercopithecidae", c: "Papio", t: "Babun", l: "Papio", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kapuçin"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Cebidae", c: "Cebus", t: "Kapuçin Maymunu", l: "Cebus capucinus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["gibon"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Primates", fam: "Hylobatidae", c: "Hylobates", t: "Gibon", l: "Hylobatidae", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["panda"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Ursidae", c: "Ailuropoda", t: "Dev Panda", l: "Ailuropoda melanoleuca", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kutup ayısı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Ursidae", c: "Ursus", t: "Kutup Ayısı", l: "Ursus maritimus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["ayı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Ursidae", c: "Ursus", t: "Boz Ayı", l: "Ursus arctos", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["anadolu parsı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Panthera", t: "Anadolu Parsı", l: "Panthera pardus tulliana", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["çita"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Acinonyx", t: "Çita", l: "Acinonyx jubatus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["leopar"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Panthera", t: "Leopar", l: "Panthera pardus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["puma"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Puma", t: "Puma", l: "Puma concolor", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["aslan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Panthera", t: "Aslan", l: "Panthera leo", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kaplan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Felidae", c: "Panthera", t: "Kaplan", l: "Panthera tigris", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["fil"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Proboscidea", fam: "Elephantidae", c: "Loxodonta", t: "Afrika Fili", l: "Loxodonta africana", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["deve"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Camelidae", c: "Camelus", t: "Deve", l: "Camelus dromedarius", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["koala"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Diprotodontia", fam: "Phascolarctidae", c: "Phascolarctos", t: "Koala", l: "Phascolarctos cinereus", sol: "Akciğer", ure: "Doğurarak (Kese)", isi: "Sabit" },
+            { k: ["zürafa"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Giraffidae", c: "Giraffa", t: "Zürafa", l: "Giraffa camelopardalis", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["yunus"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Cetacea", fam: "Delphinidae", c: "Delphinus", t: "Yunus", l: "Delphinus delphis", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["balina"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Cetacea", fam: "Delphinidae", c: "Orcinus", t: "Katil Balina", l: "Orcinus orca", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kambur balina"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Cetacea", fam: "Balaenopteridae", c: "Megaptera", t: "Kambur Balina", l: "Megaptera novaeangliae", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["beluga", "beluga balinası"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Cetacea", fam: "Monodontidae", c: "Delphinapterus", t: "Beluga Balinası", l: "Delphinapterus leucas", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["ispermeçet balinası"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Cetacea", fam: "Physeteridae", c: "Physeter", t: "İspermeçet Balinası", l: "Physeter macrocephalus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["yarasa"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Chiroptera", fam: "Pteropodidae", c: "Pteropus", t: "Meyve Yarasası", l: "Pteropus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["ornitorenk"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Monotremata", fam: "Ornithorhynchidae", c: "Ornithorhynchus", t: "Ornitorenk", l: "Ornithorhynchus anatinus", sol: "Akciğer", ure: "Yumurtlayan Memeli", isi: "Sabit" },
+            { k: ["kanguru"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Diprotodontia", fam: "Macropodidae", c: "Macropus", t: "Kanguru", l: "Macropus", sol: "Akciğer", ure: "Doğurarak (Kese)", isi: "Sabit" },
+            { k: ["bizon"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Bison", t: "Bizon", l: "Bison bison", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["yak"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Bos", t: "Yak", l: "Bos mutus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["manda"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Bubalus", t: "Manda", l: "Bubalus bubalis", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["su aygırı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Hippopotamidae", c: "Hippopotamus", t: "Su Aygırı", l: "Hippopotamus amphibius", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["fok"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Phocidae", c: "Phoca", t: "Fok", l: "Phoca vitulina", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["deniz aslanı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Otariidae", c: "Zalophus", t: "Deniz Aslanı", l: "Zalophus californianus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["mors"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Odobenidae", c: "Odobenus", t: "Mors (Deniz Aygırı)", l: "Odobenus rosmarus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["deniz fili"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Phocidae", c: "Mirounga", t: "Deniz Fili", l: "Mirounga leonina", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["sırtlan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Hyaenidae", c: "Crocuta", t: "Benekli Sırtlan", l: "Crocuta crocuta", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["tilki"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Canidae", c: "Vulpes", t: "Kızıl Tilki", l: "Vulpes vulpes", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kurt"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Canidae", c: "Canis", t: "Kurt", l: "Canis lupus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["zebra"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Perissodactyla", fam: "Equidae", c: "Equus", t: "Zebra", l: "Equus quagga", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["tapir"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Perissodactyla", fam: "Tapiridae", c: "Tapirus", t: "Tapir", l: "Tapirus terrestris", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["domuz"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Suidae", c: "Sus", t: "Yaban Domuzu", l: "Sus scrofa", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["antilop"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "-", t: "Antilop", l: "Antilopinae", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["ceylan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Gazella", t: "Ceylan", l: "Gazella", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["gnü"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Artiodactyla", fam: "Bovidae", c: "Connochaetes", t: "Gnü", l: "Connochaetes taurinus", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["gelincik"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Mustelidae", c: "Mustela", t: "Gelincik", l: "Mustela nivalis", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["su samuru"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Carnivora", fam: "Mustelidae", c: "Lutra", t: "Su Samuru", l: "Lutra lutra", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+            { k: ["kunduz"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Mammalia", tk: "Rodentia", fam: "Castoridae", c: "Castor", t: "Kunduz", l: "Castor fiber", sol: "Akciğer", ure: "Doğurarak", isi: "Sabit" },
+
+            // --- KUŞLAR ---
+            { k: ["angut", "angıt"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Anseriformes", fam: "Anatidae", c: "Tadorna", t: "Angut", l: "Tadorna ferruginea", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["flamingo"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Phoenicopteriformes", fam: "Phoenicopteridae", c: "Phoenicopterus", t: "Flamingo", l: "Phoenicopterus roseus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["turna"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Gruiformes", fam: "Gruidae", c: "Grus", t: "Turna", l: "Grus grus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["şahin"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Accipitriformes", fam: "Accipitridae", c: "Buteo", t: "Şahin", l: "Buteo buteo", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["akbaba"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Accipitriformes", fam: "Accipitridae", c: "Aegypius", t: "Kara Akbaba", l: "Aegypius monachus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["kel kartal"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Accipitriformes", fam: "Accipitridae", c: "Haliaeetus", t: "Kel Kartal", l: "Haliaeetus leucocephalus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["akdoğan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Falconiformes", fam: "Falconidae", c: "Falco", t: "Akdoğan", l: "Falco rusticolus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["deve kuşu"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Struthioniformes", fam: "Struthionidae", c: "Struthio", t: "Deve Kuşu", l: "Struthio camelus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["kivi kuşu"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Apterygiformes", fam: "Apterygidae", c: "Apteryx", t: "Kivi Kuşu", l: "Apteryx", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["tavus kuşu"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Galliformes", fam: "Phasianidae", c: "Pavo", t: "Tavus Kuşu", l: "Pavo cristatus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["sülün"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Galliformes", fam: "Phasianidae", c: "Phasianus", t: "Sülün", l: "Phasianus colchicus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["leylek"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Ciconiiformes", fam: "Ciconiidae", c: "Ciconia", t: "Leylek", l: "Ciconia ciconia", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["ördek"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Anseriformes", fam: "Anatidae", c: "Anas", t: "Yeşilbaş Ördek", l: "Anas platyrhynchos", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["yaban kazı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Anseriformes", fam: "Anatidae", c: "Anser", t: "Boz Kaz", l: "Anser anser", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["güvercin"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Columbiformes", fam: "Columbidae", c: "Columba", t: "Kaya Güvercini", l: "Columba livia", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["bıldırcın"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Galliformes", fam: "Phasianidae", c: "Coturnix", t: "Bıldırcın", l: "Coturnix coturnix", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["keklik"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Galliformes", fam: "Phasianidae", c: "Alectoris", t: "Kınalı Keklik", l: "Alectoris chukar", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["serçe"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Passeriformes", fam: "Passeridae", c: "Passer", t: "Serçe", l: "Passer domesticus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["ispinoz"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Passeriformes", fam: "Fringillidae", c: "Fringilla", t: "İspinoz", l: "Fringilla coelebs", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["karatavuk", "kara tavuk"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Passeriformes", fam: "Turdidae", c: "Turdus", t: "Karatavuk", l: "Turdus merula", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["karga"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Passeriformes", fam: "Corvidae", c: "Corvus", t: "Leş Kargası", l: "Corvus corone", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["alakarga"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Passeriformes", fam: "Corvidae", c: "Garrulus", t: "Alakarga", l: "Garrulus glandarius", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["saksağan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Passeriformes", fam: "Corvidae", c: "Pica", t: "Saksağan", l: "Pica pica", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["kartal"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Accipitriformes", fam: "Accipitridae", c: "Aquila", t: "Kaya Kartalı", l: "Aquila chrysaetos", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["penguen"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Sphenisciformes", fam: "Spheniscidae", c: "Aptenodytes", t: "İmparator Penguen", l: "Aptenodytes forsteri", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["baykuş"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Strigiformes", fam: "Strigidae", c: "Bubo", t: "Puhu Kuşu", l: "Bubo bubo", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["papağan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Psittaciformes", fam: "Psittacidae", c: "Ara", t: "Ara Papağanı", l: "Ara ararauna", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["kırlangıç"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Passeriformes", fam: "Hirundinidae", c: "Hirundo", t: "Kır Kırlangıcı", l: "Hirundo rustica", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["ağaçkakan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Piciformes", fam: "Picidae", c: "Dendrocopos", t: "Orman Alaca Ağaçkakanı", l: "Dendrocopos major", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["martı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Charadriiformes", fam: "Laridae", c: "Larus", t: "Gümüş Martı", l: "Larus argentatus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["pelikan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Pelecaniformes", fam: "Pelecanidae", c: "Pelecanus", t: "Pelikan", l: "Pelecanus onocrotalus", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["albatros"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Procellariiformes", fam: "Diomedeidae", c: "Diomedea", t: "Albatros", l: "Diomedea exulans", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+            { k: ["kuğu"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Aves", tk: "Anseriformes", fam: "Anatidae", c: "Cygnus", t: "Kuğu", l: "Cygnus olor", sol: "Akciğer", ure: "Yumurta", isi: "Sabit" },
+
+            // --- BALIKLAR ---
+            { k: ["pirana"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Characiformes", fam: "Serrasalmidae", c: "Pygocentrus", t: "Pirana", l: "Pygocentrus nattereri", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["levrek"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Perciformes", fam: "Moronidae", c: "Dicentrarchus", t: "Levrek", l: "Dicentrarchus labrax", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["cipura", "çipura", "çupra"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Spariformes", fam: "Sparidae", c: "Sparus", t: "Çipura", l: "Sparus aurata", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["mezgit"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Gadiformes", fam: "Gadidae", c: "Merlangius", t: "Mezgit", l: "Merlangius merlangus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["baraküda"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Perciformes", fam: "Sphyraenidae", c: "Sphyraena", t: "Baraküda", l: "Sphyraena barracuda", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["hamsi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Clupeiformes", fam: "Engraulidae", c: "Engraulis", t: "Hamsi", l: "Engraulis encrasicolus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["köpek balığı", "beyaz köpek balığı", "büyük beyaz"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Chondrichthyes", tk: "-", fam: "Lamnidae", c: "Carcharodon", t: "Büyük Beyaz Köpek Balığı", l: "Carcharodon carcharias", sol: "Solungaç", ure: "İç Döllenme", isi: "Değişken" },
+            { k: ["hani balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Perciformes", fam: "Serranidae", c: "Serranus", t: "Hani Balığı", l: "Serranus cabrilla", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["kalkan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Pleuronectiformes", fam: "Scophthalmidae", c: "Scophthalmus", t: "Kalkan Balığı", l: "Scophthalmus maximus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["palamut"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Scombriformes", fam: "Scombridae", c: "Sarda", t: "Palamut", l: "Sarda sarda", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["barbun", "barbunya"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Perciformes", fam: "Mullidae", c: "Mullus", t: "Barbunya", l: "Mullus barbatus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["fener balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Lophiiformes", fam: "Lophiidae", c: "Lophius", t: "Fener Balığı", l: "Lophius piscatorius", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["deniz atı", "denizatı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Syngnathiformes", fam: "Syngnathidae", c: "Hippocampus", t: "Deniz Atı", l: "Hippocampus", s_wiki: "Seahorse", sol: "Solungaç", ure: "Erkek Kesesinde", isi: "Değişken" },
+            { k: ["müren"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Anguilliformes", fam: "Muraenidae", c: "Muraena", t: "Müren", l: "Muraena helena", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["yılan balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Anguilliformes", fam: "Anguillidae", c: "Anguilla", t: "Yılan Balığı", l: "Anguilla anguilla", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["mersin balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Acipenseriformes", fam: "Acipenseridae", c: "Acipenser", t: "Mersin Balığı", l: "Acipenser sturio", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["sazan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Cypriniformes", fam: "Cyprinidae", c: "Cyprinus", t: "Sazan", l: "Cyprinus carpio", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["inci kefali"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Cypriniformes", fam: "Cyprinidae", c: "Alburnus", t: "İnci Kefali", l: "Alburnus tarichi", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["lüfer", "çinekop"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Perciformes", fam: "Pomatomidae", c: "Pomatomus", t: "Lüfer", l: "Pomatomus saltatrix", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["kefal"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Mugiliformes", fam: "Mugilidae", c: "Mugil", t: "Kefal", l: "Mugil cephalus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["sinarit"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Spariformes", fam: "Sparidae", c: "Dentex", t: "Sinarit", l: "Dentex dentex", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["mercan", "mercan balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Spariformes", fam: "Sparidae", c: "Pagrus", t: "Mercan", l: "Pagrus pagrus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["istavrit"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Carangiformes", fam: "Carangidae", c: "Trachurus", t: "İstavrit", l: "Trachurus trachurus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["sardalya"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Clupeiformes", fam: "Clupeidae", c: "Sardina", t: "Sardalya", l: "Sardina pilchardus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["uskumru"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Scombriformes", fam: "Scombridae", c: "Scomber", t: "Uskumru", l: "Scomber scombrus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["kılıç balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Istiophoriformes", fam: "Xiphiidae", c: "Xiphias", t: "Kılıç Balığı", l: "Xiphias gladius", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["orfoz"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Perciformes", fam: "Serranidae", c: "Epinephelus", t: "Orfoz", l: "Epinephelus marginatus", sol: "Solungaç", ure: "Dış Döllenme (Hermafrodit)", isi: "Değişken" },
+            { k: ["yelken kanat", "yelken balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Istiophoriformes", fam: "Istiophoridae", c: "Istiophorus", t: "Yelken Balığı", l: "Istiophorus platypterus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["tuna", "ton balığı", "orkinos"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Scombriformes", fam: "Scombridae", c: "Thunnus", t: "Orkinos (Ton Balığı)", l: "Thunnus thynnus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["balon balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Tetraodontiformes", fam: "Tetraodontidae", c: "Lagocephalus", t: "Balon Balığı", l: "Lagocephalus sceleratus", sol: "Solungaç", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["elektrikli yılan balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Actinopterygii", tk: "Gymnotiformes", fam: "Gymnotidae", c: "Electrophorus", t: "Elektrikli Yılan Balığı", l: "Electrophorus electricus", sol: "Ağız İçi (Hava)", ure: "Dış Döllenme", isi: "Değişken" },
+            { k: ["çekiç baş", "çekiç başlı köpek balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Chondrichthyes", tk: "Carcharhiniformes", fam: "Sphyrnidae", c: "Sphyrna", t: "Çekiç Başlı Köpek Balığı", l: "Sphyrna mokarran", sol: "Solungaç", ure: "Canlı Doğurur", isi: "Değişken" },
+            { k: ["testere balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Chondrichthyes", tk: "Rhinopristiformes", fam: "Pristidae", c: "Pristis", t: "Testere Balığı", l: "Pristis pristis", sol: "Solungaç", ure: "Canlı Doğurur", isi: "Değişken" },
+            { k: ["balina köpek balığı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Chondrichthyes", tk: "Orectolobiformes", fam: "Rhincodontidae", c: "Rhincodon", t: "Balina Köpek Balığı", l: "Rhincodon typus", sol: "Solungaç", ure: "Canlı Doğurur", isi: "Değişken" },
+            { k: ["vatoz"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Chondrichthyes", tk: "Myliobatiformes", fam: "Dasyatidae", c: "Dasyatis", t: "Vatoz", l: "Dasyatis pastinaca", sol: "Solungaç", ure: "Canlı Doğurur", isi: "Değişken" },
+
+            // --- YUMUŞAKÇALAR VE DİĞERLERİ ---
+            { k: ["istakoz"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Malacostraca", tk: "Decapoda", fam: "Nephropidae", c: "Homarus", t: "İstakoz", l: "Homarus", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["mavi yengeç"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Malacostraca", tk: "Decapoda", fam: "Portunidae", c: "Callinectes", t: "Mavi Yengeç", l: "Callinectes sapidus", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["yengeç"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Malacostraca", tk: "Decapoda", fam: "Brachyura", c: "-", t: "Yengeç", l: "Brachyura", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["kerevit", "tatlı su istakozu"], g: "Omurgasızlar", a: "Animalia", s: "Arthropoda", sn: "Malacostraca", tk: "Decapoda", fam: "Astacidae", c: "Astacus", t: "Kerevit", l: "Astacus astacus", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["salyangoz"], g: "Omurgasızlar", a: "Animalia", s: "Mollusca", sn: "Gastropoda", tk: "Stylommatophora", fam: "Helicidae", c: "Helix", t: "Salyangoz", l: "Helix pomatia", sol: "Manto/Akciğer", ure: "Hermafrodit", isi: null },
+            { k: ["kalamar"], g: "Omurgasızlar", a: "Animalia", s: "Mollusca", sn: "Cephalopoda", tk: "Teuthida", fam: "-", c: "Loligo", t: "Kalamar", l: "Loligo vulgaris", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["humbolt", "humbolt kalamarı"], g: "Omurgasızlar", a: "Animalia", s: "Mollusca", sn: "Cephalopoda", tk: "Oegopsida", fam: "Ommastrephidae", c: "Dosidicus", t: "Humbolt Kalamarı", l: "Dosidicus gigas", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["sübya", "mürekkep balığı"], g: "Omurgasızlar", a: "Animalia", s: "Mollusca", sn: "Cephalopoda", tk: "Sepiida", fam: "Sepiidae", c: "Sepia", t: "Sübya (Mürekkep Balığı)", l: "Sepia officinalis", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["ahtapot"], g: "Omurgasızlar", a: "Animalia", s: "Mollusca", sn: "Cephalopoda", tk: "Octopoda", fam: "-", c: "Octopus", t: "Ahtapot", l: "Octopus vulgaris", sol: "Solungaç", ure: "Eşeyli", isi: null },
+            { k: ["toprak solucanı"], g: "Omurgasızlar", a: "Animalia", s: "Annelida", sn: "Oligochaeta", tk: "-", fam: "Lumbricidae", c: "Lumbricus", t: "Toprak Solucanı", l: "Lumbricus terrestris", sol: "Deri", ure: "Hermafrodit", isi: null },
+            { k: ["tenya"], g: "Omurgasızlar", a: "Animalia", s: "Platyhelminthes", sn: "Cestoda", tk: "-", fam: "Taeniidae", c: "Taenia", t: "Sığır Tenyası", l: "Taenia saginata", sol: "Difüzyon", ure: "Hermafrodit", isi: null },
+            { k: ["deniz yıldızı"], g: "Omurgasızlar", a: "Animalia", s: "Echinodermata", sn: "Asteroidea", tk: "-", fam: "-", c: "Asterias", t: "Deniz Yıldızı", l: "Asterias rubens", sol: "Tüp Ayak", ure: "Rejenerasyon", isi: null },
+            { k: ["sünger"], g: "Omurgasızlar", a: "Animalia", s: "Porifera", sn: "-", tk: "-", fam: "-", c: "Spongia", t: "Banyo Süngeri", l: "Spongia officinalis", sol: "Difüzyon", ure: "Tomurcuklanma", isi: null },
+
+            // --- AMFİBİ VE SÜRÜNGEN ---
+            { k: ["kurbağa"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Amphibia", tk: "Anura", fam: "Ranidae", c: "Rana", t: "Su Kurbağası", l: "Rana ridibunda", sol: "Deri/Akciğer", ure: "Metamorfoz", isi: "Değişken" },
+            { k: ["semender"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Amphibia", tk: "Caudata", fam: "Salamandridae", c: "Salamandra", t: "Semender", l: "Salamandra salamandra", sol: "Deri/Akciğer", ure: "Metamorfoz", isi: "Değişken" },
+            { k: ["anakonda"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Squamata", fam: "Boidae", c: "Eunectes", t: "Anakonda", l: "Eunectes murinus", sol: "Akciğer", ure: "Canlı Doğurur", isi: "Değişken" },
+            { k: ["kobra"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Squamata", fam: "Elapidae", c: "Naja", t: "Kobra", l: "Naja naja", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            { k: ["engerek"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Squamata", fam: "Viperidae", c: "Vipera", t: "Engerek", l: "Vipera ammodytes", sol: "Akciğer", ure: "Canlı/Yumurta", isi: "Değişken" },
+            { k: ["amerikan timsahı"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Crocodilia", fam: "Alligatoridae", c: "Alligator", t: "Amerikan Timsahı", l: "Alligator mississippiensis", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            { k: ["nil timsahı", "timsah"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Crocodilia", fam: "Crocodylidae", c: "Crocodylus", t: "Nil Timsahı", l: "Crocodylus niloticus", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            { k: ["amazon timsahı", "kayman"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Crocodilia", fam: "Alligatoridae", c: "Caiman", t: "Kayman", l: "Caiman crocodilus", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            { k: ["yılan", "kara yılan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Squamata", fam: "Colubridae", c: "-", t: "Yılan", l: "Serpentes", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            { k: ["kaplumbağa"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Testudines", fam: "Testudinidae", c: "Testudo", t: "Kara Kaplumbağası", l: "Testudo graeca", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            { k: ["iguana"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Squamata", fam: "Iguanidae", c: "Iguana", t: "Yeşil İguana", l: "Iguana iguana", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            { k: ["çıngıraklı yılan"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Squamata", fam: "Viperidae", c: "Crotalus", t: "Çıngıraklı Yılan", l: "Crotalus", sol: "Akciğer", ure: "Canlı Doğurur", isi: "Değişken" },
+            { k: ["komodo ejderi"], g: "Omurgalılar", a: "Animalia", s: "Chordata", sn: "Reptilia", tk: "Squamata", fam: "Varanidae", c: "Varanus", t: "Komodo Ejderi", l: "Varanus komodoensis", sol: "Akciğer", ure: "Yumurta", isi: "Değişken" },
+            
+            // --- BİTKİ, MANTAR, TEK HÜCRELİ (DEVAMI) ---
+            { k: ["amip"], g: "Tek Hücreli", a: "Protista", s: "Sarcomastigophora", sn: "Kök Ayaklılar", tk: "-", fam: "-", c: "Amoeba", t: "Amip", l: "Amoeba proteus", sol: "Difüzyon", ure: "Bölünme", isi: null },
+            { k: ["öglena"], g: "Tek Hücreli", a: "Protista", s: "Euglenozoa", sn: "Kamçılılar", tk: "Euglenales", fam: "-", c: "Euglena", t: "Öglena", l: "Euglena viridis", sol: "Difüzyon", ure: "Boyuna Bölünme", isi: null },
+            { k: ["paramesyum", "terliksi"], g: "Tek Hücreli", a: "Protista", s: "Ciliophora", sn: "Silliler", tk: "-", fam: "-", c: "Paramecium", t: "Terliksi Hayvan", l: "Paramecium caudatum", sol: "Difüzyon", ure: "Bölünme / Konjugasyon", isi: null },
+            { k: ["plazmodyum", "sıtma"], g: "Tek Hücreli", a: "Protista", s: "Apicomplexa", sn: "Sporlular", tk: "-", fam: "-", c: "Plasmodium", t: "Sıtma Mikrobu", l: "Plasmodium falciparum", sol: "Difüzyon", ure: "Sporla (Metagenez)", isi: null },
+            { k: ["kara yosunu"], g: "Bitkiler", a: "Plantae", s: "Bryophyta", sn: "Bryopsida", tk: "-", fam: "-", c: "-", t: "Karayosunu", l: "Bryophyta", sol: "Stoma Yok", ure: "Sporla (Metagenez)", isi: null },
+            { k: ["eğrelti otu"], g: "Bitkiler", a: "Plantae", s: "Pteridophyta", sn: "Polypodiopsida", tk: "-", fam: "-", c: "Nephrolepis", t: "Eğrelti Otu", l: "Nephrolepis exaltata", sol: "Stoma", ure: "Sporla (Metagenez)", isi: null },
+            { k: ["mantar"], g: "Mantarlar", a: "Fungi", s: "Basidiomycota", sn: "Agaricomycetes", tk: "Agaricales", fam: "Agaricaceae", c: "Agaricus", t: "Kültür Mantarı", l: "Agaricus bisporus", sol: "Oksijenli", ure: "Sporla", isi: null },
+            { k: ["küf", "ekmek küfü"], g: "Mantarlar", a: "Fungi", s: "Zygomycota", sn: "-", tk: "-", fam: "-", c: "Rhizopus", t: "Ekmek Küfü", l: "Rhizopus stolonifer", sol: "Fermantasyon", ure: "Sporla", isi: null },
+            { k: ["maya", "bira mayası"], g: "Mantarlar", a: "Fungi", s: "Ascomycota", sn: "-", tk: "-", fam: "-", c: "Saccharomyces", t: "Bira Mayası", l: "Saccharomyces cerevisiae", sol: "Fermantasyon", ure: "Tomurcuklanma", isi: null },
+        ];
+
+        // Veritabanı Sayaç
+        const canliSayisi = new Set(DATABASE.map(d => d.t + "|" + d.l)).size;
+        document.getElementById("dbCount").innerText = "Listede " + canliSayisi + " canlı var. Listede olmayanlar için Google'da arama önerilir.";
+
+        function analyze() {
+            const input = document.getElementById('searchInput').value;
+            const resultArea = document.getElementById('resultArea');
+            const notFoundBox = document.getElementById('notFoundBox');
+            const groupInfoArea = document.getElementById('groupInfoArea');
+            
+            if(!input) return;
+
+            resultArea.classList.add('hidden');
+            groupInfoArea.classList.add('hidden');
+            notFoundBox.classList.add('hidden');
+
+            // Boşlukları ve Türkçe karakterleri temizle
+            const cleanInput = cleanText(input);
+            const cleanInputNoSpace = cleanInput.replace(/\s+/g, '');
+
+            let match = null;
+
+            // 1. ADIM: Tam Eşleşme (Boşluklu veya Boşluksuz)
+            match = DATABASE.find(item => item.k.some(k => {
+                const dbKey = cleanText(k);
+                const dbKeyNoSpace = dbKey.replace(/\s+/g, '');
+                return dbKey === cleanInput || dbKeyNoSpace === cleanInputNoSpace;
+            }));
+
+            // 2. ADIM: Kelime Başlangıcı
+            if (!match) {
+                match = DATABASE.find(item => item.k.some(k => cleanText(k).startsWith(cleanInput)));
+            }
+
+            // 3. ADIM: İçerme
+            if (!match) {
+                match = DATABASE.find(item => item.k.some(k => cleanText(k).includes(cleanInput)));
+            }
+
+            if(match) {
+                renderResult(match);
+            } else {
+                renderNotFound(input);
+            }
+        }
+
+        function renderNotFound(input) {
+            const notFoundBox = document.getElementById('notFoundBox');
+            notFoundBox.classList.remove('hidden');
+            const q = encodeURIComponent(input);
+            input = String(input).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+            notFoundBox.innerHTML = `
+                <div class="flex flex-col gap-3 w-full">
+                    <div class="flex items-center gap-2 text-red-400 font-bold">
+                        <span>⚠</span> 
+                        <span>"${input}" veritabanımızda henüz yok.</span>
+                    </div>
+                    <a href="https://www.google.com/search?q=${q}+biyolojik+s%C4%B1n%C4%B1fland%C4%B1rma" target="_blank" rel="noopener" 
+                       class="bg-blue-600 hover:bg-blue-500 text-white text-center py-3 px-4 rounded-xl font-bold transition-colors shadow-lg flex items-center justify-center gap-2">
+                       🌐 Google'da Ara: ${input}
+                    </a>
+                </div>
+            `;
+        }
+
+        function renderResult(data) {
+            document.getElementById('resultArea').classList.remove('hidden');
+
+            document.getElementById('speciesName').innerText = data.t;
+            document.getElementById('latinName').innerText = data.l;
+            document.getElementById('respText').innerText = data.sol;
+            document.getElementById('repoText').innerText = data.ure;
+
+            // Görsel
+            const imgEl = document.getElementById('wikiImage');
+            const loader = document.getElementById('imageLoader');
+            const err = document.getElementById('imageError');
+            const googleLink = document.getElementById('googleLink');
+            
+            imgEl.classList.add('opacity-0');
+            loader.classList.remove('hidden');
+            err.classList.add('hidden');
+            googleLink.href = `https://www.google.com/search?tbm=isch&q=${data.t}`; 
+
+            // Eğer özel arama terimi (s_wiki) varsa onu kullan, yoksa Latince adını kullan
+            const searchTerm = data.s_wiki || data.l;
+            const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&redirects=1&titles=${encodeURIComponent(searchTerm)}&prop=pageimages|info&inprop=url&format=json&pithumbsize=600&origin=*`;
+            
+            fetch(wikiUrl)
+                .then(res => res.json())
+                .then(json => {
+                    const pages = json.query.pages;
+                    const pageId = Object.keys(pages)[0];
+                    if (pageId != "-1" && pages[pageId].thumbnail) {
+                        imgEl.src = pages[pageId].thumbnail.source;
+                        loader.classList.add('hidden');
+                    } else {
+                        throw new Error("Resim yok");
+                    }
+                })
+                .catch(() => {
+                    loader.classList.add('hidden');
+                    err.classList.remove('hidden');
+                });
+
+            // Rozetler
+            const badge = document.getElementById('groupBadge');
+            const tempBox = document.getElementById('tempBox');
+            
+            badge.innerText = data.g;
+            let badgeClass = "badge-invert";
+            if (data.g.includes("Omurgalı")) badgeClass = "badge-vert";
+            else if (data.g.includes("Bitki")) badgeClass = "badge-plant";
+            else if (data.g.includes("Mantar")) badgeClass = "badge-fungi";
+            else if (data.g.includes("Tek")) badgeClass = "badge-micro";
+            badge.className = `px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest border ${badgeClass}`;
+
+            if (data.isi) {
+                tempBox.classList.remove('hidden');
+                document.getElementById('tempText').innerText = data.isi;
+            } else {
+                tempBox.classList.add('hidden');
+            }
+
+            // Hiyerarşi
+            const list = document.getElementById('hierarchyList');
+            list.innerHTML = '';
+            
+            let phylumText = data.s;
+            if (data.s.includes("Chordata")) phylumText += " (Omurgalılar)";
+            else if (data.g === "Omurgasızlar") phylumText += " (Omurgasızlar)";
+
+            const steps = [
+                { l: "Alem (Kingdom)", v: data.a },
+                { l: "Şube (Phylum)", v: phylumText },
+                { l: "Sınıf (Class)", v: data.sn },
+                { l: "Takım (Order)", v: data.tk },
+                { l: "Familia (Family)", v: data.fam },
+                { l: "Cins (Genus)", v: data.c },
+                { l: "Tür (Species)", v: data.t } 
+            ];
+
+            steps.forEach((step, index) => {
+                const val = (step.v && step.v !== "-") ? step.v : "<span class='opacity-30 italic'>Belirtilmemiş</span>";
+                const isLast = index === steps.length - 1;
+
+                list.innerHTML += `
+                    <div class="relative pl-10 pb-2 fade-in-up ${isLast ? 'last-item' : ''}" style="animation-delay: ${index * 50}ms">
+                        <div class="timeline-line"></div>
+                        <div class="absolute left-4 top-4 w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 z-10 flex items-center justify-center">
+                            <div class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col sm:flex-row justify-between items-center gap-2 hover:bg-slate-700/50 transition-colors">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest min-w-[120px]">${step.l}</span>
+                            <span class="text-white font-bold text-lg text-right break-words">${val}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // --- GRUP ÖZELLİKLERİ KARTI GÖSTERİMİ ---
+            const groupInfoArea = document.getElementById('groupInfoArea');
+            const groupTitle = document.getElementById('groupTitle');
+            const groupList = document.getElementById('groupFeaturesList');
+            
+            // Önce Sınıf (Class) anahtarına bak, yoksa Şube (Phylum), o da yoksa Alem (Kingdom)
+            let info = GROUP_INFO[data.sn] || GROUP_INFO[data.s] || GROUP_INFO[data.a];
+
+            if (info) {
+                groupInfoArea.classList.remove('hidden');
+                groupTitle.innerText = info.title;
+                groupList.innerHTML = info.features.map(f => `
+                    <div class="flex items-start gap-2">
+                        <span class="text-indigo-400 mt-1">●</span>
+                        <span>${f}</span>
+                    </div>
+                `).join('');
+            } else {
+                groupInfoArea.classList.add('hidden');
+            }
+        }
+
+        document.getElementById("searchInput").addEventListener("keyup", function(e) {
+            if (e.key === "Enter") analyze();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koleoptil Deneyleri</title>
+<style>
+:root{
+  --bg:#f5f8f1; --card:#ffffff; --ink:#1f2a1c; --muted:#5b6956; --line:#dde5d5;
+  --green:#3f8f3a; --green-d:#2c6a28; --green-soft:#e7f4df;
+  --auxin:#ff8a1f; --auxin-soft:#fff1e2; --sun:#f2b800; --sun-soft:#fff8d6;
+  --blue:#2f6fd6; --blue-soft:#e8f0fd; --good:#2e8b3d; --good-soft:#e3f4e5;
+  --bad:#c9412f; --bad-soft:#fbe7e3; --mid:#b07a00; --mid-soft:#fff3d1;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.25;margin:0}
+p{margin:.4em 0 .8em}
+
+/* üst bar */
+.top{background:linear-gradient(120deg,#2c6a28,#4d9c3f);color:#fff;padding:14px 20px 0;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
+.logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px}
+.brand h1{font-size:22px}
+.brand p{margin:0;font-size:14px;opacity:.85}
+.tabs{display:flex;gap:6px;max-width:1200px;margin:12px auto 0;overflow-x:auto}
+.tabs button{border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 18px;border-radius:12px 12px 0 0;font-weight:600;white-space:nowrap}
+.tabs button.on{background:var(--bg);color:var(--green-d)}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.tab{display:none}.tab.on{display:block}
+
+/* ortak */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.lead{font-size:18px;color:var(--muted);max-width:820px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--ink)}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-d)}
+.btn.on{background:var(--green-soft);border-color:var(--green);color:var(--green-d)}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--auxin);border:1px solid #a84f00}
+.sw{width:16px;height:12px;border-radius:3px;border:1px solid #4f8a3c}
+.ray-i{width:18px;height:0;border-top:3px dashed var(--sun)}
+
+/* 1. bölüm: slaytlar */
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-weight:600;color:var(--muted)}
+.pills button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green-soft);color:var(--green-d);margin-right:6px;font-size:13px}
+.pills button.on{border-color:var(--green);color:var(--green-d);background:var(--green-soft)}
+.pills button.on .n{background:var(--green);color:#fff}
+.slide{display:none}.slide.on{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.slide h2{font-size:26px;margin-bottom:8px;color:var(--green-d)}
+.viz{display:flex;flex-direction:column;align-items:center;gap:12px}
+.viz svg{width:100%;max-width:340px;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.box{border-radius:12px;padding:12px 14px;margin:10px 0}
+.box.tip{background:var(--sun-soft);border:1px solid #f0dc8a}
+.box.key{background:var(--green-soft);border:1px solid #c4e2b4}
+.box.aux{background:var(--auxin-soft);border:1px solid #ffd2a6}
+.slider-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;width:100%;max-width:340px;font-size:15px}
+.slider-row input{width:100%;accent-color:var(--green)}
+.msg{font-weight:600;color:var(--green-d);min-height:1.5em;text-align:center}
+.chain{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.chain div{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;opacity:.35;transition:opacity .4s, border-color .4s}
+.chain div.lit{opacity:1;border-color:var(--sun)}
+.chain>div>b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--sun);color:#3a2c00;font-size:14px}
+.slide-ctrl{display:flex;justify-content:space-between;margin-top:22px}
+.counter{background:#fff;border:2px solid var(--green);border-radius:12px;padding:8px 14px;text-align:center;font-weight:700;color:var(--green-d);width:100%;max-width:340px}
+.counter span{font-weight:600;color:var(--muted);font-size:14.5px}
+.why-list{padding-left:22px}.why-list li{margin-bottom:8px}
+.zoom-steps div{opacity:.35}
+
+/* 2. bölüm: malzemeler */
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin:16px 0 24px}
+.mat{display:flex;flex-direction:column;gap:8px}
+.mat h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mat .swatch{width:26px;height:26px;border-radius:7px;border:2px solid rgba(0,0,0,.25);flex:none}
+.mat svg{width:100%;height:auto;border-radius:10px;background:#f1f7ff;border:1px solid var(--line)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.bdg{font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px}
+.bdg.yes{background:var(--good-soft);color:var(--good)}
+.bdg.no{background:var(--bad-soft);color:var(--bad)}
+.bdg.na{background:#eef0ec;color:var(--muted)}
+.mat dl{margin:0;font-size:15.5px}
+.mat dt{font-weight:700;color:var(--green-d);margin-top:6px}
+.mat dd{margin:0}
+.mat .used{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:16px}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.cmp th{background:var(--green-soft);color:var(--green-d)}
+table.cmp td.y{color:var(--good);font-weight:700}
+table.cmp td.n{color:var(--bad);font-weight:700}
+table.cmp td.x{color:var(--muted)}
+.tbl-wrap{overflow-x:auto}
+
+/* 3. bölüm: deneyler */
+.exp-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.exp-nav button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;text-align:left}
+.exp-nav button .y{font-size:24px;font-weight:800;color:var(--green)}
+.exp-nav button .t{display:block;font-size:14.5px;color:var(--muted);font-weight:600}
+.exp-nav button.on{border-color:var(--green);background:var(--green-soft)}
+.exp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.exp-head h2{font-size:24px;color:var(--green-d)}
+.who{font-size:14px;color:var(--muted);font-weight:600}
+.q{font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:10px;padding:8px 12px;display:inline-block}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0}
+.toolbar .lbl{font-size:14px;color:var(--muted);font-weight:600;margin-right:4px}
+.env{font-weight:700;border-radius:10px;padding:6px 12px;background:#1b2238;color:#dfe6ff;font-size:14px}
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.setup{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .2s, box-shadow .2s}
+.setup:hover{border-color:#a9cf98}
+.setup.sel{border-color:var(--green);box-shadow:0 0 0 3px rgba(63,143,58,.18)}
+.setup-h{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:flex-start;min-height:2.6em}
+.setup-h .num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:13px}
+.setup svg{width:100%;height:auto;border-radius:10px}
+.res{display:flex;flex-direction:column;gap:4px}
+.chip{font-size:13.5px;font-weight:700;border-radius:8px;padding:3px 8px;background:#eef0ec;color:var(--muted)}
+.chip.yes{background:var(--good-soft);color:var(--good)}
+.chip.no{background:var(--bad-soft);color:var(--bad)}
+.chip.mid{background:var(--mid-soft);color:var(--mid)}
+.why{margin-top:16px}
+.why h3{font-size:20px;margin-bottom:10px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;background:#f7f9f5;border:1px solid var(--line);opacity:0;transform:translateY(6px);animation:in .35s forwards}
+.steps li .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:#9aa596}
+.steps li.ok .ic{background:var(--good)} .steps li.bad .ic{background:var(--bad)}
+.steps li .st{font-size:13px;font-weight:700;color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.03em}
+.steps li.final{background:var(--sun-soft);border-color:#f0dc8a;font-weight:700}
+.steps li.final .ic{background:var(--sun);color:#3a2c00}
+@keyframes in{to{opacity:1;transform:none}}
+.hint{color:var(--muted);font-style:italic}
+.concl{margin-top:16px;background:var(--green-soft);border:1px solid #c4e2b4}
+.concl h3{color:var(--green-d);margin-bottom:6px}
+.next-q{margin-top:8px;font-size:15px;color:var(--muted)}
+
+/* ışık oku animasyonu */
+.ray{stroke:#f2b800;stroke-width:2.2;stroke-dasharray:6 5;animation:ray .7s linear infinite}
+@keyframes ray{to{stroke-dashoffset:-11}}
+
+footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13.5px}
+
+@media (max-width:820px){
+  .slide.on{grid-template-columns:1fr}
+  .exp-head{grid-template-columns:1fr}
+  body{font-size:16px}
+  .mat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div>
+      <h1>Koleoptil Deneyleri</h1>
+      <p>11. Sınıf Biyoloji · Bitkilerde ışığa yönelme (fototropizma)</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="t1" class="on">1 · Temel Bilgiler</button>
+    <button data-tab="t2">2 · Malzemeler</button>
+    <button data-tab="t3">3 · Deneyler</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ 1. TEMEL BİLGİLER ============ -->
+<section class="tab on" id="t1">
+  <div class="pills" id="pills">
+    <button class="on" data-s="0"><span class="n">1</span>Koleoptil</button>
+    <button data-s="1"><span class="n">2</span>Hücreler</button>
+    <button data-s="2"><span class="n">3</span>Oksin hormonu</button>
+    <button data-s="3"><span class="n">4</span>Işık</button>
+    <button data-s="4"><span class="n">5</span>Oksin göçü</button>
+    <button data-s="5"><span class="n">6</span>Neden gölge taraf uzar?</button>
+  </div>
+
+  <div class="slide on" data-s="0">
+    <div>
+      <h2>Koleoptil nedir?</h2>
+      <p>Buğday, yulaf ve mısır gibi bitkilerin tohumu çimlenince topraktan önce ince, silindir biçiminde bir kılıf çıkar. Bu kılıfa <b>koleoptil</b> denir.</p>
+      <p>Koleoptil, henüz açılmamış ilk yaprağı sarar ve toprağı delip çıkarken onu korur.</p>
+      <div class="box key"><b>Bilim insanları neden koleoptili seçti?</b><br>Koleoptilin yapısı basittir, hızlı uzar ve ışığa çok belirgin biçimde yönelir. Ucunu kesmek, kapatmak ya da araya bir şey koymak kolaydır.</div>
+    </div>
+    <div class="viz">
+      <svg viewBox="0 0 320 300" aria-label="Koleoptil çizimi">
+        <rect width="320" height="300" fill="#f1f7ff"/>
+        <rect y="200" width="320" height="100" fill="#8a5a3b"/>
+        <path d="M150,232 C140,255 128,265 112,285 M160,234 C160,258 162,272 158,296 M170,232 C182,252 196,262 214,280" stroke="#efe6cf" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="160" cy="216" rx="34" ry="20" fill="#e2c27a" stroke="#b08a3e" stroke-width="2"/>
+        <path d="M146,208 L146,82 C146,52 174,52 174,82 L174,208 Z" fill="#bfe6a6" stroke="#3f7d35" stroke-width="2"/>
+        <path d="M154,206 L154,98 C154,80 166,80 166,98 L166,206" fill="#78c25a" fill-opacity=".55" stroke="#3f7d35" stroke-dasharray="4 3"/>
+        <g font-size="14" fill="#1f2a1c" font-family="Segoe UI,sans-serif">
+          <line x1="174" y1="66" x2="214" y2="50" stroke="#555"/><text x="218" y="54">Koleoptil ucu</text>
+          <line x1="175" y1="150" x2="214" y2="150" stroke="#555"/><text x="218" y="155">Koleoptil</text>
+          <line x1="158" y1="125" x2="96" y2="110" stroke="#555"/><text x="30" y="108">İlk yaprak</text>
+          <line x1="127" y1="218" x2="80" y2="226" stroke="#fff"/><text x="22" y="231" fill="#fff">Tohum</text>
+          <line x1="200" y1="268" x2="232" y2="262" stroke="#fff"/><text x="236" y="266" fill="#fff">Kök</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide" data-s="1">
+    <div>
+      <h2>Hücreler uzayarak büyür</h2>
+      <p>Koleoptil, üst üste dizilmiş <b>hücrelerden</b> oluşur. Koleoptil boyca uzarken hücreler genellikle bölünmez; var olan hücreler <b>boyuna uzar</b>.</p>
+      <p>Şekilde koleoptilin sol yarısındaki ve sağ yarısındaki hücreleri ayrı ayrı uzatabilirsin. Kaydırıcıları oynat ve ne olduğuna bak.</p>
+      <div class="box key">
+        <b>İki taraf eşit uzarsa</b> koleoptil dik büyür.<br>
+        <b>Bir taraf daha çok uzarsa</b> koleoptil öbür tarafa doğru kıvrılır.
+      </div>
+      <div class="box tip"><b>Eğilirken hücre sayısı artar mı?</b><br><b>Hayır.</b> Koleoptilin eğilmesi hücre bölünmesiyle değil, hücre <b>uzamasıyla</b> olur. İki tarafta da hücre sayısı aynı kalır; yalnızca bir taraftaki hücreler daha uzun olur. Kaydırıcıları oynatırken sağdaki sayaca bak: sayı hiç değişmiyor.</div>
+      <p class="hint">Bir bando takımı dönerken dış sıradakiler büyük, iç sıradakiler küçük adım atar. Kimse sıradan çıkmaz, kişi sayısı değişmez; yalnızca adımların boyu farklıdır. Takım, adımları kısa olan tarafa döner.</p>
+      <p class="hint">Hücre bölünmesiyle büyüme kök ucu ve gövde ucu gibi bölünür dokularda (meristem) olur. Koleoptilin ışığa eğilmesi ise var olan hücrelerin uzamasıdır.</p>
+    </div>
+    <div class="viz">
+      <svg id="simCells" viewBox="0 0 220 270"></svg>
+      <div class="slider-row"><span>Sol taraf hücreleri</span><input type="range" id="slL" min="0" max="100" value="0"><b id="vL">0</b></div>
+      <div class="slider-row"><span>Sağ taraf hücreleri</span><input type="range" id="slR" min="0" max="100" value="0"><b id="vR">0</b></div>
+      <div class="counter" id="cellCount"></div>
+      <div class="msg" id="cellMsg"></div>
+    </div>
+  </div>
+
+  <div class="slide" data-s="2">
+    <div>
+      <h2>Oksin: büyüme hormonu</h2>
+      <p><b>Hormon</b>, bir yerde az miktarda üretilip başka yerlere taşınan ve oradaki hücrelerin çalışmasını değiştiren kimyasal bir habercidir.</p>
+      <p><b>Oksin</b> bir bitki hormonudur:</p>
+      <ol>
+        <li>Koleoptilin <b>ucunda</b> üretilir.</li>
+        <li>Uçtan <b>aşağıya doğru</b> taşınır.</li>
+        <li>Ulaştığı hücrelerin <b>uzamasını</b> sağlar.</li>
+      </ol>
+      <div class="box aux"><b>Kural:</b> Oksin hangi tarafa çok giderse o taraftaki hücreler daha çok uzar.</div>
+      <div class="legend"><span><i class="dot"></i>Oksin</span><span><i class="sw" style="background:hsl(105,55%,74%)"></i>Oksinsiz hücre</span><span><i class="sw" style="background:hsl(55,68%,70%)"></i>Oksin almış hücre</span></div>
+    </div>
+    <div class="viz">
+      <svg id="simAux" viewBox="0 0 220 270"></svg>
+      <div><button class="btn primary" id="playAux">▶ Oynat</button> <button class="btn" id="resetAux">↺ Baştan</button></div>
+      <div class="msg">Burada ışık yok: oksin iki tarafa eşit iner, koleoptil dik uzar.</div>
+    </div>
+  </div>
+
+  <div class="slide" data-s="3">
+    <div>
+      <h2>Işık oksini nasıl yönlendirir?</h2>
+      <p>Işık bir yandan gelirse koleoptilin ucu bunu algılar ve oksin <b>gölgede kalan tarafa</b> geçer. Gölge taraftaki hücreler daha çok uzar, koleoptil ışığa doğru kıvrılır.</p>
+      <div class="chain" id="chain">
+        <div><b>1</b>Işık bir yandan gelir.</div>
+        <div><b>2</b>Koleoptilin ucu ışığı algılar.</div>
+        <div><b>3</b>Oksin gölge tarafa geçer.</div>
+        <div><b>4</b>Gölge taraftaki hücreler daha çok uzar.</div>
+        <div><b>5</b>Koleoptil ışığa doğru kıvrılır.</div>
+      </div>
+      <div class="box tip">Bitkinin ışık uyaranına göre yönelmesine <b>fototropizma</b> denir. Uyarana doğru yönelme <b>pozitif</b>, uyaranın tersine yönelme <b>negatif</b> tropizmadır. Koleoptil ışığa göre pozitif fototropizma gösterir.</div>
+    </div>
+    <div class="viz">
+      <svg id="simLight" viewBox="0 0 220 270"></svg>
+      <div class="seg" id="lightSeg">
+        <button class="btn" data-l="left">Işık soldan</button>
+        <button class="btn on" data-l="right">Işık sağdan</button>
+        <button class="btn" data-l="all">Her yönden</button>
+        <button class="btn" data-l="none">Karanlık</button>
+      </div>
+      <div><button class="btn primary" id="playLight">▶ Oynat</button></div>
+      <div class="msg" id="lightMsg"></div>
+      <div class="hint" style="font-size:14px;text-align:center">Topraktaki sayılar: sol ve sağ taraftan aşağı inen oksin parçacığı sayısı.</div>
+    </div>
+  </div>
+
+  <div class="slide" data-s="4">
+    <div>
+      <h2>Oksin göçü: oksin karanlık tarafa kaçar</h2>
+      <p>Koleoptilin ucunu büyüttük. Ortadaki kesikli çizgi koleoptili ışık alan ve karanlık kalan iki yarıya ayırıyor. Oynat ve oksinin nereye gittiğini izle.</p>
+      <div class="chain" id="migSteps">
+        <div><b>1</b><span><b>Oksin sentezi:</b> Oksin koleoptilin uç kısmında üretilir.</span></div>
+        <div><b>2</b><span><b>Karanlık tarafa göç:</b> Tek yönden ışık gelince oksin ışığın geldiği taraftan uzaklaşır ve karanlıkta kalan tarafa taşınır. Bu göç <b>uçta</b>, yana doğru olur.</span></div>
+        <div><b>3</b><span><b>Birikme ve aşağı iniş:</b> Oksin karanlık tarafta birikir ve o taraftan aşağı iner. Bu taraftaki hücreler daha çok boyca uzar (6. adım).</span></div>
+        <div><b>4</b><span><b>Işığa doğru bükülme:</b> Karanlık taraf uzayıp ışık alan taraf kısa kalınca koleoptil ışığın geldiği yöne bükülür (4. adım).</span></div>
+      </div>
+      <div class="box tip"><b>Dikkat:</b> Işığı oksin algılamaz; ışığı uçtaki ışığa duyarlı proteinler (fotoreseptörler) algılar. Oksin bu uyarı sonucunda yer değiştirir. Işık oksini yok etmez: sayaçlarda iki tarafın toplamı, ışıklı ve karanlık ortamda yaklaşık aynıdır.</div>
+      <div class="box key"><b>Deneylerle bağlantı:</b> Göç uçta olduğu için 1913'te mika gölge tarafa konunca karanlık tarafa geçen oksin aşağı inemedi ve yönelim olmadı.</div>
+    </div>
+    <div class="viz">
+      <svg id="migSvg" viewBox="0 0 340 330" aria-label="Koleoptil ucunda oksinin karanlık tarafa göçü"></svg>
+      <div class="seg" id="migSeg">
+        <button class="btn" data-l="left">Işık soldan</button>
+        <button class="btn on" data-l="right">Işık sağdan</button>
+        <button class="btn" data-l="none">Karanlık</button>
+      </div>
+      <div><button class="btn primary" id="playMig">▶ Oynat</button></div>
+      <div class="counter" id="migCount"></div>
+    </div>
+  </div>
+
+  <div class="slide" data-s="5">
+    <div>
+      <h2>Neden ışık alan taraf değil de karşısı uzar?</h2>
+      <ol class="why-list">
+        <li><b>Işığı uç algılar.</b> Koleoptilin ucundaki hücrelerde ışığa duyarlı özel proteinler (fotoreseptörler) bulunur.</li>
+        <li><b>Oksin ışıktan kaçar.</b> Işık bir yandan gelince uçtaki taşıyıcılar oksini ışıktan uzağa, <b>gölge tarafa</b> taşır. Işık oksini yok etmez; yalnızca yerini değiştirir. Toplam oksin miktarı aynı kalır.</li>
+        <li><b>Gölge taraftaki hücreler daha çok oksin alır.</b> Oksin aşağı inerken gölge taraftaki hücrelere daha çok, ışık alan taraftakilere daha az ulaşır.</li>
+        <li><b>Oksin alan hücre uzar.</b> Yandaki animasyonda bu adımları iki hücrede izle.</li>
+        <li><b>Uzun taraf dışta, kısa taraf içte kalır.</b> Gölge taraf uzar, ışık alan taraf kısa kalır. Bu yüzden koleoptil kısa tarafa, yani <b>ışığa doğru</b> kıvrılır.</li>
+      </ol>
+      <div class="box key"><b>Bitkiye yararı:</b> Gövde ve yapraklar ışığa döner, daha çok ışık alır ve daha çok fotosentez yapar.</div>
+    </div>
+    <div class="viz">
+      <svg id="zoomSvg" viewBox="0 0 340 300" aria-label="Işık alan ve gölge taraftaki iki hücrenin uzaması"></svg>
+      <div><button class="btn primary" id="playZoom">▶ Oynat</button></div>
+      <div class="chain zoom-steps" id="zoomSteps" style="width:100%;max-width:340px">
+        <div><b>1</b>Oksin hücrelere ulaşır: gölge tarafa çok, ışık alan tarafa az.</div>
+        <div><b>2</b>Oksin, hücrenin dışarıya H⁺ (asit) pompalamasını sağlar.</div>
+        <div><b>3</b>Asitlenen hücre duvarı gevşer, esneyebilir hâle gelir.</div>
+        <div><b>4</b>Hücre su alır; gevşek duvar esner ve hücre boyuna uzar.</div>
+      </div>
+      <div class="counter">Hücre sayısı: önce 1 + 1 → sonra 1 + 1<br><span>Bölünme yok; aynı hücreler uzadı.</span></div>
+    </div>
+  </div>
+
+  <div class="slide-ctrl">
+    <button class="btn" id="prevS">← Geri</button>
+    <button class="btn primary" id="nextS">İleri →</button>
+  </div>
+</section>
+
+<!-- ============ 2. MALZEMELER ============ -->
+<section class="tab" id="t2">
+  <h2 style="font-size:26px;color:var(--green-d)">Deneylerde kullanılan malzemeler</h2>
+  <p class="lead">Her malzeme bir soruyu test etmek için seçildi. İki şeye bak: <b>ışığı geçiriyor mu?</b> ve <b>oksin gibi bir kimyasal maddeyi geçiriyor mu?</b> Animasyonda üst şeritte ışık, alt şeritte oksin parçacıkları malzemeye çarpıyor.</p>
+  <div class="legend"><span><i class="ray-i"></i>Işık</span><span><i class="dot"></i>Oksin</span></div>
+  <div class="mat-grid" id="matGrid"></div>
+  <h3 style="margin-bottom:10px">Karşılaştırma</h3>
+  <div class="tbl-wrap">
+  <table class="cmp" id="cmpTable">
+    <thead><tr><th>Malzeme</th><th>Işık</th><th>Kimyasal madde (oksin)</th><th>Hangi deneyde?</th><th>Hangi soruyu test etti?</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 3. DENEYLER ============ -->
+<section class="tab" id="t3">
+  <div class="exp-nav" id="expNav"></div>
+  <div class="card">
+    <div class="exp-head">
+      <div>
+        <h2 id="expTitle"></h2>
+        <div class="who" id="expWho"></div>
+        <p id="expIntro"></p>
+        <div class="q" id="expQ"></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="runAll">▶ Deneyi başlat</button>
+      <button class="btn" id="resetAll">↺ Sıfırla</button>
+      <span id="lightCtl"><span class="lbl">Işık:</span><span class="seg" id="expLightSeg"><button class="btn" data-l="left">Soldan</button><button class="btn on" data-l="right">Sağdan</button></span></span>
+      <span class="env" id="darkTag">🌙 Karanlık ortam</span>
+      <label style="font-size:15px;font-weight:600"><input type="checkbox" id="showAux" checked> Oksini göster</label>
+    </div>
+    <div class="setup-grid" id="setupGrid"></div>
+  </div>
+  <div class="card why" id="why"></div>
+  <div class="card concl" id="concl"></div>
+</section>
+</main>
+
+<footer>11. Sınıf Biyoloji · 1. Tema: Tepki · 4. Etkinlik “Bitkide Tropizma Hareketleri” (ders kitabı s. 35–37) · Mezitli 100. Yıl Anadolu Lisesi</footer>
+
+<script>
+/* =============================================================
+   Yardımcılar
+   ============================================================= */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const lp=(P,Q,t)=>[lerp(P[0],Q[0],t),lerp(P[1],Q[1],t)];
+const pt=P=>P[0].toFixed(1)+','+P[1].toFixed(1);
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const sideTr=s=>s<0?'sol':'sağ';
+const cellFill=lv=>`hsl(${(105-55*lv).toFixed(0)},${(55+15*lv).toFixed(0)}%,${(74-5*lv).toFixed(0)}%)`;
+
+/* =============================================================
+   Model: düzenekten oksin dağılımını hesaplar
+   cfg: light (left|right|all|none), tip (intact|cut|replaced|side-left|side-right),
+        cap (opaque|transparent), sleeve, barrier (gelatin|mica|mica-shade|mica-lit),
+        agar (plain|auxin|auxin-left|auxin-right)
+   ============================================================= */
+function resolveBarrier(cfg){
+  let b=cfg.barrier||null;
+  if(b==='mica-shade') b=cfg.light==='left'?'mica-right':'mica-left';
+  if(b==='mica-lit')   b=cfg.light==='left'?'mica-left':'mica-right';
+  return b;
+}
+function model(cfg){
+  const light=cfg.light||'none';
+  const dir=light==='left'||light==='right';
+  const tip=cfg.tip||'intact';
+  const agar=cfg.agar||null;
+  const barrier=resolveBarrier(cfg);
+  const tipOnTop=tip==='intact'||tip==='replaced';
+  const perceive=tipOnTop&&dir&&cfg.cap!=='opaque';
+  let L=0,R=0,src='none';
+  if(tipOnTop){
+    src='tip';
+    if(perceive){const sh=.85,li=.15; if(light==='left'){L=li;R=sh}else{L=sh;R=li}}
+    else{L=R=.5}
+  }
+  else if(tip==='side-left'){src='side';L=.9;R=.1}
+  else if(tip==='side-right'){src='side';L=.1;R=.9}
+  else if(agar==='auxin'){src='agar';L=R=.5}
+  else if(agar==='auxin-left'){src='agar';L=.9;R=.1}
+  else if(agar==='auxin-right'){src='agar';L=.1;R=.9}
+  else if(agar==='plain'){src='plain'}
+  const pre={L,R};
+  if(barrier==='mica'){L=0;R=0}
+  if(barrier==='mica-left')L=0;
+  if(barrier==='mica-right')R=0;
+  const growth=L+R, diff=R-L;
+  const grows=growth>.1, bends=grows&&Math.abs(diff)>.3;
+  const bendTo=bends?(diff>0?'left':'right'):null;   // sağ taraf çok uzarsa sola kıvrılır
+  let vis={L,R};
+  if(!grows) vis={L:0,R:0};
+  else if(!bends){const m=(L+R)/2; vis={L:m,R:m};}
+  return {cfg,light,dir,tip,agar,barrier,cap:cfg.cap||null,sleeve:!!cfg.sleeve,perceive,src,pre,L,R,growth,grows,bends,bendTo,vis};
+}
+
+function verdict(m){
+  const g=m.growth;
+  const growth=g>=.6?'Var':(g>.1?'Çok az':'Yok');
+  const gCls=growth==='Var'?'yes':(growth==='Yok'?'no':'mid');
+  let bend='Yok',bCls='no';
+  if(m.bends){
+    const yon=m.bendTo==='left'?'sola':'sağa';
+    bend=m.dir?((m.bendTo===m.light?'Işığa doğru':'Işığın tersine')+' ('+yon+')'):('Var ('+yon+')');
+    bCls='yes';
+  }
+  return {growth,gCls,bend,bCls};
+}
+
+/* Neden? adımları */
+function explain(m){
+  const S=[];
+  const shaded=m.light==='left'?'sağ':'sol';
+  // 1) Işık
+  let t;
+  if(m.light==='none') t={ok:null,text:'Ortam karanlık; ışık uyaranı yok.'};
+  else if(m.light==='all') t={ok:null,text:'Işık her yönden eşit geliyor; uç için “gölge taraf” oluşmuyor.'};
+  else if(m.tip==='cut') t={ok:false,text:m.agar?'Uç kesilmiş. Agar blok ışığı algılayamaz.':'Işığı algılayan uç kesildiği için ışık algılanamadı.'};
+  else if(m.tip==='side-left'||m.tip==='side-right') t={ok:false,text:'Uç yerinden oynatılmış.'};
+  else if(m.cap==='opaque') t={ok:false,text:'Opak başlık ışığı geçirmedi; ışık uca ulaşamadı, uç ışığı algılayamadı.'};
+  else if(m.cap==='transparent') t={ok:true,text:'Saydam başlık ışığı geçirdi; uç ışığı algıladı.'};
+  else if(m.sleeve) t={ok:true,text:'Opak yapı yalnızca alt kısmı örttü. Uç açıkta kaldı ve ışığı algıladı.'};
+  else t={ok:true,text:'Koleoptilin ucu ışığı algıladı.'};
+  S.push({h:'Işık',...t});
+  // 2) Oksin kaynağı
+  const src={
+    tip:{ok:true,text:m.tip==='replaced'?'Geri konan uç oksin üretmeye devam etti.':'Uç oksin üretti.'},
+    side:{ok:true,text:'Kesik uç oksin üretmeye devam etti; oksin yalnızca ucun değdiği yerden gövdeye geçebildi.'},
+    agar:{ok:true,text:'Uçların ürettiği oksin önceden agara geçmişti; şimdi agardan gövdeye geçti. Uç olmadan da!'},
+    plain:{ok:false,text:'Agar blokta oksin yok; gövdeye oksin geçmedi.'},
+    none:{ok:false,text:'Oksini üreten uç kesildi; gövdeye oksin gelmedi.'}
+  }[m.src];
+  S.push({h:'Oksin kaynağı',...src});
+  // 3) Dağılım
+  if(m.src==='tip'||m.src==='side'||m.src==='agar'){
+    if(m.perceive) S.push({h:'Oksinin dağılımı',ok:true,text:`Uç ışığı algıladığı için oksin ışık almayan ${shaded} tarafa (gölgeye) geçti.`});
+    else if(m.pre.L!==m.pre.R){const s=m.pre.L>m.pre.R?-1:1; S.push({h:'Oksinin dağılımı',ok:true,text:`Oksin yalnızca ${sideTr(s)} taraftan aşağı indi.`});}
+    else S.push({h:'Oksinin dağılımı',ok:null,text:'Oksin iki tarafa eşit dağıldı.'});
+  }
+  // 4) Taşınma
+  if(m.src==='tip'||m.src==='side'||m.src==='agar'){
+    const b=m.barrier;
+    if(b==='mica') S.push({h:'Aşağı taşınma',ok:false,text:'Mika kimyasal madde geçirmez; oksinin uçtan gövdeye inmesini tamamen engelledi.'});
+    else if(b==='mica-left'||b==='mica-right'){
+      const bs=b==='mica-left'?-1:1;
+      const isShade=sideTr(bs)===shaded;
+      S.push(isShade
+        ?{h:'Aşağı taşınma',ok:false,text:`Mika ${sideTr(bs)} (gölge) taraftaki oksini durdurdu. Oksinin çoğu tam bu taraftan inecekti.`}
+        :{h:'Aşağı taşınma',ok:true,text:`Mika ${sideTr(bs)} (ışık alan) taraftaki az miktardaki oksini durdurdu. Gölge taraftaki oksin engelsiz indi.`});
+    }
+    else if(b==='gelatin') S.push({h:'Aşağı taşınma',ok:true,text:'Jelatin kimyasal madde geçirir; oksin jelatinden geçip gövdeye ulaştı.'});
+    else S.push({h:'Aşağı taşınma',ok:true,text:'Oksin engelsiz biçimde alt kısımlara indi.'});
+  }
+  // 5) Hücreler
+  if(!m.grows) S.push({h:'Hücreler',ok:false,text:'Hücrelere oksin ulaşmadığı için hücreler uzamadı.'});
+  else if(m.bends){
+    const big=m.L>m.R?'Sol':'Sağ', small=m.L>m.R?'sağ':'sol';
+    const pc=v=>Math.round(60*v);
+    S.push({h:'Hücreler',ok:true,text:`${big} taraftaki hücrelere daha çok oksin ulaştı; bu hücreler yaklaşık %${pc(Math.max(m.L,m.R))}, ${small} taraftakiler %${pc(Math.min(m.L,m.R))} uzadı (simülasyon değerleri). Hücre sayısı değişmedi: iki tarafta da 11 hücre var.`});
+  }
+  else S.push({h:'Hücreler',ok:true,text:(m.growth<.6?'Çok az oksin ulaştı; hücreler çok az ve iki tarafta eşit uzadı.':'İki taraftaki hücrelere eşit oksin ulaştı; hücreler eşit uzadı.')+' Hücre sayısı değişmedi.'});
+  // Sonuç
+  let r;
+  const yon=m.bendTo==='left'?'sola':'sağa';
+  if(!m.grows) r='Koleoptil büyümedi ve yönelmedi.';
+  else if(!m.bends) r=m.growth<.6?'Koleoptil çok az büyüdü; yönelme olmadı.':'Koleoptil dik olarak büyüdü; yönelme olmadı.';
+  else if(m.dir&&m.bendTo===m.light) r=`Koleoptil ışığa doğru (${yon}) kıvrıldı: pozitif fototropizma.`;
+  else if(m.src==='side') r=`Koleoptil, kesik ucun konduğu tarafın tersine (${yon}) kıvrıldı.`;
+  else if(m.src==='agar') r=`Koleoptil, agarın olmadığı tarafa (${yon}) kıvrıldı.`;
+  else r=`Koleoptil ${yon} kıvrıldı.`;
+  S.push({h:'Sonuç',ok:'final',text:r});
+  return S;
+}
+
+/* =============================================================
+   Animasyon yöneticisi
+   ============================================================= */
+const Anim={set:new Set(),run:false,last:0,
+  add(s){this.set.add(s); if(!this.run){this.run=true;this.last=performance.now();requestAnimationFrame(Anim.tick);}},
+  tick(now){
+    const dt=Math.min(.05,(now-Anim.last)/1000); Anim.last=now;
+    for(const s of [...Anim.set]) if(!s.step(dt)) Anim.set.delete(s);
+    if(Anim.set.size) requestAnimationFrame(Anim.tick); else Anim.run=false;
+  }
+};
+
+function lamp(side){
+  let s='';
+  if(side==='top'){
+    s+='<circle cx="110" cy="12" r="15" fill="rgba(255,214,0,.25)"/><circle cx="110" cy="12" r="8" fill="#ffd400" stroke="#e0a800"/>';
+    for(const x of [72,90,130,148]) s+=`<line x1="${x}" y1="22" x2="${x}" y2="42" class="ray"/><polygon points="${x},46 ${x-3.5},40 ${x+3.5},40" fill="#f2b800"/>`;
+    return s;
+  }
+  const L=side==='left', cx=L?14:206;
+  s+=`<circle cx="${cx}" cy="78" r="17" fill="rgba(255,214,0,.25)"/><circle cx="${cx}" cy="78" r="10" fill="#ffd400" stroke="#e0a800"/>`;
+  for(const y of [48,66,84,102,120,138]){
+    const x1=L?30:190, x2=L?90:130;
+    s+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="ray"/>`;
+    s+=L?`<polygon points="${x2+5},${y} ${x2-1},${y-3.5} ${x2-1},${y+3.5}" fill="#f2b800"/>`
+        :`<polygon points="${x2-5},${y} ${x2+1},${y-3.5} ${x2+1},${y+3.5}" fill="#f2b800"/>`;
+  }
+  return s;
+}
+
+function dome(P,u0,u1,d0,ht,down=0){
+  const A=P(u0,d0-down),B=P(u0,d0),C1=P(u0,d0+ht*1.33),C2=P(u1,d0+ht*1.33),D=P(u1,d0),E=P(u1,d0-down);
+  return `M${pt(A)} L${pt(B)} C${pt(C1)} ${pt(C2)} ${pt(D)} L${pt(E)}${down?'':' Z'}`;
+}
+
+/* =============================================================
+   Koleoptil simülasyonu
+   ============================================================= */
+class Sim{
+  constructor(svg,cfg,o={}){
+    this.svg=svg; this.o=Object.assign({auxin:true,dur:8},o);
+    this.N=11; this.h0=12; this.w=24; this.wEff=78; this.K=.6; this.bx=110; this.by=238;
+    svg.innerHTML='<g class="bg"></g><g class="dyn"></g>';
+    this.bgG=svg.querySelector('.bg'); this.dyG=svg.querySelector('.dyn');
+    this.manual=null;
+    this.setCfg(cfg);
+  }
+  setCfg(cfg){this.cfg=cfg; this.m=cfg.prep?null:model(cfg); this.renderBg(); this.reset();}
+  setManual(L,R){this.manual={L,R}; this.t=1; this.render();}
+  reset(){this.t=0;this.playing=false;this.parts=[];this.acc=0;this.done=false;this.cnt=[0,0];this.render();}
+  play(){
+    if(this.playing) return;
+    if(this.t>=1){this.t=0;this.parts=[];}
+    this.playing=true; this.done=false; Anim.add(this);
+  }
+  step(dt){
+    if(this.playing){
+      this.t=Math.min(1,this.t+dt/this.o.dur);
+      this.spawn(dt);
+      if(this.t>=1){this.playing=false;this.done=true; if(this.o.onDone) this.o.onDone(this);}
+    }
+    this.move(dt);
+    this.render();
+    return this.playing||this.parts.some(p=>!p.stuck&&!p.settled);
+  }
+
+  /* ---- arka plan: ışık / karanlık / toprak ---- */
+  renderBg(){
+    const c=this.cfg, L=c.prep?'none':(c.light||'none');
+    const dark=L==='none'&&!c.plainBg;
+    let s=`<rect width="220" height="270" fill="${dark?'#1b2238':'#f1f7ff'}"/>`;
+    if(dark) s+='<circle cx="196" cy="24" r="10" fill="#e8ecf8"/><circle cx="201" cy="20" r="9" fill="#1b2238"/><text x="10" y="22" fill="#9fb0d8" font-size="12" font-weight="600" font-family="Segoe UI,sans-serif">Karanlık ortam</text>';
+    if(L==='left'||L==='all') s+=lamp('left');
+    if(L==='right'||L==='all') s+=lamp('right');
+    if(L==='all') s+=lamp('top');
+    if(!c.prep){
+      s+=`<rect x="0" y="${this.by}" width="220" height="${270-this.by}" fill="${dark?'#3b2e25':'#8a5a3b'}"/>`;
+      s+=`<ellipse cx="${this.bx}" cy="${this.by+14}" rx="22" ry="12" fill="${dark?'#a88f5a':'#e2c27a'}" stroke="#a07c36" stroke-width="1.5"/>`;
+    }
+    this.bgG.innerHTML=s;
+  }
+
+  /* ---- hücre sıralarının geometrisi (alttan üste) ---- */
+  geom(vis){
+    const N=this.N,h0=this.h0,hw=this.w/2;
+    let x=this.bx,y=this.by,a=-Math.PI/2;
+    const rows=[];
+    for(let k=0;k<N;k++){
+      const j=N-1-k;                       // yukarıdan sıra no
+      const arrive=.07+.042*(j+.5);
+      const p=this.manual?1:clamp((this.t-arrive)/.45,0,1);
+      const lenL=h0*(1+this.K*vis.L*p), lenR=h0*(1+this.K*vis.R*p);
+      const nx=Math.sin(a),ny=-Math.cos(a);
+      const BL=[x+nx*hw,y+ny*hw],BR=[x-nx*hw,y-ny*hw],BM=[x,y];
+      const da=-(lenR-lenL)/this.wEff, am=a+da/2, s=(lenL+lenR)/2;
+      x+=Math.cos(am)*s; y+=Math.sin(am)*s; a+=da;
+      const nx2=Math.sin(a),ny2=-Math.cos(a);
+      rows.push({BL,BR,BM,TL:[x+nx2*hw,y+ny2*hw],TR:[x-nx2*hw,y-ny2*hw],TM:[x,y],p});
+    }
+    return {rows,F:{x,y,hx:Math.cos(a),hy:Math.sin(a),nx:Math.sin(a),ny:-Math.cos(a)}};
+  }
+  mapRow(rows,r,u){
+    const j=Math.floor(r),f=r-j,k=clamp(this.N-1-j,0,this.N-1),row=rows[k];
+    return lp(lp(row.TL,row.BL,f),lp(row.TR,row.BR,f),(u+1)/2);
+  }
+
+  /* ---- oksin parçacıkları ---- */
+  spawn(dt){
+    if(this.cfg.prep){
+      this.acc+=dt*14;
+      while(this.acc>=1){this.acc--;
+        if(this.parts.length>90) break;
+        const x=[70,110,150][Math.floor(Math.random()*3)];
+        this.parts.push({x:x+(Math.random()-.5)*12,y:150+Math.random()*14,tx:null,ty:null,settled:false});
+      }
+      return;
+    }
+    const m=this.m;
+    if(!(m.src==='tip'||m.src==='side'||m.src==='agar')) return;
+    this.acc+=dt*18;
+    while(this.acc>=1){this.acc--; this.parts.push(this.newPart());}
+  }
+  newPart(){
+    const m=this.m,pre=m.pre,tot=pre.L+pre.R;
+    const side=Math.random()<pre.L/tot?-1:1;
+    let r,u;
+    if(m.src==='tip'){r=-1.85+Math.random()*.4; u=(Math.random()-.5)*.5;}
+    else if(m.src==='side'){const s=this.cfg.tip==='side-left'?-1:1; r=-.9+Math.random()*.4; u=s*(.3+Math.random()*.4);}
+    else{
+      const a=this.cfg.agar; r=-.95+Math.random()*.8;
+      if(a==='auxin') u=(Math.random()*2-1)*.9;
+      else{const s=a==='auxin-left'?-1:1; u=s*(.15+Math.random()*.8);}
+    }
+    return {r,u,side,tu:side*(.3+Math.random()*.4),v:2.6+Math.random()*.8,stuck:false,passed:false};
+  }
+  move(dt){
+    if(this.cfg.prep){
+      for(const p of this.parts){
+        if(p.settled) continue;
+        if(p.tx===null){ p.y+=26*dt; if(p.y>=172){p.tx=44+Math.random()*132; p.ty=174+Math.random()*27;} }
+        else{ p.x+=(p.tx-p.x)*Math.min(1,1.6*dt); p.y+=(p.ty-p.y)*Math.min(1,1.6*dt);
+          if(Math.abs(p.tx-p.x)<.6&&Math.abs(p.ty-p.y)<.6) p.settled=true; }
+      }
+      return;
+    }
+    const b=this.m.barrier;
+    for(const p of this.parts){
+      if(p.stuck) continue;
+      const prev=p.r;
+      p.r+=p.v*dt;
+      p.u+=(p.tu-p.u)*Math.min(1,(p.r<0?2.4:3)*dt);
+      if(prev<0&&p.r>=0&&!p.passed){
+        const blocked=b==='mica'||(b==='mica-left'&&p.side<0)||(b==='mica-right'&&p.side>0);
+        if(blocked){p.r=-.12-Math.random()*.25; p.stuck=true;} else {p.passed=true; this.cnt[p.side<0?0:1]++;}
+      }
+    }
+    this.parts=this.parts.filter(p=>p.r<this.N);
+    let st=0; for(const p of this.parts) if(p.stuck) st++;
+    while(st>30){const i=this.parts.findIndex(p=>p.stuck); this.parts.splice(i,1); st--;}
+  }
+
+  /* ---- çizim ---- */
+  render(){
+    if(this.cfg.prep){this.renderPrep();return;}
+    const m=this.m,c=this.cfg,man=this.manual,vis=man||m.vis;
+    const {rows,F}=this.geom(vis), hw=this.w/2, h0=this.h0;
+    const showA=this.o.auxin&&!man;
+    const P=(u,d)=>[F.x-F.nx*u*hw+F.hx*d, F.y-F.ny*u*hw+F.hy*d];
+    const g=(m.barrier==='mica'||m.barrier==='gelatin')?6:0;
+    let s='';
+    // hücreler
+    for(const rw of rows){
+      const lvL=showA?vis.L*rw.p:0, lvR=showA?vis.R*rw.p:0;
+      s+=`<polygon points="${pt(rw.BL)} ${pt(rw.BM)} ${pt(rw.TM)} ${pt(rw.TL)}" fill="${cellFill(lvL)}" stroke="#4f8a3c" stroke-width=".8"/>`;
+      s+=`<polygon points="${pt(rw.BM)} ${pt(rw.BR)} ${pt(rw.TR)} ${pt(rw.TM)}" fill="${cellFill(lvR)}" stroke="#4f8a3c" stroke-width=".8"/>`;
+    }
+    const left=rows.map(r=>r.BL).concat([rows[rows.length-1].TL]);
+    const right=rows.map(r=>r.BR).concat([rows[rows.length-1].TR]);
+    s+=`<polyline points="${left.map(pt).join(' ')}" fill="none" stroke="#2f6a2a" stroke-width="1.6"/>`;
+    s+=`<polyline points="${right.map(pt).join(' ')}" fill="none" stroke="#2f6a2a" stroke-width="1.6"/>`;
+    // taban kılıfı
+    if(m.sleeve){
+      const k=5,q=[];
+      for(let i=0;i<k;i++) q.push(rows[i].BL); q.push(rows[k-1].TL,rows[k-1].TR);
+      for(let i=k-1;i>=0;i--) q.push(rows[i].BR);
+      s+=`<polygon points="${q.map(pt).join(' ')}" fill="#3b3f45" stroke="#1f2226" stroke-width="3" stroke-linejoin="round"/>`;
+      const lb=lp(rows[2].BL,rows[2].BR,.5);
+      s+=`<text x="${lb[0].toFixed(1)}" y="${(lb[1]+4).toFixed(1)}" fill="#e6e6e6" font-size="9" text-anchor="middle" font-family="Segoe UI,sans-serif">opak</text>`;
+    }
+    // tam engeller
+    if(m.barrier==='mica')
+      s+=`<polygon points="${pt(P(-1.5,1.5))} ${pt(P(1.5,1.5))} ${pt(P(1.5,4.5))} ${pt(P(-1.5,4.5))}" fill="#d5dde4" stroke="#5f6d7a" stroke-width="1.2"/>`;
+    if(m.barrier==='gelatin')
+      s+=`<polygon points="${pt(P(-1.05,0))} ${pt(P(1.05,0))} ${pt(P(1.05,6))} ${pt(P(-1.05,6))}" fill="rgba(255,190,60,.85)" stroke="#c98d17" stroke-width="1.2"/>`;
+    // uç
+    const tip=c.tip||'intact';
+    const cutLine=d=>`<line x1="${pt(P(-1.1,d)).split(',')[0]}" y1="${pt(P(-1.1,d)).split(',')[1]}" x2="${pt(P(1.1,d)).split(',')[0]}" y2="${pt(P(1.1,d)).split(',')[1]}" stroke="#c9412f" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+    if(tip==='intact'||tip==='replaced'){
+      const glow=m.perceive&&(this.t>0||this.done);
+      s+=`<path d="${dome(P,-1,1,g,22)}" fill="#a8dc8c" stroke="${glow?'#e8a400':'#4f8a3c'}" stroke-width="${glow?2.4:1.2}"/>`;
+      if(tip==='replaced') s+=cutLine(0);
+      // oksin göçü oku: ışık alan taraftan karanlık tarafa
+      if(m.perceive&&this.playing&&showA&&this.t>.03){
+        const ls=m.light==='left'?-1:1, A=P(ls*.7,g+9), Q=P(0,g+17), B=P(-ls*.7,g+9), H=P(-ls*.45,g+13.5);
+        s+=`<path d="M${pt(A)} Q${pt(Q)} ${pt(B)}" fill="none" stroke="#e06a00" stroke-width="1.8"/>`;
+        s+=`<polygon points="${pt(B)} ${pt(lp(H,P(-ls*.5,g+17),.6))} ${pt(lp(H,P(-ls*.5,g+9),.6))}" fill="#e06a00"/>`;
+      }
+    }
+    if(tip==='cut'){
+      s+=cutLine(0);
+      if(!c.agar){
+        s+=`<path d="${dome(P,-1,1,12,22)}" fill="none" stroke="#7c9a72" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>`;
+        const sc=P(1.9,22);
+        s+=`<text x="${sc[0].toFixed(1)}" y="${sc[1].toFixed(1)}" font-size="16" fill="#c9412f" text-anchor="middle">✂</text>`;
+      }
+    }
+    if(tip==='side-left'||tip==='side-right'){
+      const sd=tip==='side-left'?-1:1;
+      s+=cutLine(0);
+      s+=`<path d="${dome(P,sd<0?-1:0,sd<0?0:1,0,15)}" fill="#a8dc8c" stroke="#4f8a3c" stroke-width="1.2"/>`;
+    }
+    // agar
+    if(c.agar){
+      const [u0,u1]=c.agar==='auxin-left'?[-1.2,-.05]:c.agar==='auxin-right'?[.05,1.2]:[-1.25,1.25];
+      const ax=c.agar!=='plain';
+      s+=`<polygon points="${pt(P(u0,0))} ${pt(P(u1,0))} ${pt(P(u1,13))} ${pt(P(u0,13))}" fill="${ax?'#ffd08a':'#f3e7c2'}" stroke="${ax?'#d9801a':'#b9a26a'}" stroke-width="1.3"/>`;
+    }
+    // yarım mika (yandan sokulur)
+    if(m.barrier==='mica-left'||m.barrier==='mica-right'){
+      const [u0,u1]=m.barrier==='mica-left'?[-1.7,.05]:[-.05,1.7];
+      s+=`<polygon points="${pt(P(u0,-1.4))} ${pt(P(u1,-1.4))} ${pt(P(u1,1.4))} ${pt(P(u0,1.4))}" fill="#d5dde4" stroke="#5f6d7a" stroke-width="1.2"/>`;
+    }
+    // oksin
+    if(showA){
+      for(const p of this.parts){
+        let q;
+        if(p.r<0){
+          let u=p.u;
+          if(m.src==='tip'){const f=clamp(-p.r/1.9,0,1); u*=Math.sqrt(1-f*f);}
+          q=P(u,(-p.r)*h0+g);
+        } else q=this.mapRow(rows,p.r,p.u);
+        s+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.3" fill="#ff8a1f" stroke="#a84f00" stroke-width=".5"/>`;
+      }
+      if(c.agar&&c.agar!=='plain'&&!this.parts.length){
+        const [u0,u1]=c.agar==='auxin-left'?[-1.1,-.15]:c.agar==='auxin-right'?[.15,1.1]:[-1.1,1.1];
+        for(const [fu,fd] of [[.2,4],[.5,9],[.8,5],[.35,7.5],[.65,3]]){
+          const q=P(lerp(u0,u1,fu),fd);
+          s+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2" fill="#ff8a1f" stroke="#a84f00" stroke-width=".5"/>`;
+        }
+      }
+    }
+    // başlık
+    if(m.cap==='opaque'){
+      s+=`<path d="${dome(P,-1.35,1.35,g,25,15)}" fill="#3b3f45" stroke="#1f2226" stroke-width="1.5"/>`;
+      s+=`<path d="${dome(P,-.9,-.5,g+2,18,8)}" fill="none" stroke="#7d848d" stroke-width="1.2"/>`;
+    }
+    if(m.cap==='transparent'){
+      s+=`<path d="${dome(P,-1.35,1.35,g,25,15)}" fill="rgba(170,215,255,.35)" stroke="#4a96d8" stroke-width="1.6"/>`;
+      s+=`<path d="${dome(P,-.95,-.55,g+2,18,8)}" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".9"/>`;
+    }
+    // inen oksin sayacı
+    if(showA&&(this.t>0||this.done)&&(m.src==='tip'||m.src==='side'||m.src==='agar')){
+      const ty=this.by+20;
+      s+=`<g font-family="Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#fff">`+
+         `<circle cx="12" cy="${ty-4}" r="4" fill="#ff8a1f"/><text x="20" y="${ty}">${this.cnt[0]}</text>`+
+         `<text x="200" y="${ty}" text-anchor="end">${this.cnt[1]}</text><circle cx="208" cy="${ty-4}" r="4" fill="#ff8a1f"/></g>`;
+    }
+    this.dyG.innerHTML=s;
+  }
+
+  renderPrep(){
+    const T=this.done?1:this.t;
+    let s='<rect x="25" y="204" width="170" height="8" rx="2" fill="#9fc3d8"/>';
+    s+='<rect x="40" y="170" width="140" height="34" rx="3" fill="#f3e7c2" stroke="#b9a26a" stroke-width="1.3"/>';
+    s+=`<rect x="40" y="170" width="140" height="34" rx="3" fill="#ffb347" opacity="${(.75*T).toFixed(2)}"/>`;
+    for(const x of [70,110,150]){
+      s+=`<path d="M${x-10},170 L${x-10},161 C${x-10},139 ${x+10},139 ${x+10},161 L${x+10},170 Z" fill="#a8dc8c" stroke="#4f8a3c" stroke-width="1.2"/>`;
+      s+=`<line x1="${x-11}" y1="170" x2="${x+11}" y2="170" stroke="#c9412f" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+    }
+    s+='<g font-family="Segoe UI,sans-serif" font-size="12" text-anchor="middle" fill="#cfe0ff"><text x="110" y="128">Kesilen uçlar</text><text x="110" y="232">Agar blok</text></g>';
+    if(this.o.auxin) for(const p of this.parts) s+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.3" fill="#ff8a1f" stroke="#a84f00" stroke-width=".5"/>`;
+    this.dyG.innerHTML=s;
+  }
+}
+
+/* =============================================================
+   Sekmeler
+   ============================================================= */
+$$('#tabs button').forEach(b=>b.onclick=()=>{
+  $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.tab));
+  MatAnim.active=b.dataset.tab==='t2'; if(MatAnim.active) MatAnim.start();
+  window.scrollTo({top:0});
+});
+
+/* =============================================================
+   1. Bölüm
+   ============================================================= */
+let slide=0;
+function showSlide(i){
+  slide=clamp(i,0,5);
+  $$('#pills button').forEach(b=>b.classList.toggle('on',+b.dataset.s===slide));
+  $$('.slide').forEach(s=>s.classList.toggle('on',+s.dataset.s===slide));
+  $('#prevS').style.visibility=slide===0?'hidden':'visible';
+  $('#nextS').textContent=slide===5?'Malzemelere geç →':'İleri →';
+}
+$$('#pills button').forEach(b=>b.onclick=()=>showSlide(+b.dataset.s));
+$('#prevS').onclick=()=>showSlide(slide-1);
+$('#nextS').onclick=()=>{ if(slide===5) $('#tabs button[data-tab="t2"]').click(); else showSlide(slide+1); };
+showSlide(0);
+
+// hücre kaydırıcıları
+const simCells=new Sim($('#simCells'),{light:'none',plainBg:true});
+function updCells(){
+  const L=+$('#slL').value/100, R=+$('#slR').value/100;
+  $('#vL').textContent=$('#slL').value; $('#vR').textContent=$('#slR').value;
+  simCells.setManual(L,R);
+  const d=R-L; let msg;
+  if(L===0&&R===0) msg='Kaydırıcıları hareket ettir.';
+  else if(Math.abs(d)<.08) msg='İki taraf eşit uzadı → koleoptil dik büyüdü.';
+  else if(d>0) msg='Sağ taraf daha çok uzadı → koleoptil SOLA kıvrıldı.';
+  else msg='Sol taraf daha çok uzadı → koleoptil SAĞA kıvrıldı.';
+  $('#cellMsg').textContent=msg;
+  const f=v=>(1+simCells.K*v).toFixed(2).replace('.',',');
+  $('#cellCount').innerHTML=`Sol: 11 hücre · Sağ: 11 hücre<br><span>Hücre boyu: sol ×${f(L)} · sağ ×${f(R)}</span>`;
+}
+$('#slL').oninput=updCells; $('#slR').oninput=updCells; updCells();
+
+// oksin
+const simAux=new Sim($('#simAux'),{light:'none',plainBg:true});
+$('#playAux').onclick=()=>simAux.play();
+$('#resetAux').onclick=()=>simAux.reset();
+
+// ışık
+let introLight='right', chainTimer=[];
+const simLight=new Sim($('#simLight'),{light:introLight},{onDone:()=>{}});
+function lightMsg(){
+  const t={left:'Işık soldan: oksin sağ (gölge) tarafa geçer, koleoptil sola kıvrılır.',
+           right:'Işık sağdan: oksin sol (gölge) tarafa geçer, koleoptil sağa kıvrılır.',
+           all:'Işık her yönden eşit: gölge taraf yok, oksin eşit dağılır, koleoptil dik uzar.',
+           none:'Karanlıkta oksin eşit dağılır, koleoptil dik uzar.'}[introLight];
+  $('#lightMsg').textContent=t;
+}
+function runChain(){
+  chainTimer.forEach(clearTimeout); chainTimer=[];
+  const items=$$('#chain div'); items.forEach(d=>d.classList.remove('lit'));
+  if(introLight==='all'||introLight==='none') return;
+  [0,700,1700,3200,5200].forEach((ms,i)=>chainTimer.push(setTimeout(()=>items[i].classList.add('lit'),ms)));
+}
+$$('#lightSeg button').forEach(b=>b.onclick=()=>{
+  introLight=b.dataset.l;
+  $$('#lightSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  simLight.setCfg({light:introLight}); lightMsg();
+  chainTimer.forEach(clearTimeout); $$('#chain div').forEach(d=>d.classList.remove('lit'));
+});
+$('#playLight').onclick=()=>{simLight.reset(); simLight.play(); runChain();};
+lightMsg();
+
+/* ---- Hücre yakın çekim: neden gölge taraf uzar? ---- */
+const Zoom={t:0,run:false,last:0,
+  play(){this.t=0; if(!this.run){this.run=true;this.last=performance.now();requestAnimationFrame(Zoom.tick);}},
+  tick(now){const Z=Zoom,dt=Math.min(.05,(now-Z.last)/1000);Z.last=now;Z.t=Math.min(10,Z.t+dt);Z.draw(Z.t);
+    if(Z.t<10) requestAnimationFrame(Z.tick); else Z.run=false;},
+  draw(t){
+    const stage=t<=0?-1:t<2.5?0:t<4.5?1:t<6?2:3;
+    $$('#zoomSteps div').forEach((d,i)=>{d.classList.toggle('lit',i<=stage); d.style.opacity=i<=stage?1:.35;});
+    const e0=clamp((t-6)/4,0,1), e=e0*e0*(3-2*e0);
+    const W=80,H0=80,BOT=262;
+    const cells=[{cx:110,name:'Işık alan taraf',aux:3,hp:2,wat:2,grow:.15},{cx:250,name:'Gölge taraf',aux:12,hp:8,wat:10,grow:.85}];
+    let s='<rect width="340" height="300" fill="#f1f7ff"/>';
+    s+='<circle cx="22" cy="70" r="16" fill="rgba(255,214,0,.25)"/><circle cx="22" cy="70" r="9" fill="#ffd400" stroke="#e0a800"/>';
+    for(const y of [52,70,88]) s+=`<line x1="36" y1="${y}" x2="58" y2="${y}" class="ray"/><polygon points="63,${y} 57,${y-3.5} 57,${y+3.5}" fill="#f2b800"/>`;
+    s+='<text x="170" y="22" text-anchor="middle" font-size="12" fill="#5b6956" font-family="Segoe UI,sans-serif">Koleoptilin iki yanından birer hücre (büyütülmüş)</text>';
+    for(const c of cells){
+      const h=H0*(1+c.grow*e), top=BOT-h, x0=c.cx-W/2;
+      const loose=stage>=2?(c.grow>.5?'7 3':'14 2'):'none';
+      // duvar + sitoplazma
+      s+=`<rect x="${x0}" y="${top.toFixed(1)}" width="${W}" height="${h.toFixed(1)}" rx="8" fill="#cfeec0" stroke="#2f6a2a" stroke-width="4" stroke-dasharray="${loose}"/>`;
+      // koful
+      s+=`<rect x="${x0+12}" y="${(top+12).toFixed(1)}" width="${W-24}" height="${(h-24).toFixed(1)}" rx="10" fill="#d6ecfb" stroke="#8bbde0"/>`;
+      s+=`<circle cx="${x0+16}" cy="${(top+18).toFixed(1)}" r="8" fill="#9bc28a" stroke="#4f8a3c"/>`;
+      // H+
+      if(stage>=1){
+        const k=Math.min(c.hp,Math.ceil(c.hp*clamp((t-2.5)/2,0,1)));
+        for(let i=0;i<k;i++){
+          const sd=i%2?1:-1, yy=top+14+(i>>1)*(h-20)/Math.max(1,(c.hp>>1));
+          s+=`<text x="${c.cx+sd*(W/2+13)}" y="${yy.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#c9412f" font-family="Segoe UI,sans-serif">H⁺</text>`;
+        }
+      }
+      // su
+      if(stage>=3) for(let i=0;i<c.wat;i++){
+        const ph=((t-6)*.8+i*.137)%1, sd=i%2?1:-1, yy=top+20+((i*37)%100)/100*(h-40);
+        const xx=c.cx+sd*lerp(W/2+30,W/2-8,ph);
+        s+=`<circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.6" fill="#3d9be0" opacity="${(1-ph).toFixed(2)}"/>`;
+      }
+      // oksin
+      for(let i=0;i<c.aux;i++){
+        const k=clamp((t-i*.15)/1.5,0,1); if(t<=0) break;
+        const fx=x0+16+((i%4)+.5)/4*(W-32), fy=top+22+Math.floor(i/4)*((h-40)/3);
+        const yy=lerp(32,fy,k), xx=lerp(c.cx,fx,k);
+        s+=`<circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="4" fill="#ff8a1f" stroke="#a84f00" stroke-width=".6"/>`;
+      }
+      s+=`<text x="${c.cx}" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2a1c" font-family="Segoe UI,sans-serif">${c.name}</text>`;
+      if(e>0) s+=`<text x="${c.cx}" y="${(top-8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#2c6a28" font-family="Segoe UI,sans-serif">boy ×${(1+c.grow*e).toFixed(2).replace('.',',')}</text>`;
+    }
+    s+=`<line x1="20" y1="${BOT}" x2="320" y2="${BOT}" stroke="#9aa596" stroke-dasharray="4 3"/>`;
+    $('#zoomSvg').innerHTML=s;
+  }
+};
+Zoom.draw(0);
+$('#playZoom').onclick=()=>Zoom.play();
+
+/* ---- Uç yakın çekim: oksin göçü ---- */
+const Mig={light:'right',t:0,run:false,last:0,parts:[],acc:0,cnt:{mig:0,L:0,R:0},
+  reset(){this.t=0;this.n=0;this.parts=[];this.acc=0;this.cnt={mig:0,L:0,R:0};this.draw();},
+  play(){this.reset(); if(!this.run){this.run=true;this.last=performance.now();requestAnimationFrame(Mig.tick);}},
+  tick(now){const Z=Mig,dt=Math.min(.05,(now-Z.last)/1000);Z.last=now;Z.t+=dt;Z.step(dt);Z.draw();
+    if(Z.t<12||Z.parts.length) requestAnimationFrame(Z.tick); else Z.run=false;},
+  step(dt){
+    const dir=this.light!=='none', ls=this.light==='left'?-1:1;
+    if(this.t<10){
+      this.acc+=dt*7;
+      while(this.acc>=1){this.acc--;
+        this.n=(this.n||0)+1;
+        const side=dir?(this.n%7===3?ls:-ls):(this.n%2?1:-1);   // ışıkta ~6/7 karanlık tarafa; karanlıkta sırayla
+        this.parts.push({x:170+(Math.random()-.5)*44,y:96+Math.random()*24,age:0,side,tx:170+side*(16+Math.random()*40),down:false});
+      }
+    }
+    for(const p of this.parts){
+      p.age+=dt; const px=p.x;
+      if(p.age<.6) continue;                         // üretim: kısa bekleme
+      if(!p.down){
+        p.x+=(p.tx-p.x)*Math.min(1,2.2*dt); p.y+=14*dt;
+        if(Math.abs(p.tx-p.x)<2) p.down=true;
+      } else { p.x+=(p.tx-p.x)*Math.min(1,3*dt); p.y+=60*dt; }
+      if(dir&&Math.sign(px-170)!==Math.sign(p.x-170)&&Math.sign(p.x-170)===-ls) this.cnt.mig++;
+    }
+    for(const p of this.parts) if(p.y>325){ if(p.side<0) this.cnt.L++; else this.cnt.R++; }
+    this.parts=this.parts.filter(p=>p.y<=325);
+  },
+  draw(){
+    const dir=this.light!=='none', ls=this.light==='left'?-1:1, T=this.t;
+    const dark=!dir;
+    let s=`<defs><marker id="migArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e06a00"/></marker></defs>`;
+    s+=`<rect width="340" height="330" fill="${dark?'#1b2238':'#f1f7ff'}"/>`;
+    if(dir){
+      const lx=ls<0?22:318;
+      s+=`<circle cx="${lx}" cy="118" r="17" fill="rgba(255,214,0,.25)"/><circle cx="${lx}" cy="118" r="10" fill="#ffd400" stroke="#e0a800"/>`;
+      for(const y of [96,118,140,162]){const x1=ls<0?36:304,x2=ls<0?98:242;
+        s+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="ray"/>`;
+        s+=ls<0?`<polygon points="${x2+5},${y} ${x2-1},${y-3.5} ${x2-1},${y+3.5}" fill="#f2b800"/>`:`<polygon points="${x2-5},${y} ${x2+1},${y-3.5} ${x2+1},${y+3.5}" fill="#f2b800"/>`;}
+    } else s+='<circle cx="312" cy="26" r="10" fill="#e8ecf8"/><circle cx="317" cy="22" r="9" fill="#1b2238"/><text x="12" y="24" fill="#9fb0d8" font-size="13" font-weight="600" font-family="Segoe UI,sans-serif">Karanlık ortam</text>';
+    // uç ve gövde
+    const outline='M110,330 L110,160 C110,60 230,60 230,160 L230,330';
+    s+=`<path d="${outline} Z" fill="#c8ebb4"/>`;
+    // karanlık taraf birikimi gölgesi
+    if(dir&&T>0){const a=Math.min(.35,T*.05), x0=ls>0?110:170;
+      s+=`<rect x="${x0}" y="150" width="60" height="180" fill="#ff8a1f" opacity="${a.toFixed(2)}"/>`;}
+    for(let y=186;y<330;y+=28) s+=`<line x1="110" y1="${y}" x2="230" y2="${y}" stroke="#7fb36b" stroke-width="1"/>`;
+    for(const x of [140,200]) s+=`<line x1="${x}" y1="160" x2="${x}" y2="330" stroke="#7fb36b" stroke-width="1"/>`;
+    s+=`<path d="${outline}" fill="none" stroke="#2f6a2a" stroke-width="3"/>`;
+    s+=`<line x1="170" y1="84" x2="170" y2="330" stroke="#5b6956" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+    // ışığı algılayan bölge
+    if(dir) s+=`<path d="${ls>0?'M196,90 C218,100 230,126 230,160':'M144,90 C122,100 110,126 110,160'}" fill="none" stroke="#ffd400" stroke-width="7" stroke-linecap="round" opacity=".75"/>`;
+    // üretim bölgesi
+    s+=`<ellipse cx="170" cy="108" rx="30" ry="16" fill="#ff8a1f" opacity="${T>0?.18:.08}"/>`;
+    // göç oku
+    if(dir&&T>1.2&&T<10.5) s+=`<path d="M${170+ls*36},140 Q170,122 ${170-ls*36},140" fill="none" stroke="#e06a00" stroke-width="3.5" stroke-dasharray="7 4" marker-end="url(#migArrow)" class="ray" style="stroke:#e06a00"/>`;
+    // parçacıklar
+    for(const p of this.parts) s+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#ff8a1f" stroke="#a84f00" stroke-width=".7"/>`;
+    // etiketler
+    const F='font-family="Segoe UI,sans-serif"', tc=dark?'#dfe6ff':'#1f2a1c';
+    s+=`<text x="170" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}" ${F}>Koleoptil ucu (büyütülmüş)</text>`;
+    s+=`<text x="170" y="66" text-anchor="middle" font-size="11.5" fill="${dark?'#ffcf99':'#a84f00'}" ${F}>oksin burada üretilir</text>`;
+    if(dir){
+      const litX=ls<0?55:285, darkX=ls<0?285:55;
+      s+=`<text x="${litX}" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#b07a00" ${F}><tspan x="${litX}">Işık alan</tspan><tspan x="${litX}" dy="16">taraf</tspan></text>`;
+      s+=`<text x="${darkX}" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#2f3a66" ${F}><tspan x="${darkX}">Karanlık</tspan><tspan x="${darkX}" dy="16">kalan taraf</tspan></text>`;
+      s+=`<text x="${ls>0?262:78}" y="68" text-anchor="middle" font-size="10.5" fill="#8a6a00" ${F}><tspan x="${ls>0?262:78}">ışığı algılayan</tspan><tspan x="${ls>0?262:78}" dy="12">bölge</tspan></text>`;
+      if(T>1.2&&T<10.5) s+=`<text x="170" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#c25a00" stroke="#fff" stroke-width="3" paint-order="stroke" ${F}>oksin göçü</text>`;
+    } else {
+      s+=`<text x="55" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}" ${F}>Sol taraf</text><text x="285" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}" ${F}>Sağ taraf</text>`;
+    }
+    $('#migSvg').innerHTML=s;
+    // sayaçlar + adımlar
+    const c=this.cnt, st=T<=0?-1:T<1.2?0:T<4?1:T<7?2:3;
+    $$('#migSteps div').forEach((d,i)=>d.classList.toggle('lit',dir?i<=st:i===0&&st>=0));
+    const lit=ls<0?c.L:c.R, drk=ls<0?c.R:c.L;
+    $('#migCount').innerHTML=dir
+      ?`Karanlık taraftan inen oksin: ${drk} · Işık alan taraftan: ${lit}<br><span>Karanlık tarafa göç eden: ${c.mig} · Toplam: ${c.L+c.R}</span>`
+      :`Sol taraftan inen oksin: ${c.L} · Sağ taraftan: ${c.R}<br><span>Işık yok: göç yok, oksin iki tarafa eşit dağılır · Toplam: ${c.L+c.R}</span>`;
+  }
+};
+$$('#migSeg button').forEach(b=>b.onclick=()=>{Mig.light=b.dataset.l; $$('#migSeg button').forEach(x=>x.classList.toggle('on',x===b)); Mig.reset();});
+$('#playMig').onclick=()=>Mig.play();
+Mig.draw();
+
+/* =============================================================
+   2. Bölüm: malzemeler
+   ============================================================= */
+const MATS=[
+  {id:'opaque',name:'Opak başlık',sw:'#3b3f45',light:false,aux:null,exp:'1880',
+   what:'Işığı geçirmeyen küçük bir kapak. Örneğin metal folyo ya da siyaha boyanmış ince bir cam tüp.',
+   why:'Ucun ışığı “görmesini” engellemek için koleoptilin ucuna geçirildi. Böylece “Işığı uç mu algılıyor?” sorusu test edildi.',
+   q:'Işığı uç mu algılıyor?',
+   aux_note:'Başlık ucun dışını örter; oksinin uçtan gövdeye giden yolu üzerinde değildir.'},
+  {id:'transparent',name:'Saydam başlık',sw:'rgba(140,195,245,.7)',light:true,aux:null,exp:'1880',
+   what:'Opak başlıkla aynı biçimde ama ışığı geçiren, camdan bir kapak.',
+   why:'Kontrol amacıyla kullanıldı. Opak başlıkla tek farkı ışık geçirmesidir. Ucu kapatmanın, sıkıştırmanın kendi başına bir etkisi olup olmadığını gösterir.',
+   q:'Başlığın kendisi mi, yoksa ışığın kesilmesi mi etkili?',
+   aux_note:'Başlık ucun dışını örter; oksinin yolu üzerinde değildir.'},
+  {id:'sleeve',name:'Opak yapı (taban kılıfı)',sw:'#3b3f45',light:false,aux:null,exp:'1880',
+   what:'Koleoptilin alt kısmını saran, ışık geçirmeyen bir kılıf. Uç açıkta kalır.',
+   why:'Işığın gövdeden mi yoksa uçtan mı algılandığını ayırt etmek için. Gövde karanlıkta kalsa da yönelim oluyorsa ışığı algılayan yer gövde değildir.',
+   q:'Işığı gövde mi algılıyor?',
+   aux_note:'Kılıf dışarıdan sarar; oksinin gövde içindeki yolunu kesmez.'},
+  {id:'mica',name:'Mika',sw:'#d5dde4',light:true,aux:false,exp:'1913',
+   what:'Doğal bir mineralden elde edilen ince, sert, cam gibi bir levha. Su ve suda çözünmüş maddeler mikadan geçemez.',
+   why:'Uçtan gelen sinyalin kimyasal bir madde olup olmadığını test etmek için uç ile gövde arasına (ya da yalnızca bir tarafa) yerleştirildi. Sinyal kimyasal bir maddeyse mika onu durdurmalıydı.',
+   q:'Sinyal kimyasal bir madde mi? Hangi taraftan iner?',
+   aux_note:''},
+  {id:'gelatin',name:'Jelatin',sw:'rgba(255,190,60,.9)',light:true,aux:true,exp:'1913',
+   what:'Hayvansal proteinden yapılan yumuşak bir jel. İçi su dolu olduğundan suda çözünen maddeler içinden yayılarak geçer.',
+   why:'Mika ile karşılaştırmak için. İkisi de ucu gövdeden ayırır ama yalnızca jelatin kimyasal madde geçirir. Sonuçtaki fark, sinyalin kimyasal olduğunu gösterir.',
+   q:'Uç gövdeden ayrılınca da sinyal geçer mi?',
+   aux_note:''},
+  {id:'agar',name:'Agar blok',sw:'#f3e7c2',light:true,aux:true,exp:'1926',
+   what:'Deniz yosunlarından elde edilen jel benzeri madde. Laboratuvarda genellikle kültür ortamı olarak kullanılır.',
+   why:'Uçtaki maddeyi toplamak için. Kesilen uçlar agar üzerinde bekletilince oksin agara geçer. Sonra bu agar, uç olmadan oksinin etkisini göstermek için kullanıldı. Oksinsiz agar ise kontrol grubudur.',
+   q:'Uçtaki madde, uç olmadan da tek başına etki eder mi?',
+   aux_note:''}
+];
+const MatAnim={cards:[],active:false,run:false,last:0,
+  start(){ if(this.run) return; this.run=true; this.last=performance.now(); requestAnimationFrame(MatAnim.tick); },
+  tick(now){
+    const dt=Math.min(.05,(now-MatAnim.last)/1000); MatAnim.last=now;
+    for(const c of MatAnim.cards) c.step(dt);
+    if(MatAnim.active) requestAnimationFrame(MatAnim.tick); else MatAnim.run=false;
+  }
+};
+function slabSVG(id,x0,x1,y0,y1){
+  const w=x1-x0,h=y1-y0;
+  switch(id){
+    case 'opaque': case 'sleeve': return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="3" fill="#3b3f45" stroke="#1f2226"/>`;
+    case 'transparent': return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="3" fill="rgba(170,215,255,.45)" stroke="#4a96d8" stroke-width="1.5"/><line x1="${x0+4}" y1="${y0+6}" x2="${x0+4}" y2="${y1-6}" stroke="#fff" stroke-width="1.5"/>`;
+    case 'mica': return `<rect x="${x0+4}" y="${y0}" width="${w-8}" height="${h}" rx="1" fill="#d5dde4" stroke="#5f6d7a" stroke-width="1.2"/>`;
+    case 'gelatin': return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="3" fill="rgba(255,190,60,.8)" stroke="#c98d17" stroke-width="1.2"/>`;
+    case 'agar': return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="3" fill="#f3e7c2" stroke="#b9a26a" stroke-width="1.2"/>`;
+  }
+}
+function buildMats(){
+  const grid=$('#matGrid'), tb=$('#cmpTable tbody');
+  for(const M of MATS){
+    const card=document.createElement('div'); card.className='card mat';
+    const lb=M.light?'<span class="bdg yes">Işık: geçirir ✓</span>':'<span class="bdg no">Işık: geçirmez ✗</span>';
+    const ab=M.aux===null?'<span class="bdg na">Oksin: yolu üzerinde değil</span>':(M.aux?'<span class="bdg yes">Oksin: geçirir ✓</span>':'<span class="bdg no">Oksin: geçirmez ✗</span>');
+    card.innerHTML=`<h3><span class="swatch" style="background:${M.sw}"></span>${M.name}</h3>
+      <svg viewBox="0 0 300 124"></svg>
+      <div class="badges">${lb}${ab}</div>
+      <dl><dt>Nedir?</dt><dd>${M.what}</dd><dt>Neden kullanıldı?</dt><dd>${M.why}</dd></dl>
+      <div class="used">Kullanıldığı deney: <b>${M.exp}</b></div>`;
+    grid.appendChild(card);
+    const svg=card.querySelector('svg');
+    const X0=140,X1=158;
+    let s='<rect width="300" height="124" fill="#f1f7ff"/><line x1="0" y1="62" x2="300" y2="62" stroke="#dde5d5"/>';
+    s+='<g font-family="Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#5b6956"><text x="6" y="14">IŞIK</text><text x="6" y="76">OKSİN</text></g>';
+    s+='<circle cx="22" cy="38" r="13" fill="rgba(255,214,0,.25)"/><circle cx="22" cy="38" r="8" fill="#ffd400" stroke="#e0a800"/>';
+    for(const y of [28,38,48]){
+      const x2=M.light?292:X0-1;
+      s+=`<line x1="36" y1="${y}" x2="${x2}" y2="${y}" class="ray"/>`;
+    }
+    if(M.light) s+=`<text x="${X1+8}" y="16" font-size="11" font-weight="700" fill="#2e8b3d" font-family="Segoe UI,sans-serif">ışık geçti</text>`;
+    else s+=`<text x="${X1+8}" y="42" font-size="20" font-weight="800" fill="#c9412f">✗</text><text x="${X1+26}" y="42" font-size="11" font-weight="700" fill="#c9412f" font-family="Segoe UI,sans-serif">ışık geçemedi</text>`;
+    if(M.aux===null){
+      s+=`<foreignObject x="40" y="68" width="250" height="52"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px Segoe UI,sans-serif;color:#5b6956;text-align:center;padding-top:6px">${M.aux_note}</div></foreignObject>`;
+    } else {
+      s+=`<text x="${X1+8}" y="118" font-size="11" font-weight="700" fill="${M.aux?'#2e8b3d':'#c9412f'}" font-family="Segoe UI,sans-serif">${M.aux?'oksin geçti':'oksin geçemedi'}</text>`;
+    }
+    s+=slabSVG(M.id,X0,X1,6,M.aux===null?58:112);
+    s+='<g class="parts"></g>';
+    svg.innerHTML=s;
+    const pg=svg.querySelector('.parts');
+    const parts=[];
+    if(M.aux!==null){
+      for(let i=0;i<9;i++){
+        const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('r','3.2'); c.setAttribute('fill','#ff8a1f'); c.setAttribute('stroke','#a84f00'); c.setAttribute('stroke-width','.6');
+        pg.appendChild(c);
+        parts.push({el:c,x:30-i*30,y:76+Math.random()*30,vx:55,back:false});
+      }
+    }
+    MatAnim.cards.push({step(dt){
+      for(const p of parts){
+        const inSlab=p.x>X0-3&&p.x<X1+3;
+        p.x+=p.vx*dt*(inSlab&&M.aux?.45:1);
+        if(!M.aux&&!p.back&&p.x>=X0-4){p.back=true;p.vx=-38;}
+        if((p.back&&p.x<26)||p.x>296){p.x=24;p.back=false;p.vx=55;p.y=76+Math.random()*30;}
+        p.el.setAttribute('cx',p.x.toFixed(1)); p.el.setAttribute('cy',p.y.toFixed(1));
+        p.el.setAttribute('opacity',p.x<24?0:(p.back?.55:1));
+      }
+    }});
+    const cell=v=>v===null?'<td class="x">— (yolu üzerinde değil)</td>':(v?'<td class="y">Geçirir</td>':'<td class="n">Geçirmez</td>');
+    tb.insertAdjacentHTML('beforeend',`<tr><td><b>${M.name}</b></td>${M.light?'<td class="y">Geçirir</td>':'<td class="n">Geçirmez</td>'}${cell(M.aux)}<td>${M.exp}</td><td>${M.q}</td></tr>`);
+  }
+}
+buildMats();
+
+/* =============================================================
+   3. Bölüm: deneyler
+   ============================================================= */
+const EXPS=[
+ {year:1880,who:'Charles Darwin ve oğlu Francis Darwin',title:'Işığı uç algılar',lit:true,
+  intro:'Bilim insanları buğday, yulaf, mısır gibi bitkilerin fidelerinde koleoptilin büyüme yönünü araştırdı. Tek yönden ışık alan koleoptillerin bazılarının ucunu kestiler, bazılarının ucunu başlıkla kapattılar, bazılarının ise alt kısmını örttüler.',
+  q:'Soru: Işığı koleoptilin hangi bölümü algılıyor?',
+  setups:[
+   {name:'Kontrol grubu',cfg:{}},
+   {name:'Uç kesilir',cfg:{tip:'cut'}},
+   {name:'Opak başlık',cfg:{cap:'opaque'}},
+   {name:'Saydam başlık',cfg:{cap:'transparent'}},
+   {name:'Tabanda opak yapı',cfg:{sleeve:true}}],
+  concl:'Işığı koleoptilin <b>ucu</b> algılar. Uç, aşağıdaki bölgeye bir <b>sinyal</b> gönderir; kıvrılma ucun altında olur.',
+  next:'Yeni soru: Bu sinyal nedir? Hareket eden bir madde olabilir mi? → 1913'},
+ {year:1913,who:'Peter Boysen-Jensen',title:'Sinyal hareketli bir kimyasaldır',lit:true,
+  intro:'Bilim insanları uçtan aşağı gönderilen sinyalin hareket eden kimyasal bir madde olduğunu düşündü. Uç ile gövde arasına kimyasal geçişini engelleyen mika ya da geçişe izin veren jelatin koydular. Mikayı ayrıca yalnızca karanlık ya da yalnızca aydınlık tarafa yerleştirdiler.',
+  q:'Soru: Sinyal, madde geçirmeyen bir engeli aşabilir mi? Hangi taraftan aşağı iner?',
+  setups:[
+   {name:'Jelatin (uç ile gövde arası)',cfg:{barrier:'gelatin'}},
+   {name:'Mika (uç ile gövde arası)',cfg:{barrier:'mica'}},
+   {name:'Mika karanlık (gölge) tarafta',cfg:{barrier:'mica-shade'}},
+   {name:'Mika aydınlık tarafta',cfg:{barrier:'mica-lit'}}],
+  concl:'Sinyal, jelatinden geçebilen ama mikadan geçemeyen <b>kimyasal bir maddedir</b>. Bu madde koleoptilin <b>gölge tarafından</b> aşağı iner: gölge taraf kapatılınca yönelim olmaz.',
+  next:'Yeni soru: Bu madde, ulaştığı tarafı büyüterek mi kıvrılmaya neden oluyor? → 1918'},
+ {year:1918,who:'Árpád Paál',title:'Madde ulaştığı tarafı büyütür',lit:false,
+  intro:'Bilim insanları koleoptil uçlarını kesti. Karanlık ortamda kesik ucu gövdenin üstüne, yalnızca bir tarafa gelecek şekilde geri yerleştirdiler.',
+  q:'Soru: Işık olmadan da kıvrılma olabilir mi?',
+  setups:[
+   {name:'Kesik uç ortaya geri konur',cfg:{tip:'replaced'}},
+   {name:'Kesik uç sol tarafa konur',cfg:{tip:'side-left'}},
+   {name:'Kesik uç sağ tarafa konur',cfg:{tip:'side-right'}}],
+  concl:'Uçtaki madde gövdeye geçer ve <b>ulaştığı tarafın daha çok büyümesini</b> sağlar. Koleoptil, ucun konduğu tarafın tersine kıvrılır. Kıvrılmayı ışık değil, bu maddenin <b>eşit olmayan dağılımı</b> oluşturur.',
+  next:'Yeni soru: Bu madde uçtan ayrı olarak elde edilebilir mi? → 1926'},
+ {year:1926,who:'Frits Went',title:'Madde agara geçer: oksin',lit:false,
+  intro:'Deneyler karanlıkta yapıldı. Kesilen koleoptil uçları agar blok üzerinde bekletildi. Sonra bu agar, ucu kesilmiş koleoptillerin üstüne ya da bir yanına konuldu. Kontrol grubunda oksin içermeyen agar kullanıldı.',
+  q:'Soru: Uçtaki madde, uç olmadan da tek başına etki eder mi?',
+  setups:[
+   {name:'Hazırlık: Uçlar agar üzerinde',cfg:{prep:true}},
+   {name:'Kontrol: Oksinsiz agar',cfg:{tip:'cut',agar:'plain'}},
+   {name:'1. grup: Oksinli agar tam üstte',cfg:{tip:'cut',agar:'auxin'}},
+   {name:'2. grup: Oksinli agar sol yanda',cfg:{tip:'cut',agar:'auxin-left'}}],
+  concl:'Uçtaki madde agara <b>difüzyonla</b> geçer ve uç olmadan da büyümeyi sağlar. Bu maddenin üretilmesi için <b>ışık gerekmez</b>. Bu büyüme hormonuna <b>oksin</b> adı verildi.',
+  next:'Tüm deneyleri birleştir: Işık ucu uyarır → oksin gölgeye geçer → gölge taraf daha çok uzar → koleoptil ışığa döner.'}
+];
+
+let expI=0, expLight='right', sims=[], selI=0, expShowAux=true;
+const doneSet=new Set();
+
+function cfgFor(e,su){ return su.cfg.prep?{prep:true}:Object.assign({light:e.lit?expLight:'none'},su.cfg); }
+
+function buildNav(){
+  $('#expNav').innerHTML=EXPS.map((e,i)=>`<button data-i="${i}" class="${i===expI?'on':''}"><span class="y">${e.year}</span><span class="t">${i+1}. Deney · ${e.title}</span></button>`).join('');
+  $$('#expNav button').forEach(b=>b.onclick=()=>loadExp(+b.dataset.i));
+}
+function loadExp(i){
+  expI=i; selI=0; doneSet.clear();
+  const e=EXPS[i];
+  $$('#expNav button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  $('#expTitle').textContent=`${i+1}. Deney (${e.year}): ${e.title}`;
+  $('#expWho').textContent='Bilim insanı: '+e.who;
+  $('#expIntro').textContent=e.intro;
+  $('#expQ').textContent=e.q;
+  $('#lightCtl').style.display=e.lit?'':'none';
+  $('#darkTag').style.display=e.lit?'none':'';
+  const g=$('#setupGrid'); g.innerHTML=''; sims=[];
+  e.setups.forEach((su,k)=>{
+    const d=document.createElement('div'); d.className='setup'+(k===selI?' sel':'');
+    d.innerHTML=`<div class="setup-h"><span class="num">${k+1}</span><span>${su.name}</span></div><svg viewBox="0 0 220 270"></svg><div class="res"></div>`;
+    g.appendChild(d);
+    const sim=new Sim(d.querySelector('svg'),cfgFor(e,su),{auxin:expShowAux,onDone:()=>{doneSet.add(k);showRes(k);if(k===selI)showWhy();}});
+    sims.push(sim);
+    d.onclick=()=>{select(k); if(!sim.playing){doneSet.delete(k); showRes(k); showWhy(); sim.play();}};
+    showRes(k);
+  });
+  showWhy();
+  $('#concl').innerHTML=`<h3>Bu deney neyi gösterdi?</h3><p class="hint">Tüm düzenekleri çalıştırınca sonuç burada açılacak.</p>`;
+}
+function select(k){selI=k; $$('#setupGrid .setup').forEach((d,i)=>d.classList.toggle('sel',i===k)); showWhy();}
+function showRes(k){
+  const e=EXPS[expI], su=e.setups[k], box=$$('#setupGrid .setup')[k].querySelector('.res');
+  if(!doneSet.has(k)){
+    box.innerHTML=su.cfg.prep?'<span class="chip">Agar: ?</span>':'<span class="chip">Büyüme: ?</span><span class="chip">Yönelim: ?</span>';
+    return;
+  }
+  if(su.cfg.prep){box.innerHTML='<span class="chip yes">Agar: oksin içeriyor</span>'; checkConcl(); return;}
+  const v=verdict(sims[k].m);
+  box.innerHTML=`<span class="chip ${v.gCls}">Büyüme: ${v.growth}</span><span class="chip ${v.bCls}">Yönelim: ${v.bend}</span>`;
+  checkConcl();
+}
+function checkConcl(){
+  const e=EXPS[expI];
+  if(doneSet.size===e.setups.length)
+    $('#concl').innerHTML=`<h3>Bu deney neyi gösterdi?</h3><p>${e.concl}</p><div class="next-q">${e.next}</div>`;
+}
+function showWhy(){
+  const e=EXPS[expI], su=e.setups[selI], el=$('#why');
+  const head=`<h3>Neden? · ${selI+1}. ${su.name}</h3>`;
+  if(!doneSet.has(selI)){
+    el.innerHTML=head+`<p class="hint">Bu düzeneği çalıştırmak için kartın üstüne tıkla ya da “Deneyi başlat” düğmesine bas. Önce sonucu tahmin et: koleoptil büyür mü, yönelir mi, hangi yöne?</p>`;
+    return;
+  }
+  let steps;
+  if(su.cfg.prep) steps=[
+    {h:'Düzenek',ok:true,text:'Kesilen koleoptil uçları karanlıkta agar blok üzerine yerleştirildi.'},
+    {h:'Oksin',ok:true,text:'Uçlarda üretilen oksin, difüzyonla agar bloğa geçti.'},
+    {h:'Sonuç',ok:'final',text:'Agar blok artık oksin içeriyor. Bu agar sonraki düzeneklerde kullanılacak.'}];
+  else steps=explain(sims[selI].m);
+  el.innerHTML=head+'<ol class="steps">'+steps.map((s,i)=>{
+    const cls=s.ok==='final'?'final':(s.ok===true?'ok':(s.ok===false?'bad':''));
+    const ic=s.ok==='final'?'★':(s.ok===true?'✓':(s.ok===false?'✗':'•'));
+    return `<li class="${cls}" style="animation-delay:${i*.12}s"><span class="ic">${ic}</span><span><span class="st">${s.h}</span>${s.text}</span></li>`;
+  }).join('')+'</ol>';
+}
+$('#runAll').onclick=()=>{doneSet.clear(); sims.forEach((s,k)=>{showRes(k); s.reset(); s.play();}); showWhy();
+  $('#concl').innerHTML=`<h3>Bu deney neyi gösterdi?</h3><p class="hint">Düzenekler çalışıyor…</p>`;};
+$('#resetAll').onclick=()=>loadExp(expI);
+$$('#expLightSeg button').forEach(b=>b.onclick=()=>{
+  expLight=b.dataset.l; $$('#expLightSeg button').forEach(x=>x.classList.toggle('on',x===b)); loadExp(expI);
+});
+$('#showAux').onchange=ev=>{expShowAux=ev.target.checked; sims.forEach(s=>{s.o.auxin=expShowAux; s.render();});};
+buildNav(); loadExp(0);
+</script>
+</body>
+</html>

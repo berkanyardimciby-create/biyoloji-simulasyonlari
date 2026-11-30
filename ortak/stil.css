@@ -1,0 +1,53 @@
+/* Biyoloji Simülasyonları – ortak stil
+   Ana sayfa ve tüm simülasyonlar bu dosyayı kullanır. */
+
+:root {
+  --zemin: #F6F7F4;
+  --kart: #FFFFFF;
+  --kart-acik: #FAFBF9;
+  --metin: #16211C;
+  --metin-2: #3A4540;
+  --metin-3: #55605A;
+  --cizgi: #E3E6E1;
+  --cizgi-2: #C9CFC9;
+  --vurgu: #1E6B4E;
+  --vurgu-koyu: #134733;
+
+  /* Sınıf renkleri: açık zemin / koyu yazı / dolu renk */
+  --s9-acik: #E3F0FB;  --s9-yazi: #123F66;  --s9: #1D5FA8;
+  --s10-acik: #E6F4E6; --s10-yazi: #1B5326; --s10: #2E7D3A;
+  --s11-acik: #F3E8FB; --s11-yazi: #4E2368; --s11: #7B3FA0;
+  --s12-acik: #FDE8F0; --s12-yazi: #7A1A43; --s12: #B0306A;
+  --sek-acik: #ECEEF0; --sek-yazi: #3D4650; --sek: #55605A;
+
+  --yazi-govde: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --yazi-baslik: "Space Grotesk", Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--metin); font-family: var(--yazi-govde); font-size: 16px; line-height: 1.5; }
+a { color: var(--vurgu); }
+a:hover { color: var(--vurgu-koyu); }
+h1, h2, h3, h4 { font-family: var(--yazi-baslik); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
+
+.kap { max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* Butonlar */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-ana { background: var(--vurgu); color: #fff; }
+.btn-ana:hover { background: var(--vurgu-koyu); color: #fff; }
+.btn-ikincil { background: #fff; color: var(--metin); border-color: var(--cizgi-2); }
+
+/* Simülasyon sayfalarındaki üst bar (ortak.js ekler) */
+.ortak-ust-bar { background: #fff; border-bottom: 1px solid var(--cizgi); font-family: var(--yazi-govde); }
+.ortak-ust-bar .kap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.ortak-ust-bar a { text-decoration: none; font-weight: 600; padding: 10px 0; }
+.ortak-ust-bar span { color: var(--metin-3); font-size: 14px; }
+
+/* Bar her simülasyonda aynı görünsün: esnek kutu düzenlerinde tam genişlik kalsın,
+   simülasyonun kendi stilleri (ör. Tailwind) bağlantı rengini ezmesin. */
+.ortak-ust-bar { box-sizing: border-box; width: 100%; align-self: stretch; flex: 0 0 auto; font-size: 16px; line-height: 1.5; text-align: left; }
+.ortak-ust-bar a { color: var(--vurgu); }
+.ortak-ust-bar a:hover { color: var(--vurgu-koyu); }
