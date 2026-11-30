@@ -43,9 +43,9 @@ html.ortak-bar .ortak-ust-bar { width: 100vw; margin: -1rem 0 1rem calc(50% - 50
     <div class="bg-slate-800 p-6 rounded-[2rem] border border-slate-700 shadow-xl mb-8">
         <div class="flex gap-3">
             <input type="text" id="searchInput" placeholder="Aradığınız canlıyı yazın (Örn: Havuç, Mavi Balina, Çam...)" 
-                   class="flex-1 bg-slate-900 border border-slate-600 rounded-xl p-4 text-white outline-none focus:border-emerald-500 transition-colors text-lg"
+                   class="flex-1 min-w-0 bg-slate-900 border border-slate-600 rounded-xl p-3 sm:p-4 text-white outline-none focus:border-emerald-500 transition-colors text-base sm:text-lg"
                    autocomplete="off">
-            <button onclick="analyze()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 rounded-xl font-bold tracking-wider transition-colors shadow-lg">
+            <button onclick="analyze()" class="shrink-0 min-h-[44px] bg-emerald-600 hover:bg-emerald-500 text-white px-5 sm:px-8 rounded-xl font-bold tracking-wider transition-colors shadow-lg">
                 BUL
             </button>
         </div>

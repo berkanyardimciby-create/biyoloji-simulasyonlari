@@ -354,11 +354,17 @@
             .gozat-eye-icon { width: 50px; height: 50px; font-size: 24px; }
         }
     </style>
-<<style id="ortak-bar-uyumu">
+<style id="ortak-bar-uyumu">
 /* "← Tüm simülasyonlar" barı için yerleşim uyumu (ortak.js ekler) */
 html.ortak-bar .ortak-ust-bar { margin: -24px -16px 14px; width: auto; }
+/* Dar ekranda sekmeler taşmasın: alt satıra insin */
+@media (max-width: 640px) {
+  .navbar-inner { height: auto; min-height: 64px; padding: 8px 0; }
+  .nav-tabs { flex-wrap: wrap; justify-content: center; }
+  .nav-tab { padding: 10px 12px; min-height: 44px; }
+}
 </style>
-/head>
+</head>
 <body>
 <!-- GÖZ-AT HERO BANNER -->
 <div class="gozat-hero">
