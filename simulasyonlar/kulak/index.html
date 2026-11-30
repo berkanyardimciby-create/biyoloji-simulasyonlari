@@ -300,9 +300,46 @@ body { padding-bottom: 90px; }
    --kulak-ust: bar + sabit menünün alt kenarı (menü dar ekranda iki satıra çıkabildiği için ölçülür). */
 html.ortak-bar .ortak-ust-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 101; }
 html.ortak-bar .toolbar { top: var(--ortak-bar-h); }
-html.ortak-bar .canvas-area { margin-top: var(--kulak-ust, calc(60px + var(--ortak-bar-h))); min-height: calc(100vh - var(--kulak-ust, 113px) - 90px); }
+/* --kulak-alt: alttaki bilgi panelinin sabit yüksekliği. Resim bu alanın üstüne sığdırılır; uzun yazı panel içinde kayar. */
+html.ortak-bar { --kulak-alt: clamp(110px, 21vh, 190px); }
+/* Geniş ekranda yapı listesi iki sütun: panel sığ kalır, resim büyük kalır. */
+@media (min-width: 900px) {
+  html.ortak-bar #info-panel .col-structures { width: 330px; }
+  html.ortak-bar #struct-list { columns: 2; column-gap: 14px; }
+  html.ortak-bar #struct-list .struct-item { break-inside: avoid; }
+}
+html.ortak-bar body { padding-bottom: var(--kulak-alt); }
+html.ortak-bar .canvas-area { margin-top: var(--kulak-ust, calc(60px + var(--ortak-bar-h))); min-height: calc(100vh - var(--kulak-ust, 113px) - var(--kulak-alt)); }
 /* Genişlik kesin verilir: kutu (.image-wrapper) resme tam oturur, animasyon katmanları kaymaz. 1024/645 = SVG oranı. */
-html.ortak-bar .image-wrapper img { width: min(900px, 95vw - 40px, (100vh - var(--kulak-ust, 113px) - 110px) * 1024 / 645); max-width: none; height: auto; }
+html.ortak-bar .image-wrapper img { width: min(900px, 95vw - 40px, (100vh - var(--kulak-ust, 113px) - var(--kulak-alt) - 20px) * 1024 / 645); max-width: none; height: auto; }
+html.ortak-bar #info-panel { height: var(--kulak-alt); min-height: 0; }
+html.ortak-bar #info-panel .col-structures,
+html.ortak-bar #info-panel .col-desc { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(167,139,250,0.5) transparent; }
+html.ortak-bar #info-panel .col-desc { justify-content: safe center; }
+/* Telefon (dikey) ve alçak ekran (yatay telefon): panel sabit değil, resmin altında akar; sayfa kaydırılarak okunur. */
+@media (max-width: 640px), (max-height: 500px) {
+  html.ortak-bar { --kulak-alt: 0px; }
+  html.ortak-bar .canvas-area { min-height: 0; padding-bottom: 12px; }
+  html.ortak-bar #info-panel { position: static; height: auto; }
+  html.ortak-bar #info-panel .col-structures { width: 130px; min-width: 0; padding: 12px 10px; }
+  html.ortak-bar #info-panel .col-desc { padding: 12px 14px; }
+}
+/* Adım 5 açıklaması (X/Y/Z): resmin sağ üst köşesindeki boş alana, resimle birlikte ölçeklenen koyu kutu içinde. */
+html.ortak-bar #canal-overlay { container-type: inline-size; }
+html.ortak-bar #canal-legend { top: 1% !important; right: 0.8% !important; gap: 0.25em !important; font-size: clamp(8px, 1.2cqw, 12px);
+  background: rgba(15,23,42,0.82); border-radius: 0.5em; padding: 0.35em 0.6em; }
+html.ortak-bar #canal-legend > div { gap: 0.4em !important; }
+html.ortak-bar #canal-legend svg { width: 2.2em; height: 1em; }
+html.ortak-bar #canal-legend span { font-size: 1em !important; white-space: nowrap; }
+/* Telefonda resim küçük: kutu etiketleri örtmesin; X/Y/Z renkleri alttaki panelde zaten yazılı. */
+@media (max-width: 640px) { html.ortak-bar #canal-legend { display: none !important; } }
+/* Dar ekranda adım düğmeleri alt satırlara iner (yoksa ekran dışında kalıp tıklanamıyor). */
+@media (max-width: 900px) {
+  html.ortak-bar .toolbar { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+  html.ortak-bar .toolbar h3 { width: 100%; font-size: 12px; }
+  html.ortak-bar .toolbar .step-btns { flex-wrap: wrap; margin-left: 0; gap: 6px; }
+  html.ortak-bar .toolbar button { padding: 8px 10px; min-height: 44px; }
+}
 </style>
 <script>
 (function () {
