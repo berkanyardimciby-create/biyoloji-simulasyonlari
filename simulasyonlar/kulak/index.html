@@ -301,7 +301,8 @@ body { padding-bottom: 90px; }
 html.ortak-bar .ortak-ust-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 101; }
 html.ortak-bar .toolbar { top: var(--ortak-bar-h); }
 html.ortak-bar .canvas-area { margin-top: var(--kulak-ust, calc(60px + var(--ortak-bar-h))); min-height: calc(100vh - var(--kulak-ust, 113px) - 90px); }
-html.ortak-bar .image-wrapper img { width: auto; max-width: min(900px, 100%); max-height: calc(100vh - var(--kulak-ust, 113px) - 90px - 20px); }
+/* Genişlik kesin verilir: kutu (.image-wrapper) resme tam oturur, animasyon katmanları kaymaz. 1024/645 = SVG oranı. */
+html.ortak-bar .image-wrapper img { width: min(900px, 95vw - 40px, (100vh - var(--kulak-ust, 113px) - 110px) * 1024 / 645); max-width: none; height: auto; }
 </style>
 <script>
 (function () {
