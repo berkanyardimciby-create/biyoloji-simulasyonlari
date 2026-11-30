@@ -22,7 +22,7 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|
 | `tailwind-3.4.17.js` | https://cdn.tailwindcss.com/3.4.17 (okul ağında CDN engellenebildiği için depoya kondu) | Tailwind Labs | MIT | ✅ |
-| Wikipedia'dan anlık yüklenen canlı görselleri | en.wikipedia.org API (pageimages; yalnız özgür lisanslı görseller döner) | Her görselin kendi yazarı | Wikimedia Commons'taki kendi lisansı | 🟡 Görsel altına kaynak bağlantısı eklenmesi önerilir |
+| Wikipedia'dan anlık yüklenen canlı görselleri | en.wikipedia.org API (pageimages; yalnız özgür lisanslı görseller döner) | Her görselin kendi yazarı | Wikimedia Commons'taki kendi lisansı | ✅ Görselin üstünde yazar ve lisans gösteriliyor; dosya sayfasına bağlantı var (2026-12-01) |
 
 ## Ortak
 | dosya | kaynak | lisans |

@@ -38,7 +38,7 @@
 | kulak | Görsel özgün, SVG ile kodla çizildi (`kulak-anatomi.svg`). Dış kaynak yok. | Yok | — |
 | protein-sentezi | Dış kaynak yok. 12. sınıf kitabıyla 11 kısa ortak dizi var (toplam 124 kelime, en uzunu 25 kelime: mutasyon tanımı). Metinde kitap sayfa atıfları var. | Düşük | En uzun 2–3 tanım kendi cümlelerimizle yeniden yazılabilir. Zorunlu değil, kısa tanım alıntısı ve atıf var. |
 | siniflandirma | Tailwind CSS 3.4.17, MIT, yerel dosya (`tailwind-3.4.17.js`) | Yok | KAYNAKLAR.md ve LICENSE'ta belirtildi. |
-| siniflandirma | Canlı görselleri Wikipedia API'den anlık yükleniyor; yazar ve lisans ekranda gösterilmiyor. | Düşük | Görselin altına "Görsel: Wikimedia Commons" ve görsel sayfası bağlantısı eklenmesi önerilir. |
+| siniflandirma | Canlı görselleri Wikipedia API'den anlık yükleniyor. Yazar ve lisans görselin üstünde gösteriliyor, Commons dosya sayfasına bağlantı var (2026-12-01). | Yok | — |
 | siniflandirma | Google Fonts; "Google'da Ara" bağlantısı | Düşük | — |
 | siniflandirma | Başlıkta öğretmen adı (proje sahibi) | Yok | Kullanıcının kendi tercihi. |
 

@@ -79,6 +79,8 @@ html.ortak-bar .ortak-ust-bar { width: 100vw; margin: -1rem 0 1rem calc(50% - 50
                     <span class="text-xs text-slate-500 mb-2">Otomatik görsel yok</span>
                     <a id="googleLink" href="#" target="_blank" class="bg-emerald-600/20 text-emerald-400 border border-emerald-600/50 py-1 px-3 rounded-full text-xs font-bold hover:bg-emerald-600 hover:text-white transition">Google'da Gör</a>
                 </div>
+                <a id="imageCredit" href="#" target="_blank" rel="noopener" hidden
+                   style="position:absolute; top:8px; right:8px; left:8px; z-index:5; margin-left:auto; width:fit-content; max-width:100%; padding:6px 10px; border-radius:10px; background:rgba(15,23,42,0.82); color:#cbd5e1; font-size:11px; line-height:1.35; text-decoration:none; overflow-wrap:anywhere;"></a>
                 <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/90 to-transparent p-4">
                     <span id="groupBadge" class="px-2 py-1 rounded text-[9px] font-black uppercase tracking-widest border"></span>
                 </div>
@@ -523,6 +525,9 @@ html.ortak-bar .ortak-ust-bar { width: 100vw; margin: -1rem 0 1rem calc(50% - 50
             const loader = document.getElementById('imageLoader');
             const err = document.getElementById('imageError');
             const googleLink = document.getElementById('googleLink');
+            const credit = document.getElementById('imageCredit');
+            const aramaNo = ++gorselAramaNo; // hızlı art arda aramalarda eski yanıt yenisinin üstüne yazmasın
+            credit.hidden = true;
             
             imgEl.classList.add('opacity-0');
             loader.classList.remove('hidden');
@@ -531,21 +536,24 @@ html.ortak-bar .ortak-ust-bar { width: 100vw; margin: -1rem 0 1rem calc(50% - 50
 
             // Eğer özel arama terimi (s_wiki) varsa onu kullan, yoksa Latince adını kullan
             const searchTerm = data.s_wiki || data.l;
-            const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&redirects=1&titles=${encodeURIComponent(searchTerm)}&prop=pageimages|info&inprop=url&format=json&pithumbsize=600&origin=*`;
+            const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&redirects=1&titles=${encodeURIComponent(searchTerm)}&prop=pageimages|info&inprop=url&piprop=thumbnail|name&format=json&pithumbsize=600&origin=*`;
             
             fetch(wikiUrl)
                 .then(res => res.json())
                 .then(json => {
                     const pages = json.query.pages;
                     const pageId = Object.keys(pages)[0];
+                    if (aramaNo !== gorselAramaNo) return;
                     if (pageId != "-1" && pages[pageId].thumbnail) {
                         imgEl.src = pages[pageId].thumbnail.source;
                         loader.classList.add('hidden');
+                        if (pages[pageId].pageimage) gorselKaynagiGoster(pages[pageId].pageimage, aramaNo);
                     } else {
                         throw new Error("Resim yok");
                     }
                 })
                 .catch(() => {
+                    if (aramaNo !== gorselAramaNo) return;
                     loader.classList.add('hidden');
                     err.classList.remove('hidden');
                 });
@@ -631,5 +639,38 @@ html.ortak-bar .ortak-ust-bar { width: 100vw; margin: -1rem 0 1rem calc(50% - 50
             if (e.key === "Enter") analyze();
         });
     </script>
+<script>
+// Görsel kaynağı (Wikimedia): yazar ve lisans, dosya sayfasına bağlantı.
+var gorselAramaNo = 0;
+function gorselKaynagiGoster(dosyaAdi, aramaNo) {
+    var credit = document.getElementById('imageCredit');
+    var dosyaSayfasi = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(dosyaAdi.replace(/ /g, '_'));
+    function yaz(yazar, lisans) {
+        if (aramaNo !== gorselAramaNo) return;
+        var parcalar = ['Görsel'];
+        if (yazar) parcalar.push(yazar);
+        if (lisans) parcalar.push(lisans);
+        credit.textContent = parcalar.join(' · ') + ' · Wikimedia ↗';
+        credit.title = 'Görselin kaynağı, yazarı ve lisansı';
+        credit.href = dosyaSayfasi;
+        credit.hidden = false;
+    }
+    var u = 'https://en.wikipedia.org/w/api.php?action=query&titles=' + encodeURIComponent('File:' + dosyaAdi) +
+            '&prop=imageinfo&iiprop=extmetadata|url&iiextmetadatafilter=Artist|LicenseShortName&format=json&origin=*';
+    fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+        var sayfalar = j.query.pages, sayfa = sayfalar[Object.keys(sayfalar)[0]];
+        var ii = sayfa.imageinfo && sayfa.imageinfo[0];
+        if (ii && ii.descriptionurl) dosyaSayfasi = ii.descriptionurl;
+        var m = (ii && ii.extmetadata) || {};
+        var yazar = '';
+        if (m.Artist && m.Artist.value) {
+            var d = new DOMParser().parseFromString(m.Artist.value, 'text/html').body; // yalnız metni alınır; HTML çalıştırılmaz
+            yazar = d.textContent.replace(/\s+/g, ' ').trim();
+            if (yazar.length > 60) yazar = yazar.slice(0, 57) + '…';
+        }
+        yaz(yazar, m.LicenseShortName ? m.LicenseShortName.value : '');
+    }).catch(function () { yaz('', ''); });
+}
+</script>
 </body>
 </html>
