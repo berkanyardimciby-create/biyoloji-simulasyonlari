@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitoz Bölünme</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.sayac b small{font-size:13px;font-weight:600;color:var(--metin-3);font-family:var(--yazi-govde)}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:820px;font-size:17px;margin:4px 0 16px}
+
+.adimlar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+
+/* seçenekli sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* deney */
+.deney{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:960px){.deney{grid-template-columns:minmax(0,1fr)}}
+.tuval-kap{position:relative}
+canvas.hucre{display:block;width:100%;aspect-ratio:1000/560;border-radius:12px;border:1px solid var(--cizgi);background:#FBFCFA;touch-action:pan-y}
+.serit{display:flex;gap:6px;overflow-x:auto;margin:12px 0 8px;padding-bottom:4px}
+.serit button{flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.serit button.inter{background:#F4F1FA}
+.serit button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.kontrol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ikon{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-size:18px;cursor:pointer;color:var(--metin)}
+.ikon.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;min-width:120px;font-size:16px;font-weight:700}
+.kontrol input[type=range]{flex:1 1 200px;min-width:0;height:44px;accent-color:var(--s12)}
+.ayarlar{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:12px;align-items:center}
+.ayar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ayar .et{font-size:14px;color:var(--metin-3);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--cizgi-2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;color:var(--metin-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--cizgi-2)}
+.seg button[aria-pressed=true]{background:var(--s12-acik);color:var(--s12-yazi)}
+.anahtar{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;color:var(--metin-2);cursor:pointer}
+.anahtar::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid var(--cizgi-2);background:#fff}
+.anahtar[aria-pressed=true]{color:var(--s12-yazi);border-color:var(--s12)}
+.anahtar[aria-pressed=true]::before{background:var(--s12);border-color:var(--s12);box-shadow:inset 0 0 0 3px #fff}
+
+.kolsisin{margin-top:14px;border:2px dashed #D9A441;background:#FFF8E6;border-radius:14px;padding:12px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.kolsisin p{margin:0;flex:1 1 260px;font-size:15.5px;color:#5A4210}
+.kolsisin button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #B07A00;background:#fff;color:#6B4A00;font-weight:700;cursor:pointer}
+.kolsisin button[aria-pressed=true]{background:#B07A00;color:#fff}
+
+.panel h2{font-size:24px;margin:0}
+.panel .alt{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--metin-3)}
+.panel .metin{font-size:16px;color:var(--metin-2);min-height:7.5em;margin:8px 0 12px}
+.sayaclar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sayac{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px}
+.sayac b{display:block;font-size:22px;font-family:var(--yazi-baslik);color:var(--metin)}
+.sayac span{font-size:13px;color:var(--metin-3);font-weight:600}
+.sayac.vurgu{border-color:var(--s12);background:var(--s12-acik)}
+canvas.grafik{display:block;width:100%;aspect-ratio:360/200;border:1px solid var(--cizgi);border-radius:10px;background:#fff;margin-top:8px}
+.dipnot{font-size:13.5px;color:var(--metin-3);margin-top:12px}
+
+/* oyun */
+.oyun{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:860px){.oyun{grid-template-columns:minmax(0,1fr)}}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s12-yazi)}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Üreme</span>
+    <h1>Mitoz Bölünme</h1>
+    <p class="giris">Bir hücre nasıl ikiye bölünür de yavru hücrelerin her biri aynı kromozom sayısına sahip olur? Hücreyi evre evre izle, kromozom sayısını ve DNA miktarını takip et.</p>
+  </header>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="deney"><span class="no">2</span>Gözlem ve deney</button>
+    <button data-adim="oyun"><span class="no">3</span>Evreyi tanı</button>
+    <button data-adim="sonuc"><span class="no">4</span>Sonuç</button>
+    <button data-adim="test"><span class="no">5</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; simülasyondan sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, gözleme geç</button>
+        <button class="btn btn-ikincil" data-git="deney">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DENEY -->
+  <section class="bolum" id="b-deney">
+    <div class="deney">
+      <div class="kart">
+        <div class="tuval-kap"><canvas class="hucre" id="tuval" role="img" aria-label="Mitoz bölünme canlandırması"></canvas></div>
+        <div class="serit" id="serit" aria-label="Evreler"></div>
+        <div class="kontrol">
+          <button class="ikon" id="basa" aria-label="Başa dön" title="Başa dön">⏮</button>
+          <button class="ikon" id="onceki" aria-label="Önceki evre" title="Önceki evre">◀</button>
+          <button class="ikon ana" id="oynat">▶ Oynat</button>
+          <button class="ikon" id="sonraki" aria-label="Sonraki evre" title="Sonraki evre">▶</button>
+          <input type="range" id="kaydirici" min="0" max="1000" value="0" aria-label="Zaman">
+        </div>
+        <div class="ayarlar">
+          <div class="ayar"><span class="et">Hücre</span>
+            <div class="seg" data-ayar="tip"><button data-v="hayvan" aria-pressed="true">Hayvan</button><button data-v="bitki" aria-pressed="false">Bitki</button></div></div>
+          <div class="ayar"><span class="et">Kromozom</span>
+            <div class="seg" data-ayar="n2"><button data-v="4" aria-pressed="true">2n = 4</button><button data-v="6" aria-pressed="false">2n = 6</button></div></div>
+          <div class="ayar"><span class="et">Hız</span>
+            <div class="seg" data-ayar="hiz"><button data-v="1.2" aria-pressed="false">Yavaş</button><button data-v="2.5" aria-pressed="true">Normal</button><button data-v="5" aria-pressed="false">Hızlı</button></div></div>
+          <button class="anahtar" id="etiket" aria-pressed="true">Etiketler</button>
+          <button class="anahtar" id="dur" aria-pressed="false">Her evrede dur</button>
+        </div>
+        <div class="kolsisin">
+          <p><b>Deney:</b> Hücreye <b>kolşisin</b> uygula. Kolşisin iğ ipliklerinin oluşmasını engelleyen bir maddedir. Hücre bölünebilecek mi?</p>
+          <button id="kol" aria-pressed="false">Kolşisin uygula</button>
+        </div>
+      </div>
+
+      <aside class="kart panel" aria-live="polite">
+        <div class="alt" id="p-ust">Evre</div>
+        <h2 id="p-ad">İnterfaz</h2>
+        <div class="metin" id="p-metin"></div>
+        <div class="sayaclar">
+          <div class="sayac"><span>Hücre sayısı</span><b id="c-hucre">1</b></div>
+          <div class="sayac" id="c-krom-k"><span id="c-krom-et">Kromozom sayısı</span><b id="c-krom">4</b></div>
+          <div class="sayac"><span>Kromatit sayısı</span><b id="c-kromatit">4</b></div>
+          <div class="sayac" id="c-dna-k"><span>DNA miktarı (bağıl)</span><b id="c-dna">2</b></div>
+        </div>
+        <div class="ayar"><span class="et">Grafik</span>
+          <div class="seg" data-ayar="grafik"><button data-v="dna" aria-pressed="true">DNA miktarı</button><button data-v="krom" aria-pressed="false">Kromozom sayısı</button></div></div>
+        <canvas class="grafik" id="grafik" role="img" aria-label="Hücre başına değişim grafiği"></canvas>
+        <p class="dipnot">Değerler hücre başınadır. Şekiller şematiktir; gerçekte interfaz, hücre döngüsünün yaklaşık %90'ını kaplar.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. OYUN -->
+  <section class="bolum" id="b-oyun">
+    <div class="oyun">
+      <div class="kart">
+        <canvas class="hucre" id="oyun-tuval" role="img" aria-label="Hangi evre olduğunu bulman gereken hücre"></canvas>
+      </div>
+      <div class="kart">
+        <h2>Bu hücre hangi evrede?</h2>
+        <p class="ince" id="oyun-tur">Tur 1 / 5</p>
+        <div class="secenekler" id="oyun-sec"></div>
+        <div id="oyun-geri"></div>
+        <div class="satir" style="margin-top:12px">
+          <button class="btn btn-ana" id="oyun-sonraki" hidden>Sonraki hücre</button>
+          <span class="puan" id="oyun-puan"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:20px">Özetle</h3>
+      <ul>
+        <li>Mitozda DNA, bölünmeden önce interfazın <b>S evresinde</b> eşlenir; bölünme sırasında eşlenme olmaz.</li>
+        <li>Anafazda kardeş kromatitler ayrılır; kromozom sayısı geçici olarak iki katına çıkar, DNA miktarı değişmez.</li>
+        <li>Sonuçta ana hücreyle <b>aynı kromozom sayısına</b> ve <b>aynı kalıtsal bilgiye</b> sahip iki yavru hücre oluşur (2n → 2n).</li>
+        <li>Hayvan hücresinde sitokinez <b>boğumlanma</b> ile, bitki hücresinde <b>ara lamel</b> oluşumuyla gerçekleşir.</li>
+        <li>Mitoz; büyüme, yaraların onarımı, yıpranan hücrelerin yenilenmesi ve bazı canlılarda eşeysiz üreme için gereklidir.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 5. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- yardımcılar ---------- */
+const LW = 1000, LH = 560, CX = 500, CY = 280, D2R = Math.PI / 180;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const seg = (T, a, b) => clamp((T - a) / (b - a), 0, 1);
+const ez = x => x * x * (3 - 2 * x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const $ = s => document.querySelector(s);
+const FONT = 'Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+function rng(seed) {
+  return function () {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- evreler (zaman: 0–100) ---------- */
+const EVRELER = [
+  { id: 'g1',   ad: 'İnterfaz · G1',  kisa: 'G1',        a: 0,  b: 12,  temsil: 6,   inter: true },
+  { id: 's',    ad: 'İnterfaz · S',   kisa: 'S',         a: 12, b: 24,  temsil: 20,  inter: true },
+  { id: 'g2',   ad: 'İnterfaz · G2',  kisa: 'G2',        a: 24, b: 32,  temsil: 29,  inter: true },
+  { id: 'pro',  ad: 'Profaz',         kisa: 'Profaz',    a: 32, b: 46,  temsil: 43 },
+  { id: 'meta', ad: 'Metafaz',        kisa: 'Metafaz',   a: 46, b: 58,  temsil: 55 },
+  { id: 'ana',  ad: 'Anafaz',         kisa: 'Anafaz',    a: 58, b: 70,  temsil: 65 },
+  { id: 'telo', ad: 'Telofaz',        kisa: 'Telofaz',   a: 70, b: 84,  temsil: 79 },
+  { id: 'sito', ad: 'Sitokinez',      kisa: 'Sitokinez', a: 84, b: 96,  temsil: 91 },
+  { id: 'son',  ad: 'Yavru hücreler', kisa: 'Sonuç',     a: 96, b: 101, temsil: 100 }
+];
+function evreBul(T) { for (const e of EVRELER) if (T >= e.a && T < e.b) return e; return EVRELER[EVRELER.length - 1]; }
+function evreAdi(e, kol) {
+  if (kol && e.id === 'sito') return 'Sitokinez olmuyor';
+  if (kol && e.id === 'son') return 'Bölünmeyen hücre';
+  return e.ad;
+}
+
+function aciklama(id, hayvan, kol) {
+  if (kol) {
+    if (id === 'pro') return 'Kromatin iplikler kısalıp kalınlaşarak kromozomları oluşturur; çekirdek zarı ve çekirdekçik kaybolur. Ancak <b>kolşisin</b> nedeniyle <b>iğ iplikleri oluşamaz</b>.';
+    if (id === 'meta') return 'İğ iplikleri olmadığı için kromozomlar ekvatoral düzlemde <b>dizilemiyor</b>; sitoplazmada dağınık kalıyor.';
+    if (id === 'ana') return 'Sentromerler yine de ayrılır; ama iğ iplikleri olmadığı için kardeş kromatitler <b>kutuplara çekilemez</b>, hepsi aynı hücrede kalır.';
+    if (id === 'telo') return 'Tüm kromozomların çevresinde <b>tek bir çekirdek zarı</b> oluşur. Çekirdekteki kromozom sayısı iki katına çıktı: <b>4n</b>.';
+    if (id === 'sito') return '<b>Sitokinez gerçekleşmez</b>; hücre bölünmeden kalır.';
+    if (id === 'son') return 'Sonuç: tek hücre, <b>4n</b> kromozomlu (<b>poliploid</b>). Kolşisin bu yüzden bitki ıslahında poliploid (iri meyveli, dayanıklı) bitkiler elde etmek için kullanılır.';
+  }
+  switch (id) {
+    case 'g1': return 'Hücre büyür; protein sentezi yapılır, organel sayısı artar. DNA henüz eşlenmemiştir: her kromozom <b>tek kromatitlidir</b>. Kromozomlar ince kromatin iplikler hâlindedir.';
+    case 's': return '<b>DNA kendini eşler</b> (replikasyon). Her kromozom, sentromerle bağlı <b>iki kardeş kromatitten</b> oluşur hâle gelir. Kromozom sayısı değişmez, DNA miktarı iki katına çıkar.' + (hayvan ? ' Sentrozom da eşlenir.' : '');
+    case 'g2': return 'Hücre bölünme için gereken proteinleri ve enerjiyi (ATP) hazırlar. İnterfaz hücre döngüsünün <b>en uzun</b> evresidir; bu evrede kromozomlar ışık mikroskobunda ayrı ayrı seçilemez.';
+    case 'pro': return 'Kromatin iplikler kısalıp kalınlaşarak <b>kromozomları</b> oluşturur. <b>Çekirdek zarı ve çekirdekçik kaybolur.</b> ' + (hayvan ? 'Sentrozomlar zıt kutuplara gider ve aralarında <b>iğ iplikleri</b> oluşur.' : 'Bitki hücresinde sentrozom yoktur; <b>iğ iplikleri</b> kutup bölgelerindeki mikrotübüllerden oluşur.');
+    case 'meta': return 'İğ iplikleri kromozomların <b>sentromerlerine</b> tutunur; kromozomlar hücrenin <b>ekvatoral düzleminde</b> tek sıra hâlinde dizilir. Kromozomlar en belirgin bu evrede görülür; kromozom sayımı ve <b>karyotip</b> için metafaz kullanılır.';
+    case 'ana': return 'Sentromerler ayrılır; <b>kardeş kromatitler</b> iğ ipliklerinin kısalmasıyla <b>zıt kutuplara çekilir</b>. Ayrılan her kromatit artık bir kromozomdur: hücredeki kromozom sayısı geçici olarak <b>iki katına (4n)</b> çıkar.';
+    case 'telo': return 'Kutuplara ulaşan kromozomlar incelip uzayarak yeniden kromatine dönüşür. Her kutupta <b>çekirdek zarı ve çekirdekçik yeniden oluşur</b>; iğ iplikleri kaybolur.';
+    case 'sito': return hayvan
+      ? 'Sitoplazma bölünür. Hayvan hücresinde hücre zarı ortadan içe doğru <b>boğumlanır</b> ve hücre ikiye ayrılır.'
+      : 'Bitki hücresinde hücre çeperi boğumlanmaya izin vermez. Ortada Golgi keseciklerinin birleşmesiyle <b>ara lamel (hücre plağı)</b> oluşur ve içten dışa doğru büyüyerek hücreyi ikiye ayırır.';
+    case 'son': return 'Sonuç: ana hücreyle <b>aynı kromozom sayısına (2n)</b> ve <b>aynı kalıtsal bilgiye</b> sahip iki yavru hücre oluştu. Yavru hücreler G1 evresine girer.';
+  }
+  return '';
+}
+
+/* ---------- kromozomlar ---------- */
+// Her homolog çiftin bir rengi var: koyu ton anneden, açık ton babadan gelen kromozom.
+const CIFTLER = [
+  { L: 64, cen: 0.40, renk: ['#B83227', '#E8857B'] },
+  { L: 40, cen: 0.50, renk: ['#1F5FAD', '#7AA9E2'] },
+  { L: 54, cen: 0.30, renk: ['#23824F', '#78C79A'] }
+];
+const kromOnbellek = {};
+function kromozomKur(n2) {
+  if (kromOnbellek[n2]) return kromOnbellek[n2];
+  const r = rng(n2 * 101 + 7), list = [], cift = n2 / 2;
+  for (let h = 0; h < 2; h++) for (let c = 0; c < cift; c++) {
+    const P = CIFTLER[c];
+    list.push({ cift: c, h, L: P.L, cen: P.cen, renk: P.renk[h] });
+  }
+  const yay = n2 === 4 ? 110 : 135;
+  list.forEach((k, i) => {
+    k.py = -yay + 2 * yay * i / (n2 - 1);
+    const a = r() * Math.PI * 2, d = 16 + r() * 34;
+    k.px0 = Math.cos(a) * d; k.py0 = Math.sin(a) * d;
+    k.th0 = (r() * 2 - 1) * 1.2;
+    k.f1 = 0.22 + r() * 0.2; k.f2 = 0.22 + r() * 0.2;
+    k.ph1 = r() * 6.28; k.ph2 = r() * 6.28;
+    const a2 = (i / n2) * Math.PI * 2 + r() * 0.6;
+    k.kx = Math.cos(a2) * (40 + r() * 30); k.ky = Math.sin(a2) * (40 + r() * 30);
+  });
+  return (kromOnbellek[n2] = list);
+}
+
+/* ---------- zamana bağlı durum ---------- */
+function durum(T, kol) {
+  return {
+    rep: seg(T, 12, 24),
+    k: ez(seg(T, 32, 42)) - ez(seg(T, 72, 82)),       // yoğunlaşma
+    zarDag: seg(T, 36, 46),                           // ana çekirdek zarının dağılması
+    cekcik: 1 - seg(T, 34, 42),
+    plaka: ez(seg(T, 46, 53)),
+    ayr: ez(seg(T, 58, 68)),
+    telo: ez(seg(T, 72, 82)),
+    yeniCekcik: ez(seg(T, 76, 84)),
+    igBuyu: ez(seg(T, 36, 46)),
+    igSon: 1 - seg(T, 74, 82),
+    tutun: ez(seg(T, 44, 50)),
+    uzama: kol ? 0 : ez(seg(T, 58, 72)),
+    sito: kol ? 0 : ez(seg(T, 82, 96)),
+    sent: ez(seg(T, 32, 44)),
+    dup: seg(T, 15, 24)
+  };
+}
+function dnaAt(T, kol) { if (T < 12) return 2; if (T < 24) return 2 + 2 * seg(T, 12, 24); if (!kol && T >= 96) return 2; return 4; }
+function kromAt(T, kol, n2) { if (T < 58) return n2; if (!kol && T >= 96) return n2; return 2 * n2; }
+
+/* ---------- çizim ---------- */
+function yuvarlakDikdortgen(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function daire(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+
+function kromatit(ctx, p, k) {
+  const K = p.K, w = 2 + 7.5 * k, uz = 1 + 0.8 * (1 - k), A = 10 * (1 - k);
+  const c = Math.cos(p.th), s = Math.sin(p.th);
+  ctx.strokeStyle = K.renk; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const kollar = [[K.L * K.cen, -1, K.f1, K.ph1], [K.L * (1 - K.cen), 1, K.f2, K.ph2]];
+  for (const [len, sy, f, ph] of kollar) {
+    const vx = -p.dir * Math.sin(p.bend), vy = sy * Math.cos(p.bend);
+    const ux = vx * c - vy * s, uy = vx * s + vy * c, nx = -uy, ny = ux;
+    const L = len * uz, n = Math.max(6, Math.round(L / 3));
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    for (let i = 1; i <= n; i++) {
+      const t = i / n * L, off = A * Math.sin(t * f + ph) * Math.min(1, t / 8);
+      ctx.lineTo(p.x + ux * t + nx * off, p.y + uy * t + ny * off);
+    }
+    ctx.stroke();
+  }
+}
+
+function etiketCiz(ctx, list) {
+  ctx.font = '600 19px ' + FONT; ctx.textBaseline = 'middle';
+  for (const [t, ax, ay, bx0, by] of list) {
+    const w = ctx.measureText(t).width + 20, h = 32;
+    const bx = clamp(bx0, w / 2 + 6, LW - w / 2 - 6);
+    const l = bx - w / 2, r = bx + w / 2;
+    let ex, ey;
+    if (ax < l) { ex = l; ey = by; } else if (ax > r) { ex = r; ey = by; } else { ex = ax; ey = ay < by ? by - h / 2 : by + h / 2; }
+    ctx.strokeStyle = 'rgba(40,40,40,.65)'; ctx.lineWidth = 1.6; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.fillStyle = '#222'; daire(ctx, ax, ay, 3.5); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.strokeStyle = '#9AA39E';
+    yuvarlakDikdortgen(ctx, l, by - h / 2, w, h, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#16211C'; ctx.textAlign = 'center'; ctx.fillText(t, bx, by + 1);
+  }
+}
+
+function ciz(cv, T, o) {
+  if (!cv.width) return;
+  const ctx = cv.getContext('2d');
+  const sc = cv.width / LW;
+  ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  ctx.globalAlpha = 1; ctx.setLineDash([]);
+  ctx.fillStyle = '#FBFCFA'; ctx.fillRect(0, 0, LW, LH);
+
+  const S = durum(T, o.kol), hayvan = o.tip === 'hayvan', kol = o.kol, krom = o.krom;
+  const kayma = hayvan && !kol ? 22 * S.sito : 0;
+  const yX = 120 + kayma;
+  const kutup = (hayvan ? 175 : 195) + 30 * S.uzama + (hayvan ? 40 * S.sito : 0);
+
+  /* hücre gövdesi */
+  let d = 0, r = 200;
+  if (hayvan) {
+    d = 40 * S.uzama + 112 * S.sito; r = 200 - 58 * S.sito;
+    ctx.lineWidth = 9; ctx.strokeStyle = '#C58F5E';
+    for (const s of [-1, 1]) { daire(ctx, CX + s * d, CY, r); ctx.stroke(); }
+    ctx.fillStyle = '#FFF4E4';
+    for (const s of [-1, 1]) { daire(ctx, CX + s * d, CY, r); ctx.fill(); }
+  } else {
+    ctx.fillStyle = '#F4F9EC'; ctx.strokeStyle = '#5E8C3A'; ctx.lineWidth = 12;
+    yuvarlakDikdortgen(ctx, CX - 240, CY - 185, 480, 370, 16); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#A7CB86'; ctx.lineWidth = 2;
+    yuvarlakDikdortgen(ctx, CX - 229, CY - 174, 458, 348, 10); ctx.stroke();
+  }
+
+  /* ana çekirdek */
+  const anaCekcik = { x: CX + 30, y: CY + 25 };
+  if (T < 46) {
+    const bp = S.zarDag;
+    ctx.globalAlpha = 1 - bp; ctx.fillStyle = '#EEE6F8'; daire(ctx, CX, CY, 95); ctx.fill();
+    ctx.globalAlpha = 1 - ez(seg(T, 41, 46));
+    ctx.setLineDash(bp > 0 ? [lerp(40, 6, bp), lerp(2, 18, bp)] : []);
+    ctx.strokeStyle = '#7A63B0'; ctx.lineWidth = 4; daire(ctx, CX, CY, 95); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = S.cekcik; ctx.fillStyle = '#9580C8'; daire(ctx, anaCekcik.x, anaCekcik.y, 18); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  /* yeni çekirdekler */
+  const yeniCek = kol ? [[CX, CY, 112]] : [[CX - yX, CY, 66], [CX + yX, CY, 66]];
+  if (T > 72) {
+    for (const [x, y, rr] of yeniCek) {
+      ctx.globalAlpha = S.telo; ctx.fillStyle = '#EEE6F8'; daire(ctx, x, y, rr); ctx.fill();
+      ctx.setLineDash([lerp(5, 40, S.telo), lerp(14, 0.01, S.telo)]);
+      ctx.strokeStyle = '#7A63B0'; ctx.lineWidth = 4; daire(ctx, x, y, rr); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = S.yeniCekcik; ctx.fillStyle = '#9580C8';
+      daire(ctx, x + (kol ? 30 : 14), y + (kol ? 30 : 16), kol ? 16 : 11); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* kromatit konumları */
+  const parca = [], merkez = [];
+  krom.forEach(K => {
+    let x, y, th;
+    if (!kol) { x = lerp(K.px0, 0, S.plaka); y = lerp(K.py0, K.py, S.plaka); th = lerp(K.th0, 0, S.plaka); }
+    else { const q = ez(seg(T, 42, 54)); x = lerp(K.px0, K.kx, q); y = lerp(K.py0, K.ky, q); th = K.th0; }
+    const s = S.rep < 1 ? 1.6 * S.rep : lerp(1.6, 5.5, S.k);
+    const c = Math.cos(th), sn = Math.sin(th);
+    for (const side of [-1, 1]) {
+      let X = x + side * s * c, Y = y + side * s * sn, bend = 0, dir = 0;
+      if (!kol) {
+        X = lerp(X, side * 120, S.ayr) + side * kayma * S.ayr + K.px0 * 0.45 * S.telo;
+        Y = lerp(Y, K.py * 0.4, S.ayr);
+        bend = 0.95 * S.ayr * Math.max(S.k, 0.3); dir = side;
+      } else {
+        const e = 14 * S.ayr; X += side * e * c; Y += side * e * sn;
+      }
+      parca.push({ x: CX + X, y: CY + Y, th, bend, dir, K, side, alpha: side < 0 ? 1 : Math.min(1, S.rep * 1.5) });
+    }
+    merkez.push({ x: CX + x, y: CY + y, s });
+  });
+
+  /* iğ iplikleri */
+  if (!kol) {
+    const a = S.igBuyu * S.igSon, g = S.igBuyu;
+    if (a > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = a * 0.7; ctx.strokeStyle = '#8593A3'; ctx.lineWidth = 1.6;
+      for (const sd of [-1, 1]) {
+        const px = CX + sd * kutup;
+        for (let j = -3; j <= 3; j++) {
+          const py = CY + (hayvan ? 0 : j * 9);
+          const ex = CX - sd * 25, ey = CY + j * 24, qx = CX + sd * kutup * 0.4, qy = CY + j * 58;
+          ctx.beginPath(); ctx.moveTo(px, py);
+          ctx.quadraticCurveTo(lerp(px, qx, g), lerp(py, qy, g), lerp(px, ex, g), lerp(py, ey, g)); ctx.stroke();
+        }
+        if (hayvan) {
+          for (let i = 0; i < 12; i++) {
+            const an = (i / 12) * Math.PI * 2;
+            ctx.beginPath(); ctx.moveTo(px + Math.cos(an) * 12, CY + Math.sin(an) * 12);
+            ctx.lineTo(px + Math.cos(an) * (12 + 24 * g), CY + Math.sin(an) * (12 + 24 * g)); ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = a * S.tutun; ctx.strokeStyle = '#5F6F82'; ctx.lineWidth = 2.2;
+      for (const p of parca) {
+        const px = CX + p.side * kutup, py = CY + (hayvan ? 0 : clamp((p.y - CY) * 0.35, -30, 30));
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  /* sentrozomlar (yalnız hayvan) */
+  const sentPos = [];
+  if (hayvan) {
+    const rad = lerp(128, kutup, S.sent);
+    const aA = lerp(-90 - 12 * S.dup, -180, S.sent) * D2R, aB = lerp(-90 + 12 * S.dup, 0, S.sent) * D2R;
+    sentPos.push({ x: CX + rad * Math.cos(aA), y: CY + rad * Math.sin(aA) });
+    if (T >= 15) sentPos.push({ x: CX + rad * Math.cos(aB), y: CY + rad * Math.sin(aB) });
+    for (const p of sentPos) {
+      ctx.fillStyle = 'rgba(230,160,40,.25)'; daire(ctx, p.x, p.y, 17); ctx.fill();
+      ctx.fillStyle = '#C97F12';
+      ctx.fillRect(p.x - 9, p.y - 3, 12, 6); ctx.fillRect(p.x + 1, p.y - 8, 6, 12);
+    }
+  }
+
+  /* ekvatoral düzlem */
+  if (!kol && S.plaka > 0 && S.ayr < 1) {
+    ctx.globalAlpha = S.plaka * (1 - S.ayr) * 0.85; ctx.strokeStyle = '#B0306A'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    const hh = hayvan ? 185 : 170;
+    ctx.beginPath(); ctx.moveTo(CX, CY - hh); ctx.lineTo(CX, CY + hh); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+
+  /* kromozomlar */
+  ctx.save();
+  if (T < 34) { daire(ctx, CX, CY, 93); ctx.clip(); }
+  else if (T >= 79) {
+    ctx.beginPath();
+    for (const [x, y, rr] of yeniCek) { ctx.moveTo(x + rr - 2, y); ctx.arc(x, y, rr - 2, 0, Math.PI * 2); }
+    ctx.clip();
+  }
+  for (const p of parca) { if (p.alpha <= 0) continue; ctx.globalAlpha = p.alpha; kromatit(ctx, p, S.k); }
+  ctx.globalAlpha = 1;
+  if (S.rep >= 1 && S.ayr < 0.2 && S.k > 0.2) {
+    ctx.globalAlpha = (1 - S.ayr / 0.2) * S.k; ctx.fillStyle = '#2B2B2B';
+    for (const m of merkez) { daire(ctx, m.x, m.y, lerp(2, 5.5, S.k)); ctx.fill(); }
+  }
+  ctx.restore();
+
+  /* sitokinez ayrıntıları */
+  let yy = 0;
+  if (hayvan && d < r) yy = Math.sqrt(r * r - d * d);
+  if (hayvan && S.sito > 0 && S.sito < 1 && d < r) {
+    ctx.fillStyle = 'rgba(176,48,106,.8)';
+    for (const s of [-1, 1]) { daire(ctx, CX, CY + s * yy, 7); ctx.fill(); }
+  }
+  const plakaH = 172 * S.sito;
+  if (!hayvan && !kol && S.sito > 0) {
+    ctx.strokeStyle = '#6E9F4A'; ctx.lineWidth = lerp(5, 12, S.sito); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(CX, CY - plakaH); ctx.lineTo(CX, CY + plakaH); ctx.stroke();
+    if (S.sito < 1) {
+      ctx.fillStyle = '#C3E0A8'; ctx.strokeStyle = '#6E9F4A'; ctx.lineWidth = 1.5;
+      for (const s of [-1, 1]) for (const [ox, oy] of [[-9, 4], [9, 6], [0, 14]]) {
+        daire(ctx, CX + ox, CY + s * (plakaH + oy), 4.5); ctx.fill(); ctx.stroke();
+      }
+    }
+  }
+
+  /* başlık */
+  const ev = evreBul(T);
+  if (o.baslik) {
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 30px ' + FONT; ctx.fillStyle = '#7A1A43';
+    ctx.fillText(evreAdi(ev, kol), 24, 46);
+    if (kol) {
+      ctx.font = '700 18px ' + FONT;
+      const t = 'Kolşisin uygulandı', w = ctx.measureText(t).width + 24;
+      ctx.fillStyle = '#FFF1C9'; ctx.strokeStyle = '#B07A00'; ctx.lineWidth = 2;
+      yuvarlakDikdortgen(ctx, LW - w - 20, 20, w, 36, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#6B4A00'; ctx.fillText(t, LW - w - 8, 44);
+    }
+  }
+
+  /* etiketler */
+  if (o.etiket) {
+    const e = [], id = ev.id, k0 = merkez[0], p0 = parca[0], p1 = parca[1];
+    const sonParca = parca[parca.length - 2];
+    if (ev.inter) {
+      e.push(['Çekirdek zarı', CX + 82, CY - 48, 870, 110]);
+      e.push(['Çekirdekçik', anaCekcik.x, anaCekcik.y, 870, 300]);
+      e.push([id === 's' ? 'Kromatin (DNA eşleniyor)' : 'Kromatin', k0.x, k0.y, 140, 300]);
+      if (hayvan) e.push([sentPos.length > 1 && id !== 'g1' ? 'Sentrozomlar' : 'Sentrozom', sentPos[0].x, sentPos[0].y, 140, 110]);
+      e.push(hayvan ? ['Hücre zarı', CX - 141, CY + 141, 140, 480] : ['Hücre çeperi', CX - 240, CY + 130, 140, 480]);
+    } else if (id === 'pro') {
+      e.push(['Kromozom', k0.x, k0.y, 140, 300]);
+      e.push(['Çekirdek zarı dağılıyor', CX + 82, CY - 48, 850, 110]);
+      if (kol) e.push(['İğ iplikleri oluşmuyor', CX + 150, CY + 70, 850, 470]);
+      else if (S.igBuyu > 0.3) e.push(['İğ iplikleri', CX + kutup * 0.55, CY + 40, 860, 470]);
+      if (hayvan) e.push(['Sentrozom', sentPos[0].x, sentPos[0].y, 140, 110]);
+    } else if (id === 'meta') {
+      if (kol) {
+        e.push(['İğ iplikleri yok', CX + 160, CY + 110, 860, 470]);
+        e.push(['Kromozomlar dağınık', k0.x, k0.y, 150, 200]);
+      } else {
+        e.push(['Ekvatoral düzlem', CX, CY - (hayvan ? 175 : 140), 860, 60]);
+        e.push(['Sentromer', k0.x, k0.y, 860, 200]);
+        e.push(['Kardeş kromatitler', p0.x - 3, p0.y + 14, 140, 200]);
+        e.push(['İğ iplikleri', (CX - kutup + sonParca.x) / 2, (CY + sonParca.y) / 2, 140, 450]);
+      }
+    } else if (id === 'ana') {
+      if (kol) e.push(['Kromatitler ayrıldı, kutba gidemiyor', p1.x, p1.y, 800, 80]);
+      else {
+        e.push(['Kromatitler kutuplara çekiliyor', p1.x, p1.y, 820, 80]);
+        e.push([hayvan ? 'Sentrozom (kutup)' : 'Kutup', CX - kutup, CY, 140, 300]);
+        e.push(['İğ iplikleri kısalıyor', (CX - kutup + sonParca.x) / 2, (CY + sonParca.y) / 2, 150, 470]);
+      }
+    } else if (id === 'telo') {
+      if (kol) e.push(['Tek çekirdek zarı (4n)', CX - 79, CY - 79, 150, 110]);
+      else {
+        e.push(['Yeni çekirdek zarı', CX - yX - 47, CY - 47, 140, 110]);
+        e.push(['Çekirdekçik', CX + yX + 14, CY + 16, 870, 110]);
+        if (hayvan && S.sito > 0.05) e.push(['Boğumlanma başlıyor', CX, CY - yy, 860, 470]);
+        if (!hayvan && S.sito > 0.05) e.push(['Ara lamel oluşuyor', CX, CY - plakaH * 0.5, 860, 470]);
+      }
+    } else {
+      if (kol) e.push(['Bölünmeyen hücre (4n)', hayvan ? CX - 141 : CX - 240, hayvan ? CY + 141 : CY + 110, 150, 480]);
+      else {
+        if (hayvan) e.push(['Boğumlanma', CX, d < r ? CY - yy : CY - 30, 860, 70]);
+        else e.push(['Ara lamel (hücre plağı)', CX, CY - plakaH * 0.6, 850, 70]);
+        if (id === 'son') {
+          const lx = hayvan ? CX - d : CX - 120, ly = hayvan ? CY + r * 0.72 : CY + 130;
+          e.push(['Yavru hücre (2n)', lx, ly, 140, 490]);
+          e.push(['Yavru hücre (2n)', hayvan ? CX + d : CX + 120, ly, 860, 490]);
+        }
+      }
+    }
+    etiketCiz(ctx, e);
+  }
+}
+
+/* ---------- tuval boyutu ---------- */
+function boyutla(cv, oran) {
+  const w = cv.clientWidth; if (!w) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(w * oran * dpr);
+}
+
+/* ---------- grafik ---------- */
+function grafikCiz(cv, T, kol, n2, tur) {
+  if (!cv.width) return;
+  const ctx = cv.getContext('2d'), GW = 360, GH = 200, sc = cv.width / GW;
+  ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, GW, GH);
+  const x0 = 40, x1 = 350, y0 = 166, y1 = 22;
+  const X = t => x0 + (x1 - x0) * t / 100;
+  const maks = tur === 'dna' ? 4 : 2 * n2;
+  const Y = v => y0 - (y0 - y1) * v / (maks * 1.15);
+  ctx.font = '600 11px ' + FONT; ctx.textBaseline = 'middle';
+  // evre sınırları
+  ctx.strokeStyle = '#E3E6E1'; ctx.lineWidth = 1;
+  const kisa = { g1: 'G1', s: 'S', g2: 'G2', pro: 'P', meta: 'M', ana: 'A', telo: 'T', sito: 'Sit.', son: '' };
+  for (const e of EVRELER) {
+    if (e.a > 0) { ctx.beginPath(); ctx.moveTo(X(e.a), y1); ctx.lineTo(X(e.a), y0); ctx.stroke(); }
+    ctx.fillStyle = '#55605A'; ctx.textAlign = 'center';
+    ctx.fillText(kisa[e.id], X((e.a + Math.min(e.b, 100)) / 2), y0 + 14);
+  }
+  // eksen
+  ctx.strokeStyle = '#9AA39E'; ctx.beginPath(); ctx.moveTo(x0, y1 - 6); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+  const ticks = tur === 'dna' ? [[2, '2'], [4, '4']] : [[n2, '2n=' + n2], [2 * n2, '4n=' + 2 * n2]];
+  ctx.textAlign = 'right';
+  for (const [v, t] of ticks) {
+    ctx.strokeStyle = '#EEF0EC'; ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke();
+    ctx.fillStyle = '#3A4540'; ctx.fillText(t, x0 - 4, Y(v));
+  }
+  ctx.textAlign = 'left'; ctx.fillStyle = '#3A4540';
+  ctx.fillText(tur === 'dna' ? 'DNA miktarı' : 'Kromozom sayısı', x0 + 6, 10);
+  // eğri
+  const f = t => (tur === 'dna' ? dnaAt(t, kol) : kromAt(t, kol, n2));
+  ctx.strokeStyle = tur === 'dna' ? '#1E6B4E' : '#B0306A'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (let t = 0; t <= 100; t += 0.25) { const v = f(t); t === 0 ? ctx.moveTo(X(t), Y(v)) : ctx.lineTo(X(t), Y(v)); }
+  ctx.stroke();
+  // imleç
+  ctx.strokeStyle = 'rgba(176,48,106,.5)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(X(T), y1 - 6); ctx.lineTo(X(T), y0); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = tur === 'dna' ? '#1E6B4E' : '#B0306A';
+  daire(ctx, X(T), Y(f(T)), 5); ctx.fill();
+}
+
+/* ---------- durum ve arayüz ---------- */
+const st = { T: 0, oynuyor: false, hiz: 2.5, tip: 'hayvan', n2: 4, etiket: true, dur: false, kol: false, grafik: 'dna' };
+const tuval = $('#tuval'), grafik = $('#grafik');
+let kirli = true, sonZaman = null, sonAnahtar = '';
+
+const serit = $('#serit');
+EVRELER.forEach(e => {
+  const b = document.createElement('button');
+  b.textContent = e.kisa; b.dataset.id = e.id; if (e.inter) b.className = 'inter';
+  b.title = e.ad;
+  b.addEventListener('click', () => { durdur(); st.T = e.temsil; kirli = true; });
+  serit.appendChild(b);
+});
+
+function oynat() { if (st.T >= 100) st.T = 0; st.oynuyor = true; sonZaman = null; $('#oynat').textContent = '❚❚ Duraklat'; }
+function durdur() { st.oynuyor = false; $('#oynat').textContent = '▶ Oynat'; }
+$('#oynat').addEventListener('click', () => (st.oynuyor ? durdur() : oynat()));
+$('#basa').addEventListener('click', () => { durdur(); st.T = 0; kirli = true; });
+$('#onceki').addEventListener('click', () => {
+  durdur();
+  const onceki = EVRELER.map(e => e.temsil).filter(t => t < st.T - 0.01);
+  st.T = onceki.length ? onceki[onceki.length - 1] : 0; kirli = true;
+});
+$('#sonraki').addEventListener('click', () => {
+  durdur();
+  const t = EVRELER.map(e => e.temsil).find(t => t > st.T + 0.01);
+  st.T = t == null ? 100 : t; kirli = true;
+});
+$('#kaydirici').addEventListener('input', ev => { durdur(); st.T = ev.target.value / 10; kirli = true; });
+
+document.querySelectorAll('.seg[data-ayar]').forEach(g => {
+  g.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const ad = g.dataset.ayar, v = b.dataset.v;
+    st[ad] = (ad === 'n2' || ad === 'hiz') ? Number(v) : v;
+    kirli = true;
+  });
+});
+function anahtar(id, ad) {
+  const b = $(id);
+  b.addEventListener('click', () => { st[ad] = !st[ad]; b.setAttribute('aria-pressed', String(st[ad])); kirli = true; });
+}
+anahtar('#etiket', 'etiket'); anahtar('#dur', 'dur');
+function kolsisinAyarla(v) {
+  st.kol = v; const b = $('#kol');
+  b.setAttribute('aria-pressed', String(v));
+  b.textContent = v ? 'Kolşisini kaldır' : 'Kolşisin uygula';
+  kirli = true;
+}
+$('#kol').addEventListener('click', () => {
+  kolsisinAyarla(!st.kol);
+  if (st.T > 32) st.T = 32;
+  oynat();
+});
+
+function sayi(v, n2) { return v + (v === n2 ? ' (2n)' : ' (4n)'); }
+function panelGuncelle() {
+  const e = evreBul(st.T), h = st.tip === 'hayvan', T = st.T;
+  const anahtarStr = e.id + st.tip + st.kol;
+  if (anahtarStr !== sonAnahtar) {
+    sonAnahtar = anahtarStr;
+    $('#p-ust').textContent = e.inter ? 'İnterfaz' : (['pro', 'meta', 'ana', 'telo'].includes(e.id) ? 'Mitoz (çekirdek bölünmesi)' : (e.id === 'sito' ? 'Sitoplazma bölünmesi' : 'Sonuç'));
+    $('#p-ad').textContent = evreAdi(e, st.kol);
+    $('#p-metin').innerHTML = aciklama(e.id, h, st.kol);
+    serit.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === e.id));
+    tuval.setAttribute('aria-label', 'Mitoz canlandırması: ' + evreAdi(e, st.kol));
+  }
+  const n2 = st.n2, bolundu = !st.kol && T >= 96;
+  $('#c-hucre').textContent = bolundu ? '2' : '1';
+  $('#c-krom-et').textContent = bolundu ? 'Kromozom (hücre başına)' : 'Kromozom sayısı';
+  $('#c-krom').textContent = (!st.kol && T >= 72 && T < 96) ? (2 * n2) + ' (' + n2 + ' + ' + n2 + ')' : sayi(kromAt(T, st.kol, n2), n2);
+  $('#c-krom-k').classList.toggle('vurgu', T >= 58 && T < 62 || (T >= 96 && T < 100));
+  $('#c-kromatit').innerHTML = T < 12 ? n2 : (T < 24 ? 'eşleniyor…' : (bolundu ? n2 + ' <small>her hücrede</small>' : 2 * n2));
+  const dna = dnaAt(T, st.kol);
+  $('#c-dna').innerHTML = (T >= 12 && T < 24) ? dna.toFixed(1).replace('.', ',') : dna + (bolundu ? ' <small>her hücrede</small>' : '');
+  $('#c-dna-k').classList.toggle('vurgu', T >= 12 && T < 24);
+  $('#kaydirici').value = Math.round(T * 10);
+}
+
+function tumunuCiz() {
+  ciz(tuval, st.T, { tip: st.tip, kol: st.kol, etiket: st.etiket, baslik: true, krom: kromozomKur(st.n2) });
+  grafikCiz(grafik, st.T, st.kol, st.n2, st.grafik);
+  panelGuncelle();
+}
+
+function dongu(zaman) {
+  if (st.oynuyor) {
+    const dt = sonZaman == null ? 0 : Math.min(0.05, (zaman - sonZaman) / 1000);
+    const eski = st.T; let yeni = eski + dt * st.hiz;
+    if (st.dur) {
+      const t = EVRELER.map(e => e.temsil).find(t => t > eski && t <= yeni && t < 100);
+      if (t != null) { yeni = t; durdur(); }
+    }
+    if (yeni >= 100) { yeni = 100; durdur(); }
+    st.T = yeni; kirli = true;
+  }
+  sonZaman = zaman;
+  if (kirli && $('#b-deney').classList.contains('on')) { tumunuCiz(); kirli = false; }
+  requestAnimationFrame(dongu);
+}
+
+document.addEventListener('keydown', ev => {
+  if (!$('#b-deney').classList.contains('on')) return;
+  if (ev.target.closest('input,button') && ev.key === ' ') return;
+  if (ev.key === ' ') { ev.preventDefault(); st.oynuyor ? durdur() : oynat(); }
+});
+
+/* ---------- bölümler ---------- */
+function adimaGit(ad) {
+  document.querySelectorAll('.adimlar button').forEach(b => b.classList.toggle('on', b.dataset.adim === ad));
+  document.querySelectorAll('.bolum').forEach(s => s.classList.toggle('on', s.id === 'b-' + ad));
+  if (ad !== 'deney') durdur();
+  if (ad === 'deney') { boyutla(tuval, 0.56); boyutla(grafik, 200 / 360); kirli = true; }
+  if (ad === 'oyun') { boyutla($('#oyun-tuval'), 0.56); if (!oyun.ornek) oyunTur(); else oyunCiz(); }
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(b => b.addEventListener('click', () => adimaGit(b.dataset.adim)));
+document.querySelectorAll('[data-git]').forEach(b => b.addEventListener('click', () => adimaGit(b.dataset.git)));
+window.addEventListener('resize', () => {
+  if ($('#b-deney').classList.contains('on')) { boyutla(tuval, 0.56); boyutla(grafik, 200 / 360); kirli = true; }
+  if ($('#b-oyun').classList.contains('on')) { boyutla($('#oyun-tuval'), 0.56); oyunCiz(); }
+});
+
+/* ---------- tahmin ---------- */
+const TAHMIN = [
+  { s: '2n = 4 kromozomlu bir hücre mitozla bölünüyor. Oluşan her yavru hücrede kaç kromozom olur?',
+    c: ['2 (n): yarıya iner', '4 (2n): aynı kalır', '8 (4n): iki katına çıkar'], d: 1,
+    a: 'Her yavru hücre ana hücreyle aynı sayıda, 2n = 4 kromozom taşır. Mitozda kromozom sayısı korunur.', T: 100, kol: false },
+  { s: 'Hücredeki DNA miktarı hangi evrede iki katına çıkar?',
+    c: ['İnterfazın S evresinde', 'Profazda', 'Anafazda'], d: 0,
+    a: 'DNA, bölünme başlamadan önce S evresinde eşlenir. Anafazda kromozom <b>sayısı</b> iki katına çıkar, ama DNA <b>miktarı</b> değişmez.', T: 20, kol: false },
+  { s: 'Hücreye iğ ipliklerinin oluşmasını engelleyen kolşisin uygulanırsa ne olur?',
+    c: ['Hücre yine ikiye bölünür', 'Kromatitler ayrılır ama kutuplara gidemez; hücre bölünmez, kromozom sayısı iki katına çıkar', 'Kromozom sayısı yarıya iner'], d: 1,
+    a: 'İğ iplikleri olmadan kromatitler kutuplara çekilemez; tek çekirdekte toplanır ve sitokinez olmaz. Hücre 4n (poliploid) olur.', T: 100, kol: true }
+];
+const tahmin = [null, null, null];
+const tahminKap = $('#tahminler');
+TAHMIN.forEach((q, i) => {
+  const d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  const sk = d.querySelector('.secenekler');
+  q.c.forEach((c, j) => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', () => {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach((x, k) => x.classList.toggle('sec', k === j));
+      $('#tahmin-kaydet').disabled = tahmin.includes(null);
+    });
+    sk.appendChild(b);
+  });
+  tahminKap.appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', () => adimaGit('deney'));
+
+function sonucYaz() {
+  const kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach((q, i) => {
+    const d = document.createElement('div'); d.className = 'kars';
+    const t = tahmin[i];
+    let durumHtml;
+    if (t == null) durumHtml = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) durumHtml = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else durumHtml = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + durumHtml +
+      '<p style="margin:6px 0">Gözlem: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    const b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Simülasyonda göster';
+    b.addEventListener('click', () => { kolsisinAyarla(q.kol); st.T = q.T; adimaGit('deney'); });
+    d.appendChild(b);
+    kap.appendChild(d);
+  });
+}
+
+/* ---------- evreyi tanı ---------- */
+const OYUN_EVRE = [
+  { id: 'inter', ad: 'İnterfaz', a: 4, b: 30, ipucu: 'Çekirdek zarı sağlam; kromozomlar ince kromatin iplikler hâlinde, ayrı ayrı seçilemiyor.' },
+  { id: 'pro', ad: 'Profaz', a: 39, b: 45, ipucu: 'Kromozomlar kalınlaşmış ama dağınık; çekirdek zarı dağılıyor, iğ iplikleri oluşuyor.' },
+  { id: 'meta', ad: 'Metafaz', a: 51, b: 57, ipucu: 'Kromozomlar ekvatoral düzlemde tek sıra dizilmiş; iğ iplikleri sentromerlere tutunmuş.' },
+  { id: 'ana', ad: 'Anafaz', a: 61, b: 68, ipucu: 'Kardeş kromatitler ayrılmış, zıt kutuplara doğru çekiliyor.' },
+  { id: 'telo', ad: 'Telofaz', a: 75, b: 82, ipucu: 'Kromozomlar kutuplarda; etraflarında yeni çekirdek zarı oluşuyor.' }
+];
+const oyun = { tur: 0, puan: 0, sira: [], ornek: null, cevaplandi: false };
+function karistir(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function oyunCiz() {
+  const o = oyun.ornek; if (!o) return;
+  ciz($('#oyun-tuval'), o.T, { tip: o.tip, kol: false, etiket: false, baslik: false, krom: kromozomKur(o.n2) });
+}
+function oyunTur() {
+  if (oyun.tur === 0 || oyun.tur >= 5) { oyun.tur = 0; oyun.puan = 0; oyun.sira = karistir([0, 1, 2, 3, 4]); }
+  const ev = OYUN_EVRE[oyun.sira[oyun.tur]];
+  oyun.ornek = { ev, T: lerp(ev.a, ev.b, Math.random()), tip: Math.random() < 0.5 ? 'hayvan' : 'bitki', n2: Math.random() < 0.5 ? 4 : 6 };
+  oyun.cevaplandi = false;
+  $('#oyun-tur').textContent = 'Hücre ' + (oyun.tur + 1) + ' / 5';
+  $('#oyun-puan').textContent = 'Puan: ' + oyun.puan;
+  $('#oyun-geri').innerHTML = ''; $('#oyun-sonraki').hidden = true;
+  const sk = $('#oyun-sec'); sk.innerHTML = '';
+  OYUN_EVRE.forEach(e => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = e.ad;
+    b.addEventListener('click', () => oyunCevap(e, b));
+    sk.appendChild(b);
+  });
+  boyutla($('#oyun-tuval'), 0.56); oyunCiz();
+}
+function oyunCevap(e, b) {
+  if (oyun.cevaplandi) return; oyun.cevaplandi = true;
+  const dogru = oyun.ornek.ev;
+  $('#oyun-sec').querySelectorAll('button').forEach(x => {
+    x.disabled = true;
+    if (x.textContent === dogru.ad) x.classList.add('dogru');
+  });
+  if (e.id === dogru.id) { oyun.puan++; $('#oyun-geri').innerHTML = '<div class="geri iyi"><b>Doğru!</b> ' + dogru.ipucu + '</div>'; }
+  else { b.classList.add('yanlis'); $('#oyun-geri').innerHTML = '<div class="geri kotu">Bu hücre <b>' + dogru.ad + '</b> evresinde. ' + dogru.ipucu + '</div>'; }
+  oyun.tur++;
+  $('#oyun-puan').textContent = 'Puan: ' + oyun.puan + ' / ' + oyun.tur;
+  const btn = $('#oyun-sonraki'); btn.hidden = false;
+  btn.textContent = oyun.tur >= 5 ? 'Yeniden oyna (puan: ' + oyun.puan + '/5)' : 'Sonraki hücre';
+}
+$('#oyun-sonraki').addEventListener('click', () => { if (oyun.tur >= 5) oyun.tur = 0; oyunTur(); });
+
+/* ---------- kontrol testi ---------- */
+const TEST = [
+  { s: 'Kardeş kromatitlerin birbirinden ayrılarak zıt kutuplara çekildiği evre hangisidir?',
+    c: ['Profaz', 'Metafaz', 'Anafaz', 'Telofaz'], d: 2,
+    a: 'Anafazda sentromerler ayrılır ve kardeş kromatitler iğ iplikleriyle zıt kutuplara çekilir.' },
+  { s: 'Kromozom sayımı ve karyotip hazırlamak için en uygun evre hangisidir?',
+    c: ['İnterfaz: kromozomlar en uzun hâldedir', 'Metafaz: kromozomlar en kısa ve kalın hâlde, ekvatorda dizilidir', 'Anafaz: kromozom sayısı iki katıdır', 'Telofaz: iki çekirdek vardır'], d: 1,
+    a: 'Metafazda kromozomlar en yoğun ve belirgin hâldedir, tek sırada dizildikleri için kolayca sayılır.' },
+  { s: '2n = 46 kromozomlu bir insan hücresi mitoz geçiriyor. Anafaz evresinde bu hücrede kaç kromozom bulunur?',
+    c: ['23', '46', '92', '184'], d: 2,
+    a: 'Anafazda ayrılan her kromatit bir kromozom sayılır: 46 × 2 = 92. Sitokinezden sonra her yavru hücrede yine 46 kromozom olur.' },
+  { s: 'Bitki hücresinde sitokinezin hayvan hücresinden farklı gerçekleşmesinin nedeni nedir?',
+    c: ['Bitki hücresinde sentrozom bulunması', 'Hücre çeperinin boğumlanmaya izin vermemesi; ortada ara lamel oluşması', 'Bitki hücresinde DNA eşlenmesinin olmaması', 'Bitki hücresinin mitoz yerine mayoz geçirmesi'], d: 1,
+    a: 'Sert hücre çeperi boğumlanmaya izin vermez; Golgi keseciklerinden ara lamel (hücre plağı) oluşur. Bitki hücresinde sentrozom bulunmaz.' },
+  { s: 'Mitoz geçiren bir hücreye kolşisin uygulanırsa ne olur?',
+    c: ['Kromozom sayısı yarıya iner', 'İğ iplikleri oluşmaz; hücre bölünmez ve kromozom sayısı iki katına çıkar', 'DNA eşlenmesi durur, hücre G1 evresinde kalır', 'Yavru hücreler normal oluşur'], d: 1,
+    a: 'Kolşisin iğ ipliklerinin oluşmasını engeller; kromatitler ayrılır ama kutuplara gidemez, sitokinez olmaz. Sonuç: 4n (poliploid) hücre.' }
+];
+const testCevap = TEST.map(() => null);
+const testKap = $('#test');
+TEST.forEach((q, i) => {
+  const d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  const sk = d.querySelector('.secenekler');
+  q.c.forEach((c, j) => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', () => {
+      if (testCevap[i] != null) return;
+      testCevap[i] = j;
+      sk.querySelectorAll('button').forEach((x, k) => { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      const ok = j === q.d;
+      if (!ok) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      const cevaplanan = testCevap.filter(x => x != null).length;
+      const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
+      $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';
+    });
+    sk.appendChild(b);
+  });
+  testKap.appendChild(d);
+});
+
+requestAnimationFrame(dongu);
+})();
+</script>
+</body>
+</html>
