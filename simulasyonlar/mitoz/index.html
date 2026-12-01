@@ -734,7 +734,7 @@ function panelGuncelle() {
   $('#c-krom-k').classList.toggle('vurgu', T >= 58 && T < 62 || (T >= 96 && T < 100));
   $('#c-kromatit').innerHTML = T < 12 ? n2 : (T < 24 ? 'eşleniyor…' : (bolundu ? n2 + ' <small>her hücrede</small>' : 2 * n2));
   const dna = dnaAt(T, st.kol);
-  $('#c-dna').innerHTML = (T >= 12 && T < 24) ? dna.toFixed(1).replace('.', ',') : dna + (bolundu ? ' <small>her hücrede</small>' : '');
+  $('#c-dna').innerHTML = (T >= 12 && T < 24) ? '2 → 4 <small>eşleniyor</small>' : dna + (bolundu ? ' <small>her hücrede</small>' : '');
   $('#c-dna-k').classList.toggle('vurgu', T >= 12 && T < 24);
   $('#kaydirici').value = Math.round(T * 10);
 }
