@@ -28,3 +28,4 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | dosya | kaynak | lisans |
 |---|---|---|
 | `LICENSE` | Creative Commons resmî metni: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt | CC BY-NC-SA 4.0 |
+| `ortak/okul-logo.jpg` | Mezitli 100. Yıl Anadolu Lisesi'nin kendi logosu; öğretmenin arşivinden (`04 PROJELER/MERSİN KALELERİ HAZIRLIK DOSYASI/logolar/okul.jpg`). Tüm simülasyonların üst barında gösterilir (2026-12-02) | Okula aittir; depo lisansının (CC BY-NC-SA) kapsamında değildir |

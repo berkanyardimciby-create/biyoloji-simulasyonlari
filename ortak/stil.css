@@ -51,3 +51,11 @@ button { font: inherit; }
 .ortak-ust-bar { box-sizing: border-box; width: 100%; align-self: stretch; flex: 0 0 auto; font-size: 16px; line-height: 1.5; text-align: left; }
 .ortak-ust-bar a { color: var(--vurgu); }
 .ortak-ust-bar a:hover { color: var(--vurgu-koyu); }
+
+/* Barın sağı: hazırlayan, okul, logo. Dar ekranda yalnız logo kalır. */
+.ortak-ust-bar .ortak-imza { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ortak-ust-bar .ortak-imza-yazi { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; text-align: right; min-width: 0; }
+.ortak-ust-bar .ortak-imza-ad { color: var(--metin); font-weight: 600; font-size: 14px; }
+.ortak-ust-bar .ortak-imza-okul { color: var(--metin-3); font-size: 12.5px; }
+.ortak-ust-bar .ortak-imza img { display: block; width: 40px; height: 40px; max-width: none; flex: none; margin: 0; border-radius: 6px; }
+@media (max-width: 520px) { .ortak-ust-bar .ortak-imza-yazi { display: none; } }

@@ -7,6 +7,7 @@
 (function () {
   var script = document.currentScript;
   var anaSayfa = new URL("../index.html", script ? script.src : location.href).href;
+  var logo = new URL("okul-logo.jpg", script ? script.src : location.href).href;
 
   function barEkle() {
     if (document.querySelector(".ortak-ust-bar")) return;
@@ -17,10 +18,28 @@
     var link = document.createElement("a");
     link.href = anaSayfa;
     link.textContent = "← Tüm simülasyonlar";
+    // Sağ taraf: hazırlayan öğretmen, okul ve okul logosu (tüm simülasyonlarda tek tip)
+    var imza = document.createElement("div");
+    imza.className = "ortak-imza";
+    var yazi = document.createElement("span");
+    yazi.className = "ortak-imza-yazi";
     var ad = document.createElement("span");
-    ad.textContent = "Biyoloji Simülasyonları";
+    ad.className = "ortak-imza-ad";
+    ad.textContent = "Mustafa Berkan Yardımcı";
+    var okul = document.createElement("span");
+    okul.className = "ortak-imza-okul";
+    okul.textContent = "Mezitli 100. Yıl Anadolu Lisesi";
+    yazi.appendChild(ad);
+    yazi.appendChild(okul);
+    var img = document.createElement("img");
+    img.src = logo;
+    img.alt = "Mezitli 100. Yıl Anadolu Lisesi logosu";
+    img.width = 40;
+    img.height = 40;
+    imza.appendChild(yazi);
+    imza.appendChild(img);
     kap.appendChild(link);
-    kap.appendChild(ad);
+    kap.appendChild(imza);
     bar.appendChild(kap);
     document.body.insertBefore(bar, document.body.firstChild);
     // Simülasyonların düzeni bara göre ayarlanabilsin diye yüksekliği bildir
