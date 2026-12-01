@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayoz Bölünme</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.sayac b small{font-size:13px;font-weight:600;color:var(--metin-3);font-family:var(--yazi-govde)}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:820px;font-size:17px;margin:4px 0 16px}
+
+.adimlar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.deney{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:960px){.deney{grid-template-columns:minmax(0,1fr)}}
+canvas.hucre{display:block;width:100%;aspect-ratio:1000/560;border-radius:12px;border:1px solid var(--cizgi);background:#FBFCFA;touch-action:pan-y}
+.serit{display:flex;gap:6px;overflow-x:auto;margin:12px 0 8px;padding-bottom:4px}
+.serit button{flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.serit button.inter{background:#F4F1FA}
+.serit button.m2{background:#F3F8FD}
+.serit button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.kontrol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ikon{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-size:18px;cursor:pointer;color:var(--metin)}
+.ikon.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;min-width:120px;font-size:16px;font-weight:700}
+.kontrol input[type=range]{flex:1 1 200px;min-width:0;height:44px;accent-color:var(--s12)}
+.ayarlar{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:12px;align-items:center}
+.ayar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ayar .et{font-size:14px;color:var(--metin-3);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--cizgi-2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;color:var(--metin-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--cizgi-2)}
+.seg button[aria-pressed=true]{background:var(--s12-acik);color:var(--s12-yazi)}
+.anahtar{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;color:var(--metin-2);cursor:pointer}
+.anahtar::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid var(--cizgi-2);background:#fff}
+.anahtar[aria-pressed=true]{color:var(--s12-yazi);border-color:var(--s12)}
+.anahtar[aria-pressed=true]::before{background:var(--s12);border-color:var(--s12);box-shadow:inset 0 0 0 3px #fff}
+
+.deneyler{margin-top:14px;border:2px dashed #D9A441;background:#FFF8E6;border-radius:14px;padding:12px 14px;display:grid;gap:12px}
+.deneyler .d{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.deneyler p{margin:0;flex:1 1 260px;font-size:15.5px;color:#5A4210}
+.deneyler .d > button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #B07A00;background:#fff;color:#6B4A00;font-weight:700;cursor:pointer}
+.deneyler .d > button.dolu{background:#B07A00;color:#fff}
+.deneyler .seg{border-color:#B07A00}
+.deneyler .seg button{color:#6B4A00}
+.deneyler .seg button+button{border-left-color:#D9A441}
+.deneyler .seg button[aria-pressed=true]{background:#B07A00;color:#fff}
+
+.panel h2{font-size:24px;margin:0}
+.panel .alt{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--metin-3)}
+.panel .metin{font-size:16px;color:var(--metin-2);min-height:8.5em;margin:8px 0 12px}
+.sayaclar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sayac{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px}
+.sayac b{display:block;font-size:22px;font-family:var(--yazi-baslik);color:var(--metin)}
+.sayac span{font-size:13px;color:var(--metin-3);font-weight:600}
+.sayac.vurgu{border-color:var(--s12);background:var(--s12-acik)}
+.sayac em{display:block;font-style:normal;font-size:12px;color:var(--metin-3);line-height:1.3}
+canvas.grafik{display:block;width:100%;aspect-ratio:360/200;border:1px solid var(--cizgi);border-radius:10px;background:#fff;margin-top:8px}
+.dipnot{font-size:13.5px;color:var(--metin-3);margin-top:12px}
+
+.oyun{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:860px){.oyun{grid-template-columns:minmax(0,1fr)}}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s12-yazi)}
+
+.tablo-kap{overflow-x:auto;margin-top:8px}
+.yakin{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.yakin{grid-template-columns:minmax(0,1fr)}}
+.yakin-k{display:flex;flex-direction:column;gap:10px;justify-content:space-between;border:1px solid var(--s12);background:var(--s12-acik);border-radius:14px;padding:12px 14px}
+.yakin-k p{margin:0;font-size:15.5px;color:var(--s12-yazi)}
+.yakin-k .btn{align-self:flex-start}
+svg.yapi{display:block;width:100%;height:auto;border:1px solid var(--cizgi);border-radius:12px;background:#FBFCFA}
+svg.yapi .p{transition:opacity .25s}
+svg.yapi[data-secili] .p{opacity:.15}
+svg.yapi[data-secili="homolog"] .t-homolog,svg.yapi[data-secili="kardes"] .t-kardes,svg.yapi[data-secili="kardesolmayan"] .t-kardesolmayan,
+svg.yapi[data-secili="sentromer"] .t-sentromer,svg.yapi[data-secili="lokus"] .t-lokus,svg.yapi[data-secili="alel"] .t-alel,svg.yapi[data-secili="tetrat"] .t-kardes{opacity:1}
+.terimler{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.terimler button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;color:var(--metin-2);cursor:pointer}
+.terimler button[aria-pressed=true]{background:var(--s12);border-color:var(--s12);color:#fff}
+dialog.kros-dlg{width:min(1100px,96vw);max-height:96vh;border:0;border-radius:16px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:auto}
+dialog.kros-dlg::backdrop{background:rgba(22,33,28,.55)}
+.kros-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.kros-ust h2{margin:0;font-size:22px;color:var(--s12-yazi)}
+canvas.kros-tuval{display:block;width:100%;aspect-ratio:1000/520;border:1px solid var(--cizgi);border-radius:12px;background:#FBFCFA}
+.kros-adimlar{display:flex;gap:6px;overflow-x:auto;margin:10px 0 6px;padding-bottom:4px}
+.kros-adimlar button{flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.kros-adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.kros-metin{font-size:16.5px;color:var(--metin);min-height:4.8em;margin:6px 0 10px;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px}
+.anomali-ac{min-height:44px;padding:6px 10px;margin:-6px -10px;border:0;background:none;font:inherit;font-weight:700;color:var(--vurgu);text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.anomali-ac:hover{color:var(--vurgu-koyu)}
+.anomali-detay{margin-top:18px;border:1px solid var(--cizgi);border-radius:14px;padding:14px;background:var(--kart-acik)}
+.anomali-sekme{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.anomali-sekme button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;color:var(--metin-2);cursor:pointer}
+.anomali-sekme button[aria-selected=true]{background:var(--s12);border-color:var(--s12);color:#fff}
+.an-bas h4{margin:0;font-size:20px;color:var(--s12-yazi)}
+.an-bas p{margin:4px 0 12px;color:var(--metin-2)}
+.ikili{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.ikili{grid-template-columns:minmax(0,1fr)}}
+.kt{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:#fff}
+.kt h5{margin:0;font-size:17px}
+.kt .alt{font-size:14px;color:var(--metin-3);margin:2px 0 4px}
+.kt.k h5{color:#8A2A5A}.kt.e h5{color:#1F4F8A}.kt.n h5{color:var(--metin-2)}
+.kt svg{width:100%;height:auto;display:block}
+.kt .cins{font-size:14.5px;margin:6px 0 0;padding:8px 10px;border-radius:10px}
+.kt.k .cins{background:#FBEFF5;color:#6A2045}.kt.e .cins{background:#EEF4FC;color:#1B416F}.kt.n .cins{background:#F2F4F1;color:var(--metin-2)}
+.fenotip{margin-top:14px;border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px;background:#FFFDF7}
+.fenotip h5{margin:0 0 2px;font-size:17px;color:var(--s12-yazi)}
+.ozellik-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media (max-width:960px){.ozellik-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ozellik-grid{grid-template-columns:minmax(0,1fr)}}
+.ozellik{background:#fff;border:1px solid #ECEAE3;border-radius:10px;padding:10px 12px}
+.ozellik h6{margin:0 0 4px;font-size:15px;color:var(--metin-2);font-family:var(--yazi-baslik)}
+.ozellik.yasam{border-color:#E7C7A5;background:#FFF8EF}
+.ozellik ul{margin:0;padding-left:18px;font-size:14.5px}
+.ozellik li{margin:3px 0}
+.an-alt{font-size:14px;color:var(--metin-3);margin:10px 0 0}
+.an-alt a{color:var(--vurgu);font-weight:600}
+table.anomali{width:100%;min-width:820px;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden}
+table.anomali th,table.anomali td{padding:9px 12px;border-bottom:1px solid var(--cizgi);text-align:left;vertical-align:top}
+table.anomali th{background:var(--s12-acik);color:var(--s12-yazi)}
+table.anomali tr.grup td{background:var(--kart-acik);font-weight:700;color:var(--metin-2);font-size:14px}
+.karsilastir{display:grid;gap:12px}
+table.anomali.kars-tablo{min-width:560px}
+table.kars-tablo td:first-child{width:30%}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Üreme</span>
+    <h1>Mayoz Bölünme</h1>
+    <p class="giris">Eşeyli üremede gametler nasıl oluşur? Bir hücrenin art arda iki kez bölünerek kromozom sayısı yarıya inmiş dört hücre oluşturmasını izle. Krossing over ve bağımsız dağılımın bu hücreleri nasıl farklılaştırdığını keşfet.</p>
+  </header>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="deney"><span class="no">2</span>Gözlem ve deney</button>
+    <button data-adim="oyun"><span class="no">3</span>Evreyi tanı</button>
+    <button data-adim="sonuc"><span class="no">4</span>Sonuç</button>
+    <button data-adim="test"><span class="no">5</span>Kontrol testi</button>
+  </nav>
+
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; simülasyondan sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, gözleme geç</button>
+        <button class="btn btn-ikincil" data-git="deney">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-deney">
+    <div class="deney">
+      <div class="kart">
+        <canvas class="hucre" id="tuval" role="img" aria-label="Mayoz bölünme canlandırması"></canvas>
+        <div class="serit" id="serit" aria-label="Evreler"></div>
+        <div class="kontrol">
+          <button class="ikon" id="basa" aria-label="Başa dön" title="Başa dön">⏮</button>
+          <button class="ikon" id="onceki" aria-label="Önceki evre" title="Önceki evre">◀</button>
+          <button class="ikon ana" id="oynat">▶ Oynat</button>
+          <button class="ikon" id="sonraki" aria-label="Sonraki evre" title="Sonraki evre">▶</button>
+          <input type="range" id="kaydirici" min="0" max="1000" value="0" aria-label="Zaman">
+        </div>
+        <div class="ayarlar">
+          <div class="ayar"><span class="et">Kromozom</span>
+            <div class="seg" data-ayar="n2"><button data-v="4" aria-pressed="true">2n = 4</button><button data-v="6" aria-pressed="false">2n = 6</button></div></div>
+          <div class="ayar"><span class="et">Hız</span>
+            <div class="seg" data-ayar="hiz"><button data-v="1.2" aria-pressed="false">Yavaş</button><button data-v="2.5" aria-pressed="true">Normal</button><button data-v="5" aria-pressed="false">Hızlı</button></div></div>
+          <button class="anahtar" id="etiket" aria-pressed="true">Etiketler</button>
+          <button class="anahtar" id="dur" aria-pressed="false">Her evrede dur</button>
+        </div>
+        <div class="yakin">
+          <div class="yakin-k">
+            <p><b>Kromozomun yapısı:</b> Homolog kromozom, kardeş kromatit, sentromer, gen lokusu ve alel nedir?</p>
+            <button class="btn btn-ana" id="yapi-ac">🧬 Kromozomun yapısı</button>
+          </div>
+          <div class="yakin-k">
+            <p><b>Krossing over:</b> Nasıl gerçekleşir? Bir tetratı büyütüp adım adım izle.</p>
+            <button class="btn btn-ana" id="kros-ac">🔍 Krossing over animasyonu</button>
+          </div>
+        </div>
+        <div class="deneyler">
+          <div class="d">
+            <p><b>Deney 1 · Krossing over:</b> Homolog kromozomlar arasındaki parça değişimini kapat. Sonuçtaki dört hücre yine birbirinden farklı olur mu?</p>
+            <button id="krossing" class="dolu">Krossing over: açık</button>
+          </div>
+          <div class="d">
+            <p><b>Deney 2 · Bağımsız dağılım:</b> Metafaz I'de homolog çiftlerin hangi kutba bakacağı rastgeledir. Çiftleri yeniden diz, oluşan hücreleri karşılaştır.</p>
+            <button id="dagit">Homologları yeniden diz</button>
+          </div>
+          <div class="d">
+            <p><b>Deney 3 · Ayrılmama (mayozda oluşan hata):</b> Kırmızı kromozomlar düzgün ayrılmazsa oluşan hücrelerde kaç kromozom olur? Hatanın Mayoz I'de ya da Mayoz II'de olması sonucu değiştirir mi?</p>
+            <div class="seg" id="ayr"><button data-v="0" aria-pressed="true">Yok</button><button data-v="1" aria-pressed="false">Mayoz I'de</button><button data-v="2" aria-pressed="false">Mayoz II'de</button></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="kart panel" aria-live="polite">
+        <div class="alt" id="p-ust">Evre</div>
+        <h2 id="p-ad">İnterfaz</h2>
+        <div class="metin" id="p-metin"></div>
+        <div class="sayaclar">
+          <div class="sayac"><span>Hücre sayısı</span><b id="c-hucre">1</b></div>
+          <div class="sayac" id="c-krom-k"><span id="c-krom-et">Kromozom sayısı</span><b id="c-krom">4</b></div>
+          <div class="sayac"><span id="c-kromatit-et">Kromatit sayısı</span><b id="c-kromatit">4</b></div>
+          <div class="sayac" id="c-dna-k"><span id="c-dna-et">DNA miktarı (bağıl)</span><b id="c-dna">2</b></div>
+          <div class="sayac" id="c-hom-k"><span id="c-hom-et">Homolog çift</span><b id="c-hom">2</b><em>hücredeki eş kromozom çifti</em></div>
+          <div class="sayac" id="c-tet-k"><span>Tetrat</span><b id="c-tet">0</b><em>yan yana gelmiş çift</em></div>
+        </div>
+        <div class="ayar"><span class="et">Grafik</span>
+          <div class="seg" data-ayar="grafik"><button data-v="dna" aria-pressed="true">DNA miktarı</button><button data-v="krom" aria-pressed="false">Kromozom sayısı</button></div></div>
+        <canvas class="grafik" id="grafik" role="img" aria-label="Hücre başına değişim grafiği"></canvas>
+        <p class="dipnot">Değerler hücre başınadır. Hayvan hücresinde gösterilmiştir; şekiller şematiktir. Koyu renkli kromozomlar anneden, açık renkliler babadan gelmiştir.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-oyun">
+    <div class="oyun">
+      <div class="kart">
+        <canvas class="hucre" id="oyun-tuval" role="img" aria-label="Hangi evre olduğunu bulman gereken hücre"></canvas>
+      </div>
+      <div class="kart">
+        <h2>Bu hücre hangi evrede?</h2>
+        <p class="ince" id="oyun-tur">Hücre 1 / 6</p>
+        <div class="secenekler" id="oyun-sec"></div>
+        <div id="oyun-geri"></div>
+        <div class="satir" style="margin-top:12px">
+          <button class="btn btn-ana" id="oyun-sonraki" hidden>Sonraki hücre</button>
+          <span class="puan" id="oyun-puan"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:20px">Özetle</h3>
+      <ul>
+        <li>Mayozda DNA yalnızca bir kez (interfazın <b>S evresinde</b>) eşlenir, hücre ise <b>iki kez</b> bölünür: sonuçta <b>dört hücre</b> oluşur.</li>
+        <li><b>Mayoz I</b>'de homolog kromozomlar ayrılır; kromozom sayısı yarıya iner (2n → n).</li>
+        <li><b>Mayoz II</b>'de kardeş kromatitler ayrılır (mitoza benzer); kromozom sayısı n olarak kalır. Mayoz II'den önce DNA eşlenmez.</li>
+        <li><b>Krossing over</b> (profaz I) ve homologların <b>bağımsız dağılımı</b> (metafaz I) kalıtsal çeşitlilik sağlar.</li>
+        <li><b>Homolog çift</b> ile <b>tetrat</b> aynı şey değildir: homolog çift hücrede bulunan eş kromozomlardır; tetrat ise bu çiftin yan yana gelip eşleşmiş hâlidir (aşağıdaki tablo).</li>
+        <li>Döllenmede n kromozomlu iki gamet birleşerek yeniden 2n'yi oluşturur; böylece türün kromozom sayısı kuşaklar boyunca sabit kalır.</li>
+        <li>Homologlar (Mayoz I) ya da kardeş kromatitler (Mayoz II) <b>ayrılmazsa</b> n+1 ve n−1 kromozomlu gametler oluşur. Bunlar döllenince <b>trizomi</b> (ör. Down sendromu) ya da <b>monozomi</b> (ör. Turner sendromu) görülür.</li>
+      </ul>
+      <h3 style="margin-top:24px">Homolog çift ve tetrat: mitoz ile karşılaştırma</h3>
+      <div class="tablo-kap">
+        <table class="anomali kars-tablo">
+          <thead><tr><th></th><th>Mitoz</th><th>Mayoz</th></tr></thead>
+          <tbody>
+            <tr><td><b>Hücrede homolog çift var mı?</b></td><td>Evet, bölünme boyunca hep var (hücre 2n)</td><td>Mayoz I'de var. Homologlar Anafaz I'de ayrıldığı için Mayoz II'deki hücrelerde yok (hücre n)</td></tr>
+            <tr><td><b>Homologlar yan yana gelir mi?</b></td><td>Hayır, her kromozom tek başına hareket eder</td><td>Evet, Profaz I'de yan yana gelip tetrat oluştururlar</td></tr>
+            <tr><td><b>Homolog çift sayısı (2n = 46)</b></td><td>23</td><td>Mayoz I'de 23, Mayoz II'de 0</td></tr>
+            <tr><td><b>Tetrat sayısı (2n = 46)</b></td><td>0</td><td>Profaz I ve Metafaz I'de 23, diğer evrelerde 0</td></tr>
+            <tr><td><b>Metafazda ekvatora diziliş</b></td><td>Kromozomlar tek tek</td><td>Metafaz I'de çiftler hâlinde, Metafaz II'de tek tek</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:24px" id="anomaliler">Ayrılmamaya bağlı kromozom anomalileri</h3>
+      <p class="ince">Ayrılmama sonucu oluşan n+1 (24 kromozomlu) ya da n−1 (22 kromozomlu) bir gamet, normal (23 kromozomlu) bir gametle döllenince kromozom sayısı 47 ya da 45 olan bir birey oluşur. İnsanda normal kromozom sayısı 46'dır (44 otozom + XX ya da XY). Karyotipini ve özelliklerini görmek için bir anomalinin adına dokun.</p>
+      <div class="tablo-kap">
+        <table class="anomali">
+          <thead><tr><th>Anomali</th><th>Kromozom yapısı</th><th>Tür</th><th>Hangi gametten oluşabilir?</th><th>Yaşam</th></tr></thead>
+          <tbody>
+            <tr class="grup"><td colspan="5">Otozomlarda (vücut kromozomlarında)</td></tr>
+            <tr><td><button class="anomali-ac" data-an="down">Down sendromu</button></td><td>47 kromozom; 21. kromozomdan 3 tane (trizomi 21)</td><td>Trizomi</td><td>21. kromozomu 2 tane olan yumurta ya da sperm. Çoğunlukla annenin yumurta oluşumunda, Mayoz I'de görülür; annenin yaşı ilerledikçe olasılık artar.</td><td>Yaşar; destekle yaşam süresi 60 yılı aşabilir</td></tr>
+            <tr><td><button class="anomali-ac" data-an="edwards">Edwards sendromu</button></td><td>47 kromozom; 18. kromozomdan 3 tane (trizomi 18)</td><td>Trizomi</td><td>18. kromozomu 2 tane olan gamet (anne ya da baba, Mayoz I ya da II).</td><td>Doğan bebeklerin %90'dan fazlası ilk yılında yaşamını yitirir</td></tr>
+            <tr><td><button class="anomali-ac" data-an="patau">Patau sendromu</button></td><td>47 kromozom; 13. kromozomdan 3 tane (trizomi 13)</td><td>Trizomi</td><td>13. kromozomu 2 tane olan gamet (anne ya da baba, Mayoz I ya da II).</td><td>Doğan bebeklerin %90'dan fazlası ilk yılında yaşamını yitirir</td></tr>
+            <tr class="grup"><td colspan="5">Eşey (cinsiyet) kromozomlarında</td></tr>
+            <tr><td><button class="anomali-ac" data-an="turner">Turner sendromu</button></td><td>45 kromozom; tek X (45, X0) · dişi</td><td>Monozomi</td><td>Eşey kromozomu taşımayan bir gametin X taşıyan gametle döllenmesi. Anne ya da babada, Mayoz I ya da II'de.</td><td>Doğanlar normale yakın yaşar; bu gebeliklerin çok büyük kısmı düşükle sonuçlanır</td></tr>
+            <tr><td><button class="anomali-ac" data-an="klinefelter">Klinefelter sendromu</button></td><td>47 kromozom; XXY · erkek</td><td>Trizomi</td><td>XY taşıyan sperm (babada <b>Mayoz I</b>'de ayrılmama) ya da XX taşıyan yumurta (annede Mayoz I ya da II).</td><td>Normal</td></tr>
+            <tr><td><button class="anomali-ac" data-an="xxx">Üçlü X (süper dişi)</button></td><td>47 kromozom; XXX · dişi</td><td>Trizomi</td><td>XX taşıyan yumurta (annede Mayoz I ya da II) ya da XX taşıyan sperm (babada <b>Mayoz II</b>).</td><td>Normal</td></tr>
+            <tr><td><button class="anomali-ac" data-an="xyy">XYY (Jacobs) sendromu</button></td><td>47 kromozom; XYY · erkek</td><td>Trizomi</td><td>YY taşıyan sperm. Yalnızca babada <b>Mayoz II</b>'de ayrılmamayla oluşur.</td><td>Normal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="ince" style="margin-top:10px">
+        <li><b>Neden hep bu kromozomlar?</b> Ayrılmama her kromozomda olabilir. Ancak otozom monozomileri (45 kromozom) ve diğer otozomların trizomilerinin çoğu (ör. trizomi 16, erken düşüklerin en sık nedenlerinden biri) yaşamla bağdaşmaz; bu gebelikler ilk haftalarda kaybedilir. Doğumla sonuçlanabilenler, az sayıda gen taşıyan küçük otozomların (21, 18, 13) ve eşey kromozomlarının anomalileridir.</li>
+        <li>Y kromozomu olup X kromozomu olmayan birey (45, Y0) yaşayamaz; çünkü X kromozomu yaşam için gerekli genleri taşır.</li>
+        <li>Klinefelter ve XYY satırlarının "hangi gametten" sütununa bak: Mayoz I'de homologlar (X ve Y) ayrılmazsa XY sperm, Mayoz II'de kardeş kromatitler ayrılmazsa XX ya da YY sperm oluşur.</li>
+      </ul>
+
+      <div class="anomali-detay" id="anomali-detay">
+        <div class="anomali-sekme" id="anomali-sekme" role="tablist" aria-label="Kromozom anomalileri"></div>
+        <div id="anomali-icerik"></div>
+      </div>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+</div>
+
+<dialog class="kros-dlg" id="yapi-dlg" aria-labelledby="yapi-baslik">
+  <div class="kros-ust">
+    <h2 id="yapi-baslik">Kromozomun yapısı</h2>
+    <button class="ikon" id="yapi-kapat" aria-label="Kapat">✕</button>
+  </div>
+  <svg class="yapi" id="yapi-svg" viewBox="0 0 1000 540" role="img" aria-label="DNA'sı eşlenmiş bir homolog kromozom çiftinin etiketli şeması"></svg>
+  <div class="terimler" id="terimler" aria-label="Terimler"></div>
+  <p class="kros-metin" id="yapi-metin" aria-live="polite"></p>
+</dialog>
+
+<dialog class="kros-dlg" id="kros-dlg" aria-labelledby="kros-baslik">
+  <div class="kros-ust">
+    <h2 id="kros-baslik">Krossing over nasıl gerçekleşir?</h2>
+    <button class="ikon" id="kros-kapat" aria-label="Kapat">✕</button>
+  </div>
+  <canvas class="kros-tuval" id="kros-tuval" role="img" aria-label="Krossing over canlandırması"></canvas>
+  <div class="kros-adimlar" id="kros-adimlar" aria-label="Adımlar"></div>
+  <p class="kros-metin" id="kros-metin" aria-live="polite"></p>
+  <div class="kontrol">
+    <button class="ikon" id="kros-basa" aria-label="Baştan" title="Baştan">⏮</button>
+    <button class="ikon" id="kros-geri" aria-label="Önceki adım" title="Önceki adım">◀</button>
+    <button class="ikon ana" id="kros-ileri">Sonraki adım ▶</button>
+    <button class="ikon" id="kros-hepsi" title="Tüm adımları arka arkaya oynat">▶▶ Hepsini oynat</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- yardımcılar ---------- */
+const LW = 1000, LH = 560, CX = 500, CY = 280, D2R = Math.PI / 180;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const seg = (T, a, b) => clamp((T - a) / (b - a), 0, 1);
+const ez = x => x * x * (3 - 2 * x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const $ = s => document.querySelector(s);
+const FONT = 'Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+function rng(seed) {
+  return function () {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- evreler (zaman: 0–100) ---------- */
+const EVRELER = [
+  { id: 'g1',    ad: 'İnterfaz · G1',           kisa: 'G1',         a: 0,  b: 8,   temsil: 4,   grup: 'i' },
+  { id: 's',     ad: 'İnterfaz · S',            kisa: 'S',          a: 8,  b: 16,  temsil: 13,  grup: 'i' },
+  { id: 'g2',    ad: 'İnterfaz · G2',           kisa: 'G2',         a: 16, b: 22,  temsil: 20,  grup: 'i' },
+  { id: 'pro1',  ad: 'Profaz I',                kisa: 'Profaz I',   a: 22, b: 38,  temsil: 35,  grup: '1' },
+  { id: 'meta1', ad: 'Metafaz I',               kisa: 'Metafaz I',  a: 38, b: 48,  temsil: 46,  grup: '1' },
+  { id: 'ana1',  ad: 'Anafaz I',                kisa: 'Anafaz I',   a: 48, b: 56,  temsil: 53,  grup: '1' },
+  { id: 'telo1', ad: 'Telofaz I ve sitokinez',  kisa: 'Telofaz I',  a: 56, b: 66,  temsil: 64,  grup: '1' },
+  { id: 'ink',   ad: 'İnterkinez',              kisa: 'İnterkinez', a: 66, b: 70,  temsil: 68,  grup: 'k' },
+  { id: 'pro2',  ad: 'Profaz II',               kisa: 'Profaz II',  a: 70, b: 76,  temsil: 75,  grup: '2' },
+  { id: 'meta2', ad: 'Metafaz II',              kisa: 'Metafaz II', a: 76, b: 82,  temsil: 81,  grup: '2' },
+  { id: 'ana2',  ad: 'Anafaz II',               kisa: 'Anafaz II',  a: 82, b: 89,  temsil: 86,  grup: '2' },
+  { id: 'telo2', ad: 'Telofaz II ve sitokinez', kisa: 'Telofaz II', a: 89, b: 97,  temsil: 94,  grup: '2' },
+  { id: 'son',   ad: 'Dört yavru hücre',        kisa: 'Sonuç',      a: 97, b: 101, temsil: 100, grup: 's' }
+];
+function evreBul(T) { for (const e of EVRELER) if (T >= e.a && T < e.b) return e; return EVRELER[EVRELER.length - 1]; }
+const GRUP_AD = { i: 'Mayoz öncesi interfaz', '1': 'Mayoz I', k: 'Mayoz I → Mayoz II', '2': 'Mayoz II', s: 'Sonuç' };
+
+function aciklama(id, kros, ayr) {
+  const dollenme = ' Bu gametlerden biri normal (n) bir gametle döllenirse <b>2n+1 (trizomi)</b> ya da <b>2n−1 (monozomi)</b> kromozomlu birey oluşur. Örnekler: 21. kromozomun trizomisi <b>Down sendromuna</b>, X kromozomunun monozomisi (X0) <b>Turner sendromuna</b> yol açar. Tüm anomaliler için <b>Sonuç</b> bölümündeki tabloya bak.';
+  if (ayr === '1') {
+    if (id === 'ana1') return 'Kırmızı homolog çift <b>ayrılmadı</b>: iki homolog da aynı kutba gidiyor (<b>Mayoz I\'de ayrılmama</b>). Diğer çiftler normal ayrılıyor.';
+    if (id === 'telo1' || id === 'ink') return 'Hücrelerden birinde <b>n+1</b>, diğerinde <b>n−1</b> kromozom var. Mayoz II normal olsa bile bu hata dört hücrenin hepsine taşınacak.';
+    if (id === 'son') return 'Sonuç: dört hücrenin <b>hepsi anormal</b>: ikisi n+1, ikisi n−1 kromozomlu.' + dollenme;
+  }
+  if (ayr === '2') {
+    if (id === 'ana2') return 'Mayoz I normaldi. Ancak soldaki hücrede kırmızı kromozomun kardeş kromatitleri <b>ayrılmadı</b>: ikisi de aynı kutba gidiyor (<b>Mayoz II\'de ayrılmama</b>). Sağdaki hücre normal bölünüyor.';
+    if (id === 'son') return 'Sonuç: iki hücre normal (n), biri <b>n+1</b>, biri <b>n−1</b> kromozomlu. Mayoz I\'deki ayrılmamada ise dört hücrenin dördü de anormal olur.' + dollenme;
+  }
+  switch (id) {
+    case 'g1': return 'Mayoz, eşeyli üreyen canlılarda üreme ana hücrelerinde görülür. Bölünmeden önce hücre büyür, protein sentezler. Her kromozom <b>tek kromatitlidir</b>. Her kromozomun bir <b>homoloğu</b> vardır: biri anneden (koyu renk), biri babadan (açık renk) gelmiştir.';
+    case 's': return '<b>DNA eşlenir</b>; her kromozom iki kardeş kromatitli olur. Mayozda DNA <b>yalnızca bir kez</b>, bu evrede eşlenir. Sentrozom da eşlenir.';
+    case 'g2': return 'Hücre bölünmeye hazırlanır. Ardından birbirini izleyen <b>iki bölünme</b> gelecek: Mayoz I ve Mayoz II.';
+    case 'pro1': return 'Kromozomlar kısalıp kalınlaşır. Homolog kromozomlar yan yana gelerek eşleşir (<b>sinapsis</b>) ve dört kromatitli <b>tetratları</b> oluşturur. ' +
+      (kros ? 'Homologların kardeş olmayan kromatitleri arasında parça değişimi olur: <b>krossing over</b>. Değişimin olduğu noktaya <b>kiazma</b> denir. ' : '<b>Bu deneyde krossing over kapalı</b>: parça değişimi olmuyor. ') +
+      'Çekirdek zarı ve çekirdekçik kaybolur, iğ iplikleri oluşur.';
+    case 'meta1': return 'Tetratlar ekvatoral düzlemde <b>çiftler hâlinde</b> dizilir. Her çiftten hangi homoloğun hangi kutba bakacağı <b>rastgeledir</b> (bağımsız dağılım). Bu da kalıtsal çeşitlilik sağlar.';
+    case 'ana1': return '<b>Homolog kromozomlar</b> birbirinden ayrılarak zıt kutuplara çekilir. <b>Kardeş kromatitler ayrılmaz</b>, birlikte gider. Bu yüzden her kutba n kromozom gider: kromozom sayısı yarıya iner.';
+    case 'telo1': return 'Kutuplarda çekirdek zarı oluşur, sitoplazma boğumlanarak bölünür. <b>n kromozomlu</b> ama kromozomları hâlâ <b>iki kromatitli</b> iki hücre oluşur.';
+    case 'ink': return '<b>İnterkinez</b>: Mayoz I ile Mayoz II arasındaki kısa ara evre. Bu evrede <b>DNA eşlenmez</b>.';
+    case 'pro2': return 'Her iki hücrede de çekirdek zarı dağılır, yeni iğ iplikleri oluşur. Bu kez homolog eşleşmesi ve krossing over <b>görülmez</b>.';
+    case 'meta2': return 'Kromozomlar her hücrenin ekvatoral düzleminde <b>tek sıra</b> hâlinde dizilir. Mitoz metafazına benzer, ama hücrede n kromozom vardır.';
+    case 'ana2': return 'Sentromerler ayrılır; <b>kardeş kromatitler</b> zıt kutuplara çekilir. Her hücrede kromozom sayısı geçici olarak 2n olur.';
+    case 'telo2': return 'Kutuplardaki kromozomlar incelip uzar, çekirdek zarı ve çekirdekçik oluşur. Sitoplazma bölünür.';
+    case 'son': return 'Sonuç: bir hücreden <b>n kromozomlu</b>, tek kromatitli <b>dört hücre</b> oluştu. ' +
+      (kros ? 'Krossing over ve bağımsız dağılım sayesinde dört hücrenin <b>her biri kalıtsal olarak farklıdır</b>.'
+            : 'Krossing over olmadığı için aynı Mayoz II hücresinden gelen ikişer hücre <b>birbirinin aynısı</b>. Farkı yalnızca bağımsız dağılım sağladı.') +
+      ' Hayvanlarda bu hücrelerden gametler oluşur.';
+  }
+  return '';
+}
+
+/* ---------- kromozomlar ---------- */
+const CIFTLER = [
+  { L: 64, cen: 0.40, renk: ['#B83227', '#E8857B'] },
+  { L: 40, cen: 0.50, renk: ['#1F5FAD', '#7AA9E2'] },
+  { L: 54, cen: 0.30, renk: ['#23824F', '#78C79A'] }
+];
+const kromOnbellek = {};
+function kromozomKur(n2) {
+  if (kromOnbellek[n2]) return kromOnbellek[n2];
+  const r = rng(n2 * 131 + 3), n = n2 / 2, kr = [], ciftler = [];
+  const plakaY = n === 2 ? [-75, 75] : [-118, 0, 118];
+  const off2 = n === 2 ? [-46, 46] : [-74, 0, 74];
+  for (let c = 0; c < n; c++) {
+    const a = (c / n) * Math.PI * 2 + r() * 0.6, d = 28 + r() * 14;
+    ciftler.push({ ppx: Math.cos(a) * d, ppy: Math.sin(a) * d, pth: (r() * 2 - 1) * 0.7,
+      plakaY: plakaY[c], off2: off2[c], xf: 0.42 + r() * 0.2 });
+  }
+  for (let h = 0; h < 2; h++) for (let c = 0; c < n; c++) {
+    const P = CIFTLER[c], a = r() * Math.PI * 2, d = 16 + r() * 34;
+    kr.push({ cift: c, h, L: P.L, cen: P.cen, renk: P.renk[h], diger: P.renk[1 - h],
+      px0: Math.cos(a) * d, py0: Math.sin(a) * d, th0: (r() * 2 - 1) * 1.2,
+      f1: 0.22 + r() * 0.2, f2: 0.22 + r() * 0.2, ph1: r() * 6.28, ph2: r() * 6.28 });
+  }
+  return (kromOnbellek[n2] = { kr, ciftler });
+}
+
+/* ---------- zamana bağlı durum ---------- */
+function durum(T) {
+  return {
+    rep: seg(T, 8, 16), dup: seg(T, 11, 16),
+    k: ez(seg(T, 22, 30)) - ez(seg(T, 90, 97)),
+    sinaps: ez(seg(T, 26, 31)), xo: seg(T, 30, 34),
+    cekcik: 1 - seg(T, 26, 32), zarDag: seg(T, 32, 38),
+    sent1: ez(seg(T, 22, 34)), igBuyu1: ez(seg(T, 32, 38)), igSon1: 1 - seg(T, 58, 64),
+    tutun1: ez(seg(T, 36, 41)), plaka1: ez(seg(T, 38, 44)),
+    ayr1: ez(seg(T, 48, 55)), uzama1: ez(seg(T, 48, 57)),
+    telo1: ez(seg(T, 56, 62)), sito1: ez(seg(T, 58, 66)),
+    zarDag2: seg(T, 70, 75), sent2: ez(seg(T, 70, 76)),
+    igBuyu2: ez(seg(T, 71, 77)), igSon2: 1 - seg(T, 90, 96), tutun2: ez(seg(T, 74, 79)),
+    plaka2: ez(seg(T, 76, 81)), ayr2: ez(seg(T, 82, 88)), uzama2: ez(seg(T, 82, 90)),
+    telo2: ez(seg(T, 89, 95)), cekcik2: ez(seg(T, 92, 97)), sito2: ez(seg(T, 90, 97))
+  };
+}
+// hücre başına değerler
+function hucreAt(T) { return T < 66 ? 1 : (T < 97 ? 2 : 4); }
+function dnaAt(T) { if (T < 8) return 2; if (T < 16) return 2 + 2 * seg(T, 8, 16); if (T < 66) return 4; if (T < 97) return 2; return 1; }
+function kromAt(T, n2) { const n = n2 / 2; if (T < 66) return n2; if (T < 82) return n; if (T < 97) return n2; return n; }
+function kromatitAt(T, n2) { const n = n2 / 2; if (T < 8) return n2; if (T < 66) return 2 * n2; if (T < 97) return n2; return n; }
+
+/* ---------- çizim ---------- */
+function yuvarlakDikdortgen(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function daire(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+
+// p: {x,y,th,bend,dir,K,uc}; uc: alt kolun uç kısmı başka renkte (krossing over)
+function kromatit(ctx, p, k) {
+  const K = p.K, w = 2 + 7.5 * k, uz = 1 + 0.8 * (1 - k), A = 10 * (1 - k);
+  const c = Math.cos(p.th), s = Math.sin(p.th);
+  ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const kollar = [[K.L * K.cen, -1, K.f1, K.ph1], [K.L * (1 - K.cen), 1, K.f2, K.ph2]];
+  for (const [len, sy, f, ph] of kollar) {
+    const vx = -p.dir * Math.sin(p.bend), vy = sy * Math.cos(p.bend);
+    const ux = vx * c - vy * s, uy = vx * s + vy * c, nx = -uy, ny = ux;
+    const L = len * uz, n = Math.max(8, Math.round(L / 3));
+    const pts = [[p.x, p.y]];
+    for (let i = 1; i <= n; i++) {
+      const t = i / n * L, off = A * Math.sin(t * f + ph) * Math.min(1, t / 8);
+      pts.push([p.x + ux * t + nx * off, p.y + uy * t + ny * off]);
+    }
+    const kes = (sy === 1 && p.uc) ? Math.round(n * p.uc.f) : n;
+    ctx.strokeStyle = K.renk; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i <= kes; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.stroke();
+    if (kes < n) {
+      ctx.strokeStyle = p.uc.renk; ctx.beginPath(); ctx.moveTo(pts[kes][0], pts[kes][1]);
+      for (let i = kes + 1; i <= n; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+    }
+  }
+}
+
+function etiketCiz(ctx, list) {
+  ctx.font = '600 19px ' + FONT; ctx.textBaseline = 'middle';
+  for (const [t, ax, ay, bx0, by] of list) {
+    const w = ctx.measureText(t).width + 20, h = 32;
+    const bx = clamp(bx0, w / 2 + 6, LW - w / 2 - 6);
+    const l = bx - w / 2, r = bx + w / 2;
+    let ex, ey;
+    if (ax < l) { ex = l; ey = by; } else if (ax > r) { ex = r; ey = by; } else { ex = ax; ey = ay < by ? by - h / 2 : by + h / 2; }
+    ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(40,40,40,.65)'; ctx.lineWidth = 1.6; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.fillStyle = '#222'; daire(ctx, ax, ay, 3.5); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.strokeStyle = '#9AA39E';
+    yuvarlakDikdortgen(ctx, l, by - h / 2, w, h, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#16211C'; ctx.textAlign = 'center'; ctx.fillText(t, bx, by + 1);
+  }
+}
+
+// iğ iplikleri: merkez (cx,cy), eksen (ax,ay), kutup uzaklığı kut, büyüme g, yayılma ölçeği yay
+function igCiz(ctx, cx, cy, ax, ay, kut, g, alfa, yay) {
+  const px = -ay, py = ax;
+  ctx.globalAlpha = alfa * 0.7; ctx.strokeStyle = '#8593A3'; ctx.lineWidth = 1.6;
+  for (const sd of [-1, 1]) {
+    const Px = cx + sd * kut * ax, Py = cy + sd * kut * ay;
+    for (let j = -3; j <= 3; j++) {
+      const Ex = cx - sd * 22 * ax + j * 24 * yay * px, Ey = cy - sd * 22 * ay + j * 24 * yay * py;
+      const Qx = cx + sd * kut * 0.4 * ax + j * 58 * yay * px, Qy = cy + sd * kut * 0.4 * ay + j * 58 * yay * py;
+      ctx.beginPath(); ctx.moveTo(Px, Py);
+      ctx.quadraticCurveTo(lerp(Px, Qx, g), lerp(Py, Qy, g), lerp(Px, Ex, g), lerp(Py, Ey, g)); ctx.stroke();
+    }
+    for (let i = 0; i < 12; i++) {
+      const an = (i / 12) * Math.PI * 2, r1 = 12, r2 = 12 + 22 * g * yay;
+      ctx.beginPath(); ctx.moveTo(Px + Math.cos(an) * r1, Py + Math.sin(an) * r1);
+      ctx.lineTo(Px + Math.cos(an) * r2, Py + Math.sin(an) * r2); ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function sentrozomCiz(ctx, p) {
+  ctx.fillStyle = 'rgba(230,160,40,.25)'; daire(ctx, p.x, p.y, 17); ctx.fill();
+  ctx.fillStyle = '#C97F12';
+  ctx.fillRect(p.x - 9, p.y - 3, 12, 6); ctx.fillRect(p.x + 1, p.y - 8, 6, 12);
+}
+
+function cekirdekCiz(ctx, x, y, r, dolgu, kesik) {
+  ctx.fillStyle = '#EEE6F8'; ctx.globalAlpha = dolgu; daire(ctx, x, y, r); ctx.fill();
+  ctx.globalAlpha = kesik.alfa; ctx.setLineDash(kesik.dash);
+  ctx.strokeStyle = '#7A63B0'; ctx.lineWidth = 4; daire(ctx, x, y, r); ctx.stroke();
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+}
+
+function ciz(cv, T, o) {
+  if (!cv.width) return;
+  const ctx = cv.getContext('2d'), sc = cv.width / LW;
+  ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  ctx.globalAlpha = 1; ctx.setLineDash([]);
+  ctx.fillStyle = '#FBFCFA'; ctx.fillRect(0, 0, LW, LH);
+
+  const S = durum(T), { kr, ciftler } = o.krom, yon = o.yon, kros = o.kros;
+  const ev = evreBul(T);
+  const kutup1 = 175 + 30 * S.uzama1 + 40 * S.sito1;
+  const d1 = 40 * S.uzama1 + 112 * S.sito1;
+  const r = T < 66 ? 200 - 58 * S.sito1 : 142 - 42 * S.sito2;
+  const d2 = 25 * S.uzama2 + 80 * S.sito2;
+  const kutup2 = 112 + 18 * S.uzama2 + 52 * S.sito2;
+  const HX = 152; // Mayoz I sonrası hücre merkezleri: CX ± HX
+
+  /* hücreler */
+  const hucreler = [];
+  for (const i of [-1, 1]) for (const j of [-1, 1]) hucreler.push([CX + i * d1, CY + j * d2]);
+  ctx.lineWidth = 9; ctx.strokeStyle = '#C58F5E';
+  for (const [x, y] of hucreler) { daire(ctx, x, y, r); ctx.stroke(); }
+  ctx.fillStyle = '#FFF4E4';
+  for (const [x, y] of hucreler) { daire(ctx, x, y, r); ctx.fill(); }
+
+  /* çekirdekler */
+  const anaCekcik = { x: CX + 30, y: CY + 25 };
+  if (T < 38) {
+    const bp = S.zarDag;
+    cekirdekCiz(ctx, CX, CY, 95, 1 - bp, { alfa: 1 - ez(seg(T, 35, 38)), dash: bp > 0 ? [lerp(40, 6, bp), lerp(2, 18, bp)] : [] });
+    ctx.globalAlpha = S.cekcik; ctx.fillStyle = '#9580C8'; daire(ctx, anaCekcik.x, anaCekcik.y, 18); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  const yX1 = 120 + 32 * S.sito1;
+  if (T > 56 && T < 75) {
+    const bp = S.zarDag2;
+    const alfa = S.telo1 * (1 - ez(seg(T, 72, 75)));
+    const dash = bp > 0 ? [lerp(40, 6, bp), lerp(2, 18, bp)] : [lerp(5, 40, S.telo1), lerp(14, 0.01, S.telo1)];
+    for (const i of [-1, 1]) cekirdekCiz(ctx, CX + i * yX1, CY, 86, S.telo1 * (1 - bp), { alfa, dash });
+  }
+  const yY2 = 70 + 35 * S.sito2;
+  const yeniCek = [];
+  for (const i of [-1, 1]) for (const j of [-1, 1]) yeniCek.push([CX + i * HX, CY + j * yY2, 54]);
+  if (T > 89) {
+    for (const [x, y, rr] of yeniCek) {
+      cekirdekCiz(ctx, x, y, rr, S.telo2, { alfa: S.telo2, dash: [lerp(5, 40, S.telo2), lerp(14, 0.01, S.telo2)] });
+      ctx.globalAlpha = S.cekcik2; ctx.fillStyle = '#9580C8'; daire(ctx, x + 14, y + 16, 9); ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+
+  /* kromatit konumları */
+  const sOff = S.rep < 1 ? 6 * S.rep : lerp(6, 5.5, S.k);   // eşlenen kardeş kromatitler interfazda da ayrı görünsün
+  const parca = [], merkez = [];
+  const bend1 = 0.9 * S.ayr1 * (1 - ez(seg(T, 60, 72)));
+  const ayr = o.ayr || '0';
+  // Mayoz I'de gideceği kutup (−1 sol, +1 sağ). Mayoz I ayrılmamasında kırmızı çiftin ikisi de sağa gider.
+  const kyEs = K => (K.h === 0 ? yon[K.cift] : -yon[K.cift]);
+  const kyMI = K => (ayr === '1' && K.cift === 0 ? 1 : kyEs(K));
+  // Mayoz II ayrılmaması: soldaki hücredeki kırmızı kromozomun kardeş kromatitleri ayrılmaz
+  const ndj2 = K => ayr === '2' && K.cift === 0 && kyMI(K) === -1;
+  // Mayoz II ekvator düzlemindeki yerler: her hücredeki kromozomlar eşit aralıkla dizilir
+  const ofs = new Map();
+  for (const side of [-1, 1]) {
+    const l = kr.filter(K => kyMI(K) === side).sort((a, b) => a.cift - b.cift || a.h - b.h);
+    const m = l.length, W = Math.min(37 * (m - 1), 100);
+    l.forEach((K, i) => ofs.set(K, m === 1 ? 0 : -W + 2 * W * i / (m - 1)));
+  }
+  kr.forEach(K => {
+    const P = ciftler[K.cift];
+    const ky = kyEs(K), kyM = kyMI(K), ekstra = kyM !== ky;   // ekstra: ayrılmayıp eşinin kutbuna giden
+    let hx = K.px0, hy = K.py0, th = K.th0;
+    const tx = P.ppx + ky * 12 * Math.cos(P.pth), ty = P.ppy + ky * 12 * Math.sin(P.pth);
+    hx = lerp(hx, tx, S.sinaps); hy = lerp(hy, ty, S.sinaps); th = lerp(th, P.pth, S.sinaps);
+    hx = lerp(hx, ky * 12, S.plaka1); hy = lerp(hy, P.plakaY, S.plaka1); th = lerp(th, 0, S.plaka1);
+    hx = lerp(hx, kyM * (ekstra ? 88 : 120), S.ayr1) + kyM * 32 * S.sito1; hy = lerp(hy, P.plakaY * 0.45, S.ayr1);
+    const hucreX = kyM * HX, of = ofs.get(K);
+    hx = lerp(hx, hucreX + of, S.plaka2); hy = lerp(hy, 0, S.plaka2); th = lerp(th, Math.PI / 2, S.plaka2);
+    const c = Math.cos(th), sn = Math.sin(th);
+    for (const sd of [-1, 1]) {
+      const sdH = ndj2(K) ? 1 : sd;           // Mayoz II'de gideceği kutup (−1 üst, +1 alt)
+      let X = hx + sd * sOff * c, Y = hy + sd * sOff * sn, bend = bend1, dir = kyM;
+      if (S.ayr2 > 0) {
+        X = lerp(X, hucreX + of * lerp(1, 0.32, S.telo2) + (ndj2(K) ? sd * 6 : 0), S.ayr2);
+        Y = lerp(Y, sdH * lerp(72, 105, S.sito2), S.ayr2);
+        bend = 0.9 * S.ayr2 * Math.max(S.k, 0.3); dir = sdH;
+      }
+      // krossing over: eşine bakan kromatitin alt kolunun ucu eşinin rengini alır
+      const uc = (kros && T >= 32 && sd === -ky) ? { f: P.xf, renk: K.diger } : null;
+      parca.push({ x: CX + X, y: CY + Y, th, bend, dir, K, sd: sdH, ky: kyM, uc, alpha: sd < 0 ? 1 : Math.min(1, S.rep * 1.5) });
+    }
+    merkez.push({ x: CX + hx, y: CY + hy, K, ky: kyM, ekstra });
+  });
+
+  /* hücre başına kromozom ve kromatit sayıları (ayrılmamada hücreler farklılaşır) */
+  const bilgi = { krom: null, kromatit: null, homolog: null };
+  if (T >= 56) {
+    const grup = new Map();
+    for (const p of parca) {
+      const key = T >= 97 ? p.ky + ',' + p.sd : String(p.ky);
+      if (!grup.has(key)) grup.set(key, { kromatit: 0, ndj: 0, hom: new Set() });
+      grup.get(key).kromatit++;
+      grup.get(key).hom.add(p.K.cift + '-' + p.K.h);
+      if (ndj2(p.K) && T >= 82 && T < 97) grup.get(key).ndj = 1;
+    }
+    const sira = T >= 97 ? ['-1,-1', '-1,1', '1,-1', '1,1'] : ['-1', '1'];
+    bilgi.kromatit = sira.map(k => (grup.get(k) || { kromatit: 0 }).kromatit);
+    // homolog çift: aynı hücrede bir kromozomun hem anneden hem babadan gelen kopyası varsa
+    bilgi.homolog = sira.map(k => {
+      const g = grup.get(k); if (!g) return 0;
+      let say = 0;
+      for (let c = 0; c < kr.length / 2; c++) if (g.hom.has(c + '-0') && g.hom.has(c + '-1')) say++;
+      return say;
+    });
+    bilgi.krom = sira.map(k => {
+      const g = grup.get(k) || { kromatit: 0, ndj: 0 };
+      if (T < 82) return g.kromatit / 2;             // kromozomlar iki kromatitli
+      if (T < 97) return g.kromatit - (g.ndj ? 1 : 0); // ayrılan kromatitler ayrı kromozomdur
+      return g.kromatit;
+    });
+  }
+  o.bilgi = bilgi;
+
+  /* iğ iplikleri */
+  const a1 = S.igBuyu1 * S.igSon1;
+  if (a1 > 0.01) {
+    igCiz(ctx, CX, CY, 1, 0, kutup1, S.igBuyu1, a1, 1);
+    ctx.globalAlpha = a1 * S.tutun1; ctx.strokeStyle = '#5F6F82'; ctx.lineWidth = 2.2;
+    for (const p of parca) { ctx.beginPath(); ctx.moveTo(CX + p.ky * kutup1, CY); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  const a2 = S.igBuyu2 * S.igSon2;
+  if (T > 70 && a2 > 0.01) {
+    for (const i of [-1, 1]) igCiz(ctx, CX + i * HX, CY, 0, 1, kutup2, S.igBuyu2, a2, 0.6);
+    ctx.globalAlpha = a2 * S.tutun2; ctx.strokeStyle = '#5F6F82'; ctx.lineWidth = 2.2;
+    for (const p of parca) { ctx.beginPath(); ctx.moveTo(CX + p.ky * HX, CY + p.sd * kutup2); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+
+  /* sentrozomlar */
+  const sentPos = [];
+  if (T < 70) {
+    const rad = lerp(128, kutup1, S.sent1);
+    const aA = lerp(-90 - 12 * S.dup, -180, S.sent1) * D2R, aB = lerp(-90 + 12 * S.dup, 0, S.sent1) * D2R;
+    sentPos.push({ x: CX + rad * Math.cos(aA), y: CY + rad * Math.sin(aA) });
+    if (T >= 11) sentPos.push({ x: CX + rad * Math.cos(aB), y: CY + rad * Math.sin(aB) });
+  } else {
+    const rad = lerp(kutup1 - HX, kutup2, S.sent2);
+    for (const i of [-1, 1]) {
+      const yukari = (i < 0 ? lerp(180, 270, S.sent2) : lerp(0, -90, S.sent2)) * D2R;
+      const asagi = (i < 0 ? lerp(180, 90, S.sent2) : lerp(0, 90, S.sent2)) * D2R;
+      sentPos.push({ x: CX + i * HX + rad * Math.cos(yukari), y: CY + rad * Math.sin(yukari) });
+      sentPos.push({ x: CX + i * HX + rad * Math.cos(asagi), y: CY + rad * Math.sin(asagi) });
+    }
+  }
+  for (const p of sentPos) sentrozomCiz(ctx, p);
+
+  /* ekvatoral düzlemler */
+  ctx.strokeStyle = '#B0306A'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+  if (S.plaka1 > 0 && S.ayr1 < 1) {
+    ctx.globalAlpha = S.plaka1 * (1 - S.ayr1) * 0.85;
+    ctx.beginPath(); ctx.moveTo(CX, CY - 185); ctx.lineTo(CX, CY + 185); ctx.stroke();
+  }
+  if (S.plaka2 > 0 && S.ayr2 < 1) {
+    ctx.globalAlpha = S.plaka2 * (1 - S.ayr2) * 0.85;
+    for (const i of [-1, 1]) { ctx.beginPath(); ctx.moveTo(CX + i * HX - 125, CY); ctx.lineTo(CX + i * HX + 125, CY); ctx.stroke(); }
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+  /* kromozomlar */
+  ctx.save();
+  if (T < 24) { daire(ctx, CX, CY, 93); ctx.clip(); }
+  else if (T >= 93) {
+    ctx.beginPath();
+    for (const [x, y, rr] of yeniCek) { ctx.moveTo(x + rr - 2, y); ctx.arc(x, y, rr - 2, 0, Math.PI * 2); }
+    ctx.clip();
+  }
+  for (const p of parca) { if (p.alpha <= 0) continue; ctx.globalAlpha = p.alpha; kromatit(ctx, p, S.k); }
+  ctx.globalAlpha = 1;
+  if (S.rep >= 1 && S.ayr2 < 0.2 && S.k > 0.2) {
+    ctx.globalAlpha = (1 - S.ayr2 / 0.2) * S.k; ctx.fillStyle = '#2B2B2B';
+    for (const m of merkez) { daire(ctx, m.x, m.y, lerp(2, 5.5, S.k)); ctx.fill(); }
+  }
+  ctx.restore();
+
+  /* kiazma parlaması */
+  const kiazma = ciftler.map(P => {
+    const uz = 1 + 0.8 * (1 - S.k), L = CIFTLER[ciftler.indexOf(P)].L, cen = CIFTLER[ciftler.indexOf(P)].cen;
+    const t = L * (1 - cen) * P.xf * uz;
+    return { x: CX + P.ppx - Math.sin(P.pth) * t, y: CY + P.ppy + Math.cos(P.pth) * t };
+  });
+  if (kros && S.xo > 0 && S.xo < 1) {
+    ctx.strokeStyle = '#F2B800'; ctx.lineWidth = 4; ctx.globalAlpha = Math.sin(Math.PI * S.xo);
+    for (const q of kiazma) { daire(ctx, q.x, q.y, 15); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+
+  /* boğumlanma halkası */
+  let yy = 0, xx = 0;
+  if (S.sito1 > 0 && S.sito1 < 1 && d1 < r) {
+    yy = Math.sqrt(r * r - d1 * d1);
+    ctx.fillStyle = 'rgba(176,48,106,.8)';
+    for (const s of [-1, 1]) { daire(ctx, CX, CY + s * yy, 7); ctx.fill(); }
+  }
+  if (S.sito2 > 0 && S.sito2 < 1 && d2 < r) {
+    xx = Math.sqrt(r * r - d2 * d2);
+    ctx.fillStyle = 'rgba(176,48,106,.8)';
+    for (const i of [-1, 1]) for (const s of [-1, 1]) { daire(ctx, CX + i * HX + s * xx, CY, 7); ctx.fill(); }
+  }
+
+  /* başlık */
+  if (o.baslik) {
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 30px ' + FONT; ctx.fillStyle = '#7A1A43';
+    ctx.fillText(ev.ad, 24, 46);
+    ctx.font = '600 17px ' + FONT; ctx.fillStyle = '#55605A';
+    ctx.fillText(GRUP_AD[ev.grup], 24, 72);
+    const rozetler = [];
+    if (!kros) rozetler.push('Krossing over kapalı');
+    if (ayr !== '0') rozetler.push('Ayrılmama: ' + (ayr === '1' ? 'Mayoz I\'de' : 'Mayoz II\'de'));
+    ctx.font = '700 18px ' + FONT;
+    rozetler.forEach((t, i) => {
+      const w = ctx.measureText(t).width + 24, y = 20 + i * 44;
+      ctx.fillStyle = '#FFF1C9'; ctx.strokeStyle = '#B07A00'; ctx.lineWidth = 2;
+      yuvarlakDikdortgen(ctx, LW - w - 20, y, w, 36, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#6B4A00'; ctx.fillText(t, LW - w - 8, y + 24);
+    });
+  }
+
+  /* hücrelerdeki kromozom sayısı rozetleri */
+  const n = kr.length / 2;
+  const sayiYazi = v => (v === n ? 'n' : (v > n ? 'n+' + (v - n) : 'n−' + (n - v))) + ' = ' + v;
+  const rozetCiz = (x, y, v) => {
+    ctx.font = '700 18px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const t = sayiYazi(v), w = ctx.measureText(t).width + 22, iyi = v === n;
+    ctx.fillStyle = iyi ? '#E6F4E6' : '#FBE9E7'; ctx.strokeStyle = iyi ? '#2E7D3A' : '#C0392B'; ctx.lineWidth = 2;
+    yuvarlakDikdortgen(ctx, x - w / 2, y - 15, w, 30, 15); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = iyi ? '#1B5326' : '#8A2A1A'; ctx.fillText(t, x, y + 1);
+  };
+  if (T >= 64 && T < 82 && bilgi.krom) {
+    const a = seg(T, 64, 66);
+    ctx.globalAlpha = a;
+    [-1, 1].forEach((i, k) => rozetCiz(CX + i * HX, CY - 162, bilgi.krom[k]));
+    ctx.globalAlpha = 1;
+  }
+  if (T >= 96 && bilgi.krom) {
+    ctx.globalAlpha = seg(T, 96, 97.5);
+    const yer = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+    yer.forEach(([i, j], k) => rozetCiz(CX + i * HX, j < 0 ? CY - 105 - 116 : CY + 105 + 116, bilgi.krom[k]));
+    ctx.globalAlpha = 1;
+  }
+
+  /* etiketler */
+  if (o.etiket) {
+    const e = [], id = ev.id;
+    const m0 = merkez[0];
+    const sagHom = merkez.find(m => m.K.cift === 0 && m.ky === 1), solHom = merkez.find(m => m.K.cift === (ciftler.length - 1) && m.ky === -1);
+    if (id === 'g1' || id === 's' || id === 'g2') {
+      e.push(['Çekirdek zarı', CX + 82, CY - 48, 870, 110]);
+      e.push(['Çekirdekçik', anaCekcik.x, anaCekcik.y, 870, 300]);
+      e.push([id === 's' ? 'Kromatin (DNA eşleniyor)' : (id === 'g2' ? 'Eşlenmiş kromatin (2 kromatit)' : 'Kromatin'), m0.x, m0.y, 150, 300]);
+      e.push([sentPos.length > 1 && id !== 'g1' ? 'Sentrozomlar' : 'Sentrozom', sentPos[0].x, sentPos[0].y, 140, 110]);
+      e.push(['Hücre zarı', CX - 141, CY + 141, 140, 480]);
+    } else if (id === 'pro1') {
+      if (T < 29) e.push(['Kromozom', m0.x, m0.y, 140, 300]);
+      else e.push(['Tetrat (eşleşmiş homologlar)', CX + ciftler[0].ppx, CY + ciftler[0].ppy, 150, 300]);
+      if (kros && T >= 30) e.push(['Kiazma (krossing over)', kiazma[0].x, kiazma[0].y, 850, 470]);
+      if (T >= 32) e.push(['Çekirdek zarı dağılıyor', CX + 82, CY - 48, 850, 110]);
+      e.push(['Sentrozom', sentPos[0].x, sentPos[0].y, 140, 140]);
+    } else if (id === 'meta1') {
+      e.push(['Ekvatoral düzlem', CX, CY - 178, 860, 125]);
+      e.push(['Homolog çift (tetrat)', CX + 14, CY + ciftler[0].plakaY, 860, 200]);
+      e.push(['İğ iplikleri', CX - kutup1 * 0.55, CY + 45, 140, 450]);
+    } else if (id === 'ana1') {
+      const ek = merkez.find(m => m.ekstra);
+      if (ek) e.push(['Homologlar ayrılmadı!', ek.x, ek.y, 820, 470]);
+      e.push(['Homolog kromozomlar ayrılıyor', sagHom.x, sagHom.y, 820, 80]);
+      e.push(['Kardeş kromatitler birlikte', solHom.x, solHom.y, 160, 480]);
+    } else if (id === 'telo1') {
+      if (S.sito1 > 0.05) e.push(['Boğumlanma', CX, d1 < r ? CY - yy : CY - 30, 860, 125]);
+      e.push(['Yeni çekirdek', CX - yX1 - 61, CY - 61, 140, 110]);
+    } else if (id === 'ink') {
+      e.push(['DNA eşlenmez', CX - HX, CY + 86, 150, 490]);
+    } else if (id === 'pro2') {
+      e.push(['Yeni iğ iplikleri', CX + HX + 30, CY - kutup2 * 0.5, 870, 125]);
+      e.push(['Çekirdek zarı dağılıyor', CX - yX1 - 61, CY - 61, 150, 110]);
+    } else if (id === 'meta2') {
+      e.push(['Ekvatoral düzlem', CX + HX + 118, CY, 890, 470]);
+      e.push(['Kromozom (iki kromatitli)', solHom.x - 20, solHom.y, 150, 110]);
+    } else if (id === 'ana2') {
+      const p = parca.find(q => q.ky === 1 && q.sd === -1);
+      e.push(['Kardeş kromatitler ayrılıyor', p.x, p.y, 850, 140]);
+      const nd = parca.find(q => ndj2(q.K));
+      if (nd) e.push(['Kardeş kromatitler ayrılmadı!', nd.x, nd.y, 160, 480]);
+    } else if (id === 'telo2') {
+      if (S.sito2 > 0.05) e.push(['Boğumlanma', CX + HX + (d2 < r ? xx : 40), CY, 900, 470]);
+      e.push(['Yeni çekirdek', CX - HX - 38, CY - yY2 - 38, 130, 140]);
+    }
+    etiketCiz(ctx, e);
+  }
+}
+
+function boyutla(cv, oran) {
+  const w = cv.clientWidth; if (!w) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(w * oran * dpr);
+}
+
+/* ---------- grafik ---------- */
+function grafikCiz(cv, T, n2, tur, normalNotu) {
+  if (!cv.width) return;
+  const ctx = cv.getContext('2d'), GW = 360, GH = 200, sc = cv.width / GW;
+  ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, GW, GH);
+  const x0 = 40, x1 = 350, y0 = 166, y1 = 22;
+  const X = t => x0 + (x1 - x0) * t / 100;
+  const maks = tur === 'dna' ? 4 : n2;
+  const Y = v => y0 - (y0 - y1) * v / (maks * 1.15);
+  ctx.font = '600 9.5px ' + FONT; ctx.textBaseline = 'middle';
+  ctx.strokeStyle = '#E3E6E1'; ctx.lineWidth = 1;
+  const kisa = { g1: 'G1', s: 'S', g2: 'G2', pro1: 'P', meta1: 'M', ana1: 'A', telo1: 'T', ink: '', pro2: 'P', meta2: 'M', ana2: 'A', telo2: 'T', son: '' };
+  for (const e of EVRELER) {
+    if (e.a > 0) { ctx.beginPath(); ctx.moveTo(X(e.a), y1); ctx.lineTo(X(e.a), y0); ctx.stroke(); }
+    ctx.fillStyle = '#55605A'; ctx.textAlign = 'center';
+    ctx.fillText(kisa[e.id], X((e.a + Math.min(e.b, 100)) / 2), y0 + 11);
+  }
+  ctx.fillStyle = '#7A1A43'; ctx.font = '700 10px ' + FONT;
+  ctx.fillText('Mayoz I', X(44), y0 + 25); ctx.fillText('Mayoz II', X(83.5), y0 + 25);
+  ctx.font = '600 11px ' + FONT;
+  ctx.strokeStyle = '#9AA39E'; ctx.beginPath(); ctx.moveTo(x0, y1 - 6); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+  const ticks = tur === 'dna' ? [[1, '1'], [2, '2'], [4, '4']] : [[n2 / 2, 'n=' + n2 / 2], [n2, '2n=' + n2]];
+  ctx.textAlign = 'right';
+  for (const [v, t] of ticks) {
+    ctx.strokeStyle = '#EEF0EC'; ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke();
+    ctx.fillStyle = '#3A4540'; ctx.fillText(t, x0 - 4, Y(v));
+  }
+  ctx.textAlign = 'left'; ctx.fillStyle = '#3A4540';
+  ctx.fillText((tur === 'dna' ? 'DNA miktarı (hücre başına)' : 'Kromozom sayısı (hücre başına)') + (normalNotu ? ' · normal mayoz' : ''), x0 + 6, 10);
+  const f = t => (tur === 'dna' ? dnaAt(t) : kromAt(t, n2));
+  ctx.strokeStyle = tur === 'dna' ? '#1E6B4E' : '#B0306A'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (let t = 0; t <= 100; t += 0.25) { const v = f(t); t === 0 ? ctx.moveTo(X(t), Y(v)) : ctx.lineTo(X(t), Y(v)); }
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(176,48,106,.5)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(X(T), y1 - 6); ctx.lineTo(X(T), y0); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = tur === 'dna' ? '#1E6B4E' : '#B0306A';
+  daire(ctx, X(T), Y(f(T)), 5); ctx.fill();
+}
+
+/* ---------- durum ve arayüz ---------- */
+const st = { T: 0, oynuyor: false, hiz: 2.5, n2: 4, etiket: true, dur: false, kros: true, ayr: '0', grafik: 'dna', yon: [1, -1, 1] };
+const tuval = $('#tuval'), grafik = $('#grafik');
+let kirli = true, sonZaman = null, sonAnahtar = '';
+
+const serit = $('#serit');
+EVRELER.forEach(e => {
+  const b = document.createElement('button');
+  b.textContent = e.kisa; b.dataset.id = e.id; b.title = e.ad;
+  if (e.grup === 'i') b.className = 'inter';
+  if (e.grup === '2') b.className = 'm2';
+  b.addEventListener('click', () => { durdur(); st.T = e.temsil; kirli = true; });
+  serit.appendChild(b);
+});
+
+function oynat() { if (st.T >= 100) st.T = 0; st.oynuyor = true; sonZaman = null; $('#oynat').textContent = '❚❚ Duraklat'; }
+function durdur() { st.oynuyor = false; $('#oynat').textContent = '▶ Oynat'; }
+$('#oynat').addEventListener('click', () => (st.oynuyor ? durdur() : oynat()));
+$('#basa').addEventListener('click', () => { durdur(); st.T = 0; kirli = true; });
+$('#onceki').addEventListener('click', () => {
+  durdur();
+  const onceki = EVRELER.map(e => e.temsil).filter(t => t < st.T - 0.01);
+  st.T = onceki.length ? onceki[onceki.length - 1] : 0; kirli = true;
+});
+$('#sonraki').addEventListener('click', () => {
+  durdur();
+  const t = EVRELER.map(e => e.temsil).find(t => t > st.T + 0.01);
+  st.T = t == null ? 100 : t; kirli = true;
+});
+$('#kaydirici').addEventListener('input', ev => { durdur(); st.T = ev.target.value / 10; kirli = true; });
+
+document.querySelectorAll('.seg[data-ayar]').forEach(g => {
+  g.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const ad = g.dataset.ayar, v = b.dataset.v;
+    st[ad] = (ad === 'n2' || ad === 'hiz') ? Number(v) : v;
+    kirli = true;
+  });
+});
+function anahtar(id, ad) {
+  const b = $(id);
+  b.addEventListener('click', () => { st[ad] = !st[ad]; b.setAttribute('aria-pressed', String(st[ad])); kirli = true; });
+}
+anahtar('#etiket', 'etiket'); anahtar('#dur', 'dur');
+
+function krossingAyarla(v) {
+  st.kros = v; const b = $('#krossing');
+  b.textContent = 'Krossing over: ' + (v ? 'açık' : 'kapalı');
+  b.classList.toggle('dolu', v);
+  kirli = true;
+}
+$('#krossing').addEventListener('click', () => {
+  krossingAyarla(!st.kros);
+  if (st.T > 26) st.T = 26;
+  oynat();
+});
+$('#dagit').addEventListener('click', () => {
+  const eski = st.yon.join();
+  do { st.yon = st.yon.map(() => (Math.random() < 0.5 ? 1 : -1)); } while (st.yon.slice(0, st.n2 / 2).join() === eski.split(',').slice(0, st.n2 / 2).join());
+  durdur(); st.T = 46; kirli = true;
+});
+
+function ayrAyarla(v) {
+  st.ayr = v;
+  document.querySelectorAll('#ayr button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  kirli = true;
+}
+$('#ayr').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  ayrAyarla(b.dataset.v);
+  if (b.dataset.v === '1' && st.T > 44) st.T = 44;
+  if (b.dataset.v === '2' && st.T > 79) st.T = 79;
+  oynat();
+});
+
+function sayi(v, n2) { return v + (v === n2 ? ' (2n)' : ' (n)'); }
+let sonBilgi = { krom: null, kromatit: null };
+function panelGuncelle() {
+  const e = evreBul(st.T), T = st.T, n2 = st.n2, n = n2 / 2;
+  const anahtarStr = e.id + st.kros + st.ayr;
+  if (anahtarStr !== sonAnahtar) {
+    sonAnahtar = anahtarStr;
+    $('#p-ust').textContent = GRUP_AD[e.grup];
+    $('#p-ad').textContent = e.ad;
+    $('#p-metin').innerHTML = aciklama(e.id, st.kros, st.ayr);
+    serit.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === e.id));
+    tuval.setAttribute('aria-label', 'Mayoz canlandırması: ' + e.ad);
+  }
+  const h = hucreAt(T), cok = h > 1;
+  $('#c-hucre').textContent = h;
+  $('#c-krom-et').textContent = cok ? 'Kromozom (hücre başına)' : 'Kromozom sayısı';
+  $('#c-kromatit-et').textContent = cok ? 'Kromatit (hücre başına)' : 'Kromatit sayısı';
+  $('#c-dna-et').textContent = cok ? 'DNA (hücre başına, bağıl)' : 'DNA miktarı (bağıl)';
+  const iki = (T >= 56 && T < 66) || (T >= 89 && T < 97);   // hücrede iki çekirdek oluşuyor
+  $('#c-krom').innerHTML = iki ? n2 + ' <small>(' + n + ' + ' + n + ')</small>' : sayi(kromAt(T, n2), n2);
+  $('#c-krom-k').classList.toggle('vurgu', (T >= 66 && T < 70) || (T >= 97));
+  $('#c-kromatit').innerHTML = (T >= 8 && T < 16) ? 'eşleniyor…' : kromatitAt(T, n2);
+  $('#c-dna').innerHTML = (T >= 8 && T < 16) ? '2 → 4 <small>eşleniyor</small>' : dnaAt(T);
+  $('#c-dna-k').classList.toggle('vurgu', T >= 8 && T < 16);
+  // Ayrılmamada hücreler farklılaşır: her hücrenin değeri ayrı yazılır
+  const b = sonBilgi, farkli = b.krom && new Set(b.krom).size > 1;
+  if (farkli) {
+    const liste = a => a.join(' · ');
+    if (T < 66) $('#c-krom').innerHTML = n2 + ' <small>(' + b.krom.join(' + ') + ')</small>';
+    else $('#c-krom').innerHTML = liste(b.krom) + ' <small>hücreler farklı</small>';
+    if (T >= 66) $('#c-kromatit').innerHTML = liste(b.kromatit);
+    if (T >= 66) $('#c-dna').innerHTML = '<small>hücreler farklı</small>';
+    $('#c-krom-k').classList.add('vurgu');
+  }
+  // homolog çift ve tetrat (hücre başına)
+  $('#c-hom-et').textContent = cok ? 'Homolog çift (hücre başına)' : 'Homolog çift';
+  if (T < 66 || !b.homolog) $('#c-hom').innerHTML = n + ' çift <small>(' + n2 + ' kromozom)</small>';
+  else $('#c-hom').innerHTML = new Set(b.homolog).size > 1 ? b.homolog.join(' · ') + ' çift <small>hücreler farklı</small>' : b.homolog[0] + ' çift';
+  const tetrat = (T >= 29 && T < 48) ? n : 0;
+  $('#c-tet').innerHTML = tetrat ? tetrat + ' tetrat <small>(' + (tetrat * 4) + ' kromatit)</small>' : '0';
+  $('#c-hom-k').classList.toggle('vurgu', T >= 66 && T < 70);
+  $('#c-tet-k').classList.toggle('vurgu', tetrat > 0);
+  $('#kaydirici').value = Math.round(T * 10);
+}
+
+function tumunuCiz() {
+  const o = { etiket: st.etiket, baslik: true, krom: kromozomKur(st.n2), yon: st.yon, kros: st.kros, ayr: st.ayr };
+  ciz(tuval, st.T, o);
+  sonBilgi = o.bilgi || { krom: null, kromatit: null };
+  grafikCiz(grafik, st.T, st.n2, st.grafik, st.ayr !== '0');
+  panelGuncelle();
+}
+
+function dongu(zaman) {
+  if (st.oynuyor) {
+    const dt = sonZaman == null ? 0 : Math.min(0.05, (zaman - sonZaman) / 1000);
+    const eski = st.T; let yeni = eski + dt * st.hiz;
+    if (st.dur) {
+      const t = EVRELER.map(e => e.temsil).find(t => t > eski && t <= yeni && t < 100);
+      if (t != null) { yeni = t; durdur(); }
+    }
+    if (yeni >= 100) { yeni = 100; durdur(); }
+    st.T = yeni; kirli = true;
+  }
+  sonZaman = zaman;
+  if (kirli && $('#b-deney').classList.contains('on')) { tumunuCiz(); kirli = false; }
+  requestAnimationFrame(dongu);
+}
+
+document.addEventListener('keydown', ev => {
+  if (!$('#b-deney').classList.contains('on')) return;
+  if (ev.target.closest('input,button') && ev.key === ' ') return;
+  if (ev.key === ' ') { ev.preventDefault(); st.oynuyor ? durdur() : oynat(); }
+});
+
+/* ---------- bölümler ---------- */
+function adimaGit(ad) {
+  document.querySelectorAll('.adimlar button').forEach(b => b.classList.toggle('on', b.dataset.adim === ad));
+  document.querySelectorAll('.bolum').forEach(s => s.classList.toggle('on', s.id === 'b-' + ad));
+  if (ad !== 'deney') durdur();
+  if (ad === 'deney') { boyutla(tuval, 0.56); boyutla(grafik, 200 / 360); kirli = true; }
+  if (ad === 'oyun') { boyutla($('#oyun-tuval'), 0.56); if (!oyun.ornek) oyunTur(); else oyunCiz(); }
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(b => b.addEventListener('click', () => adimaGit(b.dataset.adim)));
+document.querySelectorAll('[data-git]').forEach(b => b.addEventListener('click', () => adimaGit(b.dataset.git)));
+window.addEventListener('resize', () => {
+  if ($('#b-deney').classList.contains('on')) { boyutla(tuval, 0.56); boyutla(grafik, 200 / 360); kirli = true; }
+  if ($('#b-oyun').classList.contains('on')) { boyutla($('#oyun-tuval'), 0.56); oyunCiz(); }
+});
+
+/* ---------- tahmin ---------- */
+const TAHMIN = [
+  { s: '2n = 4 kromozomlu bir hücre mayozla bölünüyor. Sonuçta kaç hücre oluşur, her birinde kaç kromozom vardır?',
+    c: ['2 hücre, 4\'er kromozom (2n)', '4 hücre, 2\'şer kromozom (n)', '4 hücre, 4\'er kromozom (2n)'], d: 1,
+    a: 'Hücre iki kez bölünür ama DNA yalnızca bir kez eşlenir: n = 2 kromozomlu dört hücre oluşur.', T: 100, kros: true },
+  { s: 'Mayoz I\'in anafazında birbirinden ayrılarak zıt kutuplara giden yapılar nelerdir?',
+    c: ['Kardeş kromatitler', 'Homolog kromozomlar', 'Sentrozomun sentriolleri'], d: 1,
+    a: 'Anafaz I\'de homolog kromozomlar ayrılır; kardeş kromatitler birlikte kalır. Kardeş kromatitler ancak Anafaz II\'de ayrılır.', T: 52, kros: true },
+  { s: 'Aynı hücreden mayozla oluşan dört hücrenin kalıtsal yapısı için ne söylenebilir?',
+    c: ['Dördü de birbirinin aynısıdır', 'Birbirinden farklıdır; krossing over ve bağımsız dağılım çeşitlilik sağlar', 'Ana hücrenin aynısıdır'], d: 1,
+    a: 'Krossing over kromatitler arasında parça değişimi yapar, bağımsız dağılım homologları rastgele dağıtır. Krossing over\'ı kapatıp dene: aynı Mayoz II hücresinden gelen ikişer hücre özdeş olur.', T: 100, kros: true }
+];
+const tahmin = TAHMIN.map(() => null);
+const tahminKap = $('#tahminler');
+TAHMIN.forEach((q, i) => {
+  const d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  const sk = d.querySelector('.secenekler');
+  q.c.forEach((c, j) => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', () => {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach((x, k) => x.classList.toggle('sec', k === j));
+      $('#tahmin-kaydet').disabled = tahmin.includes(null);
+    });
+    sk.appendChild(b);
+  });
+  tahminKap.appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', () => adimaGit('deney'));
+
+function sonucYaz() {
+  const kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach((q, i) => {
+    const d = document.createElement('div'); d.className = 'kars';
+    const t = tahmin[i];
+    let durumHtml;
+    if (t == null) durumHtml = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) durumHtml = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else durumHtml = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + durumHtml +
+      '<p style="margin:6px 0">Gözlem: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    const b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Simülasyonda göster';
+    b.addEventListener('click', () => { krossingAyarla(q.kros); ayrAyarla('0'); st.T = q.T; adimaGit('deney'); });
+    d.appendChild(b);
+    kap.appendChild(d);
+  });
+}
+
+/* ---------- evreyi tanı ---------- */
+const OYUN_EVRE = [
+  { id: 'pro1', ad: 'Profaz I', a: 33, b: 37.5, ipucu: 'Homolog kromozomlar eşleşmiş (tetrat), çekirdek zarı dağılıyor.' },
+  { id: 'meta1', ad: 'Metafaz I', a: 44.5, b: 47.5, ipucu: 'Homolog çiftler ekvatoral düzlemde yan yana, çiftler hâlinde dizilmiş.' },
+  { id: 'ana1', ad: 'Anafaz I', a: 51, b: 55, ipucu: 'Tek hücre; kutuplara giden kromozomlar hâlâ iki kromatitli. Ayrılan homologlar.' },
+  { id: 'meta2', ad: 'Metafaz II', a: 79.5, b: 81.8, ipucu: 'İki hücre var; her birinde kromozomlar tek sıra hâlinde ekvatorda.' },
+  { id: 'ana2', ad: 'Anafaz II', a: 85, b: 88.5, ipucu: 'İki hücrenin her birinde kardeş kromatitler zıt kutuplara çekiliyor.' },
+  { id: 'telo2', ad: 'Telofaz II', a: 92, b: 96, ipucu: 'Yeni çekirdekler oluşuyor, iki hücre de boğumlanarak dörde ayrılıyor.' }
+];
+const TUR_SAY = OYUN_EVRE.length;
+const oyun = { tur: 0, puan: 0, sira: [], ornek: null, cevaplandi: false };
+function karistir(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function oyunCiz() {
+  const o = oyun.ornek; if (!o) return;
+  ciz($('#oyun-tuval'), o.T, { etiket: false, baslik: false, krom: kromozomKur(o.n2), yon: o.yon, kros: true });
+}
+function oyunTur() {
+  if (oyun.tur === 0 || oyun.tur >= TUR_SAY) { oyun.tur = 0; oyun.puan = 0; oyun.sira = karistir(OYUN_EVRE.map((_, i) => i)); }
+  const ev = OYUN_EVRE[oyun.sira[oyun.tur]];
+  oyun.ornek = { ev, T: lerp(ev.a, ev.b, Math.random()), n2: Math.random() < 0.5 ? 4 : 6, yon: [0, 0, 0].map(() => (Math.random() < 0.5 ? 1 : -1)) };
+  oyun.cevaplandi = false;
+  $('#oyun-tur').textContent = 'Hücre ' + (oyun.tur + 1) + ' / ' + TUR_SAY;
+  $('#oyun-puan').textContent = 'Puan: ' + oyun.puan;
+  $('#oyun-geri').innerHTML = ''; $('#oyun-sonraki').hidden = true;
+  const sk = $('#oyun-sec'); sk.innerHTML = '';
+  OYUN_EVRE.forEach(e => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = e.ad;
+    b.addEventListener('click', () => oyunCevap(e, b));
+    sk.appendChild(b);
+  });
+  boyutla($('#oyun-tuval'), 0.56); oyunCiz();
+}
+function oyunCevap(e, b) {
+  if (oyun.cevaplandi) return; oyun.cevaplandi = true;
+  const dogru = oyun.ornek.ev;
+  $('#oyun-sec').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.textContent === dogru.ad) x.classList.add('dogru'); });
+  if (e.id === dogru.id) { oyun.puan++; $('#oyun-geri').innerHTML = '<div class="geri iyi"><b>Doğru!</b> ' + dogru.ipucu + '</div>'; }
+  else { b.classList.add('yanlis'); $('#oyun-geri').innerHTML = '<div class="geri kotu">Bu hücre <b>' + dogru.ad + '</b> evresinde. ' + dogru.ipucu + '</div>'; }
+  oyun.tur++;
+  $('#oyun-puan').textContent = 'Puan: ' + oyun.puan + ' / ' + oyun.tur;
+  const btn = $('#oyun-sonraki'); btn.hidden = false;
+  btn.textContent = oyun.tur >= TUR_SAY ? 'Yeniden oyna (puan: ' + oyun.puan + '/' + TUR_SAY + ')' : 'Sonraki hücre';
+}
+$('#oyun-sonraki').addEventListener('click', () => { if (oyun.tur >= TUR_SAY) oyun.tur = 0; oyunTur(); });
+
+/* ---------- kromozomun yapısı (etiketli şema) ---------- */
+const TERIMLER = [
+  ['', 'Tümü', 'Şekil, DNA\'sı eşlenmiş (S evresinden sonraki) bir <b>homolog kromozom çiftini</b> gösterir. Bir terime dokun: şekilde ilgili kısım vurgulanır.'],
+  ['homolog', 'Homolog kromozomlar', '<b>Homolog kromozomlar (homolog çift):</b> Aynı genleri aynı sırada taşıyan, biri anneden biri babadan gelen kromozom çiftidir. Hücrede bulunmaları yeterlidir; yan yana durmaları gerekmez (bir çift ayakkabı dolapta ayrı raflarda dursa da yine bir çifttir). Mitozda bu çiftler hücrede bulunur ama yan yana gelmez. Mayoz I\'de yan yana gelip tetrat oluştururlar, sonra birbirlerinden ayrılırlar. Bu yüzden Mayoz II\'deki hücrelerde homolog çift kalmaz. <i>Not: Erkekteki X ve Y kromozomları farklı genler taşır; yalnızca uçlarındaki küçük bölgeler eşleşir. Yine de bir çift olarak sayılır.</i>'],
+  ['tetrat', 'Tetrat', '<b>Tetrat:</b> Homolog çiftin iki kromozomunun yan yana gelip eşleşmiş hâlidir. Her kromozom iki kromatitli olduğu için toplam <b>4 kromatit</b> bulunur. Yalnızca <b>Profaz I ve Metafaz I</b>\'de görülür; mitozda tetrat oluşmaz. Şekildeki iki kromozom yan yana gelseydi bir tetrat oluşurdu (krossing over animasyonunun 2. adımında görebilirsin).'],
+  ['kardes', 'Kardeş kromatitler', '<b>Kardeş kromatitler:</b> Bir kromozomun, S evresindeki DNA eşlenmesiyle oluşan iki özdeş kopyası. Sentromerden birbirine bağlıdır ve krossing over olmadıkça aynı alelleri taşır. Mayoz II\'de (ve mitozda) birbirinden ayrılırlar.'],
+  ['kardesolmayan', 'Kardeş olmayan kromatitler', '<b>Kardeş olmayan kromatitler:</b> Homolog kromozomlardan birine ait bir kromatit ile diğerine ait bir kromatit. <b>Krossing over</b> bunlar arasında olur.'],
+  ['sentromer', 'Sentromer', '<b>Sentromer:</b> Kardeş kromatitleri bir arada tutan, kromozomun boğumlu bölgesi. Bölünme sırasında iğ iplikleri buraya tutunur.'],
+  ['lokus', 'Gen lokusu', '<b>Gen lokusu:</b> Bir genin kromozom üzerindeki belirli yeri (bölgesi). Homolog kromozomlarda aynı özelliği belirleyen genler <b>aynı lokusta</b> bulunur; bu genlerin farklı biçimlerine (A ve a gibi) alel denir. Şekildeki kesikli çizgi, A ve a alellerinin bulunduğu lokusu gösterir.'],
+  ['alel', 'Alel', '<b>Alel:</b> Aynı özelliği (karakteri) belirleyen genin farklı biçimleridir (ör. A ve a, B ve b). Alel genler, homolog kromozomlarda <b>aynı bölgede, yani aynı lokusta</b> bulunur: şekilde A anneden gelen kromozomda, a babadan gelen kromozomda aynı hizadadır. Kardeş kromatitlerde, krossing over olmadıkça aynı alel bulunur.']
+];
+(function yapiCiz() {
+  const svg = $('#yapi-svg'), NS = 'http://www.w3.org/2000/svg';
+  const el = (ad, at, sinif) => { const e = document.createElementNS(NS, ad); for (const k in at) e.setAttribute(k, at[k]); if (sinif) e.setAttribute('class', 'p ' + sinif); svg.appendChild(e); return e; };
+  const yazi = (x, y, t, at, sinif) => { const e = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, 'font-family': FONT }, at), sinif); e.textContent = t; return e; };
+  const KIR = '#B83227', MAV = '#1F5FAD', UST = 80, CEN = 170, ALT = 430, W = 28;
+  const kromatit = (x, renk, sinif) => {
+    el('rect', { x: x - W / 2, y: UST, width: W, height: CEN - 5 - UST, rx: W / 2, fill: renk }, sinif);
+    el('rect', { x: x - W / 2, y: CEN + 5, width: W, height: ALT - CEN - 5, rx: W / 2, fill: renk }, sinif);
+  };
+  const R1 = 330, R2 = 372, B1 = 628, B2 = 670;
+  kromatit(R1, KIR, 't-homolog t-kardes'); kromatit(R2, KIR, 't-homolog t-kardes t-kardesolmayan');
+  kromatit(B1, MAV, 't-homolog t-kardes t-kardesolmayan'); kromatit(B2, MAV, 't-homolog t-kardes');
+  el('rect', { x: R1 - 10, y: CEN - 8, width: R2 - R1 + 20, height: 16, rx: 8, fill: '#2B2B2B' }, 't-sentromer');
+  el('rect', { x: B1 - 10, y: CEN - 8, width: B2 - B1 + 20, height: 16, rx: 8, fill: '#2B2B2B' }, 't-sentromer');
+  // gen lokusu çizgisi ve aleller
+  el('line', { x1: 290, y1: 240, x2: 712, y2: 240, stroke: '#7A1A43', 'stroke-width': 2.5, 'stroke-dasharray': '7 6' }, 't-lokus');
+  const alel = (x, y, t, renk, sinif) => {
+    el('circle', { cx: x, cy: y, r: 13, fill: '#fff', stroke: renk, 'stroke-width': 2.5 }, sinif);
+    yazi(x, y + 6, t, { 'font-size': 16, fill: '#16211C' }, sinif);
+  };
+  [[R1, 'A', KIR], [R2, 'A', KIR], [B1, 'a', MAV], [B2, 'a', MAV]].forEach(([x, t, r]) => alel(x, 240, t, r, 't-alel t-lokus'));
+  [[R1, 'B', KIR], [R2, 'B', KIR], [B1, 'b', MAV], [B2, 'b', MAV]].forEach(([x, t, r]) => alel(x, 370, t, r, 't-alel'));
+  // başlıklar ve köşeli ayraçlar
+  yazi((R1 + R2) / 2, 42, 'Anneden gelen kromozom', { fill: KIR }, 't-homolog');
+  yazi((B1 + B2) / 2, 42, 'Babadan gelen kromozom', { fill: MAV }, 't-homolog');
+  const ayrac = (x1, x2, y, renk, sinif) => el('path', { d: `M${x1} ${y - 8} Q${x1} ${y} ${x1 + 10} ${y} L${(x1 + x2) / 2 - 8} ${y} Q${(x1 + x2) / 2} ${y} ${(x1 + x2) / 2} ${y + 8} Q${(x1 + x2) / 2} ${y} ${(x1 + x2) / 2 + 8} ${y} L${x2 - 10} ${y} Q${x2} ${y} ${x2} ${y - 8}`, fill: 'none', stroke: renk, 'stroke-width': 2.5 }, sinif);
+  ayrac(R1 - 16, R2 + 16, 446, '#55605A', 't-kardes'); yazi((R1 + R2) / 2, 478, 'Kardeş kromatitler', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
+  ayrac(B1 - 16, B2 + 16, 446, '#55605A', 't-kardes'); yazi((B1 + B2) / 2, 478, 'Kardeş kromatitler', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
+  ayrac(R1 - 16, B2 + 16, 496, '#7A1A43', 't-homolog'); yazi(500, 528, 'Homolog kromozomlar (homolog çift)', { fill: '#7A1A43' }, 't-homolog');
+  // kardeş olmayan kromatitler: çift yönlü ok
+  el('line', { x1: R2 + 20, y1: 305, x2: B1 - 20, y2: 305, stroke: '#B07A00', 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }, 't-kardesolmayan');
+  el('path', { d: `M${R2 + 20} 305 l12 -7 v14 Z M${B1 - 20} 305 l-12 -7 v14 Z`, fill: '#B07A00' }, 't-kardesolmayan');
+  yazi(500, 292, 'Kardeş olmayan kromatitler', { 'font-size': 15, fill: '#8A5A00' }, 't-kardesolmayan');
+  // yan etiketler
+  const etiket = (bx, by, t, ax, ay, sinif) => {
+    el('line', { x1: bx < 500 ? bx + 70 : bx - 70, y1: by, x2: ax, y2: ay, stroke: 'rgba(40,40,40,.6)', 'stroke-width': 1.6 }, sinif);
+    el('circle', { cx: ax, cy: ay, r: 3.5, fill: '#222' }, sinif);
+    el('rect', { x: bx - 70, y: by - 16, width: 140, height: 32, rx: 8, fill: '#fff', stroke: '#9AA39E' }, sinif);
+    yazi(bx, by + 6, t, { 'font-size': 15, fill: '#16211C' }, sinif);
+  };
+  etiket(150, 150, 'Sentromer', R1 - 10, CEN, 't-sentromer');
+  etiket(850, 150, 'Sentromer', B2 + 10, CEN, 't-sentromer');
+  etiket(150, 240, 'Alel A', R1 - 14, 240, 't-alel');
+  etiket(850, 215, 'Gen lokusu', 712, 240, 't-lokus');
+  etiket(850, 270, 'Alel a', B2 + 14, 240, 't-alel');
+  etiket(150, 370, 'Alel B', R1 - 14, 370, 't-alel');
+  etiket(850, 370, 'Alel b', B2 + 14, 370, 't-alel');
+})();
+const terimKap = $('#terimler');
+function terimSec(kod) {
+  const svg = $('#yapi-svg');
+  if (kod) svg.dataset.secili = kod; else delete svg.dataset.secili;
+  terimKap.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === kod)));
+  $('#yapi-metin').innerHTML = TERIMLER.find(t => t[0] === kod)[2];
+}
+TERIMLER.forEach(([kod, ad]) => {
+  const b = document.createElement('button'); b.textContent = ad; b.dataset.t = kod;
+  b.addEventListener('click', () => terimSec(kod));
+  terimKap.appendChild(b);
+});
+terimSec('');
+const yapiDlg = $('#yapi-dlg');
+$('#yapi-ac').addEventListener('click', () => {
+  durdur(); terimSec('');
+  if (typeof yapiDlg.showModal === 'function') yapiDlg.showModal(); else yapiDlg.setAttribute('open', '');
+});
+$('#yapi-kapat').addEventListener('click', () => { yapiDlg.close ? yapiDlg.close() : yapiDlg.removeAttribute('open'); });
+
+/* ---------- krossing over yakın çekim animasyonu ---------- */
+// Zaman u: 0–5. u = k anında k. adım (0'dan) görünür; k. adımın hareketi (k−1, k] aralığında oynar.
+const KROS_ADIM = [
+  { ad: '1 · Homologlar', metin: 'Profaz I başında her kromozom <b>iki kardeş kromatitlidir</b>. Anneden gelen (kırmızı) ve babadan gelen (mavi) homolog kromozomlar aynı genleri aynı sırayla taşır, ama <b>alelleri</b> farklı olabilir: burada A/a ve B/b.' },
+  { ad: '2 · Sinapsis', metin: '<b>Sinapsis:</b> Homolog kromozomlar boylu boyunca yan yana gelip eşleşir. Dört kromatitten oluşan bu yapıya <b>tetrat</b> denir.' },
+  { ad: '3 · Kiazma', metin: '<b>Kiazma:</b> Homologların <b>kardeş olmayan</b> kromatitleri (ortadaki iki kromatit) bir noktada çaprazlaşır. Bu çapraz noktaya kiazma denir.' },
+  { ad: '4 · Parça değişimi', metin: '<b>Parça değişimi:</b> Kromatitler kiazma noktasında kırılır ve <b>karşı kromatitin parçasıyla</b> yeniden birleşir. Kırmızı kromatit mavi ucu, mavi kromatit kırmızı ucu aldı: aradaki genler (B ve b) yer değiştirdi.' },
+  { ad: '5 · Homologlar ayrılır', metin: 'Anafaz I\'de homolog kromozomlar ayrılır. Her homolog yine iki kromatitli, ama artık kromatitlerinden biri <b>karşı homologdan parça</b> taşıyor.' },
+  { ad: '6 · Sonuç', metin: 'Dört kromatitten ikisi <b>değişmedi</b> (AB, ab), ikisi <b>yeni kombinasyon</b> taşıyor (Ab, aB). Mayoz II\'de bu dört kromatit dört ayrı gamete gider. Krossing over böylece <b>kalıtsal çeşitliliği</b> artırır. (Gerçekte bir tetratta birden fazla kiazma oluşabilir.)' }
+];
+const kros = { u: 0, hedef: 0, oynuyor: false, son: null };
+const krosTuval = $('#kros-tuval'), krosDlg = $('#kros-dlg');
+
+function krosCiz() {
+  const cv = krosTuval; if (!cv.width) return;
+  const ctx = cv.getContext('2d'), sc = cv.width / 1000, u = kros.u;
+  ctx.setTransform(sc, 0, 0, sc, 0, 0);
+  ctx.fillStyle = '#FBFCFA'; ctx.fillRect(0, 0, 1000, 520);
+  const s1 = ez(seg(u, 0, 0.8)), c = ez(seg(u, 1, 1.8)), e = ez(seg(u, 2, 2.8)), sp = ez(seg(u, 3, 3.8)), so = seg(u, 4, 4.6);
+  const ayir = 150 * (1 - s1) + 150 * sp;
+  const xm = 465 - ayir, xp = 535 + ayir;
+  const ks = 17 + 30 * so;   // sonuç adımında kardeş kromatitler biraz açılır (yazılara yer)
+  const M1 = xm - ks, M2 = xm + ks, P1 = xp - ks, P2 = xp + ks;
+  const UST = 60, CEN = 150, KI = 300, ALT = 430, W = 22;
+  const KIR = '#B83227', MAV = '#1F5FAD';
+  const cizgi = (pts, renk, alfa) => {
+    ctx.globalAlpha = alfa == null ? 1 : alfa; ctx.strokeStyle = renk; ctx.lineWidth = W; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
+    ctx.globalAlpha = 1;
+  };
+  const egri = (x0, y0, x1, y1, renk, alfa) => {
+    ctx.globalAlpha = alfa; ctx.strokeStyle = renk; ctx.lineWidth = W; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x0, (y0 + y1) / 2, x1, (y0 + y1) / 2, x1, y1); ctx.stroke(); ctx.globalAlpha = 1;
+  };
+  // dış kromatitler (değişmeyenler)
+  cizgi([[M1, UST], [M1, ALT]], KIR);
+  cizgi([[P2, UST], [P2, ALT]], MAV);
+  // iç kromatitler: üst parça + (çapraz) + alt parça
+  const hh = 46 * c * (1 - e);
+  const LkX = lerp(M2, P1, c), LmX = lerp(P1, M2, c);   // kırmızı ve mavi alt parçaların x'i
+  cizgi([[M2, UST], [M2, KI - hh]], KIR);
+  cizgi([[P1, UST], [P1, KI - hh]], MAV);
+  cizgi([[LkX, KI + hh], [LkX, ALT]], KIR);
+  cizgi([[LmX, KI + hh], [LmX, ALT]], MAV);
+  // çapraz (kiazma) bağlantıları: değişimden önce kendi rengiyle
+  if (hh > 0.5 || e < 1) {
+    const kopuk = Math.sin(Math.PI * e) * 10;            // kırılma anında küçük boşluk
+    if (e < 1) {
+      egri(M2, KI - hh, lerp(M2, LkX, 0.5), KI - kopuk, KIR, 1 - e);
+      egri(lerp(M2, LkX, 0.5), KI + kopuk, LkX, KI + hh, KIR, 1 - e);
+      egri(P1, KI - hh, lerp(P1, LmX, 0.5), KI - kopuk, MAV, 1 - e);
+      egri(lerp(P1, LmX, 0.5), KI + kopuk, LmX, KI + hh, MAV, 1 - e);
+    }
+    // değişimden sonra yeni bağlantılar: üst parça karşı alt parçaya bağlanır
+    if (e > 0) {
+      egri(M2, KI - hh, M2, KI, KIR, e); egri(LmX, KI, LmX, KI + hh, MAV, e);
+      egri(P1, KI - hh, P1, KI, MAV, e); egri(LkX, KI, LkX, KI + hh, KIR, e);
+    }
+  }
+  // sentromerler (kardeş kromatitleri birleştirir)
+  ctx.fillStyle = '#2B2B2B';
+  yuvarlakDikdortgen(ctx, M1 - 6, CEN - 7, M2 - M1 + 12, 14, 7); ctx.fill();
+  yuvarlakDikdortgen(ctx, P1 - 6, CEN - 7, P2 - P1 + 12, 14, 7); ctx.fill();
+  // kiazma vurgusu
+  if (c > 0.3 && e < 1) {
+    const a = Math.min(1, (c - 0.3) / 0.4) * (1 - e);
+    ctx.globalAlpha = a; ctx.strokeStyle = '#F2B800'; ctx.lineWidth = 4;
+    daire(ctx, (M2 + P1) / 2, KI, 38); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  if (e > 0 && e < 1) {   // kırılma kıvılcımı
+    ctx.globalAlpha = Math.sin(Math.PI * e); ctx.strokeStyle = '#F2B800'; ctx.lineWidth = 3;
+    for (let i = 0; i < 8; i++) {
+      const an = i / 8 * Math.PI * 2, x = (M2 + P1) / 2, y = KI;
+      ctx.beginPath(); ctx.moveTo(x + Math.cos(an) * 30, y + Math.sin(an) * 30); ctx.lineTo(x + Math.cos(an) * 46, y + Math.sin(an) * 46); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  // aleller
+  const alel = (x, y, t, renk) => {
+    ctx.font = '700 15px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; daire(ctx, x, y, 11); ctx.fill();
+    ctx.strokeStyle = renk; ctx.lineWidth = 2; daire(ctx, x, y, 11); ctx.stroke();
+    ctx.fillStyle = '#16211C'; ctx.fillText(t, x, y + 1);
+  };
+  alel(M1, 225, 'A', KIR); alel(M2, 225, 'A', KIR); alel(P1, 225, 'a', MAV); alel(P2, 225, 'a', MAV);
+  alel(M1, 380, 'B', KIR); alel(LkX, 380, 'B', KIR); alel(LmX, 380, 'b', MAV); alel(P2, 380, 'b', MAV);
+  // yazılar
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.font = '700 18px ' + FONT;
+  ctx.globalAlpha = 1 - s1 * (1 - sp);
+  ctx.fillStyle = KIR; ctx.fillText('Anneden gelen homolog', xm, 40);
+  ctx.fillStyle = MAV; ctx.fillText('Babadan gelen homolog', xp, 40);
+  ctx.globalAlpha = 1;
+  if (s1 > 0.5 && sp < 0.5) {
+    ctx.globalAlpha = Math.min(1, (s1 - 0.5) * 2) * (1 - sp * 2);
+    ctx.fillStyle = '#7A1A43'; ctx.fillText('Tetrat (4 kromatit)', 500, 40);
+    ctx.globalAlpha = 1;
+  }
+  if (c > 0.6 && e < 0.5) {
+    ctx.globalAlpha = 1 - e * 2; ctx.font = '700 17px ' + FONT; ctx.fillStyle = '#9A6B00'; ctx.textAlign = 'left';
+    ctx.fillText('Kiazma', P2 + 22, KI + 6); ctx.globalAlpha = 1;
+  }
+  if (so > 0) {
+    ctx.globalAlpha = so; ctx.textAlign = 'center';
+    const sonuc = [[M1, 'AB', false], [M2, 'Ab', true], [P1, 'aB', true], [P2, 'ab', false]];
+    for (const [x, t, yeni] of sonuc) {
+      ctx.font = '700 20px ' + FONT; ctx.fillStyle = '#16211C'; ctx.fillText(t, x, 470);
+    }
+    ctx.font = '700 15px ' + FONT;
+    ctx.fillStyle = '#55605A'; ctx.fillText('değişmedi', M1, 496); ctx.fillText('değişmedi', P2, 496);
+    ctx.fillStyle = '#B07A00'; ctx.fillText('yeni', M2, 496); ctx.fillText('yeni', P1, 496);
+    ctx.globalAlpha = 1;
+  }
+}
+const krosAdimKap = $('#kros-adimlar');
+KROS_ADIM.forEach((a, i) => {
+  const b = document.createElement('button'); b.textContent = a.ad;
+  b.addEventListener('click', () => { kros.u = Math.max(0, i - 1); kros.hedef = i; kros.oynuyor = i > 0; kros.son = null; krosDongu(); });
+  krosAdimKap.appendChild(b);
+});
+function krosPanel() {
+  const k = clamp(Math.ceil(kros.u - 1e-6), 0, 5);
+  krosAdimKap.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === k));
+  $('#kros-metin').innerHTML = KROS_ADIM[k].metin;
+  $('#kros-ileri').textContent = kros.u >= 5 ? 'Baştan izle ⟲' : 'Sonraki adım ▶';
+}
+function krosDongu(zaman) {
+  if (kros.oynuyor && zaman != null) {
+    const dt = kros.son == null ? 0 : Math.min(0.05, (zaman - kros.son) / 1000);
+    kros.u = Math.min(kros.hedef, kros.u + dt * 0.45);
+    if (kros.u >= kros.hedef) kros.oynuyor = false;
+  }
+  kros.son = zaman == null ? null : zaman;
+  krosCiz(); krosPanel();
+  if (kros.oynuyor && krosDlg.open) requestAnimationFrame(krosDongu);
+}
+function krosAc() {
+  durdur();
+  if (typeof krosDlg.showModal === 'function') krosDlg.showModal(); else krosDlg.setAttribute('open', '');
+  boyutla(krosTuval, 0.52);
+  kros.u = 0; kros.hedef = 0; kros.oynuyor = false; krosDongu();
+}
+$('#kros-ac').addEventListener('click', krosAc);
+$('#kros-kapat').addEventListener('click', () => { kros.oynuyor = false; krosDlg.close ? krosDlg.close() : krosDlg.removeAttribute('open'); });
+$('#kros-ileri').addEventListener('click', () => {
+  if (kros.u >= 5) { kros.oynuyor = false; kros.u = 0; krosDongu(); return; }
+  kros.hedef = Math.min(5, Math.floor(kros.u + 1e-6) + 1); kros.oynuyor = true; kros.son = null; krosDongu();
+});
+$('#kros-geri').addEventListener('click', () => {
+  kros.oynuyor = false; kros.u = Math.max(0, Math.ceil(kros.u - 1e-6) - 1); krosDongu();
+});
+$('#kros-basa').addEventListener('click', () => { kros.oynuyor = false; kros.u = 0; krosDongu(); });
+$('#kros-hepsi').addEventListener('click', () => {
+  if (kros.u >= 5) kros.u = 0;
+  kros.hedef = 5; kros.oynuyor = true; kros.son = null; krosDongu();
+});
+window.addEventListener('resize', () => { if (krosDlg.open) { boyutla(krosTuval, 0.52); krosCiz(); } });
+
+/* ---------- kromozom anomalileri: karyotip + fenotip ---------- */
+// İnsan kromozomları: göreli uzunluk (milyon baz çifti) ve sentromer konumu (p kolunun oranı)
+const INSAN = {
+  1: [249, .49], 2: [243, .39], 3: [198, .47], 4: [191, .29], 5: [181, .27], 6: [171, .35],
+  7: [159, .38], 8: [146, .31], 9: [141, .35], 10: [136, .30], 11: [135, .39], 12: [133, .27],
+  13: [115, .15], 14: [107, .15], 15: [102, .17], 16: [90, .41], 17: [83, .31], 18: [80, .23],
+  19: [59, .45], 20: [64, .43], 21: [47, .25], 22: [51, .27], X: [156, .39], Y: [57, .22]
+};
+const K_SATIR = [
+  { y: 26,  gruplar: [['A', [1, 2, 3]], ['B', [4, 5]]] },
+  { y: 236, gruplar: [['C', [6, 7, 8, 9, 10, 11, 12]]] },
+  { y: 386, gruplar: [['D', [13, 14, 15]], ['E', [16, 17, 18]]] },
+  { y: 520, gruplar: [['F', [19, 20]], ['G', [21, 22]], ['', ['eşey']]] }
+];
+let kSayac = 0;
+// k: { fazla: kromozom no (3 kopya), esey: ['X','X'] ya da ['X','bos'] ..., eseyVurgu: bool, alt: alt yazı }
+function karyotipSvg(k) {
+  const NS = 'http://www.w3.org/2000/svg', OL = 0.6, G = 13, A = 5, GEN = 600;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 600 668'); svg.setAttribute('role', 'img');
+  const el = (ad, at, eb) => { const e = document.createElementNS(NS, ad); for (const a in at) e.setAttribute(a, at[a]); (eb || svg).appendChild(e); return e; };
+  const sr = s => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  function kromozom(x, yAlt, no) {
+    const bos = no === 'bos', [mb, cen] = INSAN[bos ? 'X' : no], h = mb * OL, y0 = yAlt - h, yc = y0 + h * cen;
+    const kollar = dx => [[y0, yc - 1.5], [yc + 1.5, y0 + h]].map(([a, b]) => ({ x: x + dx, y: a, width: G / 2 - 0.5, height: Math.max(2, b - a), rx: G / 4 }));
+    if (bos) {   // eksik kromozomun yeri: kesikli çerçeve
+      for (const dx of [0, G / 2 + 0.5]) for (const r of kollar(dx)) el('rect', Object.assign(r, { fill: 'none', stroke: '#C0392B', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
+      return;
+    }
+    const g = el('g', {}), id = 'kk' + (kSayac++), clip = el('clipPath', { id }, g);
+    for (const dx of [0, G / 2 + 0.5]) for (const r of kollar(dx)) el('rect', r, clip);
+    const ic = el('g', { 'clip-path': 'url(#' + id + ')' }, g);
+    el('rect', { x, y: y0, width: G + 1, height: h, fill: '#ECE8E1' }, ic);
+    const r = sr(String(no).charCodeAt(0) * 97 + String(no).length * 13 + 7);
+    let y = y0 + 3;
+    while (y < y0 + h - 3) {
+      const kal = 2 + r() * 6, bosluk = 2 + r() * 7;
+      if (Math.abs(y - yc) > 4) el('rect', { x, y, width: G + 1, height: kal, fill: r() < 0.5 ? '#5B5450' : '#9C948C' }, ic);
+      y += kal + bosluk;
+    }
+    for (const dx of [0, G / 2 + 0.5]) for (const rr of kollar(dx)) el('rect', Object.assign(rr, { fill: 'none', stroke: '#4A4440', 'stroke-width': 1 }), g);
+    el('rect', { x: x + 2, y: yc - 2.5, width: G - 3, height: 5, rx: 2.5, fill: '#4A4440' }, g);
+  }
+  const icerik = no => (no === 'eşey' ? k.esey : Array(no === k.fazla ? 3 : 2).fill(no));
+  const yuvaGen = no => { const n = icerik(no).length; return n * G + (n - 1) * A; };
+  const yuvaUzun = no => Math.max(...icerik(no).map(c => INSAN[c === 'bos' ? 'X' : c][0])) * OL;
+  for (const satir of K_SATIR) {
+    const bc = 20, bg = 40;
+    let top = 0;
+    satir.gruplar.forEach(([, nolar], gi) => { top += nolar.reduce((s, no) => s + yuvaGen(no), 0) + (nolar.length - 1) * bc; if (gi) top += bg; });
+    let x = (GEN - top) / 2;
+    const yAlt = satir.y + Math.max(...satir.gruplar.flatMap(([, n]) => n.map(yuvaUzun)));
+    satir.gruplar.forEach(([harf, nolar], gi) => {
+      if (gi) x += bg;
+      const bas = x, gu = Math.max(...nolar.map(yuvaUzun));
+      nolar.forEach((no, i) => {
+        if (i) x += bc;
+        const w = yuvaGen(no), h = yuvaUzun(no), es = no === 'eşey';
+        const kirmizi = no === k.fazla || (es && k.eseyVurgu), mavi = es && !k.eseyVurgu;
+        if (kirmizi || mavi) el('rect', { x: x - 7, y: yAlt - h - 8, width: w + 14, height: h + 34, rx: 8,
+          fill: kirmizi ? '#FDE8F0' : '#E8F0FB', stroke: kirmizi ? '#C0392B' : '#1F5FAD', 'stroke-width': 2 });
+        icerik(no).forEach((c, j) => kromozom(x + j * (G + A), yAlt, c));
+        el('text', { x: x + w / 2, y: yAlt + 18, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': kirmizi || mavi ? 700 : 500,
+          fill: kirmizi ? '#C0392B' : (mavi ? '#1F5FAD' : '#3A4540') }).textContent = es ? k.esey.map(c => (c === 'bos' ? '0' : c)).join('') : no;
+        x += w;
+      });
+      if (harf) el('text', { x: (bas + x) / 2, y: yAlt - gu - 14, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#7A8580' }).textContent = harf + ' grubu';
+    });
+  }
+  if (k.alt) el('text', { x: GEN / 2, y: 658, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: k.normal ? '#55605A' : '#C0392B' }).textContent = k.alt;
+  return svg;
+}
+
+const NORMAL_K = { baslik: 'Karşılaştırma · normal kadın 46,XX', alt: '46 kromozom: 44 otozom + XX', esey: ['X', 'X'], normal: true, tip: 'n' };
+const NORMAL_E = { baslik: 'Karşılaştırma · normal erkek 46,XY', alt: '46 kromozom: 44 otozom + XY', esey: ['X', 'Y'], normal: true, tip: 'n' };
+const ANOMALI = {
+  down: { ad: 'Down sendromu', formul: 'Trizomi 21', ozet: '21. kromozomdan iki yerine üç tane bulunur. En sık görülen kromozom anomalisidir.',
+    karyotip: [
+      { baslik: 'Kadın · 47,XX,+21', alt: '21. kromozomdan 3 tane', fazla: 21, esey: ['X', 'X'], tip: 'k', not: '♀ Ergenlik ve âdet döngüsü genellikle olur; doğurganlık azalmış olabilir ama çocuk sahibi olunabilir.' },
+      { baslik: 'Erkek · 47,XY,+21', alt: '21. kromozomdan 3 tane', fazla: 21, esey: ['X', 'Y'], tip: 'e', not: '♂ Sperm üretimi genellikle çok azdır; erkeklerin büyük çoğunluğu kısırdır.' }],
+    ozellik: {
+      'Dış görünüş': ['Yukarı doğru çekik, badem biçimli gözler', 'Yassı yüz profili, basık burun kökü', 'Küçük kulaklar, kısa boyun', 'Kısa boy', 'Avuç içinde tek, enine çizgi; kısa ve geniş eller'],
+      'Gelişim': ['Kas gevşekliği (bebeklikte belirgin)', 'Oturma, yürüme ve konuşmada gecikme', 'Hafif ile orta düzeyde zihinsel gelişim geriliği'],
+      'Sağlık': ['Doğuştan kalp hastalıkları (yaklaşık yarısında)', 'İşitme ve görme sorunları, tiroit bozuklukları daha sık'],
+      'Yaşam': ['Yaşamla bağdaşır', 'Erken tanı ve destekle yaşam süresi bugün 60 yılı aşabiliyor'] },
+    wiki: 'https://tr.wikipedia.org/wiki/Down_sendromu' },
+  edwards: { ad: 'Edwards sendromu', formul: 'Trizomi 18', ozet: '18. kromozomdan iki yerine üç tane bulunur. Down sendromundan sonra en sık görülen otozom trizomisidir.',
+    karyotip: [
+      { baslik: 'Kadın · 47,XX,+18', alt: '18. kromozomdan 3 tane', fazla: 18, esey: ['X', 'X'], tip: 'k' },
+      { baslik: 'Erkek · 47,XY,+18', alt: '18. kromozomdan 3 tane', fazla: 18, esey: ['X', 'Y'], tip: 'e' }],
+    ozellik: {
+      'Dış görünüş': ['Düşük doğum ağırlığı', 'Küçük baş ve küçük çene', 'Düşük yerleşimli kulaklar', 'Parmakları üst üste binmiş, kenetli yumruk', 'Tabanı dışa doğru kavisli ayaklar'],
+      'Gelişim': ['Ağır zihinsel ve bedensel gelişim geriliği'],
+      'Sağlık': ['Kalp, böbrek ve sindirim sistemi bozuklukları çok sık'],
+      'Yaşam': ['Bu gebeliklerin çoğu düşükle sonuçlanır', 'Doğan bebeklerin yaklaşık yarısı ilk haftasında, %90\'dan fazlası ilk yılında yaşamını yitirir'] },
+    wiki: 'https://tr.wikipedia.org/wiki/Edwards_sendromu' },
+  patau: { ad: 'Patau sendromu', formul: 'Trizomi 13', ozet: '13. kromozomdan iki yerine üç tane bulunur.',
+    karyotip: [
+      { baslik: 'Kadın · 47,XX,+13', alt: '13. kromozomdan 3 tane', fazla: 13, esey: ['X', 'X'], tip: 'k' },
+      { baslik: 'Erkek · 47,XY,+13', alt: '13. kromozomdan 3 tane', fazla: 13, esey: ['X', 'Y'], tip: 'e' }],
+    ozellik: {
+      'Dış görünüş': ['Dudak ve damak yarığı', 'Fazla parmak (polidaktili)', 'Küçük göz ya da göz gelişim bozuklukları', 'Küçük baş'],
+      'Gelişim': ['Beyin gelişim bozuklukları', 'Ağır zihinsel gelişim geriliği'],
+      'Sağlık': ['Kalp ve böbrek bozuklukları çok sık'],
+      'Yaşam': ['Bu gebeliklerin çoğu düşükle sonuçlanır', 'Doğan bebeklerin çoğu ilk ayında, %90\'dan fazlası ilk yılında yaşamını yitirir'] },
+    wiki: 'https://tr.wikipedia.org/wiki/Patau_sendromu' },
+  turner: { ad: 'Turner sendromu', formul: '45, X0 · monozomi', ozet: 'Eşey kromozomlarından yalnızca bir X vardır; ikinci eşey kromozomu eksiktir. Birey dişidir.',
+    karyotip: [
+      { baslik: 'Turner · 45,X0', alt: 'İkinci eşey kromozomu eksik', esey: ['X', 'bos'], eseyVurgu: true, tip: 'k', not: '♀ Yumurtalıklar gelişmez; ergenlik kendiliğinden başlamaz ve kısırlık görülür. Hormon tedavisiyle ergenlik sağlanabilir.' },
+      Object.assign({}, NORMAL_K)],
+    ozellik: {
+      'Dış görünüş': ['Kısa boy', 'Kısa, kalın ve perdeli (yanlara doğru geniş) boyun', 'Ensede saç çizgisi aşağıda', 'Geniş göğüs', 'Bebeklikte el ve ayak sırtında şişlik'],
+      'Gelişim': ['Zekâ genellikle normaldir', 'İkincil eşey özellikleri (göğüs gelişimi, âdet) tedavi edilmezse gelişmez'],
+      'Sağlık': ['Kalp ve böbrek bozuklukları daha sık', 'Kısırlık'],
+      'Yaşam': ['Doğanlar normale yakın süre yaşar', 'Bu kromozom yapısındaki gebeliklerin çok büyük kısmı düşükle sonuçlanır'] },
+    wiki: 'https://tr.wikipedia.org/wiki/Turner_sendromu' },
+  klinefelter: { ad: 'Klinefelter sendromu', formul: '47, XXY', ozet: 'Erkekte bir fazla X kromozomu vardır. Y kromozomu bulunduğu için birey erkektir.',
+    karyotip: [
+      { baslik: 'Klinefelter · 47,XXY', alt: 'Bir fazla X kromozomu', esey: ['X', 'X', 'Y'], eseyVurgu: true, tip: 'e', not: '♂ Testisler küçük kalır, testosteron düşüktür; sperm üretimi çok az olduğundan kısırlık görülür.' },
+      Object.assign({}, NORMAL_E)],
+    ozellik: {
+      'Dış görünüş': ['Uzun boy; uzun kollar ve bacaklar', 'Az yüz ve vücut kılı', 'Bazılarında göğüs büyümesi', 'Küçük testisler'],
+      'Gelişim': ['Zekâ genellikle normaldir', 'Konuşma ve öğrenmede güçlük görülebilir'],
+      'Sağlık': ['Kısırlık', 'Çoğu ergenlikte ya da yetişkinlikte tanı alır'],
+      'Yaşam': ['Normal yaşam süresi'] },
+    wiki: 'https://tr.wikipedia.org/wiki/Klinefelter_sendromu' },
+  xxx: { ad: 'Üçlü X (süper dişi)', formul: '47, XXX', ozet: 'Dişide bir fazla X kromozomu vardır.',
+    karyotip: [
+      { baslik: 'Üçlü X · 47,XXX', alt: 'Bir fazla X kromozomu', esey: ['X', 'X', 'X'], eseyVurgu: true, tip: 'k', not: '♀ Çoğu doğurgandır; çocuklarının kromozomları genellikle normaldir.' },
+      Object.assign({}, NORMAL_K)],
+    ozellik: {
+      'Dış görünüş': ['Genellikle belirgin bir fark yoktur', 'Boy ortalamanın üstündedir'],
+      'Gelişim': ['Zekâ genellikle normal ya da normale yakındır', 'Konuşma ve öğrenmede güçlük görülebilir'],
+      'Sağlık': ['Çoğunda önemli bir sağlık sorunu yoktur'],
+      'Yaşam': ['Normal yaşam süresi', 'Çoğu kişi durumunu bilmeden yaşar'] },
+    wiki: 'https://tr.wikipedia.org/wiki/Triple_X_sendromu' },
+  xyy: { ad: 'XYY (Jacobs) sendromu', formul: '47, XYY', ozet: 'Erkekte bir fazla Y kromozomu vardır.',
+    karyotip: [
+      { baslik: 'XYY · 47,XYY', alt: 'Bir fazla Y kromozomu', esey: ['X', 'Y', 'Y'], eseyVurgu: true, tip: 'e', not: '♂ Genellikle doğurgandır. Saldırganlıkla ilişkilendirilmesi eski ve yanlış bir bilgidir.' },
+      Object.assign({}, NORMAL_E)],
+    ozellik: {
+      'Dış görünüş': ['Genellikle belirgin bir fark yoktur', 'Boy ortalamanın üstündedir'],
+      'Gelişim': ['Zekâ genellikle normaldir', 'Öğrenme güçlüğü ve dikkat sorunları görülebilir'],
+      'Sağlık': ['Çoğunda önemli bir sağlık sorunu yoktur'],
+      'Yaşam': ['Normal yaşam süresi', 'Çoğu kişi durumunu bilmeden yaşar'] },
+    wiki: 'https://tr.wikipedia.org/wiki/XYY_sendromu' }
+};
+
+const anSekme = $('#anomali-sekme'), anIcerik = $('#anomali-icerik');
+Object.entries(ANOMALI).forEach(([id, a]) => {
+  const b = document.createElement('button');
+  b.textContent = a.ad.replace(' sendromu', ''); b.dataset.an = id; b.setAttribute('role', 'tab');
+  b.addEventListener('click', () => anomaliGoster(id));
+  anSekme.appendChild(b);
+});
+function anomaliGoster(id, kaydir) {
+  const a = ANOMALI[id];
+  anSekme.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.an === id)));
+  anIcerik.innerHTML = '';
+  const bas = document.createElement('div'); bas.className = 'an-bas';
+  bas.innerHTML = '<h4>' + a.ad + ' · ' + a.formul + '</h4><p>' + a.ozet + '</p>';
+  anIcerik.appendChild(bas);
+  const ikili = document.createElement('div'); ikili.className = 'ikili';
+  a.karyotip.forEach(k => {
+    const kt = document.createElement('div'); kt.className = 'kt ' + k.tip;
+    kt.innerHTML = '<h5>' + k.baslik + '</h5><p class="alt">' + (k.normal ? 'Normal karyotip' : (k.fazla ? '45 otozom (' + k.fazla + '. kromozom fazla) + ' + k.esey.join('') : '44 otozom + ' + k.esey.map(c => (c === 'bos' ? '0' : c)).join(''))) + '</p>';
+    const svg = karyotipSvg(k);
+    svg.setAttribute('aria-label', k.baslik + ' karyotipi şeması');
+    kt.appendChild(svg);
+    if (k.not) { const p = document.createElement('p'); p.className = 'cins'; p.textContent = k.not; kt.appendChild(p); }
+    ikili.appendChild(kt);
+  });
+  anIcerik.appendChild(ikili);
+  const f = document.createElement('div'); f.className = 'fenotip';
+  f.innerHTML = '<h5>Belirgin özellikler (fenotip)</h5><p class="ince" style="margin:0">Her bireyde her özellik görülmez; görülenlerin derecesi de kişiden kişiye değişir.</p>' +
+    '<div class="ozellik-grid">' + Object.entries(a.ozellik).map(([bas, l]) =>
+      '<div class="ozellik' + (bas === 'Yaşam' ? ' yasam' : '') + '"><h6>' + bas + '</h6><ul>' + l.map(x => '<li>' + x + '</li>').join('') + '</ul></div>').join('') + '</div>' +
+    '<p class="an-alt">Görünüm örnekleri ve ayrıntılı bilgi: <a href="' + a.wiki + '" target="_blank" rel="noopener">Wikipedia\'da incele ↗</a> · ' +
+    'Karyotipler şematiktir: kromozom boyları ve sentromer konumları gerçeğe yakın, bantlar temsilîdir. ' +
+    '<span style="color:#C0392B;font-weight:700">Kırmızı</span>: fazla ya da eksik kromozom · <span style="color:#1F5FAD;font-weight:700">mavi</span>: eşey kromozomları.</p>';
+  anIcerik.appendChild(f);
+  if (kaydir) $('#anomali-detay').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.querySelectorAll('.anomali-ac').forEach(b => b.addEventListener('click', () => anomaliGoster(b.dataset.an, true)));
+anomaliGoster('down');
+
+/* ---------- kontrol testi ---------- */
+const TEST = [
+  { s: 'Krossing over hangi evrede ve hangi yapılar arasında gerçekleşir?',
+    c: ['Profaz I – homolog kromozomların kardeş olmayan kromatitleri arasında', 'Metafaz I – kardeş kromatitler arasında', 'Profaz II – homolog olmayan kromozomlar arasında', 'Anafaz II – sentromerler arasında'], d: 0,
+    a: 'Krossing over profaz I\'de, eşleşmiş homologların kardeş olmayan kromatitleri arasında olur. Kardeş kromatitler zaten aynı olduğu için aralarındaki değişim çeşitlilik sağlamaz.' },
+  { s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Mayoz I sonunda oluşan her hücrede kaç kromozom ve kaç kromatit bulunur?',
+    c: ['46 kromozom, 92 kromatit', '23 kromozom, 46 kromatit', '23 kromozom, 23 kromatit', '46 kromozom, 46 kromatit'], d: 1,
+    a: 'Mayoz I\'de homologlar ayrılır: kromozom sayısı 23\'e iner. Ama kardeş kromatitler henüz ayrılmadığı için her kromozom iki kromatitlidir: 46 kromatit.' },
+  { s: 'Mayoz II\'den önce DNA eşlenmez. Bunun sonucu aşağıdakilerden hangisidir?',
+    c: ['Mayoz II sonunda hücreler 2n olur', 'Mayoz II sonunda her hücrede n tane tek kromatitli kromozom bulunur', 'Mayoz II\'de homolog kromozomlar ayrılır', 'Mayoz II\'de DNA miktarı iki katına çıkar'], d: 1,
+    a: 'DNA eşlenmeden kardeş kromatitler ayrıldığı için her hücrede n tane tek kromatitli kromozom kalır; DNA miktarı da başlangıcın yarısıdır.' },
+  { s: 'Tetrat nedir?',
+    c: ['Profaz I\'de eşleşen bir homolog kromozom çiftinin oluşturduğu dört kromatitli yapı', 'Dört kromozomlu bir hücre', 'Mayoz sonunda oluşan dört hücrenin tamamı', 'İki sentrozomun birleşmesiyle oluşan yapı'], d: 0,
+    a: 'Her homolog iki kromatitli olduğundan, eşleşen bir çift dört kromatit içerir: tetrat.' },
+  { s: 'Mayozun canlılar için önemi aşağıdakilerden hangisidir?',
+    c: ['Vücut hücrelerinin sayısını artırarak büyümeyi sağlar', 'Yaraların onarılmasını sağlar', 'Eşeyli üremede kromozom sayısının kuşaklar boyunca sabit kalmasını ve kalıtsal çeşitliliği sağlar', 'Oluşan hücreleri ana hücrenin tıpatıp aynısı yapar'], d: 2,
+    a: 'Gametler n kromozomlu olduğu için döllenmede yeniden 2n oluşur; krossing over ve bağımsız dağılım da çeşitlilik sağlar. Büyüme ve onarım mitozun görevidir.' },
+  { s: 'Mayoz I\'de bir homolog kromozom çifti birbirinden ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
+    c: ['İkisi n+1, ikisi n−1', 'Biri n+1, biri n−1, ikisi n', 'Dördü de n', 'Dördü de n+1'], d: 0,
+    a: 'Homologların ikisi de aynı hücreye gider: bir hücre n+1, diğeri n−1 olur. Mayoz II bu hücreleri normal böldüğü için hata dört hücrenin hepsine taşınır.' },
+  { s: 'Mayoz II\'de hücrelerden yalnızca birinde kardeş kromatitler ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
+    c: ['İkisi n+1, ikisi n−1', 'Biri n+1, biri n−1, ikisi n', 'Dördü de n', 'Dördü de n−1'], d: 1,
+    a: 'Hata yalnızca bir hücrenin bölünmesinde olur: o hücreden n+1 ve n−1 iki hücre çıkar; diğer hücre normal bölünüp iki n hücre verir. n+1 bir gamet normal bir gametle döllenirse trizomi (ör. Down sendromu) görülür.' },
+  { s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Profaz I\'de bu hücrede kaç tetrat bulunur? Metafaz II\'deki bir hücrede kaç homolog çift bulunur?',
+    c: ['23 tetrat · 23 homolog çift', '23 tetrat · 0 homolog çift', '46 tetrat · 23 homolog çift', '0 tetrat · 23 homolog çift'], d: 1,
+    a: 'Profaz I\'de her homolog çift yan yana gelerek bir tetrat oluşturur: 23 tetrat. Homologlar Anafaz I\'de ayrıldığı için Mayoz II\'deki hücrelerde homolog çift kalmaz: 0. (Mitozda ise 23 homolog çift vardır ama tetrat oluşmaz.)' }
+];
+const testCevap = TEST.map(() => null);
+const testKap = $('#test');
+TEST.forEach((q, i) => {
+  const d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  const sk = d.querySelector('.secenekler');
+  q.c.forEach((c, j) => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', () => {
+      if (testCevap[i] != null) return;
+      testCevap[i] = j;
+      sk.querySelectorAll('button').forEach((x, k) => { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      const ok = j === q.d;
+      if (!ok) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      const cevaplanan = testCevap.filter(x => x != null).length;
+      const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
+      $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';
+    });
+    sk.appendChild(b);
+  });
+  testKap.appendChild(d);
+});
+
+requestAnimationFrame(dongu);
+})();
+</script>
+</body>
+</html>

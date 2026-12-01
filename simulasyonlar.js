@@ -21,10 +21,10 @@ const SIMULASYONLAR = [
   { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "Canlıları ortak özelliklerine göre doğru gruplara yerleştir.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "yayinda" },
   { id: "arthropoda-anahtari", baslik: "Arthropoda Tayin Anahtarı", aciklama: "Eklem bacaklıları sorularla adım adım tanımla.", sinif: 9, tema: "organizasyon", tur: "Tayin anahtarı", durum: "yayinda" },
   { id: "mitoz", baslik: "Mitoz Bölünme", aciklama: "Evreleri sırayla izle; kromozom sayısının nasıl korunduğunu gör, kolşisinin etkisini dene.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "yayinda" },
+  { id: "mayoz", baslik: "Mayoz Bölünme", aciklama: "Krossing over, kromozom sayısının yarıya inişi ve dört farklı hücre; ayrılmamanın sonucunu ve kromozom anomalilerini gör.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "yayinda" },
 
   // ---- Hazırlanıyor ----
   { id: "menstrual-dongu", baslik: "Menstrual Döngü", aciklama: "Hormon düzeylerini, yumurtalık ve rahimdeki değişimleri eşzamanlı izle.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
-  { id: "mayoz", baslik: "Mayoz Bölünme", aciklama: "Krossing over ve kromozom sayısının yarıya inişi; ayrılmamanın sonucunu gör.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
   { id: "sinirsel-iletim", baslik: "Sinirsel İletim", aciklama: "Aksiyon potansiyeli, miyelinin etkisi ve sinapsta iletim.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "hazirlaniyor" },
   { id: "sindirim", baslik: "Besinlerin Sindirimi", aciklama: "Besinin sindirim kanalındaki yolculuğu, sindirim ve emilim.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
   { id: "seker-metabolizmasi", baslik: "İnsanda Şeker Metabolizması", aciklama: "İnsülin-glukagon dengesi; tip 1 ve tip 2 diyabet senaryoları.", sinif: 11, tema: "homeostazi", tur: "Model", durum: "hazirlaniyor" },

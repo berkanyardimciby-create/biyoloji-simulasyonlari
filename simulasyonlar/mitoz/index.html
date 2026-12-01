@@ -79,6 +79,7 @@ canvas.hucre{display:block;width:100%;aspect-ratio:1000/560;border-radius:12px;b
 .sayac b{display:block;font-size:22px;font-family:var(--yazi-baslik);color:var(--metin)}
 .sayac span{font-size:13px;color:var(--metin-3);font-weight:600}
 .sayac.vurgu{border-color:var(--s12);background:var(--s12-acik)}
+.sayac em{display:block;font-style:normal;font-size:12px;color:var(--metin-3);line-height:1.3}
 canvas.grafik{display:block;width:100%;aspect-ratio:360/200;border:1px solid var(--cizgi);border-radius:10px;background:#fff;margin-top:8px}
 .dipnot{font-size:13.5px;color:var(--metin-3);margin-top:12px}
 
@@ -161,6 +162,8 @@ canvas.grafik{display:block;width:100%;aspect-ratio:360/200;border:1px solid var
           <div class="sayac" id="c-krom-k"><span id="c-krom-et">Kromozom sayısı</span><b id="c-krom">4</b></div>
           <div class="sayac"><span>Kromatit sayısı</span><b id="c-kromatit">4</b></div>
           <div class="sayac" id="c-dna-k"><span>DNA miktarı (bağıl)</span><b id="c-dna">2</b></div>
+          <div class="sayac"><span id="c-hom-et">Homolog çift</span><b id="c-hom">2</b><em>hücredeki eş kromozom çifti</em></div>
+          <div class="sayac"><span>Tetrat</span><b id="c-tet">0</b><em>mitozda homologlar yan yana gelmez</em></div>
         </div>
         <div class="ayar"><span class="et">Grafik</span>
           <div class="seg" data-ayar="grafik"><button data-v="dna" aria-pressed="true">DNA miktarı</button><button data-v="krom" aria-pressed="false">Kromozom sayısı</button></div></div>
@@ -434,7 +437,7 @@ function ciz(cv, T, o) {
     let x, y, th;
     if (!kol) { x = lerp(K.px0, 0, S.plaka); y = lerp(K.py0, K.py, S.plaka); th = lerp(K.th0, 0, S.plaka); }
     else { const q = ez(seg(T, 42, 54)); x = lerp(K.px0, K.kx, q); y = lerp(K.py0, K.ky, q); th = K.th0; }
-    const s = S.rep < 1 ? 1.6 * S.rep : lerp(1.6, 5.5, S.k);
+    const s = S.rep < 1 ? 6 * S.rep : lerp(6, 5.5, S.k);   // eşlenen kardeş kromatitler interfazda da ayrı görünsün
     const c = Math.cos(th), sn = Math.sin(th);
     for (const side of [-1, 1]) {
       let X = x + side * s * c, Y = y + side * s * sn, bend = 0, dir = 0;
@@ -560,7 +563,7 @@ function ciz(cv, T, o) {
     if (ev.inter) {
       e.push(['Çekirdek zarı', CX + 82, CY - 48, 870, 110]);
       e.push(['Çekirdekçik', anaCekcik.x, anaCekcik.y, 870, 300]);
-      e.push([id === 's' ? 'Kromatin (DNA eşleniyor)' : 'Kromatin', k0.x, k0.y, 140, 300]);
+      e.push([id === 's' ? 'Kromatin (DNA eşleniyor)' : (id === 'g2' ? 'Eşlenmiş kromatin (2 kromatit)' : 'Kromatin'), k0.x, k0.y, 150, 300]);
       if (hayvan) e.push([sentPos.length > 1 && id !== 'g1' ? 'Sentrozomlar' : 'Sentrozom', sentPos[0].x, sentPos[0].y, 140, 110]);
       e.push(hayvan ? ['Hücre zarı', CX - 141, CY + 141, 140, 480] : ['Hücre çeperi', CX - 240, CY + 130, 140, 480]);
     } else if (id === 'pro') {
@@ -736,6 +739,11 @@ function panelGuncelle() {
   const dna = dnaAt(T, st.kol);
   $('#c-dna').innerHTML = (T >= 12 && T < 24) ? '2 → 4 <small>eşleniyor</small>' : dna + (bolundu ? ' <small>her hücrede</small>' : '');
   $('#c-dna-k').classList.toggle('vurgu', T >= 12 && T < 24);
+  // homolog çift: mitoz boyunca hücrede hep n çift vardır (ders kitabındaki sayım)
+  $('#c-hom-et').textContent = bolundu ? 'Homolog çift (hücre başına)' : 'Homolog çift';
+  const tamTakim = T < 58 || bolundu;   // hücrede tam 2n kromozom varken çiftin karşılığını da yaz
+  $('#c-hom').innerHTML = (n2 / 2) + ' çift' + (tamTakim ? ' <small>(' + n2 + ' kromozom)</small>' : '');
+  $('#c-tet').textContent = '0';
   $('#kaydirici').value = Math.round(T * 10);
 }
 
