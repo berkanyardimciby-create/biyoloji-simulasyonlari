@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menstrual Döngü</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 16px}
+
+.adimlar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart,.kart+.izgara,.izgara+.kart,.izgara+.izgara{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.dipnot{font-size:13.5px;color:var(--metin-3);margin:8px 0 0}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* kontroller */
+.kontrol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ikon{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-size:18px;cursor:pointer;color:var(--metin)}
+.ikon.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;min-width:120px;font-size:16px;font-weight:700}
+.kontrol input[type=range]{flex:1 1 220px;min-width:0;height:44px;accent-color:var(--s12)}
+.gun-goster{font-family:var(--yazi-baslik);font-size:22px;font-weight:700;color:var(--s12-yazi);min-width:92px;text-align:center}
+.ayarlar{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:10px;align-items:center}
+.ayar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ayar .et{font-size:14px;color:var(--metin-3);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--cizgi-2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;color:var(--metin-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--cizgi-2)}
+.seg button[aria-pressed=true]{background:var(--s12-acik);color:var(--s12-yazi)}
+.cipler{display:flex;flex-wrap:wrap;gap:6px}
+.cip{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:999px;border:1px solid var(--cizgi-2);background:#fff;cursor:pointer;font-weight:600;font-size:14.5px;color:var(--metin)}
+.cip .k{width:22px;height:5px;border-radius:3px;display:inline-block}
+.cip small{font-weight:500;color:var(--metin-3);font-size:12.5px}
+.cip[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.hizli{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hizli button,.serit button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.hizli button.on{background:var(--s12-acik);border-color:var(--s12);color:var(--s12-yazi)}
+.serit{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.serit button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.onay{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.onay input{width:22px;height:22px;accent-color:var(--s12)}
+
+/* tuvaller */
+.tuval-kap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+canvas.dongu{display:block;width:100%;min-width:700px;aspect-ratio:1000/620;border-radius:12px;background:#fff;touch-action:pan-y;cursor:ew-resize}
+canvas.organ-tuval{display:block;width:100%;min-width:700px;aspect-ratio:1000/620;border-radius:12px;background:#FBFCFA}
+canvas.geri-tuval{display:block;width:100%;min-width:640px;aspect-ratio:1000/470;border-radius:12px;background:#FBFCFA;border:1px solid var(--cizgi)}
+
+/* bilgi */
+.izgara{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.izgara{grid-template-columns:1fr}}
+.gun-ust{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.gun-no{font-family:var(--yazi-baslik);font-size:28px;font-weight:700;color:var(--metin)}
+.evre-rozet{font-weight:700;font-size:15.5px;border-radius:999px;padding:5px 14px}
+.t-fol{background:#FDE8F0;color:#7A1A43}.t-ovu{background:#B0306A;color:#fff}.t-kl{background:#FFF0B8;color:#5E4300}.t-men{background:#F6CFCB;color:#8A1F1F}.t-yok{background:#ECEEF0;color:#3D4650}.t-emb{background:#E6F4E6;color:#1B5326}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.uc{grid-template-columns:1fr}}
+.uc>div{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px}
+.uc h3{font-size:16px;margin:0 0 4px;color:var(--s12-yazi)}
+.uc p{margin:0;font-size:15px;color:var(--metin-2)}
+.hb{display:grid;grid-template-columns:110px 1fr 74px;gap:8px;align-items:center;margin:6px 0}
+.hb .ad{font-weight:700;font-size:14.5px}
+.hb .ad small{display:block;font-weight:500;color:var(--metin-3);font-size:12px;line-height:1.2}
+.hb .cubuk{height:14px;background:#EEF0EC;border-radius:7px;overflow:hidden}
+.hb .cubuk i{display:block;height:100%;border-radius:7px}
+.hb b{font-size:13.5px;color:var(--metin-2);font-weight:600}
+
+.sayaclar{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.sayac{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px}
+.sayac b{display:block;font-size:19px;font-family:var(--yazi-baslik);color:var(--metin);line-height:1.2}
+.sayac span{font-size:12.5px;color:var(--metin-3);font-weight:600;line-height:1.25;display:block}
+.sayac.fk{border-color:#E2B33C;background:#FFF6E0}
+.sen-metin p{margin:0 0 10px;font-size:16px;color:var(--metin-2)}
+.bilgi-kutu{border:2px solid #D9A441;background:#FFF8E6;border-radius:14px;padding:12px 14px;margin-top:10px}
+.bilgi-kutu p{margin:0;color:#4D3800;font-size:15.5px}
+
+/* kim kimi uyarır zinciri */
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0 0 10px;padding:10px 12px;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px}
+.zk{font-weight:700;font-size:15px;border-radius:10px;padding:6px 10px}
+.zo{font-size:13.5px;color:var(--metin-3);font-weight:600;padding:0 2px}
+.z-emb{background:#E6F4E6;color:#1B5326}.z-kl{background:#FFF0B8;color:#5E4300}.z-rah{background:#FBE4DF;color:#7A2E2A}
+.z-fol{background:#FDE8F0;color:#7A1A43}.z-hip{background:#F3E8FB;color:#4E2368}.z-son{background:#B0306A;color:#fff}.z-yok{background:#ECEEF0;color:#3D4650}.z-men{background:#F6CFCB;color:#8A1F1F}
+
+/* geri bildirim */
+.tanim{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (max-width:700px){.tanim{grid-template-columns:1fr}}
+.tanim>div{border-radius:12px;padding:10px 12px;font-size:15px}
+.tanim .neg{background:#FBE9E7;color:#6B1C12}
+.tanim .poz{background:#E6F4E6;color:#1B5326}
+.an-metin{font-size:16.5px;color:var(--metin-2);margin:10px 0}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s12-acik);color:var(--s12-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:18%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s12-yazi)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Üreme</span>
+    <h1>Menstrual Döngü</h1>
+    <p class="giris">Üreme döneminde yumurtalık ve rahimde yaklaşık 28 günde bir tekrarlanan değişimlere <b>menstrual döngü</b> denir. Bu değişimleri hipotalamus, hipofiz ve yumurtalık hormonları birbirini denetleyerek yönetir. Günleri ilerlet; hormonları, yumurtalığı ve rahim duvarını aynı anda izle.</p>
+  </header>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="organ"><span class="no">2</span>Organlarda izle</button>
+    <button data-adim="izle"><span class="no">3</span>Döngüyü izle</button>
+    <button data-adim="geri"><span class="no">4</span>Geri bildirim</button>
+    <button data-adim="senaryo"><span class="no">5</span>Ne olursa?</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; döngüyü izledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, izlemeye geç</button>
+        <button class="btn btn-ikincil" data-git="organ">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ORGANLARDA İZLE -->
+  <section class="bolum" id="b-organ">
+    <div class="kart">
+      <h2>Hormonlar ve üreme organları</h2>
+      <p class="ince" style="margin:0 0 10px">Solda hormonların vücuttaki yolu, sağda yumurtalık, fallop tüpleri ve rahim büyütülmüş olarak görülüyor. Oositin yolculuğunu adım adım izle; döllenme olursa ve olmazsa neler değiştiğini karşılaştır.</p>
+      <div class="ayarlar" style="margin:0 0 10px">
+        <div class="seg" id="org-mod"><button data-v="evet" aria-pressed="true">Döllenme olursa</button><button data-v="hayir" aria-pressed="false">Döllenme olmazsa</button></div>
+        <div class="ayar"><span class="et">Bu döngüde yumurtlayan</span>
+          <div class="seg" id="org-taraf"><button data-v="sol" aria-pressed="true">Soldaki yumurtalık</button><button data-v="sag" aria-pressed="false">Sağdaki yumurtalık</button></div></div>
+      </div>
+      <div class="serit" id="org-serit"></div>
+      <div class="kontrol">
+        <button class="ikon" id="org-basa" aria-label="Başa dön" title="Başa dön">⏮</button>
+        <button class="ikon" id="org-onceki" aria-label="Önceki adım" title="Önceki adım">◀</button>
+        <button class="ikon ana" id="org-oynat">▶ Oynat</button>
+        <button class="ikon" id="org-sonraki" aria-label="Sonraki adım" title="Sonraki adım">▶</button>
+      </div>
+    </div>
+    <div class="kart" style="padding:10px">
+      <div class="tuval-kap"><canvas class="organ-tuval" id="organ-tuval" role="img" aria-label="Kadın silüetinde hipotalamus, hipofiz ve hormon yolları; büyütülmüş yumurtalık, fallop tüpleri ve rahim"></canvas></div>
+      <p class="dipnot">Genellikle her döngüde yumurtalıklardan yalnızca biri yumurtlar; animasyon her yeniden başladığında öteki yumurtalığa geçer. Sol ve sağ, şekle bakana göredir. Çizim şematiktir; organların boyutları ve oositin büyüklüğü gerçek oranlarda değildir. Okların kalınlığı hormon düzeyini gösterir.</p>
+    </div>
+    <div class="kart">
+      <h2 id="org-baslik"></h2>
+      <p class="an-metin" id="org-metin" style="margin-top:0"></p>
+      <div id="org-zincir"></div>
+      <div class="sayaclar" id="org-say"></div>
+      <button class="btn btn-ana" data-git="izle" style="margin-top:14px">Döngüyü gün gün izlemeye geç →</button>
+    </div>
+  </section>
+
+  <!-- 3. DÖNGÜYÜ İZLE -->
+  <section class="bolum" id="b-izle">
+    <div class="kart">
+      <div class="kontrol">
+        <button class="ikon" id="ana-basa" aria-label="1. güne dön" title="1. güne dön">⏮</button>
+        <button class="ikon ana" id="ana-oynat">▶ Oynat</button>
+        <span class="gun-goster" id="ana-gun">1. gün</span>
+        <input type="range" id="ana-k" min="0" max="27.99" step="0.01" value="0" aria-label="Döngünün günü">
+      </div>
+      <div class="ayarlar">
+        <div class="ayar"><span class="et">Hız</span>
+          <div class="seg" id="ana-hiz"><button data-v="0.5" aria-pressed="false">Yavaş</button><button data-v="1" aria-pressed="true">Normal</button><button data-v="2" aria-pressed="false">Hızlı</button></div></div>
+        <div class="ayar"><span class="et">Hormonlar</span><div class="cipler" id="ana-cip"></div></div>
+      </div>
+      <div class="hizli" id="ana-hizli"></div>
+    </div>
+
+    <div class="kart" style="padding:10px">
+      <div class="tuval-kap"><canvas class="dongu" id="ana-tuval" role="img" aria-label="Menstrual döngüde yumurtalık, hormon düzeyleri ve rahim duvarının günlere göre değişimi"></canvas></div>
+      <p class="dipnot">Çizimin üzerinde parmağını ya da fareni sürükleyerek de günü değiştirebilirsin. Hormon eğrileri şematiktir; gerçek değerler ve döngünün uzunluğu kişiden kişiye değişir. GnRH aslında kısa aralıklı atımlar hâlinde salgılanır; burada ortalama düzeyi gösterilmiştir.</p>
+    </div>
+
+    <div class="izgara">
+      <div class="kart">
+        <div class="gun-ust"><span class="gun-no" id="gun-no">1. gün</span><span class="evre-rozet" id="evre-rozet"></span></div>
+        <div class="uc">
+          <div><h3>Yumurtalıkta</h3><p id="t-yum"></p></div>
+          <div><h3>Rahimde</h3><p id="t-rah"></p></div>
+          <div><h3>Hormonlar</h3><p id="t-hor"></p></div>
+        </div>
+      </div>
+      <div class="kart">
+        <h3>Kandaki hormon düzeyleri</h3>
+        <div id="ana-bar"></div>
+        <p class="dipnot">Hipotalamus GnRH (serbest bırakıcı faktör, RF) salgılar; GnRH hipofizi FSH ve LH salgılamaya uyarır.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GERİ BİLDİRİM -->
+  <section class="bolum" id="b-geri">
+    <div class="kart">
+      <h2>Bezler birbirini nasıl denetler?</h2>
+      <p class="ince" style="margin:0 0 10px">Döngünün beş anını seç. Okların kalınlığı o andaki hormon düzeyini gösterir. Soldaki geri bildirim yolu, yumurtalık hormonlarının hipotalamus ve hipofizi nasıl etkilediğini gösterir.</p>
+      <div class="serit" id="an-serit"></div>
+      <div class="tuval-kap"><canvas class="geri-tuval" id="geri-tuval" role="img" aria-label="Hipotalamus, hipofiz, yumurtalık ve rahim arasındaki hormon ilişkileri ve geri bildirim"></canvas></div>
+      <p class="an-metin" id="an-metin"></p>
+      <button class="btn btn-ikincil" id="an-goster">Bu anı döngüde göster →</button>
+      <div class="tanim">
+        <div class="neg"><b>Negatif geri bildirim (−):</b> Bir hormonun artması, kendisini salgılatan bezlerin çalışmasını azaltır. Böylece hormon düzeyi dengede tutulur.</div>
+        <div class="poz"><b>Pozitif geri bildirim (+):</b> Bir hormonun artması, salgılatan bezlerin çalışmasını daha da artırır. Döngüde yalnızca ovulasyondan hemen önce görülür.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SENARYOLAR -->
+  <section class="bolum" id="b-senaryo">
+    <div class="kart">
+      <h2>Ne olursa ne olur?</h2>
+      <p class="ince" style="margin:0 0 10px">Bir durum seç ve döngüyü oynat. Kesik çizgiler normal döngüdeki hormon düzeylerini gösterir.</p>
+      <div class="serit" id="sen-serit"></div>
+      <div class="kontrol">
+        <button class="ikon" id="sen-basa" aria-label="1. güne dön" title="1. güne dön">⏮</button>
+        <button class="ikon ana" id="sen-oynat">▶ Oynat</button>
+        <span class="gun-goster" id="sen-gun">1. gün</span>
+        <input type="range" id="sen-k" min="0" max="27.99" step="0.01" value="0" aria-label="Günü seç">
+      </div>
+      <div class="ayarlar">
+        <div class="ayar"><span class="et">Hız</span>
+          <div class="seg" id="sen-hiz"><button data-v="0.5" aria-pressed="false">Yavaş</button><button data-v="1" aria-pressed="true">Normal</button><button data-v="2" aria-pressed="false">Hızlı</button></div></div>
+        <label class="onay"><input type="checkbox" id="sen-hayalet" checked> Normal döngüyü kesik çizgiyle göster</label>
+        <div class="ayar"><span class="et">Hormonlar</span><div class="cipler" id="sen-cip"></div></div>
+      </div>
+    </div>
+
+    <div class="kart" style="padding:10px">
+      <div class="tuval-kap"><canvas class="dongu" id="sen-tuval" role="img" aria-label="Seçilen durumda yumurtalık, hormon düzeyleri ve rahim duvarı"></canvas></div>
+      <p class="dipnot" id="sen-dipnot"></p>
+    </div>
+
+    <div class="kart">
+      <h2 id="sen-baslik"></h2>
+      <div class="sen-metin" id="sen-metin"></div>
+      <div class="sayaclar" id="sen-say"></div>
+    </div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Evreler (28 günlük bir döngüde)</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Evre</th><th>Ne zaman?</th><th>Yumurtalıkta</th><th>Rahimde</th><th>Öne çıkan hormonlar</th></tr></thead>
+          <tbody>
+            <tr><th>I. Folikül evresi</th><td>1–13. gün (10–14 gün sürer)</td><td>FSH ve LH etkisiyle folikül büyür, olgunlaşır; folikül östrojen salgılar.</td><td>İlk günlerde menstruasyon; sonra östrojenin etkisiyle duvar kalınlaşır.</td><td>FSH, LH; östrojen giderek yükselir</td></tr>
+            <tr><th>II. Ovulasyon evresi</th><td>14. gün (14–16. gün)</td><td>Olgun folikül yırtılır; Mayoz II'nin metafazında bekleyen ikincil oosit serbest kalır.</td><td>Duvar kalınlaşmış durumdadır.</td><td>Östrojen tepe yapar → pozitif geri bildirim → LH dalgası</td></tr>
+            <tr><th>III. Korpus luteum (sarı cisim) evresi</th><td>15–28. gün (13–15 gün sürer)</td><td>Yırtılan folikül korpus luteuma dönüşür; döllenme olmazsa bozulur.</td><td>Kılcal damarlar artar, bezler salgı yapar; duvar en kalın hâlini alır.</td><td>Progesteron (ve östrojen) yüksek; negatif geri bildirimle GnRH, FSH, LH düşük</td></tr>
+            <tr><th>IV. Menstruasyon evresi</th><td>Döllenme olmazsa; ortalama 5 gün</td><td>Korpus luteum bozulmuştur; yeni foliküller büyümeye başlar.</td><td>Damarlar büzülür, duvarın iç tabakası dökülür (âdet kanaması).</td><td>Progesteron ve östrojen düşük; negatif geri bildirim kalkar, FSH artar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dipnot" style="margin-top:-8px">Kanamanın başladığı gün yeni döngünün 1. günü sayılır. Bu yüzden menstruasyon hem bir döngünün son evresidir hem de yeni döngünün folikül evresinin ilk günleriyle aynı zamana denk gelir.</p>
+
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>Hipotalamus <b>GnRH</b> salgılayarak hipofizi uyarır; hipofizden salgılanan <b>FSH</b> folikülü büyütür, <b>LH</b> ovulasyonu başlatır ve korpus luteumu oluşturur.</li>
+        <li>Folikül <b>östrojen</b> salgılar; östrojen rahim duvarını kalınlaştırır. Korpus luteum bol <b>progesteron</b> salgılar; progesteron rahim duvarını embriyonun tutunmasına hazırlar.</li>
+        <li>Östrojen ve progesteron çoğu zaman hipotalamus ve hipofize <b>negatif geri bildirim</b> yapar. Yalnızca ovulasyondan hemen önce, yüksek östrojen <b>pozitif geri bildirim</b> yapar ve <b>LH dalgasını</b> başlatır.</li>
+        <li>Döllenme olmazsa korpus luteum bozulur, progesteron düşer, rahim duvarı dökülür: <b>menstruasyon</b>. Döllenme olursa embriyo salgıladığı bir hormonla korpus luteumu uyarır; korpus luteum progesteron salgılamayı sürdürür, progesteron rahim duvarını korur: menstruasyon olmaz.</li>
+        <li>Ovulasyonla atılan hücre <b>ikincil oosittir</b>; Mayoz II ancak sperm girerse tamamlanır (bkz. <a href="../gametogenez/">Spermatogenez ve Oogenez</a>).</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 7. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ---------- yardımcılar ---------- */
+const W = 1000, H = 620, X0 = 132, X1 = 982;
+const FONT = "Inter, system-ui, \"Segoe UI\", Roboto, Arial, sans-serif";
+const $ = s => document.querySelector(s);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+function hazirla(cv, lw, lh) {
+  const w = cv.clientWidth; if (!w) return null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pw = Math.round(w * dpr), ph = Math.round(w * lh / lw * dpr);
+  if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(pw / lw, 0, 0, ph / lh, 0, 0);
+  return ctx;
+}
+function yaz(ctx, t, x, y, o) {
+  o = o || {};
+  ctx.font = (o.kalin ? "700 " : "600 ") + (o.boyut || 15) + "px " + FONT;
+  ctx.textAlign = o.hiza || "center"; ctx.textBaseline = "middle";
+  if (o.hale !== false) { ctx.lineWidth = 5; ctx.strokeStyle = o.hale || "rgba(255,255,255,.92)"; ctx.lineJoin = "round"; ctx.strokeText(t, x, y); }
+  ctx.fillStyle = o.renk || "#16211C"; ctx.fillText(t, x, y);
+}
+function daire(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, Math.max(0.1, r), 0, 2 * Math.PI); }
+function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+function renkKaris(a, b, t) {
+  const A = hex(a), B = hex(b);
+  return "#" + A.map((v, i) => Math.round(lerp(v, B[i], clamp(t, 0, 1))).toString(16).padStart(2, "0")).join("");
+}
+function yuvarlak(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+}
+function okCiz(ctx, x1, y1, x2, y2, renk, kal, al) {
+  const a = Math.atan2(y2 - y1, x2 - x1), bas = 8 + kal * 1.3;
+  ctx.globalAlpha = al; ctx.strokeStyle = renk; ctx.fillStyle = renk; ctx.lineWidth = kal; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * bas * 0.8, y2 - Math.sin(a) * bas * 0.8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(a - 0.5) * bas, y2 - Math.sin(a - 0.5) * bas);
+  ctx.lineTo(x2 - Math.cos(a + 0.5) * bas, y2 - Math.sin(a + 0.5) * bas); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- hormon modeli (bağıl düzeyler, 0–1) ---------- */
+const HOR = [
+  { k: "gnrh", ad: "GnRH", yer: "hipotalamus", renk: "#7B3FA0" },
+  { k: "fsh", ad: "FSH", yer: "hipofiz", renk: "#2E7D3A" },
+  { k: "lh", ad: "LH", yer: "hipofiz", renk: "#D08A00" },
+  { k: "e", ad: "Östrojen", yer: "folikül, korpus luteum", renk: "#D9473B" },
+  { k: "p", ad: "Progesteron", yer: "korpus luteum", renk: "#2F5DAA" }
+];
+function sar(x) { x = ((x % 28) + 28) % 28; return x > 14 ? x - 28 : x; }
+function ga(d, mu, sl, sr) { const x = sar(d - mu), s = x < 0 ? sl : sr; return Math.exp(-x * x / (2 * s * s)); }
+function normalH(d) {
+  return {
+    gnrh: 0.27 + 0.22 * ga(d, 13.4, 1.6, 1.0) + 0.08 * ga(d, 2, 3, 3) - 0.08 * ga(d, 21, 4, 4),
+    fsh: 0.16 + 0.24 * ga(d, 2.5, 3.5, 3) + 0.27 * ga(d, 13.9, 0.9, 0.7),
+    lh: 0.13 + 0.85 * ga(d, 13.9, 0.9, 0.7),
+    e: 0.1 + 0.78 * ga(d, 12.9, 2.8, 1.0) + 0.38 * ga(d, 21.5, 3, 2.8),
+    p: 0.05 + 0.85 * ga(d, 21.3, 3.3, 2.6)
+  };
+}
+function karis(a, b, t) { const r = {}; for (const k in a) r[k] = lerp(a[k], b[k], t); return r; }
+
+/* yumurtalıktaki yapı: f = folikül (g: büyüme 0–1, ger: gerileme), o = ovulasyon (t), c = korpus luteum (y: oluşma, boz: bozulma) */
+function normalYum(d, korunur) {
+  if (d < 13.6) return { k: "f", g: d / 13.6, ger: 0 };
+  if (d < 14.6) return { k: "o", t: d - 13.6 };
+  return { k: "c", y: ss(14.6, 16.8, d), boz: korunur ? 0 : ss(22.5, 27.9, d) };
+}
+/* rahim duvarı: th kalınlık, sec damarlanma/salgı, kan menstruasyon, dar damar büzülmesi */
+function menstr(d) { return { th: lerp(0.92, 0.2, ss(0, 5, d)), sec: 0.6 * (1 - ss(0, 3, d)), kan: 1 - ss(3.8, 5, d), dar: 0 }; }
+function normalRah(d) {
+  if (d < 5) return menstr(d);
+  if (d < 14) return { th: lerp(0.2, 0.58, (d - 5) / 9), sec: 0, kan: 0, dar: 0 };
+  return { th: lerp(0.58, 1, ss(14, 22, d)) - 0.08 * ss(25, 28, d), sec: ss(14, 20, d), kan: 0, dar: ss(24.5, 28, d) };
+}
+
+const SERIT_NORMAL = {
+  yum: [[0, 13.4, "Folikül evresi", "fol"], [13.4, 14.6, "Ovulasyon", "ovu"], [14.6, 28, "Korpus luteum (sarı cisim) evresi", "kl"]],
+  rah: [[0, 5, "Menstruasyon", "men"], [5, 14.6, "Rahim duvarı kalınlaşır", "kal"], [14.6, 28, "Rahim duvarı gebeliğe hazırlanır", "haz"]]
+};
+
+const SEN = {
+  normal: {
+    ad: "Normal döngü", L: 28, ovu: 13.9,
+    h: normalH, yum: d => normalYum(d, false), rah: normalRah, serit: SERIT_NORMAL,
+    baslik: "Normal döngü",
+    metin: ["Karşılaştırma için normal, 28 günlük döngü. Diğer durumları seçtiğinde bu döngünün hormon düzeyleri kesik çizgiyle gösterilir."],
+    say: [["Ovulasyon", "14. gün"], ["Korpus luteum", "Oluşur, sonra bozulur"], ["Rahim duvarı", "Kalınlaşır, sonra dökülür"], ["Sonraki menstruasyon", "29. gün (yeni döngü)"]]
+  },
+  dollenme: {
+    ad: "Döllenme olursa", L: 35, ovu: 13.9, embriyo: 21.5,
+    h: d => karis(normalH(d), { gnrh: 0.16, fsh: 0.1, lh: 0.09, e: 0.6 + 0.008 * Math.max(0, d - 21), p: 0.9 + 0.004 * Math.max(0, d - 24) }, ss(19, 24, d)),
+    yum: d => normalYum(d, true),
+    rah: d => d < 22 ? normalRah(d) : { th: 1, sec: 1, kan: 0, dar: 0 },
+    serit: {
+      yum: [[0, 13.4, "Folikül evresi", "fol"], [13.4, 14.6, "Ovulasyon", "ovu"], [14.6, 35, "Korpus luteum korunur", "kl"]],
+      rah: [[0, 5, "Menstruasyon", "men"], [5, 14.6, "Rahim duvarı kalınlaşır", "kal"], [14.6, 21.5, "Gebeliğe hazırlanır", "haz"], [21.5, 35, "Embriyo tutundu · menstruasyon olmaz", "emb"]]
+    },
+    baslik: "Döllenme olursa",
+    metin: [
+      "Ovulasyondan sonra ikincil oosit fallop tüpünde bir spermle döllenirse <b>Mayoz II tamamlanır</b> ve zigot oluşur. Zigot bölünerek rahme doğru ilerler; döllenmeden yaklaşık 7 gün sonra embriyo rahim duvarına tutunur.",
+      "Kim kimi uyarır? <b>Embriyo</b>, salgıladığı bir hormonla <b>korpus luteumu uyarır</b> → uyarılan korpus luteum dağılmaz, <b>progesteron</b> ve östrojen salgılamayı sürdürür → progesteron <b>rahim duvarını korur</b>, duvar dökülmez: <b>menstruasyon olmaz</b>.",
+      "Yüksek progesteron ve östrojen hipotalamus ve hipofizi baskılar (negatif geri bildirim): GnRH, FSH ve LH düşük kalır; yeni folikül gelişmez, ovulasyon olmaz.",
+      "Normal döngüde 29. gün yeni menstruasyonun başladığı gündü. Kaydırıcıyı 28. günün ötesine götür ve farkı gör."
+    ],
+    say: [["Ovulasyon", "14. gün (oldu)"], ["Korpus luteum", "Korunur"], ["Progesteron", "Yüksek kalır"], ["Menstruasyon", "Olmaz"]], fk: [1, 2, 3]
+  },
+  lhYok: {
+    ad: "LH dalgası olmazsa", L: 28,
+    h: d => {
+      const n = normalH(d);
+      return {
+        gnrh: 0.27 + 0.08 * ga(d, 2, 3, 3), fsh: 0.16 + 0.24 * ga(d, 2.5, 3.5, 3), lh: 0.14,
+        e: d < 12.9 ? n.e : 0.1 + 0.78 * Math.exp(-Math.pow(d - 12.9, 2) / (2 * 5 * 5)), p: 0.06
+      };
+    },
+    yum: d => d < 13.6 ? { k: "f", g: d / 13.6, ger: 0 } : { k: "f", g: 1, ger: ss(15, 26, d) },
+    rah: d => d < 5 ? menstr(d) : { th: lerp(0.2, 0.62, ss(5, 16, d)), sec: 0, kan: 0, dar: 0 },
+    serit: {
+      yum: [[0, 13.4, "Folikül evresi", "fol"], [13.4, 28, "Ovulasyon olmaz · folikül geriler", "yok"]],
+      rah: [[0, 5, "Menstruasyon", "men"], [5, 28, "Duvar kalınlaşır ama gebeliğe hazırlanmaz", "yok"]]
+    },
+    baslik: "LH dalgası olmazsa",
+    metin: [
+      "Folikül FSH ile büyür, östrojen yükselir. Ama hipofizden <b>LH dalgası gelmez</b>.",
+      "Olgun folikül <b>yırtılmaz, ovulasyon olmaz</b>; folikül bir süre sonra geriler. Ovulasyon olmadığı için döllenebilecek bir oosit de yoktur.",
+      "Yırtılan folikül olmadığından <b>korpus luteum oluşmaz</b> ve progesteron yükselmez. Rahim duvarı östrojenle kalınlaşır ama progesteron olmadığı için gebeliğe hazırlanmaz: kılcal damarlar ve salgı artmaz."
+    ],
+    say: [["Ovulasyon", "Olmaz"], ["Korpus luteum", "Oluşmaz"], ["Progesteron", "Düşük kalır"], ["Rahim duvarı", "Gebeliğe hazırlanmaz"]], fk: [0, 1, 2, 3]
+  },
+  fshAz: {
+    ad: "FSH yetersizse", L: 28,
+    h: d => ({ gnrh: 0.33 + 0.06 * ga(d, 2, 3, 3), fsh: 0.07, lh: 0.11, e: 0.08, p: 0.05 }),
+    yum: d => ({ k: "f", g: 0.12 * ss(0, 6, d) + 0.02, ger: 0 }),
+    rah: d => d < 5 ? menstr(d) : { th: lerp(0.2, 0.26, ss(5, 12, d)), sec: 0, kan: 0, dar: 0 },
+    serit: {
+      yum: [[0, 28, "Folikül gelişmez · ovulasyon olmaz", "yok"]],
+      rah: [[0, 5, "Menstruasyon", "men"], [5, 28, "Rahim duvarı kalınlaşmaz", "yok"]]
+    },
+    baslik: "FSH yetersizse",
+    metin: [
+      "Hipofizden yeterli <b>FSH salgılanmıyor</b>.",
+      "FSH olmadan <b>folikül büyümez</b>, bu yüzden östrojen salgılanmaz. Östrojen yükselmediği için rahim duvarı <b>kalınlaşmaz</b>.",
+      "Östrojen tepe yapmadığı için pozitif geri bildirim ve <b>LH dalgası da oluşmaz</b>: ovulasyon olmaz, korpus luteum oluşmaz. Döngüyü FSH başlatır; FSH olmadan zincirin ilk halkası kopar."
+    ],
+    say: [["Folikül gelişimi", "Olmaz"], ["Östrojen", "Düşük kalır"], ["Ovulasyon", "Olmaz"], ["Rahim duvarı", "İnce kalır"]], fk: [0, 1, 2, 3]
+  },
+  yuksek: {
+    ad: "Östrojen ve progesteron hep yüksek", L: 28,
+    h: d => karis(normalH(d), { gnrh: 0.14, fsh: 0.08, lh: 0.08, e: 0.5, p: 0.58 }, ss(0, 2.5, d)),
+    yum: d => ({ k: "f", g: 0.16 * ss(0, 6, d) + 0.02, ger: 0 }),
+    rah: d => d < 5 ? menstr(d) : { th: lerp(0.2, 0.45, ss(5, 11, d)), sec: 0.35 * ss(5, 11, d), kan: 0, dar: 0 },
+    serit: {
+      yum: [[0, 28, "Folikül olgunlaşmaz · ovulasyon olmaz", "yok"]],
+      rah: [[0, 5, "Menstruasyon", "men"], [5, 28, "Duvar orta kalınlıkta, değişmeden kalır", "yok"]]
+    },
+    baslik: "Östrojen ve progesteron hep yüksek tutulursa",
+    metin: [
+      "Kanda östrojen ve progesteron döngü boyunca <b>yüksek tutuluyor</b> (dışarıdan verilmiş gibi düşün).",
+      "Yüksek östrojen ve progesteron hipotalamus ve hipofize sürekli <b>negatif geri bildirim</b> yapar: GnRH, FSH ve LH düşük kalır. FSH düşük olduğu için folikül olgunlaşmaz. Progesteron yüksekken östrojen pozitif geri bildirim yapamaz; <b>LH dalgası oluşmaz, ovulasyon olmaz</b>.",
+      "Hormonlu doğum kontrol hapları bu ilkeyle çalışır."
+    ],
+    say: [["FSH ve LH", "Düşük kalır"], ["Folikül", "Olgunlaşmaz"], ["Ovulasyon", "Olmaz"], ["Rahim duvarı", "Değişmeden kalır"]], fk: [0, 1, 2]
+  }
+};
+const SEN_SIRA = ["normal", "dollenme", "lhYok", "fshAz", "yuksek"];
+
+/* ---------- yumurtalık çizimleri ---------- */
+const BANT = "#FDF1F4";
+function oositCiz(ctx, x, y, r, korona) {
+  if (korona) {
+    ctx.fillStyle = "#F7CDA9"; ctx.strokeStyle = "#C9835A"; ctx.lineWidth = 0.8;
+    for (let i = 0; i < 11; i++) { const a = i / 11 * Math.PI * 2; daire(ctx, x + Math.cos(a) * (r + 3.2), y + Math.sin(a) * (r + 3.2), 2.6); ctx.fill(); ctx.stroke(); }
+  }
+  ctx.fillStyle = "#FBE3EC"; ctx.strokeStyle = "#B0306A"; ctx.lineWidth = 1.5; daire(ctx, x, y, r); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "rgba(176,48,106,.5)"; daire(ctx, x, y, r * 0.38); ctx.fill();
+}
+function folikulCiz(ctx, g, ger) {
+  const R = 8 + 30 * g;
+  if (g < 0.3) {
+    const or = 4.6 + 4 * g, n = 9;
+    ctx.fillStyle = "#FDE9DA"; daire(ctx, 0, 0, or + 6); ctx.fill();
+    ctx.fillStyle = "#F4B98F"; ctx.strokeStyle = "#C9835A"; ctx.lineWidth = 0.8;
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; daire(ctx, Math.cos(a) * (or + 2.9), Math.sin(a) * (or + 2.9), 2.9); ctx.fill(); ctx.stroke(); }
+    oositCiz(ctx, 0, 0, or, false);
+  } else {
+    ctx.fillStyle = "#F8D2BF"; daire(ctx, 0, 0, R + 3.5); ctx.fill();
+    ctx.fillStyle = "#F4B98F"; ctx.strokeStyle = "#C9835A"; ctx.lineWidth = 1.3; daire(ctx, 0, 0, R); ctx.fill(); ctx.stroke();
+    const n = Math.round(16 + 44 * g);
+    ctx.fillStyle = "rgba(190,115,75,.35)";
+    for (let i = 0; i < n; i++) { const a = i * 2.39996, rr = R * 0.9 * Math.sqrt((i + 0.5) / n); daire(ctx, Math.cos(a) * rr, Math.sin(a) * rr, 1.3); ctx.fill(); }
+    const a = ss(0.45, 1, g);
+    if (a > 0) {
+      ctx.fillStyle = "#FFF4E6"; ctx.strokeStyle = "#E2A77F"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(R * 0.1, R * 0.1, R * (0.12 + 0.6 * a), R * (0.1 + 0.56 * a), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    oositCiz(ctx, -R * 0.48 * a, -R * 0.44 * a, 6 + 2.5 * g, false);
+  }
+  if (ger > 0) { ctx.fillStyle = "rgba(205,205,200," + (0.7 * ger) + ")"; daire(ctx, 0, 0, R + 4); ctx.fill(); }
+}
+const OOS_ACI = Math.atan2(-0.44, -0.48);   // folikül içindeki oositin yönü; yırtılma bu yönde olur
+let ovulZemin = BANT;
+function ovulCiz(ctx, t, oositsiz) {
+  const R = 38 - 5 * t, m = OOS_ACI;
+  folikulCiz(ctx, 1, 0);
+  // yırtılma: oositin bulunduğu tarafta açıklık
+  const ac = 0.15 + 0.45 * Math.min(1, t * 2.5);
+  ctx.fillStyle = ovulZemin; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R + 5, m - ac, m + ac); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#FFF4E6"; daire(ctx, 0, 0, R * 0.25); ctx.fill();
+  // sıvı damlaları
+  ctx.fillStyle = "rgba(226,167,127,.55)";
+  for (let i = 0; i < 4; i++) { const u = (t * 1.4 + i * 0.22) % 1; daire(ctx, Math.cos(m + (i - 1.5) * 0.25) * (R + u * 22), Math.sin(m + (i - 1.5) * 0.25) * (R + u * 22), 2.2); ctx.fill(); }
+  // oosit dışarı çıkıyor
+  const k = ss(0, 1, t), sx = -R * 0.48, sy = -R * 0.44, ex = Math.cos(m) * (R + 20), ey = Math.sin(m) * (R + 20);
+  if (!oositsiz) oositCiz(ctx, lerp(sx, ex, k), lerp(sy, ey, k), 8, false);
+}
+function klCiz(ctx, y, boz) {
+  const R = (27 + 9 * y) * (1 - 0.75 * boz);   // bozuldukça küçülür
+  const c = renkKaris(renkKaris("#F4B98F", "#F2C531", y), "#E6DFCB", boz);
+  ctx.fillStyle = c; ctx.strokeStyle = renkKaris("#B8860B", "#A49D88", boz); ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, r = R * (1 + 0.07 * Math.sin(7 * a)); i ? ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = renkKaris(renkKaris("#E8A877", "#E0AE1E", y), "#D5CDB6", boz);
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + 0.3; daire(ctx, Math.cos(a) * R * 0.5, Math.sin(a) * R * 0.5, R * 0.2); ctx.fill(); }
+  daire(ctx, 0, 0, R * 0.22); ctx.fill();
+}
+function yapiCiz(ctx, x, y, st, s, al, oositsiz) {
+  ctx.save(); ctx.translate(x, y);
+  const k = st.k === "f" ? s * (1 - 0.35 * (st.ger || 0)) : s;
+  ctx.scale(k, k); ctx.globalAlpha = al * (st.k === "c" ? 1 - ss(0.7, 1, st.boz) : 1);   // bozulan korpus luteum kaybolur
+  if (st.k === "f") folikulCiz(ctx, st.g, st.ger || 0);
+  else if (st.k === "o") ovulCiz(ctx, st.t, oositsiz);
+  else klCiz(ctx, st.y, st.boz);
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function yapiAdi(st) {
+  if (st.k === "o") return "Yumurtlama (ovulasyon)";
+  if (st.k === "c") return st.boz > 0.97 ? "Korpus luteum kayboldu" : st.boz > 0.35 ? "Bozulan korpus luteum" : "Korpus luteum";
+  if (st.ger > 0.25) return "Gerileyen folikül";
+  if (st.g < 0.3) return "Primer folikül";
+  return st.g > 0.9 ? "Olgun folikül" : "Büyüyen folikül";
+}
+
+/* ---------- döngü çizimi ---------- */
+const RENK_SERIT = {
+  fol: ["#FDE8F0", "#7A1A43"], ovu: ["#B0306A", "#FFFFFF"], kl: ["#FFF0B8", "#5E4300"],
+  men: ["#F6CFCB", "#8A1F1F"], kal: ["#FBE4DF", "#7A2E2A"], haz: ["#F3E3F8", "#4E2368"],
+  yok: ["#ECEEF0", "#3D4650"], emb: ["#E6F4E6", "#1B5326"]
+};
+const OY = 96, GY0 = 168, GY1 = 384, RAH_LANE = 396, BASE = 572;
+const gy = v => GY1 - v * (GY1 - GY0) / 1.05;
+
+function seritCiz(ctx, X, liste, y, h) {
+  const dar = ([a, b]) => X(b) - X(a) - 3 < 60;
+  // dar bölümler en son çizilir ki etiketleri komşu bölümlerin altında kalmasın
+  liste.filter(s => !dar(s)).concat(liste.filter(dar)).forEach(([a, b, ad, tip]) => {
+    const x1 = X(a) + 1.5, x2 = X(b) - 1.5, w = x2 - x1, [bg, fg] = RENK_SERIT[tip];
+    ctx.fillStyle = bg; yuvarlak(ctx, x1, y, w, h, 7); ctx.fill();
+    let boy = 13.5;
+    ctx.font = "700 " + boy + "px " + FONT;
+    let tw = ctx.measureText(ad).width;
+    if (w < 60) { // dar bölüm: etiket hap biçiminde taşar
+      const pw = tw + 16;
+      ctx.fillStyle = bg; yuvarlak(ctx, (x1 + x2) / 2 - pw / 2, y, pw, h, 7); ctx.fill();
+      yaz(ctx, ad, (x1 + x2) / 2, y + h / 2 + 0.5, { boyut: boy, kalin: 1, renk: fg, hale: false });
+      return;
+    }
+    while (tw > w - 10 && boy > 11) { boy -= 0.5; ctx.font = "700 " + boy + "px " + FONT; tw = ctx.measureText(ad).width; }
+    let t = ad;
+    while (ctx.measureText(t).width > w - 10 && t.length > 3) t = t.slice(0, -2) + "…";
+    yaz(ctx, t, (x1 + x2) / 2, y + h / 2 + 0.5, { boyut: boy, kalin: 1, renk: fg, hale: false });
+  });
+}
+
+function donguCiz(v) {
+  const ctx = hazirla(v.cv, W, H); if (!ctx) return;
+  const S = SEN[v.sen], L = S.L, d = v.d;
+  const X = gun => X0 + gun / L * (X1 - X0);
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+
+  // sol etiketler
+  yaz(ctx, "Yumurtalık", 8, OY - 8, { hiza: "left", kalin: 1, boyut: 16, renk: "#7A1A43" });
+  yaz(ctx, "(ovaryum)", 8, OY + 12, { hiza: "left", boyut: 13, renk: "#55605A" });
+  yaz(ctx, "Kandaki", 8, (GY0 + GY1) / 2 - 10, { hiza: "left", kalin: 1, boyut: 16, renk: "#16211C" });
+  yaz(ctx, "hormon düzeyi", 8, (GY0 + GY1) / 2 + 10, { hiza: "left", kalin: 1, boyut: 16, renk: "#16211C" });
+  yaz(ctx, "Rahim duvarı", 8, 490, { hiza: "left", kalin: 1, boyut: 16, renk: "#8A1F1F" });
+  yaz(ctx, "(endometriyum)", 8, 510, { hiza: "left", boyut: 13, renk: "#55605A" });
+  yaz(ctx, "yüksek", X0 - 8, GY0 + 6, { hiza: "right", boyut: 12.5, renk: "#55605A" });
+  yaz(ctx, "düşük", X0 - 8, GY1 - 6, { hiza: "right", boyut: 12.5, renk: "#55605A" });
+
+  // yumurtalık bandı
+  ctx.fillStyle = BANT; ctx.strokeStyle = "#F2CFDA"; ctx.lineWidth = 1.5;
+  yuvarlak(ctx, X0 - 4, 40, X1 - X0 + 8, 116, 14); ctx.fill(); ctx.stroke();
+  const hayalet = [1.5, 4.5, 7.5, 10.5, 14.1, 17.5, 21, 24.5, 27.5];
+  if (L > 28) hayalet.push(31, 34);
+  hayalet.forEach(gd => { if (gd < L && Math.abs(gd - d) > 1.7) yapiCiz(ctx, X(gd), OY, S.yum(gd), 0.7, 0.5); });
+
+  // grafik ızgarası
+  ctx.strokeStyle = "#EEF0EC"; ctx.lineWidth = 1;
+  [0, 0.25, 0.5, 0.75, 1].forEach(t => { ctx.beginPath(); ctx.moveTo(X0, gy(t)); ctx.lineTo(X1, gy(t)); ctx.stroke(); });
+  ctx.strokeStyle = "#C9CFC9"; ctx.beginPath(); ctx.moveTo(X0, GY0 - 4); ctx.lineTo(X0, GY1); ctx.lineTo(X1, GY1); ctx.stroke();
+  if (S.ovu != null) {
+    ctx.strokeStyle = "rgba(176,48,106,.45)"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(X(S.ovu), 40); ctx.lineTo(X(S.ovu), BASE); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // normal döngü (kesik)
+  const gorunur = HOR.filter(h => !v.gizli.has(h.k));
+  if (v.hayalet && v.sen !== "normal") {
+    gorunur.forEach(h => {
+      ctx.strokeStyle = h.renk; ctx.globalAlpha = 0.42; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      for (let x = X0; x <= X1; x += 3) { const gd = (x - X0) / (X1 - X0) * L, val = normalH(gd)[h.k]; x === X0 ? ctx.moveTo(x, gy(val)) : ctx.lineTo(x, gy(val)); }
+      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    });
+  }
+  gorunur.forEach(h => {
+    ctx.strokeStyle = h.renk; ctx.lineWidth = 3.2; ctx.lineJoin = "round";
+    ctx.beginPath();
+    for (let x = X0; x <= X1; x += 2) { const gd = (x - X0) / (X1 - X0) * L, val = S.h(gd)[h.k]; x === X0 ? ctx.moveTo(x, gy(val)) : ctx.lineTo(x, gy(val)); }
+    ctx.stroke();
+  });
+
+  // rahim duvarı: yalnızca bugüne kadar olan kısım çizilir (gelecek görünmez)
+  const xc = X(d);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, RAH_LANE + 28, xc, BASE - RAH_LANE); ctx.clip();
+  rahimCiz(ctx, S, L, X);
+  ctx.restore();
+
+  // gelecek günler soluk
+  ctx.fillStyle = "rgba(255,255,255,.62)"; ctx.fillRect(xc, 0, X1 + 10 - xc, BASE + 4);
+  // evre şeritleri (her zaman tam görünür)
+  seritCiz(ctx, X, S.serit.yum, 6, 26);
+  seritCiz(ctx, X, S.serit.rah, RAH_LANE, 26);
+  // rahim duvarının dökülmeyen kısmı: menstruasyondan sonra kalan kalınlık (5-6. gün) döngü boyunca hep vardır,
+  // bu yüzden ileriki günlerde de görünür; üstündeki kalınlaşma yalnızca o güne kadar çizilir
+  const kalanY = BASE - (12 + 120 * 0.2);
+  if (xc < X1) {
+    const gr = ctx.createLinearGradient(0, BASE - 140, 0, BASE);
+    gr.addColorStop(0, "#F5B3AE"); gr.addColorStop(1, "#E58A86");
+    ctx.fillStyle = gr; ctx.fillRect(xc, kalanY, X1 - xc, BASE - kalanY);
+    ctx.strokeStyle = "#C25A5A"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(xc, kalanY); ctx.lineTo(X1, kalanY); ctx.lineTo(X1, BASE); ctx.stroke();
+  }
+  ctx.fillStyle = "#A63D45"; ctx.fillRect(X0, BASE - 7, X1 - X0, 9);
+
+  // eksen
+  ctx.strokeStyle = "#8E9A94"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X0, BASE + 8); ctx.lineTo(X1, BASE + 8); ctx.stroke();
+  const etk = L > 28 ? [1, 5, 10, 14, 20, 25, 28, 32, 35] : [1, 5, 10, 14, 20, 25, 28];
+  etk.forEach(n => {
+    const x = X(n - 0.5);
+    ctx.beginPath(); ctx.moveTo(x, BASE + 4); ctx.lineTo(x, BASE + 12); ctx.stroke();
+    yaz(ctx, String(n), x, BASE + 24, { boyut: 13.5, renk: "#55605A" });
+  });
+  yaz(ctx, "gün", X1 + 2, BASE + 40, { hiza: "right", boyut: 13, renk: "#55605A" });
+  if (L > 28) {
+    ctx.strokeStyle = "#8A1F1F"; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(X(28), RAH_LANE + 28); ctx.lineTo(X(28), BASE + 8); ctx.stroke(); ctx.setLineDash([]);
+    yaz(ctx, "normalde burada", X(28) + 9, RAH_LANE + 44, { hiza: "left", boyut: 12.5, kalin: 1, renk: "#8A1F1F" });
+    yaz(ctx, "menstruasyon başlardı", X(28) + 9, RAH_LANE + 60, { hiza: "left", boyut: 12.5, kalin: 1, renk: "#8A1F1F" });
+  }
+
+  // imleç
+  ctx.strokeStyle = "#16211C"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(xc, 36); ctx.lineTo(xc, BASE + 8); ctx.stroke();
+  const st = S.yum(d);
+  yapiCiz(ctx, xc, OY, st, 1, 1);
+  yaz(ctx, yapiAdi(st), clamp(xc, X0 + 70, X1 - 70), 146, { boyut: 13, kalin: 1, renk: "#7A1A43" });
+  if (st.k === "o") yaz(ctx, "ikincil oosit", xc + 52, 52, { boyut: 12.5, renk: "#B0306A", hiza: "left" });
+  const H0 = S.h(d);
+  gorunur.forEach(h => {
+    ctx.fillStyle = "#fff"; daire(ctx, xc, gy(H0[h.k]), 6.5); ctx.fill();
+    ctx.fillStyle = h.renk; daire(ctx, xc, gy(H0[h.k]), 4.8); ctx.fill();
+  });
+  const gun = Math.min(L, Math.floor(d) + 1), et = gun + ". gün";
+  ctx.font = "700 15px " + FONT; const tw = ctx.measureText(et).width + 18;
+  const px = clamp(xc - tw / 2, X0 - 10, X1 + 10 - tw);
+  ctx.fillStyle = "#16211C"; yuvarlak(ctx, px, BASE + 13, tw, 24, 12); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(et, px + tw / 2, BASE + 25.5);
+  // dar ekranda kaydırmalı kap: imleç görünür kalsın
+  const kap = v.cv.parentElement;
+  if (!v.basili && kap.scrollWidth > kap.clientWidth + 2) {
+    const ix = xc / W * v.cv.clientWidth;
+    if (ix < kap.scrollLeft + 50 || ix > kap.scrollLeft + kap.clientWidth - 50) kap.scrollLeft = ix - kap.clientWidth / 2;
+  }
+}
+
+function rahimCiz(ctx, S, L, X) {
+  const yuz = gd => { const r = S.rah(gd); return BASE - (12 + 120 * r.th); };
+  const dusme = (x, r) => r.kan > 0 ? r.kan * (3 + 3 * Math.sin(x * 0.9) + 2.5 * Math.sin(x * 2.7)) : 0;
+  // gövde
+  const grad = ctx.createLinearGradient(0, BASE - 140, 0, BASE);
+  grad.addColorStop(0, "#F5B3AE"); grad.addColorStop(1, "#E58A86");
+  ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(X0, BASE);
+  for (let x = X0; x <= X1; x += 2) { const gd = (x - X0) / (X1 - X0) * L, r = S.rah(gd); ctx.lineTo(x, yuz(gd) + dusme(x, r)); }
+  ctx.lineTo(X1, BASE); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "#C25A5A"; ctx.lineWidth = 1.5; ctx.stroke();
+  // bezler
+  for (let gd = 0.45; gd < L; gd += 0.78) {
+    const r = S.rah(gd), x = X(gd), ust = yuz(gd) + 7 + dusme(x, r), alt = BASE - 6;
+    if (alt - ust < 6) continue;
+    const gen = 1.2 + 4.5 * r.sec, fr = 0.18 + 0.3 * r.sec;
+    ctx.strokeStyle = "#FDE7E3"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+    ctx.beginPath();
+    for (let y = ust; y <= alt; y += 2) { const xx = x + Math.sin((y - ust) * fr) * gen; y === ust ? ctx.moveTo(xx, y) : ctx.lineTo(xx, y); }
+    ctx.stroke();
+  }
+  // kan damarları
+  let i = 0;
+  for (let gd = 0.9; gd < L; gd += 1.55, i++) {
+    const r = S.rah(gd), x = X(gd) + 6, ust = yuz(gd) + 10 + dusme(x, r) + (BASE - yuz(gd)) * 0.3 * r.dar, alt = BASE - 2;
+    if (alt - ust < 10) continue;
+    const gen = 1.5 + 5 * r.sec;
+    ctx.strokeStyle = i % 2 ? "#4565B5" : "#B8323A"; ctx.globalAlpha = 0.8 - 0.35 * r.dar; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let y = alt; y >= ust; y -= 2) { const xx = x + Math.sin((alt - y) * 0.32) * gen; y === alt ? ctx.moveTo(xx, y) : ctx.lineTo(xx, y); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  // âdet kanaması: damlalar
+  for (let k = 0; k < 40; k++) {
+    const gd = 0.15 + k * 0.125, r = S.rah(gd);
+    if (r.kan < 0.15 || gd >= L) continue;
+    const x = X(gd) + ((k * 37) % 11) - 5, y = yuz(gd) - 6 - ((k * 53) % 23);
+    ctx.fillStyle = "rgba(178,34,34," + (0.75 * r.kan) + ")";
+    ctx.beginPath(); ctx.ellipse(x, y, 2.6, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  // embriyo
+  if (S.embriyo != null) {
+    const x = X(S.embriyo + 0.6), y = yuz(S.embriyo + 0.6) - 4;
+    ctx.fillStyle = "#FBE3EC"; ctx.strokeStyle = "#B0306A"; ctx.lineWidth = 1.5; daire(ctx, x, y, 9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(176,48,106,.55)"; daire(ctx, x - 3, y - 2, 4); ctx.fill();
+  }
+}
+
+/* ---------- görünümler (ana döngü ve senaryolar) ---------- */
+function gorunum(o) {
+  const v = { cv: $(o.tuval), k: $(o.kaydirici), oyn: $(o.oynat), gunEt: $(o.gun), sen: "normal", d: 0, oynuyor: false, hiz: 1, gizli: new Set(), hayalet: true, dongusel: o.dongusel, bolum: o.bolum, kirli: true, guncelle: o.guncelle };
+  v.k.addEventListener("input", () => { durdur(v); v.d = +v.k.value; v.kirli = true; });
+  v.oyn.addEventListener("click", () => {
+    if (v.oynuyor) { durdur(v); return; }
+    if (v.d >= SEN[v.sen].L - 0.05) v.d = 0;
+    v.oynuyor = true; v.oyn.textContent = "⏸ Durdur";
+  });
+  $(o.basa).addEventListener("click", () => { durdur(v); v.d = 0; v.kirli = true; });
+  $(o.hiz).querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    v.hiz = +b.dataset.v; $(o.hiz).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  }));
+  const cipKap = $(o.cip);
+  HOR.forEach(h => {
+    const b = document.createElement("button"); b.className = "cip"; b.setAttribute("aria-pressed", "true");
+    b.innerHTML = "<span class=\"k\" style=\"background:" + h.renk + "\"></span>" + h.ad + " <small>" + h.yer + "</small>";
+    b.addEventListener("click", () => {
+      if (v.gizli.has(h.k)) v.gizli.delete(h.k); else v.gizli.add(h.k);
+      b.setAttribute("aria-pressed", !v.gizli.has(h.k)); v.kirli = true;
+    });
+    cipKap.appendChild(b);
+  });
+  // çizim üzerinde sürükleyerek gün seçme
+  v.basili = false;
+  const sec = e => {
+    const r = v.cv.getBoundingClientRect(), lx = (e.clientX - r.left) / r.width * W;
+    if (lx < X0 - 20) return;
+    const L = SEN[v.sen].L;
+    durdur(v); v.d = clamp((lx - X0) / (X1 - X0) * L, 0, L - 0.01); v.kirli = true;
+  };
+  v.cv.addEventListener("pointerdown", e => { v.basili = true; v.cv.setPointerCapture(e.pointerId); sec(e); });
+  v.cv.addEventListener("pointermove", e => { if (v.basili) sec(e); });
+  ["pointerup", "pointercancel"].forEach(t => v.cv.addEventListener(t, () => { v.basili = false; }));
+  return v;
+}
+function durdur(v) { v.oynuyor = false; v.oyn.textContent = "▶ Oynat"; }
+
+function hormonSoz(x) { return x < 0.22 ? "düşük" : x < 0.45 ? "orta" : x < 0.7 ? "yüksek" : "çok yüksek"; }
+
+/* ana döngü metinleri (kitaptaki evre adlarıyla) */
+function metinNormal(g) {
+  if (g <= 5) return { evre: "Folikül evresi · menstruasyon", c: "men",
+    yum: "FSH'nin etkisiyle yumurtalıkta birkaç folikül büyümeye başlar. Foliküllerin içinde Profaz I'de bekleyen birincil oositler vardır.",
+    rah: "Önceki döngüde kalınlaşan rahim duvarının iç tabakası dökülür. Ölü hücreler ve bir miktar kan, âdet kanaması olarak vajinadan atılır. Ortalama 5 gün sürer.",
+    hor: "Önceki döngünün sonunda progesteron ve östrojen düştü; negatif geri bildirim ortadan kalktı. GnRH ile uyarılan hipofiz FSH salgısını artırır." };
+  if (g <= 11) return { evre: "Folikül evresi", c: "fol",
+    yum: "Foliküllerden genellikle yalnızca biri gelişmeyi sürdürür: büyür, folikül hücreleri çoğalır, içi sıvıyla dolmaya başlar. Folikül hücreleri östrojen salgılar.",
+    rah: "Östrojenin etkisiyle rahim duvarında mitoz bölünmeler olur; duvar kalınlaşır.",
+    hor: "Östrojen yükselir. Orta düzeydeki östrojen hipotalamus ve hipofize negatif geri bildirim yapar; FSH ve LH fazla yükselmez." };
+  if (g <= 13) return { evre: "Folikül evresi (sonu)", c: "fol",
+    yum: "Folikül olgunlaşır ve yumurtalık yüzeyine yaklaşır. Ovulasyondan hemen önce birincil oosit Mayoz I'i tamamlar: ikincil oosit ve birinci kutup hücresi oluşur.",
+    rah: "Rahim duvarı kalınlaşmayı sürdürür.",
+    hor: "Östrojen en yüksek düzeye çıkar. Bu kez hipotalamus ve hipofize pozitif geri bildirim yapar: LH (ve FSH) birden yükselmeye başlar. Buna LH dalgası denir." };
+  if (g === 14) return { evre: "Ovulasyon evresi", c: "ovu",
+    yum: "LH dalgasının etkisiyle olgun folikül ve yumurtalık duvarı yırtılır; ikincil oosit serbest kalır (ovulasyon, yumurtlama). Oosit Mayoz II'nin metafazında bekler; Mayoz II ancak bir sperm girerse tamamlanır.",
+    rah: "Rahim duvarı kalınlaşmış durumdadır.",
+    hor: "LH en yüksek düzeyde: ovulasyonu başlatan hormon LH'dir. Östrojen düşmeye başlar." };
+  if (g <= 22) return { evre: "Korpus luteum (sarı cisim) evresi", c: "kl",
+    yum: "Yırtılan folikülün hücreleri LH'nin etkisiyle sarı renkli lutein hücrelerine dönüşür: korpus luteum (sarı cisim). Korpus luteum bol progesteron, az östrojen salgılar.",
+    rah: "Progesteron rahim duvarındaki kılcal damar sayısını artırır, bezler salgı yapar. Duvar en kalın hâline ulaşır; embriyonun tutunup gelişebileceği bir ortam oluşur.",
+    hor: "Progesteron ve östrojen hipotalamus ve hipofize negatif geri bildirim yapar: GnRH, FSH ve LH düşük kalır. Bu yüzden yeni folikül gelişmez." };
+  if (g <= 26) return { evre: "Korpus luteum evresi · döllenme olmadı", c: "kl",
+    yum: "Döllenme olmadığı için ikincil oosit canlılığını yitirdi. Korpus luteum bozulmaya başlar; progesteron üretimi azalır.",
+    rah: "Rahim duvarı kalındır; ama progesteron azaldıkça kan damarları büzülmeye başlar.",
+    hor: "Progesteron ve östrojen düşer; negatif geri bildirim zayıflar, FSH yavaş yavaş artmaya başlar." };
+  return { evre: "Korpus luteum evresi (sonu)", c: "kl",
+    yum: "Bozulan korpus luteum küçülerek kaybolur. Yeni foliküller büyümeye hazırlanır.",
+    rah: "Kan damarları büzülür; oksijen alamayan rahim duvarı hücreleri ölür. Ertesi gün menstruasyon başlar: yeni döngünün 1. günü.",
+    hor: "Progesteron ve östrojen düşük; negatif geri bildirim ortadan kalkar. GnRH ve FSH artar: yeni döngü başlıyor." };
+}
+
+// ana görünüm
+const barKap = $("#ana-bar");
+HOR.forEach(h => {
+  const d = document.createElement("div"); d.className = "hb";
+  d.innerHTML = "<span class=\"ad\" style=\"color:" + h.renk + "\">" + h.ad + "<small>" + h.yer + "</small></span><span class=\"cubuk\"><i style=\"background:" + h.renk + "\"></i></span><b></b>";
+  barKap.appendChild(d);
+});
+let sonGun = -1;
+const ANA = gorunum({ tuval: "#ana-tuval", kaydirici: "#ana-k", oynat: "#ana-oynat", basa: "#ana-basa", hiz: "#ana-hiz", cip: "#ana-cip", gun: "#ana-gun", dongusel: true, bolum: "#b-izle",
+  guncelle: v => {
+    const gun = Math.min(28, Math.floor(v.d) + 1);
+    v.gunEt.textContent = gun + ". gün";
+    const Hd = normalH(v.d);
+    barKap.querySelectorAll(".hb").forEach((el, i) => {
+      const x = Hd[HOR[i].k];
+      el.querySelector("i").style.width = clamp(x * 100, 2, 100) + "%";
+      el.querySelector("b").textContent = hormonSoz(x);
+    });
+    hizliIsaretle(v.d);
+    if (gun === sonGun) return; sonGun = gun;
+    const m = metinNormal(gun);
+    $("#gun-no").textContent = gun + ". gün";
+    const r = $("#evre-rozet"); r.textContent = m.evre; r.className = "evre-rozet t-" + m.c;
+    $("#t-yum").textContent = m.yum; $("#t-rah").textContent = m.rah; $("#t-hor").textContent = m.hor;
+  } });
+
+const HIZLI = [[0.5, "1. gün · menstruasyon"], [8.5, "9. gün"], [12.7, "13. gün · östrojen en yüksek"], [13.9, "14. gün · ovulasyon"], [20.5, "21. gün · progesteron en yüksek"], [26.5, "27. gün"]];
+const hizliKap = $("#ana-hizli");
+HIZLI.forEach(([d, ad]) => {
+  const b = document.createElement("button"); b.textContent = ad; b.dataset.d = d;
+  b.addEventListener("click", () => { durdur(ANA); ANA.d = d; ANA.kirli = true; });
+  hizliKap.appendChild(b);
+});
+function hizliIsaretle(d) { hizliKap.querySelectorAll("button").forEach(b => b.classList.toggle("on", Math.floor(+b.dataset.d) === Math.floor(d))); }
+
+// senaryo görünümü
+const SENV = gorunum({ tuval: "#sen-tuval", kaydirici: "#sen-k", oynat: "#sen-oynat", basa: "#sen-basa", hiz: "#sen-hiz", cip: "#sen-cip", gun: "#sen-gun", dongusel: false, bolum: "#b-senaryo",
+  guncelle: v => { v.gunEt.textContent = Math.min(SEN[v.sen].L, Math.floor(v.d) + 1) + ". gün"; } });
+$("#sen-hayalet").addEventListener("change", e => { SENV.hayalet = e.target.checked; SENV.kirli = true; });
+const senSerit = $("#sen-serit");
+SEN_SIRA.forEach(k => {
+  const b = document.createElement("button"); b.textContent = SEN[k].ad; b.dataset.s = k;
+  b.addEventListener("click", () => senSec(k));
+  senSerit.appendChild(b);
+});
+function senSec(k) {
+  const S = SEN[k];
+  SENV.sen = k; durdur(SENV); SENV.d = 0; SENV.kirli = true;
+  SENV.k.max = (S.L - 0.01).toFixed(2);
+  senSerit.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === k));
+  $("#sen-baslik").textContent = S.baslik;
+  $("#sen-metin").innerHTML = S.metin.map((p, i) => (k === "yuksek" && i === S.metin.length - 1) ? "<div class=\"bilgi-kutu\"><p>" + p + "</p></div>" : "<p>" + p + "</p>").join("");
+  $("#sen-say").innerHTML = S.say.map((s, i) => "<div class=\"sayac" + ((S.fk || []).includes(i) ? " fk" : "") + "\"><span>" + s[0] + "</span><b>" + s[1] + "</b></div>").join("");
+  $("#sen-dipnot").textContent = (S.L > 28 ? "Bu durumda çizelge 35 güne uzatıldı. " : "") +
+    (k !== "normal" ? "İlk 5 gündeki menstruasyon önceki döngünün sonucudur; seçilen durum bu döngü boyunca geçerlidir. " : "") +
+    "Hormon eğrileri şematiktir. Sarı kutular normal döngüden farklı olan sonuçları gösterir.";
+}
+senSec("dollenme");
+
+/* ---------- geri bildirim şeması ---------- */
+const GW = 1000, GH = 470;
+const ANLAR = [
+  { gun: 2.5, ad: "1–5. gün · döngü başı", fb: "zayif", fbYazi: "geri bildirim zayıf",
+    yazi: "Önceki döngüde korpus luteum bozuldu; progesteron ve östrojen düşük. Negatif geri bildirim ortadan kalktığı için hipotalamus GnRH salgılar, hipofiz <b>FSH</b> salgısını artırır. FSH foliküllerin büyümesini başlatır. Rahim duvarı dökülmektedir (menstruasyon)." },
+  { gun: 8.5, ad: "Folikül evresi", fb: "neg", fbYazi: "negatif geri bildirim (östrojen)",
+    yazi: "Büyüyen folikül <b>östrojen</b> salgılar. Östrojen rahim duvarını kalınlaştırır. Orta düzeydeki östrojen hipotalamus ve hipofize <b>negatif geri bildirim</b> yapar: FSH ve LH fazla yükselmez." },
+  { gun: 13.3, ad: "Ovulasyondan hemen önce", fb: "poz", fbYazi: "pozitif geri bildirim (östrojen)",
+    yazi: "Olgun folikülün salgıladığı östrojen en yüksek düzeye çıkar ve bir süre yüksek kalır. Bu durumda östrojenin etkisi tersine döner: hipotalamus ve hipofize <b>pozitif geri bildirim</b> yapar. Hipofizden <b>LH</b> (ve biraz FSH) birden yükselir. Bu <b>LH dalgası</b> ovulasyonu başlatır." },
+  { gun: 20.5, ad: "Korpus luteum evresi", fb: "neg", fbYazi: "negatif geri bildirim (progesteron + östrojen)",
+    yazi: "LH etkisiyle oluşan korpus luteum bol <b>progesteron</b> ve az östrojen salgılar. Progesteron rahim duvarını gebeliğe hazırlar. İki hormon birlikte hipotalamus ve hipofize <b>negatif geri bildirim</b> yapar: GnRH, FSH ve LH düşük kalır, bu yüzden yeni folikül gelişmez." },
+  { gun: 27.3, ad: "Döngü sonu", fb: "zayif", fbYazi: "negatif geri bildirim kalkıyor",
+    yazi: "Döllenme olmazsa korpus luteum bozulur; progesteron ve östrojen hızla düşer. Rahim duvarı desteksiz kalır ve dökülmeye hazırlanır. Negatif geri bildirim kalkınca GnRH ve FSH yeniden artar: <b>yeni döngü</b> başlar." }
+];
+let anNo = 0;
+const anSerit = $("#an-serit");
+ANLAR.forEach((a, i) => {
+  const b = document.createElement("button"); b.textContent = a.ad;
+  b.addEventListener("click", () => { anNo = i; anGuncelle(); });
+  anSerit.appendChild(b);
+});
+$("#an-goster").addEventListener("click", () => { durdur(ANA); ANA.d = ANLAR[anNo].gun; ANA.kirli = true; adimaGit("izle"); });
+function anGuncelle() {
+  anSerit.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === anNo));
+  $("#an-metin").innerHTML = ANLAR[anNo].yazi;
+  geriCiz();
+}
+function kutu(ctx, x, y, w, h, ad, alt, renk) {
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = renk; ctx.lineWidth = 2.5; yuvarlak(ctx, x, y, w, h, 12); ctx.fill(); ctx.stroke();
+  yaz(ctx, ad, x + w / 2, y + (alt ? h / 2 - 9 : h / 2), { kalin: 1, boyut: 18, renk: renk, hale: false });
+  if (alt) yaz(ctx, alt, x + w / 2, y + h / 2 + 12, { boyut: 13, renk: "#55605A", hale: false });
+}
+function geriCiz() {
+  const cv = $("#geri-tuval"), ctx = hazirla(cv, GW, GH); if (!ctx) return;
+  const a = ANLAR[anNo], Hd = normalH(a.gun);
+  ctx.clearRect(0, 0, GW, GH); ctx.fillStyle = "#FBFCFA"; ctx.fillRect(0, 0, GW, GH);
+  const kal = x => 2 + 15 * x, al = x => 0.35 + 0.65 * clamp(x, 0, 1);
+  const col = k => HOR.find(h => h.k === k).renk;
+
+  // geri bildirim yolu
+  const fbRenk = a.fb === "poz" ? "#2E7D3A" : a.fb === "neg" ? "#C0392B" : "#9AA39E";
+  ctx.strokeStyle = fbRenk; ctx.lineWidth = a.fb === "zayif" ? 2.5 : 4; ctx.globalAlpha = a.fb === "zayif" ? 0.7 : 1;
+  if (a.fb === "zayif") ctx.setLineDash([7, 7]);
+  ctx.beginPath(); ctx.moveTo(230, 380); ctx.lineTo(110, 380); ctx.lineTo(110, 50); ctx.lineTo(352, 50); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(110, 180); ctx.lineTo(352, 180); ctx.stroke();
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+  okCiz(ctx, 330, 50, 358, 50, fbRenk, a.fb === "zayif" ? 2.5 : 4, a.fb === "zayif" ? 0.7 : 1);
+  okCiz(ctx, 330, 180, 358, 180, fbRenk, a.fb === "zayif" ? 2.5 : 4, a.fb === "zayif" ? 0.7 : 1);
+  ctx.fillStyle = fbRenk; daire(ctx, 110, 265, 24); ctx.fill();
+  yaz(ctx, a.fb === "poz" ? "+" : a.fb === "neg" ? "−" : "~", 110, 266, { kalin: 1, boyut: 30, renk: "#fff", hale: false });
+  const satir = a.fbYazi.split(" (");
+  yaz(ctx, satir[0], 142, 256, { hiza: "left", kalin: 1, boyut: 14.5, renk: fbRenk });
+  if (satir[1]) yaz(ctx, "(" + satir[1], 142, 276, { hiza: "left", boyut: 13.5, renk: fbRenk });
+
+  // bezler
+  kutu(ctx, 360, 22, 280, 58, "Hipotalamus", null, "#7B3FA0");
+  kutu(ctx, 360, 152, 280, 58, "Hipofiz", "(ön lob)", "#2E7D3A");
+  kutu(ctx, 230, 316, 250, 140, "", null, "#B0306A");
+  yaz(ctx, "Yumurtalık", 245, 334, { hiza: "left", kalin: 1, boyut: 17, renk: "#B0306A", hale: false });
+  kutu(ctx, 660, 316, 280, 140, "", null, "#8A1F1F");
+  yaz(ctx, "Rahim duvarı", 675, 334, { hiza: "left", kalin: 1, boyut: 17, renk: "#8A1F1F", hale: false });
+
+  // yumurtalıktaki yapı
+  ctx.fillStyle = BANT; yuvarlak(ctx, 300, 345, 160, 102, 40); ctx.fill();
+  const st = normalYum(a.gun, false);
+  yapiCiz(ctx, 380, 398, st, 1, 1);
+  yaz(ctx, yapiAdi(st), 262, 436, { hiza: "left", boyut: 12.5, renk: "#7A1A43" });
+
+  // rahim duvarı kesiti
+  const r = normalRah(a.gun), ry = 446, h = 16 + 70 * r.th;
+  ctx.fillStyle = "#EFA19C"; ctx.beginPath(); ctx.moveTo(680, ry);
+  for (let x = 680; x <= 920; x += 3) ctx.lineTo(x, ry - h + (r.kan > 0 ? r.kan * 4 * Math.sin(x * 0.8) : 0));
+  ctx.lineTo(920, ry); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "#FDE7E3"; ctx.lineWidth = 2.4;
+  for (let x = 692; x < 920; x += 18) {
+    ctx.beginPath();
+    for (let y = ry - h + 6; y <= ry - 4; y += 2) { const xx = x + Math.sin(y * (0.2 + 0.3 * r.sec)) * (1.2 + 4 * r.sec); y === ry - h + 6 ? ctx.moveTo(xx, y) : ctx.lineTo(xx, y); }
+    ctx.stroke();
+  }
+  if (r.kan > 0.2) for (let k = 0; k < 9; k++) { ctx.fillStyle = "rgba(178,34,34,.7)"; ctx.beginPath(); ctx.ellipse(700 + k * 25, ry - h - 8 - (k * 7) % 12, 2.6, 3.4, 0, 0, Math.PI * 2); ctx.fill(); }
+  yaz(ctx, r.kan > 0.2 ? "dökülüyor" : r.sec > 0.5 ? "en kalın, damarlı" : r.th > 0.45 ? "kalınlaşıyor" : "ince", 925, 334, { hiza: "right", boyut: 13, renk: "#8A1F1F", hale: false });
+
+  // hormon okları
+  okCiz(ctx, 500, 82, 500, 148, col("gnrh"), kal(Hd.gnrh), al(Hd.gnrh));
+  yaz(ctx, "GnRH", 520, 115, { hiza: "left", kalin: 1, boyut: 15, renk: col("gnrh") });
+  okCiz(ctx, 430, 212, 330, 330, col("fsh"), kal(Hd.fsh), al(Hd.fsh));
+  yaz(ctx, "FSH", 352, 262, { hiza: "right", kalin: 1, boyut: 15, renk: col("fsh") });
+  okCiz(ctx, 475, 212, 410, 330, col("lh"), kal(Hd.lh), al(Hd.lh));
+  yaz(ctx, "LH", 460, 272, { hiza: "left", kalin: 1, boyut: 15, renk: col("lh") });
+  okCiz(ctx, 482, 372, 656, 372, col("e"), kal(Hd.e), al(Hd.e));
+  yaz(ctx, "Östrojen", 569, 352 - kal(Hd.e) / 2, { kalin: 1, boyut: 15, renk: col("e") });
+  okCiz(ctx, 482, 422, 656, 422, col("p"), kal(Hd.p), al(Hd.p));
+  yaz(ctx, "Progesteron", 569, 444 + kal(Hd.p) / 2 > 462 ? 404 - kal(Hd.p) / 2 : 444, { kalin: 1, boyut: 15, renk: col("p") });
+
+  // gün etiketi
+  yaz(ctx, Math.floor(a.gun) + 1 + ". gün", GW - 20, 30, { hiza: "right", kalin: 1, boyut: 20, renk: "#16211C" });
+  yaz(ctx, "Ok kalınlığı = hormon düzeyi", GW - 20, 54, { hiza: "right", boyut: 13, renk: "#55605A" });
+}
+
+/* ---------- organlar: silüet, hormon yolları ve büyütülmüş üreme organları ---------- */
+const OW = 1000, OH = 620, UX = 690;
+const Z_UYAR_EVET = [
+  ["Embriyo", "emb"], ["bir hormon salgılayarak uyarır"], ["Korpus luteum", "kl"], ["progesteron ve östrojen salgılamayı sürdürür"],
+  ["Rahim duvarı korunur", "rah"], ["dökülmez"], ["Menstruasyon olmaz", "son"]
+];
+const Z_GERI_EVET = [
+  ["Progesteron ve östrojen yüksek", "kl"], ["negatif geri bildirimle baskılar"], ["Hipotalamus ve hipofiz", "hip"], ["GnRH, FSH ve LH düşük kalır"],
+  ["Yeni folikül gelişmez, ovulasyon olmaz", "son"]
+];
+const Z_UYAR_HAYIR = [
+  ["Embriyo yok", "yok"], ["uyaran hormon yok"], ["Korpus luteum bozulur", "kl"], ["progesteron ve östrojen düşer"],
+  ["Rahim duvarı korunamaz", "rah"], ["damarlar büzülür, hücreler ölür"], ["Menstruasyon", "men"]
+];
+const Z_GERI_HAYIR = [
+  ["Progesteron ve östrojen düşük", "kl"], ["negatif geri bildirim kalkar"], ["Hipotalamus GnRH salgılar", "hip"], ["hipofizi uyarır"],
+  ["Hipofiz FSH salgılar", "hip"], ["folikülü uyarır"], ["Yeni döngü başlar", "son"]
+];
+const Z_FOL = [["Hipotalamus", "hip"], ["GnRH ile uyarır"], ["Hipofiz", "hip"], ["FSH ile uyarır"], ["Folikül", "fol"], ["östrojen salgılar"], ["Rahim duvarı kalınlaşır", "rah"]];
+const Z_OVU = [["Olgun folikül", "fol"], ["çok östrojen salgılar, pozitif geri bildirimle uyarır"], ["Hipotalamus ve hipofiz", "hip"], ["hipofiz LH dalgası salgılar"], ["Olgun folikül yırtılır: ovulasyon", "son"]];
+const Z_KL = [["Hipofiz", "hip"], ["LH ile uyarır"], ["Yırtılan folikül", "fol"], ["dönüşür"], ["Korpus luteum", "kl"], ["progesteron ve östrojen salgılar"], ["Rahim duvarı gebeliğe hazırlanır", "rah"]];
+const ORG_ADIM = {
+  evet: [
+    { gun: 8, ad: "Folikül gelişir", o: { u: 0, al: 0, tip: "oosit" }, zincir: [Z_FOL],
+      yazi: "Hipotalamus <b>GnRH</b> salgılayarak hipofizi uyarır. Hipofizin salgıladığı <b>FSH</b>, yumurtalıktaki bir folikülü büyümeye uyarır. Büyüyen folikül <b>östrojen</b> salgılar; östrojen rahim duvarını kalınlaştırır." },
+    { gun: 14.3, ad: "Ovulasyon", o: { u: 0.15, al: 1, tip: "oosit" }, zincir: [Z_OVU],
+      yazi: "Yükselen östrojen hipotalamus ve hipofizi uyarır (pozitif geri bildirim); hipofizden <b>LH</b> birden yükselir. LH'nin etkisiyle olgun folikül yırtılır ve <b>ikincil oosit</b> yırtılan yerden dışarı çıkar (yumurtlama). Fallop tüpünün uzantıları oositi tüpün içine alır." },
+    { gun: 15, ad: "Döllenme", o: { u: 0.38, al: 1, tip: "dollenme" }, zincir: [Z_KL],
+      yazi: "Rahim ağzından giren spermler rahim boşluğunu geçip fallop tüpüne ulaşır; çoğu yolda kalır. Oosite birkaç sperm varır ama yalnız <b>bir tanesi</b> hücreye girer (kuyruğu dışarıda kalır). Sperm girince <b>Mayoz II tamamlanır</b> ve zigot oluşur. Yumurtalıkta yırtılan folikül, LH'nin etkisiyle <b>korpus luteuma</b> (sarı cisim) dönüşür." },
+    { gun: 18, ad: "Segmentasyon", o: { u: 0.78, al: 1, tip: "seg" }, zincir: [Z_KL],
+      yazi: "Zigot mitozla art arda bölünür (<b>segmentasyon</b>) ve fallop tüpünde rahme doğru ilerler. Korpus luteumun salgıladığı <b>progesteron</b> rahim duvarını hazırlar; hücre topluluğu birkaç gün rahim duvarının salgılarıyla beslenir." },
+    { gun: 21.5, ad: "Rahme tutunma", o: { u: 1, al: 1, tip: "blasto" }, zincir: [Z_UYAR_EVET],
+      yazi: "Döllenmeden yaklaşık yedi gün sonra embriyo <b>rahim duvarına (endometriyum) tutunur</b>. Tutunan embriyo bir hormon salgılayarak <b>korpus luteumu uyarır</b>. Uyarılan korpus luteum dağılmaz; progesteron ve östrojen salgılamayı sürdürür." },
+    { gun: 31, ad: "Menstruasyon olmaz", o: { u: 1, al: 1, tip: "blasto" }, zincir: [Z_UYAR_EVET, Z_GERI_EVET],
+      yazi: "Neden menstruasyon olmaz? <b>Embriyo korpus luteumu uyarır</b>; korpus luteum <b>progesteron</b> salgılamayı sürdürür; progesteron <b>rahim duvarını korur</b>, bu yüzden duvar dökülmez. Aynı zamanda yüksek progesteron ve östrojen hipotalamus ve hipofizi baskılar: GnRH, FSH ve LH düşük kalır, yeni folikül gelişmez." }
+  ],
+  hayir: [
+    { gun: 8, ad: "Folikül gelişir", o: { u: 0, al: 0, tip: "oosit" }, zincir: [Z_FOL],
+      yazi: "Hipotalamus <b>GnRH</b> salgılayarak hipofizi uyarır. Hipofizin salgıladığı <b>FSH</b>, yumurtalıktaki bir folikülü büyümeye uyarır. Büyüyen folikül <b>östrojen</b> salgılar; östrojen rahim duvarını kalınlaştırır." },
+    { gun: 14.3, ad: "Ovulasyon", o: { u: 0.15, al: 1, tip: "oosit" }, zincir: [Z_OVU],
+      yazi: "Yükselen östrojen hipotalamus ve hipofizi uyarır (pozitif geri bildirim); hipofizden <b>LH</b> birden yükselir. LH'nin etkisiyle olgun folikül yırtılır ve <b>ikincil oosit</b> yırtılan yerden dışarı çıkar (yumurtlama). Fallop tüpünün uzantıları oositi tüpün içine alır." },
+    { gun: 15.5, ad: "Oosit tüpte ilerler", o: { u: 0.45, al: 1, tip: "oosit" }, zincir: [Z_KL],
+      yazi: "Oosit fallop tüpünde ilerler ama bir spermle karşılaşmaz. Yumurtalıkta yırtılan folikül <b>korpus luteuma</b> dönüşür ve progesteron salgılamaya başlar." },
+    { gun: 17.5, ad: "Döllenme olmadı", o: { u: 0.55, al: 0.25, tip: "oosit" }, zincir: [Z_KL],
+      yazi: "Uygun süre içinde döllenme olmazsa ikincil oosit <b>canlılığını yitirir</b> ve parçalanır. Progesteron rahim duvarını yine de hazırlamayı sürdürür." },
+    { gun: 25, ad: "Korpus luteum bozulur", o: { u: 0.6, al: 0, tip: "oosit" }, zincir: [Z_UYAR_HAYIR.slice(0, 4)],
+      yazi: "Korpus luteumu uyaracak bir embriyo yoktur. Uyarılmayan <b>korpus luteum bozulur</b>; progesteron ve östrojen azalır. Rahim duvarındaki kan damarları büzülmeye başlar." },
+    { gun: 29.6, ad: "Menstruasyon", o: { u: 0.6, al: 0, tip: "oosit" }, zincir: [Z_UYAR_HAYIR, Z_GERI_HAYIR],
+      yazi: "Progesteron düştüğü için rahim duvarı korunamaz: oksijen alamayan hücreler ölür. Kalınlaşan tabaka parça parça kopar; ölü hücreler, döllenmemiş oositin artıkları ve bir miktar kan rahim ağzından geçerek dışarı atılır (<b>âdet kanaması</b>). Negatif geri bildirim kalkınca hipotalamus GnRH ile hipofizi, hipofiz FSH ile yeni folikülleri uyarır: yeni döngü başlar." },
+    { gun: 33.3, ad: "Rahim duvarı inceldi", o: { u: 0.6, al: 0, tip: "oosit" }, zincir: [Z_GERI_HAYIR],
+      yazi: "Menstruasyon yaklaşık 5 gün sürer. Kalınlaşan tabaka döküldükçe rahim duvarı <b>incelir</b>; geriye yalnız ince bir taban kalır ve kanama durur. Yeni büyüyen folikülün salgıladığı östrojen, duvarı bu tabandan başlayarak yeniden kalınlaştırır." }
+  ]
+};
+const org = { mod: "evet", T: 0, hedef: 0, oynuyor: false, kirli: true, hiz: 1, taraf: "sol" };
+
+function orgDurum() {
+  const A = ORG_ADIM[org.mod], n = A.length;
+  const i0 = clamp(Math.floor(org.T), 0, n - 1), i1 = Math.min(n - 1, i0 + 1), t = ss(0, 1, clamp(org.T - i0, 0, 1));
+  const a = A[i0], b = A[i1], evet = org.mod === "evet";
+  const gun = lerp(a.gun, b.gun, t);
+  const d28 = gun >= 28 && !evet ? gun - 28 : gun;
+  const o = { u: lerp(a.o.u, b.o.u, t), al: lerp(a.o.al, b.o.al, t), tip: t < 0.5 ? a.o.tip : b.o.tip };
+  if (i0 === 0 && org.T < 1) { o.u = 0.15 * ss(13.75, 14.3, gun); o.al = ss(13.6, 13.7, gun); } // oosit yırtılan yerden çıkar
+  return {
+    gun, evet, d28, o,
+    h: evet ? SEN.dollenme.h(gun) : normalH(gun),
+    rah: evet ? SEN.dollenme.rah(gun) : normalRah(d28),
+    yum: evet ? normalYum(gun, true) : (gun >= 28 ? { k: "c", y: 1, boz: 1 } : normalYum(gun, false)),
+    fb: (() => {
+      if (evet && gun >= 15) return "neg";
+      if (d28 < 5.5) return "zayif"; if (d28 < 12) return "neg"; if (d28 < 14.5) return "poz"; if (d28 < 25.5) return "neg"; return "zayif";
+    })()
+  };
+}
+
+/* geometri: organ görseli (rahim.webp, kaynak 1376x768'in (150,90)'dan kırpılmışı).
+   Noktalar kaynak görsel koordinatıyla sol tarafa göre yazılır; sağ taraf IX'e göre aynalanır. */
+const IX = 672, OS = 0.585, OY0 = 156;
+const P = (x, y) => [IX + (x - 688) * OS, OY0 + (y - 90) * OS];
+const rahimGorsel = new Image();
+rahimGorsel.onload = () => { org.kirli = true; };
+rahimGorsel.src = "rahim.webp";
+const OVL = P(326, 291), FC0 = P(292, 288), TF = P(197, 240);
+const TUP = (() => {   // fallop tüpünün içi: uzantılardan rahim boşluğuna
+  const K = [[197, 240], [193, 212], [193, 182], [200, 155], [220, 131], [255, 124], [300, 133], [350, 168], [375, 180], [400, 192], [425, 205], [450, 217], [475, 214], [500, 210], [530, 206], [555, 206], [572, 208]].map(p => P(p[0], p[1]));
+  const D = [];
+  for (let i = 0; i < K.length - 1; i++) {
+    const p0 = K[Math.max(0, i - 1)], p1 = K[i], p2 = K[i + 1], p3 = K[Math.min(K.length - 1, i + 2)];
+    for (let s = 0; s < 8; s++) {
+      const t = s / 8, t2 = t * t, t3 = t2 * t;
+      D.push([0, 1].map(j => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+    }
+  }
+  D.push(K[K.length - 1]);
+  return D;
+})();
+const TC = TUP[TUP.length - 1];
+// görseldeki rahim boşluğu: rahim kası ile endometriyumun sınırı (kullanıcının işaretlediği çizgi) (kaynak koordinat, saat yönünde)
+const kavYol = (() => {
+  const K = [[562, 200], [620, 203], [690, 203], [760, 202], [809, 200], [806, 215], [803, 232], [791, 266], [774, 301], [751, 335], [728, 364],
+             [705, 387], [693, 399], [686, 404], [680, 399], [671, 390], [648, 375], [625, 352], [602, 312], [585, 272], [568, 237], [563, 215]];
+  const D = [];
+  for (let i = 0; i < K.length; i++) {
+    const p0 = K[(i - 1 + K.length) % K.length], p1 = K[i], p2 = K[(i + 1) % K.length], p3 = K[(i + 2) % K.length];
+    const n = Math.max(2, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 6));
+    for (let s = 0; s < n; s++) {
+      const t = s / n, t2 = t * t, t3 = t2 * t;
+      D.push([0, 1].map(j => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+    }
+  }
+  return D;
+})();
+const kavYon = (() => { let a = 0; kavYol.forEach((p, i) => { const q = kavYol[(i + 1) % kavYol.length]; a += p[0] * q[1] - q[0] * p[1]; }); return Math.sign(a); })();
+const kavTutunma = (() => { let e = 0, d = 1e9; kavYol.forEach((p, i) => { const k = Math.hypot(p[0] - 594, p[1] - 290); if (k < d) { d = k; e = i; } }); return e; })();
+const OV_OLCEK = 0.58;
+function bez(p0, p1, p2, p3, t) {
+  const m = 1 - t;
+  return [m * m * m * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t * t * t * p3[0],
+          m * m * m * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t * t * t * p3[1]];
+}
+function kuad(p0, p1, p2, t) { const m = 1 - t; return [m * m * p0[0] + 2 * m * t * p1[0] + t * t * p2[0], m * m * p0[1] + 2 * m * t * p1[1] + t * t * p2[1]]; }
+const FOL_ACI = Math.atan2(TF[1] - FC0[1], TF[0] - FC0[0]);   // folikülden uzantılara doğru
+let tupYolu = null;
+function yol(u, I, S) {
+  if (u < 0.15) { const k = u / 0.15; return [lerp(S[0], TF[0], k), lerp(S[1], TF[1], k)]; }
+  if (u < 0.85) { tupYolu = tupYolu || cizgiBoyu(TUP); return tupYolu((u - 0.15) / 0.7); }
+  const k = (u - 0.85) / 0.15; return [lerp(TC[0], I[0], k), lerp(TC[1], I[1], k)];
+}
+
+// ok yönünde akan noktalar: uyaran hormonun hedefe gidişi
+function akis(ctx, f, renk, n, hiz, r, al) {
+  if (al < 0.05) return;
+  ctx.globalAlpha = al;
+  for (let i = 0; i < n; i++) {
+    const t = (organZaman * hiz + i / n) % 1, p = f(t), sol = Math.min(1, t * 6, (1 - t) * 6);
+    ctx.globalAlpha = al * sol;
+    ctx.fillStyle = "#fff"; daire(ctx, p[0], p[1], r); ctx.fill();
+    ctx.fillStyle = renk; daire(ctx, p[0], p[1], r * 0.6); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function cizgiBoyu(pts) {
+  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return t => { const h = t * L[L.length - 1]; let i = 1; while (i < L.length - 1 && L[i] < h) i++; const u = (h - L[i - 1]) / (L[i] - L[i - 1] || 1); return [lerp(pts[i - 1][0], pts[i][0], u), lerp(pts[i - 1][1], pts[i][1], u)]; };
+}
+function minikSperm(ctx, x, y, a, faz) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+  ctx.strokeStyle = "#6F604E"; ctx.lineWidth = 1.2; ctx.beginPath();
+  for (let k = 0; k <= 12; k++) { const f = k / 12; const xx = -5 - f * 20, yy = Math.sin(f * 8 + faz) * 2.2 * f; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+  ctx.stroke();
+  ctx.fillStyle = "#E9DDC6"; ctx.beginPath(); ctx.ellipse(0, 0, 4.6, 3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+function hucreKumesi(ctx, x, y, n, al) {
+  ctx.globalAlpha = al;
+  ctx.strokeStyle = "#D8C3E0"; ctx.lineWidth = 3; daire(ctx, x, y, 11); ctx.stroke();
+  const p = n === 2 ? [[-3.5, 0], [3.5, 0]] : n === 4 ? [[-3.5, -3.5], [3.5, -3.5], [-3.5, 3.5], [3.5, 3.5]]
+    : [[-4.5, -4.5], [0, -5.5], [4.5, -4.5], [-5.5, 0], [5.5, 0], [-4.5, 4.5], [0, 5.5], [4.5, 4.5], [0, 0]];
+  const r = n === 2 ? 4 : n === 4 ? 3.6 : 2.8;
+  ctx.fillStyle = "#FBE3EC"; ctx.strokeStyle = "#B0306A"; ctx.lineWidth = 1;
+  p.forEach(q => { daire(ctx, x + q[0], y + q[1], r); ctx.fill(); ctx.stroke(); });
+  ctx.globalAlpha = 1;
+}
+
+const siluetGorsel = new Image();
+siluetGorsel.onload = () => { org.kirli = true; };
+siluetGorsel.src = "siluet.webp";
+function siluetCiz(ctx, D) {
+  const Hd = D.h, col = k => HOR.find(h => h.k === k).renk;
+  const kal = x => 2 + 11 * x, al = x => 0.35 + 0.65 * clamp(x, 0, 1);
+  // yapay zekâ ile üretilmiş silüet (768x1372); yazı ve oklar silindi, kodla çiziliyor
+  const SK = 620 / 1372, Q = (x, y) => [x * SK, y * SK];
+  if (siluetGorsel.complete && siluetGorsel.naturalWidth) {
+    ctx.save(); yuvarlak(ctx, 0, 0, 768 * SK, 620, 14); ctx.clip();
+    ctx.drawImage(siluetGorsel, 0, 0, 768 * SK, 620); ctx.restore();
+  }
+  const HT = Q(377, 221), HF = Q(370, 254);
+  [[HT, "#7B3FA0", 5], [HF, "#2E7D3A", 4.5]].forEach(([p, r, s]) => {
+    ctx.fillStyle = r; ctx.globalAlpha = 0.25; daire(ctx, p[0], p[1], s + 4); ctx.fill(); ctx.globalAlpha = 1; daire(ctx, p[0], p[1], s); ctx.fill();
+  });
+  ctx.strokeStyle = "#7A8580"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(HT[0] - 6, HT[1] - 2); ctx.lineTo(48, 62); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(HF[0] - 5, HF[1] + 3); ctx.lineTo(48, 142); ctx.stroke();
+  yaz(ctx, "Hipotalamus", 44, 54, { hiza: "left", kalin: 1, boyut: 14, renk: "#7B3FA0" });
+  yaz(ctx, "Hipofiz", 44, 152, { hiza: "left", kalin: 1, boyut: 14, renk: "#2E7D3A" });
+  const G1 = Q(470, 243), G2 = Q(395, 232);
+  yaz(ctx, "GnRH", G1[0] + 3, G1[1], { hiza: "left", kalin: 1, boyut: 13, renk: col("gnrh") });
+  ctx.globalAlpha = al(Hd.gnrh); ctx.strokeStyle = col("gnrh"); ctx.lineWidth = 1.2 + 3 * Hd.gnrh;
+  ctx.beginPath(); ctx.moveTo(G1[0], G1[1]); ctx.lineTo(G2[0], G2[1]); ctx.stroke(); ctx.globalAlpha = 1;
+  akis(ctx, t => [lerp(G2[0], G1[0], t), lerp(G2[1], G1[1], t)], col("gnrh"), 2, 0.6, 2.2 + 2 * Hd.gnrh, al(Hd.gnrh));
+  // FSH ve LH: hipofizden yumurtalıklara
+  [["fsh", -3, [152, 200], [131, 290], Q(283, 800)], ["lh", 3, [186, 200], [196, 290], Q(436, 798)]].forEach(([k, dx, a1, a2, uc]) => {
+    const a0 = [HF[0] + dx, HF[1] + 6], a3 = [uc[0], uc[1] - 4];
+    ctx.globalAlpha = al(Hd[k]); ctx.strokeStyle = col(k); ctx.lineWidth = kal(Hd[k]); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.bezierCurveTo(a1[0], a1[1], a2[0], a2[1], a3[0], a3[1]); ctx.stroke();
+    ctx.globalAlpha = 1;
+    okCiz(ctx, a3[0], a3[1] - 10, uc[0], uc[1] + 5, col(k), kal(Hd[k]) * 0.6, al(Hd[k]));
+    akis(ctx, t => bez(a0, a1, a2, a3, t), col(k), 4, 0.35, 2.2 + 3 * Hd[k], al(Hd[k]));
+  });
+  yaz(ctx, "FSH", 122, 236, { hiza: "right", kalin: 1, boyut: 14, renk: col("fsh") });
+  yaz(ctx, "folikülü", 122, 254, { hiza: "right", boyut: 12, renk: col("fsh") });
+  yaz(ctx, "uyarır", 122, 269, { hiza: "right", boyut: 12, renk: col("fsh") });
+  yaz(ctx, "LH", 206, 236, { hiza: "left", kalin: 1, boyut: 14, renk: col("lh") });
+  yaz(ctx, "ovulasyonu", 206, 254, { hiza: "left", boyut: 12, renk: col("lh") });
+  yaz(ctx, "uyarır", 206, 269, { hiza: "left", boyut: 12, renk: col("lh") });
+  // geri bildirim: yumurtalıktan hipotalamusa
+  const fbRenk = D.fb === "poz" ? "#2E7D3A" : D.fb === "neg" ? "#C0392B" : "#9AA39E", ince = D.fb === "zayif";
+  const FX = 300, F0 = Q(456, 833), FU = HT[1];
+  ctx.strokeStyle = fbRenk; ctx.lineWidth = ince ? 2 : 3.2; ctx.globalAlpha = ince ? 0.7 : 1;
+  if (ince) ctx.setLineDash([6, 6]);
+  ctx.beginPath(); ctx.moveTo(F0[0], F0[1]); ctx.lineTo(FX - 8, F0[1]); ctx.quadraticCurveTo(FX, F0[1], FX, F0[1] - 8);
+  ctx.lineTo(FX, FU + 8); ctx.quadraticCurveTo(FX, FU, FX - 8, FU); ctx.lineTo(HT[0] + 12, FU); ctx.stroke();
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+  okCiz(ctx, HT[0] + 24, FU, HT[0] + 8, FU, fbRenk, ince ? 2 : 3.2, ince ? 0.7 : 1);
+  if (!ince) akis(ctx, cizgiBoyu([F0, [FX, F0[1]], [FX, FU], [HT[0] + 12, FU]]), fbRenk, 6, 0.22, 4, 1);
+  const FB = Q(667, 540);
+  ctx.fillStyle = fbRenk; daire(ctx, FX, FB[1], 18); ctx.fill();
+  yaz(ctx, D.fb === "poz" ? "+" : D.fb === "neg" ? "−" : "~", FX, FB[1] + 1, { kalin: 1, boyut: 24, renk: "#fff", hale: false });
+  yaz(ctx, "geri", FX, FB[1] + 32, { kalin: 1, boyut: 13, renk: fbRenk });
+  yaz(ctx, "bildirim", FX, FB[1] + 48, { kalin: 1, boyut: 13, renk: fbRenk });
+  // geri bildirimi taşıyan hormonlar: yumurtalıktan gelen östrojen ve progesteron
+  ctx.globalAlpha = al(Hd.e); yaz(ctx, "östrojen", FX, F0[1] - 42, { kalin: 1, boyut: 12, renk: col("e") });
+  ctx.globalAlpha = al(Hd.p); yaz(ctx, "progesteron", FX, F0[1] - 27, { kalin: 1, boyut: 12, renk: col("p") });
+  ctx.globalAlpha = 1;
+  // büyüteç
+  const BC = Q(358, 826);
+  ctx.strokeStyle = "#E08A1E"; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]); daire(ctx, BC[0], BC[1], 117 * SK); ctx.stroke(); ctx.setLineDash([]);
+  okCiz(ctx, BC[0] + 117 * SK * 0.88, BC[1] + 22, 350, BC[1] + 22, "#E08A1E", 2.5, 1);
+}
+
+function organCiz() {
+  const cv = $("#organ-tuval"), ctx = hazirla(cv, OW, OH); if (!ctx) return;
+  const D = orgDurum(), Hd = D.h, r = D.rah, col = k => HOR.find(h => h.k === k).renk;
+  const ayna = org.taraf === "sag", mx = x => ayna ? 2 * IX - x : x;
+  ctx.clearRect(0, 0, OW, OH); ctx.fillStyle = "#FBFCFA"; ctx.fillRect(0, 0, OW, OH);
+  siluetCiz(ctx, D);
+
+  // büyütülmüş görünüm çerçevesi
+  const zg = ctx.createRadialGradient(IX, 330, 40, IX, 330, 420);
+  zg.addColorStop(0, "#FFFFFF"); zg.addColorStop(1, "#FCF3F5");
+  ctx.fillStyle = zg; ctx.strokeStyle = "#E8A65A"; ctx.lineWidth = 2; yuvarlak(ctx, 352, 96, 640, 516, 18); ctx.fill(); ctx.stroke();
+  const A = ORG_ADIM[org.mod], ai = clamp(Math.round(org.T), 0, A.length - 1);
+  yaz(ctx, (ai + 1) + ". " + A[ai].ad, 372, 126, { hiza: "left", kalin: 1, boyut: 21, renk: "#7A1A43" });
+  const dd = Math.floor(D.gun) + 1;
+  const gEt = !D.evet && dd > 28 ? (dd - 28) + ". gün (yeni döngü)" : dd + ". gün" + (D.evet && dd > 28 ? " (gebelik)" : "");
+  ctx.font = "700 15px " + FONT; const tw = ctx.measureText(gEt).width + 20;
+  ctx.fillStyle = "#16211C"; yuvarlak(ctx, 976 - tw, 112, tw, 28, 14); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(gEt, 976 - tw / 2, 126.5);
+
+  // organ görseli (yumurtlayan taraf sağdaysa aynalanır)
+  if (rahimGorsel.complete && rahimGorsel.naturalWidth) {
+    ctx.save();
+    if (ayna) { ctx.translate(2 * IX, 0); ctx.scale(-1, 1); }
+    const p0 = P(150, 90);
+    ctx.drawImage(rahimGorsel, p0[0], p0[1], 1078 * OS, 650 * OS);
+    ctx.restore();
+  }
+  // etkin yapı: folikülün oosit tarafı uzantılara bakacak şekilde döndürülür
+  const fa = ayna ? Math.PI - FOL_ACI : FOL_ACI, FC = [mx(FC0[0]), FC0[1]];
+  ctx.save(); ctx.translate(FC[0], FC[1]); ctx.rotate(fa - OOS_ACI);
+  ovulZemin = "#EEDDD6";
+  yapiCiz(ctx, 0, 0, D.yum, OV_OLCEK, 1, true);
+  ovulZemin = BANT;
+  ctx.restore();
+
+  // rahim boşluğu ve endometriyum: görseldeki ince tabakanın iç kenarından içeri doğru büyür
+  const M = (x, y) => { const p = P(x, y); return [mx(p[0]), p[1]]; };
+  const KAV = kavYol.map(p => M(p[0], p[1])), NK = KAV.length, G0 = M(690, 270);
+  const kavPath = () => { ctx.beginPath(); KAV.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); };
+  // her kenar noktası için içe doğru birim normal
+  const NRM = KAV.map((p, i) => {
+    const a = KAV[(i - 1 + NK) % NK], b = KAV[(i + 1) % NK];
+    let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    return kavYon * (ayna ? -1 : 1) > 0 ? [nx, ny] : [-nx, -ny];
+  });
+  const te = 2.5 + 19 * clamp((r.th - 0.2) / 0.75, 0, 1);   // tabaka kalınlığı: menstruasyon sonrası ince taban (5-6. gün) hep kalır
+  const AGIZ = kavYol.map(p => ss(14, 105, Math.min(Math.hypot(p[0] - 562, p[1] - 200), Math.hypot(p[0] - 809, p[1] - 200))) * (1 - ss(350, 396, p[1])));
+  const tk = i => te * AGIZ[i];                                // tüp ağızlarında ve rahim ağzında tabaka yok: açık kalır
+  const icN = (i, ek) => [KAV[i][0] + NRM[i][0] * (tk(i) + ek), KAV[i][1] + NRM[i][1] * (tk(i) + ek)];
+  const seritYol = oran => {                                   // duvardan oran*kalınlık kadar içeri uzanan şerit
+    ctx.beginPath(); KAV.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+    for (let i = NK - 1; i >= 0; i--) { const d = tk(i) * oran, q = [KAV[i][0] + NRM[i][0] * d, KAV[i][1] + NRM[i][1] * d]; i === NK - 1 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); }
+    ctx.closePath();
+  };
+  {
+    // boşluk: görseldeki eski tabaka gizlenir, yalnız bizim tabakamız görünür
+    ctx.save(); kavPath(); ctx.clip();
+    const bg = ctx.createRadialGradient(G0[0], G0[1], 4, G0[0], G0[1], 80);
+    bg.addColorStop(0, "#6A2330"); bg.addColorStop(1, "#4E1620");
+    ctx.globalAlpha = 0.93; ctx.fillStyle = bg; kavPath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.restore();
+    const yuz = renkKaris("#E58A95", "#CF5466", r.sec), taban = renkKaris("#CC6673", "#A3344A", r.sec);
+    ctx.save(); kavPath(); ctx.clip();
+    // tabandan (duvar) yüzeye doğru renk geçişi
+    for (let k = 0; k < 5; k++) { ctx.fillStyle = renkKaris(yuz, taban, k / 4); seritYol(1 - k * 0.18); ctx.fill("evenodd"); }
+    // iç yüzey: düzensiz kabarıklık (dökülürken parçalanır)
+    const dag = r.kan;
+    for (let i = 0; i < NK; i++) {
+      const rnd = 0.5 + 0.5 * Math.sin(i * 12.9898) * Math.sin(i * 4.1414);
+      if (AGIZ[i] < 0.3) continue;
+      const rr = Math.min(tk(i) * 0.8, 1.6 + tk(i) * (0.12 + 0.12 * rnd)) * (1 - 0.6 * dag * (rnd > 0.6 ? 1 : 0));
+      const q = icN(i, -rr * 0.5 + (rnd - 0.5) * (1 + 4 * dag));
+      ctx.fillStyle = yuz; daire(ctx, q[0], q[1], rr); ctx.fill();
+    }
+    // sarmal atardamarlar ve bezler: tabandan yüzeye, seyrek ve düzensiz
+    for (let i = 2; i < NK; i += 5) {
+      if (AGIZ[i] < 0.3) continue;
+      const damar = (i % 10) < 5, a = KAV[i], n = NRM[i], uz = tk(i) * (0.55 + 0.35 * Math.abs(Math.sin(i * 7.3)));
+      ctx.strokeStyle = damar ? "rgba(135,20,40," + (0.15 + 0.5 * r.sec * (1 - 0.6 * r.dar)) + ")" : "rgba(255,225,230," + (0.25 + 0.3 * r.sec) + ")";
+      ctx.lineWidth = damar ? 1 : 1.2;
+      const gen = 0.4 + 1.4 * r.sec, faz = i * 1.7;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+      for (let s = 1; s <= 8; s++) { const u = s / 8, w = Math.sin(s * (damar ? 2.4 : 1.5) + faz) * gen; ctx.lineTo(a[0] + n[0] * uz * u - n[1] * w, a[1] + n[1] * uz * u + n[0] * w); }
+      ctx.stroke();
+    }
+    // yüzeyle boşluk arasında ince gölge çizgisi
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = "#7A2232"; ctx.lineWidth = 1;
+    ctx.beginPath(); for (let i = 0; i <= NK; i++) { const j = i % NK, q = icN(j, 0.3); (i && AGIZ[j] > 0.05) ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  // âdet kanaması: rahim boşluğundan rahim ağzı ve vajinadan dışarı
+  if (r.kan > 0.1) {
+    ctx.fillStyle = "rgba(225,40,50," + (0.95 * r.kan) + ")";
+    const y0 = P(0, 260)[1], y1 = P(0, 726)[1], ux = M(690, 0)[0], uy = P(0, 395)[1];
+    for (let k = 0; k < 20; k++) {
+      const y = y0 + ((k * 47 + organZaman * 50) % (y1 - y0)), x = ux + Math.sin(k * 1.9) * (y < uy ? 22 * (uy - y) / (uy - y0) : 3);
+      ctx.beginPath(); ctx.ellipse(x, y, 2.4, 3.4, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    // yüzeyden kopan doku parçaları: kalınlaşan tabakanın kendisi dışarı atılır
+    for (let k = 0; k < 9; k++) {
+      const i = (k * 37 + 5) % NK, t = (organZaman * 0.3 + k / 9) % 1, bas = icN(i, -1);
+      const [x, y] = t < 0.4 ? [lerp(bas[0], ux, t / 0.4), lerp(bas[1], uy, t / 0.4)] : [ux + Math.sin(k * 2.7) * 2.5, lerp(uy, y1, (t - 0.4) / 0.6)];
+      const sol = Math.min(1, t * 8, (1 - t) * 8) * r.kan;
+      ctx.globalAlpha = sol; ctx.fillStyle = "#D4697A"; ctx.strokeStyle = "#9E2D42"; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.ellipse(x, y, 3.6, 2.4, k + organZaman, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // östrojen ve progesteron: etkin yumurtalıktan rahme
+  const kal = x => 1.5 + 8 * x, al = x => 0.35 + 0.65 * clamp(x, 0, 1);
+  const kl = D.yum.k === "c", ka = kl ? "korpus luteumdan" : "folikülden";
+  const E1 = M(424, 298), E2 = M(546, 298), P1 = M(426, 330), P2 = M(548, 330), ex = (E1[0] + E2[0]) / 2;
+  okCiz(ctx, E1[0], E1[1], E2[0], E2[1], col("e"), kal(Hd.e), al(Hd.e));
+  okCiz(ctx, P1[0], P1[1], P2[0], P2[1], col("p"), kal(Hd.p), al(Hd.p));
+  akis(ctx, t => [lerp(E1[0], E2[0] - (ayna ? -8 : 8), t), E1[1]], col("e"), 3, 0.5, 2 + 3 * Hd.e, Hd.e > 0.15 ? 1 : 0);
+  akis(ctx, t => [lerp(P1[0], P2[0] - (ayna ? -8 : 8), t), P1[1]], col("p"), 3, 0.5, 2 + 3 * Hd.p, Hd.p > 0.15 ? 1 : 0);
+  yaz(ctx, "Östrojen", ex, E1[1] - 26 - kal(Hd.e) / 2, { kalin: 1, boyut: 12.5, renk: col("e") });
+  yaz(ctx, ka, ex, E1[1] - 12 - kal(Hd.e) / 2, { boyut: 11.5, renk: col("e") });
+  yaz(ctx, "Progesteron", ex, P1[1] + 15 + kal(Hd.p) / 2, { kalin: 1, boyut: 12.5, renk: col("p") });
+  yaz(ctx, kl ? "korpus luteumdan" : "çok az", ex, P1[1] + 28 + kal(Hd.p) / 2, { boyut: 11.5, renk: col("p") });
+
+  // oosit / zigot / embriyo
+  const Isol = icN(kavTutunma, 9);
+  const Iyol = [ayna ? 2 * IX - Isol[0] : Isol[0], Isol[1]];   // sol taraf koordinatında
+  const S = [FC0[0] + Math.cos(FOL_ACI) * 24 * OV_OLCEK, FC0[1] + Math.sin(FOL_ACI) * 24 * OV_OLCEK];
+  const o = D.o;
+  let emb = null, yumPos = null;
+  if (o.al > 0.02 && D.gun >= 13.6) {
+    const [xl, y] = yol(o.u, Iyol, S), x = mx(xl);
+    yumPos = [x, y];
+    if (o.tip === "blasto") emb = [x, y];
+    ctx.globalAlpha = o.al;
+    if (o.tip === "oosit") { ctx.save(); ctx.translate(x, y); ctx.scale(1.1, 1.1); oositCiz(ctx, 0, 0, 7, false); ctx.restore(); }
+    else if (o.tip === "dollenme") {
+      ctx.save(); ctx.translate(x, y); ctx.scale(1.1, 1.1); oositCiz(ctx, 0, 0, 7, false); ctx.restore();
+    } else if (o.tip === "seg") hucreKumesi(ctx, x, y, o.u < 0.52 ? 2 : o.u < 0.66 ? 4 : 8, o.al);
+    else {
+      const yon = Math.atan2(-NRM[kavTutunma][1], -NRM[kavTutunma][0]) + (ayna ? 1 : -1) * 12 * Math.PI / 180;   // iç hücre kütlesi rahim duvarına bakar (solda saat yönünün tersine, sağda saat yönünde 12°)
+      ctx.fillStyle = "#FBE3EC"; ctx.strokeStyle = "#B0306A"; ctx.lineWidth = 1.4; daire(ctx, x, y, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "rgba(176,48,106,.5)"; ctx.beginPath(); ctx.arc(x, y, 9, yon - 1.1, yon + 1.1); ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const et = { oosit: o.al < 0.6 ? "oosit canlılığını yitirir" : "ikincil oosit", dollenme: o.u < 0.36 ? "ikincil oosit" : o.u > 0.384 ? "zigot" : "döllenme", seg: "segmentasyon", blasto: "embriyo" }[o.tip];
+    const rahimde = o.u >= 0.85, yan = o.u < 0.25;
+    if (rahimde) yaz(ctx, et, x, y + 22, { kalin: 1, boyut: 13, renk: "#B0306A" });
+    else { yaz(ctx, et, clamp(x, 372 + 80, 972 - 80), y - (yan ? 24 : 20), { kalin: 1, boyut: 13, renk: "#B0306A" }); }
+  }
+  // spermler: rahim ağzından girer, rahim boşluğundan tüpe geçer; 4'ü oosite ulaşır, yalnız biri girer
+  if (D.evet && D.gun > 14.3 && D.gun < 16.4) {
+    const UD = 0.38, pS = ss(14.3, 15, D.gun), son = ss(15.1, 16.3, D.gun);
+    const giris = [[688, 562], [688, 505], [689, 445], [688, 402], [688, 330], [684, 285], [664, 256], [628, 240], [600, 220], [578, 210]].map(q => P(q[0], q[1]));   // rahim boşluğunun ortasından, endometriyuma girmeden
+    const tup = []; for (let k = 0; k <= 24; k++) tup.push(yol(0.85 - (0.85 - UD) * k / 24, Iyol, S));
+    const YS = giris.concat(tup), cum = [0];
+    for (let i = 1; i < YS.length; i++) cum.push(cum[i - 1] + Math.hypot(YS[i][0] - YS[i - 1][0], YS[i][1] - YS[i - 1][1]));
+    const TOP = cum[cum.length - 1], fRahim = cum[3] / TOP, fKose = cum[giris.length - 1] / TOP;
+    const nokta = f => {
+      const h = clamp(f, 0, 1) * TOP; let i = 1; while (i < cum.length - 1 && cum[i] < h) i++;
+      const u = (h - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1), a = YS[i - 1], b = YS[i];
+      const ac = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      return [mx(lerp(a[0], b[0], u)), lerp(a[1], b[1], u), ayna ? Math.PI - ac : ac];
+    };
+    const ud = yol(UD, Iyol, S), udP = [mx(ud[0]), ud[1]], geri = yol(UD + 0.03, Iyol, S);
+    const gelis = Math.atan2(geri[1] - ud[1], mx(geri[0]) - udP[0]);   // spermlerin geldiği yön (rahim tarafı)
+    const HED = [1, 0.985, 0.975, 0.965, 0.18, 0.3, 0.42, 0.55, 0.66, 0.78], ACI = [0, 0.28, -0.28, 0.5];   // hepsi tüpün içinde, rahim tarafından gelir
+    HED.forEach((hd, k) => {
+      const kazan = k < 4, gec = [0, 0.03, 0.05, 0.07, 0.02, 0.09, 0.14, 0.05, 0.11, 0.17][k];
+      const ilerle = kazan ? (k === 0 ? pS : Math.min(1, pS * (1 + 0.04 * k))) : clamp((pS - gec) / (1 - gec) * 1.5, 0, 1);
+      const f = hd * ilerle;
+      let [x, y, ac] = nokta(f);
+      const gen = f < fRahim ? 2 : f < fKose ? 9 * Math.sin(Math.PI * (f - fRahim) / (fKose - fRahim)) + 1.5 : 0.9;
+      const yanS = gen * (((k * 37) % 9) / 4 - 1) + Math.sin(organZaman * 3 + k * 1.7) * gen * 0.25;
+      x += -Math.sin(ac) * yanS; y += Math.cos(ac) * yanS;
+      let al = kazan ? 1 - son : 1 - ss(0.75, 1, ilerle);
+      if (kazan) {
+        const b = ss(0.9, 1, pS), merkez = k === 0 && yumPos ? yumPos : udP;
+        let g0 = gelis;
+        if (k === 0 && yumPos) { const gq = yol(Math.min(0.99, o.u + 0.03), Iyol, S); g0 = Math.atan2(gq[1] - yumPos[1], mx(gq[0]) - yumPos[0]); }   // oositle birlikte döner
+        const r = k === 0 ? lerp(10, 1.5, ss(0.94, 1, pS)) : 9.6, aa = g0 + ACI[k];
+        const hx = merkez[0] + Math.cos(aa) * r, hy = merkez[1] + Math.sin(aa) * r;
+        x = lerp(x, hx, b); y = lerp(y, hy, b); ac = b > 0.5 ? aa + Math.PI : ac;
+        if (k === 0) al = 1 - ss(15.6, 16.3, D.gun);
+      }
+      if (al < 0.02) return;
+      ctx.globalAlpha = al;
+      if (kazan && ss(0.9, 1, pS) > 0.5) {   // oositin yanında: düz kuyruk
+        ctx.save(); ctx.translate(x, y); ctx.scale(0.62, 0.62); minikSperm(ctx, 0, 0, ac, organZaman * 8 + k); ctx.restore();
+      } else {   // yolda: kuyruk tüpün kıvrımını izler, dışarı taşmaz
+        ctx.strokeStyle = "#6F604E"; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x, y);
+        for (let j = 1; j <= 8; j++) {
+          const q = nokta(f - j * 1.6 / TOP), w = Math.sin(j * 1.1 + organZaman * 8 + k) * 0.9 * j / 8;
+          ctx.lineTo(q[0] - Math.sin(q[2]) * (yanS + w), q[1] + Math.cos(q[2]) * (yanS + w));
+        }
+        ctx.stroke();
+        ctx.save(); ctx.translate(x, y); ctx.rotate(ac); ctx.fillStyle = "#E9DDC6";
+        ctx.beginPath(); ctx.ellipse(0, 0, 2.9, 1.9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    });
+  }
+  // döllenmeyen oositin artıkları: açık renk noktacıklar halinde rahme iner, kanamayla atılır
+  if (!D.evet && D.gun >= 17 && D.gun < 31) {
+    const g = D.gun, Ik = P(684, 290);
+    let p;
+    if (g < 25) { const q = yol(lerp(0.55, 0.99, ss(17.5, 25, g)), Ik, S); p = [mx(q[0]), q[1]]; }
+    else if (g < 28.3) p = [mx(Ik[0]), Ik[1]];
+    else { const yolA = cizgiBoyu([Ik, P(688, 400), P(688, 520), P(688, 722)].map(q => [mx(q[0]), q[1]])); p = yolA(ss(28.3, 30.6, g)); }
+    const al = ss(17, 18.2, g) * (1 - ss(30.2, 30.9, g));
+    ctx.globalAlpha = al; ctx.fillStyle = "#FFF4E2"; ctx.strokeStyle = "#B89070"; ctx.lineWidth = 0.7;
+    [[0, 0, 2.1], [3.6, -2, 1.6], [-3.2, 2.6, 1.8], [2.2, 3.6, 1.4], [-3.6, -2.6, 1.5]].forEach(([dx, dy, rr], i) => {
+      const w = Math.sin(organZaman * 2 + i * 1.3) * 0.6;
+      daire(ctx, p[0] + dx + w, p[1] + dy - w, rr); ctx.fill(); ctx.stroke();
+    });
+    if (g >= 21 && g < 30) yaz(ctx, "oosit artıkları", p[0], p[1] - 14, { kalin: 1, boyut: 12, renk: "#8A5A3A" });
+    ctx.globalAlpha = 1;
+  }
+  // kim kimi uyarır: embriyo → korpus luteum
+  if (D.evet && emb && D.gun >= 21) {
+    const al2 = ss(20.5, 21.5, D.gun), hedef = [FC[0] + (ayna ? -8 : 8), FC[1] - 22], k = [(emb[0] + hedef[0]) / 2, 120];
+    ctx.globalAlpha = al2; ctx.strokeStyle = "#2E7D3A"; ctx.lineWidth = 3; ctx.setLineDash([7, 5]); ctx.lineDashOffset = -organZaman * 26;
+    ctx.beginPath(); ctx.moveTo(emb[0], emb[1] - 12); ctx.quadraticCurveTo(k[0], k[1], hedef[0], hedef[1]); ctx.stroke(); ctx.setLineDash([]);
+    const son = kuad([emb[0], emb[1] - 12], k, hedef, 0.92);
+    ctx.lineDashOffset = 0;
+    okCiz(ctx, son[0], son[1], hedef[0], hedef[1], "#2E7D3A", 3, al2);
+    akis(ctx, t => kuad([emb[0], emb[1] - 12], k, hedef, t * 0.92), "#2E7D3A", 4, 0.4, 4.5, al2);
+    const orta = kuad([emb[0], emb[1] - 12], k, hedef, 0.5);
+    ctx.globalAlpha = al2;
+    yaz(ctx, "embriyo korpus luteumu uyarır", orta[0], orta[1] - 12, { kalin: 1, boyut: 13.5, renk: "#1B5326" });
+    ctx.globalAlpha = 1;
+  }
+
+  // adlar (sol taraf koordinatıyla yazılır; "karşı" olanlar yumurtlamayan tarafa düşer)
+  const etiket = (t, ux, uy, lx, ly, karsi, hiza) => {
+    const ters = karsi ? !ayna : ayna, X = x => ters ? 2 * IX - x : x;
+    const p = P(ux, uy), q = P(lx, ly), h = hiza === "center" ? "center" : (hiza === "right") !== ters ? "right" : "left";
+    ctx.strokeStyle = "#7F8A85"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(p[0]), p[1] + (h === "center" ? 9 : 0)); ctx.lineTo(X(q[0]), q[1]); ctx.stroke();
+    t.split("\n").forEach((sat, i) => yaz(ctx, sat, X(p[0]) + (h === "center" ? 0 : h === "right" ? -4 : 4), p[1] - (h === "center" ? 8 : 0) + i * 16, { hiza: h, boyut: 13.5, kalin: i === 0 ? 1 : 0, renk: i === 0 ? "#3A4540" : "#55605A" }));
+  };
+  etiket("Fallop tüpü", 432, 148, 426, 188, true, "center");
+  const fu = P(222, 0)[0], fy = 338;
+  [false, true].forEach(karsi => {
+    const ters = karsi ? !ayna : ayna, X = x => ters ? 2 * IX - x : x;
+    yaz(ctx, "Yumurtalık", X(OVL[0]), 318, { boyut: 13.5, kalin: 1, renk: "#3A4540" });
+    if (karsi) { yaz(ctx, "Fallop tüpü", X(fu), fy, { boyut: 13, kalin: 1, renk: "#3A4540" }); yaz(ctx, "uzantıları", X(fu), fy + 16, { boyut: 13, kalin: 1, renk: "#3A4540" }); }
+  });
+  const ax = mx(OVL[0]);
+  yaz(ctx, yapiAdi(D.yum), ax, 337, { boyut: 13, kalin: 1, renk: "#7A1A43" });
+  const not = D.evet && D.gun >= 21 ? "(embriyo tarafından uyarılıyor)" : !D.evet && D.gun >= 22 ? (D.yum.boz > 0.97 ? "(uyarılmadığı için bozulup kayboldu)" : "(uyarılmadığı için bozuluyor)") : "(bu döngüde yumurtlayan)";
+  yaz(ctx, not, ax, 354, { boyut: 12, renk: "#B0306A" });
+  etiket("Rahim", 548, 478, 600, 440, true, "right");
+  etiket("Rahim ağzı", 572, 532, 622, 518, true, "right");
+  etiket("Vajina", 572, 640, 616, 640, true, "right");
+  etiket("Rahim duvarı\n(endometriyum)", 548, 478, 622, 338, false, "right");
+  yaz(ctx, "Silüet ve organ görselleri yapay zekâ ile üretildi (Google Gemini); oklar ve değişen yapılar kodla çizildi.", 372, 598, { hiza: "left", boyut: 11, renk: "#8A938E", hale: false });
+
+  // alt bilgi
+  const durumRah = r.kan > 0.2 ? "dökülüyor" : r.sec > 0.5 ? "kalın, damarlı" : r.th > 0.45 ? "kalınlaşıyor" : "ince";
+  $("#org-baslik").textContent = (ai + 1) + ". " + A[ai].ad;
+  $("#org-metin").innerHTML = A[ai].yazi;
+  $("#org-zincir").innerHTML = (A[ai].zincir || []).map(z => "<div class=\"zincir\">" + z.map(([t, c]) =>
+    c ? "<span class=\"zk z-" + c + "\">" + t + "</span>" : "<span class=\"zo\">" + t + " →</span>").join("") + "</div>").join("");
+  $("#org-say").innerHTML = [["Döngü günü", gEt], ["Yumurtalıkta", yapiAdi(D.yum)], ["Rahim duvarı", durumRah],
+    ["Geri bildirim", D.fb === "poz" ? "Pozitif (+)" : D.fb === "neg" ? "Negatif (−)" : "Zayıf"]]
+    .map(s => "<div class=\"sayac\"><span>" + s[0] + "</span><b>" + s[1] + "</b></div>").join("");
+  orgSerit.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === ai));
+}
+
+let organZaman = 0;
+const orgSerit = $("#org-serit");
+function orgSeritYap() {
+  orgSerit.innerHTML = "";
+  ORG_ADIM[org.mod].forEach((a, i) => {
+    const b = document.createElement("button"); b.textContent = (i + 1) + ". " + a.ad;
+    b.addEventListener("click", () => { orgDur(); org.hedef = i; });
+    orgSerit.appendChild(b);
+  });
+}
+function orgDur() { org.oynuyor = false; $("#org-oynat").textContent = "▶ Oynat"; }
+$("#org-oynat").addEventListener("click", () => {
+  if (org.oynuyor) { orgDur(); return; }
+  if (org.T >= ORG_ADIM[org.mod].length - 1.01) { org.T = org.hedef = 0; tarafDegis(); }
+  org.oynuyor = true; $("#org-oynat").textContent = "⏸ Durdur";
+});
+$("#org-basa").addEventListener("click", () => { orgDur(); if (org.T >= ORG_ADIM[org.mod].length - 1.01) tarafDegis(); org.T = org.hedef = 0; org.kirli = true; });
+function tarafYaz() { $("#org-taraf").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === org.taraf)); org.kirli = true; }
+function tarafDegis() { org.taraf = org.taraf === "sol" ? "sag" : "sol"; tarafYaz(); }
+$("#org-taraf").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { org.taraf = b.dataset.v; tarafYaz(); }));
+$("#org-onceki").addEventListener("click", () => { orgDur(); org.hedef = Math.max(0, Math.ceil(org.T - 0.01) - 1); });
+$("#org-sonraki").addEventListener("click", () => { orgDur(); org.hedef = Math.min(ORG_ADIM[org.mod].length - 1, Math.floor(org.T + 0.01) + 1); });
+$("#org-mod").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  org.mod = b.dataset.v; $("#org-mod").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  orgDur(); org.T = org.hedef = Math.min(org.T, 1); orgSeritYap(); org.kirli = true;
+}));
+orgSeritYap();
+function organAdim(dt) {
+  const n = ORG_ADIM[org.mod].length;
+  if (org.oynuyor) {
+    org.T += dt * (org.mod === "evet" && org.T > 1 && org.T < 2 ? 0.17 : 0.3); org.hedef = org.T;   // spermlerin yolculuğu daha yavaş
+    if (org.T >= n - 1) { org.T = org.hedef = n - 1; orgDur(); }
+    org.kirli = true;
+  } else if (Math.abs(org.hedef - org.T) > 0.001) {
+    const fark = org.hedef - org.T;
+    org.T += Math.sign(fark) * Math.min(Math.abs(fark), dt * 1.6); org.kirli = true;
+  }
+  const D = orgDurum();
+  org.kirli = true; // oklar ve parçalar sürekli hareketli
+  organZaman += dt;
+  if (org.kirli) { organCiz(); org.kirli = false; }
+}
+
+/* ---------- animasyon döngüsü ---------- */
+let onceki = 0;
+function dongu(t) {
+  const dt = onceki ? Math.min(0.05, (t - onceki) / 1000) : 0; onceki = t;
+  [ANA, SENV].forEach(v => {
+    if (!document.querySelector(v.bolum).classList.contains("on")) return;
+    if (v.oynuyor) {
+      const L = SEN[v.sen].L;
+      v.d += dt * (L / 22) * v.hiz * (L > 28 ? 28 / L * 1.15 : 1);
+      if (v.d >= L) { if (v.dongusel) v.d -= L; else { v.d = L - 0.01; durdur(v); } }
+      v.kirli = true;
+    }
+    if (v.kirli) { v.k.value = v.d; donguCiz(v); v.guncelle(v); v.kirli = false; }
+  });
+  if ($("#b-organ").classList.contains("on")) organAdim(dt);
+  requestAnimationFrame(dongu);
+}
+
+/* ---------- bölümler ---------- */
+function adimaGit(ad) {
+  document.querySelectorAll(".adimlar button").forEach(b => b.classList.toggle("on", b.dataset.adim === ad));
+  document.querySelectorAll(".bolum").forEach(s => s.classList.toggle("on", s.id === "b-" + ad));
+  if (ad !== "izle") durdur(ANA);
+  if (ad !== "senaryo") durdur(SENV);
+  if (ad !== "organ") orgDur();
+  org.kirli = true;
+  ANA.kirli = SENV.kirli = true; sonGun = -1;
+  if (ad === "geri") anGuncelle();
+  if (ad === "sonuc") sonucYaz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".adimlar button").forEach(b => b.addEventListener("click", () => adimaGit(b.dataset.adim)));
+document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click", () => adimaGit(b.dataset.git)));
+window.addEventListener("resize", () => { ANA.kirli = SENV.kirli = org.kirli = true; if ($("#b-geri").classList.contains("on")) geriCiz(); });
+
+/* ---------- tahmin ---------- */
+const TAHMIN = [
+  { s: "Yumurtalıkta ovulasyonu (yumurtlamayı) doğrudan başlatan hormon hangisidir?",
+    c: ["FSH", "LH", "Progesteron", "Östrojen"], d: 1,
+    a: "Ovulasyondan hemen önce LH birden yükselir (LH dalgası) ve olgun folikülün yırtılmasını sağlar.", T: 13.9 },
+  { s: "Rahim duvarı en kalın hâline döngünün hangi döneminde ulaşır?",
+    c: ["Menstruasyon sırasında", "Ovulasyondan hemen önce", "Ovulasyondan sonra, korpus luteum evresinde"], d: 2,
+    a: "Östrojen duvarı kalınlaştırmaya başlar; ovulasyondan sonra korpus luteumun salgıladığı progesteron duvarı daha da kalınlaştırır ve damarlandırır.", T: 21 },
+  { s: "Döllenme olmazsa menstruasyonu (âdet kanamasını) başlatan olay hangisidir?",
+    c: ["FSH'nin artması", "Korpus luteumun bozulup progesteronun düşmesi", "LH dalgası", "Östrojenin en yüksek düzeye çıkması"], d: 1,
+    a: "Korpus luteum bozulunca progesteron düşer; rahim duvarındaki damarlar büzülür, hücreler ölür ve duvar dökülür.", T: 27.3 }
+];
+const tahmin = TAHMIN.map(() => null);
+const tahminKap = $("#tahminler");
+TAHMIN.forEach((q, i) => {
+  const d = document.createElement("div"); d.className = "soru";
+  d.innerHTML = "<p class=\"s\">" + (i + 1) + ". " + q.s + "</p><div class=\"secenekler\"></div>";
+  const sk = d.querySelector(".secenekler");
+  q.c.forEach((c, j) => {
+    const b = document.createElement("button"); b.className = "secenek"; b.textContent = c;
+    b.addEventListener("click", () => {
+      tahmin[i] = j; sk.querySelectorAll("button").forEach((x, k) => x.classList.toggle("sec", k === j));
+      $("#tahmin-kaydet").disabled = tahmin.includes(null);
+    });
+    sk.appendChild(b);
+  });
+  tahminKap.appendChild(d);
+});
+$("#tahmin-kaydet").addEventListener("click", () => adimaGit("organ"));
+
+function sonucYaz() {
+  const kap = $("#karsilastir"); kap.innerHTML = "";
+  TAHMIN.forEach((q, i) => {
+    const d = document.createElement("div"); d.className = "kars";
+    const t = tahmin[i];
+    let durumY;
+    if (t == null) durumY = "<p class=\"d\">Tahmin yapılmadı.</p>";
+    else if (t === q.d) durumY = "<p class=\"d iyi\">✓ Tahminin doğruydu: " + q.c[t] + "</p>";
+    else durumY = "<p class=\"d kotu\">✗ Tahminin: " + q.c[t] + "</p>";
+    d.innerHTML = "<p style=\"margin:0 0 6px;font-weight:600\">" + (i + 1) + ". " + q.s + "</p>" + durumY +
+      "<p style=\"margin:6px 0\">Gözlem: <b>" + q.c[q.d] + "</b>. " + q.a + "</p>";
+    const b = document.createElement("button"); b.className = "btn btn-ikincil"; b.textContent = "Döngüde göster";
+    b.addEventListener("click", () => { durdur(ANA); ANA.d = q.T; adimaGit("izle"); });
+    d.appendChild(b);
+    kap.appendChild(d);
+  });
+}
+
+/* ---------- kontrol testi ---------- */
+const TEST = [
+  { s: "Korpus luteum (sarı cisim) bol miktarda hangi hormonu salgılar?",
+    c: ["FSH", "LH", "Progesteron", "GnRH"], d: 2,
+    a: "Korpus luteum bol progesteron, az östrojen salgılar. Progesteron rahim duvarını embriyonun tutunmasına hazırlar. FSH ve LH hipofizden, GnRH hipotalamustan salgılanır." },
+  { s: "Folikül evresinde rahim duvarının kalınlaşmasını sağlayan hormon hangisidir?",
+    c: ["Östrojen", "LH", "FSH", "GnRH"], d: 0,
+    a: "Büyüyen folikülün salgıladığı östrojen, rahim duvarında mitoz bölünmeleri artırarak duvarı kalınlaştırır." },
+  { s: "Ovulasyondan hemen önce LH düzeyinin birden yükselmesinin nedeni hangisidir?",
+    c: ["Progesteronun yükselmesi", "Östrojenin en yüksek düzeye çıkıp hipotalamus ve hipofize pozitif geri bildirim yapması", "Korpus luteumun bozulması", "FSH salgısının tamamen durması"], d: 1,
+    a: "Östrojen orta düzeydeyken negatif, en yüksek düzeye çıkıp bir süre yüksek kalınca pozitif geri bildirim yapar. Bu, LH dalgasını başlatır." },
+  { s: "Ovulasyonla yumurtalıktan atılan hücre hangisidir?",
+    c: ["Birincil oosit", "İkincil oosit", "Oogonyum", "Zigot"], d: 1,
+    a: "Ovulasyondan hemen önce Mayoz I tamamlanır; atılan ikincil oosit Mayoz II'nin metafazında bekler. Mayoz II ancak sperm girerse tamamlanır." },
+  { s: "Döllenme olursa menstruasyon neden olmaz?",
+    c: ["FSH artarak yeni bir folikül geliştirir", "Embriyonun salgıladığı bir hormon korpus luteumu korur; progesteron yüksek kalır", "Her gün yeni bir LH dalgası oluşur", "Östrojen kandan tamamen kaybolur"], d: 1,
+    a: "Korpus luteum dağılmadığı için progesteron yüksek kalır; rahim duvarı korunur ve dökülmez." },
+  { s: "Bir döngü boyunca kanda östrojen ve progesteron yüksek tutulursa ne olur?",
+    c: ["FSH ve LH artar, birden fazla ovulasyon olur", "Negatif geri bildirimle FSH ve LH düşük kalır, ovulasyon olmaz", "Rahim duvarı hemen dökülür", "Korpus luteum daha erken oluşur"], d: 1,
+    a: "Yüksek östrojen ve progesteron hipotalamus ve hipofizi baskılar. FSH düşük olduğu için folikül olgunlaşmaz; LH dalgası olmadığı için ovulasyon olmaz." },
+  { s: "Hipofizden yeterli FSH salgılanmazsa aşağıdakilerden hangisi beklenir?",
+    c: ["Folikül büyümez, östrojen düşük kalır ve rahim duvarı kalınlaşmaz", "Ovulasyon daha erken olur", "Progesteron çok yükselir", "Korpus luteum hiç bozulmaz"], d: 0,
+    a: "FSH folikülü büyütür; folikül olmadan östrojen salgılanmaz. Östrojen olmadan rahim duvarı kalınlaşmaz ve LH dalgası da oluşmaz." }
+];
+const testCevap = TEST.map(() => null);
+const testKap = $("#test");
+TEST.forEach((q, i) => {
+  const d = document.createElement("div"); d.className = "soru";
+  d.innerHTML = "<p class=\"s\">" + (i + 1) + ". " + q.s + "</p><div class=\"secenekler\"></div><div class=\"geri-yer\"></div>";
+  const sk = d.querySelector(".secenekler");
+  q.c.forEach((c, j) => {
+    const b = document.createElement("button"); b.className = "secenek"; b.textContent = c;
+    b.addEventListener("click", () => {
+      if (testCevap[i] != null) return;
+      testCevap[i] = j;
+      sk.querySelectorAll("button").forEach((x, k) => { x.disabled = true; if (k === q.d) x.classList.add("dogru"); });
+      const dogruMu = j === q.d;
+      if (!dogruMu) b.classList.add("yanlis");
+      d.querySelector(".geri-yer").innerHTML = "<div class=\"geri " + (dogruMu ? "iyi" : "kotu") + "\"><b>" + (dogruMu ? "Doğru." : "Yanlış.") + "</b> " + q.a + "</div>";
+      const cevaplanan = testCevap.filter(x => x != null).length;
+      const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
+      $("#test-puan").textContent = cevaplanan === TEST.length ? "Sonuç: " + dogru + " / " + TEST.length + " doğru" : "";
+    });
+    sk.appendChild(b);
+  });
+  testKap.appendChild(d);
+});
+
+requestAnimationFrame(dongu);
+})();
+</script>
+</body>
+</html>

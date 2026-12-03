@@ -24,6 +24,13 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | `tailwind-3.4.17.js` | https://cdn.tailwindcss.com/3.4.17 (okul ağında CDN engellenebildiği için depoya kondu) | Tailwind Labs | MIT | ✅ |
 | Wikipedia'dan anlık yüklenen canlı görselleri | en.wikipedia.org API (pageimages; yalnız özgür lisanslı görseller döner) | Her görselin kendi yazarı | Wikimedia Commons'taki kendi lisansı | ✅ Görselin üstünde yazar ve lisans gösteriliyor; dosya sayfasına bağlantı var (2026-12-01) |
 
+## menstrual-dongu
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `rahim.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (2026-12-03). Arka planı saydamlaştırıldı. Sol yumurtalıktaki hatalı sarı yapılar (aynı anda birden fazla korpus luteum) sağ yumurtalığın aynasıyla değiştirildi. Folikül, korpus luteum, oosit yolculuğu, rahim duvarı ve kanama üstüne kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ görseli olduğu için telif koruması beklenmiyor | 🟢 Sayfada "yapay zekâ ile üretildi" notu var; korunmalı |
+| `siluet.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (2026-12-03). Görseldeki yazılar, hormon okları ve geri bildirim halkası silindi (OpenCV inpaint); bunlar hormon düzeyine göre kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Yukarıdakiyle aynı | 🟢 Sayfada not var |
+| Diğer tüm çizimler | Özgün, Canvas koduyla çizildi | Proje yazarı | Depo lisansı | ✅ |
+
 ## Ortak
 | dosya | kaynak | lisans |
 |---|---|---|
