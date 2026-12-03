@@ -1700,6 +1700,12 @@ TEST.forEach((q, i) => {
   testKap.appendChild(d);
 });
 
+// Başka bir simülasyondan "../mayoz/#anomaliler" bağlantısıyla gelinirse Sonuç bölümündeki tabloyu aç
+if (location.hash === '#anomaliler') {
+  adimaGit('sonuc');
+  setTimeout(() => { const h = document.getElementById('anomaliler'); if (h) h.scrollIntoView({ block: 'start' }); }, 120);
+}
+
 requestAnimationFrame(dongu);
 })();
 </script>

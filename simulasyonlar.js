@@ -23,6 +23,7 @@ const SIMULASYONLAR = [
   { id: "mitoz", baslik: "Mitoz Bölünme", aciklama: "Evreleri sırayla izle; kromozom sayısının nasıl korunduğunu gör, kolşisinin etkisini dene.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "yayinda" },
   { id: "mayoz", baslik: "Mayoz Bölünme", aciklama: "Krossing over, kromozom sayısının yarıya inişi ve dört farklı hücre; ayrılmamanın sonucunu ve kromozom anomalilerini gör.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "yayinda" },
   { id: "mitoz-mayoz-karsilastirma", baslik: "Mitoz ve Mayoz Karşılaştırması", aciklama: "Aynı hücreyi yan yana mitoz ve mayozla böl; tetrat, krossing over, anafazda ne ayrıldığı ve sonuçtaki farkı gözünle gör.", sinif: 12, tema: "ureme", tur: "Karşılaştırma", durum: "yayinda" },
+  { id: "gametogenez", baslik: "Spermatogenez ve Oogenez", aciklama: "Sperm ve yumurta oluşumunu yan yana izle; eşit olmayan sitoplazma bölünmesini, kutup hücrelerini ve oositin Profaz I'de yıllarca beklemesini yaş kaydırıcısıyla gör.", sinif: 12, tema: "ureme", tur: "Karşılaştırma", durum: "yayinda" },
 
   // ---- Hazırlanıyor ----
   { id: "menstrual-dongu", baslik: "Menstrual Döngü", aciklama: "Hormon düzeylerini, yumurtalık ve rahimdeki değişimleri eşzamanlı izle.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },

@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spermatogenez ve Oogenez</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+:root{--sp:#13707A;--sp-acik:#E0F2F3;--sp-yazi:#0B4A51;--oo:#B0306A;--oo-acik:#FDE8F0;--oo-yazi:#7A1A43}
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 16px}
+
+.adimlar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* kontrol çubuğu */
+.serit{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px}
+.serit button{flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.kontrol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ikon{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-size:18px;cursor:pointer;color:var(--metin)}
+.ikon.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff;min-width:120px;font-size:16px;font-weight:700}
+.kontrol input[type=range]{flex:1 1 200px;min-width:0;height:44px;accent-color:var(--s12)}
+.ayar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ayar .et{font-size:14px;color:var(--metin-3);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--cizgi-2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;color:var(--metin-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--cizgi-2)}
+.seg button[aria-pressed=true]{background:var(--s12-acik);color:var(--s12-yazi)}
+.ayarlar{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:10px;align-items:center}
+.renk-k{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+
+/* fark bandı */
+.fark-bant{margin:14px 0;border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600;display:flex;gap:12px;align-items:center;border:2px solid transparent;min-height:56px}
+.fark-bant .tur{flex:none;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.fark-bant.fark{background:#FFF6E0;border-color:#E2B33C;color:#4D3800}
+.fark-bant.fark .tur{background:#B07A00;color:#fff}
+.fark-bant.benzer{background:#E9F4EE;border-color:#8CC2A5;color:#134733}
+.fark-bant.benzer .tur{background:#2E7D3A;color:#fff}
+
+/* yan yana sütunlar */
+.yanyana{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.yanyana{grid-template-columns:1fr}}
+.kolon{border-top:6px solid var(--sp)}
+.kolon.oo{border-top-color:var(--oo)}
+.kolon .ust{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kolon .ust h2{margin:0;font-size:24px;color:var(--sp-yazi)}
+.kolon.oo .ust h2{color:var(--oo-yazi)}
+.kolon .evre{font-weight:700;font-size:16px;border-radius:999px;padding:4px 12px;background:var(--sp-acik);color:var(--sp-yazi)}
+.kolon.oo .evre{background:var(--oo-acik);color:var(--oo-yazi)}
+.kolon .yer{font-size:14.5px;color:var(--metin-3);margin:4px 0 0}
+.zamanbilgi{font-size:15px;font-weight:600;border-radius:10px;padding:6px 10px;margin:8px 0 0;background:var(--sp-acik);color:var(--sp-yazi)}
+.kolon.oo .zamanbilgi{background:var(--oo-acik);color:var(--oo-yazi)}
+canvas.sahne{display:block;width:100%;aspect-ratio:600/540;border-radius:12px;border:1px solid var(--cizgi);background:#FBFCFA;margin:10px 0}
+.kolon p.ac{color:var(--metin-2);font-size:15.5px;margin:0 0 10px;min-height:6.2em}
+.sayaclar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:1100px) and (min-width:861px){.sayaclar{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sayaclar{grid-template-columns:1fr 1fr}}
+.sayac{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px;transition:background .3s,border-color .3s}
+.sayac b{display:block;font-size:20px;font-family:var(--yazi-baslik);color:var(--metin);line-height:1.2}
+.sayac span{font-size:12.5px;color:var(--metin-3);font-weight:600;line-height:1.25;display:block}
+.sayac.fk{border-color:#E2B33C;background:#FFF6E0}
+.dipnot{font-size:13.5px;color:var(--metin-3);margin-top:8px}
+
+.alt-izgara{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:860px){.alt-izgara{grid-template-columns:1fr}}
+canvas.boyut{display:block;width:100%;aspect-ratio:1000/330;border:1px solid var(--cizgi);border-radius:10px;background:#fff;margin-top:8px}
+.neden{border:2px dashed #D9A441;background:#FFF8E6;border-radius:14px;padding:14px}
+.neden h3{color:#6B4A00}
+.neden p{margin:0 0 10px;font-size:15.5px;color:#5A4210}
+
+/* zaman çizelgesi */
+.yas-ust{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 0}
+.yas-goster{font-family:var(--yazi-baslik);font-size:clamp(24px,3.4vw,32px);font-weight:700;color:var(--s12-yazi)}
+#yas{width:100%;height:44px;accent-color:var(--s12)}
+.hizli{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.hizli button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.hizli button.on{background:var(--s12-acik);border-color:var(--s12);color:var(--s12-yazi)}
+canvas.zaman{display:block;width:100%;aspect-ratio:1000/300;border:1px solid var(--cizgi);border-radius:10px;background:#fff;margin-top:8px}
+.kolon p.simdi{color:var(--metin-2);font-size:15.5px;margin:8px 0 12px;min-height:4.6em}
+.oneri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:520px){.oneri{grid-template-columns:1fr}}
+.oneri .sayac.buyuk{background:#FFF6E0;border-color:#E2B33C}
+.bilgi-kutu{margin-top:16px;border:2px solid #D9A441;background:#FFF8E6;border-radius:16px;padding:16px 18px}
+.bilgi-kutu h3{margin:0 0 8px;color:#6B4A00;font-size:19px}
+.bilgi-kutu p{margin:0 0 10px;color:#4D3800;font-size:16px}
+.bilgi-kutu .etk{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 8px;background:#B07A00;color:#fff;margin-bottom:6px}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:17px}
+table.ozet thead th.s{background:var(--sp-acik);color:var(--sp-yazi)}
+table.ozet thead th.o{background:var(--oo-acik);color:var(--oo-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:22%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s12-yazi)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Üreme</span>
+    <h1>Spermatogenez ve Oogenez</h1>
+    <p class="giris">Erkekte sperm, dişide yumurta mayozla oluşur. İki süreci adım adım yan yana izleyelim: kromozom sayısı ikisinde de yarıya iner, ama sitoplazmanın bölünüşü, oluşan hücre sayısı ve zamanlama çok farklıdır.</p>
+  </header>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="deney"><span class="no">2</span>Yan yana izle</button>
+    <button data-adim="zaman"><span class="no">3</span>Ne zaman olur?</button>
+    <button data-adim="sonuc"><span class="no">4</span>Sonuç</button>
+    <button data-adim="test"><span class="no">5</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; izledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, izlemeye geç</button>
+        <button class="btn btn-ikincil" data-git="deney">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. YAN YANA -->
+  <section class="bolum" id="b-deney">
+    <div class="kart">
+      <div class="serit" id="serit" aria-label="Basamaklar"></div>
+      <div class="kontrol">
+        <button class="ikon" id="basa" aria-label="Başa dön" title="Başa dön">⏮</button>
+        <button class="ikon" id="onceki" aria-label="Önceki basamak" title="Önceki basamak">◀</button>
+        <button class="ikon ana" id="oynat">▶ Oynat</button>
+        <button class="ikon" id="sonraki" aria-label="Sonraki basamak" title="Sonraki basamak">▶</button>
+        <input type="range" id="kaydirici" min="0" max="1000" value="0" aria-label="Zaman">
+      </div>
+      <div class="ayarlar">
+        <div class="ayar"><span class="et">Hız</span>
+          <div class="seg" data-ayar="hiz"><button data-v="0.5" aria-pressed="false">Yavaş</button><button data-v="1" aria-pressed="true">Normal</button><button data-v="2" aria-pressed="false">Hızlı</button></div></div>
+        <span class="ince"><span class="renk-k" style="background:#B83227"></span> bireyin annesinden · <span class="renk-k" style="background:#1F5FAD"></span> babasından gelen kromozomlar</span>
+      </div>
+    </div>
+
+    <div class="fark-bant benzer" id="fark-bant" aria-live="polite"><span class="tur">Benzerlik</span><span id="fark-yazi"></span></div>
+
+    <div class="yanyana">
+      <div class="kart kolon sp">
+        <div class="ust"><h2>Spermatogenez</h2><span class="evre" id="sp-evre"></span></div>
+        <p class="yer">Sperm oluşumu · testislerde (seminifer kanalcıklarda)</p>
+        <p class="zamanbilgi" id="sp-zaman"></p>
+        <canvas class="sahne" id="sp-tuval" role="img" aria-label="Spermatogenez canlandırması"></canvas>
+        <p class="ac" id="sp-ac"></p>
+        <div class="sayaclar" id="sp-say"></div>
+      </div>
+      <div class="kart kolon oo">
+        <div class="ust"><h2>Oogenez</h2><span class="evre" id="oo-evre"></span></div>
+        <p class="yer">Yumurta oluşumu · yumurtalıklarda (ovaryumlarda)</p>
+        <p class="zamanbilgi" id="oo-zaman"></p>
+        <canvas class="sahne" id="oo-tuval" role="img" aria-label="Oogenez canlandırması"></canvas>
+        <p class="ac" id="oo-ac"></p>
+        <div class="sayaclar" id="oo-say"></div>
+      </div>
+    </div>
+    <p class="dipnot">Kolaylık için şekillerde 2n = 4 kromozom çizilmiştir; sayaçlar insandaki değerleri (2n = 46) gösterir. Hücre büyüklükleri şematiktir; gerçek oranlar için aşağıdaki karta bak. Sarı kutular iki süreçte farklı olan değerleri gösterir.</p>
+
+    <div class="alt-izgara">
+      <div class="kart">
+        <h3 style="margin:0">Gerçek büyüklükler (aynı ölçekte)</h3>
+        <canvas class="boyut" id="boyut-tuval" role="img" aria-label="İnsan yumurtası, kutup hücresi, sperm ve alyuvarın aynı ölçekte çizimi"></canvas>
+        <p class="dipnot">İnsan yumurtası vücudun en büyük hücrelerindendir: çapı yaklaşık 0,1 mm'dir, çıplak gözle zorlukla seçilebilen bir nokta kadardır. Sperm başı yaklaşık 5 µm uzunluğundadır; yumurtanın çapı sperm başının yaklaşık 20 katıdır. Değerler yaklaşıktır.</p>
+      </div>
+      <div class="neden">
+        <h3>Sitoplazma neden eşit bölünmüyor?</h3>
+        <p>Oogenezde sitoplazmanın neredeyse tamamı tek hücrede, yumurtada toplanır. Döllenmeden sonra embriyo, ilk bölünmelerini bu sitoplazmadaki <b>besin, organel</b> (ör. mitokondri) ve diğer moleküllerle yapar.</p>
+        <p>Kutup hücreleri, fazla kromozom takımlarını hücreden atmanın bir yoludur. Sitoplazmaları çok az olduğu için yaşayamaz, dejenere olurlar.</p>
+        <p style="margin:0">Spermin ise yalnızca DNA'yı yumurtaya taşıması ve hareket etmesi gerekir. Bu yüzden sitoplazmasının çoğunu atar; küçük ve hareketli bir hücre olur.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ZAMAN ÇİZELGESİ -->
+  <section class="bolum" id="b-zaman">
+    <div class="kart">
+      <h2>Ne zaman olur? Yaşa göre karşılaştır</h2>
+      <p class="ince" style="margin:0">Kaydırıcıyla bir erkeğin ve bir kadının hayatında ilerle. Aynı yaşta testiste ve yumurtalıkta neler olduğunu karşılaştır.</p>
+      <div class="yas-ust"><span class="yas-goster" id="yas-goster"></span></div>
+      <input type="range" id="yas" min="-1" max="60" step="1" value="25" aria-label="Yaş">
+      <div class="hizli" id="hizli"></div>
+      <canvas class="zaman" id="zaman-tuval" role="img" aria-label="Erkekte ve kadında gamet oluşumunun yaşa göre zaman çizelgesi"></canvas>
+      <p class="dipnot">Ergenlik ve menopoz yaşları ortalama değerlerdir, kişiden kişiye değişir. Kadın şeridindeki her çizgi bir ovulasyonu (ayda bir) gösterir.</p>
+    </div>
+
+    <div class="fark-bant fark" id="yas-bant" aria-live="polite"><span class="tur">Karşılaştır</span><span id="yas-bant-yazi"></span></div>
+
+    <div class="yanyana">
+      <div class="kart kolon sp">
+        <div class="ust"><h2>Erkek · spermatogenez</h2></div>
+        <p class="simdi" id="e-simdi"></p>
+        <div class="oneri" id="e-say"></div>
+      </div>
+      <div class="kart kolon oo">
+        <div class="ust"><h2>Kadın · oogenez</h2></div>
+        <p class="simdi" id="k-simdi"></p>
+        <div class="oneri" id="k-say"></div>
+      </div>
+    </div>
+    <p class="dipnot">Sayılar yaklaşık ortalamalardır. Primer oositlerin çok büyük kısmı ovule olmadan dejenere olur; ömür boyunca ovule olan oosit sayısı yaklaşık 400–500'dür.</p>
+
+    <div class="bilgi-kutu">
+      <span class="etk">Bilgi kutusu</span>
+      <h3>Ayrılmama ve annenin yaşı</h3>
+      <p>Kaydırıcıyı 15 yaştan 40 yaşa çek ve <b>bekleme süresine</b> bak. Bir primer oosit, Mayoz I'i tamamlamadan önce Profaz I'de <b>onlarca yıl</b> bekleyebilir. Bu sürede homolog kromozomları bir arada tutan yapılar zayıflayabilir; Anafaz I'de homologlar düzgün ayrılmayabilir. Bu olaya <b>ayrılmama</b> denir.</p>
+      <p>Ayrılmama sonucunda <b>n+1</b> ya da <b>n−1</b> kromozomlu bir yumurta oluşur. n+1 kromozomlu bir yumurta normal (n) bir spermle döllenirse <b>2n+1 (trizomi)</b> kromozomlu birey oluşur. Örneğin 21. kromozomun trizomisi <b>Down sendromuna</b> yol açar. Bu yüzden annenin yaşı ilerledikçe ayrılmama olasılığı artar.</p>
+      <p>Spermatogenezde böyle uzun bir bekleme yoktur; mayoz birkaç haftada tamamlanır. Bu nedenle babanın yaşının bu tür anomalilere etkisi çok daha azdır. Ayrılmama Mayoz II'de ya da spermatogenezde de olabilir, ama daha seyrektir.</p>
+      <a class="btn btn-ikincil" href="../mayoz/#anomaliler">Ayrılmamayı ve kromozom anomalilerini Mayoz Bölünme simülasyonunda gör →</a>
+    </div>
+  </section>
+
+  <!-- 4. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Özet tablo</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th></th><th class="s">Spermatogenez</th><th class="o">Oogenez</th></tr></thead>
+          <tbody>
+            <tr><th>Nerede olur?</th><td>Testislerde (seminifer kanalcıklarda)</td><td>Yumurtalıklarda (ovaryumlarda)</td></tr>
+            <tr><th>Başlangıç hücresi</th><td>Spermatogonyum (2n)</td><td>Oogonyum (2n)</td></tr>
+            <tr><th>Mitozla çoğalma</th><td>Ergenlikten sonra ömür boyu sürer</td><td>Yalnızca doğumdan önce olur</td></tr>
+            <tr><th>Mayoz ne zaman?</th><td>Ergenlikten sonra sürekli; arada bekleme yok</td><td>Doğumdan önce başlar, Profaz I'de durur. Ergenlikten sonra her ay bir oosit Mayoz I'i tamamlar; Mayoz II döllenmeyle tamamlanır.</td></tr>
+            <tr><th>Sitoplazma bölünmesi</th><td>Eşit</td><td>Eşit değil</td></tr>
+            <tr><th>Bir ana hücreden</th><td>4 sperm</td><td>1 yumurta + 3 kutup hücresi</td></tr>
+            <tr><th>Oluşan gamet</th><td>Küçük, hareketli; sitoplazması çok az</td><td>Büyük, hareketsiz; besin ve organelce zengin</td></tr>
+            <tr><th>Gametin kromozomları</th><td>n = 23 (22 otozom + X ya da Y)</td><td>n = 23 (22 otozom + X)</td></tr>
+            <tr><th>Ne zaman sona erer?</th><td>Yaşla azalır ama genellikle ömür boyu sürer</td><td>Menopozla sona erer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Özetle</h3>
+      <ul>
+        <li>İki süreçte de 2n bir üreme ana hücresi önce <b>mitozla çoğalır</b>, sonra <b>büyür</b> ve <b>mayozla</b> n kromozomlu hücreler oluşturur.</li>
+        <li>Spermatogenezde sitoplazma <b>eşit</b> bölünür: 1 primer spermatositten <b>4 sperm</b> oluşur. Spermatitler bölünmeden farklılaşarak sperme dönüşür.</li>
+        <li>Oogenezde sitoplazma <b>eşit bölünmez</b>: 1 primer oositten <b>1 yumurta</b> ve <b>3 kutup hücresi</b> oluşur. Kutup hücreleri dejenere olur.</li>
+        <li>Oogenez doğumdan önce başlar; primer oositler <b>Profaz I'de yıllarca bekler</b>. Spermatogenez ergenlikten sonra başlar ve sürekli devam eder.</li>
+        <li>Uzun bekleme, annenin yaşı ilerledikçe <b>ayrılmama</b> olasılığının artmasının nedenidir (bkz. <a href="../mayoz/#anomaliler">Mayoz Bölünme</a>).</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 5. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- yardımcılar ---------- */
+const W = 600, H = 540;
+const KIR = '#B83227', MAV = '#1F5FAD';
+const SP = '#13707A', OO = '#B0306A', SP_Y = '#0B4A51', OO_Y = '#7A1A43';
+const FONT = 'Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+const $ = s => document.querySelector(s);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ez = x => x * x * (3 - 2 * x);
+
+function hazirla(cv, lw, lh) {
+  const w = cv.clientWidth; if (!w) return null;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pw = Math.round(w * dpr), ph = Math.round(w * lh / lw * dpr);
+  if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(pw / lw, 0, 0, ph / lh, 0, 0);
+  return ctx;
+}
+function yaz(ctx, t, x, y, o) {
+  o = o || {};
+  ctx.font = (o.kalin ? '700 ' : '600 ') + (o.boyut || 15) + 'px ' + FONT;
+  ctx.textAlign = o.hiza || 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(251,252,250,.95)'; ctx.lineJoin = 'round';
+  ctx.strokeText(t, x, y); ctx.fillStyle = o.renk || '#16211C'; ctx.fillText(t, x, y);
+}
+
+/* ---------- basamaklar ---------- */
+const N = 6;
+const ADIM = ['Ana hücre', 'Çoğalma (mitoz)', 'Büyüme', 'Mayoz I', 'Mayoz II', 'Farklılaşma'];
+const EVRE = {
+  sp: ['Spermatogonyum', 'Spermatogonyumlar', 'Primer spermatosit', 'Sekonder spermatositler', 'Spermatitler', 'Spermler'],
+  oo: ['Oogonyum', 'Oogonyumlar', 'Primer oosit', 'Sekonder oosit + kutup hücresi', 'Ootit + kutup hücreleri', 'Yumurta']
+};
+const ZAMAN = {
+  sp: ['Ne zaman: embriyoda oluşur, ergenliğe kadar bölünmez', 'Ne zaman: ergenlikten sonra, ömür boyu', 'Ne zaman: ergenlikten sonra, sürekli', 'Ne zaman: sürekli; bekleme yok', 'Ne zaman: sürekli; bekleme yok', 'Spermatogonyumdan sperme yaklaşık 2,5 ay'],
+  oo: ['Ne zaman: doğumdan önce (anne karnında)', 'Ne zaman: yalnızca doğumdan önce', 'Ne zaman: doğumdan önce; Profaz I\'de yıllarca bekler', 'Ne zaman: ergenlikten sonra her ay bir oosit, ovulasyondan hemen önce', 'Ne zaman: döllenme sırasında (sperm girince)', 'Ne zaman: döllenmeyle']
+};
+const ACIK = {
+  sp: [
+    'Spermatogenez testislerdeki seminifer kanalcıkların duvarında olur. Başlangıç hücresi diploit (2n) <b>spermatogonyumdur</b>.',
+    'Spermatogonyumlar <b>mitozla</b> çoğalır. Oluşan hücrelerden biri <b>kök hücre</b> olarak kalır ve bölünmeye devam eder; bu yüzden sperm üretimi ömür boyu sürebilir. Diğeri gelişmeye devam eder.',
+    'Hücre büyür ve DNA\'sını eşler: <b>primer spermatosit</b> (2n). Her kromozom iki kromatitlidir. Profaz I\'de homologlar eşleşir, krossing over olur.',
+    'Primer spermatosit <b>Mayoz I</b> geçirir. Sitoplazma <b>eşit</b> bölünür: eşit büyüklükte iki <b>sekonder spermatosit</b> (n) oluşur. Kromozomlar hâlâ iki kromatitlidir.',
+    'Sekonder spermatositler <b>Mayoz II</b> geçirir. Sitoplazma yine eşit bölünür: dört <b>spermatit</b> (n) oluşur. Krossing over sayesinde dördü de birbirinden farklıdır.',
+    'Spermatitler <b>bölünmeden farklılaşarak</b> sperme dönüşür: sitoplazmanın çoğu atılır; baş (çekirdek ve akrozom), kuyruk oluşur; mitokondriler kuyruğun hücreye bağlandığı bölgede toplanır ve hareket için ATP üretir. Sonuç: <b>4 sperm</b>.'
+  ],
+  oo: [
+    'Oogenez yumurtalıklarda olur. Başlangıç hücresi diploit (2n) <b>oogonyumdur</b>. Oogenez, dişi bebek daha anne karnındayken başlar.',
+    'Oogonyumlar <b>yalnızca doğumdan önce</b> mitozla çoğalır; milyonlarca oogonyum oluşur. Doğumdan sonra yeni oogonyum oluşmaz.',
+    'Oogonyum büyür, DNA\'sını eşler ve <b>primer oosit</b> (2n) olur. Primer oosit, primer spermatositten çok daha fazla büyür. Doğumdan önce Mayoz I\'e başlar ama <b>Profaz I\'de durur</b> ve ergenliğe kadar, hatta yıllarca bekler.',
+    'Ergenlikten sonra her ay (genellikle) bir primer oosit <b>Mayoz I</b>\'i tamamlar. Sitoplazma <b>eşit bölünmez</b>: büyük <b>sekonder oosit</b> (n) ve küçük <b>birinci kutup hücresi</b> oluşur. Ovulasyonla atılan hücre sekonder oosittir.',
+    'Sekonder oosit <b>Mayoz II</b> geçirir; sitoplazma yine eşit bölünmez: <b>ootit</b> ve <b>ikinci kutup hücresi</b> oluşur. Birinci kutup hücresi de bölünerek iki kutup hücresi verir. İnsanda Mayoz II, ancak sperm sekonder oosite girince tamamlanır.',
+    'Ootit farklılaşarak <b>yumurta</b> olur. Kutup hücreleri sitoplazmaları çok az olduğu için yaşayamaz, <b>dejenere olur</b>. Sonuç: <b>1 yumurta + 3 kutup hücresi</b>.'
+  ]
+};
+const FARK = [
+  ['benzer', 'Benzerlik', 'İki süreç de diploit (2n) bir üreme ana hücresiyle başlar.'],
+  ['fark', 'Fark', 'Spermatogonyumlar ömür boyu mitozla çoğalır; oogonyumlar yalnızca doğumdan önce çoğalır.'],
+  ['fark', 'Fark', 'Primer oosit çok daha fazla büyür ve Profaz I\'de yıllarca bekler. Primer spermatosit beklemeden mayoza devam eder.'],
+  ['fark', 'Fark', 'Mayoz I: spermatogenezde sitoplazma eşit bölünür (2 eşit hücre); oogenezde eşit bölünmez (1 büyük hücre + 1 kutup hücresi).'],
+  ['fark', 'Fark', 'Kromozom sayısı ikisinde de n = 23\'e indi. Ama spermatogenezde 4 eşit spermatit, oogenezde 1 ootit + 3 kutup hücresi var.'],
+  ['fark', 'Sonuç', '1 primer spermatosit → 4 sperm · 1 primer oosit → 1 yumurta. Eşit olmayan bölünme sitoplazmayı yumurtada toplar.']
+];
+const SAY = {
+  sp: { takim: ['2n', '2n', '2n', 'n', 'n', 'n'], krom: [46, 46, 46, 23, 23, 23], dna: [2, 2, 4, 2, 1, 1], hucre: ['1', '2', '1', '2', '4', '4 sperm'] },
+  oo: { takim: ['2n', '2n', '2n', 'n', 'n', 'n'], krom: [46, 46, 46, 23, 23, 23], dna: [2, 2, 4, 2, 1, 1], hucre: ['1', '2', '1', '1 + 1 kutup', '1 + 3 kutup', '1 yumurta'] }
+};
+const SAYAC = [['takim', 'Kromozom takımı'], ['krom', 'Kromozom sayısı (insanda)'], ['dna', 'DNA miktarı (hücre başına, bağıl)'], ['hucre', 'Hücre sayısı (bu basamakta)']];
+
+/* ---------- hücre soy ağacı ---------- */
+const RY = [48, 135, 235, 345, 455];
+const HUC = {
+  sp: [
+    { id: 'g', d: 0, x: 380, y: RY[0], r: 24, k: '2n' },
+    { id: 'm1', ana: 'g', d: 1, x: 380, y: RY[1], r: 24, k: '2n' },
+    { id: 'm2', ana: 'g', d: 1, x: 510, y: RY[1], r: 24, k: '2n', not: 'kök hücre olarak kalır' },
+    { id: 'p', ana: 'm1', d: 2, x: 380, y: RY[2], r: 34, k: 'P' },
+    { id: 'sA', ana: 'p', d: 3, x: 285, y: RY[3], r: 27, k: 'A' },
+    { id: 'sB', ana: 'p', d: 3, x: 475, y: RY[3], r: 27, k: 'B' },
+    { id: 't1', ana: 'sA', d: 4, x: 240, y: RY[4], r: 20, k: 'A1', sperm: 1 },
+    { id: 't2', ana: 'sA', d: 4, x: 330, y: RY[4], r: 20, k: 'A2', sperm: 1 },
+    { id: 't3', ana: 'sB', d: 4, x: 430, y: RY[4], r: 20, k: 'B1', sperm: 1 },
+    { id: 't4', ana: 'sB', d: 4, x: 520, y: RY[4], r: 20, k: 'B2', sperm: 1 }
+  ],
+  oo: [
+    { id: 'g', d: 0, x: 330, y: RY[0], r: 24, k: '2n' },
+    { id: 'm1', ana: 'g', d: 1, x: 330, y: RY[1], r: 24, k: '2n' },
+    { id: 'm2', ana: 'g', d: 1, x: 460, y: RY[1], r: 24, k: '2n', not: 'milyonlarcası oluşur' },
+    { id: 'p', ana: 'm1', d: 2, x: 330, y: RY[2], r: 52, k: 'P' },
+    { id: 'sA', ana: 'p', d: 3, x: 300, y: RY[3], r: 50, k: 'A' },
+    { id: 'k1', ana: 'p', d: 3, x: 470, y: RY[3], r: 15, k: 'B', kutup: 1 },
+    { id: 'ot', ana: 'sA', d: 4, x: 295, y: RY[4], r: 46, k: 'A1', yum: 1 },
+    { id: 'k2', ana: 'sA', d: 4, x: 400, y: RY[4], r: 11, k: 'A2', kutup: 1 },
+    { id: 'k1a', ana: 'k1', d: 4, x: 455, y: RY[4], r: 11, k: 'B1', kutup: 1 },
+    { id: 'k1b', ana: 'k1', d: 4, x: 510, y: RY[4], r: 11, k: 'B2', kutup: 1 }
+  ]
+};
+const HID = { sp: {}, oo: {} };
+['sp', 'oo'].forEach(kol => HUC[kol].forEach(c => { HID[kol][c.id] = c; }));
+
+// satır adları (soldaki etiketler) ve aradaki olaylar
+const SATIR = {
+  sp: [['Spermatogonyum', '2n'], ['Spermatogonyumlar', '2n'], ['Primer', 'spermatosit · 2n'], ['Sekonder', 'spermatosit · n'], ['Spermatit', 'n']],
+  oo: [['Oogonyum', '2n'], ['Oogonyumlar', '2n'], ['Primer oosit', '2n'], ['Sekonder oosit', '+ 1. kutup hücresi · n'], ['Ootit', '+ kutup hücreleri · n']]
+};
+const SATIR_SON = { sp: ['Sperm', 'n'], oo: ['Yumurta', '+ 3 kutup hücresi · n'] };
+const OLAY = ['↓ mitoz', '↓ büyüme, DNA eşlenmesi', '↓ Mayoz I', '↓ Mayoz II'];
+
+// kromozom içerikleri: her öğe bir kromozom; c = kromatitlerin renkleri (1 ya da 2 kromatit)
+const KR = c => ({ ana: c, uc: c });
+const KRu = (a, u) => ({ ana: a, uc: u });
+const KS = {
+  '2n': { cift: false, l: [{ L: 1, c: [KR(KIR)] }, { L: 1, c: [KR(MAV)] }, { L: 0, c: [KR(KIR)] }, { L: 0, c: [KR(MAV)] }] },
+  'P': { cift: true, l: [{ L: 1, c: [KR(KIR), KRu(KIR, MAV)] }, { L: 1, c: [KRu(MAV, KIR), KR(MAV)] }, { L: 0, c: [KR(KIR), KR(KIR)] }, { L: 0, c: [KR(MAV), KR(MAV)] }] },
+  'A': { l: [{ L: 1, c: [KR(KIR), KRu(KIR, MAV)] }, { L: 0, c: [KR(MAV), KR(MAV)] }] },
+  'B': { l: [{ L: 1, c: [KRu(MAV, KIR), KR(MAV)] }, { L: 0, c: [KR(KIR), KR(KIR)] }] },
+  'A1': { l: [{ L: 1, c: [KR(KIR)] }, { L: 0, c: [KR(MAV)] }] },
+  'A2': { l: [{ L: 1, c: [KRu(KIR, MAV)] }, { L: 0, c: [KR(MAV)] }] },
+  'B1': { l: [{ L: 1, c: [KRu(MAV, KIR)] }, { L: 0, c: [KR(KIR)] }] },
+  'B2': { l: [{ L: 1, c: [KR(MAV)] }, { L: 0, c: [KR(KIR)] }] }
+};
+
+// bir hücrenin s basamağındaki hâli
+function durum(kol, c, s) {
+  if (s < c.d - 1) return null;
+  if (s === c.d - 1) {
+    const p = durum(kol, HID[kol][c.ana], s);
+    return { x: p.x, y: p.y, r: p.r, a: 0, sol: 0, vur: 0, sp: 0, yum: 0, deg: 0 };
+  }
+  return {
+    x: c.x, y: c.y, r: c.r, a: 1,
+    sol: (s > c.d && c.d < 4) ? 1 : 0,
+    vur: (s === c.d || (s === 5 && c.d === 4)) ? 1 : 0,
+    sp: c.sperm && s >= 5 ? 1 : 0,
+    yum: c.yum && s >= 5 ? 1 : 0,
+    deg: c.kutup && s >= 5 ? 1 : 0
+  };
+}
+function durumT(kol, c, T) {
+  const i0 = clamp(Math.floor(T), 0, N - 1), i1 = Math.min(N - 1, i0 + 1), t = ez(clamp(T - i0, 0, 1));
+  const A = durum(kol, c, i0), B = durum(kol, c, i1);
+  if (!A && !B) return null;
+  if (!A) return Object.assign({}, B, { a: 0 });
+  const R = {};
+  for (const k in A) R[k] = lerp(A[k], B[k], t);
+  return R;
+}
+
+/* ---------- çizim parçaları ---------- */
+function kromCiz(ctx, cx, cy, r, kod, al) {
+  const set = KS[kod]; if (!set) return;
+  const nr = Math.min(r * 0.66, 23), n = set.l.length;
+  let xs;
+  if (set.cift) xs = [-0.78, -0.38, 0.38, 0.78];
+  else if (n === 4) xs = [-0.75, -0.25, 0.25, 0.75];
+  else xs = [-0.35, 0.35];
+  ctx.globalAlpha = al; ctx.lineCap = 'round';
+  set.l.forEach((k, i) => {
+    const L = (k.L ? 1.15 : 0.72) * nr, cen = k.L ? 0.4 : 0.5;
+    const x = cx + xs[i] * nr, ust = cy - cen * L, alt = cy + (1 - cen) * L;
+    const iki = k.c.length === 2, kal = Math.max(1.3, (iki ? 0.15 : 0.19) * nr), off = iki ? 0.12 * nr : 0;
+    k.c.forEach((rk, j) => {
+      const xx = x + (iki ? (j === 0 ? -off : off) : 0), kes = ust + 0.66 * L;
+      ctx.lineWidth = kal + 1.6; ctx.strokeStyle = 'rgba(40,25,25,.35)';
+      ctx.beginPath(); ctx.moveTo(xx, ust); ctx.lineTo(xx, alt); ctx.stroke();
+      ctx.lineWidth = kal;
+      ctx.strokeStyle = rk.ana; ctx.beginPath(); ctx.moveTo(xx, ust); ctx.lineTo(xx, kes); ctx.stroke();
+      ctx.strokeStyle = rk.uc; ctx.beginPath(); ctx.moveTo(xx, kes); ctx.lineTo(xx, alt); ctx.stroke();
+    });
+    ctx.fillStyle = '#2B2B2B';
+    ctx.beginPath(); ctx.arc(x, cy, Math.max(1.4, kal * (iki ? 0.75 : 0.42)), 0, 2 * Math.PI); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+function spermCiz(ctx, x, y, s, al, faz) {
+  if (al < 0.02) return;
+  ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // kuyruk
+  ctx.strokeStyle = '#6F604E'; ctx.lineWidth = 1.8 * s;
+  ctx.beginPath(); ctx.moveTo(x, y + 6 * s);
+  const boy = 58 * s;
+  for (let k = 0; k <= 30; k++) { const f = k / 30; ctx.lineTo(x + Math.sin(f * 9 + faz) * f * 5 * s, y + 6 * s + f * boy); }
+  ctx.stroke();
+  // kuyruğun hücreye bağlandığı bölge (mitokondriler)
+  ctx.fillStyle = '#C99A55'; ctx.strokeStyle = '#8A6630'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.rect(x - 2.6 * s, y - 5 * s, 5.2 * s, 12 * s); ctx.fill(); ctx.stroke();
+  for (let k = 0; k < 4; k++) { const yy = y - 4 * s + k * 3 * s; ctx.beginPath(); ctx.moveTo(x - 2.6 * s, yy); ctx.lineTo(x + 2.6 * s, yy + 1.5 * s); ctx.stroke(); }
+  // baş
+  ctx.fillStyle = '#E9DDC6'; ctx.strokeStyle = '#6F604E'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(x, y - 15 * s, 7 * s, 10 * s, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(110,80,70,.75)';
+  ctx.beginPath(); ctx.ellipse(x, y - 13 * s, 5 * s, 7 * s, 0, 0, 2 * Math.PI); ctx.fill();
+  // akrozom
+  ctx.fillStyle = '#F2DE8A';
+  ctx.beginPath(); ctx.ellipse(x, y - 21.5 * s, 5.6 * s, 3.8 * s, 0, Math.PI, 2 * Math.PI); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+function hucreCiz(ctx, kol, c, S, zamanFaz) {
+  const renk = kol === 'sp' ? SP : OO;
+  const base = S.a * (1 - 0.5 * S.sol) * (1 - 0.5 * S.deg);
+  if (base < 0.02) return;
+  const govde = base * (1 - S.sp);
+  // yumurtanın zarı (zona pellusida) ve korona radiata
+  if (S.yum > 0.02) {
+    ctx.globalAlpha = base * S.yum;
+    ctx.fillStyle = '#EDE3CF'; ctx.strokeStyle = '#B9A98A'; ctx.lineWidth = 1;
+    for (let k = 0; k < 16; k++) {
+      const a = k / 16 * 2 * Math.PI, rr = S.r + 14;
+      ctx.beginPath(); ctx.arc(S.x + Math.cos(a) * rr, S.y + Math.sin(a) * rr, 4, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    }
+    ctx.strokeStyle = '#D8C3E0'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(S.x, S.y, S.r + 6, 0, 2 * Math.PI); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  if (govde > 0.02) {
+    ctx.globalAlpha = govde;
+    ctx.fillStyle = c.kutup ? '#F1E9DB' : '#F6F0E4';
+    ctx.beginPath(); ctx.arc(S.x, S.y, S.r, 0, 2 * Math.PI); ctx.fill();
+    ctx.lineWidth = lerp(3, 4.5, S.vur); ctx.strokeStyle = S.deg > 0.5 ? '#9AA39E' : S.vur > 0.5 ? renk : '#8E9A94';
+    if (S.deg > 0.5) ctx.setLineDash([4, 3]);
+    ctx.stroke(); ctx.setLineDash([]);
+    // çekirdek
+    const nr = Math.min(S.r * 0.66, 23) + 2;
+    ctx.globalAlpha = govde * 0.55; ctx.fillStyle = '#EAE2D2';
+    ctx.beginPath(); ctx.arc(S.x, S.y, nr, 0, 2 * Math.PI); ctx.fill();
+    if (S.r > 14) {
+      ctx.globalAlpha = govde; ctx.strokeStyle = '#A39880'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.arc(S.x, S.y, nr, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    }
+    kromCiz(ctx, S.x, S.y, S.r, c.k, govde);
+  }
+  if (S.sp > 0.02) spermCiz(ctx, S.x, S.y - 2, 1.1, base * S.sp, zamanFaz + c.x * 0.05);
+}
+
+function okCiz(ctx, x1, y1, x2, y2, renk, al) {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.globalAlpha = al; ctx.strokeStyle = renk; ctx.fillStyle = renk; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * 6, y2 - Math.sin(a) * 6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(a - 0.45) * 10, y2 - Math.sin(a - 0.45) * 10);
+  ctx.lineTo(x2 - Math.cos(a + 0.45) * 10, y2 - Math.sin(a + 0.45) * 10); ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+function ciz(cv, kol, T, zamanFaz) {
+  const ctx = hazirla(cv, W, H); if (!ctx) return;
+  const renk = kol === 'sp' ? SP : OO, ryazi = kol === 'sp' ? SP_Y : OO_Y;
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#FBFCFA'; ctx.fillRect(0, 0, W, H);
+  const S = {};
+  HUC[kol].forEach(c => { S[c.id] = durumT(kol, c, T); });
+  const sn = Math.round(T);
+
+  // satır etiketleri (solda) ve olay okları
+  for (let r = 0; r < 5; r++) {
+    const ral = clamp(T - r + 1, 0, 1);   // satır görünürlüğü
+    if (ral < 0.02) continue;
+    const etk = (r === 4 && T > 4.5) ? SATIR_SON[kol] : SATIR[kol][r];
+    const simdi = sn === r || (r === 4 && sn === 5);
+    ctx.globalAlpha = ral * (simdi ? 1 : 0.55);
+    yaz(ctx, etk[0], 14, RY[r] - 9, { hiza: 'left', kalin: 1, boyut: 15.5, renk: simdi ? ryazi : '#3A4540' });
+    yaz(ctx, etk[1], 14, RY[r] + 11, { hiza: 'left', boyut: 13, renk: '#55605A' });
+    ctx.globalAlpha = 1;
+    if (r > 0) {
+      ctx.globalAlpha = ral * (sn === r ? 1 : 0.5);
+      yaz(ctx, OLAY[r - 1], 14, (RY[r - 1] + RY[r]) / 2 + 4, { hiza: 'left', boyut: 13, renk: sn === r ? renk : '#7A8580', kalin: sn === r });
+      ctx.globalAlpha = 1;
+    }
+  }
+  if (T > 4.5) { ctx.globalAlpha = clamp((T - 4.5) * 2, 0, 1); yaz(ctx, '↻ farklılaşma', 14, RY[4] + 31, { hiza: 'left', boyut: 13, renk: renk, kalin: 1 }); ctx.globalAlpha = 1; }
+
+  // soy çizgileri
+  HUC[kol].forEach(c => {
+    const s = S[c.id]; if (!c.ana || !s || s.a < 0.02) return;
+    const p = S[c.ana]; if (!p) return;
+    const dx = s.x - p.x, dy = s.y - p.y, d = Math.hypot(dx, dy);
+    if (d < p.r + s.r + 12) return;
+    const ux = dx / d, uy = dy / d;
+    okCiz(ctx, p.x + ux * (p.r + 3), p.y + uy * (p.r + 3), s.x - ux * (s.r + 5), s.y - uy * (s.r + 5), '#9AA39E', s.a * (s.sol > 0.5 ? 0.5 : 0.9));
+  });
+
+  // hücreler
+  HUC[kol].forEach(c => { const s = S[c.id]; if (s) hucreCiz(ctx, kol, c, s, zamanFaz); });
+
+  // notlar
+  HUC[kol].forEach(c => {
+    const s = S[c.id]; if (!s || !c.not || s.a < 0.05) return;
+    ctx.globalAlpha = s.a * (s.sol > 0.5 ? 0.6 : 1);
+    yaz(ctx, c.not, s.x, s.y + s.r + 14, { boyut: 13, renk: '#55605A' });
+    ctx.globalAlpha = 1;
+  });
+  if (kol === 'oo') {
+    const p = S.p;
+    if (p && p.a > 0.05) {
+      const al = p.a * clamp(1 - Math.abs(T - 2) * 1.2, 0, 1);
+      if (al > 0.02) { ctx.globalAlpha = al; yaz(ctx, '⏸ Profaz I\'de bekler', p.x + p.r + 12, p.y, { hiza: 'left', kalin: 1, boyut: 14.5, renk: OO_Y }); yaz(ctx, '(yıllarca)', p.x + p.r + 12, p.y + 20, { hiza: 'left', boyut: 13, renk: OO_Y }); ctx.globalAlpha = 1; }
+    }
+    const k1 = S.k1;
+    if (k1 && k1.a > 0.05) { ctx.globalAlpha = k1.a * (k1.sol > 0.5 ? 0.6 : 1); yaz(ctx, '1. kutup hücresi', k1.x, k1.y + k1.r + 14, { boyut: 13, renk: '#55605A' }); ctx.globalAlpha = 1; }
+    const k2 = S.k2;
+    if (k2 && k2.a > 0.05) {
+      const a5 = clamp(T - 4.5, 0, 0.5) * 2;
+      ctx.globalAlpha = k2.a * (1 - a5);
+      yaz(ctx, '2. kutup h.', k2.x, k2.y - k2.r - 13, { boyut: 12.5, renk: '#55605A' });
+      yaz(ctx, '1. kutup hücresi bölündü', 482, RY[4] + 27, { boyut: 12.5, renk: '#55605A' });
+      ctx.globalAlpha = k2.a * a5;
+      yaz(ctx, '✕ dejenere olur', 455, RY[4] + 27, { boyut: 13.5, kalin: 1, renk: '#8A2A1A' });
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+
+/* ---------- gerçek büyüklükler ---------- */
+function boyutCiz() {
+  const ctx = hazirla($('#boyut-tuval'), 1000, 330); if (!ctx) return;
+  ctx.clearRect(0, 0, 1000, 330); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1000, 330);
+  const u = 2.2;   // 1 µm = 2,2 birim
+  const ex = 170, ey = 150, er = 50 * u;   // yumurta: çap ~100 µm
+  ctx.strokeStyle = '#D8C3E0'; ctx.lineWidth = 7 * u * 0.5; ctx.beginPath(); ctx.arc(ex, ey, er + 4 * u, 0, 2 * Math.PI); ctx.stroke();
+  ctx.fillStyle = '#F6F0E4'; ctx.strokeStyle = '#8E9A94'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(ex, ey, er, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(234,226,210,.8)'; ctx.beginPath(); ctx.arc(ex - 15, ey - 10, 14 * u * 0.5, 0, 2 * Math.PI); ctx.fill();
+  // kutup hücresi ~ 12 µm
+  const kx = ex + er * 0.72, ky = ey - er * 0.72;
+  ctx.fillStyle = '#F1E9DB'; ctx.strokeStyle = '#8E9A94'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(kx, ky, 6 * u, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  // sperm ~ 55 µm, yatay
+  const sx = 420, sy = 150, bas = 5 * u, gen = 3 * u, top = 55 * u;
+  ctx.strokeStyle = '#6F604E'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(sx + bas, sy);
+  for (let k = 0; k <= 40; k++) { const f = k / 40; ctx.lineTo(sx + bas + f * (top - bas), sy + Math.sin(f * 10) * f * 3); }
+  ctx.stroke();
+  ctx.fillStyle = '#C99A55'; ctx.fillRect(sx + bas * 0.5, sy - 1.6, 5 * u, 3.2);
+  ctx.fillStyle = '#E9DDC6'; ctx.strokeStyle = '#6F604E'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.ellipse(sx, sy, bas / 2 + 1, gen / 2, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+  // alyuvar ~ 7,5 µm
+  const ax = 640, ay = 150, ar = 3.75 * u;
+  ctx.fillStyle = '#D9534F'; ctx.beginPath(); ctx.arc(ax, ay, ar, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillStyle = '#E98A86'; ctx.beginPath(); ctx.arc(ax, ay, ar * 0.45, 0, 2 * Math.PI); ctx.fill();
+  // ölçek çubuğu 50 µm
+  const bx = 780, by = 230;
+  ctx.strokeStyle = '#16211C'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 50 * u, by); ctx.stroke();
+  ctx.lineWidth = 2; [bx, bx + 50 * u].forEach(x => { ctx.beginPath(); ctx.moveTo(x, by - 7); ctx.lineTo(x, by + 7); ctx.stroke(); });
+  yaz(ctx, '50 µm', bx + 25 * u, by + 22, { boyut: 18, kalin: 1 });
+  // etiketler
+  yaz(ctx, 'Yumurta (sekonder oosit)', ex, 290, { boyut: 18, kalin: 1, renk: OO_Y });
+  yaz(ctx, 'çap ~100 µm', ex, 312, { boyut: 16, renk: '#55605A' });
+  yaz(ctx, 'kutup hücresi', kx + 40, ky - 26, { boyut: 15, renk: '#55605A' });
+  yaz(ctx, 'Sperm', sx + top / 2, 200, { boyut: 18, kalin: 1, renk: SP_Y });
+  yaz(ctx, 'boy ~55 µm · baş ~5 µm', sx + top / 2, 222, { boyut: 16, renk: '#55605A' });
+  yaz(ctx, 'Alyuvar', ax, 200, { boyut: 18, kalin: 1 });
+  yaz(ctx, '~7,5 µm', ax, 222, { boyut: 16, renk: '#55605A' });
+}
+
+/* ---------- yan yana izleme ---------- */
+const st = { T: 0, hedef: 0, oynuyor: false, bekle: 0, hiz: 1, son: -1 };
+const serit = $('#serit');
+ADIM.forEach((a, s) => {
+  const b = document.createElement('button'); b.textContent = (s + 1) + ' · ' + a;
+  b.addEventListener('click', () => { durdur(); st.hedef = s; });
+  serit.appendChild(b);
+});
+['sp', 'oo'].forEach(kol => {
+  $('#' + kol + '-say').innerHTML = SAYAC.map(([k, ad]) => '<div class="sayac" data-k="' + k + '"><span>' + ad + '</span><b>–</b></div>').join('');
+});
+
+function panelGuncelle(s) {
+  if (s === st.son) return; st.son = s;
+  serit.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === s));
+  ['sp', 'oo'].forEach(kol => {
+    $('#' + kol + '-evre').textContent = EVRE[kol][s];
+    $('#' + kol + '-zaman').textContent = ZAMAN[kol][s];
+    $('#' + kol + '-ac').innerHTML = ACIK[kol][s];
+    $('#' + kol + '-say').querySelectorAll('.sayac').forEach(el => {
+      const k = el.dataset.k, v = SAY[kol][k][s], diger = SAY[kol === 'sp' ? 'oo' : 'sp'][k][s];
+      el.querySelector('b').textContent = v; el.classList.toggle('fk', v !== diger);
+    });
+  });
+  const f = FARK[s], bant = $('#fark-bant');
+  bant.className = 'fark-bant ' + f[0]; bant.querySelector('.tur').textContent = f[1]; $('#fark-yazi').textContent = f[2];
+}
+
+function oynat() {
+  if (st.hedef >= N - 1 && st.T >= N - 1 - 1e-3) { st.T = 0; st.hedef = 0; }
+  st.oynuyor = true; st.bekle = 0.6; $('#oynat').textContent = '⏸ Durdur';
+}
+function durdur() { st.oynuyor = false; $('#oynat').textContent = '▶ Oynat'; }
+$('#oynat').addEventListener('click', () => st.oynuyor ? durdur() : oynat());
+$('#basa').addEventListener('click', () => { durdur(); st.T = 0; st.hedef = 0; });
+$('#onceki').addEventListener('click', () => { durdur(); st.hedef = Math.max(0, Math.ceil(st.T - 0.01) - 1); });
+$('#sonraki').addEventListener('click', () => { durdur(); st.hedef = Math.min(N - 1, Math.floor(st.T + 0.01) + 1); });
+$('#kaydirici').addEventListener('input', e => { durdur(); st.T = st.hedef = e.target.value / 1000 * (N - 1); });
+document.querySelectorAll('.seg').forEach(sg => sg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  sg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (sg.dataset.ayar === 'hiz') st.hiz = +b.dataset.v;
+}));
+
+let onceki = 0;
+function dongu(zaman) {
+  const dt = Math.min(0.05, (zaman - onceki) / 1000 || 0); onceki = zaman;
+  if ($('#b-deney').classList.contains('on')) {
+    if (st.oynuyor && Math.abs(st.T - st.hedef) < 1e-3) {
+      st.bekle -= dt * st.hiz;
+      if (st.bekle <= 0) { if (st.hedef < N - 1) { st.hedef++; st.bekle = 2.4; } else durdur(); }
+    }
+    if (st.T !== st.hedef) {
+      const adim = dt * st.hiz * 0.7;
+      st.T = Math.abs(st.hedef - st.T) <= adim ? st.hedef : st.T + Math.sign(st.hedef - st.T) * adim;
+    }
+    $('#kaydirici').value = Math.round(st.T / (N - 1) * 1000);
+    panelGuncelle(Math.round(st.T));
+    const faz = zaman / 1000 * -6;
+    ciz($('#sp-tuval'), 'sp', st.T, faz);
+    ciz($('#oo-tuval'), 'oo', st.T, faz);
+  }
+  requestAnimationFrame(dongu);
+}
+document.addEventListener('keydown', ev => {
+  if (!$('#b-deney').classList.contains('on') || ev.target.closest('input,button')) return;
+  if (ev.key === 'ArrowRight') $('#sonraki').click();
+  if (ev.key === 'ArrowLeft') $('#onceki').click();
+  if (ev.key === ' ') { ev.preventDefault(); st.oynuyor ? durdur() : oynat(); }
+});
+
+/* ---------- zaman çizelgesi ---------- */
+const ERGEN_K = 12, ERGEN_E = 13, MENOPOZ = 50;
+const ZX = a => a < 0 ? 175 + a * 45 : 175 + a * (805 / 60);
+const OOSIT = [[-1, 7e6], [0, 1.5e6], [12, 4e5], [37, 2.5e4], [51, 1e3], [60, 50]];
+function oositSay(a) {
+  for (let i = 0; i < OOSIT.length - 1; i++) {
+    const [a0, n0] = OOSIT[i], [a1, n1] = OOSIT[i + 1];
+    if (a <= a1) { const t = (a - a0) / (a1 - a0); return Math.exp(lerp(Math.log(n0), Math.log(n1), t)); }
+  }
+  return 50;
+}
+function sayiYaz(n) {
+  if (n >= 1e6) return (Math.round(n / 1e5) / 10).toString().replace('.', ',') + ' milyon';
+  if (n >= 1e4) { const b = n >= 1e5 ? Math.round(n / 1e4) * 10 : Math.round(n / 1e3); return b + ' bin'; }
+  if (n >= 1000) return (Math.round(n / 100) * 100).toLocaleString('tr-TR');
+  return '1000\'den az';
+}
+function yasAdi(a) { return a < 0 ? 'Doğumdan önce (anne karnında)' : a === 0 ? 'Doğum' : a + ' yaş'; }
+
+function zamanCiz(a) {
+  const ctx = hazirla($('#zaman-tuval'), 1000, 300); if (!ctx) return;
+  ctx.clearRect(0, 0, 1000, 300); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1000, 300);
+  const E = [62, 100], K = [176, 214];   // şerit üst/alt
+  // şerit adları
+  yaz(ctx, 'Erkek', 14, 74, { hiza: 'left', kalin: 1, boyut: 18, renk: SP_Y });
+  yaz(ctx, 'spermatogenez', 14, 94, { hiza: 'left', boyut: 13, renk: '#55605A' });
+  yaz(ctx, 'Kadın', 14, 188, { hiza: 'left', kalin: 1, boyut: 18, renk: OO_Y });
+  yaz(ctx, 'oogenez', 14, 208, { hiza: 'left', boyut: 13, renk: '#55605A' });
+  // erkek
+  ctx.fillStyle = '#F4F6F5'; ctx.fillRect(ZX(-1), E[0], ZX(ERGEN_E) - ZX(-1), E[1] - E[0]);
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = '#9AA39E'; ctx.lineWidth = 1.5; ctx.strokeRect(ZX(-1), E[0], ZX(ERGEN_E) - ZX(-1), E[1] - E[0]); ctx.setLineDash([]);
+  yaz(ctx, 'spermatogonyumlar var, mayoz yok', (ZX(-1) + ZX(ERGEN_E)) / 2, 81, { boyut: 13, renk: '#55605A' });
+  const gr = ctx.createLinearGradient(ZX(ERGEN_E), 0, ZX(60), 0); gr.addColorStop(0, SP); gr.addColorStop(0.6, SP); gr.addColorStop(1, '#5FA3AA');
+  ctx.fillStyle = gr; ctx.fillRect(ZX(ERGEN_E), E[0], ZX(60) - ZX(ERGEN_E), E[1] - E[0]);
+  ctx.font = '700 14px ' + FONT; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('sürekli sperm üretimi (mitoz + mayoz) · yaşla azalır ama sürer', (ZX(ERGEN_E) + ZX(60)) / 2, 81);
+  yaz(ctx, 'ergenlik', ZX(ERGEN_E), 50, { boyut: 12.5, renk: SP_Y, kalin: 1 });
+  // kadın
+  ctx.fillStyle = OO; ctx.fillRect(ZX(-1), K[0], ZX(0) - ZX(-1), K[1] - K[0]);
+  ctx.fillStyle = '#F3E3EA'; ctx.fillRect(ZX(0), K[0], ZX(MENOPOZ) - ZX(0), K[1] - K[0]);
+  yaz(ctx, 'Profaz I\'de bekleme', (ZX(0) + ZX(ERGEN_K)) / 2, 195, { boyut: 13, renk: OO_Y, kalin: 1 });
+  ctx.strokeStyle = 'rgba(176,48,106,.7)'; ctx.lineWidth = 1;
+  for (let m = 0; m < (MENOPOZ - ERGEN_K) * 13; m++) { const x = ZX(ERGEN_K + m / 13); ctx.beginPath(); ctx.moveTo(x, K[0] + 3); ctx.lineTo(x, K[1] - 3); ctx.stroke(); }
+  yaz(ctx, 'her ay bir oosit Mayoz I\'i tamamlar ve ovule olur; diğerleri beklemeyi sürdürür', (ZX(ERGEN_K) + ZX(MENOPOZ)) / 2, 162, { boyut: 13, renk: OO_Y });
+  ctx.fillStyle = '#F1F3F0'; ctx.fillRect(ZX(MENOPOZ), K[0], ZX(60) - ZX(MENOPOZ), K[1] - K[0]);
+  yaz(ctx, 'menopoz', (ZX(MENOPOZ) + ZX(60)) / 2, 195, { boyut: 13, renk: '#55605A', kalin: 1 });
+  yaz(ctx, 'ergenlik', ZX(ERGEN_K), 228, { boyut: 12.5, renk: OO_Y, kalin: 1 });
+  // eksen
+  const ay = 250;
+  ctx.strokeStyle = '#9AA39E'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ZX(-1), ay); ctx.lineTo(ZX(60), ay); ctx.stroke();
+  [0, 10, 20, 30, 40, 50, 60].forEach(v => {
+    ctx.beginPath(); ctx.moveTo(ZX(v), ay - 5); ctx.lineTo(ZX(v), ay + 5); ctx.stroke();
+    yaz(ctx, v === 0 ? 'doğum' : String(v), ZX(v), ay + 17, { boyut: 13.5, renk: '#55605A' });
+  });
+  yaz(ctx, 'doğum öncesi', ZX(-0.5), ay + 38, { boyut: 12.5, renk: '#55605A' });
+  yaz(ctx, 'yaş', ZX(60) - 12, ay + 38, { boyut: 13, renk: '#55605A' });
+  // imleç
+  const x = a < 0 ? ZX(-0.5) : ZX(a);
+  ctx.strokeStyle = '#16211C'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x, ay); ctx.stroke();
+  [81, 195].forEach(y => { ctx.fillStyle = '#16211C'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 2 * Math.PI); ctx.fill(); });
+  const et = a < 0 ? 'doğum öncesi' : a === 0 ? 'doğum' : a + ' yaş';
+  ctx.font = '700 15px ' + FONT; const tw = ctx.measureText(et).width + 18;
+  const px = clamp(x - tw / 2, 130, 990 - tw);
+  ctx.fillStyle = '#16211C'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px, 8, tw, 24, 12) : ctx.rect(px, 8, tw, 24); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(et, px + tw / 2, 20.5);
+}
+
+const HIZLI = [[-1, 'Doğumdan önce'], [0, 'Doğum'], [8, '8 yaş'], [15, '15 yaş'], [25, '25 yaş'], [40, '40 yaş'], [55, '55 yaş']];
+const hizliKap = $('#hizli');
+HIZLI.forEach(([a, ad]) => {
+  const b = document.createElement('button'); b.textContent = ad; b.dataset.a = a;
+  b.addEventListener('click', () => { $('#yas').value = a; yasGuncelle(); });
+  hizliKap.appendChild(b);
+});
+function tile(ad, deger, buyuk) { return '<div class="sayac' + (buyuk ? ' buyuk' : '') + '"><span>' + ad + '</span><b>' + deger + '</b></div>'; }
+
+function yasGuncelle() {
+  const a = +$('#yas').value;
+  $('#yas-goster').textContent = yasAdi(a);
+  hizliKap.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.a === a));
+  // erkek
+  let e;
+  if (a < 0) e = 'Testislerde spermatogonyumlar oluşmuş durumda, ama mayoz yok. Mayoza başlayıp bekleyen bir hücre de yok.';
+  else if (a < ERGEN_E) e = 'Spermatogonyumlar testislerde duruyor; ergenliğe kadar sperm üretimi yok.';
+  else e = 'Spermatogonyumlar sürekli mitozla çoğalıyor; bir kısmı mayoza giriyor. Her gün milyonlarca sperm oluşuyor. Bugün oluşan bir sperm, yalnızca yaklaşık 2,5 ay önce başlayan bir sürecin ürünü.' + (a >= 45 ? ' Yaş ilerledikçe üretim azalır ama genellikle ömür boyu sürer.' : '');
+  $('#e-simdi').textContent = e;
+  const uretim = a >= ERGEN_E;
+  $('#e-say').innerHTML = tile('Sperm üretimi', uretim ? 'Sürekli' : 'Yok') +
+    tile('Bugünkü spermin oluşma süresi', uretim ? '≈ 2,5 ay' : '–', true) +
+    tile('Profaz I\'de yıllarca bekleme', 'Yok');
+  // kadın
+  let k;
+  if (a < 0) k = 'Oogonyumlar mitozla hızla çoğalıyor. Çoğu büyüyüp primer oosite dönüşüyor, Mayoz I\'e başlıyor ve Profaz I\'de duruyor. Doğuma kadar oogonyumların hepsi primer oosite dönüşür; yeni oogonyum oluşmaz.';
+  else if (a < ERGEN_K) k = 'Yumurtalıklardaki tüm primer oositler Profaz I\'de bekliyor. Yeni oosit oluşmuyor; bekleyenlerin bir kısmı kendiliğinden dejenere oluyor.';
+  else if (a < MENOPOZ) k = 'Her ay (genellikle) bir primer oosit Mayoz I\'i tamamlıyor; sekonder oosit ovulasyonla atılıyor ve Metafaz II\'de bekliyor. Mayoz II ancak döllenme olursa tamamlanıyor. Diğer oositler beklemeyi sürdürüyor.';
+  else k = 'Menopoz: ovulasyon durdu, oogenez sona erdi. Yumurtalıkta çok az oosit kaldı.';
+  $('#k-simdi').textContent = k;
+  const ovule = a >= ERGEN_K && a < MENOPOZ;
+  const ovSay = a <= ERGEN_K ? 0 : Math.round((Math.min(a, MENOPOZ) - ERGEN_K) * 13);
+  $('#k-say').innerHTML = tile('Bekleyen primer oosit (yaklaşık)', a >= 51 ? 'çok az' : sayiYaz(oositSay(a))) +
+    tile('Bu ay ovule olan oositin bekleme süresi', ovule ? '≈ ' + a + ' yıl' : '–', true) +
+    tile('Şimdiye kadar ovulasyon (en fazla)', a <= ERGEN_K ? '0' : '≈ ' + ovSay);
+  // karşılaştırma bandı
+  let b;
+  if (a < 0) b = 'Doğumdan önce: dişi bebekte oogenez başladı ve Profaz I\'de durdu; erkek bebekte mayoz henüz yok.';
+  else if (a < ERGEN_K) b = 'Ergenlikten önce: kızda oositler Profaz I\'de bekliyor; erkekte mayoz hiç başlamadı.';
+  else if (a < ERGEN_E) b = 'Kızda ovulasyon başladı; erkekte sperm üretimi birkaç aya kadar başlar (ortalama değerler).';
+  else if (a < MENOPOZ) b = a + ' yaşında: bu ay ovule olan oosit yaklaşık ' + a + ' yıldır Profaz I\'de bekliyordu. Bugün oluşan bir sperm ise yalnızca yaklaşık 2,5 ay önce oluşmaya başladı.';
+  else b = a + ' yaşında: kadında oogenez menopozla sona erdi; erkekte sperm üretimi azalarak sürüyor.';
+  $('#yas-bant-yazi').textContent = b;
+  zamanCiz(a);
+}
+$('#yas').addEventListener('input', yasGuncelle);
+
+/* ---------- bölümler ---------- */
+function adimaGit(ad) {
+  document.querySelectorAll('.adimlar button').forEach(b => b.classList.toggle('on', b.dataset.adim === ad));
+  document.querySelectorAll('.bolum').forEach(s => s.classList.toggle('on', s.id === 'b-' + ad));
+  if (ad !== 'deney') durdur();
+  if (ad === 'deney') { st.son = -1; boyutCiz(); }
+  if (ad === 'zaman') yasGuncelle();
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(b => b.addEventListener('click', () => adimaGit(b.dataset.adim)));
+document.querySelectorAll('[data-git]').forEach(b => b.addEventListener('click', () => adimaGit(b.dataset.git)));
+window.addEventListener('resize', () => {
+  if ($('#b-deney').classList.contains('on')) boyutCiz();
+  if ($('#b-zaman').classList.contains('on')) zamanCiz(+$('#yas').value);
+});
+
+/* ---------- tahmin ---------- */
+const TAHMIN = [
+  { s: 'Bir primer spermatositten kaç sperm, bir primer oositten kaç yumurta oluşur?',
+    c: ['4 sperm, 4 yumurta', '4 sperm, 1 yumurta', '2 sperm, 1 yumurta', '1 sperm, 1 yumurta'], d: 1,
+    a: 'Spermatogenezde 4 eşit hücre oluşur. Oogenezde sitoplazma eşit bölünmez: 1 yumurta ve 3 kutup hücresi oluşur.', T: 5 },
+  { s: 'Oogenezde Mayoz I sonunda oluşan iki hücre nasıldır?',
+    c: ['Eşit büyüklükte', 'Biri büyük, biri çok küçük', 'İkisi de çok küçük'], d: 1,
+    a: 'Sitoplazmanın neredeyse tamamı sekonder oosite geçer; diğer hücre küçük birinci kutup hücresidir.', T: 3 },
+  { s: 'Bir kadında yumurta oluşumu (oogenez) ne zaman başlar?',
+    c: ['Ergenlikte', 'Doğumdan önce, anne karnındayken', 'Her ay yeniden başlar'], d: 1,
+    a: 'Oogonyumlar doğumdan önce çoğalır, primer oositler Mayoz I\'e başlar ve Profaz I\'de yıllarca bekler.', git: 'zaman', yas: -1 }
+];
+const tahmin = TAHMIN.map(() => null);
+const tahminKap = $('#tahminler');
+TAHMIN.forEach((q, i) => {
+  const d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  const sk = d.querySelector('.secenekler');
+  q.c.forEach((c, j) => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', () => {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach((x, k) => x.classList.toggle('sec', k === j));
+      $('#tahmin-kaydet').disabled = tahmin.includes(null);
+    });
+    sk.appendChild(b);
+  });
+  tahminKap.appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', () => adimaGit('deney'));
+
+function sonucYaz() {
+  const kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach((q, i) => {
+    const d = document.createElement('div'); d.className = 'kars';
+    const t = tahmin[i];
+    let durumY;
+    if (t == null) durumY = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) durumY = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else durumY = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + durumY +
+      '<p style="margin:6px 0">Gözlem: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    const b = document.createElement('button'); b.className = 'btn btn-ikincil';
+    b.textContent = q.git === 'zaman' ? 'Zaman çizelgesinde göster' : 'Animasyonda göster';
+    b.addEventListener('click', () => {
+      if (q.git === 'zaman') { $('#yas').value = q.yas; adimaGit('zaman'); }
+      else { durdur(); st.T = st.hedef = q.T; adimaGit('deney'); }
+    });
+    d.appendChild(b);
+    kap.appendChild(d);
+  });
+}
+
+/* ---------- kontrol testi ---------- */
+const TEST = [
+  { s: 'Spermatogenez ve oogenezde ortak olan özellik hangisidir?',
+    c: ['Sitoplazmanın eşit bölünmesi', 'Kutup hücresi oluşması', 'Mayozla kromozom sayısının yarıya inmesi', 'Ömür boyu sürmesi'], d: 2,
+    a: 'İkisinde de mayoz sonucunda n kromozomlu hücreler oluşur. Sitoplazmanın eşit bölünmesi ve ömür boyu sürme yalnızca spermatogenezde, kutup hücresi yalnızca oogenezde görülür.' },
+  { s: 'Aşağıdaki hücrelerden hangisi diploittir (2n)?',
+    c: ['Sekonder spermatosit', 'Primer oosit', 'Spermatit', 'Birinci kutup hücresi'], d: 1,
+    a: 'Primer oosit ve primer spermatosit henüz Mayoz I\'i tamamlamamıştır; 2n\'dir. Mayoz I\'den sonra oluşan tüm hücreler n\'dir.' },
+  { s: 'İnsanda ovulasyonla yumurtalıktan atılan hücre hangisidir?',
+    c: ['Primer oosit', 'Sekonder oosit', 'Ootit', 'Oogonyum'], d: 1,
+    a: 'Mayoz I ovulasyondan hemen önce tamamlanır; atılan hücre Metafaz II\'de bekleyen sekonder oosittir. Mayoz II ancak sperm girince tamamlanır.' },
+  { s: '100 primer spermatosit ve 100 primer oositten en fazla kaç sperm ve kaç yumurta oluşur?',
+    c: ['400 sperm, 400 yumurta', '400 sperm, 100 yumurta', '200 sperm, 100 yumurta', '100 sperm, 100 yumurta'], d: 1,
+    a: 'Her primer spermatositten 4 sperm, her primer oositten 1 yumurta (ve 3 kutup hücresi) oluşur.' },
+  { s: 'Oogenezde sitoplazmanın eşit bölünmemesinin yararı nedir?',
+    c: ['Kromozom sayısının yarıya inmesini sağlar', 'Embriyonun ilk gelişimi için gereken besin ve organellerin yumurtada toplanmasını sağlar', 'Kalıtsal çeşitliliği artırır', 'Kutup hücrelerinin de döllenebilmesini sağlar'], d: 1,
+    a: 'Sitoplazma tek hücrede toplanır; döllenmeden sonra embriyo ilk bölünmelerini bu sitoplazmadaki besin ve organellerle yapar.' },
+  { s: 'Spermatitlerin sperme dönüşmesi (farklılaşma) sırasında aşağıdakilerden hangisi olmaz?',
+    c: ['Kuyruk oluşması', 'Sitoplazmanın çoğunun atılması', 'Mitokondrilerin kuyruğun hücreye bağlandığı bölgede toplanması', 'Kromozom sayısının yarıya inmesi'], d: 3,
+    a: 'Spermatitler zaten n kromozomludur; farklılaşmada bölünme olmaz, yalnızca hücrenin yapısı değişir. Diğer üçü bu sırada olur: kuyruk (kamçı) oluşur, sitoplazmanın çoğu atılır, mitokondriler kuyruğun hücreye bağlandığı bölgede toplanarak kuyruğun hareketi için gereken ATP'yi üretir.' },
+  { s: 'Annenin yaşı ilerledikçe yumurtada ayrılmama olasılığının artmasının nedeni nedir?',
+    c: ['Oogonyumların ömür boyu mitozla çoğalması', 'Primer oositlerin Profaz I\'de yıllarca beklemesi', 'Kutup hücrelerinin bölünmemesi', 'Sekonder oositin Mayoz II\'yi hiç tamamlamaması'], d: 1,
+    a: 'Primer oositler doğumdan önce Profaz I\'de durur ve ovulasyona kadar onlarca yıl bekleyebilir. Bu sürede homologların düzgün ayrılması zorlaşır.' }
+];
+const testCevap = TEST.map(() => null);
+const testKap = $('#test');
+TEST.forEach((q, i) => {
+  const d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  const sk = d.querySelector('.secenekler');
+  q.c.forEach((c, j) => {
+    const b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', () => {
+      if (testCevap[i] != null) return;
+      testCevap[i] = j;
+      sk.querySelectorAll('button').forEach((x, k) => { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      const dogruMu = j === q.d;
+      if (!dogruMu) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dogruMu ? 'iyi' : 'kotu') + '"><b>' + (dogruMu ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      const cevaplanan = testCevap.filter(x => x != null).length;
+      const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
+      $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';
+    });
+    sk.appendChild(b);
+  });
+  testKap.appendChild(d);
+});
+
+requestAnimationFrame(dongu);
+})();
+</script>
+</body>
+</html>
