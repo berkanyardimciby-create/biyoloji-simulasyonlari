@@ -101,6 +101,8 @@ svg.yapi .p{transition:opacity .25s}
 svg.yapi[data-secili] .p{opacity:.15}
 svg.yapi[data-secili="homolog"] .t-homolog,svg.yapi[data-secili="kardes"] .t-kardes,svg.yapi[data-secili="kardesolmayan"] .t-kardesolmayan,
 svg.yapi[data-secili="sentromer"] .t-sentromer,svg.yapi[data-secili="lokus"] .t-lokus,svg.yapi[data-secili="alel"] .t-alel,svg.yapi[data-secili="tetrat"] .t-kardes{opacity:1}
+.yapi-evre{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.yapi-evre-not{font-size:.95rem;color:var(--metin-2)}
 .terimler{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
 .terimler button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;color:var(--metin-2);cursor:pointer}
 .terimler button[aria-pressed=true]{background:var(--s12);border-color:var(--s12);color:#fff}
@@ -273,12 +275,12 @@ table.kars-tablo td:first-child{width:30%}
       <h3 style="margin-top:20px">Özetle</h3>
       <ul>
         <li>Mayozda DNA yalnızca bir kez (interfazın <b>S evresinde</b>) eşlenir, hücre ise <b>iki kez</b> bölünür: sonuçta <b>dört hücre</b> oluşur.</li>
-        <li><b>Mayoz I</b>'de homolog kromozomlar ayrılır; kromozom sayısı yarıya iner (2n → n).</li>
-        <li><b>Mayoz II</b>'de kardeş kromatitler ayrılır (mitoza benzer); kromozom sayısı n olarak kalır. Mayoz II'den önce DNA eşlenmez.</li>
+        <li><b>Anafaz I</b>'de homolog kromozomlar ayrılır (kardeş kromatitler birlikte kalır); Mayoz I sonunda kromozom sayısı yarıya iner (2n → n).</li>
+        <li><b>Anafaz II</b>'de kardeş kromatitler ayrılır (mitozdaki anafaz gibi); kromozom sayısı n olarak kalır. Mayoz II'den önce DNA eşlenmez.</li>
         <li><b>Krossing over</b> (profaz I) ve homologların <b>bağımsız dağılımı</b> (metafaz I) kalıtsal çeşitlilik sağlar.</li>
         <li><b>Homolog çift</b> ile <b>tetrat</b> aynı şey değildir: homolog çift hücrede bulunan eş kromozomlardır; tetrat ise bu çiftin yan yana gelip eşleşmiş hâlidir (aşağıdaki tablo).</li>
         <li>Döllenmede n kromozomlu iki gamet birleşerek yeniden 2n'yi oluşturur; böylece türün kromozom sayısı kuşaklar boyunca sabit kalır.</li>
-        <li>Homologlar (Mayoz I) ya da kardeş kromatitler (Mayoz II) <b>ayrılmazsa</b> n+1 ve n−1 kromozomlu gametler oluşur. Bunlar döllenince <b>trizomi</b> (ör. Down sendromu) ya da <b>monozomi</b> (ör. Turner sendromu) görülür.</li>
+        <li>Homologlar (Anafaz I) ya da kardeş kromatitler (Anafaz II) <b>ayrılmazsa</b> n+1 ve n−1 kromozomlu gametler oluşur. Bunlar döllenince <b>trizomi</b> (ör. Down sendromu) ya da <b>monozomi</b> (ör. Turner sendromu) görülür.</li>
       </ul>
       <h3 style="margin-top:24px">Homolog çift ve tetrat: mitoz ile karşılaştırma</h3>
       <div class="tablo-kap">
@@ -289,6 +291,7 @@ table.kars-tablo td:first-child{width:30%}
             <tr><td><b>Homologlar yan yana gelir mi?</b></td><td>Hayır, her kromozom tek başına hareket eder</td><td>Evet, Profaz I'de yan yana gelip tetrat oluştururlar</td></tr>
             <tr><td><b>Homolog çift sayısı (2n = 46)</b></td><td>23</td><td>Mayoz I'de 23, Mayoz II'de 0</td></tr>
             <tr><td><b>Tetrat sayısı (2n = 46)</b></td><td>0</td><td>Profaz I ve Metafaz I'de 23, diğer evrelerde 0</td></tr>
+            <tr><td><b>Anafazda ne ayrılır?</b></td><td>Kardeş kromatitler</td><td>Anafaz I'de homolog kromozomlar, Anafaz II'de kardeş kromatitler</td></tr>
             <tr><td><b>Metafazda ekvatora diziliş</b></td><td>Kromozomlar tek tek</td><td>Metafaz I'de çiftler hâlinde, Metafaz II'de tek tek</td></tr>
           </tbody>
         </table>
@@ -342,7 +345,14 @@ table.kars-tablo td:first-child{width:30%}
     <h2 id="yapi-baslik">Kromozomun yapısı</h2>
     <button class="ikon" id="yapi-kapat" aria-label="Kapat">✕</button>
   </div>
-  <svg class="yapi" id="yapi-svg" viewBox="0 0 1000 540" role="img" aria-label="DNA'sı eşlenmiş bir homolog kromozom çiftinin etiketli şeması"></svg>
+  <div class="yapi-evre">
+    <div class="seg" id="yapi-evre" role="group" aria-label="Hücre döngüsündeki an">
+      <button data-v="0" aria-pressed="false">S evresinden önce (G1)</button>
+      <button data-v="1" aria-pressed="true">S evresinden sonra</button>
+    </div>
+    <span class="yapi-evre-not" id="yapi-evre-not"></span>
+  </div>
+  <svg class="yapi" id="yapi-svg" viewBox="0 0 1000 540" role="img" aria-label="Homolog kromozom çiftinin etiketli şeması"></svg>
   <div class="terimler" id="terimler" aria-label="Terimler"></div>
   <p class="kros-metin" id="yapi-metin" aria-live="polite"></p>
 </dialog>
@@ -1180,17 +1190,20 @@ $('#oyun-sonraki').addEventListener('click', () => { if (oyun.tur >= TUR_SAY) oy
 
 /* ---------- kromozomun yapısı (etiketli şema) ---------- */
 const TERIMLER = [
-  ['', 'Tümü', 'Şekil, DNA\'sı eşlenmiş (S evresinden sonraki) bir <b>homolog kromozom çiftini</b> gösterir. Bir terime dokun: şekilde ilgili kısım vurgulanır.'],
-  ['homolog', 'Homolog kromozomlar', '<b>Homolog kromozomlar (homolog çift):</b> Aynı genleri aynı sırada taşıyan, biri anneden biri babadan gelen kromozom çiftidir. Hücrede bulunmaları yeterlidir; yan yana durmaları gerekmez (bir çift ayakkabı dolapta ayrı raflarda dursa da yine bir çifttir). Mitozda bu çiftler hücrede bulunur ama yan yana gelmez. Mayoz I\'de yan yana gelip tetrat oluştururlar, sonra birbirlerinden ayrılırlar. Bu yüzden Mayoz II\'deki hücrelerde homolog çift kalmaz. <i>Not: Erkekteki X ve Y kromozomları farklı genler taşır; yalnızca uçlarındaki küçük bölgeler eşleşir. Yine de bir çift olarak sayılır.</i>'],
+  ['', 'Tümü', 'Şekil bir <b>homolog kromozom çiftini</b> gösterir. Anneden ve babadan gelen kromozomun her biri başlangıçta <b>tek kromatitlidir</b>. İnterfazın <b>S evresinde</b> DNA eşlenir ve her kromozom, sentromerden bağlı <b>iki özdeş kardeş kromatitli</b> hâle gelir. İki kromatitli olsa da hâlâ <b>tek kromozomdur</b> (kromozom sayısı = sentromer sayısı). Üstteki düğmelerle iki durumu karşılaştır; bir terime dokun: şekilde ilgili kısım vurgulanır.'],
+  ['homolog', 'Homolog kromozomlar', '<b>Homolog kromozomlar (homolog çift):</b> Aynı genleri aynı sırada taşıyan, biri anneden biri babadan gelen kromozom çiftidir. Hücrede bulunmaları yeterlidir; yan yana durmaları gerekmez (bir çift ayakkabı dolapta ayrı raflarda dursa da yine bir çifttir). Mitozda bu çiftler hücrede bulunur ama yan yana gelmez. Profaz I\'de yan yana gelip tetrat oluştururlar, Anafaz I\'de birbirlerinden ayrılırlar. Bu yüzden Mayoz II\'deki hücrelerde homolog çift kalmaz. <i>Not: Erkekteki X ve Y kromozomları farklı genler taşır; yalnızca uçlarındaki küçük bölgeler eşleşir. Yine de bir çift olarak sayılır.</i>'],
   ['tetrat', 'Tetrat', '<b>Tetrat:</b> Homolog çiftin iki kromozomunun yan yana gelip eşleşmiş hâlidir. Her kromozom iki kromatitli olduğu için toplam <b>4 kromatit</b> bulunur. Yalnızca <b>Profaz I ve Metafaz I</b>\'de görülür; mitozda tetrat oluşmaz. Şekildeki iki kromozom yan yana gelseydi bir tetrat oluşurdu (krossing over animasyonunun 2. adımında görebilirsin).'],
-  ['kardes', 'Kardeş kromatitler', '<b>Kardeş kromatitler:</b> Bir kromozomun, S evresindeki DNA eşlenmesiyle oluşan iki özdeş kopyası. Sentromerden birbirine bağlıdır ve krossing over olmadıkça aynı alelleri taşır. Mayoz II\'de (ve mitozda) birbirinden ayrılırlar.'],
+  ['kardes', 'Kardeş kromatitler', '<b>Kardeş kromatitler:</b> Bir kromozomun, S evresindeki DNA eşlenmesiyle oluşan iki özdeş kopyası. Anneden ya da babadan gelen kromozom tek kromatitlidir; ikinci kromatit sonradan, eşlenmeyle oluşur. Sentromerden birbirine bağlıdır ve krossing over olmadıkça aynı alelleri taşır. Anafaz II\'de (mitozda ise anafazda) birbirinden ayrılırlar.'],
   ['kardesolmayan', 'Kardeş olmayan kromatitler', '<b>Kardeş olmayan kromatitler:</b> Homolog kromozomlardan birine ait bir kromatit ile diğerine ait bir kromatit. <b>Krossing over</b> bunlar arasında olur.'],
   ['sentromer', 'Sentromer', '<b>Sentromer:</b> Kardeş kromatitleri bir arada tutan, kromozomun boğumlu bölgesi. Bölünme sırasında iğ iplikleri buraya tutunur.'],
   ['lokus', 'Gen lokusu', '<b>Gen lokusu:</b> Bir genin kromozom üzerindeki belirli yeri (bölgesi). Homolog kromozomlarda aynı özelliği belirleyen genler <b>aynı lokusta</b> bulunur; bu genlerin farklı biçimlerine (A ve a gibi) alel denir. Şekildeki kesikli çizgi, A ve a alellerinin bulunduğu lokusu gösterir.'],
   ['alel', 'Alel', '<b>Alel:</b> Aynı özelliği (karakteri) belirleyen genin farklı biçimleridir (ör. A ve a, B ve b). Alel genler, homolog kromozomlarda <b>aynı bölgede, yani aynı lokusta</b> bulunur: şekilde A anneden gelen kromozomda, a babadan gelen kromozomda aynı hizadadır. Kardeş kromatitlerde, krossing over olmadıkça aynı alel bulunur.']
 ];
-(function yapiCiz() {
+// t = 0: S evresinden önce (her kromozom tek kromatitli) · t = 1: S evresinden sonra (iki kardeş kromatitli)
+let yapiT = 1, yapiHedef = 1, yapiRaf = 0;
+function yapiCiz(t) {
   const svg = $('#yapi-svg'), NS = 'http://www.w3.org/2000/svg';
+  svg.textContent = '';
   const el = (ad, at, sinif) => { const e = document.createElementNS(NS, ad); for (const k in at) e.setAttribute(k, at[k]); if (sinif) e.setAttribute('class', 'p ' + sinif); svg.appendChild(e); return e; };
   const yazi = (x, y, t, at, sinif) => { const e = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, 'font-family': FONT }, at), sinif); e.textContent = t; return e; };
   const KIR = '#B83227', MAV = '#1F5FAD', UST = 80, CEN = 170, ALT = 430, W = 28;
@@ -1198,11 +1211,14 @@ const TERIMLER = [
     el('rect', { x: x - W / 2, y: UST, width: W, height: CEN - 5 - UST, rx: W / 2, fill: renk }, sinif);
     el('rect', { x: x - W / 2, y: CEN + 5, width: W, height: ALT - CEN - 5, rx: W / 2, fill: renk }, sinif);
   };
-  const R1 = 330, R2 = 372, B1 = 628, B2 = 670;
+  const iki = t > 0.5;
+  const XR = 351, XB = 649, d = 21 * t;
+  const R1 = XR - d, R2 = XR + d, B1 = XB - d, B2 = XB + d;
   kromatit(R1, KIR, 't-homolog t-kardes'); kromatit(R2, KIR, 't-homolog t-kardes t-kardesolmayan');
   kromatit(B1, MAV, 't-homolog t-kardes t-kardesolmayan'); kromatit(B2, MAV, 't-homolog t-kardes');
-  el('rect', { x: R1 - 10, y: CEN - 8, width: R2 - R1 + 20, height: 16, rx: 8, fill: '#2B2B2B' }, 't-sentromer');
-  el('rect', { x: B1 - 10, y: CEN - 8, width: B2 - B1 + 20, height: 16, rx: 8, fill: '#2B2B2B' }, 't-sentromer');
+  const sw = Math.max(W + 8, R2 - R1 + 20);
+  el('rect', { x: XR - sw / 2, y: CEN - 8, width: sw, height: 16, rx: 8, fill: '#2B2B2B' }, 't-sentromer');
+  el('rect', { x: XB - sw / 2, y: CEN - 8, width: sw, height: 16, rx: 8, fill: '#2B2B2B' }, 't-sentromer');
   // gen lokusu çizgisi ve aleller
   el('line', { x1: 290, y1: 240, x2: 712, y2: 240, stroke: '#7A1A43', 'stroke-width': 2.5, 'stroke-dasharray': '7 6' }, 't-lokus');
   const alel = (x, y, t, renk, sinif) => {
@@ -1212,16 +1228,26 @@ const TERIMLER = [
   [[R1, 'A', KIR], [R2, 'A', KIR], [B1, 'a', MAV], [B2, 'a', MAV]].forEach(([x, t, r]) => alel(x, 240, t, r, 't-alel t-lokus'));
   [[R1, 'B', KIR], [R2, 'B', KIR], [B1, 'b', MAV], [B2, 'b', MAV]].forEach(([x, t, r]) => alel(x, 370, t, r, 't-alel'));
   // başlıklar ve köşeli ayraçlar
-  yazi((R1 + R2) / 2, 42, 'Anneden gelen kromozom', { fill: KIR }, 't-homolog');
-  yazi((B1 + B2) / 2, 42, 'Babadan gelen kromozom', { fill: MAV }, 't-homolog');
+  const alt = iki ? '(iki kardeş kromatitli)' : '(tek kromatitli)';
+  yazi(XR, 34, 'Anneden gelen kromozom', { fill: KIR }, 't-homolog');
+  yazi(XR, 58, alt, { 'font-size': 14, 'font-weight': 600, fill: KIR }, 't-homolog');
+  yazi(XB, 34, 'Babadan gelen kromozom', { fill: MAV }, 't-homolog');
+  yazi(XB, 58, alt, { 'font-size': 14, 'font-weight': 600, fill: MAV }, 't-homolog');
   const ayrac = (x1, x2, y, renk, sinif) => el('path', { d: `M${x1} ${y - 8} Q${x1} ${y} ${x1 + 10} ${y} L${(x1 + x2) / 2 - 8} ${y} Q${(x1 + x2) / 2} ${y} ${(x1 + x2) / 2} ${y + 8} Q${(x1 + x2) / 2} ${y} ${(x1 + x2) / 2 + 8} ${y} L${x2 - 10} ${y} Q${x2} ${y} ${x2} ${y - 8}`, fill: 'none', stroke: renk, 'stroke-width': 2.5 }, sinif);
-  ayrac(R1 - 16, R2 + 16, 446, '#55605A', 't-kardes'); yazi((R1 + R2) / 2, 478, 'Kardeş kromatitler', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
-  ayrac(B1 - 16, B2 + 16, 446, '#55605A', 't-kardes'); yazi((B1 + B2) / 2, 478, 'Kardeş kromatitler', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
+  if (iki) {
+    ayrac(R1 - 16, R2 + 16, 446, '#55605A', 't-kardes'); yazi(XR, 478, 'Kardeş kromatitler', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
+    ayrac(B1 - 16, B2 + 16, 446, '#55605A', 't-kardes'); yazi(XB, 478, 'Kardeş kromatitler', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
+  } else {
+    yazi(XR, 466, 'Tek kromatit', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
+    yazi(XB, 466, 'Tek kromatit', { 'font-size': 15, fill: '#3A4540' }, 't-kardes');
+  }
   ayrac(R1 - 16, B2 + 16, 496, '#7A1A43', 't-homolog'); yazi(500, 528, 'Homolog kromozomlar (homolog çift)', { fill: '#7A1A43' }, 't-homolog');
-  // kardeş olmayan kromatitler: çift yönlü ok
-  el('line', { x1: R2 + 20, y1: 305, x2: B1 - 20, y2: 305, stroke: '#B07A00', 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }, 't-kardesolmayan');
-  el('path', { d: `M${R2 + 20} 305 l12 -7 v14 Z M${B1 - 20} 305 l-12 -7 v14 Z`, fill: '#B07A00' }, 't-kardesolmayan');
-  yazi(500, 292, 'Kardeş olmayan kromatitler', { 'font-size': 15, fill: '#8A5A00' }, 't-kardesolmayan');
+  // kardeş olmayan kromatitler: çift yönlü ok (yalnızca eşlenmeden sonra)
+  if (iki) {
+    el('line', { x1: R2 + 20, y1: 305, x2: B1 - 20, y2: 305, stroke: '#B07A00', 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }, 't-kardesolmayan');
+    el('path', { d: `M${R2 + 20} 305 l12 -7 v14 Z M${B1 - 20} 305 l-12 -7 v14 Z`, fill: '#B07A00' }, 't-kardesolmayan');
+    yazi(500, 292, 'Kardeş olmayan kromatitler', { 'font-size': 15, fill: '#8A5A00' }, 't-kardesolmayan');
+  }
   // yan etiketler
   const etiket = (bx, by, t, ax, ay, sinif) => {
     el('line', { x1: bx < 500 ? bx + 70 : bx - 70, y1: by, x2: ax, y2: ay, stroke: 'rgba(40,40,40,.6)', 'stroke-width': 1.6 }, sinif);
@@ -1229,18 +1255,39 @@ const TERIMLER = [
     el('rect', { x: bx - 70, y: by - 16, width: 140, height: 32, rx: 8, fill: '#fff', stroke: '#9AA39E' }, sinif);
     yazi(bx, by + 6, t, { 'font-size': 15, fill: '#16211C' }, sinif);
   };
-  etiket(150, 150, 'Sentromer', R1 - 10, CEN, 't-sentromer');
-  etiket(850, 150, 'Sentromer', B2 + 10, CEN, 't-sentromer');
+  etiket(150, 150, 'Sentromer', XR - sw / 2, CEN, 't-sentromer');
+  etiket(850, 150, 'Sentromer', XB + sw / 2, CEN, 't-sentromer');
   etiket(150, 240, 'Alel A', R1 - 14, 240, 't-alel');
   etiket(850, 215, 'Gen lokusu', 712, 240, 't-lokus');
   etiket(850, 270, 'Alel a', B2 + 14, 240, 't-alel');
   etiket(150, 370, 'Alel B', R1 - 14, 370, 't-alel');
   etiket(850, 370, 'Alel b', B2 + 14, 370, 't-alel');
-})();
+}
+const YAPI_NOT = [
+  'G1: DNA henüz eşlenmedi. Her kromozom tek kromatitli; hücrede 2 kromozom var.',
+  'S evresinde DNA eşlendi. Her kromozom iki kardeş kromatitli, ama kromozom sayısı değişmedi: yine 2.'
+];
+function yapiEvre(v, animasyonlu) {
+  yapiHedef = v;
+  $('#yapi-evre').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === v)));
+  $('#yapi-evre-not').textContent = YAPI_NOT[v];
+  cancelAnimationFrame(yapiRaf);
+  if (!animasyonlu || matchMedia('(prefers-reduced-motion: reduce)').matches) { yapiT = v; yapiCiz(v); return; }
+  const bas = yapiT, t0 = performance.now(), sure = 900;
+  const adim = now => {
+    const u = Math.min(1, (now - t0) / sure), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    yapiT = bas + (v - bas) * e; yapiCiz(yapiT);
+    if (u < 1) yapiRaf = requestAnimationFrame(adim);
+  };
+  yapiRaf = requestAnimationFrame(adim);
+}
+$('#yapi-evre').querySelectorAll('button').forEach(b => b.addEventListener('click', () => yapiEvre(+b.dataset.v, true)));
+yapiEvre(1, false);
 const terimKap = $('#terimler');
 function terimSec(kod) {
   const svg = $('#yapi-svg');
   if (kod) svg.dataset.secili = kod; else delete svg.dataset.secili;
+  if (['kardes', 'kardesolmayan', 'tetrat'].includes(kod) && yapiHedef !== 1) yapiEvre(1, true);
   terimKap.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === kod)));
   $('#yapi-metin').innerHTML = TERIMLER.find(t => t[0] === kod)[2];
 }
@@ -1252,8 +1299,9 @@ TERIMLER.forEach(([kod, ad]) => {
 terimSec('');
 const yapiDlg = $('#yapi-dlg');
 $('#yapi-ac').addEventListener('click', () => {
-  durdur(); terimSec('');
+  durdur(); terimSec(''); yapiEvre(0, false);
   if (typeof yapiDlg.showModal === 'function') yapiDlg.showModal(); else yapiDlg.setAttribute('open', '');
+  setTimeout(() => { if (yapiHedef === 0) yapiEvre(1, true); }, 1200);
 });
 $('#yapi-kapat').addEventListener('click', () => { yapiDlg.close ? yapiDlg.close() : yapiDlg.removeAttribute('open'); });
 
