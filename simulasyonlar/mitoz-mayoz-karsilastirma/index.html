@@ -841,15 +841,15 @@ const OYUN = [
   { r: ['may', 9], c: 1, a: 'Kardeş kromatitler ayrılıyor ama iki hücre birlikte bölünüyor ve hücrelerde homolog çift yok: <b>Anafaz II</b>.' },
   { r: ['may', 10], c: 1, a: 'Dört hücre, her biri n = 2 ve birbirinden farklı: <b>mayoz sonucu</b>.' },
   { r: ['may', 3], c: 1, a: 'Homologlar eşleşmiş, kromatitler parça değiştirmiş: <b>Profaz I, krossing over</b>.' },
-  { t: 'Krossing over görülür.', c: 1, a: 'Krossing over homologların eşleştiği <b>Profaz I</b>\'de olur; mitozda homologlar eşleşmez.' },
+  { t: 'Krossing over görülür.', c: 1, a: '<b>Mitozda olmaz, mayozda olur.</b> Mayozda homologlar <b>Profaz I</b>\'de eşleşir ve parça değiştirir. Mitozda homologlar eşleşmediği için krossing over görülmez.' },
   { t: 'DNA, bölünmeden önce S evresinde eşlenir.', c: 2, a: 'İkisinde de bölünmeden önce bir kez eşlenme olur. (Mayoz II\'den önce olmaz.)' },
   { t: 'İğ iplikleri oluşur.', c: 2, a: 'Kromozomları kutuplara çeken iğ iplikleri iki bölünmede de oluşur.' },
   { t: 'Kardeş kromatitler birbirinden ayrılır.', c: 2, a: 'Mitozda anafazda, mayozda <b>Anafaz II</b>\'de kardeş kromatitler ayrılır.' },
-  { t: 'Homolog kromozomlar birbirinden ayrılır.', c: 1, a: 'Homologlar yalnızca <b>Anafaz I</b>\'de ayrılır.' },
-  { t: 'Kromozom sayısı yarıya iner.', c: 1, a: 'Mayoz I sonunda 2n → n olur. Mitozda kromozom sayısı korunur.' },
-  { t: 'Yavru hücreler ana hücreyle aynı kalıtsal bilgiyi taşır.', c: 0, a: 'Mitozda krossing over ve bağımsız dağılım olmadığı için yavru hücreler özdeştir.' },
-  { t: 'Yaraların onarılması ve büyüme', c: 0, a: 'Vücut hücrelerinin çoğalması mitozla olur.' },
-  { t: 'Sinapsis ve tetrat oluşumu', c: 1, a: 'Homologların eşleşmesi (sinapsis) yalnızca <b>Profaz I</b>\'de görülür.' },
+  { t: 'Homolog kromozomlar birbirinden ayrılır.', c: 1, a: '<b>Mitozda olmaz, mayozda olur.</b> Mayozda homologlar <b>Anafaz I</b>\'de birbirinden ayrılıp zıt kutuplara gider. Mitoz anafazında ise her kromozomun <b>kardeş kromatitleri</b> ayrılır; iki yavru hücre de homolog çiftin iki üyesini birden alır.' },
+  { t: 'Kromozom sayısı yarıya iner.', c: 1, a: '<b>Mitozda olmaz, mayozda olur.</b> Mayozda homologlar ayrıldığı için Mayoz I sonunda 2n → n olur. Mitozda kromozom sayısı korunur (2n → 2n).' },
+  { t: 'Yavru hücreler ana hücreyle aynı kalıtsal bilgiyi taşır.', c: 0, a: '<b>Mayozda olmaz, mitozda olur.</b> Mitozda krossing over ve bağımsız dağılım olmadığı için yavru hücreler ana hücreyle aynıdır. Mayozla oluşan hücreler ise birbirinden ve ana hücreden farklıdır.' },
+  { t: 'Yaraların onarılması ve büyüme', c: 0, a: '<b>Mayozla olmaz, mitozla olur.</b> Büyüme ve onarım vücut hücrelerinin mitozla çoğalmasıyla sağlanır. Mayoz ise üreme hücrelerini oluşturur.' },
+  { t: 'Sinapsis ve tetrat oluşumu', c: 1, a: '<b>Mitozda olmaz, mayozda olur.</b> Homologların eşleşmesi (sinapsis) ve tetrat yalnızca mayozun <b>Profaz I</b> evresinde görülür. Mitozda homologlar eşleşmez.' },
   { t: 'Sitoplazma bölünmesi (sitokinez) olur.', c: 2, a: 'Mitozda bir, mayozda iki kez sitokinez olur.' }
 ];
 const TUR_SAYI = 10;
