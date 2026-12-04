@@ -15,7 +15,7 @@ const SIMULASYONLAR = [
   // ---- Hazır ----
   { id: "protein-sentezi", baslik: "Protein Sentezi", aciklama: "DNA'dan mRNA'ya, oradan proteine. Tek bir bazı değiştir, mutasyonun etkisini gör.", sinif: 12, tema: "gen", tur: "Süreç", durum: "yayinda" },
   { id: "fotosentez", baslik: "Fotosentez", aciklama: "Bitkiden kloroplasta yakınlaş; ışık tepkimelerini, Calvin döngüsünü ve sınırlayıcı etkenleri (ışık, CO₂, sıcaklık) keşfet.", sinif: 10, tema: "enerji", tur: "Deney", durum: "yayinda" },
-  { id: "goz", baslik: "Göz ve Görme", aciklama: "Işığın gözde kırılması ve görüntünün oluşumu.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
+  { id: "goz", baslik: "Göz ve Görme", aciklama: "Gözün katmanları, görüntünün oluşumu, uyum ve 10 göz kusurunun düzeltilmesi; renk görme ön taraması.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "kulak", baslik: "Kulak ve İşitme", aciklama: "Ses dalgasının kulakta sinir uyarısına dönüşmesi.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "koleoptil", baslik: "Koleoptil Yönelme Deneyi", aciklama: "Işığın yönünü değiştir, oksinin bitkiyi nasıl büktüğünü izle.", sinif: 11, tema: "tepki", tur: "Klasik deney", durum: "yayinda" },
   { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "Canlıları ortak özelliklerine göre doğru gruplara yerleştir.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "yayinda" },
