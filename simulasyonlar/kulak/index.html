@@ -303,9 +303,14 @@ var P = {
 var OVAL_ZAR = [yp(63.8,40.8), yp(64.5,42.0), yp(65.1,43.1), yp(65.6,44.3), yp(65.9,45.5), yp(65.7,46.3), yp(65.1,46.8)];
 var KANAL_YOLU = [yp(0.5,46), yp(8,49.5), yp(16,52.5), yp(26,53.5), yp(38,53.5), yp(47,53), yp(52,52.6)];
 var ZINCIR_YOLU = [P.zar, P.cekicSap, P.cekicBas, P.orsGovde, P.orsUc, P.uzengi, P.oval];
-var SINIR_YOLU = [P.salyangoz, yp(80.5,42), yp(84,36), yp(88,31.5), yp(93,28), yp(99.5,23.5)];
+// İşitme siniri: salyangozun ortasından, görseldeki kalın sarı yelpaze demet boyunca sağ üste
+var SINIR_YOLU = [P.salyangoz, [1460,482], [1530,432], [1600,392], [1665,350], [1730,305], [1795,272]];
+// Denge siniri: dalızdan çıkan ince sarı lifler → üstteki şişkin düğüm (gangliyon) → sağ üstte işitme siniriyle birleşir
+var DENGE_SINIR = [[1215,385], [1300,389], [1360,386], [1420,380], [1462,372], [1510,358], [1565,346], [1625,333], [1690,302], [1790,258]];
 // Östaki borusu: orta kulak boşluğunun alt ucundan, gri kıkırdağın altındaki koyu kırmızı kanal boyunca yutağa
-var OSTAKI_YOLU = [yp(60.5,55), yp(64,57.5), yp(66.3,60.5), yp(70.7,66.8), yp(75.4,72.9), yp(80.2,79.1), yp(84.2,84), yp(88,88.5)];
+var OSTAKI_YOLU = [yp(60.5,55), yp(64,57.5), yp(66.3,60.5), yp(70.7,66.8), yp(75.4,72.9), yp(80.2,79.1), yp(84.2,84), yp(88,88.5), [1660,1012]];
+// Östaki borusunun genize (nazofarenks) açıldığı ağız
+var GENIZ_AGZI = [1660, 1012];
 // Salyangoz sarmalı: oval pencereden dalıza, oradan salyangozun tabanına girer;
 // dış turdan iç turlara 2,5 tur dönerek tepeye ulaşır. Noktalar görseldeki kıvrımlardan alındı,
 // aralarına yumuşak eğri (Catmull-Rom) geçirilir.
@@ -355,18 +360,20 @@ var ETIKETLER = {
     salyangoz:{ ad: 'Salyangoz',          a: yp(80,52),   l: yp(84,66),   k: 'Salyangoz' },
     kanallar: { ad: 'Yarım Daire Kanalları', a: yp(68,16), l: yp(62,6.5), k: 'Yarım daire kanalları' },
     dehliz:   { ad: 'Dalız',             a: P.dehliz,    l: yp(73,27),   k: 'Dalız' },
-    sinir:    { ad: 'İşitme Siniri',      a: yp(87,32.5), l: yp(90,16),   k: 'İşitme siniri' },
+    sinir:    { ad: 'İşitme Siniri',      a: [1545,428],  l: yp(91,16),   k: 'İşitme siniri' },
+    dsinir:   { ad: 'Denge Siniri',       a: [1450,376],  l: yp(81,24.5), k: 'Denge siniri' },
+    geniz:    { ad: 'Geniz (Nazofarenks)', a: [1712,1030], l: yp(95,71), k: 'Geniz (nazofarenks)' },
     ostaki:   { ad: 'Östaki Borusu',      a: yp(72.9,69.5), l: yp(63,78), k: 'Östaki borusu' }
 };
 var DAR_GIZLE = ['kikirdak', 'seyrek', 'meme', 'dehliz'];
 var MOD_ETIKET = {
-    yapi:   ['kepce','yol','kikirdak','seyrek','meme','zar','cekic','ors','uzengi','oval','salyangoz','kanallar','dehliz','sinir','ostaki'],
+    yapi:   ['kepce','yol','kikirdak','seyrek','meme','zar','cekic','ors','uzengi','oval','salyangoz','kanallar','dehliz','sinir','dsinir','ostaki','geniz'],
     dis:    ['kepce','yol','zar'],
     orta:   ['zar','cekic','ors','uzengi','oval'],
     ic:     ['oval','salyangoz','sinir'],
     yol:    ['yol','zar','cekic','ors','uzengi','salyangoz','sinir'],
-    basinc: ['ostaki','zar','yol'],
-    denge:  ['kanallar','dehliz']
+    basinc: ['ostaki','geniz','zar','yol'],
+    denge:  ['kanallar','dehliz','dsinir']
 };
 
 /* =====================================================================
@@ -389,9 +396,10 @@ var ACIKLAMA = {
     'Lenf sıvısı': 'Salyangozu dolduran sıvıdır (perilenf ve endolenf). Oval pencereden gelen titreşimle dalgalanır ve tüy hücrelerini uyarır.',
     'Tüy hücreleri': 'Corti organındaki duyu (almaç) hücreleridir. Sıvının titreşimiyle tüyleri bükülünce uyarılır ve işitme sinirinde uyarı başlatır. Yüksek sese uzun süre maruz kalınca zarar görebilir; zarar gören tüy hücreleri yenilenmez.',
     'İşitme siniri': 'Salyangozdaki tüy hücrelerinden gelen uyarıları beyindeki işitme merkezine taşır. Ses beyinde algılanır.',
-    'Östaki borusu': 'Orta kulağı yutağa bağlayan yaklaşık 3,5 cm uzunluğunda kanaldır. Normalde kapalıdır; yutkunma, esneme ve çiğneme sırasında açılarak orta kulak basıncını dış ortam basıncına eşitler.',
+    'Östaki borusu': 'Orta kulağı yutağın üst bölümüne, genize (nazofarenks) bağlayan yaklaşık 3,5 cm uzunluğunda kanaldır. Normalde kapalıdır; yutkunma, esneme ve çiğneme sırasında açılarak orta kulak basıncını dış ortam basıncına eşitler.',
     'Orta kulak boşluğu': 'Kulak zarı ile oval pencere arasındaki, hava dolu boşluktur. Kemikçikler bu boşluktadır.',
-    'Yutak': 'Burun ve ağız boşluğunun arkasındaki ortak bölümdür. Östaki borusu buraya açılır.',
+    'Yutak': 'Burun ve ağız boşluğunun arkasındaki ortak bölümdür. Burun boşluğunun arkasındaki üst kısmına geniz (nazofarenks) denir; Östaki borusu buraya açılır.',
+    'Geniz (nazofarenks)': 'Yutağın burun boşluğunun arkasında kalan üst bölümüdür. Östaki borusu buraya açılır: yutkunma, esneme ve çiğneme sırasında boru açılınca orta kulak ile geniz arasında hava geçer.',
     'Yarım daire kanalları': 'İç kulakta birbirine dik üç düzlemde duran, endolenf sıvısıyla dolu üç kanaldır. Başın dönme hareketlerini algılayarak dengeye yardım eder.',
     'Dalız': 'Salyangoz ile yarım daire kanalları arasındaki bölümdür. İçindeki tulumcuk ve kesecik başın duruşunu ve doğrusal hareketleri (öne-arkaya, yukarı-aşağı) algılar.',
     'Yatay kanal': 'Başı sağa-sola çevirdiğimizde ("hayır" hareketi) bu kanaldaki endolenf akar ve kupulayı büker.',
@@ -420,7 +428,7 @@ var MOD_BILGI = {
         y: ['Dış kulak yolu', 'Kulak zarı', 'Kemikçikler', 'Oval pencere', 'Salyangoz', 'Tüy hücreleri', 'İşitme siniri'] },
     basinc: { b: 'Östaki borusu',
         m: 'Östaki borusu orta kulağı yutağa bağlar. Kulak zarının iki yanındaki basınç eşit olduğunda zar en iyi titreşir. Basınç farkı oluşunca yutkunma ya da esnemeyle açılan Östaki borusu basıncı dengeler.',
-        y: ['Östaki borusu', 'Orta kulak boşluğu', 'Kulak zarı', 'Yutak'] },
+        y: ['Östaki borusu', 'Orta kulak boşluğu', 'Kulak zarı', 'Geniz (nazofarenks)'] },
     denge: { b: 'Yarım daire kanalları',
         m: 'Üç kanal birbirine dik üç düzlemdedir: yatay kanal sağa-sola dönüşü, ön kanal öne-arkaya eğilmeyi, arka kanal yana eğilmeyi algılar. Baş hareket edince kanaldaki endolenf akar, kupulayı büker ve tüy hücreleri uyarılır; uyarı denge siniriyle beyne gider. Animasyondaki beyaz noktalar endolenfin hareketini gösterir.',
         y: ['Yatay kanal', 'Ön kanal', 'Arka kanal', 'Endolenf', 'Kupula ve tüy hücreleri', 'Dalız', 'Denge siniri'] }
@@ -466,6 +474,7 @@ document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventLi
 document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
 
 function modAc(m) {
+    uyarilar = []; oncekiDal = [];
     mod = m; modT = 0;
     $('#sahne-kap').classList.toggle('durgun', m === 'yapi');
     if (m === 'yol') { yol.t = 0; yol.bitti = false; }
@@ -549,12 +558,12 @@ function basincYaz() {
         bilgiYaz(MOD_BILGI.basinc.b, MOD_BILGI.basinc.m, MOD_BILGI.basinc.y);
     } else if (durum === 'disa') {
         d.textContent = 'Dış basınç azaldı: orta kulaktaki hava kulak zarını dışa doğru geriyor. Yutkun!';
-        bilgiYaz('Yükseğe çıkarken', 'Yükseldikçe dış hava basıncı azalır; orta kulaktaki hava basıncı ise eski değerinde kalır. Kulak zarı dışa doğru gerilir, titreşimi azalır ve kulak tıkanmış gibi gelir. Yutkunup esneyince Östaki borusu açılır, orta kulaktaki fazla hava yutağa çıkar ve basınç eşitlenir.',
-            ['Östaki borusu', 'Kulak zarı', 'Orta kulak boşluğu', 'Yutak']);
+        bilgiYaz('Yükseğe çıkarken', 'Yükseldikçe dış hava basıncı azalır; orta kulaktaki hava basıncı ise eski değerinde kalır. Kulak zarı dışa doğru gerilir, titreşimi azalır ve kulak tıkanmış gibi gelir. Yutkunup esneyince Östaki borusu açılır, orta kulaktaki fazla hava genize çıkar ve basınç eşitlenir.',
+            ['Östaki borusu', 'Kulak zarı', 'Orta kulak boşluğu', 'Geniz (nazofarenks)']);
     } else {
         d.textContent = 'Dış basınç arttı: dış hava kulak zarını içe doğru itiyor. Yutkun!';
-        bilgiYaz('Aşağı inerken', 'Alçaldıkça dış hava basıncı artar ve orta kulaktaki basınçtan büyük olur. Kulak zarı içe doğru itilir, titreşimi azalır. Yutkunup esneyince Östaki borusu açılır, yutaktan orta kulağa hava girer ve basınç eşitlenir.',
-            ['Östaki borusu', 'Kulak zarı', 'Orta kulak boşluğu', 'Yutak']);
+        bilgiYaz('Aşağı inerken', 'Alçaldıkça dış hava basıncı artar ve orta kulaktaki basınçtan büyük olur. Kulak zarı içe doğru itilir, titreşimi azalır. Yutkunup esneyince Östaki borusu açılır, genizden orta kulağa hava girer ve basınç eşitlenir.',
+            ['Östaki borusu', 'Kulak zarı', 'Orta kulak boşluğu', 'Geniz (nazofarenks)']);
     }
 }
 
@@ -610,7 +619,7 @@ function yolHazirla(pts) {
     return { pts: pts, L: L, top: L[L.length-1] };
 }
 // Yükseklerde basınç: Östaki borusundan orta kulağa, oradan kulak zarının iç yüzüne
-var YOZ = yolHazirla([yp(84.2,84), yp(80.2,79.1), yp(75.4,72.9), yp(70.7,66.8), yp(66.3,60.5), yp(62.5,57), yp(58.8,54.6), yp(56.4,53.4)]);
+var YOZ = yolHazirla([[1660,1012], yp(88,88.5), yp(84.2,84), yp(80.2,79.1), yp(75.4,72.9), yp(70.7,66.8), yp(66.3,60.5), yp(62.5,57), yp(58.8,54.6), yp(56.4,53.4)]);
 var YK = yolHazirla(KANAL_YOLU), YZ = yolHazirla(ZINCIR_YOLU), YS = yolHazirla(SINIR_YOLU),
     YO = yolHazirla(OSTAKI_YOLU), YSa = yolHazirla(SARMAL);
 function yolNokta(y, s) {
@@ -736,6 +745,20 @@ function zincirNabiz(s, alfa) {
 }
 // Tüy hücreleri yalnızca salyangozun içinde (yolun ilk ~%12'si dalız)
 var TUY_S = []; for (var ti = 0; ti < 28; ti++) TUY_S.push(0.13 + ti * 0.031);
+// Sıvı dalgası bir tüy hücresini geçerken o hücreden işitme sinirine uyarı çıkar (her 3 hücrede bir, aşırı kalabalık olmasın)
+var oncekiDal = [];
+function tuyUyarisi(dalgalar) {
+    dalgalar.forEach(function (d, i) {
+        var once = oncekiDal[i];
+        if (once == null || d < once) return;
+        TUY_S.forEach(function (s, j) {
+            if (j % 3 || !(once < s && d >= s)) return;
+            var p = yolNokta(YSa, s);
+            uyariBaslat([[p.x, p.y], P.salyangoz].concat(SINIR_YOLU.slice(1)));
+        });
+    });
+    oncekiDal = dalgalar.slice();
+}
 function tuyHucreleri(dalgalar) {
     TUY_S.forEach(function (s) {
         var p = yolNokta(YSa, s), q = yolNokta(YSa, s + 0.004);
@@ -751,6 +774,19 @@ function tuyHucreleri(dalgalar) {
 function sivDalgasi(s, alfa) {
     yolCiz(YSa, Math.max(0, s - 0.12), s, 'rgba(34,211,238,' + (0.75 * alfa) + ')', 7, '#22d3ee');
     var p = yolNokta(YSa, s); parlakNokta(p.x, p.y, 8, '#22d3ee', alfa);
+}
+// Sinirde ilerleyen elektriksel uyarılar: her biri kendi yolunda (Y) s=0'dan 1'e gider
+var uyarilar = [];
+function uyariBaslat(pts) { uyarilar.push({ Y: yolHazirla(pts), s: 0 }); }
+function uyarilariCiz(d) {
+    uyarilar = uyarilar.filter(function (u) {
+        u.s += d * 520 / u.Y.top;                       // ~520 görsel pikseli/sn
+        if (u.s >= 1) return false;
+        var al = u.s > 0.85 ? (1 - u.s) / 0.15 : 1;
+        yolCiz(u.Y, Math.max(0, u.s - 90 / u.Y.top), u.s, 'rgba(253,224,71,' + (0.9 * al) + ')', 5, '#fde047');
+        var p = yolNokta(u.Y, u.s); parlakNokta(p.x, p.y, 8, '#fde047', al);
+        return true;
+    });
 }
 function sinirSinyali(s, alfa) {
     yolCiz(YS, Math.max(0, s - 0.2), s, 'rgba(253,224,71,' + (0.9 * alfa) + ')', 5, '#fde047');
@@ -833,7 +869,8 @@ function dongu(simdi) {
         var dal = [];
         for (var k = 0; k < 3; k++) { var s2 = ((t / 3) + k / 3) % 1; dal.push(s2); sivDalgasi(s2, s2 < 0.92 ? 1 : (1 - s2) / 0.08); }
         tuyHucreleri(dal);
-        for (var m = 0; m < 2; m++) { var s3 = ((t / 1.6) + m / 2) % 1; sinirSinyali(s3, 1 - s3 * 0.5); }
+        tuyUyarisi(dal);
+        uyarilariCiz(d);
         doku.kemik = 1.2 * titres;
     } else if (mod === 'yol') {
         yolculukCiz(d);
@@ -841,7 +878,8 @@ function dongu(simdi) {
         ostakiGuncelle(d);
         ostakiCiz(t, d);
     } else if (mod === 'denge') {
-        kanalCiz(t);
+        kanalCiz(t, d);
+        uyarilariCiz(d);
     }
 
     ovalCiz();
@@ -874,6 +912,10 @@ function ostakiCiz(t, d) {
     var b = ost.bombe;
     doku.zar = 22 * b;
     yolCiz(YO, 0, 1, ost.acik > 0 ? 'rgba(244,114,182,0.6)' : 'rgba(148,163,184,0.35)', ost.acik > 0 ? 14 : 8, ost.acik > 0 ? '#f472b6' : null);
+    // Borunun genize açılan ağzı
+    ctx.save(); ctx.globalAlpha = 0.9; ctx.strokeStyle = ost.acik > 0 ? '#f472b6' : 'rgba(255,255,255,0.8)';
+    ctx.lineWidth = 3 * sc; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 4 * sc;
+    ctx.beginPath(); ctx.ellipse(GENIZ_AGZI[0] * sc, GENIZ_AGZI[1] * sc, 13 * sc, 20 * sc, -0.6, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     // Basınç yayları: deniz seviyesinde kepçeden zara, yükseklerde Östaki'den zara.
     // Basınç farkı büyüdükçe belirginleşir; dengede sönük kalır.
     // Zarın iki yanından da basınç yayları gelir: dışarıdan (kepçe → zar) ve orta kulaktan
@@ -897,7 +939,7 @@ function ostakiCiz(t, d) {
             if (s0 < 0.12 || s0 > 0.9) continue;
             var p = yolNokta(YO, s0); kosebent(p.x, p.y, p.aci + (yon > 0 ? 0 : Math.PI), '#ffffff');
         }
-        hap(akis > 0 ? 'Orta kulaktaki fazla hava yutağa çıkıyor' : 'Yutaktan orta kulağa hava giriyor', yp(80, 62), '#be185d');
+        hap(akis > 0 ? 'Orta kulaktaki fazla hava genize çıkıyor' : 'Genizden orta kulağa hava giriyor', yp(80, 62), '#be185d');
     }
     // Rakım değişirken kısa açıklama
     if (ost.esitlendi > 0) { ost.esitlendi -= d; hap('Dağda kalırken orta kulak basıncı dağdaki basınca eşitlendi', yp(80, 62), '#be185d'); }
@@ -921,7 +963,7 @@ function ostakiCiz(t, d) {
 }
 
 // Baş döndükçe kanaldaki endolenf geride kalarak kanal boyunca akar, ampulladaki kupulayı büker.
-function kanalCiz(t) {
+function kanalCiz(t, d) {
     for (var k in KANALLAR) {
         var c = KANALLAR[k], on = !kanalSecili || kanalSecili === k;
         var hiz = Math.cos(t * 1.6 + c.faz);              // akış yönü ve şiddeti (−1…1)
@@ -950,6 +992,9 @@ function kanalCiz(t) {
         // Ampulla ve kupula: kanalın başındaki şişkinlik, içinde akışla bükülen jelatinimsi kapak
         var a = yolNokta(c.Y, 0.015), nx = -Math.sin(a.aci), ny = Math.cos(a.aci);
         var egik = 12 * hiz;
+        // Kupula bükülüp tüy hücreleri uyarıldıkça denge sinirinde uyarı oluşur; bükülme arttıkça sıklaşır
+        c.birik = (c.birik || 0) + d * Math.max(0, Math.abs(hiz) - 0.35) * 5;
+        if (c.birik >= 1) { c.birik = 0; uyariBaslat([[a.x, a.y]].concat(DENGE_SINIR)); }
         ctx.save(); ctx.lineCap = 'round';
         ctx.globalAlpha = 0.9; ctx.fillStyle = c.renk; ctx.shadowColor = c.renk; ctx.shadowBlur = 12 * sc;
         ctx.beginPath(); ctx.ellipse(a.x * sc, a.y * sc, 15 * sc, 11 * sc, a.aci, 0, Math.PI * 2); ctx.fill();
