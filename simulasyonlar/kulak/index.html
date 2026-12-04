@@ -1,1240 +1,1192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulak ve İşitme</title>
 <link rel="stylesheet" href="../../ortak/stil.css">
 <script src="../../ortak/ortak.js" defer></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cochlea Animasyon Önizleme</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0f172a; font-family: system-ui, sans-serif; color: white; }
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 16px}
 
-.toolbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(15,23,42,0.95); backdrop-filter: blur(10px);
-    padding: 12px 24px; display: flex; align-items: center; gap: 16px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-.toolbar h3 { font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #a78bfa; }
-.toolbar .step-btns { display: flex; gap: 8px; margin-left: auto; }
-.toolbar button {
-    padding: 8px 20px; border: 2px solid rgba(255,255,255,0.2); background: transparent;
-    color: white; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;
-    transition: all 0.2s;
-}
-.toolbar button:hover { border-color: #a78bfa; background: rgba(167,139,250,0.15); }
-.toolbar button.active { border-color: #a78bfa; background: #a78bfa; color: #ffffff; }
+.adimlar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
 
-.canvas-area {
-    margin-top: 60px; display: flex; align-items: center; justify-content: center;
-    min-height: calc(100vh - 60px); padding: 8px 20px 0 20px;
-}
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.dipnot{font-size:13.5px;color:var(--metin-3);margin:8px 0 0}
 
-.image-wrapper {
-    position: relative; display: inline-block; max-width: 95vw;
-    border-radius: 16px; overflow: hidden;
-    box-shadow: 0 0 80px rgba(167,139,250,0.15);
-}
-.image-wrapper img { display: block; width: 100%; max-width: 900px; height: auto; }
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-/* ===== Cochlea Sıvı Animasyonu ===== */
-.cochlea-container { display: none; }
-.cochlea-container.show { display: block; }
+/* kontroller */
+.ayarlar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.ayar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ayar .et{font-size:14px;color:var(--metin-3);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--cizgi-2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;font-weight:600;color:var(--metin-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--cizgi-2)}
+.seg button[aria-pressed=true]{background:var(--s11-acik);color:var(--s11-yazi)}
+.serit{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme:disabled{opacity:.4;cursor:default}
+.dugme.ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.onay{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.onay input{width:22px;height:22px;accent-color:var(--s11)}
 
-.fluid-particle {
-    position: absolute;
-    width: 8px; height: 8px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(220,220,255,0.6));
-    box-shadow: 0 0 12px 3px rgba(255,255,255,0.5), 0 0 24px 6px rgba(200,200,255,0.2);
-    opacity: 0;
-    animation: fluid-spiral-flow 5s infinite ease-in-out;
-}
-.fluid-particle:nth-child(1) { animation-delay: 0s; }
-.fluid-particle:nth-child(2) { animation-delay: 0.3s; }
-.fluid-particle:nth-child(3) { animation-delay: 0.6s; }
-.fluid-particle:nth-child(4) { animation-delay: 0.9s; }
-.fluid-particle:nth-child(5) { animation-delay: 1.2s; }
-.fluid-particle:nth-child(6) { animation-delay: 1.5s; }
-.fluid-particle:nth-child(7) { animation-delay: 1.8s; }
-.fluid-particle:nth-child(8) { animation-delay: 2.1s; }
+/* görsel sahnesi */
+/* Genişlik ekran yüksekliğine göre de sınırlanır: tahtada görsel + altındaki düğmeler birlikte sığar */
+.sahne{position:relative;border-radius:12px;overflow:hidden;background:#fff;max-width:min(1100px,calc((100vh - 150px) * 1800 / 1160));margin:0 auto}
+.sahne img{display:block;width:100%;height:auto}
+.sahne canvas{position:absolute;inset:0;width:100%;height:100%}
+#doku-canvas{display:none;pointer-events:none}
+#gorsel-notu{position:absolute;left:.6%;top:.6%;font-size:clamp(9px,.9vw,11px);color:var(--metin-3);background:rgba(255,255,255,.85);padding:.15em .5em;border-radius:.4em;pointer-events:none}
+.sahne-ayar{margin-top:10px}
+/* Durağan görüntüde (Kulağın yapısı) oynatma ayarları gizlenir */
+#sahne-kap.durgun .hareket{display:none}
 
-@keyframes fluid-spiral-flow {
-    0%   { offset-distance: 0%;   opacity: 0; transform: scale(0.4); }
-    8%   { opacity: 1; transform: scale(1); }
-    85%  { opacity: 0.9; transform: scale(0.9); }
-    100% { offset-distance: 100%; opacity: 0; transform: scale(0.3); }
-}
+/* bilgi */
+.bilgi h3{margin:0 0 6px;font-size:19px;color:var(--s11-yazi)}
+.an-metin{font-size:16.5px;color:var(--metin-2);margin:0 0 10px}
+.yapilar{display:flex;flex-wrap:wrap;gap:6px}
+.yapi{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.yapi .k{width:18px;height:5px;border-radius:3px;display:inline-block}
+.yapi.sec{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
 
-.hair-cell {
-    position: absolute;
-    width: 3px; height: 14px;
-    background: linear-gradient(to top, rgba(30,120,230,0.9), rgba(80,170,255,0.3));
-    border-radius: 2px 2px 0 0;
-    transform-origin: bottom center;
-    animation: hair-cell-sway 5s infinite ease-out;
-}
-.hair-cell:nth-child(1) { animation-delay: 0.59s; }
-.hair-cell:nth-child(2) { animation-delay: 0.52s; }
-.hair-cell:nth-child(3) { animation-delay: 0.45s; }
-.hair-cell:nth-child(4) { animation-delay: 0.38s; }
-.hair-cell:nth-child(5) { animation-delay: 0.31s; }
-.hair-cell:nth-child(6) { animation-delay: 0.24s; }
-.hair-cell:nth-child(7) { animation-delay: 0.17s; }
-.hair-cell:nth-child(8) { animation-delay: 0.1s; }
+/* faz zinciri ve sayaçlar */
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0 0 10px;padding:10px 12px;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px}
+.zk{font-weight:700;font-size:15px;border-radius:10px;padding:6px 10px;background:#ECEEF0;color:#3D4650;transition:background .2s,color .2s}
+.zo{font-size:13.5px;color:var(--metin-3);font-weight:600;padding:0 2px}
+.sayaclar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:700px){.sayaclar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sayac{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px}
+.sayac b{display:block;font-size:20px;font-family:var(--yazi-baslik);color:var(--metin);line-height:1.2}
+.sayac span{font-size:12.5px;color:var(--metin-3);font-weight:600;line-height:1.25;display:block}
+.durum{margin-top:10px;border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px}
+.durum.denge{background:#E6F4E6;color:#1B5326}
+.durum.disa{background:#FFF6E0;color:#6B4A00}
+.durum.ice{background:#E3F2FB;color:#0E4A6B}
 
-@keyframes hair-cell-sway {
-    0%   { transform: rotate(var(--base-rot, 0deg)); }
-    4%   { transform: rotate(calc(var(--base-rot, 0deg) + 28deg)); }
-    8%   { transform: rotate(calc(var(--base-rot, 0deg) + 22deg)); }
-    14%  { transform: rotate(calc(var(--base-rot, 0deg) - 6deg)); }
-    20%  { transform: rotate(calc(var(--base-rot, 0deg) + 3deg)); }
-    28%  { transform: rotate(var(--base-rot, 0deg)); }
-    100% { transform: rotate(var(--base-rot, 0deg)); }
-}
-
-/* Türkçe Etiket Tooltip */
-.label-spot {
-    position: absolute;
-    cursor: pointer;
-    z-index: 20;
-    pointer-events: auto;
-}
-.label-spot .tr-tooltip {
-    position: absolute;
-    background: rgba(0,0,0,0.85);
-    color: #ffffff;
-    padding: 2px 4px;
-    border-radius: 3px;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    z-index: 30;
-    pointer-events: none;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-.label-spot:hover .tr-tooltip,
-.label-spot.active .tr-tooltip {
-    display: flex;
-}
-
-.label-spot.label-big .tr-tooltip {
-    font-size: 15px;
-}
-
-/* Alt bölge etiketleri (Dış/Orta/İç Kulak) */
-.label-spot.region-label .tr-tooltip {
-    font-size: 15px;
-    font-weight: 800;
-    padding: 4px 8px;
-    letter-spacing: 0.5px;
-}
-.label-spot.region-label:hover .tr-tooltip,
-.label-spot.region-label.active .tr-tooltip {
-    display: flex;
-}
-
-/* Oval Pencere esneme hareketi */
-#oval-window-container { visibility: hidden; }
-#oval-window-container.show { visibility: visible; }
-.oval-window {
-    position: absolute;
-    width: 5%;
-    height: 8%;
-    border-radius: 50%;
-    pointer-events: none;
-    animation: oval-window-flex 0.8s infinite ease-in-out;
-}
-@keyframes oval-window-flex {
-    0%   { transform: translate(0, 0) scale(1); opacity: 0.6; }
-    25%  { transform: translate(6px, -6px) scale(1.3); opacity: 1; }
-    50%  { transform: translate(0, 0) scale(1); opacity: 0.6; }
-    75%  { transform: translate(-6px, 6px) scale(0.75); opacity: 0.9; }
-    100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
-}
-
-.cochlea-glow {
-    position: absolute;
-    border: 2px solid rgba(139,92,246,0.3);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: cochlea-pulse 2.5s infinite ease-in-out;
-}
-@keyframes cochlea-pulse {
-    0%   { transform: scale(0.85); opacity: 0.6; }
-    50%  { transform: scale(1.1);  opacity: 0.2; }
-    100% { transform: scale(0.85); opacity: 0.6; }
-}
-
-/* Hotspot overlay */
-.hotspot-overlay {
-    position: absolute;
-    border: 3px solid #ef4444;
-    border-radius: 12px;
-    background: rgba(239,68,68,0.08);
-    box-shadow: 0 0 0 6px rgba(239,68,68,0.12);
-    display: none;
-    pointer-events: none;
-}
-.hotspot-overlay.show { display: block; }
-
-#info-panel {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(10,18,35,0.97); backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(167,139,250,0.25);
-    display: flex; align-items: stretch;
-    min-height: 80px; z-index: 100;
-}
-#info-panel .col-structures {
-    width: 220px; min-width: 180px;
-    border-right: 1px solid rgba(167,139,250,0.2);
-    padding: 12px 16px;
-    display: flex; flex-direction: column; gap: 4px;
-}
-#info-panel .col-structures .panel-title {
-    font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
-    color: #a78bfa; font-weight: 700; margin-bottom: 4px;
-}
-#info-panel .col-structures .struct-item {
-    font-size: 14px; color: #94a3b8; padding: 2px 0;
-    border-left: 2px solid rgba(167,139,250,0.4); padding-left: 8px;
-    line-height: 1.5;
-}
-#info-panel .col-structures .struct-item.highlight {
-    color: #e2e8f0; border-left-color: #a78bfa;
-}
-#info-panel .col-desc {
-    flex: 1; padding: 14px 24px;
-    display: flex; flex-direction: column; justify-content: center; gap: 4px;
-}
-#info-panel .col-desc .step-title {
-    font-size: 15px; font-weight: 700; color: #a78bfa; margin-bottom: 4px;
-}
-#info-panel .col-desc .step-text {
-    font-size: 14px; color: #cbd5e1; line-height: 1.7;
-}
-#info-panel .col-structures .struct-item.clickable {
-    cursor: pointer;
-}
-#info-panel .col-structures .struct-item.clickable:hover {
-    color: #e2e8f0; border-left-color: #a78bfa; background: rgba(167,139,250,0.08);
-}
-#info-panel .col-desc .step-title:hover {
-    color: #c4b5fd;
-}
-#sound-wave-container { display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
-#sound-wave-container.show { display:block; }
-.arc-wave {
-    position:absolute;
-    border-right:5px solid #ef4444;
-    border-top:3px solid transparent;
-    border-bottom:3px solid transparent;
-    border-left:3px solid transparent;
-    border-radius:50%; opacity:0;
-    animation:arc-move 1.8s infinite ease-in-out;
-}
-@keyframes arc-move {
-    0%   { opacity:0; transform:translateX(0px) translateY(0px); }
-    15%  { opacity:1; }
-    85%  { opacity:0.9; }
-    100% { opacity:0; transform:translateX(var(--travel-x,200px)) translateY(var(--travel-y,0px)); }
-}
-
-/* ===== ORTA KULAK: Ripple ===== */
-#drum-ripple-container { display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
-#drum-ripple-container.show { display:block; }
-.drum-ripple {
-    position:absolute;
-    width:20px; height:20px; border-radius:50%;
-    border:3px solid #ef4444;
-    top:47%; left:58%;
-    transform:translate(-50%,-50%) scale(0.3);
-    opacity:0;
-    animation:ripple-expand 1.6s infinite ease-out;
-}
-.drum-ripple:nth-child(2) { animation-delay:0.5s; }
-.drum-ripple:nth-child(3) { animation-delay:1.0s; }
-@keyframes ripple-expand {
-    0%   { transform:translate(-50%,-50%) scale(0.3); opacity:1; }
-    100% { transform:translate(-50%,-50%) scale(3.5); opacity:0; }
-}
-
-/* ===== DIŞ BASINÇ DALGALARI ===== */
-#pressure-wave { display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
-#pressure-wave.show { display:block; }
-#pressure-wave canvas { position:absolute; top:0; left:0; width:100%; height:100%; }
-
-/* ===== KULAK ZARI ESNEMESI ===== */
-#eardrum-flex { display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
-#eardrum-flex.show { display:block; }
-#eardrum-flex canvas { position:absolute; top:0; left:0; width:100%; height:100%; }
-
-/* ===== ÖSTAKİ BORUSU: Basınç Kabarcıkları ===== */
-#ostaki-container { display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
-#ostaki-container.show { display:block; }
-#ostaki-container canvas { position:absolute; top:0; left:0; width:100%; height:100%; }
-#ostaki-menu { display:none; }
-#ostaki-menu.show { display:flex !important; }
-
-/* ===== SİNİR İLETİMİ: Şimşek Efekti ===== */
-#nerve-signal { display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
-#nerve-signal.show { display:block; }
-#nerve-signal canvas { position:absolute; top:0; left:0; width:100%; height:100%; }
-
-
-#ossicle-flow { display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
-#ossicle-flow.show { display:block; }
-#ossicle-flow canvas { position:absolute; top:0; left:0; width:100%; height:100%; }
-
-body { padding-bottom: 90px; }
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
 </style>
-</head><style id="ortak-bar-uyumu">
-/* "← Tüm simülasyonlar" barı için yerleşim uyumu (ortak.js ekler).
-   --kulak-ust: bar + sabit menünün alt kenarı (menü dar ekranda iki satıra çıkabildiği için ölçülür). */
-html.ortak-bar .ortak-ust-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 101; }
-html.ortak-bar .toolbar { top: var(--ortak-bar-h); }
-/* --kulak-alt: alttaki bilgi panelinin sabit yüksekliği. Resim bu alanın üstüne sığdırılır; uzun yazı panel içinde kayar. */
-html.ortak-bar { --kulak-alt: clamp(110px, 21vh, 190px); }
-/* Geniş ekranda yapı listesi iki sütun: panel sığ kalır, resim büyük kalır. */
-@media (min-width: 900px) {
-  html.ortak-bar #info-panel .col-structures { width: 330px; }
-  html.ortak-bar #struct-list { columns: 2; column-gap: 14px; }
-  html.ortak-bar #struct-list .struct-item { break-inside: avoid; }
-}
-html.ortak-bar body { padding-bottom: var(--kulak-alt); }
-html.ortak-bar .canvas-area { margin-top: var(--kulak-ust, calc(60px + var(--ortak-bar-h))); min-height: calc(100vh - var(--kulak-ust, 113px) - var(--kulak-alt)); }
-/* Genişlik kesin verilir: kutu (.image-wrapper) resme tam oturur, animasyon katmanları kaymaz. 1024/645 = SVG oranı. */
-html.ortak-bar .image-wrapper img { width: min(900px, 95vw - 40px, (100vh - var(--kulak-ust, 113px) - var(--kulak-alt) - 20px) * 1024 / 645); max-width: none; height: auto; }
-html.ortak-bar #info-panel { height: var(--kulak-alt); min-height: 0; }
-html.ortak-bar #info-panel .col-structures,
-html.ortak-bar #info-panel .col-desc { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(167,139,250,0.5) transparent; }
-html.ortak-bar #info-panel .col-desc { justify-content: safe center; }
-/* Telefon (dikey) ve alçak ekran (yatay telefon): panel sabit değil, resmin altında akar; sayfa kaydırılarak okunur. */
-@media (max-width: 640px), (max-height: 500px) {
-  html.ortak-bar { --kulak-alt: 0px; }
-  html.ortak-bar .canvas-area { min-height: 0; padding-bottom: 12px; }
-  html.ortak-bar #info-panel { position: static; height: auto; }
-  html.ortak-bar #info-panel .col-structures { width: 130px; min-width: 0; padding: 12px 10px; }
-  html.ortak-bar #info-panel .col-desc { padding: 12px 14px; }
-}
-/* Adım 5 açıklaması (X/Y/Z): resmin sağ üst köşesindeki boş alana, resimle birlikte ölçeklenen koyu kutu içinde. */
-html.ortak-bar #canal-overlay { container-type: inline-size; }
-html.ortak-bar #canal-legend { top: 1% !important; right: 0.8% !important; gap: 0.25em !important; font-size: clamp(8px, 1.2cqw, 12px);
-  background: rgba(15,23,42,0.82); border-radius: 0.5em; padding: 0.35em 0.6em; }
-html.ortak-bar #canal-legend > div { gap: 0.4em !important; }
-html.ortak-bar #canal-legend svg { width: 2.2em; height: 1em; }
-html.ortak-bar #canal-legend span { font-size: 1em !important; white-space: nowrap; }
-/* Telefonda resim küçük: kutu etiketleri örtmesin; X/Y/Z renkleri alttaki panelde zaten yazılı. */
-@media (max-width: 640px) { html.ortak-bar #canal-legend { display: none !important; } }
-/* Dar ekranda adım düğmeleri alt satırlara iner (yoksa ekran dışında kalıp tıklanamıyor). */
-@media (max-width: 900px) {
-  html.ortak-bar .toolbar { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
-  html.ortak-bar .toolbar h3 { width: 100%; font-size: 12px; }
-  html.ortak-bar .toolbar .step-btns { flex-wrap: wrap; margin-left: 0; gap: 6px; }
-  html.ortak-bar .toolbar button { padding: 8px 10px; min-height: 44px; }
-}
-</style>
-<script>
-(function () {
-  function olc() {
-    var tb = document.querySelector('.toolbar');
-    if (tb && document.documentElement.classList.contains('ortak-bar'))
-      document.documentElement.style.setProperty('--kulak-ust', Math.ceil(tb.getBoundingClientRect().bottom) + 'px');
-  }
-  window.addEventListener('load', olc);
-  window.addEventListener('resize', olc);
-  document.addEventListener('DOMContentLoaded', function () { setTimeout(olc, 0); });
-})();
-</script>
-
+</head>
 <body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Duyu organları</span>
+    <h1>Kulak ve İşitme</h1>
+    <p class="giris">Kulak hem işitme hem de denge organıdır. Ses dalgası dış kulakta toplanır, orta kulakta kemikçiklerle güçlendirilir, iç kulakta sinirsel uyarıya dönüşür. Sesin yolunu, basınç dengesini ve yarım daire kanallarının denge görevini kulağın kesiti üzerinde izle.</p>
+  </header>
 
-<div class="toolbar">
-    <h3>Cochlea Animasyon Önizleme</h3>
-    <div class="step-btns">
-        <button id="btn-anatomi" onclick="showStep(-2)">🫀 Kulak Anatomisi</button>
-        <button id="btn-outer"  onclick="showStep(0)">1 - Dış Kulak</button>
-        <button id="btn-middle" onclick="showStep(1)">2 - Orta Kulak</button>
-        <button onclick="showStep(2)" id="btn-cochlea">3 - İç Kulak</button>
-        <div style="position:relative; display:inline-block;">
-            <button onclick="showStep(3)" id="btn-ostaki">4 - Östaki ▾</button>
-            <div id="ostaki-menu" style="position:absolute; top:110%; left:50%; transform:translateX(-50%); z-index:300; flex-direction:column; gap:6px; align-items:stretch; background:rgba(10,18,35,0.98); border:1px solid rgba(167,139,250,0.3); border-radius:10px; padding:10px; min-width:220px; display:none;">
-                <button id="btn-yuksel" onclick="selectOstakiDir(-1)" style="background:rgba(15,23,42,0.95); border:2px solid #f59e0b; color:#f59e0b; padding:8px 14px; border-radius:8px; font-weight:700; font-size:11px; cursor:pointer; white-space:nowrap;">✈️ Yükseklere Çıkarken</button>
-                <button id="btn-in"     onclick="selectOstakiDir(1)"  style="background:rgba(15,23,42,0.95); border:2px solid #38bdf8; color:#38bdf8; padding:8px 14px; border-radius:8px; font-weight:700; font-size:11px; cursor:pointer; white-space:nowrap;">🌊 Deniz Seviyesine İnerken</button>
-            </div>
-        </div>
-        <button onclick="showStep(4)" id="btn-denge">5 - Yarım Daire Kanalları</button>
-        <button onclick="showStep(-1)">Temizle</button>
-        <button id="btn-auto" onclick="toggleAutoPlay()" style="border-color:#22c55e; color:#22c55e;">▶ Otomatik</button>
-        <select onchange="setFontSize(this.value)" title="Metin Boyutu" style="background:rgba(15,23,42,0.9); border:2px solid rgba(255,255,255,0.2); color:white; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;">
-            <option value="13">S</option>
-            <option value="15" selected>M</option>
-            <option value="18">L</option>
-            <option value="22">XL</option>
-        </select>
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="yapi"><span class="no">2</span>Kulağın yapısı</button>
+    <button data-adim="yolculuk"><span class="no">3</span>Sesin yolculuğu</button>
+    <button data-adim="basinc"><span class="no">4</span>Basınç ve Östaki</button>
+    <button data-adim="denge"><span class="no">5</span>Denge</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; simülasyonu izledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="yapi">Tahminsiz devam et</button>
+      </div>
     </div>
+  </section>
+
+  <!-- 2. KULAĞIN YAPISI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart">
+      <h2>Kulağın yapısı</h2>
+      <p class="ince" style="margin:0">Kulak; dış kulak, orta kulak ve iç kulak olmak üzere üç bölümden oluşur. Görseldeki bir etikete ya da aşağıdaki yapılardan birine dokunarak açıklamasını oku.</p>
+    </div>
+    <div class="sahne-yer"></div>
+    <div class="kart"><button class="btn btn-ana" data-git="yolculuk">Sesin yolculuğunu izlemeye geç →</button></div>
+  </section>
+
+  <!-- 3. SESİN YOLCULUĞU -->
+  <section class="bolum" id="b-yolculuk">
+    <div class="kart">
+      <h2>Sesin yolculuğu</h2>
+      <p class="ince" style="margin:0 0 10px">Bir bölüm seç. "Baştan sona" ses dalgasını kulak kepçesinden işitme sinirine kadar tek akışta gösterir; yavaş izlemek için hızı 0.25x yap.</p>
+      <div class="serit" id="yol-serit">
+        <button data-mod="dis" class="on">Dış kulak</button>
+        <button data-mod="orta">Orta kulak</button>
+        <button data-mod="ic">İç kulak</button>
+        <button data-mod="yol">Baştan sona</button>
+      </div>
+      <div id="yol-faz" hidden>
+        <div class="zincir">
+          <span class="zk" data-faz="0">1. Ses dalgası</span><span class="zo">→</span>
+          <span class="zk" data-faz="1">2. Kulak zarı</span><span class="zo">→</span>
+          <span class="zk" data-faz="2">3. Kemikçikler</span><span class="zo">→</span>
+          <span class="zk" data-faz="3">4. Salyangoz</span><span class="zo">→</span>
+          <span class="zk" data-faz="4">5. İşitme siniri</span>
+        </div>
+        <div class="satir">
+          <button class="dugme" id="btn-tek">⚡ Tek dalga gönder</button>
+          <button class="dugme on" id="btn-surekli">🔁 Sürekli</button>
+        </div>
+      </div>
+    </div>
+    <div class="sahne-yer"></div>
+    <div class="kart"><button class="btn btn-ana" data-git="basinc">Basınç ve Östaki borusuna geç →</button></div>
+  </section>
+
+  <!-- 4. BASINÇ VE ÖSTAKİ -->
+  <section class="bolum" id="b-basinc">
+    <div class="kart">
+      <h2>Basınç ve Östaki borusu</h2>
+      <p class="ince" style="margin:0 0 10px">Uçakla yükselirken ya da dağdan inerken kulağın neden tıkandığını dene. Önce rakımı değiştir, sonra yutkun.</p>
+      <div class="satir">
+        <button class="dugme" id="btn-yuksel">✈️ Yükseğe çık (3000 m)</button>
+        <button class="dugme" id="btn-in">🌊 Deniz seviyesine in (0 m)</button>
+        <button class="dugme ana" id="btn-yutkun">😮 Yutkun / esne (Östaki açılır)</button>
+      </div>
+      <div class="sayaclar">
+        <div class="sayac"><b id="s-rakim">0 m</b><span>Rakım</span></div>
+        <div class="sayac"><b id="s-dis">101,3 kPa</b><span>Dış hava basıncı</span></div>
+        <div class="sayac"><b id="s-orta">101,3 kPa</b><span>Orta kulak basıncı</span></div>
+        <div class="sayac"><b id="s-ostaki">kapalı</b><span>Östaki borusu</span></div>
+      </div>
+      <div class="durum denge" id="s-durum">Basınç dengede: kulak zarı en iyi titreşir.</div>
+      <p class="dipnot"><b style="color:#2563eb">Mavi yaylar</b> kulak zarına baskı yapan hava basıncını gösterir: dış kulak yolundan gelen yaylar dış hava basıncını, Östaki borusu tarafından gelenler orta kulaktaki basıncı temsil eder. Dengede iki taraf eşit güçte iter; hangi taraf baskınsa onun yayları belirginleşir. Dağda hava seyrek olduğu için iki taraf da daha sönüktür. Kırmızı yaylar ise sesi gösterir (bkz. Sesin yolculuğu).</p>
+    </div>
+    <div class="sahne-yer"></div>
+    <div class="kart"><button class="btn btn-ana" data-git="denge">Denge organına geç →</button></div>
+  </section>
+
+  <!-- 5. DENGE -->
+  <section class="bolum" id="b-denge">
+    <div class="kart">
+      <h2>Yarım daire kanalları ve denge</h2>
+      <p class="ince" style="margin:0 0 10px">İç kulak yalnızca işitmeyi değil, dengeyi de sağlar. Bir kanal seçerek hangi baş hareketini algıladığını gör.</p>
+      <div class="seg" id="kanal-seg">
+        <button data-v="" aria-pressed="true">Üçü birlikte</button>
+        <button data-v="x" aria-pressed="false"><span style="color:#d64545">●</span> Yatay kanal</button>
+        <button data-v="y" aria-pressed="false"><span style="color:#1f9d6b">●</span> Ön kanal</button>
+        <button data-v="z" aria-pressed="false"><span style="color:#3b7dd8">●</span> Arka kanal</button>
+      </div>
+    </div>
+    <div class="sahne-yer"></div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Kulağın bölümleri</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Bölüm</th><th>Yapılar</th><th>İşitmedeki görevi</th><th>Başka görevi</th></tr></thead>
+          <tbody>
+            <tr><th>Dış kulak</th><td>Kulak kepçesi, dış kulak yolu</td><td>Ses dalgalarını toplar ve kulak zarına iletir.</td><td>Kulak yolundaki kıllar ve kulak kiri yabancı cisimlere karşı korur.</td></tr>
+            <tr><th>Orta kulak</th><td>Kulak zarı, çekiç, örs, üzengi, Östaki borusu</td><td>Kulak zarı titreşir; kemikçikler titreşimi güçlendirerek oval pencereye iletir.</td><td>Östaki borusu orta kulak basıncını dış ortamla dengeler.</td></tr>
+            <tr><th>İç kulak</th><td>Salyangoz, dalız, yarım daire kanalları</td><td>Salyangozdaki sıvı titreşir; Corti organındaki tüy hücreleri uyarılır, uyarı işitme siniriyle beyne gider.</td><td>Dalız ve yarım daire kanalları dengeyi sağlar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>Sesin yolu: <b>kulak kepçesi → dış kulak yolu → kulak zarı → çekiç → örs → üzengi → oval pencere → salyangoz sıvısı → tüy hücreleri → işitme siniri → beyin</b>.</li>
+        <li>Ses dalgası ilk kez <b>kulak zarında</b> mekanik titreşime dönüşür; sinirsel uyarıya ise <b>salyangozdaki tüy hücrelerinde</b> dönüşür. İşitme duyusu beyinde (işitme merkezinde) oluşur.</li>
+        <li>Kulak zarı, iki yanındaki hava basıncı eşitken en iyi titreşir. Basınç farkı olunca zar gerilir, işitme azalır; yutkunma ve esnemeyle açılan <b>Östaki borusu</b> basıncı dengeler.</li>
+        <li>Yarım daire kanalları birbirine dik üç düzlemdedir. Baş döndüğünde kanallardaki <b>endolenf</b> akar, <b>kupula</b> bükülür ve tüy hücreleri uyarılır.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 7. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <!-- Bölümler arasında taşınan görsel sahnesi -->
+  <div id="sahne-kap">
+    <div class="kart" style="padding:10px">
+      <div class="sahne" id="sahne">
+        <img id="ear-img" src="kulak-gercekci.webp?v=2" width="1800" height="1160" alt="İnsan kulağının kesiti: dış, orta ve iç kulak">
+        <canvas id="doku-canvas"></canvas>
+        <canvas id="fx-canvas" role="img" aria-label="Kulak kesiti üzerinde etiketler ve animasyon"></canvas>
+        <div id="gorsel-notu">Görsel yapay zekâ ile üretilmiştir</div>
+      </div>
+      <div class="ayarlar sahne-ayar">
+        <button class="dugme hareket" id="btn-durdur">⏸ Durdur</button>
+        <div class="ayar hareket"><span class="et">Hız</span>
+          <div class="seg" id="hiz-seg"><button data-v="0.25" aria-pressed="false">0.25x</button><button data-v="0.5" aria-pressed="false">0.5x</button><button data-v="1" aria-pressed="true">1x</button><button data-v="1.5" aria-pressed="false">1.5x</button></div></div>
+        <label class="onay"><input type="checkbox" id="onay-etiket" checked> Etiketler</label>
+        <label class="onay hareket" id="onay-doku-kap"><input type="checkbox" id="onay-doku" checked> Doku hareketi (kulak zarı ve kemikçikler resmin içinde oynar)</label>
+      </div>
+    </div>
+    <div class="kart bilgi">
+      <h3 id="bilgi-baslik"></h3>
+      <p class="an-metin" id="bilgi-metin"></p>
+      <div class="yapilar" id="bilgi-yapilar"></div>
+    </div>
+  </div>
 </div>
-
-<div class="canvas-area">
-    <div class="image-wrapper">
-        <img id="ear-img" src="kulak-anatomi.svg" alt="İnsan kulağının yapısı: dış, orta ve iç kulak">
-        
-        <!-- Türkçe Etiket Alanları -->
-
-        <!-- Concha label (yazı) — sol orta -->
-
-        <!-- Hotspot: İç Kulak -->
-        <div id="hotspot-inner" class="hotspot-overlay" style="top: 10%; left: 71%; width: 25%; height: 50%;"></div>
-        
-        <!-- Oval Pencere esneme -->
-            <div id="oval-window-container" style="position:absolute; top:0; left:0; width:100%; height:100%;">
-                <div class="oval-window" style="position:absolute; top: 34%; left: 65.5%; background: radial-gradient(circle, rgba(255,200,150,0.6), rgba(255,180,130,0.3)); box-shadow: 0 0 16px 6px rgba(255,180,130,0.7), 0 0 30px 10px rgba(255,150,100,0.3);"></div>
-            </div>
-
-            <!-- 3. Cochlea Animasyonu -->
-        <div id="cochlea-container" class="cochlea-container">
-            <svg class="absolute" style="position:absolute; top: 28%; left: 74%; width: 8.5%; height: 22.5%; pointer-events: none; overflow: visible;" viewBox="0 0 100 100">
-                <defs>
-                    <radialGradient id="fluidGrad">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="100%" stop-color="#ddd6fe"/>
-                    </radialGradient>
-                </defs>
-                <path d="M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42" 
-                      fill="none" stroke="rgba(139,92,246,0.12)" stroke-width="8" stroke-linecap="round"/>
-                
-                <circle class="fluid-particle" r="3" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-                <circle class="fluid-particle" r="2.5" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-                <circle class="fluid-particle" r="3.5" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-                <circle class="fluid-particle" r="2" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-                <circle class="fluid-particle" r="3" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-                <circle class="fluid-particle" r="2.5" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-                <circle class="fluid-particle" r="3" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-                <circle class="fluid-particle" r="2" fill="url(#fluidGrad)" style="offset-path: path('M 15,50 C 15,75 30,90 50,90 C 70,90 85,75 85,50 C 85,28 70,10 50,10 C 30,10 15,28 15,50 C 18,68 30,78 45,78 C 58,78 68,68 68,55 C 68,46 62,38 56,42');"></circle>
-            </svg>
-
-            <!-- Tüy hücreleri -->
-            <div style="position:absolute; top: 24%; left: 70%; width: 14%; height: 31%;">
-                <div class="hair-cell" style="top: 22%; left: 30%; transform-origin: bottom center; --base-rot: 130deg;"></div>
-                <div class="hair-cell" style="top: 15%; left: 42%; transform-origin: bottom center; --base-rot: 155deg;"></div>
-                <div class="hair-cell" style="top: 12%; left: 55%; transform-origin: bottom center; --base-rot: 180deg;"></div>
-                <div class="hair-cell" style="top: 15%; left: 68%; transform-origin: bottom center; --base-rot: 210deg;"></div>
-                <div class="hair-cell" style="top: 22%; left: 80%; transform-origin: bottom center; --base-rot: 240deg;"></div>
-                <div class="hair-cell" style="top: 31%; left: 85%; transform-origin: bottom center; --base-rot: 265deg;"></div>
-                <div class="hair-cell" style="top: 44%; left: 88%; transform-origin: bottom center; --base-rot: 290deg;"></div>
-                <div class="hair-cell" style="top: 61%; left: 77%; transform-origin: bottom center; --base-rot: 320deg;"></div>
-            </div>
-
-        </div>
-
-        <!-- Adım 1: Dış Kulak Ark Dalgaları -->
-        <div id="sound-wave-container">
-            <div class="arc-wave" style="top:62%; left:8%; width:28px; height:56px; animation-delay:0s;   --travel-x:420px; --travel-y:-117px;"></div>
-            <div class="arc-wave" style="top:62%; left:8%; width:20px; height:42px; animation-delay:0.3s; --travel-x:420px; --travel-y:-117px;"></div>
-            <div class="arc-wave" style="top:62%; left:8%; width:13px; height:28px; animation-delay:0.6s; --travel-x:420px; --travel-y:-117px;"></div>
-        </div>
-
-        <!-- Adım 2: Kulak Zarı Ripple -->
-        <div id="drum-ripple-container">
-            <div class="drum-ripple"></div>
-            <div class="drum-ripple"></div>
-            <div class="drum-ripple"></div>
-        </div>
-
-        <!-- Adım 2: Kemikçik Sinüsoidal Dalga -->
-        <div id="ossicle-flow">
-            <canvas id="ossicle-canvas"></canvas>
-        </div>
-
-        <!-- Adım 4: Östaki + Kulak Zarı Esnemesi -->
-        <div id="ostaki-container">
-            <canvas id="ostaki-canvas"></canvas>
-        </div>
-        <div id="eardrum-flex">
-            <canvas id="eardrum-canvas"></canvas>
-        </div>
-        <div id="pressure-wave">
-            <canvas id="pressure-canvas"></canvas>
-        </div>
-
-        <!-- Adım 3: Sinir İletimi Şimşek -->
-        <div id="nerve-signal">
-            <canvas id="nerve-canvas"></canvas>
-        </div>
-
-        <!-- Adım 5: Yarım Daire Kanalları -->
-        <div id="canal-overlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
-            <canvas id="canal-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%;"></canvas>
-            <div id="canal-legend" style="position:absolute; top:8px; right:8px; display:flex; flex-direction:column; gap:5px;">
-                <div style="display:flex; align-items:center; gap:6px;">
-                    <svg width="28" height="12"><line x1="0" y1="6" x2="20" y2="6" stroke="#f87171" stroke-width="2.5"/><polygon points="20,2 28,6 20,10" fill="#f87171"/></svg>
-                    <span style="color:#f87171; font-size:12px; font-weight:800; text-shadow:0 1px 3px #000;">X — Sağ / Sol</span>
-                </div>
-                <div style="display:flex; align-items:center; gap:6px;">
-                    <svg width="28" height="12"><line x1="0" y1="6" x2="20" y2="6" stroke="#34d399" stroke-width="2.5"/><polygon points="20,2 28,6 20,10" fill="#34d399"/></svg>
-                    <span style="color:#34d399; font-size:12px; font-weight:800; text-shadow:0 1px 3px #000;">Y — Öne / Arkaya</span>
-                </div>
-                <div style="display:flex; align-items:center; gap:6px;">
-                    <svg width="28" height="12"><line x1="0" y1="6" x2="20" y2="6" stroke="#60a5fa" stroke-width="2.5"/><polygon points="20,2 28,6 20,10" fill="#60a5fa"/></svg>
-                    <span style="color:#60a5fa; font-size:12px; font-weight:800; text-shadow:0 1px 3px #000;">Z — Yana Eğilme</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<div id="info-panel">
-    <div class="col-structures">
-        <div class="panel-title">Aktif Yapılar</div>
-        <div id="struct-list">
-            <div class="struct-item">—</div>
-        </div>
-    </div>
-    <div class="col-desc">
-        <div class="step-title" id="step-title" onclick="restoreStepInfo()" style="cursor:default;">İşitme Mekanizması Simülasyonu</div>
-        <div class="step-text" id="step-text">Bir adım seçerek animasyonu görüntüleyin.</div>
-    </div>
-</div>
-
-
-
-
 
 <script>
-var resizerActive = false;
-var resizerClicks = [];
-var resizerLabelName = '';
+/* =====================================================================
+   1. GÖRSEL KOORDİNATLARI
+   Hepsi kulak-gercekci.webp (1800 x 1160) üzerinde piksel cinsinden;
+   çizimde ekran boyutuna ölçeklenir.
+   ===================================================================== */
+var GW = 1800, GH = 1160;
+function yp(x, y) { return [x * GW / 100, y * GH / 100]; }   // yüzde → görsel pikseli
 
-function toggleResizer() {
-    resizerActive = !resizerActive;
-    var btn = document.getElementById('resizer-btn');
-    var box = document.getElementById('resizer-box');
-    if (resizerActive) {
-        resizerClicks = [];
-        btn.style.background = '#f59e0b';
-        btn.style.color = '#0f172a';
-        box.style.display = 'block';
-        box.innerHTML = '1️⃣ Büyütmek istediğin etiketin<br><b>üzerine tıkla</b>';
-        document.querySelector('.image-wrapper').style.cursor = 'crosshair';
-    } else {
-        btn.style.background = 'rgba(15,23,42,0.9)';
-        btn.style.color = '#f59e0b';
-        box.style.display = 'none';
-        document.querySelector('.image-wrapper').style.cursor = 'default';
-        resizerClicks = [];
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelector('.image-wrapper').addEventListener('click', function(e) {
-        if (!resizerActive) return;
-        var rect = this.getBoundingClientRect();
-        var x = (e.clientX - rect.left) / rect.width * 100;
-        var y = (e.clientY - rect.top)  / rect.height * 100;
-        var box = document.getElementById('resizer-box');
-        if (resizerClicks.length === 0) {
-            var labels = document.querySelectorAll('.label-spot');
-            var hit = null;
-            labels.forEach(function(el) {
-                var s = el.style;
-                var l = parseFloat(s.left), t = parseFloat(s.top);
-                var w = parseFloat(s.width), h = parseFloat(s.height);
-                if (x >= l && x <= l+w && y >= t && y <= t+h) hit = el;
-            });
-            if (hit) {
-                resizerLabelName = hit.querySelector('.tr-tooltip').textContent;
-                resizerClicks.push({ el: hit });
-                box.innerHTML = '✅ <b>' + resizerLabelName + '</b> seçildi<br>2️⃣ Sol alt köşeye tıkla';
-            } else {
-                box.innerHTML = '⚠️ Etiket bulunamadı, tekrar dene';
-            }
-        } else if (resizerClicks.length === 1) {
-            resizerClicks.push({ x: x, y: y });
-            box.innerHTML = '3️⃣ Sağ üst köşeye tıkla';
-        } else if (resizerClicks.length === 2) {
-            var bottomLeft = resizerClicks[1];
-            var topRight   = { x: x, y: y };
-            var el = resizerClicks[0].el;
-            var newLeft   = Math.min(bottomLeft.x, topRight.x).toFixed(2);
-            var newTop    = Math.min(bottomLeft.y, topRight.y).toFixed(2);
-            var newWidth  = Math.abs(topRight.x - bottomLeft.x).toFixed(2);
-            var newHeight = Math.abs(bottomLeft.y - topRight.y).toFixed(2);
-            el.style.left = newLeft + '%'; el.style.top = newTop + '%';
-            el.style.width = newWidth + '%'; el.style.height = newHeight + '%';
-            box.innerHTML = '✅ <b>' + resizerLabelName + '</b> güncellendi!<br>'
-                + 'top:' + newTop + '% left:' + newLeft + '%<br>'
-                + 'w:' + newWidth + '% h:' + newHeight + '%<br>'
-                + '<span style="color:#94a3b8;font-size:11px;">Bunu bana söyle → kayıt edelim</span>';
-            resizerClicks = [];
+var P = {
+    zar:       yp(53.4, 52.4),   // kulak zarı ortası (göbek)
+    zarUst:    yp(49.7, 44.4),
+    zarAlt:    yp(57.2, 61.0),
+    cekicSap:  yp(56.2, 50.5),
+    cekicBas:  yp(53.8, 37.0),
+    orsGovde:  yp(56.6, 39.5),
+    orsUc:     yp(59.3, 47.2),
+    uzengi:    yp(61.8, 45.3),
+    oval:      yp(65.3, 44.0),   // oval pencerenin ortası (üzengi tabanının dış kıvrımı)
+    salyangoz: yp(77.7, 47.5),
+    dehliz:    yp(66.3, 38.0)
+};
+// Oval pencere zarı: üzengi tabanını dıştan saran kıvrım (yukarıdan aşağıya)
+var OVAL_ZAR = [yp(63.8,40.8), yp(64.5,42.0), yp(65.1,43.1), yp(65.6,44.3), yp(65.9,45.5), yp(65.7,46.3), yp(65.1,46.8)];
+var KANAL_YOLU = [yp(0.5,46), yp(8,49.5), yp(16,52.5), yp(26,53.5), yp(38,53.5), yp(47,53), yp(52,52.6)];
+var ZINCIR_YOLU = [P.zar, P.cekicSap, P.cekicBas, P.orsGovde, P.orsUc, P.uzengi, P.oval];
+var SINIR_YOLU = [P.salyangoz, yp(80.5,42), yp(84,36), yp(88,31.5), yp(93,28), yp(99.5,23.5)];
+// Östaki borusu: orta kulak boşluğunun alt ucundan, gri kıkırdağın altındaki koyu kırmızı kanal boyunca yutağa
+var OSTAKI_YOLU = [yp(60.5,55), yp(64,57.5), yp(66.3,60.5), yp(70.7,66.8), yp(75.4,72.9), yp(80.2,79.1), yp(84.2,84), yp(88,88.5)];
+// Salyangoz sarmalı: oval pencereden dalıza, oradan salyangozun tabanına girer;
+// dış turdan iç turlara 2,5 tur dönerek tepeye ulaşır. Noktalar görseldeki kıvrımlardan alındı,
+// aralarına yumuşak eğri (Catmull-Rom) geçirilir.
+// Ara noktalardan yumuşak eğri (Catmull-Rom): her iki nokta arasına n ara nokta
+function egri(w, n) {
+    var p = [w[0]].concat(w, [w[w.length - 1]]), out = [];
+    for (var i = 1; i < p.length - 2; i++) {
+        for (var k = 0; k < n; k++) {
+            var t = k / n, t2 = t * t, t3 = t2 * t, q = [];
+            for (var j = 0; j < 2; j++)
+                q.push(0.5 * (2 * p[i][j] + (-p[i-1][j] + p[i+1][j]) * t + (2 * p[i-1][j] - 5 * p[i][j] + 4 * p[i+1][j] - p[i+2][j]) * t2
+                    + (-p[i-1][j] + 3 * p[i][j] - 3 * p[i+1][j] + p[i+2][j]) * t3));
+            out.push(q);
         }
-    });
-});
+    }
+    out.push(w[w.length - 1]);
+    return out;
+}
+var SARMAL = egri([[1175,510],[1230,560],[1285,615],[1350,660],[1430,670],[1500,640],[1540,580],[1535,510],[1495,455],
+             [1430,430],[1365,445],[1320,490],[1305,550],[1330,605],[1390,630],[1450,620],[1490,580],[1495,525],
+             [1465,485],[1415,470],[1370,490],[1350,535],[1365,575],[1405,590],[1440,570],[1450,535],[1430,510],
+             [1405,505],[1395,525],[1403,545]], 10);
+// Yarım daire kanalları: görseldeki kanalların orta çizgisi (görsel pikseli).
+// Her yol ampulladan (kupulanın bulunduğu şişkin uç) başlar.
+var KANALLAR = {
+    x: { ad: 'Yatay kanal', renk: '#f87171', faz: 0,
+         yol: [[1182,365],[1150,356],[1110,351],[1078,356],[1062,372],[1072,391],[1105,400],[1145,398],[1180,390]] },
+    y: { ad: 'Ön kanal',    renk: '#34d399', faz: 2.1,
+         yol: [[1184,362],[1180,322],[1177,282],[1178,240],[1186,205],[1203,185],[1228,175],[1257,180],[1279,200],[1289,234],[1287,266],[1279,294],[1272,325],[1256,360]] },
+    z: { ad: 'Arka kanal',  renk: '#60a5fa', faz: 4.2,
+         yol: [[1093,345],[1096,307],[1107,273],[1127,250],[1153,240],[1180,240],[1207,248],[1233,258],[1257,272],[1273,290],[1272,325],[1256,360]] }
+};
+for (var kk in KANALLAR) KANALLAR[kk].Y = yolHazirla(egri(KANALLAR[kk].yol, 8));
 
-var currentStepTitle = '';
-var currentStepText = '';
-
-var structureDesc = {
-    'Aurikula (Kulak Kepçesi)': 'Sesin toplanmasını sağlayan dış kulağın görünür kısmıdır. Kıkırdak yapısı sayesinde sesi huni gibi yönlendirir, yoğunlaştırır ve güçlendirir.',
-    'Dış Kulak Yolu': 'Kulak kepçesinden kulak zarına uzanan yaklaşık 2.5 cm uzunluğunda kanaldır. Sesi iletir ve yabancı cisimlerden korur.',
-    'Kıkırdak Doku': 'Kulak kepçesinin şeklini koruyan esnek yapıdır. Sesin yönünü belirlemeye katkı sağlar.',
-    'Kulak Zarı (Zara Giriş)': 'Dış kulak yolunun sonundaki ince zardır. Ses dalgalarını mekanik titreşime dönüştürür.',
-    'Kulak Zarı (Timpanik Membran)': 'Yaklaşık 0.1 mm kalınlığında, konik şekilli ince bir zardır. Ses dalgalarının basıncıyla titreşerek enerjiyi kemikçiklere aktarır.',
-    'Çekiç (Malleus)': 'Kulak zarına yapışık ilk kemikçiktir. Kulak zarından aldığı titreşimi örs kemiğine iletir.',
-    'Örs (İncus)': 'Çekiç ile üzengi arasında köprü görevi gören orta kemikçiktir. Titreşimi mekanik olarak aktarır.',
-    'Üzengi (Stapes)': 'En küçük insan kemiğidir (~3mm). Oval pencereye baskı yaparak sıvı dalgalarını başlatır.',
-    'Oval Pencere': 'Orta kulak ile iç kulağı ayıran ince zarlı açıklıktır. Üzengi kemiğinin titreşimini koklea sıvısına aktarır.',
-    'Salyangoz (Koklea)': 'İç kulağın işitsel kısmıdır. Kendi ekseni etrafında 2,5 dönüş yapan spiral şekilli bir boşluktur. Üstte vestibüler kanal, altta timpanik kanal bulunur; her ikisi de perilenf sıvısı içerir. Bu kanalların arasındaki koklear kanalda daha yoğun endolenf sıvısı ve duyu almaçlarının en yoğun olduğu Corti organı yer alır. Corti organı işitmeden doğrudan sorumlu yapıdır.',
-    'Lenf Sıvısı (Perilenfа)': 'Koklea içini dolduran sıvıdır. Üzengiden gelen mekanik dalgaları baziler membrana iletir.',
-    'Tüy Hücreleri': 'Baziler membran üzerindeki duyu hücreleridir. Titreşimi algılayarak elektrik sinyali üretir; hasar görünce geri dönüşü yoktur.',
-    'İşitme Siniri (N. Koklearis)': 'Tüy hücrelerinden gelen elektrik sinyallerini beyin sapına ve işitme korteksine taşıyan sinirdir.',
-    'Östaki Borusu (Tuba Auditiva)': 'Orta kulağı nazofarenkse (boğaza) bağlayan yaklaşık 3.5 cm uzunluğunda kanaldır. Yutkunma ve esneme sırasında açılır.',
-    'Orta Kulak Boşluğu': 'Kulak zarı ile oval pencere arasındaki hava dolu boşluktur. Kemikçik zincirini barındırır.',
-    'Nazofarenks': 'Östaki borusunun açıldığı burun-boğaz bölgesidir. Basınç dengelemesinde referans nokta görevini üstlenir.',
-    'Kulak Zarı (Dışa Gerilme)': 'Yüksekle birlikte dış basınç azalır, orta kulak basıncı göreceli olarak artar. Kulak zarı dışa doğru gerilir. Bu durum zarın titreşim kapasitesini düşürdüğünden bir miktar işitme azalmasına yol açar. Östaki borusu açılarak fazla havayı boğaza tahliye eder ve basıncı dengeler.',
-    'Kulak Zarı (İçe Çekilme)': 'Alçalmada artan dış hava basıncı, orta kulak basıncından fazla hale gelir. Kulak zarı içe doğru eğilir. Bu durum zarın titreşim kapasitesini düşürdüğünden bir miktar işitme azalmasına yol açar. Östaki borusu açılarak dışarıdan hava alır ve basıncı dengeler.',
-    'Dış Kulak Yolu': 'Kulak kepçesinden kulak zarına uzanan yaklaşık 2.5 cm kanaldır. Sesin yoğunlaşmasına katkı sağlar.'
+/* Etiketler: a = işaret noktası, l = yazının yeri, k = açıklama anahtarı */
+var ETIKETLER = {
+    kepce:    { ad: 'Kulak Kepçesi',      a: yp(8,30),    l: yp(8,9),     k: 'Kulak kepçesi' },
+    yol:      { ad: 'Dış Kulak Yolu',     a: yp(33,56),   l: yp(30,64),   k: 'Dış kulak yolu' },
+    kikirdak: { ad: 'Kıkırdak',           a: yp(20.5,27), l: yp(23,15),   k: 'Kıkırdak' },
+    seyrek:   { ad: 'Şakak Kemiği',       a: yp(40,33),   l: yp(40,33),   k: 'Şakak kemiği' },
+    meme:     { ad: 'Kulak Memesi',       a: yp(11,90),   l: yp(6,82),    k: 'Kulak memesi' },
+    zar:      { ad: 'Kulak Zarı',         a: yp(53.6,54), l: yp(45,70),   k: 'Kulak zarı' },
+    cekic:    { ad: 'Çekiç',              a: yp(53.8,37), l: yp(48,25),   k: 'Çekiç' },
+    ors:      { ad: 'Örs',                a: yp(56.8,39.5), l: yp(56.5,25), k: 'Örs' },
+    uzengi:   { ad: 'Üzengi',             a: yp(62.2,45), l: yp(57,59),   k: 'Üzengi' },
+    oval:     { ad: 'Oval Pencere',       a: yp(65.9,44.6), l: yp(71.5,44.6), k: 'Oval pencere' },
+    salyangoz:{ ad: 'Salyangoz',          a: yp(80,52),   l: yp(84,66),   k: 'Salyangoz' },
+    kanallar: { ad: 'Yarım Daire Kanalları', a: yp(68,16), l: yp(62,6.5), k: 'Yarım daire kanalları' },
+    dehliz:   { ad: 'Dalız',             a: P.dehliz,    l: yp(73,27),   k: 'Dalız' },
+    sinir:    { ad: 'İşitme Siniri',      a: yp(87,32.5), l: yp(90,16),   k: 'İşitme siniri' },
+    ostaki:   { ad: 'Östaki Borusu',      a: yp(72.9,69.5), l: yp(63,78), k: 'Östaki borusu' }
+};
+var DAR_GIZLE = ['kikirdak', 'seyrek', 'meme', 'dehliz'];
+var MOD_ETIKET = {
+    yapi:   ['kepce','yol','kikirdak','seyrek','meme','zar','cekic','ors','uzengi','oval','salyangoz','kanallar','dehliz','sinir','ostaki'],
+    dis:    ['kepce','yol','zar'],
+    orta:   ['zar','cekic','ors','uzengi','oval'],
+    ic:     ['oval','salyangoz','sinir'],
+    yol:    ['yol','zar','cekic','ors','uzengi','salyangoz','sinir'],
+    basinc: ['ostaki','zar','yol'],
+    denge:  ['kanallar','dehliz']
 };
 
-function setFontSize(size) {
-    var px = size + 'px';
-    document.getElementById('step-title').style.fontSize = (parseInt(size) + 2) + 'px';
-    document.getElementById('step-text').style.fontSize = px;
-    document.querySelectorAll('.struct-item').forEach(function(el) {
-        el.style.fontSize = px;
+/* =====================================================================
+   2. METİNLER
+   ===================================================================== */
+var ACIKLAMA = {
+    'Kulak kepçesi': 'Dış kulağın görünen kısmıdır. Kıkırdaktan yapılmış kıvrımlı yapısı ses dalgalarını huni gibi toplayıp kulak yoluna yönlendirir ve sesin hangi yönden geldiğini anlamamıza yardım eder.',
+    'Kulak memesi': 'Kulak kepçesinin alt ucundaki, kıkırdak içermeyen yumuşak kısımdır.',
+    'Kıkırdak': 'Kulak kepçesinin ve dış kulak yolunun dış kısmının şeklini koruyan esnek dokudur.',
+    'Dış kulak yolu': 'Kulak kepçesinden kulak zarına uzanan yaklaşık 2,5 cm uzunluğunda kanaldır. Sesi kulak zarına iletir. Kanaldaki kıllar ve kulak kiri bezlerinin salgısı yabancı cisimlere ve mikroplara karşı korur.',
+    'Şakak kemiği': 'Kafatasının yan kemiğidir. Orta kulak ve iç kulak bu kemiğin içindeki boşluklarda korunur.',
+    'Kulak zarı': 'Dış kulak ile orta kulağı ayıran, yaklaşık 0,1 mm kalınlığında ince bir zardır. Ses dalgalarının çarpmasıyla titreşir ve titreşimi çekiç kemiğine aktarır. İki yanındaki hava basıncı eşitken en iyi titreşir.',
+    'Kemikçikler': 'Orta kulaktaki çekiç, örs ve üzengi kemikleridir. Birbirine eklemli bu zincir, kulak zarının titreşimini güçlendirerek oval pencereye iletir.',
+    'Çekiç': 'Kulak zarına yapışık ilk kemikçiktir. Kulak zarının titreşimini örse aktarır.',
+    'Örs': 'Çekiç ile üzengi arasındaki ortanca kemikçiktir; titreşimi üzengiye aktarır.',
+    'Üzengi': 'Vücudun en küçük kemiğidir (yaklaşık 3 mm). Tabanı oval pencereye oturur; oval pencereyi iterek salyangozdaki sıvıyı titreştirir.',
+    'Oval pencere': 'Orta kulak ile iç kulak arasındaki zarla örtülü açıklıktır. Üzengiden gelen titreşimi salyangozdaki sıvıya aktarır.',
+    'Yuvarlak pencere': 'Salyangozun orta kulağa bakan ikinci zarlı açıklığıdır. Oval pencere içe itildiğinde yuvarlak pencere dışa esner; böylece sıvı dalgası salyangozda ilerleyebilir.',
+    'Salyangoz': 'İç kulağın işitmeyle ilgili kısmıdır; kendi ekseni etrafında 2,5 tur dönen sarmal bir kanaldır. Üstte ve altta perilenf, ortadaki kanalda endolenf sıvısı bulunur. Ortadaki kanalda yer alan Corti organındaki tüy hücreleri titreşimi sinirsel uyarıya dönüştürür.',
+    'Lenf sıvısı': 'Salyangozu dolduran sıvıdır (perilenf ve endolenf). Oval pencereden gelen titreşimle dalgalanır ve tüy hücrelerini uyarır.',
+    'Tüy hücreleri': 'Corti organındaki duyu (almaç) hücreleridir. Sıvının titreşimiyle tüyleri bükülünce uyarılır ve işitme sinirinde uyarı başlatır. Yüksek sese uzun süre maruz kalınca zarar görebilir; zarar gören tüy hücreleri yenilenmez.',
+    'İşitme siniri': 'Salyangozdaki tüy hücrelerinden gelen uyarıları beyindeki işitme merkezine taşır. Ses beyinde algılanır.',
+    'Östaki borusu': 'Orta kulağı yutağa bağlayan yaklaşık 3,5 cm uzunluğunda kanaldır. Normalde kapalıdır; yutkunma, esneme ve çiğneme sırasında açılarak orta kulak basıncını dış ortam basıncına eşitler.',
+    'Orta kulak boşluğu': 'Kulak zarı ile oval pencere arasındaki, hava dolu boşluktur. Kemikçikler bu boşluktadır.',
+    'Yutak': 'Burun ve ağız boşluğunun arkasındaki ortak bölümdür. Östaki borusu buraya açılır.',
+    'Yarım daire kanalları': 'İç kulakta birbirine dik üç düzlemde duran, endolenf sıvısıyla dolu üç kanaldır. Başın dönme hareketlerini algılayarak dengeye yardım eder.',
+    'Dalız': 'Salyangoz ile yarım daire kanalları arasındaki bölümdür. İçindeki tulumcuk ve kesecik başın duruşunu ve doğrusal hareketleri (öne-arkaya, yukarı-aşağı) algılar.',
+    'Yatay kanal': 'Başı sağa-sola çevirdiğimizde ("hayır" hareketi) bu kanaldaki endolenf akar ve kupulayı büker.',
+    'Ön kanal': 'Başı öne-arkaya eğdiğimizde ("evet" hareketi) bu kanaldaki endolenf akar ve kupulayı büker.',
+    'Arka kanal': 'Başı omuza doğru yana eğdiğimizde bu kanaldaki endolenf akar ve kupulayı büker.',
+    'Endolenf': 'Yarım daire kanallarını dolduran sıvıdır. Baş döndüğünde eylemsizlik nedeniyle kanala göre geride kalır ve akım oluşturur.',
+    'Kupula ve tüy hücreleri': 'Kanalın genişlemiş ucundaki jelatinimsi kupula endolenf akımıyla bükülür; içine gömülü tüy hücreleri uyarılır.',
+    'Denge siniri': 'Yarım daire kanalları ve dalızdan gelen uyarıları beyne taşır; işitme siniriyle birleşerek beyne gider.'
+};
+
+var MOD_BILGI = {
+    yapi: { b: 'Kulağın bölümleri',
+        m: 'Dış kulak sesi toplar, orta kulak titreşimi güçlendirir, iç kulak titreşimi sinirsel uyarıya dönüştürür ve dengeyi sağlar. Alttaki renkli çizgiler bölümlerin sınırlarını gösterir.',
+        y: ['Kulak kepçesi', 'Kulak memesi', 'Dış kulak yolu', 'Kıkırdak', 'Şakak kemiği', 'Kulak zarı', 'Kemikçikler', 'Östaki borusu', 'Dalız', 'Yarım daire kanalları', 'Salyangoz', 'İşitme siniri'] },
+    dis: { b: 'Dış kulak',
+        m: 'Ses dalgaları kulak kepçesi tarafından toplanır ve dış kulak yolu boyunca kulak zarına iletilir. Kepçenin şekli, sesin hangi yönden geldiğini belirlemeye yardımcı olur.',
+        y: ['Kulak kepçesi', 'Dış kulak yolu', 'Kıkırdak', 'Kulak zarı'] },
+    orta: { b: 'Orta kulak',
+        m: 'Ses dalgaları kulak zarını titreştirir. Bu titreşim çekiç, örs ve üzengi kemikçikleriyle güçlendirilerek oval pencereye iletilir. Üzengi tabanı oval pencereyi bir piston gibi iter.',
+        y: ['Kulak zarı', 'Çekiç', 'Örs', 'Üzengi', 'Oval pencere'] },
+    ic: { b: 'İç kulak',
+        m: 'Oval penceredeki titreşim salyangozdaki lenf sıvısını dalgalandırır. Corti organındaki tüy hücreleri bu hareketle uyarılır ve uyarı işitme siniriyle beyne iletilir.',
+        y: ['Salyangoz', 'Oval pencere', 'Lenf sıvısı', 'Tüy hücreleri', 'İşitme siniri'] },
+    yol: { b: 'Baştan sona',
+        m: 'Ses dalgası → kulak zarı → çekiç, örs, üzengi → oval pencere → salyangoz sıvısı ve tüy hücreleri → işitme siniri. Üstteki zincirde o an hangi aşamada olduğu yanar.',
+        y: ['Dış kulak yolu', 'Kulak zarı', 'Kemikçikler', 'Oval pencere', 'Salyangoz', 'Tüy hücreleri', 'İşitme siniri'] },
+    basinc: { b: 'Östaki borusu',
+        m: 'Östaki borusu orta kulağı yutağa bağlar. Kulak zarının iki yanındaki basınç eşit olduğunda zar en iyi titreşir. Basınç farkı oluşunca yutkunma ya da esnemeyle açılan Östaki borusu basıncı dengeler.',
+        y: ['Östaki borusu', 'Orta kulak boşluğu', 'Kulak zarı', 'Yutak'] },
+    denge: { b: 'Yarım daire kanalları',
+        m: 'Üç kanal birbirine dik üç düzlemdedir: yatay kanal sağa-sola dönüşü, ön kanal öne-arkaya eğilmeyi, arka kanal yana eğilmeyi algılar. Baş hareket edince kanaldaki endolenf akar, kupulayı büker ve tüy hücreleri uyarılır; uyarı denge siniriyle beyne gider. Animasyondaki beyaz noktalar endolenfin hareketini gösterir.',
+        y: ['Yatay kanal', 'Ön kanal', 'Arka kanal', 'Endolenf', 'Kupula ve tüy hücreleri', 'Dalız', 'Denge siniri'] }
+};
+
+/* =====================================================================
+   3. DURUM
+   ===================================================================== */
+var $ = function (s) { return document.querySelector(s); };
+var mod = null;           // sahnede gösterilen: yapi | dis | orta | ic | yol | basinc | denge
+var modT = 0;             // mod açıldığından beri geçen (hızla ölçeklenmiş) süre, sn
+var hiz = 1, durdu = false;
+var etiketAcik = true, dokuAcik = true;
+var kanalSecili = null;   // 'x' | 'y' | 'z' | null
+var bilgi = { y: [], secili: null };
+
+function ostSifir() { return { rakim: 0, hedefRakim: 0, dis: 101.3, orta: 101.3, acik: 0, disHiz: 0, bombe: 0 }; }
+var ost = ostSifir();
+function rakimdanKPa(h) { return 101.325 * Math.pow(1 - 2.25577e-5 * h, 5.25588); }
+
+var yol = { t: 0, surekli: true, bitti: false };
+var YOL_SURE = 7.2;
+var FAZLAR = [[0, 1.6], [1.6, 2.5], [2.5, 3.7], [3.7, 5.5], [5.5, 6.8]];
+var FAZ_RENK = [['#38bdf8','#0b3a52'], ['#fbbf24','#4d3800'], ['#fb923c','#4d2300'], ['#22d3ee','#063f47'], ['#fde047','#4d4200']];
+
+/* =====================================================================
+   4. BÖLÜMLER VE SAHNE
+   ===================================================================== */
+function adimaGit(ad) {
+    document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+    document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+    var yer = document.querySelector('#b-' + ad + ' .sahne-yer');
+    if (yer) yer.appendChild($('#sahne-kap'));
+    if (ad === 'yapi') modAc('yapi');
+    else if (ad === 'yolculuk') modAc(document.querySelector('#yol-serit button.on').dataset.mod);
+    else if (ad === 'basinc') { sonDurum = null; ost = ostSifir(); modAc('basinc'); }
+    else if (ad === 'denge') modAc('denge');
+    else mod = null;
+    if (ad === 'sonuc') sonucYaz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+function modAc(m) {
+    mod = m; modT = 0;
+    $('#sahne-kap').classList.toggle('durgun', m === 'yapi');
+    if (m === 'yol') { yol.t = 0; yol.bitti = false; }
+    $('#yol-faz').hidden = m !== 'yol';
+    if (m === 'denge') kanalSegGuncelle();
+    var bi = MOD_BILGI[m];
+    bilgiYaz(bi.b, bi.m, bi.y);
+}
+
+function bilgiYaz(baslik, metin, yapilar) {
+    bilgi = { b: baslik, m: metin, y: yapilar, secili: null };
+    $('#bilgi-baslik').textContent = baslik;
+    $('#bilgi-metin').textContent = metin;
+    var kap = $('#bilgi-yapilar'); kap.innerHTML = '';
+    yapilar.forEach(function (ad) {
+        var b = document.createElement('button'); b.className = 'yapi';
+        var kn = kanalAnahtari(ad);
+        b.innerHTML = (kn ? '<span class="k" style="background:' + KANALLAR[kn].renk + '"></span>' : '') + ad;
+        b.addEventListener('click', function () { yapiSec(bilgi.secili === ad ? null : ad); });
+        kap.appendChild(b);
     });
-    document.querySelector('.panel-title').style.fontSize = (parseInt(size) - 2) + 'px';
+}
+function kanalAnahtari(ad) { for (var k in KANALLAR) if (KANALLAR[k].ad === ad) return k; return null; }
+function yapiSec(ad) {
+    bilgi.secili = ad;
+    document.querySelectorAll('#bilgi-yapilar .yapi').forEach(function (b) { b.classList.toggle('sec', b.textContent === ad); });
+    if (ad && ACIKLAMA[ad]) { $('#bilgi-baslik').textContent = ad; $('#bilgi-metin').textContent = ACIKLAMA[ad]; }
+    else { $('#bilgi-baslik').textContent = bilgi.b; $('#bilgi-metin').textContent = bilgi.m; }
+    if (mod === 'denge') { kanalSecili = ad ? kanalAnahtari(ad) : null; kanalSegGuncelle(); }
+}
+// Görseldeki etikete dokunulunca: yapı listede yoksa yalnızca açıklama gösterilir
+function etiketSec(ad) {
+    if (bilgi.y.indexOf(ad) >= 0) { yapiSec(ad); return; }
+    bilgi.secili = ad;
+    document.querySelectorAll('#bilgi-yapilar .yapi').forEach(function (b) { b.classList.remove('sec'); });
+    $('#bilgi-baslik').textContent = ad; $('#bilgi-metin').textContent = ACIKLAMA[ad] || '';
 }
 
-function setInfo(title, text, structures) {
-    currentStepTitle = title;
-    currentStepText = text;
-    document.getElementById('step-title').textContent = title;
-    document.getElementById('step-title').style.cursor = 'default';
-    document.getElementById('step-text').textContent = text;
-    var list = document.getElementById('struct-list');
-    list.innerHTML = structures.map(function(s, i) {
-        var hasDesc = structureDesc[s] ? ' clickable' : '';
-        return '<div class="struct-item' + (i === 0 ? ' highlight' : '') + hasDesc + '" data-name="' + s.replace(/"/g, '&quot;') + '" onclick="showStructDesc(this.dataset.name)">' + s + '</div>';
-    }).join('');
-    // Seçili font boyutunu koru
-    var sel = document.querySelector('select[onchange]');
-    if (sel) setFontSize(sel.value);
-}
-
-function showStructDesc(name) {
-    var desc = structureDesc[name];
-    if (!desc) return;
-    document.getElementById('step-title').textContent = name;
-    document.getElementById('step-title').style.cursor = 'pointer';
-    document.getElementById('step-text').textContent = desc;
-    // Tıklanan yapıyı vurgula
-    document.querySelectorAll('.struct-item').forEach(function(el) {
-        el.classList.remove('highlight');
-        if (el.textContent === name) el.classList.add('highlight');
+/* Sesin yolculuğu */
+document.querySelectorAll('#yol-serit button').forEach(function (b) {
+    b.addEventListener('click', function () {
+        document.querySelectorAll('#yol-serit button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        modAc(b.dataset.mod);
     });
+});
+function yolculukBaslat(surekli) {
+    yol.t = 0; yol.surekli = surekli; yol.bitti = false;
+    $('#btn-tek').classList.toggle('on', !surekli);
+    $('#btn-surekli').classList.toggle('on', surekli);
+    if (durdu) durdurDegistir();
 }
+$('#btn-tek').addEventListener('click', function () { yolculukBaslat(false); });
+$('#btn-surekli').addEventListener('click', function () { yolculukBaslat(true); });
+function fazIlerleme(t, i) { var f = FAZLAR[i]; return (t >= f[0] && t < f[1]) ? (t - f[0]) / (f[1] - f[0]) : -1; }
 
-function restoreStepInfo() {
-    if (!currentStepTitle) return;
-    document.getElementById('step-title').textContent = currentStepTitle;
-    document.getElementById('step-title').style.cursor = 'default';
-    document.getElementById('step-text').textContent = currentStepText;
-    // İlk yapıyı tekrar vurgula
-    var items = document.querySelectorAll('.struct-item');
-    items.forEach(function(el, i) { el.classList.toggle('highlight', i === 0); });
-}
-
-var autoTimer = null;
-var autoPlaying = false;
-var STEP_DURATION = 5000;
-
-function toggleAutoPlay() {
-    if (autoPlaying) {
-        stopAutoPlay();
+/* Basınç */
+$('#btn-yuksel').addEventListener('click', function () { ost.hedefRakim = 3000; ost.acik = 0; });
+$('#btn-in').addEventListener('click', function () {
+    // Dağda bir süre kalınca orta kulak basıncı dış basınca eşitlenmiş kabul edilir;
+    // böylece inişte dış basınç artar ve zar içe bükülür (yutkunana kadar).
+    if (ost.rakim > 0 && Math.abs(ost.orta - ost.dis) > 0.5) { ost.orta = ost.dis; ost.esitlendi = 3; }
+    ost.hedefRakim = 0; ost.acik = 0;
+});
+$('#btn-yutkun').addEventListener('click', function () { ost.acik = 2.4; });
+function sayi(v) { return v.toFixed(1).replace('.', ','); }
+var sonDurum = null;
+function basincYaz() {
+    var fark = ost.orta - ost.dis;
+    var durum = Math.abs(fark) < 1.5 ? 'denge' : (fark > 0 ? 'disa' : 'ice');
+    $('#s-rakim').textContent = Math.round(ost.rakim) + ' m';
+    $('#s-dis').textContent = sayi(ost.dis) + ' kPa';
+    $('#s-orta').textContent = sayi(ost.orta) + ' kPa';
+    $('#s-ostaki').textContent = ost.acik > 0 ? 'açık' : 'kapalı';
+    $('#btn-yuksel').disabled = ost.hedefRakim === 3000;
+    $('#btn-in').disabled = ost.hedefRakim === 0;
+    if (durum === sonDurum) return;
+    sonDurum = durum;
+    var d = $('#s-durum'); d.className = 'durum ' + durum;
+    if (durum === 'denge') {
+        d.textContent = 'Basınç dengede: kulak zarı en iyi titreşir.';
+        bilgiYaz(MOD_BILGI.basinc.b, MOD_BILGI.basinc.m, MOD_BILGI.basinc.y);
+    } else if (durum === 'disa') {
+        d.textContent = 'Dış basınç azaldı: orta kulaktaki hava kulak zarını dışa doğru geriyor. Yutkun!';
+        bilgiYaz('Yükseğe çıkarken', 'Yükseldikçe dış hava basıncı azalır; orta kulaktaki hava basıncı ise eski değerinde kalır. Kulak zarı dışa doğru gerilir, titreşimi azalır ve kulak tıkanmış gibi gelir. Yutkunup esneyince Östaki borusu açılır, orta kulaktaki fazla hava yutağa çıkar ve basınç eşitlenir.',
+            ['Östaki borusu', 'Kulak zarı', 'Orta kulak boşluğu', 'Yutak']);
     } else {
-        startAutoPlay();
+        d.textContent = 'Dış basınç arttı: dış hava kulak zarını içe doğru itiyor. Yutkun!';
+        bilgiYaz('Aşağı inerken', 'Alçaldıkça dış hava basıncı artar ve orta kulaktaki basınçtan büyük olur. Kulak zarı içe doğru itilir, titreşimi azalır. Yutkunup esneyince Östaki borusu açılır, yutaktan orta kulağa hava girer ve basınç eşitlenir.',
+            ['Östaki borusu', 'Kulak zarı', 'Orta kulak boşluğu', 'Yutak']);
     }
 }
 
-function startAutoPlay() {
-    autoPlaying = true;
-    var btn = document.getElementById('btn-auto');
-    btn.textContent = '⏸ Durdur';
-    btn.style.background = '#22c55e';
-    btn.style.color = '#0f172a';
-    showStep(0, true);
-    autoTimer = setTimeout(function() { autoNext(1); }, STEP_DURATION);
+/* Denge */
+document.querySelectorAll('#kanal-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+        var k = b.dataset.v || null;
+        yapiSec(k ? KANALLAR[k].ad : null);
+    });
+});
+function kanalSegGuncelle() {
+    document.querySelectorAll('#kanal-seg button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.v || null) === kanalSecili)); });
 }
 
-function autoNext(step) {
-    if (!autoPlaying) return;
-    if (step > 3) {
-        showStep(0, true);
-        autoTimer = setTimeout(function() { autoNext(1); }, STEP_DURATION);
-        return;
+/* Sahne ayarları */
+function durdurDegistir() {
+    durdu = !durdu;
+    $('#btn-durdur').textContent = durdu ? '▶ Devam et' : '⏸ Durdur';
+    $('#btn-durdur').classList.toggle('on', durdu);
+}
+$('#btn-durdur').addEventListener('click', durdurDegistir);
+document.querySelectorAll('#hiz-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+        hiz = parseFloat(b.dataset.v);
+        document.querySelectorAll('#hiz-seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+});
+$('#onay-etiket').addEventListener('change', function () { etiketAcik = this.checked; });
+$('#onay-doku').addEventListener('change', function () {
+    dokuAcik = this.checked;
+    try { localStorage.setItem('kulak-doku', dokuAcik ? '1' : '0'); } catch (e) {}
+});
+
+/* =====================================================================
+   5. ÇİZİM YARDIMCILARI
+   ===================================================================== */
+var fx = document.getElementById('fx-canvas'), ctx = fx.getContext('2d');
+var sc = 1;   // görsel pikseli → canvas pikseli
+var etiketKutulari = [];
+
+function boyutla() {
+    var r = fx.getBoundingClientRect();
+    if (!r.width) return false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
+    sc = fx.width / GW;
+    return true;
+}
+function yolHazirla(pts) {
+    var L = [0];
+    for (var i = 1; i < pts.length; i++) L.push(L[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+    return { pts: pts, L: L, top: L[L.length-1] };
+}
+// Yükseklerde basınç: Östaki borusundan orta kulağa, oradan kulak zarının iç yüzüne
+var YOZ = yolHazirla([yp(84.2,84), yp(80.2,79.1), yp(75.4,72.9), yp(70.7,66.8), yp(66.3,60.5), yp(62.5,57), yp(58.8,54.6), yp(56.4,53.4)]);
+var YK = yolHazirla(KANAL_YOLU), YZ = yolHazirla(ZINCIR_YOLU), YS = yolHazirla(SINIR_YOLU),
+    YO = yolHazirla(OSTAKI_YOLU), YSa = yolHazirla(SARMAL);
+function yolNokta(y, s) {
+    s = Math.max(0, Math.min(1, s)); var d = s * y.top, i = 1;
+    while (i < y.L.length - 1 && y.L[i] < d) i++;
+    var a = y.pts[i-1], b = y.pts[i], seg = (y.L[i] - y.L[i-1]) || 1, u = (d - y.L[i-1]) / seg;
+    return { x: a[0] + (b[0]-a[0]) * u, y: a[1] + (b[1]-a[1]) * u, aci: Math.atan2(b[1]-a[1], b[0]-a[0]) };
+}
+function yolCiz(y, s0, s1, renk, kalinlik, golge) {
+    ctx.save(); ctx.beginPath();
+    for (var i = 0; i <= 60; i++) {
+        var p = yolNokta(y, s0 + (s1 - s0) * i / 60);
+        if (i === 0) ctx.moveTo(p.x * sc, p.y * sc); else ctx.lineTo(p.x * sc, p.y * sc);
     }
-    showStep(step, true);
-    autoTimer = setTimeout(function() { autoNext(step + 1); }, STEP_DURATION);
+    ctx.strokeStyle = renk; ctx.lineWidth = kalinlik * sc; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (golge) { ctx.shadowColor = golge; ctx.shadowBlur = 12 * sc; }
+    ctx.stroke(); ctx.restore();
 }
-
-function stopAutoPlay() {
-    autoPlaying = false;
-    clearTimeout(autoTimer);
-    var btn = document.getElementById('btn-auto');
-    btn.textContent = '▶ Otomatik';
-    btn.style.background = 'transparent';
-    btn.style.color = '#22c55e';
+function parlakNokta(x, y, r, renk, alfa) {
+    ctx.save(); ctx.globalAlpha = alfa == null ? 1 : Math.max(0, alfa);
+    var g = ctx.createRadialGradient(x*sc, y*sc, 0, x*sc, y*sc, r*sc*2.2);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.3, renk); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x*sc, y*sc, r*sc*2.2, 0, Math.PI*2); ctx.fill(); ctx.restore();
 }
-
-var pressureAnimId = null;
-
-function startPressureWave() {
-    var img = document.querySelector('.image-wrapper img');
-    var canvas = document.getElementById('pressure-canvas');
-    var rect = img.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    var ctx = canvas.getContext('2d');
-
-    var cx, cy, tx, ty;
-    if (ostakiDir === 1) {
-        // Soldan sağa — dış basınç kulak zarına doğru
-        cx = rect.width  * 0.1054;
-        cy = rect.height * 0.5568;
-        tx = rect.width  * 0.5476;
-        ty = rect.height * 0.4692;
-    } else {
-        // Sağdan sola — östakiden kulak kepçesine doğru
-        cx = rect.width  * 0.5521;
-        cy = rect.height * 0.4710;
-        tx = rect.width  * 0.1054;
-        ty = rect.height * 0.5568;
-    }
-    var angle = Math.atan2(ty - cy, tx - cx); // ~-11 derece, sağa doğru
-    var maxR  = Math.sqrt(Math.pow(tx-cx,2) + Math.pow(ty-cy,2));
-
-    var waves = [ { t:0 }, { t:0.33 }, { t:0.66 } ];
-
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        waves.forEach(function(w) {
-            w.t += 0.004;
-            if (w.t > 1) w.t = 0;
-
-            var r     = maxR * w.t;
-            var alpha = Math.sin(w.t * Math.PI) * 0.85;
-            var span  = Math.PI * 0.3;
-
-            ctx.save();
-            ctx.setLineDash([]);
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, angle - span, angle + span);
-            ctx.strokeStyle = 'rgba(147,210,255,' + alpha + ')';
-            ctx.lineWidth = 3.5;
-            ctx.shadowColor = 'rgba(147,210,255,0.6)';
-            ctx.shadowBlur = 10;
-            ctx.stroke();
-            ctx.restore();
+function halka(p, r, renk, alfa, kalinlik) {
+    ctx.save(); ctx.globalAlpha = Math.max(0, alfa); ctx.strokeStyle = renk; ctx.lineWidth = (kalinlik || 3) * sc;
+    ctx.shadowColor = renk; ctx.shadowBlur = 10 * sc;
+    ctx.beginPath(); ctx.arc(p[0]*sc, p[1]*sc, r*sc, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+}
+// Oval pencere: üzengi tabanını saran zar. Her karede bir kez (ovalCiz) belirgin çizilir;
+// animasyonlar ovalPencere(r, alfa) ile şişmesini ve parlamasını ayarlar (r ≈ 18 normal).
+var ov = { b: 0, p: 0 };
+function ovalPencere(r, alfa) {
+    ov.b = Math.max(ov.b, Math.abs(r - 18) / 6) * (r >= 18 ? 1 : -1);
+    ov.p = Math.max(ov.p, Math.max(0, Math.min(1, alfa)));
+}
+function ovalCiz() {
+    var n = OVAL_ZAR.length, orta = (n - 1) / 2;
+    function cizgi(renk, kalinlik, golge) {
+        ctx.save(); ctx.strokeStyle = renk; ctx.lineWidth = kalinlik * sc; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (golge) { ctx.shadowColor = golge; ctx.shadowBlur = 14 * sc; }
+        ctx.beginPath();
+        OVAL_ZAR.forEach(function (p, i) {
+            // Zar ortası iç kulağa (sağa) doğru şişer, uçlar sabit kalır
+            var k = 1 - Math.pow((i - orta) / orta, 2), x = p[0] + ov.b * 6 * k, y = p[1] - ov.b * 1.5 * k;
+            if (i === 0) ctx.moveTo(x * sc, y * sc); else ctx.lineTo(x * sc, y * sc);
         });
-
-        pressureAnimId = requestAnimationFrame(draw);
+        ctx.stroke(); ctx.restore();
     }
-    draw();
+    cizgi('rgba(255,241,242,0.85)', 10, null);
+    cizgi('#7f1d1d', 6, ov.p > 0 ? 'rgba(159,18,57,' + (0.5 + 0.5 * ov.p) + ')' : null);   // bordo zar
+    if (ov.p > 0) cizgi('rgba(251,113,133,' + (0.7 * ov.p) + ')', 2.5, null);
+}
+// Akış yönünü gösteren küçük ">" işareti
+function kosebent(x, y, aci, renk, boy) {
+    var u = 11 * (boy || 1) * sc;
+    ctx.save(); ctx.translate(x * sc, y * sc); ctx.rotate(aci);
+    ctx.strokeStyle = renk; ctx.lineWidth = 4 * (boy || 1) * sc; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 4 * sc;
+    ctx.beginPath(); ctx.moveTo(-u * 0.6, -u); ctx.lineTo(u * 0.4, 0); ctx.lineTo(-u * 0.6, u); ctx.stroke();
+    ctx.restore();
+}
+// Görsel üstünde kısa açıklama hapı
+function hap(yazi, p, renk) {
+    var cssW = fx.getBoundingClientRect().width, oran = fx.width / cssW;
+    var fs = Math.max(10, Math.min(15, cssW * 0.012)) * oran;
+    ctx.save(); ctx.font = '700 ' + fs + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var w = ctx.measureText(yazi).width + fs * 1.2, h = fs * 1.8;
+    var x = Math.max(4, Math.min(fx.width - w - 4, p[0] * sc - w / 2)), y = p[1] * sc - h / 2;
+    ctx.fillStyle = renk; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, h / 2); else ctx.rect(x, y, w, h); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(yazi, x + w / 2, y + h / 2 + 1);
+    ctx.restore();
+}
+function ok(x1, y1, x2, y2, renk, kalinlik) {
+    var a = Math.atan2(y2-y1, x2-x1), u = (12 + kalinlik * 1.6) * sc;
+    ctx.save(); ctx.strokeStyle = renk; ctx.fillStyle = renk; ctx.lineWidth = kalinlik * sc; ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 4 * sc;
+    ctx.beginPath(); ctx.moveTo(x1*sc, y1*sc); ctx.lineTo(x2*sc - Math.cos(a)*u*0.6, y2*sc - Math.sin(a)*u*0.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2*sc, y2*sc);
+    ctx.lineTo(x2*sc - Math.cos(a-0.45)*u, y2*sc - Math.sin(a-0.45)*u);
+    ctx.lineTo(x2*sc - Math.cos(a+0.45)*u, y2*sc - Math.sin(a+0.45)*u);
+    ctx.closePath(); ctx.fill(); ctx.restore();
 }
 
-function stopPressureWave() {
-    if (pressureAnimId) { cancelAnimationFrame(pressureAnimId); pressureAnimId = null; }
-    var canvas = document.getElementById('pressure-canvas');
-    if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+/* ---- Parçalar ---- */
+// Dış kulak yolunda ilerleyen ")))" ses dalgası; s: 0-1 konum
+function sesDalgasi(s, alfa) {
+    var r = (70 - 34 * Math.min(1, s * 1.6));
+    for (var k = 0; k < 3; k++) {
+        var q = yolNokta(YK, Math.max(0, s - k * 0.035));
+        ctx.save(); ctx.globalAlpha = Math.max(0, alfa * (1 - k * 0.28));
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = (8 - k * 1.5) * sc; ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(239,68,68,0.7)'; ctx.shadowBlur = 8 * sc;
+        ctx.beginPath(); ctx.arc(q.x*sc - Math.cos(q.aci)*r*sc, q.y*sc - Math.sin(q.aci)*r*sc, r*sc, q.aci - 0.6, q.aci + 0.6);
+        ctx.stroke(); ctx.restore();
+    }
+}
+// Bir yol boyunca ilerleyen ")))" yay dalgası (ses: kırmızı, basınç: mavi); r0→r1 yarıçap
+function yayDalgasi(Y, s, renk, r0, r1, alfa) {
+    if (alfa <= 0) return;
+    var r = r0 + (r1 - r0) * Math.min(1, s * 1.6);
+    for (var k = 0; k < 3; k++) {
+        var q = yolNokta(Y, Math.max(0, s - k * 0.035));
+        ctx.save(); ctx.globalAlpha = Math.max(0, alfa * (1 - k * 0.28));
+        ctx.strokeStyle = renk; ctx.lineWidth = (8 - k * 1.5) * sc; ctx.lineCap = 'round';
+        ctx.shadowColor = renk; ctx.shadowBlur = 8 * sc;
+        ctx.beginPath(); ctx.arc(q.x*sc - Math.cos(q.aci)*r*sc, q.y*sc - Math.sin(q.aci)*r*sc, r*sc, q.aci - 0.6, q.aci + 0.6);
+        ctx.stroke(); ctx.restore();
+    }
+}
+function zarParilti(g) {
+    if (g <= 0) return;
+    ctx.save(); ctx.globalAlpha = 0.85 * g; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4 * sc; ctx.lineCap = 'round';
+    ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 14 * sc;
+    var dx = 3 * Math.sin(modT * 50) * g;
+    ctx.beginPath(); ctx.moveTo((P.zarUst[0]+dx)*sc, P.zarUst[1]*sc);
+    ctx.quadraticCurveTo((P.zar[0]+dx-14)*sc, (P.zar[1]+12)*sc, (P.zarAlt[0]+dx)*sc, P.zarAlt[1]*sc);
+    ctx.stroke(); ctx.restore();
+}
+function zincirNabiz(s, alfa) {
+    yolCiz(YZ, Math.max(0, s - 0.25), s, 'rgba(251,146,60,' + (0.8 * alfa) + ')', 5, '#fb923c');
+    var p = yolNokta(YZ, s); parlakNokta(p.x, p.y, 9, '#fb923c', alfa);
+}
+// Tüy hücreleri yalnızca salyangozun içinde (yolun ilk ~%12'si dalız)
+var TUY_S = []; for (var ti = 0; ti < 28; ti++) TUY_S.push(0.13 + ti * 0.031);
+function tuyHucreleri(dalgalar) {
+    TUY_S.forEach(function (s) {
+        var p = yolNokta(YSa, s), q = yolNokta(YSa, s + 0.004);
+        var nx = -(q.y - p.y), ny = (q.x - p.x), nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+        var uy = 0; dalgalar.forEach(function (d) { uy = Math.max(uy, Math.exp(-Math.pow((s - d) / 0.035, 2))); });
+        var aci = Math.sin(modT * 16) * 0.6 * uy, L = 13;
+        var ex = nx * Math.cos(aci) - ny * Math.sin(aci), ey = nx * Math.sin(aci) + ny * Math.cos(aci);
+        ctx.save(); ctx.strokeStyle = uy > 0.3 ? '#fde047' : 'rgba(59,130,246,0.75)'; ctx.lineWidth = 2.6 * sc; ctx.lineCap = 'round';
+        if (uy > 0.3) { ctx.shadowColor = '#fde047'; ctx.shadowBlur = 8 * sc; }
+        ctx.beginPath(); ctx.moveTo(p.x*sc, p.y*sc); ctx.lineTo((p.x + ex*L)*sc, (p.y + ey*L)*sc); ctx.stroke(); ctx.restore();
+    });
+}
+function sivDalgasi(s, alfa) {
+    yolCiz(YSa, Math.max(0, s - 0.12), s, 'rgba(34,211,238,' + (0.75 * alfa) + ')', 7, '#22d3ee');
+    var p = yolNokta(YSa, s); parlakNokta(p.x, p.y, 8, '#22d3ee', alfa);
+}
+function sinirSinyali(s, alfa) {
+    yolCiz(YS, Math.max(0, s - 0.2), s, 'rgba(253,224,71,' + (0.9 * alfa) + ')', 5, '#fde047');
+    var p = yolNokta(YS, s); parlakNokta(p.x, p.y, 9, '#fde047', alfa);
 }
 
-var eardrumAnimId = null;
+/* ---- Etiketler ---- */
+function etiketCiz(liste) {
+    etiketKutulari = [];
+    if (!etiketAcik || !liste) return;
+    var cssW = fx.getBoundingClientRect().width, oran = fx.width / cssW;
+    var fs = Math.max(9, Math.min(17, cssW * 0.0135)) * oran;
+    // Dar ekranda (telefon) küçük yapıların etiketleri gizlenir; listeden okunabilir
+    if (cssW < 640 && mod === 'yapi') liste = liste.filter(function (id) { return DAR_GIZLE.indexOf(id) < 0; });
+    ctx.save(); ctx.font = '700 ' + fs + 'px system-ui, sans-serif'; ctx.textBaseline = 'middle';
+    liste.forEach(function (id) {
+        var e = ETIKETLER[id], ax = e.a[0]*sc, ay = e.a[1]*sc, lx = e.l[0]*sc, ly = e.l[1]*sc;
+        var w = ctx.measureText(e.ad).width + fs * 1.1, h = fs * 1.75;
+        var bx = Math.max(2, Math.min(fx.width - w - 2, lx - w/2)), by = Math.max(2, Math.min(fx.height - h - 2, ly - h/2));
+        var secili = bilgi.secili === e.k;
+        if (Math.hypot(ax - lx, ay - ly) > 2) {
+            ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = Math.max(1.5, 1.6 * sc);
+            ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 3;
+            ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(Math.max(bx, Math.min(bx + w, ax)), Math.max(by, Math.min(by + h, ay))); ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ax, ay, Math.max(3, 4 * sc), 0, Math.PI*2); ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = secili ? '#7B3FA0' : 'rgba(15,23,42,0.86)'; ctx.strokeStyle = 'rgba(167,139,250,0.8)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, w, h, h/2); else ctx.rect(bx, by, w, h); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(e.ad, bx + w/2, by + h/2 + 1);
+        etiketKutulari.push({ x: bx, y: by, w: w, h: h, k: e.k });
+    });
+    ctx.restore();
+}
+function bolgeCiz() {
+    var bol = [[0, 51.5, 'DIŞ KULAK', '#db2777'], [51.5, 64.6, 'ORTA KULAK', '#d97706'], [64.6, 100, 'İÇ KULAK', '#0891b2']];
+    ctx.save();
+    var fs = Math.max(12, 20 * sc);
+    ctx.font = '800 ' + fs + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    bol.forEach(function (b) {
+        var x0 = b[0] * GW / 100 * sc, x1 = b[1] * GW / 100 * sc, y = fx.height - fs * 1.2;
+        ctx.strokeStyle = b[3]; ctx.lineWidth = 3 * sc;
+        ctx.beginPath(); ctx.moveTo(x0 + 8*sc, y - fs*0.9); ctx.lineTo(x0 + 8*sc, y); ctx.lineTo(x1 - 8*sc, y); ctx.lineTo(x1 - 8*sc, y - fs*0.9); ctx.stroke();
+        var w = ctx.measureText(b[2]).width + fs;
+        ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fillRect((x0+x1)/2 - w/2, y - fs*0.75, w, fs*1.5);
+        ctx.fillStyle = b[3]; ctx.fillText(b[2], (x0+x1)/2, y + 1);
+    });
+    ctx.restore();
+}
 
-function startEardrumFlex() {
-    var img = document.querySelector('.image-wrapper img');
-    var canvas = document.getElementById('eardrum-canvas');
-    var rect = img.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    var ctx = canvas.getContext('2d');
+/* =====================================================================
+   6. ANA DÖNGÜ
+   ===================================================================== */
+var sonZaman = performance.now();
+var doku = { zar: 0, kemik: 0 };   // piksel bükme genlikleri (görsel pikseli)
 
-    var cx = ostakiDir === 1 ? rect.width * 0.5972 : rect.width * 0.5521;
-    var cy = ostakiDir === 1 ? rect.height * 0.4567 : rect.height * 0.4710;
-    var t = 0;
-    var baseR = rect.width * 0.012;
-    var gap   = rect.width * 0.015;
-    // dir=1: sağa açılan ))) , dir=-1: sola açılan (((
-    var arcStart = ostakiDir === 1 ? -Math.PI * 0.35 : Math.PI * 0.65;
-    var arcEnd   = ostakiDir === 1 ?  Math.PI * 0.35 : Math.PI * 1.35;
+function dongu(simdi) {
+    var dt = Math.min(0.05, (simdi - sonZaman) / 1000); sonZaman = simdi;
+    requestAnimationFrame(dongu);
+    if (!mod || !boyutla()) return;
+    var d = durdu ? 0 : dt * hiz; modT += d;
+    ctx.clearRect(0, 0, fx.width, fx.height);
+    doku.zar = 0; doku.kemik = 0; ov.b = 0; ov.p = 0;
+    var t = modT, titres = Math.sin(t * 2 * Math.PI * 7);
 
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        t += 0.03;
-
-        // Hafif nefes: scale 0.85 ile 1.15 arası
-        var pulse = 1 + 0.15 * Math.sin(t);
-
+    if (mod === 'dis') {
         for (var i = 0; i < 3; i++) {
-            var r = (baseR + i * gap) * pulse;
-            var alpha = 0.8 - i * 0.2;
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, arcStart, arcEnd);
-            ctx.strokeStyle = 'rgba(30,80,200,' + alpha + ')';
-            ctx.lineWidth = 2.5;
-            ctx.shadowColor = 'rgba(30,80,200,0.5)';
-            ctx.shadowBlur = 5;
-            ctx.stroke();
+            var s = ((t / 2.4) + i / 3) % 1;
+            sesDalgasi(s, Math.min(1, s / 0.08) * (s > 0.9 ? (1 - s) / 0.1 : 1));
         }
-
-        eardrumAnimId = requestAnimationFrame(draw);
-    }
-    draw();
-}
-
-function stopEardrumFlex() {
-    if (eardrumAnimId) { cancelAnimationFrame(eardrumAnimId); eardrumAnimId = null; }
-    var canvas = document.getElementById('eardrum-canvas');
-    if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-}
-
-var ostakiAnimId = null;
-var ostakiDir = 1; // 1: yukarıdan aşağıya, -1: aşağıdan yukarıya
-
-function selectOstakiDir(dir) {
-    ostakiDir = dir;
-    // Aktif buton vurgusu
-    document.getElementById('btn-yuksel').style.background = dir === -1 ? '#f59e0b' : 'rgba(15,23,42,0.95)';
-    document.getElementById('btn-yuksel').style.color      = dir === -1 ? '#0f172a' : '#f59e0b';
-    document.getElementById('btn-in').style.background     = dir === 1  ? '#38bdf8' : 'rgba(15,23,42,0.95)';
-    document.getElementById('btn-in').style.color          = dir === 1  ? '#0f172a' : '#38bdf8';
-
-    stopOstakiAnimation();
-    stopEardrumFlex();
-    stopPressureWave();
-    document.getElementById('eardrum-flex').classList.add('show');
-    document.getElementById('pressure-wave').classList.add('show');
-    setTimeout(startOstakiAnimation, 50);
-    setTimeout(startEardrumFlex, 50);
-    setTimeout(startPressureWave, 100);
-
-    if (dir === -1) {
-        setInfo(
-            'Östaki — Yükseklere Çıkarken',
-            'Yüksekle birlikte dış basınç azalır, orta kulak basıncı göreceli olarak artar. Kulak zarı dışa doğru gerilir. Bu durum zarın titreşim kapasitesini düşürdüğünden bir miktar işitme azalmasına yol açar. Östaki borusu açılarak fazla havayı boğaza tahliye eder ve basıncı dengeler.',
-            ['Östaki Borusu', 'Kulak Zarı (Dışa Gerilme)', 'Orta Kulak Boşluğu', 'Nazofarenks']
-        );
-    } else {
-        setInfo(
-            'Östaki — Deniz Seviyesine İnerken',
-            'Alçalmada artan dış hava basıncı, orta kulak basıncından fazla hale gelir. Kulak zarı içe doğru eğilir. Bu durum zarın titreşim kapasitesini düşürdüğünden bir miktar işitme azalmasına yol açar. Östaki borusu açılarak dışarıdan hava alır ve basıncı dengeler.',
-            ['Östaki Borusu', 'Kulak Zarı (İçe Çekilme)', 'Orta Kulak Boşluğu', 'Dış Kulak Yolu']
-        );
-    }
-}
-
-function startOstakiAnimation() {
-    var wrapper = document.querySelector('.image-wrapper');
-    var canvas = document.getElementById('ostaki-canvas');
-    var rect = wrapper.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    var ctx = canvas.getContext('2d');
-
-    var x1 = rect.width  * 0.6854;
-    var y1 = rect.height * 0.4790;
-    var x2 = rect.width  * 0.9026;
-    var y2 = rect.height * 0.6916;
-
-    // Kabarcık havuzu
-    var bubbles = [];
-    for (var i = 0; i < 6; i++) {
-        bubbles.push({ t: i / 6 });
+        zarParilti(0.5);
+        doku.zar = 2.5 * titres;
+    } else if (mod === 'orta') {
+        zarParilti(1);
+        for (var j = 0; j < 2; j++) { var s1 = ((t / 1.8) + j / 2) % 1; zincirNabiz(s1, s1 < 0.9 ? 1 : (1 - s1) / 0.1); }
+        ovalPencere(18 + 6 * Math.sin(t * 10), 0.9);
+        doku.zar = 3 * titres; doku.kemik = 2.2 * titres;
+    } else if (mod === 'ic') {
+        ovalPencere(18 + 6 * Math.sin(t * 10), 0.9);
+        var dal = [];
+        for (var k = 0; k < 3; k++) { var s2 = ((t / 3) + k / 3) % 1; dal.push(s2); sivDalgasi(s2, s2 < 0.92 ? 1 : (1 - s2) / 0.08); }
+        tuyHucreleri(dal);
+        for (var m = 0; m < 2; m++) { var s3 = ((t / 1.6) + m / 2) % 1; sinirSinyali(s3, 1 - s3 * 0.5); }
+        doku.kemik = 1.2 * titres;
+    } else if (mod === 'yol') {
+        yolculukCiz(d);
+    } else if (mod === 'basinc') {
+        ostakiGuncelle(d);
+        ostakiCiz(t, d);
+    } else if (mod === 'denge') {
+        kanalCiz(t);
     }
 
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ovalCiz();
+    if (mod === 'yapi') bolgeCiz();
+    etiketCiz(MOD_ETIKET[mod]);
+    dokuCiz();
+}
 
-        // Boru çizgisi
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.strokeStyle = 'rgba(245,158,11,0.25)';
-        ctx.lineWidth = 8;
-        ctx.setLineDash([]);
-        ctx.stroke();
-
-        // Kabarcıklar
-        bubbles.forEach(function(b) {
-            b.t += 0.004;
-            if (b.t > 1) b.t = 0;
-
-            var t = ostakiDir === 1 ? b.t : 1 - b.t;
-            var x = x1 + (x2 - x1) * t + (Math.random() - 0.5) * 3;
-            var y = y1 + (y2 - y1) * t + (Math.random() - 0.5) * 3;
-            var alpha = Math.sin(b.t * Math.PI);
-
-            ctx.beginPath();
-            ctx.arc(x, y, 5, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(56,189,248,' + alpha + ')';
-            ctx.shadowColor = 'rgba(56,189,248,0.8)';
-            ctx.shadowBlur = 8;
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(x, y, 5, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(255,255,255,' + (alpha * 0.6) + ')';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-        });
-
-        ostakiAnimId = requestAnimationFrame(draw);
+function ostakiGuncelle(d) {
+    if (ost.rakim !== ost.hedefRakim) {
+        var adimM = 1000 * d;   // yaklaşık 3 sn'de 3000 m
+        ost.rakim = ost.rakim < ost.hedefRakim ? Math.min(ost.hedefRakim, ost.rakim + adimM) : Math.max(ost.hedefRakim, ost.rakim - adimM);
     }
-    draw();
+    var yeniDis = rakimdanKPa(ost.rakim);
+    ost.disHiz = d > 0 ? (yeniDis - ost.dis) / d : 0;   // kPa/sn: + artıyor, − azalıyor
+    ost.dis = yeniDis;
+    if (ost.acik > 0) {
+        ost.acik = Math.max(0, ost.acik - d);
+        var fark = ost.orta - ost.dis;
+        ost.orta -= fark * Math.min(1, d * 2.2);
+        // Hava: orta kulak basıncı yüksekse yutağa iner, düşükse yutaktan orta kulağa çıkar
+    }
+    basincYaz();
 }
-
-function stopOstakiAnimation() {
-    if (ostakiAnimId) { cancelAnimationFrame(ostakiAnimId); ostakiAnimId = null; }
-    var canvas = document.getElementById('ostaki-canvas');
-    if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-}
-
-var nerveAnimId = null;
-var waveAnimId = null;
-
-function startNerveAnimation() {
-    var wrapper = document.querySelector('.image-wrapper');
-    var canvas = document.getElementById('nerve-canvas');
-    var rect = wrapper.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    var ctx = canvas.getContext('2d');
-
-    var x1 = rect.width  * 0.8234;
-    var y1 = rect.height * 0.3477;
-    var x2 = rect.width  * 0.9010;
-    var y2 = rect.height * 0.2781;
-
-    function drawLightning(x1, y1, x2, y2, ctx, depth) {
-        if (depth === 0) {
-            ctx.lineTo(x2, y2);
-            return;
+function ostakiCiz(t, d) {
+    var fark = ost.orta - ost.dis;            // + : zar dışa itilir
+    // Zarın bükülmesi basınç farkını yumuşakça izler (31 kPa fark ≈ tam bükülme)
+    var hedef = Math.max(-1, Math.min(1, fark / 25));
+    ost.bombe = (ost.bombe || 0) + (hedef - (ost.bombe || 0)) * Math.min(1, d * 4);
+    var b = ost.bombe;
+    doku.zar = 22 * b;
+    yolCiz(YO, 0, 1, ost.acik > 0 ? 'rgba(244,114,182,0.6)' : 'rgba(148,163,184,0.35)', ost.acik > 0 ? 14 : 8, ost.acik > 0 ? '#f472b6' : null);
+    // Basınç yayları: deniz seviyesinde kepçeden zara, yükseklerde Östaki'den zara.
+    // Basınç farkı büyüdükçe belirginleşir; dengede sönük kalır.
+    // Zarın iki yanından da basınç yayları gelir: dışarıdan (kepçe → zar) ve orta kulaktan
+    // (Östaki → zar). Dengede ikisi eşit güçtedir; fark olunca yüksek basınçlı taraf baskın olur.
+    // Parlaklık mutlak basıncı da yansıtır: dağda iki taraf da daha sönüktür.
+    var e = Math.max(-1, Math.min(1, fark / 8));             // + : orta kulak baskın
+    var gDis = (0.6 - 0.45 * e) * Math.min(1, ost.dis / 101.3);
+    var gOrta = (0.6 + 0.45 * e) * Math.min(1, ost.orta / 101.3);
+    for (var w = 0; w < 3; w++) {
+        var sw = ((t / 2.4) + w / 3) % 1;
+        var zarf = Math.min(1, sw / 0.08) * (sw > 0.88 ? (1 - sw) / 0.12 : 1);
+        yayDalgasi(YK, sw, '#2563eb', 70, 36, gDis * zarf);
+        yayDalgasi(YOZ, sw, '#2563eb', 30, 36, gOrta * zarf);
+    }
+    // Östaki açıkken akış yönü okları ve yazı
+    var akis = ost.acik > 0 ? ost.orta - ost.dis : 0;
+    if (Math.abs(akis) > 0.6) {
+        var yon = akis > 0 ? 1 : -1;
+        for (var i = 0; i < 4; i++) {
+            var s0 = ((t * 0.5 * yon + i / 4) % 1 + 1) % 1;
+            if (s0 < 0.12 || s0 > 0.9) continue;
+            var p = yolNokta(YO, s0); kosebent(p.x, p.y, p.aci + (yon > 0 ? 0 : Math.PI), '#ffffff');
         }
-        var mx = (x1 + x2) / 2 + (Math.random() - 0.5) * 6;
-        var my = (y1 + y2) / 2 + (Math.random() - 0.5) * 6;
-        drawLightning(x1, y1, mx, my, ctx, depth - 1);
-        drawLightning(mx, my, x2, y2, ctx, depth - 1);
+        hap(akis > 0 ? 'Orta kulaktaki fazla hava yutağa çıkıyor' : 'Yutaktan orta kulağa hava giriyor', yp(80, 62), '#be185d');
     }
+    // Rakım değişirken kısa açıklama
+    if (ost.esitlendi > 0) { ost.esitlendi -= d; hap('Dağda kalırken orta kulak basıncı dağdaki basınca eşitlendi', yp(80, 62), '#be185d'); }
+    if (Math.abs(ost.disHiz) > 0.3)
+        hap(ost.disHiz > 0 ? 'Dış basınç artıyor' : 'Dış basınç azalıyor', yp(30, 41), '#1d4ed8');
 
-    var frame = 0;
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        frame++;
-        // Her 4 frame'de bir şimşek çak
-        if (frame % 74 < 37) {
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            drawLightning(x1, y1, x2, y2, ctx, 3);
-            ctx.strokeStyle = 'rgba(0,0,0,1)';
-            ctx.lineWidth = 2;
-            ctx.shadowColor = 'rgba(0,0,0,0.8)';
-            ctx.shadowBlur = 6;
-            ctx.stroke();
-            // İnce parlama
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            drawLightning(x1, y1, x2, y2, ctx, 3);
-            ctx.strokeStyle = 'rgba(80,80,80,0.6)';
-            ctx.lineWidth = 0.8;
-            ctx.shadowBlur = 3;
-            ctx.stroke();
+    // Kulak zarı: normal konumu kesik çizgi, basınçla bükülmüş hâli kalın çizgi
+    var nx = -0.82, ny = 0.57;  // zarın dış kulak yoluna bakan yönü
+    var u = P.zarUst, a = P.zarAlt, m = [(u[0] + a[0]) / 2, (u[1] + a[1]) / 2];
+    var kx = m[0] + nx * 60 * b, ky = m[1] + ny * 60 * b;          // eğrinin kontrol noktası
+    var tepe = [m[0] + nx * 30 * b, m[1] + ny * 30 * b];            // zarın ortası (göbek)
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.setLineDash([6 * sc, 6 * sc]); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2.5 * sc;
+    ctx.beginPath(); ctx.moveTo(u[0] * sc, u[1] * sc); ctx.lineTo(a[0] * sc, a[1] * sc); ctx.stroke();
+    ctx.setLineDash([]);
+    var renk = Math.abs(fark) < 1.5 ? '#22c55e' : '#f97316';
+    ctx.shadowColor = renk; ctx.shadowBlur = 10 * sc; ctx.strokeStyle = renk; ctx.lineWidth = 6 * sc;
+    ctx.beginPath(); ctx.moveTo(u[0] * sc, u[1] * sc); ctx.quadraticCurveTo(kx * sc, ky * sc, a[0] * sc, a[1] * sc); ctx.stroke();
+    ctx.restore();
+
+}
+
+// Baş döndükçe kanaldaki endolenf geride kalarak kanal boyunca akar, ampulladaki kupulayı büker.
+function kanalCiz(t) {
+    for (var k in KANALLAR) {
+        var c = KANALLAR[k], on = !kanalSecili || kanalSecili === k;
+        var hiz = Math.cos(t * 1.6 + c.faz);              // akış yönü ve şiddeti (−1…1)
+        var kay = 0.07 * Math.sin(t * 1.6 + c.faz);       // sıvının yer değiştirmesi
+        // Kanalın içi: renkli, yarı saydam dolgu
+        ctx.save(); ctx.globalAlpha = on ? 0.55 : 0.12;
+        yolCiz(c.Y, 0, 1, c.renk, (on && kanalSecili ? 15 : 12), c.renk);
+        ctx.restore();
+        if (!on) continue;
+        // Endolenf akışı: kanal boyunca ilerleyip geri gelen parlak tanecikler
+        for (var i = 0; i < 9; i++) {
+            var s0 = 0.08 + i * 0.105 + kay;
+            if (s0 < 0.04 || s0 > 0.97) continue;
+            var p = yolNokta(c.Y, s0);
+            parlakNokta(p.x, p.y, 4.2, c.renk, 0.95);
         }
-        nerveAnimId = requestAnimationFrame(draw);
-    }
-    draw();
-}
-
-function stopNerveAnimation() {
-    if (nerveAnimId) { cancelAnimationFrame(nerveAnimId); nerveAnimId = null; }
-    var canvas = document.getElementById('nerve-canvas');
-    if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-}
-
-
-function startWaveAnimation() {
-    var wrapper = document.querySelector('.image-wrapper');
-    var canvas = document.getElementById('ossicle-canvas');
-    var rect = wrapper.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    var ctx = canvas.getContext('2d');
-    var phase = 0;
-    var x1 = rect.width  * 0.575;
-    var y1 = rect.height * 0.475;
-    var x2 = rect.width  * 0.655;
-    var y2 = rect.height * 0.385;
-    var dx = x2 - x1, dy = y2 - y1;
-    var len = Math.sqrt(dx*dx + dy*dy);
-    var angle = Math.atan2(dy, dx);
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.save();
-        ctx.translate(x1, y1);
-        ctx.rotate(angle);
-        ctx.beginPath();
-        for (var x = 0; x <= len; x++) {
-            var y = 10 * Math.sin(0.08 * x + phase);
-            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        // Akış yönünü gösteren oklar
+        if (Math.abs(hiz) > 0.25) {
+            for (var j = 0; j < 3; j++) {
+                var q = yolNokta(c.Y, 0.25 + j * 0.25);
+                ctx.save(); ctx.globalAlpha = Math.min(1, (Math.abs(hiz) - 0.25) * 2);
+                kosebent(q.x, q.y, q.aci + (hiz > 0 ? 0 : Math.PI), '#ffffff', 0.75);
+                ctx.restore();
+            }
         }
-        ctx.strokeStyle = 'rgba(30,80,200,0.95)';
-        ctx.lineWidth = 4;
-        ctx.setLineDash([6, 10]);
-        ctx.shadowColor = 'rgba(30,80,200,0.5)';
-        ctx.shadowBlur = 6;
-        ctx.stroke();
-        ctx.restore();
-        phase -= 0.04;
-        waveAnimId = requestAnimationFrame(draw);
-    }
-    draw();
-}
-
-function stopWaveAnimation() {
-    if (waveAnimId) { cancelAnimationFrame(waveAnimId); waveAnimId = null; }
-    var canvas = document.getElementById('ossicle-canvas');
-    if (canvas) { canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height); }
-}
-
-function showStep(step, fromAuto) {
-    if (autoPlaying && !fromAuto) stopAutoPlay();
-    // Hepsini kapat
-    document.getElementById('canal-overlay').style.display = 'none';
-    stopCanalAnimation();
-    // Anatomi modu dışında etiketleri hover moduna al
-    if (step !== -2) {
-        document.querySelectorAll('.label-spot .tr-tooltip').forEach(function(el) {
-            el.style.display = '';
-        });
-    }
-    document.getElementById('cochlea-container').classList.remove('show');
-    document.getElementById('oval-window-container').classList.remove('show');
-    document.getElementById('hotspot-inner').classList.remove('show');
-    document.getElementById('sound-wave-container').classList.remove('show');
-    document.getElementById('drum-ripple-container').classList.remove('show');
-    document.getElementById('ostaki-menu').classList.remove('show');
-    document.getElementById('ostaki-container').classList.remove('show');
-    document.getElementById('eardrum-flex').classList.remove('show');
-    document.getElementById('pressure-wave').classList.remove('show');
-    stopOstakiAnimation();
-    stopEardrumFlex();
-    stopPressureWave();
-    document.getElementById('nerve-signal').classList.remove('show');
-    stopNerveAnimation();
-    document.getElementById('ossicle-flow').classList.remove('show');
-    stopWaveAnimation();
-    document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
-
-    if (step === -2) {
-        document.getElementById('btn-anatomi').classList.add('active');
-        // Tüm etiketleri sabit göster
-        document.querySelectorAll('.label-spot .tr-tooltip').forEach(function(el) {
-            el.style.display = 'flex';
-        });
-        setInfo('Kulak Anatomisi', 'Kulak yapılarının genel görünümü. Etiketlerin üzerine gelerek veya tıklayarak detaylı bilgiye ulaşabilirsiniz.',
-            ['Aurikula', 'Kulak Çanağı', 'Kulak Memesi', 'Dış Kulak Yolu', 'Kıkırdak', 'Şakak Kemiği', 'Kulak Zarı', 'Kemikçikler', 'Yarım Daire Kanalları', 'Salyangoz', 'İşitme Siniri']);
-    } else if (step === 0) {
-        document.getElementById('sound-wave-container').classList.add('show');
-        document.getElementById('btn-outer').classList.add('active');
-        setInfo(
-            'Adım 1 — Dış Kulak',
-            'Ses dalgaları kulak kepçesi (aurikula) tarafından toplanır ve dış kulak yolu boyunca kulak zarına iletilir. Kepçenin şekli, sesin hangi yönden geldiğini belirlemeye yardımcı olur.',
-            ['Aurikula (Kulak Kepçesi)', 'Dış Kulak Yolu', 'Kıkırdak Doku', 'Kulak Zarı (Zara Giriş)']
-        );
-    } else if (step === 1) {
-        document.getElementById('drum-ripple-container').classList.add('show');
-        document.getElementById('ossicle-flow').classList.add('show');
-        document.getElementById('oval-window-container').classList.add('show');
-        document.getElementById('btn-middle').classList.add('active');
-        setTimeout(startWaveAnimation, 50);
-        setInfo(
-            'Adım 2 — Orta Kulak',
-            'Ses dalgaları kulak zarını titreştirir. Bu titreşim; çekiç (malleus), örs (incus) ve üzengi (stapes) kemikçikleri aracılığıyla mekanik olarak güçlendirilip oval pencereye iletilir.',
-            ['Kulak Zarı (Timpanik Membran)', 'Çekiç (Malleus)', 'Örs (İncus)', 'Üzengi (Stapes)', 'Oval Pencere']
-        );
-    } else if (step === 2) {
-        document.getElementById('cochlea-container').classList.add('show');
-        document.getElementById('oval-window-container').classList.add('show');
-        document.getElementById('hotspot-inner').classList.add('show');
-        document.getElementById('nerve-signal').classList.add('show');
-        document.getElementById('btn-cochlea').classList.add('active');
-        setTimeout(startNerveAnimation, 50);
-        setInfo(
-            'Adım 3 — İç Kulak',
-            'Oval penceredeki titreşimler salyangoz (koklea) içindeki lenf sıvısını dalgalandırır. Baziler membran üzerindeki tüy hücreleri bu hareketi elektrik sinyaline dönüştürür ve işitme siniri aracılığıyla beyne iletir.',
-            ['Salyangoz (Koklea)', 'Oval Pencere', 'Lenf Sıvısı (Perilenfа)', 'Tüy Hücreleri', 'İşitme Siniri (N. Koklearis)']
-        );
-    } else if (step === 3) {
-        document.getElementById('ostaki-container').classList.add('show');
-        document.getElementById('ostaki-menu').classList.add('show');
-        document.getElementById('btn-ostaki').classList.add('active');
-        selectOstakiDir(-1);
-        setInfo(
-            'Adım 4 — Östaki Borusu',
-            'Östaki borusu orta kulağı nazofarenkse (boğaza) bağlar. Basınç farkı oluştuğunda açılarak orta kulak basıncını dış ortamla dengeler. Yutak kası kasıldığında (yutkunma, esneme) açılır.',
-            ['Östaki Borusu (Tuba Auditiva)', 'Orta Kulak Boşluğu', 'Kulak Zarı', 'Nazofarenks']
-        );
-    } else if (step === 4) {
-        document.getElementById('canal-overlay').style.display = 'block';
-        document.getElementById('btn-denge').classList.add('active');
-        setTimeout(startCanalAnimation, 50);
-        setInfo(
-            'Adım 5 — Yarım Daire Kanalları',
-            '__HTML__',
-            ['Yatay Kanal (X — Sağ/Sol)', 'Ön Kanal (Y — Öne/Arkaya)', 'Arka Kanal (Z — Yana Eğilme)', 'Endolenf Sıvısı', 'Kupula & Tüy Hücreleri', 'Vestibüler Sinir']
-        );
-        document.getElementById('step-text').innerHTML =
-            'Üç yarım daire kanalı birbirine dik üç eksende konumlanmıştır: '
-            + '<span style="color:#f87171;font-weight:700;">X ekseni</span> sağ-sol dönüşü, '
-            + '<span style="color:#34d399;font-weight:700;">Y ekseni</span> öne-arkaya eğilmeyi, '
-            + '<span style="color:#60a5fa;font-weight:700;">Z ekseni</span> yana eğilmeyi algılar. '
-            + 'Her kanalın içindeki endolenf sıvısı baş hareket ettiğinde akar; bu akım kupula adlı jelatinimsi yapıyı iter. '
-            + 'Kupuladaki tüy hücreleri uyarılarak vestibüler sinir aracılığıyla beyne denge ve konum bilgisi iletilir.';
-        // Sol listedeki kanal isimlerini renklendir
-        var colors = {'Yatay Kanal (X — Sağ/Sol)':'#f87171','Ön Kanal (Y — Öne/Arkaya)':'#34d399','Arka Kanal (Z — Yana Eğilme)':'#60a5fa'};
-        document.querySelectorAll('.struct-item').forEach(function(el) {
-            var c = colors[el.textContent];
-            if (c) { el.style.color = c; el.style.borderLeftColor = c; }
-        });
-    } else if (step === -1) {
-        setInfo('İşitme Mekanizması Simülasyonu', 'Bir adım seçerek animasyonu görüntüleyin.', ['—']);
-    }
-}
-
-// ===== YARIM DAİRE KANALLARI ANİMASYONU =====
-var canalRAF = null;
-var canalFrame = 0;
-
-// Yarım daire kanallarının görsel merkezi (görseldeki konuma göre)
-// top ~13%, left ~78% civarı
-var CANAL_CX = 0.662; // görsel genişliğine göre merkez x
-var CANAL_CY = 0.241; // görsel yüksekliğine göre merkez y
-var CANAL_R  = 0.065; // yarıçap (görsel genişliğine oranla)
-
-function startCanalAnimation() {
-    var canvas = document.getElementById('canal-canvas');
-    var img = document.querySelector('.image-wrapper img');
-    var rect = img.getBoundingClientRect();
-    canvas.width  = rect.width;
-    canvas.height = rect.height;
-    var ctx = canvas.getContext('2d');
-    canalFrame = 0;
-
-    var W = canvas.width, H = canvas.height;
-    var cx = CANAL_CX * W;
-    var cy = CANAL_CY * H;
-    var r  = CANAL_R  * W;
-
-    // 3 kanal: X=yatay(sağ/sol), Y=ön/arka, Z=yana
-    var canals = [
-        { label: 'X  Sağ / Sol',    color: '#f87171', tiltX: 0,    tiltY: 0,    phase: 0,    startAngle: 0              },
-        { label: 'Y  Öne / Arkaya', color: '#34d399', tiltX: 0.5,  tiltY: 0,    phase: 0.33, startAngle: Math.PI * 2/3  },
-        { label: 'Z  Yana Eğilme',  color: '#60a5fa', tiltX: 0,    tiltY: 0.5,  phase: 0.66, startAngle: Math.PI * 4/3  }
-    ];
-
-    function drawEllipse(ctx, cx, cy, rx, ry, rot, color, alpha, lineW) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = lineW;
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 8;
+        // Ampulla ve kupula: kanalın başındaki şişkinlik, içinde akışla bükülen jelatinimsi kapak
+        var a = yolNokta(c.Y, 0.015), nx = -Math.sin(a.aci), ny = Math.cos(a.aci);
+        var egik = 12 * hiz;
+        ctx.save(); ctx.lineCap = 'round';
+        ctx.globalAlpha = 0.9; ctx.fillStyle = c.renk; ctx.shadowColor = c.renk; ctx.shadowBlur = 12 * sc;
+        ctx.beginPath(); ctx.ellipse(a.x * sc, a.y * sc, 15 * sc, 11 * sc, a.aci, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4 * sc;
         ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+        ctx.moveTo((a.x - nx * 10) * sc, (a.y - ny * 10) * sc);
+        ctx.quadraticCurveTo(a.x * sc, a.y * sc, (a.x + nx * 10 + Math.cos(a.aci) * egik) * sc, (a.y + ny * 10 + Math.sin(a.aci) * egik) * sc);
+        ctx.stroke(); ctx.restore();
     }
+}
 
-    function drawParticle(ctx, cx, cy, rx, ry, rot, t, color, phaseOffset) {
-        // 60 derece ileri geri salınım, her kanal farklı başlangıç açısında
-        var baseAngle = phaseOffset; // kanalın kendi başlangıç açısı
-        var swing = (Math.PI / 3) * Math.sin(t * Math.PI * 2); // ±60°
-        var angle = baseAngle + swing;
-        var px = cx + Math.cos(angle) * rx;
-        var py = cy + Math.sin(angle) * ry;
-        var cos = Math.cos(rot), sin = Math.sin(rot);
-        var dx = px - cx, dy = py - cy;
-        px = cx + dx * cos - dy * sin;
-        py = cy + dx * sin + dy * cos;
-        ctx.save();
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = color;
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        ctx.arc(px, py, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+function yolculukCiz(d) {
+    if (!yol.bitti) yol.t += d;
+    if (yol.t > YOL_SURE) { if (yol.surekli) yol.t = 0; else { yol.bitti = true; $('#btn-tek').classList.remove('on'); } }
+    var t = yol.bitti ? -1 : yol.t, aktif = -1, f;
+    if ((f = fazIlerleme(t, 0)) >= 0) { aktif = 0; sesDalgasi(f, 1); }
+    if ((f = fazIlerleme(t, 1)) >= 0) { aktif = 1; zarParilti(1); doku.zar = 4 * Math.sin(f * Math.PI * 14) * Math.sin(f * Math.PI); }
+    if ((f = fazIlerleme(t, 2)) >= 0) {
+        aktif = 2; zincirNabiz(f, 1);
+        doku.kemik = 2.5 * Math.sin(f * Math.PI * 14) * Math.sin(f * Math.PI);
+        doku.zar = 1.5 * Math.sin(f * Math.PI * 14) * (1 - f);
+        if (f > 0.8) ovalPencere(14 + 30 * (f - 0.8), 1);
     }
+    if ((f = fazIlerleme(t, 3)) >= 0) {
+        aktif = 3; sivDalgasi(f, 1); tuyHucreleri([f]);
+        ovalPencere(18, 1 - f);
+    } else if (t >= FAZLAR[3][1] && t < FAZLAR[4][1]) tuyHucreleri([]);
+    if ((f = fazIlerleme(t, 4)) >= 0) { aktif = 4; sinirSinyali(f, 1); }
+    document.querySelectorAll('#yol-faz .zk').forEach(function (b, i) {
+        b.style.background = i === aktif ? FAZ_RENK[i][0] : '';
+        b.style.color = i === aktif ? FAZ_RENK[i][1] : '';
+    });
+}
 
-    function drawLabel(ctx, text, color, idx) {
-        // Etiketler artık canvas dışında gösteriliyor
+/* Görseldeki etikete dokununca açıklama */
+function canvasNokta(e) {
+    var r = fx.getBoundingClientRect(), k = fx.width / r.width;
+    return [(e.clientX - r.left) * k, (e.clientY - r.top) * k];
+}
+function etiketBul(p, pay) {
+    for (var i = etiketKutulari.length - 1; i >= 0; i--) {
+        var b = etiketKutulari[i];
+        if (p[0] >= b.x - pay && p[0] <= b.x + b.w + pay && p[1] >= b.y - pay && p[1] <= b.y + b.h + pay) return b;
     }
+    return null;
+}
+fx.addEventListener('click', function (e) { var b = etiketBul(canvasNokta(e), 8); if (b) etiketSec(b.k); });
+fx.addEventListener('mousemove', function (e) { fx.style.cursor = etiketBul(canvasNokta(e), 0) ? 'pointer' : 'default'; });
 
-    function loop() {
-        ctx.clearRect(0, 0, W, H);
-        canalFrame++;
-        var t = canalFrame / 900; // döngü hızı
+/* =====================================================================
+   7. DOKU HAREKETİ (piksel bükme, WebGL)
+   Kulak zarı ve kemikçik bölgesindeki pikseller resmin içinde kaydırılır.
+   WebGL yoksa ya da görsel okunamıyorsa (ör. dosyaya çift tıklayıp açınca)
+   sessizce kapanır; sayfa düz görselle çalışmaya devam eder.
+   ===================================================================== */
+var gl = null, glHazir = false, glU = {};
+var dokuCanvas = document.getElementById('doku-canvas');
 
-        canals.forEach(function(c, i) {
-            var rx = r;
-            var ry = r * (1 - Math.abs(c.tiltX) * 0.55);
-            var rot = c.tiltY * Math.PI * 0.5;
-            var pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 + c.phase * Math.PI * 2);
-            drawEllipse(ctx, cx, cy, rx, ry, rot, c.color, 0.35 + 0.35 * pulse, 2.5);
-            var pt = (t + c.phase) % 1;
-            drawParticle(ctx, cx, cy, rx, ry, rot, pt, c.color, c.startAngle);
-            drawLabel(ctx, c.label, c.color, i);
+function dokuKur() {
+    var img = document.getElementById('ear-img');
+    try {
+        gl = dokuCanvas.getContext('webgl', { premultipliedAlpha: false });
+        if (!gl) return;
+        var vs = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x*0.5+0.5, 0.5-p.y*0.5); gl_Position = vec4(p,0.0,1.0); }';
+        var fs = [
+            'precision mediump float;',
+            'uniform sampler2D tex; uniform vec2 res;',
+            'uniform vec2 zC; uniform vec2 zU; uniform vec2 zAx; uniform float zA;',
+            'uniform vec2 kC; uniform vec2 kAx; uniform vec2 kD; uniform float kA;',
+            'varying vec2 uv;',
+            'void main(){',
+            '  vec2 p = uv * res; vec2 d = vec2(0.0);',
+            '  vec2 n = vec2(-zU.y, zU.x);',
+            '  vec2 q = p - zC; float a = dot(q, zU) / zAx.x; float b = dot(q, n) / zAx.y;',
+            '  float r = a*a + b*b; float f = r < 1.0 ? (1.0 - r) * (1.0 - r) : 0.0;',
+            '  d += n * zA * f;',
+            '  vec2 w = (p - kC) / kAx; float r2 = dot(w, w);',
+            '  d += kD * kA * (1.0 - smoothstep(0.45, 1.0, r2));',
+            '  gl_FragColor = texture2D(tex, (p - d) / res);',
+            '}'].join('\n');
+        function derle(tip, kaynak) { var s = gl.createShader(tip); gl.shaderSource(s, kaynak); gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+        var prog = gl.createProgram();
+        gl.attachShader(prog, derle(gl.VERTEX_SHADER, vs));
+        gl.attachShader(prog, derle(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+        gl.useProgram(prog);
+        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+        var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);   // dosyadan açılınca burada güvenlik hatası olabilir
+        ['tex','res','zC','zU','zAx','zA','kC','kAx','kD','kA'].forEach(function (n) { glU[n] = gl.getUniformLocation(prog, n); });
+        gl.uniform1i(glU.tex, 0);
+        gl.uniform2f(glU.res, GW, GH);
+        // Kulak zarı: uzun ekseni zarın boyunca, normali dış kulak yoluna doğru
+        var ux = P.zarAlt[0] - P.zarUst[0], uy = P.zarAlt[1] - P.zarUst[1], ul = Math.hypot(ux, uy);
+        gl.uniform2f(glU.zC, P.zar[0], P.zar[1]);
+        gl.uniform2f(glU.zU, ux / ul, uy / ul);
+        gl.uniform2f(glU.zAx, ul * 0.56, 62);
+        // Kemikçik zinciri: titreşim oval pencereye doğru (piston hareketi)
+        var kx = P.oval[0] - P.orsUc[0], ky = P.oval[1] - P.orsUc[1], kl = Math.hypot(kx, ky);
+        gl.uniform2f(glU.kC, 1050, 495);
+        gl.uniform2f(glU.kAx, 135, 112);
+        gl.uniform2f(glU.kD, kx / kl, ky / kl);
+        glHazir = true;
+    } catch (e) {
+        glHazir = false;
+        if (window.console) console.info('Doku hareketi kapalı:', e && e.message);
+    }
+}
+
+function dokuCiz() {
+    var gerek = glHazir && dokuAcik && (Math.abs(doku.zar) > 0.05 || Math.abs(doku.kemik) > 0.05);
+    if (!gerek) { if (dokuCanvas.style.display !== 'none') dokuCanvas.style.display = 'none'; return; }
+    if (dokuCanvas.width !== fx.width || dokuCanvas.height !== fx.height) { dokuCanvas.width = fx.width; dokuCanvas.height = fx.height; }
+    dokuCanvas.style.display = 'block';
+    gl.viewport(0, 0, dokuCanvas.width, dokuCanvas.height);
+    gl.uniform1f(glU.zA, doku.zar);
+    gl.uniform1f(glU.kA, doku.kemik);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+/* =====================================================================
+   8. TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Kulak zarının titreşimi iç kulağa nasıl ulaşır?',
+    c: ['Hava yoluyla doğrudan salyangoza geçer', 'Çekiç, örs ve üzengi kemikçikleriyle oval pencereye iletilir', 'Östaki borusuyla iç kulağa taşınır', 'İşitme siniriyle iç kulağa iletilir'], d: 1,
+    a: 'Kulak zarına bağlı çekiç titreşimi örse, örs üzengiye aktarır; üzengi tabanı oval pencereyi iterek salyangozdaki sıvıyı titreştirir.', git: ['yolculuk', 'orta'] },
+  { s: 'Uçak yükselirken kulağımız neden tıkanmış gibi olur?',
+    c: ['Dış basınç azalır; orta kulaktaki hava kulak zarını dışa doğru iter', 'Dış basınç artar; kulak zarı içe doğru itilir', 'Salyangozdaki sıvı azalır', 'Dış kulak yolu daralır'], d: 0,
+    a: 'Yükseklerde dış hava basıncı düşer, orta kulaktaki basınç eski değerinde kalır. Zar dışa gerilir ve iyi titreşemez. Yutkununca Östaki borusu açılır ve basınç eşitlenir.', git: ['basinc'] },
+  { s: 'Başımızı sağa-sola çevirdiğimizi kulağımızın hangi bölümü algılar?',
+    c: ['Salyangoz', 'Yarım daire kanalları', 'Kulak zarı', 'Östaki borusu'], d: 1,
+    a: 'Baş döndüğünde yarım daire kanallarındaki endolenf akar, kupulayı büker ve tüy hücreleri uyarılır. Sağa-sola dönüşü yatay kanal algılar.', git: ['denge'] }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'soru';
+    d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+    var sk = d.querySelector('.secenekler');
+    q.c.forEach(function (c, j) {
+        var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+        b.addEventListener('click', function () {
+            tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+            $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
         });
+        sk.appendChild(b);
+    });
+    $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('yapi'); });
 
-        // Merkez nokta
-        ctx.save();
-        ctx.globalAlpha = 0.7;
-        ctx.fillStyle = '#a78bfa';
-        ctx.shadowColor = '#a78bfa';
-        ctx.shadowBlur = 10;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        canalRAF = requestAnimationFrame(loop);
-    }
-    loop();
+function sonucYaz() {
+    var kap = $('#karsilastir'); kap.innerHTML = '';
+    TAHMIN.forEach(function (q, i) {
+        var d = document.createElement('div'); d.className = 'kars';
+        var t = tahmin[i], durumY;
+        if (t == null) durumY = '<p class="d">Tahmin yapılmadı.</p>';
+        else if (t === q.d) durumY = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+        else durumY = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+        d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + durumY +
+            '<p style="margin:6px 0">Gözlem: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+        var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Simülasyonda göster';
+        b.addEventListener('click', function () {
+            if (q.git[1]) document.querySelectorAll('#yol-serit button').forEach(function (x) { x.classList.toggle('on', x.dataset.mod === q.git[1]); });
+            adimaGit(q.git[0]);
+        });
+        d.appendChild(b);
+        kap.appendChild(d);
+    });
 }
 
-function stopCanalAnimation() {
-    if (canalRAF) { cancelAnimationFrame(canalRAF); canalRAF = null; }
-    var canvas = document.getElementById('canal-canvas');
-    if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-}
+var TEST = [
+  { s: 'Ses dalgalarının mekanik titreşime dönüştüğü ilk yapı hangisidir?',
+    c: ['Kulak kepçesi', 'Kulak zarı', 'Oval pencere', 'Salyangoz'], d: 1,
+    a: 'Dış kulak yolundan gelen ses dalgaları kulak zarına çarpar ve onu titreştirir. Bu titreşim kemikçiklere aktarılır.' },
+  { s: 'Titreşimin sinirsel uyarıya dönüştüğü tüy hücreleri nerede bulunur?',
+    c: ['Yarım daire kanallarında', 'Orta kulak boşluğunda', 'Salyangozdaki Corti organında', 'Östaki borusunda'], d: 2,
+    a: 'İşitme almaçları salyangozdaki Corti organında bulunan tüy hücreleridir. Uyarı işitme siniriyle beyne gider.' },
+  { s: 'Üzengi kemiğinin tabanı hangi yapıya oturur?',
+    c: ['Kulak zarına', 'Yuvarlak pencereye', 'Oval pencereye', 'Östaki borusuna'], d: 2,
+    a: 'Üzengi tabanı oval pencereye oturur ve onu bir piston gibi iterek salyangozdaki sıvıyı titreştirir. Kulak zarına bağlı olan kemikçik çekiçtir.' },
+  { s: 'Östaki borusunun görevi hangisidir?',
+    c: ['Sesi güçlendirmek', 'Orta kulak basıncını dış ortam basıncına eşitlemek', 'Baş hareketlerini algılamak', 'Uyarıyı beyne iletmek'], d: 1,
+    a: 'Östaki borusu orta kulağı yutağa bağlar; yutkunma ve esnemeyle açılarak kulak zarının iki yanındaki basıncı eşitler.' },
+  { s: 'Sesin kulakta izlediği yol hangisinde doğru sıralanmıştır?',
+    c: ['Kulak zarı → kulak yolu → örs → çekiç → üzengi → salyangoz',
+        'Kulak yolu → kulak zarı → çekiç → örs → üzengi → oval pencere → salyangoz',
+        'Kulak yolu → oval pencere → çekiç → örs → üzengi → kulak zarı',
+        'Kulak yolu → kulak zarı → üzengi → örs → çekiç → salyangoz'], d: 1,
+    a: 'Ses kulak yolundan kulak zarına gelir; titreşim çekiç → örs → üzengi sırasıyla oval pencereye, oradan salyangoza geçer.' },
+  { s: 'Baş döndüğünde yarım daire kanallarında tüy hücrelerini uyaran olay hangisidir?',
+    c: ['Kulak zarının titreşmesi', 'Endolenfin akıp kupulayı bükmesi', 'Östaki borusunun açılması', 'Oval pencerenin itilmesi'], d: 1,
+    a: 'Baş dönünce kanaldaki endolenf eylemsizlik nedeniyle geride kalır ve akar; bu akım kupulayı büker, kupuladaki tüy hücreleri uyarılır.' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'soru';
+    d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+    var sk = d.querySelector('.secenekler');
+    q.c.forEach(function (c, j) {
+        var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+        b.addEventListener('click', function () {
+            if (testCevap[i] != null) return;
+            testCevap[i] = j;
+            sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+            var dogruMu = j === q.d;
+            if (!dogruMu) b.classList.add('yanlis');
+            d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dogruMu ? 'iyi' : 'kotu') + '"><b>' + (dogruMu ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+            var cevaplanan = testCevap.filter(function (x) { return x != null; }).length;
+            var dogru = testCevap.filter(function (x, k) { return x === TEST[k].d; }).length;
+            $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';
+        });
+        sk.appendChild(b);
+    });
+    $('#test').appendChild(d);
+});
 
+/* =====================================================================
+   9. BAŞLAT
+   ===================================================================== */
+try { if (localStorage.getItem('kulak-doku') === '0') { dokuAcik = false; $('#onay-doku').checked = false; } } catch (e) {}
+(function () {
+    var img = document.getElementById('ear-img');
+    function hazir() { dokuKur(); $('#onay-doku-kap').hidden = !glHazir; }
+    if (img.complete && img.naturalWidth) hazir(); else img.addEventListener('load', hazir);
+})();
+// Sahne başlangıçta "Kulağın yapısı" bölümünde bekler
+document.querySelector('#b-yapi .sahne-yer').appendChild($('#sahne-kap'));
+requestAnimationFrame(dongu);
 </script>
 </body>
 </html>

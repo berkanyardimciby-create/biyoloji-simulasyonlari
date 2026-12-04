@@ -6,7 +6,8 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 ## kulak
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|
-| `kulak-anatomi.svg` | Özgün çizim, SVG kodu ile üretildi (`_uretim/kulak_svg_uret.py`). Dış görsel kullanılmadı. | Proje yazarı | Depo lisansı | ✅ |
+| `kulak-gercekci.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (2026-12-03). Beyaz kenarları kırpıldı, 1800x1160 webp'ye çevrildi. Salyangoz tabanındaki pembe leke kullanıcının isteğiyle silindi (OpenCV inpaint). Görselde yazı yok; etiketler, animasyonlar ve kulak zarı/kemikçik hareketi (WebGL piksel bükme) kodla yapılıyor. 2026-12-04'ten beri sayfanın ana görseli | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ görseli olduğu için telif koruması beklenmiyor | 🟢 Sayfada "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
+| `kulak-anatomi.svg` | Özgün çizim, SVG kodu ile üretildi (`_uretim/kulak_svg_uret.py`). Dış görsel kullanılmadı. 2026-12-04'ten beri sayfada kullanılmıyor, dosya yerinde duruyor (eski sayfa: `eski/kulak/index-SVG-YEDEK-2026-12-04.html`) | Proje yazarı | Depo lisansı | ✅ |
 | (eski) gömülü `kulak.jpg` | Bilinmiyor, ticari stok görsel olabilir | ? | ? | ❌ Yayınlanmayacak, yerine `kulak-anatomi.svg` geçti |
 
 ## goz
