@@ -3,6 +3,11 @@
 Dışarıdan alınan her görsel, ses, veri ya da kütüphane buraya yazılır:
 simülasyon | dosya | kaynak | yazar | lisans | durum.
 
+## ana sayfa
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `ortak/anadolu-parsi.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini anadolu parsı .jpeg`, 2816x1536). Yüz çevresinden kırpıldı, 680x723 webp'ye çevrildi (2026-12-05). Ana sayfadaki kodla çizilmiş pars başının yerine geçti (eski çizim: `eski/ana-sayfa-pars-cizimi-SVG-YEDEK-2026-12-05.html`) | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ görseli olduğu için telif koruması beklenmiyor | 🟢 Görselin altında "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
+
 ## kulak
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|
@@ -25,8 +30,8 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 ## siniflandirma
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|
-| `tailwind-3.4.17.js` | https://cdn.tailwindcss.com/3.4.17 (okul ağında CDN engellenebildiği için depoya kondu) | Tailwind Labs | MIT | ✅ |
-| Wikipedia'dan anlık yüklenen canlı görselleri | en.wikipedia.org API (pageimages; yalnız özgür lisanslı görseller döner) | Her görselin kendi yazarı | Wikimedia Commons'taki kendi lisansı | ✅ Görselin üstünde yazar ve lisans gösteriliyor; dosya sayfasına bağlantı var (2026-12-01) |
+| Wikipedia'dan anlık yüklenen canlı görselleri | en.wikipedia.org API (pageimages; yalnız özgür lisanslı görseller döner) | Her görselin kendi yazarı | Wikimedia Commons'taki kendi lisansı | ✅ Görselin üstünde yazar ve lisans gösteriliyor; dosya sayfasına bağlantı var (2026-12-01). 2026-12-05: keşif bölümündeki grup kartları da aynı yolla görsel çekiyor; her kartta dosya sayfasına (yazar, lisans) giden ⓘ bağlantısı var. Tailwind kaldırıldı. |
+| `index.html` içindeki `HARITA` (yaşadığı yer haritası) | Natural Earth 1:110m Admin 0 – Countries, https://www.naturalearthdata.com/ (GeoJSON: github.com/nvkelso/natural-earth-vector) | Natural Earth | Kamu malı (public domain) | ✅ 2026-12-05: ülke sınırları 18 bölgede birleştirildi, kodla SVG yoluna çevrildi; dosya depoda, internet gerekmez. Bölge/yaşam alanı bilgileri (`YASAM`) genel biyoloji bilgisiyle yazıldı |
 
 ## menstrual-dongu
 | dosya | kaynak | yazar | lisans | durum |

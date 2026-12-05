@@ -18,7 +18,7 @@ const SIMULASYONLAR = [
   { id: "goz", baslik: "Göz ve Görme", aciklama: "Gözün katmanları, görüntünün oluşumu, uyum ve 10 göz kusurunun düzeltilmesi; renk görme ön taraması.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "kulak", baslik: "Kulak ve İşitme", aciklama: "Ses dalgasının kulakta sinir uyarısına dönüşmesi.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "koleoptil", baslik: "Koleoptil Yönelme Deneyi", aciklama: "Işığın yönünü değiştir, oksinin bitkiyi nasıl büktüğünü izle.", sinif: 11, tema: "tepki", tur: "Klasik deney", durum: "yayinda" },
-  { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "Canlıları ortak özelliklerine göre doğru gruplara yerleştir.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "yayinda" },
+  { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "İki canlının hangi basamakta ayrıldığını gör, 6 alemden alt gruplara inerek ayırıcı özellikleri keşfet, canlıları doğru gruplara yerleştir.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "yayinda" },
   { id: "arthropoda-anahtari", baslik: "Arthropoda Tayin Anahtarı", aciklama: "Eklem bacaklıları sorularla adım adım tanımla.", sinif: 9, tema: "organizasyon", tur: "Tayin anahtarı", durum: "yayinda" },
   { id: "mitoz", baslik: "Mitoz Bölünme", aciklama: "Evreleri sırayla izle; kromozom sayısının nasıl korunduğunu gör, kolşisinin etkisini dene.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "yayinda" },
   { id: "mayoz", baslik: "Mayoz Bölünme", aciklama: "Krossing over, kromozom sayısının yarıya inişi ve dört farklı hücre; ayrılmamanın sonucunu ve kromozom anomalilerini gör.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "yayinda" },
