@@ -7,39 +7,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koleoptil Deneyleri</title>
 <style>
+/* Arayüz renkleri ortak/stil.css'ten (11. sınıf moru); çizimlerdeki bitki yeşilleri SVG içinde sabit. */
 :root{
-  --bg:#f5f8f1; --card:#ffffff; --ink:#1f2a1c; --muted:#5b6956; --line:#dde5d5;
-  --green:#3f8f3a; --green-d:#2c6a28; --green-soft:#e7f4df;
+  --bg:var(--zemin); --card:var(--kart); --ink:var(--metin); --muted:var(--metin-3); --line:var(--cizgi);
+  --green:var(--s11); --green-d:var(--s11-yazi); --green-soft:var(--s11-acik);
   --auxin:#ff8a1f; --auxin-soft:#fff1e2; --sun:#f2b800; --sun-soft:#fff8d6;
   --blue:#2f6fd6; --blue-soft:#e8f0fd; --good:#2e8b3d; --good-soft:#e3f4e5;
   --bad:#c9412f; --bad-soft:#fbe7e3; --mid:#b07a00; --mid-soft:#fff3d1;
 }
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
-button{font:inherit;cursor:pointer}
+button{cursor:pointer}
 h1,h2,h3{line-height:1.25;margin:0}
 p{margin:.4em 0 .8em}
 
-/* üst bar */
-.top{background:linear-gradient(120deg,#2c6a28,#4d9c3f);color:#fff;padding:14px 20px 0;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.brand{display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto}
-.logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px}
-.brand h1{font-size:22px}
-.brand p{margin:0;font-size:14px;opacity:.85}
-.tabs{display:flex;gap:6px;max-width:1200px;margin:12px auto 0;overflow-x:auto}
-.tabs button{border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 18px;border-radius:12px 12px 0 0;font-weight:600;white-space:nowrap}
-.tabs button.on{background:var(--bg);color:var(--green-d)}
-main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
-.tab{display:none}.tab.on{display:block}
+/* ortak sayfa düzeni (kulak, göz ile aynı) */
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 16px}
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+.bolum{display:none;font-size:17px;line-height:1.55}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.ince{color:var(--metin-3);font-size:15px}
+.ileri{margin-top:14px}
 
-/* ortak */
+/* tahmin, sonuç, test (kulak ile aynı) */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+
+/* bölüm içi */
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card+.card{margin-top:14px}
 .lead{font-size:18px;color:var(--muted);max-width:820px}
 .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--ink)}
 .btn:hover{border-color:var(--green)}
-.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
-.btn.primary:hover{background:var(--green-d)}
+.btn.primary,.btn.btn-ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
+.btn.primary:hover,.btn.btn-ana:hover{background:var(--vurgu-koyu)}
+.btn.btn-ana:disabled{opacity:.45;cursor:default}
+.btn.btn-ikincil{border-color:var(--cizgi-2)}
 .btn.on{background:var(--green-soft);border-color:var(--green);color:var(--green-d)}
 .seg{display:inline-flex;gap:4px;flex-wrap:wrap}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);align-items:center}
@@ -50,7 +81,7 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
 
 /* 1. bölüm: slaytlar */
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-weight:600;color:var(--muted)}
+.pills button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-weight:600;color:var(--muted)}
 .pills button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green-soft);color:var(--green-d);margin-right:6px;font-size:13px}
 .pills button.on{border-color:var(--green);color:var(--green-d);background:var(--green-soft)}
 .pills button.on .n{background:var(--green);color:#fff}
@@ -60,7 +91,7 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
 .viz svg{width:100%;max-width:340px;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
 .box{border-radius:12px;padding:12px 14px;margin:10px 0}
 .box.tip{background:var(--sun-soft);border:1px solid #f0dc8a}
-.box.key{background:var(--green-soft);border:1px solid #c4e2b4}
+.box.key{background:var(--green-soft);border:1px solid #dcc6ea}
 .box.aux{background:var(--auxin-soft);border:1px solid #ffd2a6}
 .slider-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;width:100%;max-width:340px;font-size:15px}
 .slider-row input{width:100%;accent-color:var(--green)}
@@ -100,7 +131,7 @@ table.cmp td.x{color:var(--muted)}
 
 /* 3. bölüm: deneyler */
 .exp-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
-.exp-nav button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;text-align:left}
+.exp-nav button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;text-align:left}
 .exp-nav button .y{font-size:24px;font-weight:800;color:var(--green)}
 .exp-nav button .t{display:block;font-size:14.5px;color:var(--muted);font-weight:600}
 .exp-nav button.on{border-color:var(--green);background:var(--green-soft)}
@@ -113,8 +144,8 @@ table.cmp td.x{color:var(--muted)}
 .env{font-weight:700;border-radius:10px;padding:6px 12px;background:#1b2238;color:#dfe6ff;font-size:14px}
 .setup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
 .setup{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .2s, box-shadow .2s}
-.setup:hover{border-color:#a9cf98}
-.setup.sel{border-color:var(--green);box-shadow:0 0 0 3px rgba(63,143,58,.18)}
+.setup:hover{border-color:var(--cizgi-2)}
+.setup.sel{border-color:var(--green);box-shadow:0 0 0 3px rgba(123,63,160,.18)}
 .setup-h{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:flex-start;min-height:2.6em}
 .setup-h .num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:13px}
 .setup svg{width:100%;height:auto;border-radius:10px}
@@ -134,7 +165,7 @@ table.cmp td.x{color:var(--muted)}
 .steps li.final .ic{background:var(--sun);color:#3a2c00}
 @keyframes in{to{opacity:1;transform:none}}
 .hint{color:var(--muted);font-style:italic}
-.concl{margin-top:16px;background:var(--green-soft);border:1px solid #c4e2b4}
+.concl{margin-top:16px;background:var(--green-soft);border:1px solid #dcc6ea}
 .concl h3{color:var(--green-d);margin-bottom:6px}
 .next-q{margin-top:8px;font-size:15px;color:var(--muted)}
 
@@ -142,7 +173,7 @@ table.cmp td.x{color:var(--muted)}
 .ray{stroke:#f2b800;stroke-width:2.2;stroke-dasharray:6 5;animation:ray .7s linear infinite}
 @keyframes ray{to{stroke-dashoffset:-11}}
 
-footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13.5px}
+.dipnot{font-size:13.5px;color:var(--metin-3);margin:18px 0 0}
 
 @media (max-width:820px){
   .slide.on{grid-template-columns:1fr}
@@ -154,24 +185,37 @@ footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
-    <div class="logo">🌱</div>
-    <div>
-      <h1>Koleoptil Deneyleri</h1>
-      <p>11. Sınıf Biyoloji · Bitkilerde ışığa yönelme (fototropizma)</p>
-    </div>
-  </div>
-  <nav class="tabs" id="tabs">
-    <button data-tab="t1" class="on">1 · Temel Bilgiler</button>
-    <button data-tab="t2">2 · Malzemeler</button>
-    <button data-tab="t3">3 · Deneyler</button>
-  </nav>
+<div class="sayfa">
+<header class="bas">
+  <span class="rozet">11. sınıf · Bitkilerde tepki</span>
+  <h1>Koleoptil Deneyleri</h1>
+  <p class="giris">Tek yönden ışık alan bir fide neden ışığa doğru kıvrılır? Koleoptilin yapısını ve oksin hormonunu tanı, sonra 1880–1926 arasındaki dört klasik deneyi kendin yaparak ışığa yönelmenin (fototropizma) nasıl açıklandığını izle.</p>
 </header>
 
-<main>
-<!-- ============ 1. TEMEL BİLGİLER ============ -->
-<section class="tab on" id="t1">
+<nav class="adimlar" aria-label="Bölümler">
+  <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+  <button data-adim="temel"><span class="no">2</span>Temel bilgiler</button>
+  <button data-adim="malzeme"><span class="no">3</span>Malzemeler</button>
+  <button data-adim="deney"><span class="no">4</span>Deneyler</button>
+  <button data-adim="sonuc"><span class="no">5</span>Sonuç</button>
+  <button data-adim="test"><span class="no">6</span>Kontrol testi</button>
+</nav>
+
+<!-- ============ 1. TAHMİN ============ -->
+<section class="bolum on" id="b-tahmin">
+  <div class="kart">
+    <h2>Sence ne olacak?</h2>
+    <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; deneyleri yaptıktan sonra karşılaştıracağız.</p>
+    <div id="tahminler"></div>
+    <div class="satir">
+      <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+      <button class="btn btn-ikincil" data-git="temel">Tahminsiz devam et</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. TEMEL BİLGİLER ============ -->
+<section class="bolum" id="b-temel">
   <div class="pills" id="pills">
     <button class="on" data-s="0"><span class="n">1</span>Koleoptil</button>
     <button data-s="1"><span class="n">2</span>Hücreler</button>
@@ -332,8 +376,8 @@ footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
   </div>
 </section>
 
-<!-- ============ 2. MALZEMELER ============ -->
-<section class="tab" id="t2">
+<!-- ============ 3. MALZEMELER ============ -->
+<section class="bolum" id="b-malzeme">
   <h2 style="font-size:26px;color:var(--green-d)">Deneylerde kullanılan malzemeler</h2>
   <p class="lead">Her malzeme bir soruyu test etmek için seçildi. İki şeye bak: <b>ışığı geçiriyor mu?</b> ve <b>oksin gibi bir kimyasal maddeyi geçiriyor mu?</b> Animasyonda üst şeritte ışık, alt şeritte oksin parçacıkları malzemeye çarpıyor.</p>
   <div class="legend"><span><i class="ray-i"></i>Işık</span><span><i class="dot"></i>Oksin</span></div>
@@ -345,10 +389,11 @@ footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
     <tbody></tbody>
   </table>
   </div>
+  <div class="ileri"><button class="btn btn-ana" data-git="deney">Deneylere geç →</button></div>
 </section>
 
-<!-- ============ 3. DENEYLER ============ -->
-<section class="tab" id="t3">
+<!-- ============ 4. DENEYLER ============ -->
+<section class="bolum" id="b-deney">
   <div class="exp-nav" id="expNav"></div>
   <div class="card">
     <div class="exp-head">
@@ -370,10 +415,50 @@ footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
   </div>
   <div class="card why" id="why"></div>
   <div class="card concl" id="concl"></div>
+  <div class="ileri"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
 </section>
-</main>
 
-<footer>11. Sınıf Biyoloji · 1. Tema: Tepki · 4. Etkinlik “Bitkide Tropizma Hareketleri” (ders kitabı s. 35–37)</footer>
+<!-- ============ 5. SONUÇ ============ -->
+<section class="bolum" id="b-sonuc">
+  <div class="kart">
+    <h2>Tahminin ve gözlemin</h2>
+    <div class="karsilastir" id="karsilastir"></div>
+
+    <h3 style="margin-top:22px">Dört deney, tek açıklama</h3>
+    <div class="tablo-kap">
+      <table class="ozet">
+        <thead><tr><th>Deney</th><th>Ne yapıldı?</th><th>Ne gözlendi?</th><th>Sonuç</th></tr></thead>
+        <tbody>
+          <tr><th>1880<br>Darwin</th><td>Ucu kesildi, uca opak ya da saydam başlık geçirildi, taban örtüldü.</td><td>Ucu kesilen ve ucu opak başlıkla kapatılan koleoptil ışığa yönelmedi; saydam başlıklı ve tabanı örtülü olan yöneldi.</td><td>Işığı koleoptilin <b>ucu</b> algılar; uç aşağıya bir sinyal gönderir.</td></tr>
+          <tr><th>1913<br>Boysen-Jensen</th><td>Uç ile gövde arasına jelatin ya da mika konuldu; mika yalnız bir tarafa da yerleştirildi.</td><td>Jelatinde yönelim oldu, mikada olmadı. Mika gölge taraftayken yönelim olmadı, aydınlık taraftayken oldu.</td><td>Sinyal <b>kimyasal bir maddedir</b> ve <b>gölge taraftan</b> aşağı iner.</td></tr>
+          <tr><th>1918<br>Paál</th><td>Karanlıkta kesik uç gövdenin üstüne, bir tarafa gelecek şekilde konuldu.</td><td>Koleoptil, ucun konduğu tarafın tersine kıvrıldı.</td><td>Madde <b>ulaştığı tarafı büyütür</b>; kıvrılmayı maddenin eşit olmayan dağılımı oluşturur.</td></tr>
+          <tr><th>1926<br>Went</th><td>Uçlar agar üzerinde bekletildi; bu agar ucu kesilmiş koleoptile konuldu.</td><td>Oksinli agar büyümeyi sağladı, yana konunca kıvrılma oldu; oksinsiz agar etki etmedi.</td><td>Madde agara geçer ve uç olmadan da etki eder. Bu hormona <b>oksin</b> denir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:16px">Özetle</h3>
+    <ul>
+      <li>Fototropizma zinciri: <b>ışık bir yandan gelir → uç ışığı algılar → oksin gölge tarafa geçer → oksin gölge taraftan aşağı iner → gölge taraftaki hücreler daha çok uzar → koleoptil ışığa doğru kıvrılır</b>.</li>
+      <li>Koleoptil eğilirken hücre sayısı değişmez; eğilme hücre bölünmesiyle değil, hücrelerin <b>boyca uzamasıyla</b> olur.</li>
+      <li>Işık oksini yok etmez, yalnızca yerini değiştirir. Işık her yönden eşit gelirse ya da karanlıkta oksin iki tarafa eşit dağılır ve koleoptil dik büyür.</li>
+      <li>Koleoptilin ışığa doğru yönelmesi <b>pozitif fototropizmadır</b>. Gövde ve yapraklar ışığa dönerek daha çok fotosentez yapar.</li>
+    </ul>
+    <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+  </div>
+</section>
+
+<!-- ============ 6. TEST ============ -->
+<section class="bolum" id="b-test">
+  <div class="kart">
+    <h2>Kontrol testi</h2>
+    <div id="test"></div>
+    <p class="puan" id="test-puan"></p>
+  </div>
+</section>
+
+<p class="dipnot">11. Sınıf Biyoloji · 1. Tema: Tepki · 4. Etkinlik “Bitkide Tropizma Hareketleri” (ders kitabı s. 35–37)</p>
+</div>
 
 <script>
 /* =============================================================
@@ -797,14 +882,17 @@ class Sim{
 }
 
 /* =============================================================
-   Sekmeler
+   Bölümler (adım çubuğu)
    ============================================================= */
-$$('#tabs button').forEach(b=>b.onclick=()=>{
-  $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.tab));
-  MatAnim.active=b.dataset.tab==='t2'; if(MatAnim.active) MatAnim.start();
-  window.scrollTo({top:0});
-});
+function adimaGit(ad){
+  $$('.adimlar button').forEach(b=>b.classList.toggle('on',b.dataset.adim===ad));
+  $$('.bolum').forEach(s=>s.classList.toggle('on',s.id==='b-'+ad));
+  MatAnim.active=ad==='malzeme'; if(MatAnim.active) MatAnim.start();
+  if(ad==='sonuc') sonucYaz();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('.adimlar button').forEach(b=>b.onclick=()=>adimaGit(b.dataset.adim));
+$$('[data-git]').forEach(b=>b.onclick=()=>adimaGit(b.dataset.git));
 
 /* =============================================================
    1. Bölüm
@@ -819,7 +907,7 @@ function showSlide(i){
 }
 $$('#pills button').forEach(b=>b.onclick=()=>showSlide(+b.dataset.s));
 $('#prevS').onclick=()=>showSlide(slide-1);
-$('#nextS').onclick=()=>{ if(slide===5) $('#tabs button[data-tab="t2"]').click(); else showSlide(slide+1); };
+$('#nextS').onclick=()=>{ if(slide===5) adimaGit('malzeme'); else showSlide(slide+1); };
 showSlide(0);
 
 // hücre kaydırıcıları
@@ -1240,6 +1328,93 @@ $$('#expLightSeg button').forEach(b=>b.onclick=()=>{
 });
 $('#showAux').onchange=ev=>{expShowAux=ev.target.checked; sims.forEach(s=>{s.o.auxin=expShowAux; s.render();});};
 buildNav(); loadExp(0);
+
+/* =============================================================
+   Tahmin, sonuç, kontrol testi
+   git: ['temel', slayt no] ya da ['deney', deney no]
+   ============================================================= */
+const TAHMIN=[
+ {s:'Işık bir fideye yalnızca bir yandan gelirse koleoptil ne yapar?',
+  c:['Işıktan uzağa doğru kıvrılır','Işığa doğru kıvrılır','Dik büyür, yön değiştirmez','Büyümesi durur'],d:1,
+  a:'Uç ışığı algılar, oksin gölge tarafa geçer. Gölge taraftaki hücreler daha çok uzar ve koleoptil ışığa doğru kıvrılır (pozitif fototropizma).',git:['temel',3]},
+ {s:'Işığı koleoptilin hangi bölümü algılar?',
+  c:['Ucu','Ortasındaki gövde kısmı','Tohumu','Kökü'],d:0,
+  a:'Darwin\'in deneyinde ucu kesilen ya da opak başlıkla kapatılan koleoptil ışığa yönelmedi; yalnızca tabanı örtülen koleoptil yöneldi.',git:['deney',0]},
+ {s:'Koleoptil ışığa doğru kıvrılırken gölge taraftaki hücrelerde ne olur?',
+  c:['Bölünerek sayıları artar','Küçülür','Boyca uzar, sayıları değişmez','Işık alan tarafa göç eder'],d:2,
+  a:'Eğilme hücre bölünmesiyle değil uzamayla olur. Gölge taraftaki hücreler daha çok oksin alır ve daha çok uzar; iki tarafta da hücre sayısı aynı kalır.',git:['temel',1]},
+ {s:'Koleoptilin ucu kesilirse tek yönden gelen ışıkta ne olur?',
+  c:['Yine ışığa doğru kıvrılır','Işığın tersine kıvrılır','Daha hızlı büyür','Büyümez ve yönelmez'],d:3,
+  a:'Uç hem ışığı algılayan hem de oksini üreten bölümdür. Uç gidince gövdeye oksin gelmez; hücreler uzamaz, koleoptil büyümez ve yönelmez.',git:['deney',0]}
+];
+const tahmin=TAHMIN.map(()=>null);
+TAHMIN.forEach((q,i)=>{
+  const d=document.createElement('div'); d.className='soru';
+  d.innerHTML=`<p class="s">${i+1}. ${q.s}</p><div class="secenekler"></div>`;
+  const sk=d.querySelector('.secenekler');
+  q.c.forEach((c,j)=>{
+    const b=document.createElement('button'); b.className='secenek'; b.textContent=c;
+    b.onclick=()=>{tahmin[i]=j; sk.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('sec',k===j));
+      $('#tahmin-kaydet').disabled=tahmin.includes(null);};
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').onclick=()=>adimaGit('temel');
+
+function sonucYaz(){
+  const kap=$('#karsilastir'); kap.innerHTML='';
+  TAHMIN.forEach((q,i)=>{
+    const t=tahmin[i], d=document.createElement('div'); d.className='kars';
+    const durum=t==null?'<p class="d">Tahmin yapılmadı.</p>'
+      :t===q.d?`<p class="d iyi">✓ Tahminin doğruydu: ${q.c[t]}</p>`:`<p class="d kotu">✗ Tahminin: ${q.c[t]}</p>`;
+    d.innerHTML=`<p style="margin:0 0 6px;font-weight:600">${i+1}. ${q.s}</p>${durum}<p style="margin:6px 0">Gözlem: <b>${q.c[q.d]}</b>. ${q.a}</p>`;
+    const b=document.createElement('button'); b.className='btn btn-ikincil'; b.textContent='Simülasyonda göster';
+    b.onclick=()=>{ adimaGit(q.git[0]); if(q.git[0]==='temel') showSlide(q.git[1]); else loadExp(q.git[1]); };
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+const TEST=[
+ {s:'Darwin\'in deneyinde ucuna opak başlık geçirilen koleoptil ışığa yönelmedi, saydam başlık geçirilen yöneldi. Bu sonuç neyi gösterir?',
+  c:['Işığı koleoptilin ucu algılar','Oksin ışıkta yok olur','Işığı koleoptilin gövdesi algılar','Başlık koleoptilin büyümesini durdurur'],d:0,
+  a:'İki başlığın tek farkı ışık geçirmesidir. Işık uca ulaşınca yönelim oluyor, ulaşmayınca olmuyor; demek ki ışığı uç algılar. Saydam başlık, kapatmanın kendisinin etkisiz olduğunu gösteren kontroldür.'},
+ {s:'Boysen-Jensen uç ile gövde arasına jelatin koyunca yönelim oldu, mika koyunca olmadı. Buradan ne çıkarılır?',
+  c:['Mika ışığı geçirmediği için yönelim olmamıştır','Uçtan gövdeye giden sinyal kimyasal bir maddedir','Jelatin oksin üretir','Sinyal ışığın kendisidir'],d:1,
+  a:'Mika ışığı geçirir ama kimyasal madde geçirmez; jelatin ise kimyasal maddeyi geçirir. Sinyal jelatinden geçip mikadan geçemediğine göre kimyasal bir maddedir.'},
+ {s:'Paál karanlıkta kesik ucu gövdenin yalnızca sol tarafına gelecek şekilde koydu. Koleoptil ne yapar?',
+  c:['Sola kıvrılır','Dik büyür','Sağa kıvrılır','Hiç büyümez'],d:2,
+  a:'Uçtaki madde yalnızca sol taraftan aşağı iner ve sol taraftaki hücreler daha çok uzar. Uzun taraf dışta kalır; koleoptil ucun konduğu tarafın tersine, sağa kıvrılır.'},
+ {s:'Went deneyinde ucu kesilmiş koleoptillerin bir grubuna oksinsiz agar konmasının amacı nedir?',
+  c:['Oksini agardan uzaklaştırmak','Koleoptile ışık ulaşmasını engellemek','Kesik yüzeyi kurumaya karşı korumak','Etkinin agardan değil, agara geçen maddeden geldiğini göstermek (kontrol grubu)'],d:3,
+  a:'Oksinsiz agar konan koleoptil büyümedi. Böylece büyümeyi agarın kendisinin değil, uçtan agara geçen maddenin (oksin) sağladığı anlaşıldı.'},
+ {s:'Işık koleoptile soldan gelirse oksin hangi tarafta çoğalır ve koleoptil hangi yöne kıvrılır?',
+  c:['Sağ tarafta çoğalır, koleoptil sola kıvrılır','Sol tarafta çoğalır, koleoptil sola kıvrılır','Sağ tarafta çoğalır, koleoptil sağa kıvrılır','İki tarafa eşit dağılır, koleoptil dik büyür'],d:0,
+  a:'Oksin ışık almayan sağ (gölge) tarafa geçer. Sağ taraftaki hücreler daha çok uzar, koleoptil ışığın geldiği sola kıvrılır.'},
+ {s:'Koleoptilin ışığın geldiği yöne doğru kıvrılması hangi harekettir?',
+  c:['Negatif fototropizma','Pozitif fototropizma','Pozitif gravitropizma','Negatif gravitropizma'],d:1,
+  a:'Uyarı ışıktır (foto-) ve bitki uyarıya doğru yönelir; bu pozitif fototropizmadır.'}
+];
+const testCevap=TEST.map(()=>null);
+TEST.forEach((q,i)=>{
+  const d=document.createElement('div'); d.className='soru';
+  d.innerHTML=`<p class="s">${i+1}. ${q.s}</p><div class="secenekler"></div><div class="geri-yer"></div>`;
+  const sk=d.querySelector('.secenekler');
+  q.c.forEach((c,j)=>{
+    const b=document.createElement('button'); b.className='secenek'; b.textContent=c;
+    b.onclick=()=>{
+      if(testCevap[i]!=null) return;
+      testCevap[i]=j;
+      sk.querySelectorAll('button').forEach((x,k)=>{x.disabled=true; if(k===q.d) x.classList.add('dogru');});
+      const ok=j===q.d; if(!ok) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML=`<div class="geri ${ok?'iyi':'kotu'}"><b>${ok?'Doğru.':'Yanlış.'}</b> ${q.a}</div>`;
+      const n=testCevap.filter(x=>x!=null).length, dg=testCevap.filter((x,k)=>x===TEST[k].d).length;
+      $('#test-puan').textContent=n===TEST.length?`Sonuç: ${dg} / ${TEST.length} doğru`:'';
+    };
+    sk.appendChild(b);
+  });
+  $('#test').appendChild(d);
+});
 </script>
 </body>
 </html>
