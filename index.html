@@ -64,6 +64,19 @@ button { font: inherit; }
   nav.menu { display: flex; flex-wrap: wrap; gap: 4px; }
   nav.menu a { padding: 10px 14px; border-radius: 8px; text-decoration: none; color: var(--metin-2); font-weight: 500; }
   nav.menu a:hover { background: var(--zemin); }
+  /* Sağ üst: hazırlayan, okul, logo (simülasyon sayfalarındaki barla aynı) */
+  .ust-sag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .imza { display: flex; align-items: center; gap: 10px; padding-left: 20px; border-left: 1px solid var(--cizgi); }
+  .imza-yazi { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; text-align: right; }
+  .imza-ad { color: var(--metin); font-weight: 600; font-size: 14px; }
+  .imza-okul { color: var(--metin-3); font-size: 12.5px; }
+  .imza img { display: block; width: 40px; height: 40px; border-radius: 6px; }
+  @media (max-width: 520px) {
+    .imza-yazi { display: none; } .imza { padding-left: 0; border-left: 0; }
+    /* Telefonda logo site adının sağında, menü alt satırda */
+    .ust-sag { display: contents; }
+    header.ust .logo { order: 1; } .imza { order: 2; } nav.menu { order: 3; width: 100%; }
+  }
 
   .giris { padding-top: 48px; padding-bottom: 40px; }
   .ust-etiket { margin: 0 0 24px; font-weight: 600; color: var(--vurgu); letter-spacing: .04em; text-transform: uppercase; font-size: 13px; text-align: center; }
@@ -141,11 +154,17 @@ button { font: inherit; }
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1E6B4E" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="19" cy="13" r="4.5"/><circle cx="10" cy="19" r="1.5"/><circle cx="15" cy="23" r="1.2"/></svg>
       Biyoloji Simülasyonları
     </a>
-    <nav class="menu" aria-label="Ana menü">
-      <a href="#liste">Simülasyonlar</a>
-      <a href="#seriler">Seriler</a>
-      <a href="#ogretmen">Öğretmen köşesi</a>
-    </nav>
+    <div class="ust-sag">
+      <nav class="menu" aria-label="Ana menü">
+        <a href="#liste">Simülasyonlar</a>
+        <a href="#seriler">Seriler</a>
+        <a href="#ogretmen">Öğretmen köşesi</a>
+      </nav>
+      <div class="imza">
+        <span class="imza-yazi"><span class="imza-ad">Mustafa Berkan Yardımcı</span><span class="imza-okul">Mezitli 100. Yıl Anadolu Lisesi</span></span>
+        <img src="ortak/okul-logo.jpg" width="40" height="40" alt="Mezitli 100. Yıl Anadolu Lisesi logosu">
+      </div>
+    </div>
   </div>
 </header>
 
