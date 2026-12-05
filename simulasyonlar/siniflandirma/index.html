@@ -2040,6 +2040,9 @@ var TEST = [
     a: 'Bunlar tek çeneklilerin ayırıcı özellikleridir (ör. buğday, mısır, lale). Çift çeneklilerde ağsı damar, kazık kök ve 4-5’li çiçek görülür.' }
 ];
 soruKur(TEST, '#test', '#test-puan', TEST.map(function () { return null; }));
+
+/* Başka bir sayfadan “…/siniflandirma/index.html#ara” ile gelinirse doğrudan Canlı ara bölümü açılır */
+if (location.hash === '#ara') { adimaGit('ara'); setTimeout(function () { $('#ara-girdi').focus(); }, 300); }
 </script>
 </body>
 </html>

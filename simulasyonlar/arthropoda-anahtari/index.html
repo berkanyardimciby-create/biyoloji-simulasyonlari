@@ -2,160 +2,108 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="../../ortak/stil.css">
 <script src="../../ortak/ortak.js" defer></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthropoda Tayin Sistemi</title>
+<title>Arthropoda Tayin Anahtarı</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+/* Arayüz renkleri ortak/stil.css'ten (9. sınıf mavisi). Tür verileri, şemalar ve fotoğraflar önceki sürümden aynen. */
 :root{
-  --bg:#fff;--bg2:#f8fafc;--bg3:#e2e8f0;
-  --text:#0f172a;--text2:#475569;--text3:#94a3b8;
-  --border:rgba(0,0,0,.09);--border2:rgba(0,0,0,.18);
-  --info-bg:#eff6ff;--info-text:#1d4ed8;--info-border:#93c5fd;
   --sema-cizgi:#334155;--sema-dolgu:#f1f5f9;--sema-vurgu:#dbeafe;
   --sema-et:#0f172a;--sema-ac:#64748b;--sema-uyari:#b45309;
 }
-@media(prefers-color-scheme:dark){
-  :root{--bg:#1e293b;--bg2:#0f172a;--bg3:#0a0f1e;--text:#f1f5f9;--text2:#94a3b8;
-        --text3:#475569;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.18);
-        --info-bg:#1e3a5f;--info-text:#93c5fd;--info-border:#1d4ed8;
-        --sema-cizgi:#cbd5e1;--sema-dolgu:#1e293b;--sema-vurgu:#1e3a5f;
-        --sema-et:#f1f5f9;--sema-ac:#94a3b8;--sema-uyari:#fbbf24;}
-  body{background:#0a0f1e}
-}
-body{font-family:system-ui,-apple-system,sans-serif;background:#e2e8f0;min-height:100vh;
-     display:flex;align-items:flex-start;justify-content:center;padding:20px;color:var(--text)}
-.app{display:grid;grid-template-columns:225px 1fr;min-height:880px;background:var(--bg3);
-     border-radius:16px;overflow:hidden;border:.5px solid var(--border);width:100%;
-     max-width:1180px;box-shadow:0 4px 32px rgba(0,0,0,.14)}
-.sidebar{background:var(--bg);border-right:.5px solid var(--border);padding:12px 9px;
-         overflow-y:auto;max-height:880px}
-#ara{width:100%;padding:7px 10px;border-radius:8px;border:.5px solid var(--border2);
-     background:var(--bg2);color:var(--text);font-size:12.5px;font-family:inherit;margin-bottom:4px}
-#ara:focus{outline:none;border-color:var(--info-border)}
-.genelBtn{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:8px;
-  cursor:pointer;font-size:12.5px;font-weight:600;color:var(--info-text);background:var(--info-bg);
-  border:.5px solid var(--info-border);margin:8px 0 2px;font-family:inherit;transition:all .12s}
-.genelBtn:hover{filter:brightness(1.05)}
-.genelBtn.active{background:var(--info-text);color:var(--bg);border-color:var(--info-text)}
-.genelBtn small{display:block;font-weight:400;font-size:10px;opacity:.8;margin-top:1px}
-.grp-hdr{font-size:9px;font-weight:500;color:var(--text3);text-transform:uppercase;
-         letter-spacing:.1em;padding:14px 8px 5px;display:flex;align-items:center;gap:6px}
-.grp-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.cBtn{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer;
-      font-size:12.5px;color:var(--text2);background:none;border:.5px solid transparent;
-      transition:all .12s;margin-bottom:1px;font-family:inherit}
-.cBtn:hover{background:var(--bg2);color:var(--text);border-color:var(--border2)}
-.cBtn.active{background:var(--info-bg);color:var(--info-text);border-color:var(--info-border);font-weight:500}
-.cBtn i{display:block;font-size:10px;color:var(--text3);font-style:italic;margin-top:1px}
-.cBtn.active i{color:var(--info-text);opacity:.75}
-.main{display:flex;flex-direction:column;min-width:0}
-.main.semaModu .img-panel,.main.semaModu .thumb-row{display:none}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;
-        background:var(--bg);border-bottom:.5px solid var(--border);min-height:42px}
-.tname{font-size:14px;font-weight:600}
-.tname i{font-weight:400;font-style:italic;color:var(--text3);font-size:12px;margin-left:7px}
-.credit{font-size:10px;color:var(--text3);text-align:right;flex-shrink:0}
-.credit a{color:var(--info-text);text-decoration:none}
-.img-panel{position:relative;height:360px;background:var(--bg2);overflow:hidden}
-.img-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-             z-index:10;background:var(--bg2);transition:opacity .3s}
-.img-overlay.hidden{opacity:0;pointer-events:none}
-.spinner{width:26px;height:26px;border:2px solid var(--border2);border-top-color:var(--text);
-         border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.main-photo{width:100%;height:100%;object-fit:contain;display:block;background:var(--bg);padding:8px}
-.thumb-row{display:flex;gap:5px;padding:7px 14px;background:var(--bg);
-           border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);
-           overflow-x:auto;min-height:56px;align-items:center}
-.thumb{width:56px;height:42px;object-fit:cover;border-radius:5px;cursor:pointer;opacity:.55;
-       border:1.5px solid transparent;flex-shrink:0;transition:all .12s}
-.thumb:hover{opacity:.85}
-.thumb.sel{opacity:1;border-color:var(--info-text)}
-.content{flex:1;padding:13px 14px;overflow-y:auto;background:var(--bg3);
-         display:flex;flex-direction:column;gap:10px}
-.desc{background:var(--bg);border:.5px solid var(--border);border-radius:10px;
-      padding:12px 14px;font-size:13px;line-height:1.68;color:var(--text)}
-.lbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;
-     color:var(--text3);margin-bottom:6px}
-.specs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
-.sc{background:var(--bg);border:.5px solid var(--border);border-radius:8px;padding:9px 11px;
-    cursor:pointer;transition:all .12s}
-.sc:hover,.sc.active{border-color:var(--info-border);background:var(--info-bg)}
-.sc-lbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;
-        color:var(--text3);margin-bottom:3px}
-.sc.active .sc-lbl{color:var(--info-text)}
-.sc-val{font-size:12px;font-weight:500;color:var(--text);line-height:1.35}
-.detail{background:var(--bg);border:.5px solid var(--border);border-left:2.5px solid var(--info-border);
-        border-radius:8px;padding:11px 14px;font-size:13px;line-height:1.68;display:none}
-.detail.show{display:block}
-.dtitle{font-size:10px;font-weight:600;color:var(--info-text);text-transform:uppercase;
-        letter-spacing:.07em;margin-bottom:5px}
-.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;
-       gap:8px;color:var(--text3);font-size:13px;text-align:center;padding:20px}
-.hint{font-size:11px;color:var(--text3);padding:2px 2px 0}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.25;margin:0}
+p{margin:.4em 0 .8em}
 
-/* ---- Genel Yapilar semalari ---- */
-.sema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
-.sema-kart{background:var(--bg);border:.5px solid var(--border);border-radius:10px;
-  padding:10px 12px;cursor:pointer;transition:all .12s}
-.sema-kart:hover,.sema-kart.active{border-color:var(--info-border);background:var(--info-bg)}
-.sema-kart b{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px}
-.sema-kart span{display:block;font-size:10.5px;color:var(--text3);line-height:1.45}
-.sema-kutu{background:var(--bg);border:.5px solid var(--border);border-radius:10px;padding:14px}
-.sema-rozet{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.09em;
-  color:var(--sema-uyari);border:1px solid var(--sema-uyari);border-radius:4px;
-  padding:2px 6px;margin-bottom:9px}
-.sema-svg{width:100%;height:auto;display:block;margin:2px 0 6px}
-.sema-metin{font-size:13px;line-height:1.68;margin-top:9px}
-.sema-uyari{font-size:12px;line-height:1.6;margin-top:9px;padding:9px 11px;
-  border-radius:7px;background:var(--info-bg);border-left:2.5px solid var(--sema-uyari);
-  color:var(--text)}
-.sema-uyari b{color:var(--sema-uyari)}
-.sema-kaynak{font-size:10.5px;line-height:1.55;margin-top:10px;padding-top:8px;
-  border-top:.5px solid var(--border);color:var(--text3);word-break:break-word}
+/* ortak sayfa düzeni (kulak, göz, koleoptil ile aynı) */
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.rozet{display:inline-block;background:var(--s9-acik);color:var(--s9-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s9-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 16px}
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-size:14px}
+.adimlar button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s9)}
+.bolum{display:none;font-size:17px;line-height:1.55}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s9-yazi)}
+.ince{color:var(--metin-3);font-size:15px}
+.ileri{margin-top:14px}
+.btn{min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:10px;padding:8px 16px;font-weight:600;color:var(--metin)}
+.btn:hover{border-color:var(--s9)}
+.btn-ana{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
+.btn-ana:hover{background:var(--vurgu-koyu);border-color:var(--vurgu-koyu)}
+.btn-ana:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--s9-acik);border-color:var(--s9);color:var(--s9-yazi)}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dipnot{font-size:13.5px;color:var(--metin-3);margin:18px 0 0}
+
+/* tahmin, sonuç, test (kulak, koleoptil ile aynı) */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s9);background:var(--s9-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s9-acik);color:var(--s9-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:15%}
+table.ozet thead th i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s9-yazi)}
+
+/* ===== 2. Vücut planları (şemalar ve işaretli fotoğraflar) ===== */
+.sema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 14px}
+.sema-kart{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 12px;color:var(--metin)}
+.sema-kart:hover{border-color:var(--cizgi-2)}
+.sema-kart.active{border-color:var(--s9);background:var(--s9-acik)}
+.sema-kart b{display:block;font-size:16px;font-weight:700;margin-bottom:3px}
+.sema-kart span{display:block;font-size:13.5px;color:var(--metin-3);line-height:1.45}
+.sema-kutu{background:#fff;border:1px solid var(--cizgi);border-radius:14px;padding:16px}
+.sema-rozet{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--sema-uyari);border:1px solid var(--sema-uyari);border-radius:6px;padding:3px 8px;margin-bottom:10px}
 .sema-rozet.foto{color:#0f766e;border-color:#0f766e}
-@media(prefers-color-scheme:dark){.sema-rozet.foto{color:#5eead4;border-color:#5eead4}}
-
-/* isaretli fotograf karti */
-.fk-sahne{position:relative;display:block;line-height:0;border-radius:8px;overflow:hidden;
-  background:var(--bg2)}
+.sema-svg{width:100%;height:auto;display:block;margin:2px 0 6px}
+.sema-metin{font-size:16.5px;line-height:1.65;margin-top:10px}
+.sema-uyari{font-size:15.5px;line-height:1.6;margin-top:10px;padding:10px 12px;border-radius:10px;background:#FFF8E6;border-left:4px solid var(--sema-uyari);color:var(--metin)}
+.sema-uyari b{color:var(--sema-uyari)}
+.sema-kaynak{font-size:13px;line-height:1.55;margin-top:10px;padding-top:8px;border-top:1px solid var(--cizgi);color:var(--metin-3);word-break:break-word}
+/* işaretli fotoğraf */
+.fk-sahne{position:relative;display:block;line-height:0;border-radius:10px;overflow:hidden;background:var(--kart-acik)}
 .fk-im{width:100%;height:auto;display:block}
 .fk-bag{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fk-bag line{vector-effect:non-scaling-stroke;fill:none}
 .fk-bag line.golge{stroke:#fff;stroke-width:3.4;opacity:.85}
 .fk-bag line.ana{stroke:#dc2626;stroke-width:1.6;stroke-dasharray:4 2.5}
-.fk-nokta{position:absolute;width:11px;height:11px;border-radius:50%;background:#dc2626;
-  border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);
-  transform:translate(-50%,-50%);pointer-events:none}
-.fk-yazi{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
-  background:#fff;color:#b91c1c;font-size:11.5px;font-weight:700;
-  padding:3px 8px;border-radius:5px;border:1.5px solid #dc2626;line-height:1.2;
-  pointer-events:none;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.fk-yazi i{font-style:normal;opacity:.65;font-size:10px;font-weight:600}
-.fk-yazi{pointer-events:auto;cursor:help;transition:transform .1s,background .1s}
-.fk-yazi:hover,.fk-yazi.vurgu{background:#dc2626;color:#fff;
-  transform:translate(-50%,-50%) scale(1.06);z-index:3}
+.fk-nokta{position:absolute;width:11px;height:11px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none}
+.fk-yazi{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#b91c1c;font-size:13px;font-weight:700;padding:4px 9px;border-radius:6px;border:1.5px solid #dc2626;line-height:1.2;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:auto;cursor:pointer;transition:transform .1s,background .1s}
+.fk-yazi i{font-style:normal;opacity:.65;font-size:11px;font-weight:600}
+.fk-yazi:hover,.fk-yazi.vurgu{background:#dc2626;color:#fff;transform:translate(-50%,-50%) scale(1.06);z-index:3}
 .fk-yazi.vurgu i{opacity:.85}
-.fk-nokta.vurgu{background:#fff;border-color:#dc2626;width:15px;height:15px;
-  box-shadow:0 0 0 3px rgba(220,38,38,.45)}
-.fk-ac{margin-top:9px;padding:10px 12px;border-radius:8px;background:var(--bg2);
-  border:.5px solid var(--border);border-left:2.5px solid #dc2626;
-  font-size:12.5px;line-height:1.65;min-height:62px}
-.fk-ac i{color:var(--text3)}
-.fk-ac b{color:#dc2626;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.fk-nokta.vurgu{background:#fff;border-color:#dc2626;width:15px;height:15px;box-shadow:0 0 0 3px rgba(220,38,38,.45)}
+.fk-ac{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--kart-acik);border:1px solid var(--cizgi);border-left:4px solid #dc2626;font-size:16px;line-height:1.6;min-height:70px}
+.fk-ac i{color:var(--metin-3)}
+.fk-ac b{color:#dc2626;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
 .fk-ac div{margin-top:4px}
-.fk-rozet{font-size:9px;color:var(--text3);border:1px solid var(--border2);
-  border-radius:4px;padding:1px 5px;margin-left:7px;text-transform:none;
-  letter-spacing:0;vertical-align:1px}
-.fk-kaynak{font-size:10px;color:var(--text3);margin-top:7px}
-.fk-kaynak a{color:var(--info-text);text-decoration:none}
-@media(max-width:700px){.fk-yazi{font-size:9.5px;padding:2px 5px}}
+.fk-rozet{font-size:12px;color:var(--metin-3);border:1px solid var(--cizgi-2);border-radius:5px;padding:1px 6px;margin-left:8px;text-transform:none;letter-spacing:0;vertical-align:1px}
+.fk-kaynak{font-size:13px;color:var(--metin-3);margin-top:8px}
+@media(max-width:700px){.fk-yazi{font-size:10.5px;padding:2px 5px}}
 .sema-svg .govde{fill:var(--sema-dolgu);stroke:var(--sema-cizgi);stroke-width:1.6}
 .sema-svg .govde.vurgu{fill:var(--sema-vurgu)}
-.sema-svg .uye{fill:none;stroke:var(--sema-cizgi);stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
+.sema-svg .uye{fill:none;stroke:var(--sema-cizgi);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sema-svg .uye.kalin{stroke-width:2.8}
 .sema-svg .uye.soluk,.sema-svg .soluk{opacity:.45}
 .sema-svg .eklem{fill:var(--sema-dolgu);stroke:var(--sema-cizgi);stroke-width:1.4}
@@ -178,103 +126,275 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#e2e8f0;min-heigh
 .sema-svg .et{font-size:11px;font-weight:700;fill:var(--sema-et)}
 .sema-svg .ac{font-size:9.5px;fill:var(--sema-ac)}
 .sema-svg .uyari{font-size:12px;font-weight:700;fill:var(--sema-uyari)}
-.sema-svg .baslikcik{font-size:11px;font-weight:700;fill:var(--sema-ac);
-  letter-spacing:.06em}
-</style>
-<style id="ortak-bar-uyumu">
-/* "← Tüm simülasyonlar" barı için yerleşim uyumu (ortak.js ekler) */
-html.ortak-bar body { flex-wrap: wrap; align-content: flex-start; }
-html.ortak-bar .ortak-ust-bar { flex: 0 0 calc(100% + 40px); margin: -20px -20px 20px; }
+.sema-svg .baslikcik{font-size:11px;font-weight:700;fill:var(--sema-ac);letter-spacing:.06em}
+
+/* ===== 3. Tayin anahtarı ===== */
+.sinir{background:var(--s9-acik);border-left:4px solid var(--s9);border-radius:10px;padding:10px 14px;font-size:15.5px;margin:6px 0 4px;color:var(--metin-2)}
+.sinir b{color:var(--s9-yazi)}
+.mod{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.duzen{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}
+.grupcip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;border-radius:999px;padding:4px 12px;background:var(--sek-acik);color:var(--sek-yazi);margin-bottom:8px}
+.grupcip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.soruno{font-family:var(--yazi-baslik);font-weight:700;color:var(--s9);font-size:15px;letter-spacing:.02em}
+.sorumetin{font-size:23px;font-weight:700;margin:2px 0 12px;color:var(--metin)}
+.secs{display:grid;gap:10px}
+.sec{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:left;min-height:56px;background:#fff;border:2px solid var(--cizgi);border-radius:14px;padding:10px 14px;color:var(--metin);font-size:17px}
+.sec:hover{border-color:var(--s9)}
+.sec .harf{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-weight:700}
+.sec b{display:block}
+.sec small{display:block;color:var(--metin-3);font-size:14.5px;margin-top:2px}
+.sec svg{width:110px;height:64px;flex:none}
+.sec.ikon{grid-template-columns:auto 110px 1fr}
+.iz{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.iz li{display:flex;gap:10px;align-items:flex-start;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:10px;padding:8px 12px;font-size:15.5px}
+.iz li .n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--s9);color:#fff;font-size:13px;font-weight:700}
+.iz li button{margin-left:auto;flex:none;min-height:36px;border:1px solid var(--cizgi-2);background:#fff;border-radius:8px;font-size:13.5px;padding:0 10px;color:var(--metin-2)}
+.iz li.grup{background:var(--s9-acik);border-color:#BCD5EE;font-weight:700;color:var(--s9-yazi)}
+.iz li.alt{background:#E6F4E6;border-color:#BFDDBF;font-weight:700;color:#1B5326}
+.bos{color:var(--metin-3);font-style:italic;font-size:15.5px}
+.ciplar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cip{font-size:14px;font-weight:600;border-radius:8px;padding:4px 9px;background:var(--s9-acik);color:var(--s9-yazi)}
+.kredi{font-size:12.5px;color:var(--metin-3)}
+.gizem{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:16px;align-items:center;background:var(--kart-acik);border:1px dashed var(--cizgi-2);border-radius:14px;padding:12px;margin-top:10px}
+.gizem img{width:100%;border-radius:10px;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.foto-yok{display:grid;place-items:center;aspect-ratio:4/3;border:1px dashed var(--cizgi-2);border-radius:12px;color:var(--metin-3);font-size:14px;text-align:center;padding:10px}
+.ayir{background:#FFF8E6;border:1px solid #EBD08A;color:#5C4300;border-radius:10px;padding:8px 12px;font-size:15px;margin-bottom:10px}
+.yol{font-size:15px;color:var(--metin-2);margin:2px 0 6px}
+.grupbas{font-family:var(--yazi-baslik);font-size:26px;font-weight:700;color:#1B5326}
+.ornek{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px;align-items:start;border-top:1px solid var(--cizgi);padding-top:12px;margin-top:10px}
+.ornek img{width:100%;border-radius:12px;border:1px solid var(--cizgi);background:#fff;aspect-ratio:4/3;object-fit:cover}
+.ornek .ad{font-family:var(--yazi-baslik);font-size:22px;font-weight:700;color:var(--s9-yazi)}
+.uyari2{background:#E6F4E6;border-left:4px solid #2E7D3A;border-radius:10px;padding:10px 14px;font-size:15.5px;color:#1B5326;margin:8px 0}
+
+/* ===== 4. Türleri incele (katalog) ===== */
+.katalog{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+.liste-kap{background:#fff;border:1px solid var(--cizgi);border-radius:14px;padding:10px;max-height:820px;overflow-y:auto}
+#ara{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--cizgi-2);background:var(--kart-acik);color:var(--metin);font:inherit;font-size:16px}
+#ara:focus{outline:2px solid var(--s9);outline-offset:1px}
+.grp-hdr{font-size:13px;font-weight:700;color:var(--metin-3);text-transform:uppercase;letter-spacing:.06em;padding:14px 6px 6px;display:flex;align-items:center;gap:8px}
+.grp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cBtn{display:block;width:100%;min-height:44px;text-align:left;padding:7px 10px;border-radius:10px;font-size:16px;color:var(--metin);background:none;border:1px solid transparent;margin-bottom:2px}
+.cBtn:hover{background:var(--kart-acik);border-color:var(--cizgi)}
+.cBtn.active{background:var(--s9-acik);color:var(--s9-yazi);border-color:var(--s9);font-weight:600}
+.cBtn i{display:block;font-size:13px;color:var(--metin-3);font-style:italic;font-weight:400}
+.tur-kap{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.tur-bas{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;padding:12px 16px;border-bottom:1px solid var(--cizgi)}
+.tname{font-family:var(--yazi-baslik);font-size:22px;font-weight:700;color:var(--s9-yazi)}
+.tname i{font-family:var(--yazi-govde);font-weight:400;font-style:italic;color:var(--metin-3);font-size:16px;margin-left:8px}
+.credit{font-size:13px;color:var(--metin-3)}
+.img-panel{position:relative;height:380px;background:var(--kart-acik);overflow:hidden}
+.img-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;background:var(--kart-acik);transition:opacity .3s}
+.img-overlay.hidden{opacity:0;pointer-events:none}
+.spinner{width:28px;height:28px;border:3px solid var(--cizgi-2);border-top-color:var(--s9);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.main-photo{width:100%;height:100%;object-fit:contain;display:block;background:#fff;padding:8px}
+.thumb-row{display:flex;gap:8px;padding:8px 16px;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);overflow-x:auto;min-height:62px;align-items:center}
+.thumb{width:68px;height:50px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.6;border:2px solid transparent;flex-shrink:0}
+.thumb:hover{opacity:.9}
+.thumb.sel{opacity:1;border-color:var(--s9)}
+.content{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.desc{font-size:16.5px;line-height:1.65}
+.lbl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--metin-3);margin-bottom:4px}
+.specs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.sc{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:10px;padding:9px 12px;color:var(--metin)}
+.sc:hover{border-color:var(--cizgi-2)}
+.sc.active{border-color:var(--s9);background:var(--s9-acik)}
+.sc-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--metin-3);margin-bottom:3px}
+.sc.active .sc-lbl{color:var(--s9-yazi)}
+.sc-val{font-size:15px;font-weight:600;line-height:1.35}
+.detail{background:var(--kart-acik);border:1px solid var(--cizgi);border-left:4px solid var(--s9);border-radius:10px;padding:11px 14px;font-size:16px;line-height:1.65;display:none}
+.detail.show{display:block}
+.dtitle{font-size:14px;font-weight:700;color:var(--s9-yazi);margin-bottom:4px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;color:var(--metin-3);font-size:16px;text-align:center;padding:20px}
+.hint{font-size:14.5px;color:var(--metin-3)}
+
+@media (max-width:820px){
+  .duzen,.gizem,.ornek,.katalog{grid-template-columns:1fr}
+  .sec.ikon{grid-template-columns:auto 1fr}
+  .sec.ikon svg{grid-column:1 / -1;justify-self:start}
+  .liste-kap{max-height:300px}
+  .img-panel{height:280px}
+}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <input id="ara" placeholder="Tur ara..." oninput="filtrele(this.value)" autocomplete="off">
-    <button class="genelBtn" id="genelBtn" onclick="genelAc()">Genel Yapılar
-      <small>vücut planları ve üyeler</small></button>
-    <div id="liste"></div>
-  </aside>
-  <div class="main" id="main">
-    <div class="topbar">
-      <div class="tname" id="tname">Arthropoda Tayin Sistemi</div>
-      <div class="credit" id="credit"></div>
-    </div>
-    <div class="img-panel">
-      <div class="img-overlay" id="overlay">
-        <div id="overlay-inner"><div class="empty">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          Sol menuden bir tur secin<br>ya da Genel Yapilar'a bakin</div></div>
-      </div>
-      <img id="main-photo" class="main-photo" style="display:none" alt="">
-    </div>
-    <div class="thumb-row" id="thumb-row"></div>
-    <div class="content" id="content">
-      <div class="empty" style="min-height:180px">Tur sectikten sonra tanim ve yapilar burada gorunur</div>
+
+<div class="sayfa">
+<header class="bas">
+  <span class="rozet">9. sınıf · Canlıların sınıflandırılması</span>
+  <h1>Eklem Bacaklılar: Tayin Anahtarı</h1>
+  <p class="giris">Örümcek bir böcek midir? Tespih böceği gerçekten böcek midir? Eklem bacaklıların vücut planlarını tanı, sonra tayin anahtarıyla bir canlıyı adını bilmeden, gördüğün özelliklerden grubuna kadar tanımla.</p>
+</header>
+
+<nav class="adimlar" aria-label="Bölümler">
+  <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+  <button data-adim="plan"><span class="no">2</span>Vücut planları</button>
+  <button data-adim="anahtar"><span class="no">3</span>Tayin anahtarı</button>
+  <button data-adim="turler"><span class="no">4</span>Türleri incele</button>
+  <button data-adim="sonuc"><span class="no">5</span>Sonuç</button>
+  <button data-adim="test"><span class="no">6</span>Kontrol testi</button>
+</nav>
+
+<!-- ============ 1. TAHMİN ============ -->
+<section class="bolum on" id="b-tahmin">
+  <div class="kart">
+    <h2>Sence ne olacak?</h2>
+    <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirince karşılaştıracağız.</p>
+    <div id="tahminler"></div>
+    <div class="satir">
+      <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+      <button class="btn" data-git="plan">Tahminsiz devam et</button>
     </div>
   </div>
+</section>
+
+<!-- ============ 2. VÜCUT PLANLARI ============ -->
+<section class="bolum" id="b-plan">
+  <div class="kart">
+    <h2>Vücut planları</h2>
+    <p class="ince">Bir karta dokun; o yapıların etiketli çizimi ya da işaretli fotoğrafı açılsın. Çizimler fotoğraf değildir, yapıları sadeleştirerek gösterir.</p>
+    <div class="sema-grid" id="semaGrid"></div>
+    <div id="semaAlan"></div>
+    <div class="ileri"><button class="btn btn-ana" data-git="anahtar">Tayin anahtarına geç →</button></div>
+  </div>
+</section>
+
+<!-- ============ 3. TAYİN ANAHTARI ============ -->
+<section class="bolum" id="b-anahtar">
+  <div class="kart">
+    <h2>Tayin anahtarı</h2>
+    <p class="ince">Her soruda canlıda gördüğün özelliği seç. Yanlış seçtiğini düşünürsen “Seçtiklerin” listesinden o soruya geri dön.</p>
+    <div class="sinir"><b>Bu anahtar basitleştirilmiştir.</b> Lise düzeyinde hazırlandı ve yalnızca gözle görülebilen özellikleri kullanır. Seni önce canlının <b>grubuna</b> (ör. kın kanatlılar, örümcekler, yengeçler) götürür; gruptan sonraki sorular yalnızca listemizdeki 27 türü birbirinden ayırır. Bilim insanlarının kullandığı tayin anahtarları binlerce türü kapsar ve büyüteç ya da mikroskopla görülen ayrıntılara (ağız parçaları, kanat damarları, kıl dizilişi) dayanır.</div>
+    <div class="mod">
+      <button class="btn on" id="m-serbest">Serbest kullan</button>
+      <button class="btn" id="m-gizem">Gizemli canlı: fotoğraftan bul</button>
+    </div>
+    <div id="gizemAlan"></div>
+    <div class="duzen">
+      <div id="soruAlan"></div>
+      <div>
+        <h3 style="font-size:18px;margin-bottom:8px">Seçtiklerin</h3>
+        <ul class="iz" id="iz"></ul>
+        <div class="satir" style="margin-top:10px">
+          <button class="btn" id="geriBtn">← Bir soru geri</button>
+          <button class="btn" id="bastanBtn">Baştan başla</button>
+        </div>
+      </div>
+    </div>
+    <div class="ileri"><button class="btn btn-ana" data-git="turler">Türleri incelemeye geç →</button></div>
+  </div>
+</section>
+
+<!-- ============ 4. TÜRLERİ İNCELE ============ -->
+<section class="bolum" id="b-turler">
+  <div class="kart">
+    <h2>Türleri incele</h2>
+    <p class="ince">Listeden bir tür seç. Fotoğraflarına bak, sonra bir yapıya dokunarak işlevini ve hangi grubu tanıttığını oku.</p>
+    <div class="katalog">
+      <div class="liste-kap">
+        <input id="ara" placeholder="Tür ara…" autocomplete="off" aria-label="Tür ara">
+        <div id="liste"></div>
+        <p class="hint" style="margin:12px 6px 4px">Başka bir canlı mı arıyorsun? <a href="../siniflandirma/index.html#ara" target="_blank">Sınıflandırma simülasyonunda ara ↗</a></p>
+      </div>
+      <div class="tur-kap">
+        <div class="tur-bas">
+          <div class="tname" id="tname">Bir tür seç</div>
+          <div class="credit" id="credit"></div>
+        </div>
+        <div class="img-panel">
+          <div class="img-overlay" id="overlay"><div id="overlay-inner"><div class="empty">Soldaki listeden bir tür seç.</div></div></div>
+          <img id="main-photo" class="main-photo" style="display:none" alt="">
+        </div>
+        <div class="thumb-row" id="thumb-row"></div>
+        <div class="content" id="content"><div class="empty" style="min-height:120px">Tür seçtikten sonra tanım ve yapılar burada görünür.</div></div>
+      </div>
+    </div>
+    <div class="ileri"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </div>
+</section>
+
+<!-- ============ 5. SONUÇ ============ -->
+<section class="bolum" id="b-sonuc">
+  <div class="kart">
+    <h2>Tahminin ve gözlemin</h2>
+    <div class="karsilastir" id="karsilastir"></div>
+
+    <h3 style="margin-top:22px">Dört grup, bir bakışta</h3>
+    <div class="tablo-kap">
+      <table class="ozet">
+        <thead><tr><th></th>
+          <th><i style="background:#3B8BD4"></i>Böcekler</th>
+          <th><i style="background:#7F77DD"></i>Keliserliler</th>
+          <th><i style="background:#D4537E"></i>Kabuklular</th>
+          <th><i style="background:#BA7517"></i>Çok ayaklılar</th></tr></thead>
+        <tbody>
+          <tr><th>Vücut kısımları</th><td>Baş, göğüs, karın (3)</td><td>Baş-göğüs ve karın (2); kenelerde kaynaşmış, tek parça</td><td>Baş-göğüs ve karın; çoğunda baş-göğsü sert kabuk (karapaks) örter</td><td>Baş ve çok halkalı uzun gövde</td></tr>
+          <tr><th>Anten</th><td>1 çift</td><td>Yok; ağzın önünde keliserler</td><td>2 çift</td><td>1 çift</td></tr>
+          <tr><th>Yürüme bacağı</th><td>3 çift, göğüste</td><td>4 çift, baş-göğüste</td><td>Gruba göre değişir; on ayaklılarda 5 çift, tespih böceğinde 7 çift</td><td>Çok sayıda: çiyanda her halkada 1 çift, kırkayakta 2 çift</td></tr>
+          <tr><th>Kanat</th><td>Çoğunda 1 ya da 2 çift</td><td>Yok</td><td>Yok</td><td>Yok</td></tr>
+          <tr><th>Solunum</th><td>Trake</td><td>Kitapsı akciğer ya da trake; at nalı yengecinde kitapsı solungaç</td><td>Solungaç; karada yaşayan tespih böceğinde karın ayaklarındaki akciğer benzeri boşluklar</td><td>Trake</td></tr>
+          <tr><th>Listemizdeki örnekler</th><td>Sivrisinek, karasinek, bal arısı, karınca, kelebek, çekirge…</td><td>Örümcekler, akrep, kene, hasatçı örümcek, at nalı yengeci</td><td>Istakoz, karides, yengeçler, tespih böceği</td><td>Kırkayak, çiyan, ev çiyanı</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:16px">Özetle</h3>
+    <ul>
+      <li>Bütün eklem bacaklıların <b>kitin yapılı bir dış iskeleti</b>, <b>eklemli üyeleri</b> ve <b>halkalı (segmentli) vücudu</b> vardır. Dış iskelet esnemediği için büyürken <b>deri değiştirirler</b>.</li>
+      <li>Dört grup en kolay <b>anten</b> ve <b>bacak sayısıyla</b> ayrılır: anten yoksa keliserli, 2 çift antenliyse kabuklu; 1 çift antenli ve 3 çift bacaklıysa böcek, 1 çift antenli ve çok bacaklıysa çok ayaklıdır.</li>
+      <li>Tayin anahtarı gözle görülen özelliklerden yola çıkarak canlıyı <b>grubuna</b> kadar tanımlar. Listemizde olmayan bir canlı da özellikleri doğru seçilirse doğru gruba ulaşır.</li>
+      <li>Halk arasındaki adlar yanıltabilir: <b>tespih böceği</b> böcek değil kabukludur; <b>at nalı yengeci</b> yengeç değil keliserlidir; <b>hasatçı örümcek</b> gerçek bir örümcek değildir; <b>böcek ıstakozu</b> bir kabukludur.</li>
+    </ul>
+    <p>Eklem bacaklıların hayvanlar alemindeki yerini <a href="../siniflandirma/index.html" target="_blank">Sınıflandırma simülasyonunda</a> görebilirsin: “Alemleri keşfet” bölümünde Hayvanlar › Omurgasızlar › Eklembacaklılar yolunu izle. Başka bir canlı mı arıyorsun? <a href="../siniflandirma/index.html#ara" target="_blank">Canlı ara bölümünde ara ↗</a></p>
+    <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+  </div>
+</section>
+
+<!-- ============ 6. TEST ============ -->
+<section class="bolum" id="b-test">
+  <div class="kart">
+    <h2>Kontrol testi</h2>
+    <div id="test"></div>
+    <p class="puan" id="test-puan"></p>
+  </div>
+</section>
+
+<p class="dipnot">9. Sınıf Biyoloji · Canlıların sınıflandırılması · Tür fotoğrafları Wikimedia Commons’tan alınmıştır; fotoğrafçı ve lisans her fotoğrafın yanında yazar. Fotoğraflar için internet bağlantısı gerekir.</p>
 </div>
 
 <script>
+const $=id=>document.getElementById(id);
+const $$=q=>document.querySelectorAll(q);
+
 const GROUPS={
- hexapoda:{label:'Hexapoda — Böcekler',color:'#3B8BD4'},
- chelicerata:{label:'Chelicerata — Keliserliler',color:'#7F77DD'},
- crustacea:{label:'Crustacea — Kabuklular',color:'#D4537E'},
- myriapoda:{label:'Myriapoda — Çok Ayaklılar',color:'#BA7517'}
+ hexapoda:{label:'Böcekler',la:'Hexapoda',color:'#3B8BD4'},
+ chelicerata:{label:'Keliserliler',la:'Chelicerata',color:'#7F77DD'},
+ crustacea:{label:'Kabuklular',la:'Crustacea',color:'#D4537E'},
+ myriapoda:{label:'Çok ayaklılar',la:'Myriapoda',color:'#BA7517'}
 };
 const TAXA=[{"key":"sivrisinek","name":"Sivrisinek","latin":"Culex pipiens","group":"hexapoda","desc":"Diptera (çift kanatlılar) takımındandır: arka kanat çifti küçülüp haltere dönüştüğü için tek çift işlevsel kanadı vardır. Ağız yapısı uzun bir proboscis hâlinde sokucu-emici tiptir; yalnızca dişi kan emer, erkek bitki özsuyuyla beslenir. Kanat damarlarının ve kenarlarının pullarla kaplı olması Culicidae'yi diğer sineklerden ayırır.","specs":[{"l":"Proboscis","v":"Sokucu-emici ağız","d":"Üst ve alt çeneler uzayıp ince bir iğne demeti oluşturur; labium bu demeti saran kılıf gibi çalışır ve deriye girmez, geri kıvrılır. Dişi, yumurtalarını olgunlaştıracak proteini kandan aldığı için kan emer."},{"l":"Halter","v":"Denge organı","d":"Arka kanat çiftinin körelmiş hâlidir ve uçuş sırasında titreşerek jiroskop gibi yön bilgisi üretir. Diptera takımının en ayırt edici yapısıdır."},{"l":"Anten","v":"Duyusal üye","d":"Erkekte yoğun tüylü (plumoz), dişide seyrek tüylüdür; bu fark eşey ayrımında doğrudan kullanılır. Erkek, dişinin kanat çırpma sesini antenindeki Johnston organıyla algılar."},{"l":"Pullu kanat","v":"1 çift, pul örtülü","d":"Kanat damarları ve arka kenarı boyunca dizilmiş pullar bulunur. Bu pul örtüsü sivrisinekleri benzer boydaki diğer küçük sineklerden ayıran temel karakterdir."},{"l":"Trake sistemi","v":"Solunum","d":"Vücut yanlarındaki stigmalardan giren hava, dallanan trake borularıyla doğrudan hücrelere ulaşır. Oksijen kanla taşınmadığı için solunum pigmentine gerek yoktur."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Culex_pipiens_pallens_%28famale%29_by_Japanese.jpg/1280px-Culex_pipiens_pallens_%28famale%29_by_Japanese.jpg","credit":"根川大橋","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Culex_pipiens_pallens_(famale)_by_Japanese.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Culex_pipiens_complex_sp._%2829905326767%29.jpg/1280px-Culex_pipiens_complex_sp._%2829905326767%29.jpg","credit":"Donald Hobern from Copenhagen, Denmark","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Culex_pipiens_complex_sp._(29905326767).jpg"}]},{"key":"sinek","name":"Karasinek","latin":"Musca domestica","group":"hexapoda","desc":"Diptera takımının en yaygın temsilcilerindendir; tek çift zarsı kanadı ve bir çift halteri vardır. Ağız yapısı delici değil yalayıcı-emici tiptir, bu yüzden ısıramaz ancak sıvılaştırabildiği besinle beslenir. İri bileşik gözleri başın büyük bölümünü kaplar ve geniş bir görüş açısı sağlar.","specs":[{"l":"Labellum","v":"Yalayıcı-emici ağız","d":"Proboscisin ucundaki iki yastıkçık, üzerindeki ince kanalcıklarla süngeri andırır ve sıvıyı kılcal etkiyle çeker. Katı besin önce salgılanan tükürükle çözülür, sonra emilir."},{"l":"Halter","v":"Denge organı","d":"Körelmiş arka kanat çiftidir; uçuşta saniyede yüzlerce kez titreşerek gövdenin dönüşünü ölçer. Halteri zarar gören sinek dengeli uçamaz."},{"l":"Bileşik göz","v":"Binlerce ommatidyum","d":"Her ommatidyum kendi merceğiyle görüntünün küçük bir parçasını alır; mozaik görme oluşur. Çözünürlük düşüktür ama hareket algısı çok hızlıdır."},{"l":"Toraks","v":"Çizgili göğüs","d":"Sırt yüzeyindeki dört koyu boyuna şerit, Musca domestica'nın tür düzeyinde tanınmasını sağlar. Kanat ve bacak kasları bu bölümde yoğunlaşmıştır."},{"l":"Tarsus","v":"Yapışkan ayak ucu","d":"Bacak ucundaki pulvillus adı verilen yastıkçıklar salgıladıkları ince sıvı filmiyle düz yüzeye tutunmayı sağlar. Sineğin cama ve tavana konabilmesinin nedeni budur."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Common_house_fly%2C_Musca_domestica.jpg/1280px-Common_house_fly%2C_Musca_domestica.jpg","credit":"USDAgov","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Common_house_fly,_Musca_domestica.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Musca_domestica_-_Housefly.jpg/1280px-Musca_domestica_-_Housefly.jpg","credit":"Apurv013","lic":"CC0","page":"https://commons.wikimedia.org/wiki/File:Musca_domestica_-_Housefly.jpg"}]},{"key":"esekarisi","name":"Eşekarısı","latin":"Vespula germanica","group":"hexapoda","desc":"Hymenoptera (zar kanatlılar) takımındandır ve iki çift zarsı kanadı vardır; ön ve arka kanat, hamulus denen minik kancalarla birbirine tutturulur. Toraks ile abdomen arasındaki belirgin darlık (petiol) bu takımın ayırt edici özelliğidir. Dişilerde yumurtlama borusu (ovipozitor) zehir iğnesine dönüşmüştür.","specs":[{"l":"Petiol","v":"Daralmış bel","d":"Abdomenin ilk segmenti incelerek gövdeyi ikiye ayıran bir sap oluşturur. Bu esneklik, iğnenin hemen her yöne çevrilebilmesini sağlar."},{"l":"Mandibül","v":"Isırıcı-çiğneyici çene","d":"Güçlü, dişli çenelerle odun lifi kazınır ve çiğnenerek yuva kâğıdı üretilir. Aynı çeneler avın parçalanmasında da kullanılır."},{"l":"Zarkanat","v":"2 çift, kancalı","d":"Arka kanadın ön kenarındaki hamulus sırası, ön kanadın kıvrık kenarına geçerek iki kanadı tek bir yüzey hâline getirir. Böylece iki kanat çifti tek kanat gibi çırpılır."},{"l":"Ovipozitor / iğne","v":"Zehir aygıtı","d":"Yalnızca dişilerde bulunur; kökeni yumurtlama borusudur, bu yüzden erkek eşekarısı sokamaz. Arıdan farklı olarak iğne pürüzsüzdür ve tekrar tekrar sokabilir."},{"l":"Bileşik göz","v":"Böbrek biçimli","d":"Antenin tabanını saran girintili yapısıyla arı ve karınca gözünden ayrılır. Renk ve hareket algısı avlanmada kullanılır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Vespula_germanica_%28European_wasp%29_side.jpg/1280px-Vespula_germanica_%28European_wasp%29_side.jpg","credit":"Volodymyr Sorin","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Vespula_germanica_(European_wasp)_side.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/German_Wasp._Vespula_germanica_%2833402569921%29.jpg/1280px-German_Wasp._Vespula_germanica_%2833402569921%29.jpg","credit":"gailhampshire from Cradley, Malvern, U.K","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:German_Wasp._Vespula_germanica_(33402569921).jpg"}]},{"key":"yusufcuk","name":"Yusufçuk","latin":"Sympetrum striolatum","group":"hexapoda","desc":"Odonata takımındandır; iki çift kanadını birbirinden bağımsız çırpabilen ender böceklerdendir, bu yüzden havada asılı kalabilir ve geri uçabilir. Başın neredeyse tamamını kaplayan devasa bileşik gözleri vardır. Larvası (nimf) suda yaşar ve fırlayabilen alt dudağıyla (maske) avlanır.","specs":[{"l":"Bileşik göz","v":"30.000'e yakın ommatidyum","d":"Baş hacminin büyük bölümünü kaplar ve neredeyse 360° görüş sağlar. Bu görme keskinliği, uçarken avını havada yakalamasının temelidir."},{"l":"Bağımsız kanat","v":"2 çift, ayrı çırpılır","d":"Ön ve arka kanat farklı fazlarda hareket edebilir; birbirine kancayla bağlı değildir. Havada durma, ani yön değiştirme ve geri uçuş bu sayede mümkündür."},{"l":"Pterostigma","v":"Kanat ucu leke","d":"Kanadın ön-uç kenarındaki kalınlaşmış renkli hücredir ve kanat ucunun titreşimini sönümler. Tür ayrımında da kullanılan bir karakterdir."},{"l":"Abdomen","v":"Uzun, 10 segmentli","d":"İnce ve uzun karın bölgesi uçuşta dümen görevi görür. Erkekte ikinci segmentte, çiftleşmede kullanılan ikincil üreme organı bulunur."},{"l":"Bacak sepeti","v":"Öne toplanmış bacaklar","d":"Dikenli bacaklar başın altında bir sepet oluşturacak biçimde öne toplanmıştır. Yürümeye elverişli değildir; havada av yakalamaya özelleşmiştir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/A_dragonfly_-_Sympetrum_striolatum_-_Common_Darter_-_geograph.org.uk_-_1540333.jpg/1280px-A_dragonfly_-_Sympetrum_striolatum_-_Common_Darter_-_geograph.org.uk_-_1540333.jpg","credit":"Ian Greig","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:A_dragonfly_-_Sympetrum_striolatum_-_Common_Darter_-_geograph.org.uk_-_1540333.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Common_darter_dragonfly_%28sympetrum_striolatum%29_mature_female_red_abdomen.jpg/1280px-Common_darter_dragonfly_%28sympetrum_striolatum%29_mature_female_red_abdomen.jpg","credit":"Charles J. Sharp","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Common_darter_dragonfly_(sympetrum_striolatum)_mature_female_red_abdomen.jpg"}]},{"key":"ugurbocegi","name":"Uğur böceği","latin":"Coccinella septempunctata","group":"hexapoda","desc":"Coleoptera (kın kanatlılar) takımındandır; ön kanat çifti sertleşerek elytra denen koruyucu kını oluşturmuştur. Uçuş yalnızca altta katlanmış duran zarsı arka kanatlarla yapılır. Hem ergini hem larvası yaprak bitiyle beslendiği için biyolojik mücadelede kullanılır.","specs":[{"l":"Elytra","v":"Kın kanat","d":"Sertleşmiş ön kanat çiftidir; uçuşa katkısı azdır, asıl görevi arka kanatları ve karnı korumaktır. Coleoptera takımının tanımlayıcı yapısıdır."},{"l":"Zarsı arka kanat","v":"Uçuş kanadı","d":"Elytranın altında katlanarak saklanır ve uçuş anında açılır. Katlanma düzeni sayesinde kendisinden çok daha uzun bir kanat küçük bir hacme sığar."},{"l":"Yedi nokta","v":"Desen karakteri","d":"Elytra üzerindeki yedi siyah nokta türe adını verir ve tanınmasını sağlar. Canlı renkler avcılara zehirli olduğunu bildiren uyarı rengidir (aposematizm)."},{"l":"Refleks kanama","v":"Savunma","d":"Tehdit altında bacak eklemlerinden acı ve kötü kokulu sarı hemolenf salgılar. Bu sıvı avcı için itici olduğundan saldırıyı caydırır."},{"l":"Anten","v":"Kısa, topuzlu","d":"Uç kısmı hafifçe kalınlaşmış kısa antenlerdir. Koku alma yoluyla av kolonisinin bulunmasında kullanılır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Siebenpunkt-Marienk%C3%A4fer_%28Coccinella_septempunctata%29_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg/1280px-Siebenpunkt-Marienk%C3%A4fer_%28Coccinella_septempunctata%29_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg","credit":"Stephan Sprinz","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Siebenpunkt-Marienk%C3%A4fer_(Coccinella_septempunctata)_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/P1170487_Coccinella_septempunctata.jpg/1280px-P1170487_Coccinella_septempunctata.jpg","credit":"Darius Baužys","lic":"CC BY 3.0","page":"https://commons.wikimedia.org/wiki/File:P1170487_Coccinella_septempunctata.jpg"}]},{"key":"balarisi","name":"Bal arısı","latin":"Apis mellifera","group":"hexapoda","desc":"Hymenoptera takımındandır; eşekarısı gibi iki çift kancalı zar kanadı ve daralmış beli vardır. Vücudu, poleni tutmaya yarayan dallanmış tüylerle kaplıdır; bu tüy yapısı arıyı eşekarısından ayırır. İşçi arıda arka bacak, polen taşımaya özelleşmiş bir sepet hâlini almıştır.","specs":[{"l":"Korbikula","v":"Polen sepeti","d":"Arka bacağın tibia bölümündeki çukur, çevresini saran sert kıllarla bir sepet oluşturur. İşçi arı ıslatıp topakladığı poleni burada kovana taşır."},{"l":"Dallanmış tüy","v":"Polen tutucu örtü","d":"Arının tüyleri tek bir iplik değil, tüy gibi dallanmış yapılardır ve polen tanelerini elektrostatik olarak tutar. Bu ayrıntı arıyı kılları düz olan eşekarısından ayırır."},{"l":"Dikenli iğne","v":"Tek kullanımlık zehir aygıtı","d":"İğnenin ucundaki geriye dönük dikenler memelilerin esnek derisine takılır; arı ayrılırken iğne ve zehir kesesi kopar. Bu nedenle bal arısı yalnızca bir kez sokabilir."},{"l":"Mum bezi","v":"Abdomen altı salgı","d":"İşçi arının karın segmentlerinin altındaki bezler, petek yapımında kullanılan mumu pul pul salgılar. Mum üretimi yoğun bal tüketimi gerektirir."},{"l":"Proboscis","v":"Emici hortum","d":"Uzayan alt çene ve alt dudak parçaları birleşerek nektar emmeye yarayan bir boru oluşturur. Kullanılmadığında başın altına katlanır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Apis_mellifera_-_Senecio_paludosus_-_Keila.jpg/1280px-Apis_mellifera_-_Senecio_paludosus_-_Keila.jpg","credit":"Ivar Leidus","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_Senecio_paludosus_-_Keila.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Apis_mellifera_carnica_worker_hive_entrance_3.jpg/1280px-Apis_mellifera_carnica_worker_hive_entrance_3.jpg","credit":"Richard Bartz, Munich Makro Freak &amp; Beemaster Hubert Sei","lic":"CC BY-SA 2.5","page":"https://commons.wikimedia.org/wiki/File:Apis_mellifera_carnica_worker_hive_entrance_3.jpg"}]},{"key":"karinca","name":"Karınca","latin":"Camponotus sp.","group":"hexapoda","desc":"Hymenoptera takımındandır ve arılarla akrabadır; ancak işçileri kanatsızdır, yalnızca üreme dönemindeki kraliçe ve erkeklerde kanat bulunur. Bel bölgesindeki bir ya da iki düğümcük (petiolus) karıncanın en kesin tanı karakteridir. Dirsekli (kırık) antenleri onu benzer boydaki diğer böceklerden ayırır.","specs":[{"l":"Petiolus","v":"Düğümcüklü bel","d":"Toraks ile abdomen arasında bir veya iki belirgin düğüm bulunur. Bu düğüm karıncayı, beli düz olan termit ve küçük arılardan ayıran kesin karakterdir."},{"l":"Dirsekli anten","v":"Kırık anten","d":"Antenin ilk segmenti uzundur (skapus), kalan kısım ona dirsek gibi açıyla bağlanır. Koku izini takip etmede kullanılır."},{"l":"Mandibül","v":"Isırıcı çene","d":"Güçlü çeneler taşıma, kazma, kesme ve savunmada kullanılır. Camponotus'ta ağaç oymaya elverişli iri çeneler görülür."},{"l":"Feromon bezi","v":"Kimyasal iletişim","d":"Karınca, karın ucundaki bezlerden bıraktığı feromon iziyle yol tarif eder ve alarm verir. Koloni düzeni büyük ölçüde bu kimyasal iletişime dayanır."},{"l":"Kanatsız işçi","v":"Kast farkı","d":"İşçiler kısır dişilerdir ve kanatları hiç gelişmez. Kanatlı bireyler yalnızca üreme uçuşu döneminde görülür, sonra kraliçe kanatlarını kırar."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Carpenter_ant_%28Camponotus_sp.%29.jpg/1280px-Carpenter_ant_%28Camponotus_sp.%29.jpg","credit":"Juan Carlos Fonseca Mata","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Carpenter_ant_(Camponotus_sp.).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Camponotus_ants_at_Segonzano_Castle.jpg/1280px-Camponotus_ants_at_Segonzano_Castle.jpg","credit":"Syrio","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Camponotus_ants_at_Segonzano_Castle.jpg"}]},{"key":"kelebek","name":"Kelebek","latin":"Vanessa atalanta","group":"hexapoda","desc":"Lepidoptera (pul kanatlılar) takımındandır; kanatları, çatı kiremiti gibi dizilmiş minik pullarla kaplıdır ve renkler bu pullardan doğar. Ağız yapısı, kullanılmadığında saat zembereği gibi kıvrılan emici bir hortumdur (proboscis). Tam başkalaşım geçirir: yumurta, tırtıl, pupa ve ergin evreleri birbirinden tümüyle farklıdır.","specs":[{"l":"Kanat pulu","v":"Renk ve desen","d":"Kanat zarını örten pullar hem pigment hem de ışığı kıran mikro yapılarıyla renk üretir. Parmakla dokunulduğunda dökülen 'toz' bu pullardır."},{"l":"Proboscis","v":"Emici hortum","d":"İki uzun alt çene parçası birleşerek nektar emen bir boru oluşturur; kullanılmayınca sarmal hâlde kıvrılır. Isırma ya da delme yeteneği yoktur."},{"l":"Topuzlu anten","v":"Gündüz kelebeği karakteri","d":"Antenin ucu belirgin bir topuzla biter. Bu özellik gündüz kelebeklerini, anteni tüylü ya da ipliksi olan gece kelebeklerinden (güve) ayırır."},{"l":"Tam başkalaşım","v":"Holometabol gelişim","d":"Tırtıl ile ergin farklı besin ve ortam kullanır, böylece kendi yavrusuyla rekabet etmez. Pupa evresinde vücut neredeyse baştan kurulur."},{"l":"Ön bacak körelmesi","v":"Nymphalidae karakteri","d":"Bu familyada ön bacak çifti küçülmüş ve yürüme işlevini yitirmiştir; kelebek dört bacak üzerinde durur. Körelmiş bacaklar tat almada kullanılır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Red_admiral._%28Vanessa_atalanta%29.jpg/1280px-Red_admiral._%28Vanessa_atalanta%29.jpg","credit":"hedera.baltica","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Red_admiral._(Vanessa_atalanta).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Nefyn_-_Vanessa_atalanta_on_ivy_-_Sep_2025.jpg/1280px-Nefyn_-_Vanessa_atalanta_on_ivy_-_Sep_2025.jpg","credit":"Dominic Nelson","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Nefyn_-_Vanessa_atalanta_on_ivy_-_Sep_2025.jpg"}]},{"key":"cekirge","name":"Çekirge","latin":"Locusta migratoria","group":"hexapoda","desc":"Orthoptera (düz kanatlılar) takımındandır; arka bacak çifti sıçramaya özelleşerek belirgin biçimde kalınlaşmıştır. Ön kanatlar deri kıvamında sertleşip (tegmen) altta katlı duran zarsı arka kanatları korur. Yarı başkalaşım geçirir: yavru, kanatları gelişmemiş küçük bir ergine benzer.","specs":[{"l":"Femur","v":"Sıçrayıcı arka bacak","d":"Arka bacağın uyluk bölümü, güçlü kasları barındıracak biçimde kalınlaşmıştır. Kas gücü bir yay gibi depolanıp aniden boşaltılarak vücut boyunun onlarca katı sıçrama sağlanır."},{"l":"Tegmen","v":"Deri kıvamında ön kanat","d":"Sertleşmiş ön kanatlar uçuşa az katkı verir, asıl görevi arka kanatları korumaktır. Kın kanatlıların elytrasından daha ince ve esnektir."},{"l":"Timpanal organ","v":"İşitme zarı","d":"Karnın ilk segmentinin yanlarındaki gergin zar ses titreşimlerini algılar. Çekirgede kulak başta değil karındadır."},{"l":"Stridulasyon","v":"Ses üretimi","d":"Arka bacaktaki dişli sıra, kanat kenarına sürtülerek ses çıkarır. Bu ses eş çağırma ve rakip uzaklaştırmada kullanılır."},{"l":"Yarı başkalaşım","v":"Hemimetabol gelişim","d":"Pupa evresi yoktur; yavru her deri değiştirmede biraz daha erginleşir ve kanatları kademeli gelişir. Yavru ile ergin aynı besini kullanır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Migratory_Locust_%28Locusta_migratoria%29_%22sedentary%22_phase_..._%2844425263581%29.jpg/1280px-Migratory_Locust_%28Locusta_migratoria%29_%22sedentary%22_phase_..._%2844425263581%29.jpg","credit":"Bernard DUPONT from FRANCE","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Migratory_Locust_(Locusta_migratoria)_%22sedentary%22_phase_..._(44425263581).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Locusta_migratoria_migratoria_black_morph.jpg/1280px-Locusta_migratoria_migratoria_black_morph.jpg","credit":"Eastolany","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Locusta_migratoria_migratoria_black_morph.jpg"}]},{"key":"hamambocegi","name":"Hamam böceği","latin":"Blatta orientalis","group":"hexapoda","desc":"Blattodea takımındandır; yassı, oval gövdesi dar aralıklara girmesini sağlar. Başı, kalkan biçimli pronotumun altında gizlenir ve yukarıdan bakıldığında görünmez. Yumurtalarını ooteka denen sert bir kapsül içinde taşır.","specs":[{"l":"Pronotum","v":"Kalkan biçimli göğüs plakası","d":"Toraksın ilk segmentini örten geniş, yassı plaka başın üzerine doğru uzanır. Başı gizler ve dar yarıklara girerken korur."},{"l":"Uzun ipliksi anten","v":"Duyusal üye","d":"Vücut boyunu aşabilen çok segmentli antenler karanlıkta koku ve dokunma bilgisi toplar. Hamam böceği büyük ölçüde antenleriyle yön bulur."},{"l":"Serkus","v":"Karın ucu duyu üyesi","d":"Karnın ucundaki bir çift kısa uzantı, havadaki en küçük basınç değişimini algılar. Yaklaşan bir el ya da ayağın oluşturduğu hava akımı böylece fark edilir ve kaçış tepkisi tetiklenir."},{"l":"Ooteka","v":"Yumurta kapsülü","d":"Dişi, yumurtalarını sert ve kahverengi bir kapsül içinde taşır ya da güvenli bir yere yapıştırır. Kapsül yumurtaları kurumaya ve fiziksel zarara karşı korur."},{"l":"Yassı gövde","v":"Dorsoventral basıklık","d":"Vücut üstten alta doğru basıktır, bu yüzden çok dar çatlaklara sığar. Bu biçim hem saklanmayı hem ezilmeye direnci artırır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Blatta_orientalis_%289550668754%29.jpg/1280px-Blatta_orientalis_%289550668754%29.jpg","credit":"jacilluch","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Blatta_orientalis_(9550668754).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Blatta_orientalis_male_from_Botevgrad%2C_Bulgaria_02.jpg/1280px-Blatta_orientalis_male_from_Botevgrad%2C_Bulgaria_02.jpg","credit":"Dimitǎr Boevski","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Blatta_orientalis_male_from_Botevgrad,_Bulgaria_02.jpg"}]},{"key":"tarantula","name":"Tarantula","latin":"Brachypelma sp.","group":"chelicerata","desc":"Araneae (örümcekler) takımındandır. Vücut, sefalotoraks (prosoma) ve abdomen (opistosoma) olmak üzere iki bölümlüdür; böceklerdeki gibi ayrı bir baş yoktur ve anten bulunmaz. Dört çift yürüme bacağı vardır. Solunumu, sayfa sayfa dizilmiş zarlardan oluşan kitapsı akciğerlerle yapar.","specs":[{"l":"Sefalotoraks","v":"Baş-göğüs birleşimi","d":"Baş ve göğüs tek bir parça hâlinde kaynaşmıştır; üzerinde gözler, keliserler, pedipalpler ve dört çift bacak bulunur. Böceklerdeki üç bölümlü gövdeden bu yönüyle ayrılır."},{"l":"Keliser","v":"Zehir dişleri","d":"Ağzın önündeki bir çift üye, ucunda zehir kanalı bulunan tırnaklarla biter. Tarantulada keliserler aşağı doğru saplanır; av önce zehirle felç edilir."},{"l":"Pedipalp","v":"Besleme ve çiftleşme üyesi","d":"Bacağa benzeyen ancak altı segmentli olan bir çift üye avın tutulmasında ve tadılmasında kullanılır. Erkekte ucu şişkinleşerek sperm aktarma organına dönüşür."},{"l":"Kitapsı akciğer","v":"Solunum organı","d":"Karnın alt yüzeyinde, üst üste dizilmiş ince zar yaprakları arasından hava geçer ve hemolenfe oksijen aktarılır. Yapı kitap sayfalarını andırdığı için bu adı alır."},{"l":"Spinneret","v":"İpek memesi","d":"Karnın ucundaki ipek bezleri, hava ile temas edince katılaşan protein ipliği üretir. Tarantula ağ kurup avlanmaz; ipeği yuva astarı ve yumurta kesesi için kullanır."},{"l":"Ürtiker tüy","v":"Savunma kılları","d":"Karnın üstündeki kancalı kıllar arka bacakla kazınarak havaya savrulur. Deri ve solunum yollarında şiddetli kaşıntı yaparak avcıyı caydırır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Mexican_redleg_tarantula_%28Brachypelma_emilia%29%2C_Entomica.jpg/1280px-Mexican_redleg_tarantula_%28Brachypelma_emilia%29%2C_Entomica.jpg","credit":"Fungus Guy","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Mexican_redleg_tarantula_(Brachypelma_emilia),_Entomica.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Mexican_Fireleg_Tarantula._Brachypelma._boehmei_-_Flickr_-_gailhampshire.jpg/1280px-Mexican_Fireleg_Tarantula._Brachypelma._boehmei_-_Flickr_-_gailhampshire.jpg","credit":"gailhampshire from Cradley, Malvern, U.K","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Mexican_Fireleg_Tarantula._Brachypelma._boehmei_-_Flickr_-_gailhampshire.jpg"}]},{"key":"akrep","name":"Akrep","latin":"Buthus sp.","group":"chelicerata","desc":"Scorpiones takımındandır. Örümcekler gibi dört çift bacağı ve keliseri vardır, ancak pedipalpleri iri birer kıskaç hâlini almıştır. Karın bölgesi geniş bir ön kısım ile zehir iğnesiyle biten ince, kıvrık bir kuyruktan oluşur. Ultraviyole ışık altında dış iskeleti parlar.","specs":[{"l":"Pedipalp kıskacı","v":"Yakalama üyesi","d":"Örümcekteki besleme üyesinin karşılığı olan pedipalp, akrepte güçlü bir kıskaca dönüşmüştür. Av çoğunlukla kıskaçla tutulur; zehir ancak direnen avda kullanılır."},{"l":"Telson","v":"Zehir iğnesi","d":"Kuyruğun ucundaki şişkin bölüm zehir bezlerini ve sivri iğneyi taşır. Zehir hem avı felç etmek hem savunma için kullanılır."},{"l":"Pectines","v":"Tarak duyu organı","d":"Karnın alt yüzeyinde yalnızca akreplerde bulunan bir çift tarak biçimli organdır. Zemine sürtünerek yüzey dokusunu ve kimyasal izleri, özellikle eş arayışında, algılar."},{"l":"Keliser","v":"Küçük ön çeneler","d":"Ağzın hemen önündeki üç parçalı küçük kıskaçlardır ve avı parçalamada kullanılır. Örümcekteki zehir dişinin karşılığıdır ama akrepte zehirsizdir."},{"l":"Kitapsı akciğer","v":"Solunum organı","d":"Karnın altındaki dört çift açıklıktan (stigma) hava alınır ve yaprak zarlarla gaz değişimi yapılır. Örümceklerle paylaşılan bir Chelicerata karakteridir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Buthus_paris.jpg/1280px-Buthus_paris.jpg","credit":"Slim Alileche","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Buthus_paris.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Common_yellow_scorpion_-_Buthus_occitanus.jpg/1280px-Common_yellow_scorpion_-_Buthus_occitanus.jpg","credit":"Bouke ten Cate","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Common_yellow_scorpion_-_Buthus_occitanus.jpg"}]},{"key":"bahceorumcegi","name":"Bahçe örümceği","latin":"Araneus diadematus","group":"chelicerata","desc":"Araneae takımından, tekerlek biçimli ağ ören bir örümcektir. Sırtındaki haç deseni türe adını verir. Tarantuladan farklı olarak keliserleri karşılıklı çalışır ve avını ağa dolayarak yakalar. Sekiz basit gözü vardır; görme zayıftır, av ağdaki titreşimden algılanır.","specs":[{"l":"Spinneret","v":"İpek memesi","d":"Karnın ucundaki üç çift meme farklı görevler için farklı ipek türleri üretir: taşıyıcı iplik, yapışkan spiral, sarma ipeği ve yumurta kesesi ipeği. Örümcek kendi ağının yapışkan olmayan tellerinde yürür."},{"l":"Tekerlek ağ","v":"Orb web","d":"Merkezden dışa uzanan taşıyıcı teller üzerine yapışkan spiral örülür. Ağ, avı yakalamanın yanında titreşimle av bildiren bir duyu organı gibi çalışır."},{"l":"Keliser","v":"Zehir dişleri","d":"Bir çift diş karşılıklı, kıskaç gibi kapanır; tarantuladaki yukarıdan aşağı saplanan tipten farklıdır. Zehir avı felç eder, salgılanan enzimler dokuyu sıvılaştırır."},{"l":"Sekiz göz","v":"Basit gözler","d":"Dört çift hâlinde dizilmiş basit gözler ışık ve hareketi algılar ancak net görüntü oluşturmaz. Ağ ören örümceklerde asıl duyu titreşimdir."},{"l":"Vücut iki bölüm","v":"Sefalotoraks + abdomen","d":"Anten yoktur ve gövde iki parçadır; bu iki özellik örümceği böcekten kesin olarak ayırır. Bacak sayısı dört çifttir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Araneus_diadematus_1_Julia_C.jpg/1280px-Araneus_diadematus_1_Julia_C.jpg","credit":"Julia Cresswell","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Araneus_diadematus_1_Julia_C.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Araneus_diadematus_MHNT_Femelle_Fronton.jpg/1280px-Araneus_diadematus_MHNT_Femelle_Fronton.jpg","credit":"Didier Descouens","lic":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Araneus_diadematus_MHNT_Femelle_Fronton.jpg"}]},{"key":"kene","name":"Kene","latin":"Ixodes ricinus","group":"chelicerata","desc":"Acari (akarlar) altsınıfındandır ve örümceklerle aynı sınıfta yer alır. Vücut bölümleri kaynaşmıştır: sefalotoraks ile abdomen arasında belirgin bir sınır görülmez, bu yüzden tek parça bir kese gibi görünür. Ergini dört çift bacaklıdır, ancak yumurtadan çıkan larva evresinde yalnızca üç çift bacak bulunur. Kan emdikçe vücut birkaç kat şişebilir.","specs":[{"l":"Kaynaşmış gövde","v":"Tek parça vücut","d":"Örümcekteki iki bölümlü yapı kenede kaynaşarak tek bir kese hâline gelmiştir. Bu, keneyi örümcekten ilk bakışta ayıran özelliktir."},{"l":"Hipostom","v":"Çengelli tutunma organı","d":"Ağız bölgesindeki, geriye dönük dişlerle kaplı uzantı deriye saplanır ve zıpkın gibi tutunur. Bu diş sırası, kenenin çekildiğinde neden kolay çıkmadığını açıklar."},{"l":"Kapitulum","v":"Ağız bölgesi","d":"Öne çıkıntı yapan ve baş sanılan yapı aslında yalnızca ağız parçalarını taşır; gerçek bir baş değildir. Keliser ve pedipalpler burada bulunur."},{"l":"Üç çift bacaklı larva","v":"Gelişim karakteri","d":"Yumurtadan çıkan larvada üç çift bacak vardır, dördüncü çift sonraki deri değişiminde kazanılır. Bu yüzden larva evresi böcekle karıştırılabilir."},{"l":"Şişebilen kütikula","v":"Kan emme uyumu","d":"Dış iskelet katlanabilir yapıdadır ve kan emdikçe genişler. Doymuş dişi, aç hâlinin birçok katı büyüklüğe ulaşır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ixodes_ricinus_%287009684725%29.jpg/1280px-Ixodes_ricinus_%287009684725%29.jpg","credit":"Andy Murray","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Ixodes_ricinus_(7009684725).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Garrapata_com%C3%BAn_%28Ixodes_ricinus%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-06-11%2C_DD_16-29_FS.jpg/1280px-Garrapata_com%C3%BAn_%28Ixodes_ricinus%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-06-11%2C_DD_16-29_FS.jpg","credit":"Diego Delso","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Garrapata_com%C3%BAn_(Ixodes_ricinus),_Hartelholz,_M%C3%BAnich,_Alemania,_2020-06-11,_DD_16-29_FS.jpg"}]},{"key":"hasatci","name":"Hasatçı örümcek","latin":"Phalangium opilio","group":"chelicerata","desc":"Opiliones takımındandır ve gerçek örümcek değildir; halk arasında örümcek sanılır. Sefalotoraks ile abdomen geniş bir yüzeyle birleşiktir, bu yüzden vücut tek parça görünür. İpek bezi ve zehir bezi yoktur, ağ örmez. Avını parçalayarak katı parça yutabilir; bu, gerçek örümceklerde görülmez.","specs":[{"l":"Tek parça gövde","v":"Birleşik vücut","d":"İki vücut bölümü arasında ince bir bel yoktur, geniş bir bağlantı vardır. Bu özellik hasatçıyı gerçek örümcekten ayıran en hızlı ölçüttür."},{"l":"İpek bezi yokluğu","v":"Ağ örmez","d":"Spinneret ve ipek bezi bulunmaz; hasatçı ağ kurmaz, avını gezerek arar. Bu yönüyle Araneae takımından kesin olarak ayrılır."},{"l":"Zehir bezi yokluğu","v":"Zehirsiz","d":"Keliserlerinde zehir bezi yoktur, insana zararsızdır. Yaygın 'çok zehirli ama ısıramaz' söylentisinin bilimsel dayanağı yoktur."},{"l":"Uzun bacak","v":"Duyusal ikinci çift","d":"İkinci bacak çifti diğerlerinden belirgin uzundur ve anten gibi öne uzatılarak zemin yoklanır. Yürümekten çok duyu organı gibi kullanılır."},{"l":"Otomi","v":"Bacak kopartma","d":"Yakalandığında bacağını kopararak kaçar; kopan bacak bir süre seğirerek avcının dikkatini dağıtır. Kopan bacak yeniden oluşmaz."},{"l":"İki göz","v":"Tepe gözcüğü","d":"Sırtın ortasındaki küçük bir tümsek üzerinde yalnızca iki göz bulunur. Gerçek örümceklerdeki sekiz gözden bu yönüyle ayrılır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Phalangium_opilio_%E2%80%94_The_Common_Harvestman.jpg/1280px-Phalangium_opilio_%E2%80%94_The_Common_Harvestman.jpg","credit":"MicrocosmicWorld","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Phalangium_opilio_%E2%80%94_The_Common_Harvestman.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Phalangium_opilio_MHNT_Male.jpg/1280px-Phalangium_opilio_MHNT_Male.jpg","credit":"Didier Descouens","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Phalangium_opilio_MHNT_Male.jpg"}]},{"key":"atnali","name":"At nalı yengeci","latin":"Limulus polyphemus","group":"chelicerata","desc":"Chelicerata alt şubesinin Xiphosura sınıfındandır. Örümcek ve akreplerle aynı alt şubede yer alır ama Arachnida değildir; bu yüzden dosyadaki tek Arachnida dışı keliserlidir. Adında 'yengeç' geçmesine karşın kabuklu değildir: anteni yoktur, bunun yerine keliseri vardır. Kuzeybatı Atlantik kıyılarında yaşar. Yakın akrabaları 450 milyon yıllık fosillerde neredeyse aynı biçimde bulunduğu için 'yaşayan fosil' olarak anılır.","specs":[{"l":"Anten yok, keliser var","v":"Chelicerata karakteri","d":"Antenleri yoktur; ağzın önünde bir çift keliser bulunur. Bu tek ölçüt onu kabuklulardan (iki çift anten) ve böceklerden (bir çift anten) kesin biçimde ayırır."},{"l":"Kitapsı solungaç","v":"Suda solunum","d":"Karnın alt yüzeyinde, kitap sayfaları gibi üst üste dizilmiş ince zar yaprakları sudan oksijen alır. Tarantuladaki kitapsı akciğerin sudaki karşılığıdır; aynı yapının karaya çıkışla nasıl dönüştüğünü gösterir. NOT: bu yapı hayvanın altındadır, buradaki üstten çekilmiş fotoğraflarda görünmez."},{"l":"Telson","v":"Kuyruk dikeni","d":"Uzun, sivri kuyruk bir silah değildir ve sokmaz. Dalga ters çevirdiğinde hayvan bu dikene yaslanarak kendini doğrultur; asıl işlevi budur."},{"l":"Hemosiyanin","v":"Mavi kan","d":"Oksijeni taşıyan pigment bakır içerir ve oksijenle birleşince mavi renk verir. Bizim hemoglobinimiz demir taşır ve kırmızıdır; aynı işi iki farklı metalle yapan iki çözümdür."},{"l":"İki bölümlü gövde","v":"Prosoma + opistosoma","d":"Vücut, at nalı biçimli bir ön bölüm (prosoma) ile arkadaki karın bölümünden (opistosoma) oluşur; buna telson eklenir. Örümceklerdeki sefalotoraks–abdomen düzeninin aynısıdır."},{"l":"Dört çift yürüme bacağı","v":"Keliserli düzeni","d":"Prosomanın altında dört çift yürüme bacağı ve bir çift keliser bulunur. Böceklerdeki üç çift bacaktan farklıdır ve örümceklerle ortak karakterdir."},{"l":"Adı yanıltıcı","v":"Yengeç değil","d":"Yengeç adını taşır ama Crustacea değildir; örümceğe kabukludan daha yakındır. Tespih böceğinin tam tersi bir yanılgıdır: orada böcek sanılan bir kabuklu, burada kabuklu sanılan bir keliserli vardır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Horseshoe_crab_male_on_sandy_beach_limulus_polyphemus.jpg/1280px-Horseshoe_crab_male_on_sandy_beach_limulus_polyphemus.jpg","credit":"Pos Robert, U.S. Fish and Wildlife Service","lic":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Horseshoe_crab_male_on_sandy_beach_limulus_polyphemus.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Limulus_polyphemus_%28Atlantic_Horseshoe_Crab%29_%2826923434854%29.jpg/1280px-Limulus_polyphemus_%28Atlantic_Horseshoe_Crab%29_%2826923434854%29.jpg","credit":"Plant Image Library","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Limulus_polyphemus_(Atlantic_Horseshoe_Crab)_(26923434854).jpg"}]},{"key":"istakoz","name":"Istakoz","latin":"Homarus spp.","group":"crustacea","desc":"Decapoda takımının Astacidea grubundandır ve ilk ayak çifti iri birer kıskaca dönüşmüştür — bu, langust ve böcek ıstakozundan ayıran temel karakterdir. Kabuklulara özgü iki çift anten taşır; bu özellik onu tek çift antenli böceklerden ve antensiz örümceklerden ayırır. Buradaki fotoğraflar birbirine çok benzeyen iki türü gösterir: Avrupa ıstakozu (Homarus gammarus) ve Amerika ıstakozu (Homarus americanus). Karnı ıstakozda dışarıda ve kaslıdır, yengeçteki gibi altına katlanmaz.","specs":[{"l":"Cheliped","v":"Kıskaç ayak","d":"Yürüme ayaklarının (pereiopod) ilk çifti iri birer kıskaca dönüşmüştür. İki kıskaç birbirinden farklıdır: biri kalın ve ezici, diğeri ince ve kesicidir; bu iş bölümü kabuklu avların açılmasını sağlar."},{"l":"İki çift anten","v":"Crustacea karakteri","d":"Bir çift uzun anten ve bir çift kısa antenül bulunur. İki çift anten yalnızca kabuklularda görülür ve grubu tanımlayan karakterdir."},{"l":"Karapaks","v":"Baş-göğüs kabuğu","d":"Sefalotoraksı örten sert, kalsiyum karbonatlı kabuk solungaçları da içine alır. Esnemediği için büyüme ancak kabuğun atılmasıyla olur."},{"l":"Maksilliped","v":"Ağız ayakları","d":"Göğüste toplam sekiz çift üye vardır: öndeki üç çift maksilliped olarak beslenmeye özelleşmiş, arkadaki beş çift ise yürüme ayağı (pereiopod) olarak kalmıştır. Maksillipedler yürümez; besini tutup çenelere yönlendirir. Takımın adı, geride kalan bu beş çiftten gelir: deca-poda, on ayak."},{"l":"Dışarıda kaslı pleon","v":"Karın bölgesi","d":"Karın büyüktür, kaslıdır ve dışarıda durur; yengeçteki gibi karapaksın altına katlanmaz. Tehlikede karnın ani kasılmasıyla hayvan geriye fırlar."},{"l":"Solungaç","v":"Suda solunum","d":"Karapaksın altındaki boşlukta yer alan tüysü solungaçlar sudan oksijen alır. Böceklerin trake sisteminden temelden farklıdır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Homarus_americanus.jpg/1280px-Homarus_americanus.jpg","credit":"Sven Kullander","lic":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Homarus_americanus.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Homarus_gammarus_239918972.jpg/1280px-Homarus_gammarus_239918972.jpg","credit":"Klaus Kevin Kristensen","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Homarus_gammarus_239918972.jpg"}]},{"key":"bocekistakoz","name":"Böcek ıstakozu","latin":"Palinurus spp.","group":"crustacea","desc":"Decapoda takımının Achelata grubundandır ve Doğu Atlantik ile Akdeniz'de yaşar; Türkiye kıyılarında da bulunur, balıkçılıkta 'böcek' adıyla bilinir. Istakozdan en belirgin farkı kıskacının olmamasıdır: yürüme ayaklarının ilk çifti kıskaca dönüşmemiştir. Buna karşılık antenleri vücut boyuna ulaşan kalın ve dikenli kamçılar hâlindedir. Buradaki fotoğraflar cinsin iki türünü gösterir: kırmızı böcek (Palinurus elephas), kayalık sığ sularda; pembe böcek (Palinurus mauritanicus), daha derin sularda yaşar.","specs":[{"l":"Kıskaçsız ilk ayak","v":"Achelata karakteri","d":"Yürüme ayaklarının ilk çifti kıskaca dönüşmemiş, diğerleri gibi sıradan bir yürüme ayağı olarak kalmıştır. Bu, böcek ıstakozunu kıskaçlı ıstakozdan (Homarus) ayıran kesin karakterdir ve tayin anahtarında ilk sorulacak sorudur."},{"l":"Dev anten","v":"Kalın, dikenli kamçı","d":"İkinci anten çifti vücut boyuna ulaşır ve yüzeyi dikenlerle kaplıdır. Karanlıkta çevreyi yoklamada kullanılır; kıskacı olmayan bu hayvanda anten aynı zamanda savurularak kullanılan bir savunma aracıdır."},{"l":"Dikenli karapaks","v":"Öne dönük dikenler","d":"Kabuğun üstü, özellikle gözlerin üzerinde belirginleşen sivri dikenlerle örtülüdür. Bu dikenler avcının hayvanı oyuktan çekip çıkarmasını zorlaştırır."},{"l":"İki tür","v":"Palinurus elephas / mauritanicus","d":"Kırmızı böcek (P. elephas) kayalık sığ sularda, pembe böcek (P. mauritanicus) daha derinde yaşar. Renk ve karapaks dikenlerinin dizilimi ayrımda kullanılır; ikisi de aynı cinstendir."},{"l":"Palinurus / Panulirus","v":"Kolay karışan iki cins","d":"Akdeniz'in böcek ıstakozu Palinurus, tropik denizlerin langustu ise Panulirus cinsindendir. İki ad neredeyse aynı harflerden oluşur ve sık karıştırılır; ikisi de kıskaçsız ve uzun antenlidir ama ayrı cinslerdir."},{"l":"Kaslı pleon","v":"Kaçış refleksi","d":"Karın iridir ve kaslıdır; ani kasılmayla hayvan geriye doğru fırlar. Kıskacı olmadığı için kaçış, başlıca savunma yoludur."},{"l":"İki çift anten","v":"Crustacea karakteri","d":"Dev antenlerin yanında bir çift kısa antenül bulunur. İki çift anten kabuklu olduğunun kesin göstergesidir; böceklerde tek çift, örümceklerde hiç yoktur."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Retour_de_la_langouste_rouge_%28Palinurus_elephas%29_en_mer_d%27Iroise_%28Ifremer_00679-79135_-_31994%29.jpg/1280px-Retour_de_la_langouste_rouge_%28Palinurus_elephas%29_en_mer_d%27Iroise_%28Ifremer_00679-79135_-_31994%29.jpg","credit":"Xavier Caisey","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Retour_de_la_langouste_rouge_(Palinurus_elephas)_en_mer_d%27Iroise_(Ifremer_00679-79135_-_31994).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Palinurus_mauritanicus.jpg/1280px-Palinurus_mauritanicus.jpg","credit":"Yhaou","lic":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Palinurus_mauritanicus.jpg"}]},{"key":"karides","name":"Karides","latin":"Palaemon elegans","group":"crustacea","desc":"Decapoda takımındandır. Istakoz ve yengeçten farklı olarak vücudu yanlardan basıktır ve karın bölgesi iri, kaslı ve dışarıda kalır. Karnın altındaki pleopodlarla yüzer; ani kaçış gerektiğinde karnını hızla kıvırarak geriye doğru fırlar. Vücudu çoğunlukla yarı saydamdır.","specs":[{"l":"Gelişmiş pleon","v":"Kaslı karın","d":"Karın bölgesi büyüktür ve güçlü kaslar taşır; yengeçteki gibi katlanıp gizlenmez. Yenen kısım büyük ölçüde bu kas kütlesidir."},{"l":"Kaçış refleksi","v":"Karın kıvırma","d":"Tehlike anında karnın ani kasılmasıyla telson kürek gibi çalışır ve hayvan geriye doğru fırlar. Caridoid kaçış tepkisi denen bu davranış saniyenin çok küçük bir kısmında gerçekleşir."},{"l":"Rostrum","v":"Dişli burun uzantısı","d":"Karapaksın önünde uzanan, üstü ve altı dişli sivri uzantıdır. Diş sayısı ve dizilimi tür ayrımında kullanılan bir tayin karakteridir."},{"l":"Pleopod","v":"Yüzme ayakları","d":"Karın segmentlerinin altındaki tüylü çift üyeler düzenli çırpılarak ileri yüzme sağlar. Dişide ayrıca yumurta taşımaya yarar."},{"l":"Yandan basıklık","v":"Vücut biçimi","d":"Vücut yanlardan basıktır; yengeçteki üstten alta basıklığın tersidir. Bu biçim su içinde süzülmeyi kolaylaştırır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Petites_crevettes_roses_%28Palaemon_elegans%29_%28Ifremer_00552-66358_-_50385%29.jpg/1280px-Petites_crevettes_roses_%28Palaemon_elegans%29_%28Ifremer_00552-66358_-_50385%29.jpg","credit":"Olivier Dugornay (IFREMER, Pôle Images, Centre Bretagne - ZI","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Petites_crevettes_roses_(Palaemon_elegans)_(Ifremer_00552-66358_-_50385).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Kleine_Felsengarnele_Palaemon_elegans.jpg/1280px-Kleine_Felsengarnele_Palaemon_elegans.jpg","credit":"Holger Krisp","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Kleine_Felsengarnele_Palaemon_elegans.jpg"}]},{"key":"irikarides","name":"Oluklu karides","latin":"Penaeus kerathurus","group":"crustacea","desc":"Penaeidae familyasından iri bir karidestir ve Akdeniz'de, Mersin kıyısı dahil, ticari olarak avlanır. Kaya karidesinden (Palaemon) yalnızca boyuyla değil üreme biçimiyle de ayrılır: yumurtalarını karnının altında taşımaz, doğrudan suya bırakır. Solungaçları dallanmış yapıdadır (Dendrobranchiata) ve yürüme ayaklarının ilk üç çifti küçük birer kıskaçla biter.","specs":[{"l":"Yumurtayı suya bırakma","v":"Dendrobranchiata karakteri","d":"Dişi yumurtalarını karnının altında taşımaz, doğrudan suya bırakır. Kaya karidesi (Palaemon) ise yumurtalarını pleopodlarında taşır; bu, iki grubu ayıran temel üreme farkıdır."},{"l":"Dallanmış solungaç","v":"Dendrobranş yapı","d":"Solungaç yaprakları ağaç gibi dallanmıştır ve gruba adını verir. Palaemon'daki yaprağımsı solungaçtan yapısal olarak farklıdır."},{"l":"Rostrum","v":"Dişli burun uzantısı","d":"Karapaksın önündeki sivri uzantının üst ve alt kenarındaki diş sayısı tür ayrımında kullanılır. Tayin anahtarlarında sayılan bir karakterdir."},{"l":"İri boy","v":"Ticari değer","d":"Kaya karidesi birkaç santimken bu tür yirmi santimi aşabilir. Boy farkı, aynı takım içindeki tür çeşitliliğini göstermek için iyi bir örnektir."},{"l":"Kaslı pleon","v":"Kaçış refleksi","d":"Karnın ani kasılmasıyla telson kürek gibi çalışır ve hayvan geriye fırlar. Yenen kısım büyük ölçüde bu kas kütlesidir."},{"l":"Kıskaçlı ön ayaklar","v":"Chela","d":"Yürüme ayaklarının ilk üç çifti küçük birer kıskaçla biter ve besin toplamada kullanılır. Bunlar maksillipedlerle karıştırılmamalıdır: maksillipedler daha önde durur ve yürümez. Istakozdaki iri ezici kıskaçtan da işlev ve boyut olarak ayrılır."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Penaeus_kerathurus_144319882.jpg/1280px-Penaeus_kerathurus_144319882.jpg","credit":"Julien Renoult","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Penaeus_kerathurus_144319882.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Penaeus_kerathurus_France.jpg/1280px-Penaeus_kerathurus_France.jpg","credit":"jujurenoult","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Penaeus_kerathurus_France.jpg"}]},{"key":"maviyengec","name":"Mavi yengeç","latin":"Callinectes sapidus","group":"crustacea","desc":"Portunidae familyasından yüzücü bir yengeçtir. Anavatanı Batı Atlantik'tir; Akdeniz'e sonradan girmiş istilacı bir türdür ve Mersin ile İskenderun körfezlerinde yaygınlaşarak önemli bir avcılık ürünü hâline gelmiştir. En belirgin özelliği, son ayak çiftinin kürek biçiminde yassılaşarak yüzmeye özelleşmesidir.","specs":[{"l":"Kürek ayak","v":"Yüzme bacağı","d":"Yürüme ayaklarının beşinci ve son çiftinin uç segmenti yassılaşarak kürek hâlini almıştır. Bu yapı sayesinde mavi yengeç zeminde yürümekle kalmaz, su içinde etkin biçimde yüzer."},{"l":"Yan diken","v":"Karapaks kenarı","d":"Karapaksın iki yanındaki uzun, sivri dikenler türü tanıtır ve karapaksı olduğundan geniş gösterir. Kenar boyunca dokuz çift diş sıralanır."},{"l":"İstilacı tür","v":"Ekolojik durum","d":"Akdeniz'e gemi balast sularıyla taşındığı kabul edilir ve yerli türlerle besin ve alan için rekabet eder. Aynı zamanda bölgede ticari değeri yüksek bir av ürünüdür."},{"l":"Katlanmış pleon","v":"Gerçek yengeç karakteri","d":"Karın bölgesi karapaksın altına katlanmıştır; bu, mavi yengecin de Brachyura olduğunu gösterir. Erkekte dar, dişide geniş karın eşey ayrımını verir."},{"l":"Solungaç","v":"Suda solunum","d":"Karapaksın yan boşluklarındaki solungaçlar sudan oksijen alır. Nemli kaldığı sürece su dışında bir süre yaşayabilir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Blue_crab_%28Callinectes_sapidus%29.JPG/1280px-Blue_crab_%28Callinectes_sapidus%29.JPG","credit":"Karkinos19","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Blue_crab_(Callinectes_sapidus).JPG"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Callinectes_sapidus_%28blue_crab%29_%28Cayo_Costa_Island%2C_Florida%2C_USA%29_10.jpg/1280px-Callinectes_sapidus_%28blue_crab%29_%28Cayo_Costa_Island%2C_Florida%2C_USA%29_10.jpg","credit":"James St. John","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Callinectes_sapidus_(blue_crab)_(Cayo_Costa_Island,_Florida,_USA)_10.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Callinectes_sapidus_%28YPM_IZ_076991%29.jpeg/1280px-Callinectes_sapidus_%28YPM_IZ_076991%29.jpeg","credit":"Eric A. Lazo-Wasem","lic":"CC0","page":"https://commons.wikimedia.org/wiki/File:Callinectes_sapidus_(YPM_IZ_076991).jpeg"}]},{"key":"tasyurek","name":"Taşyürek yengeci","latin":"Eriphia verrucosa","group":"crustacea","desc":"Decapoda takımından bir gerçek yengeçtir (Brachyura) ve Akdeniz ile Karadeniz'in kayalık kıyılarında yaygındır. En belirgin özelliği, gövdesine oranla çok iri ve kalın kıskaçlarıdır; bu kıskaçlar midye ve deniz salyangozu kabuğunu kırabilecek güçtedir. Karapaksının yüzeyi siğil gibi kabarcıklı, ön kenarı dişlidir — tür adı verrucosa (siğilli) buradan gelir. Yüzücü değildir, kaya oyuklarında bekleyerek avlanır.","specs":[{"l":"Ezici kıskaç","v":"Kalın cheliped","d":"Kıskaçlar gövdeye oranla olağandışı iridir ve kaslı taban bölümüyle büyük bir kapanma kuvveti üretir. Bu güç, sert kabuklu midye ve salyangozla beslenmeyi mümkün kılar."},{"l":"Yürüyücü ayak","v":"Yüzme yok","d":"Son ayak çifti sivri ve tırnaklıdır, kürek biçiminde yassılaşmamıştır. Bu yüzden taşyürek yüzemez; kaya yüzeyine tutunarak yürür ve oyukta bekler."},{"l":"Siğilli karapaks","v":"Kabarcıklı yüzey","d":"Kabuğun üstü ince kabarcıklarla kaplıdır ve ön kenarı dişlidir. Bu doku, hayvanı kaya yüzeyinde kamufle eder ve tür ayrımında kullanılır."},{"l":"Katlanmış pleon","v":"Gerçek yengeç karakteri","d":"Karın bölgesi küçülüp karapaksın altına katlanmıştır, dışarıdan görünmez. Bu, taşyüreğin de Brachyura olduğunu gösterir; ıstakoz ve karidesten ayıran temel farktır."},{"l":"Eşey farkı","v":"Karın biçimi","d":"Katlı karın erkekte dar ve üçgen, dişide geniş ve yuvarlaktır. Dişi yumurtalarını bu geniş alanın altında taşır."},{"l":"Solungaç","v":"Suda solunum","d":"Karapaksın yan boşluklarındaki solungaçlar sudan oksijen alır. Nemli kaldığı sürece su dışında bir süre dayanabilir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Eriphia_verrucosa_-_Museo_Civico_di_Storia_Naturale_Giacomo_Doria_-_Genoa%2C_Italy_-_DSC03231.JPG/1280px-Eriphia_verrucosa_-_Museo_Civico_di_Storia_Naturale_Giacomo_Doria_-_Genoa%2C_Italy_-_DSC03231.JPG","credit":"Daderot","lic":"CC0","page":"https://commons.wikimedia.org/wiki/File:Eriphia_verrucosa_-_Museo_Civico_di_Storia_Naturale_Giacomo_Doria_-_Genoa,_Italy_-_DSC03231.JPG"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Eriphia_verrucosa_male_2009_G1.jpg/1280px-Eriphia_verrucosa_male_2009_G1.jpg","credit":"George Chernilevsky","lic":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Eriphia_verrucosa_male_2009_G1.jpg"}]},{"key":"pavurya","name":"Pavurya","latin":"Cancer pagurus","group":"crustacea","desc":"Kuzeydoğu Atlantik ve Batı Akdeniz'de yaşayan iri bir gerçek yengeçtir. Karapaksının kenarı, hamur kenarı gibi düzenli kıvrımlıdır ve tür bu karakterle kolayca tanınır. Kıskaçlarının uçları siyahtır. Türkiye kıyılarında yaygın değildir; daha çok ticari bir su ürünü olarak bilinir ve bu yönüyle mavi yengeçle karşılaştırılabilir.","specs":[{"l":"Kıvrımlı kenar","v":"Karapaks karakteri","d":"Karapaksın ön-yan kenarı düzenli aralıklı kıvrımlarla dişlidir; bu görünüm türe İngilizcede 'pasta kenarlı yengeç' adını kazandırmıştır. Tür ayrımında en hızlı kullanılan karakterdir."},{"l":"Siyah uçlu kıskaç","v":"Cheliped","d":"Kıskaçların parmak uçları belirgin biçimde siyahtır. İri ve güçlü olan bu kıskaçlar kabuklu avların kırılmasında kullanılır."},{"l":"Katlanmış pleon","v":"Gerçek yengeç karakteri","d":"Karın karapaksın altına katlanmış ve gizlenmiştir. Yengeçlerin 'kuyruksuz' görünmesinin nedeni budur."},{"l":"Ekdisis","v":"Kabuk değiştirme","d":"Sert kabuk esnemediği için büyüme ancak eski kabuğun atılmasıyla olur. Yeni kabuk sertleşene kadar hayvan savunmasızdır ve saklanır."},{"l":"Saplı göz","v":"Hareketli göz","d":"Bileşik gözler kısa saplar üzerindedir ve karapakstaki çukura yatırılabilir. Böylece gözler darbe ve kumdan korunur."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Cancer_pagurus.jpg/1280px-Cancer_pagurus.jpg","credit":"Hans Hillewaert","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg"}]},{"key":"tespihbocegi","name":"Tespih böceği","latin":"Armadillidium vulgare","group":"crustacea","desc":"Adında 'böcek' geçmesine karşın böcek değil, karada yaşayan bir kabukludur (Isopoda). Kabuklulara özgü iki çift anteni vardır ve solungaçla solunum yapar; bu yüzden nemli ortamda yaşamak zorundadır. Rahatsız edildiğinde vücudunu tam bir küre hâline getirebilir. Yedi çift birbirine benzer yürüme bacağı taşır.","specs":[{"l":"Karada kabuklu","v":"Isopoda","d":"Böcek değildir: iki çift anteni, yedi çift bacağı ve solungacı vardır. Karaya uyum sağlamış ender kabuklulardandır ve bu yönüyle sınıflandırma için çarpıcı bir örnektir."},{"l":"Konglobasyon","v":"Top olma","d":"Tehdit anında vücut segmentleri birbirine kilitlenerek tam bir küre oluşturur. Yumuşak alt yüzey ve bacaklar böylece sert plakaların içine saklanır."},{"l":"Pleopodal akciğer","v":"Nemli solunum","d":"Karın ayaklarındaki solungaç benzeri yapılar havadan oksijen alır ama nemli kalmak zorundadır. Kuru ortamda tespih böceği kısa sürede ölür, bu yüzden taş ve saksı altında bulunur."},{"l":"Yedi çift bacak","v":"Isopoda karakteri","d":"Göğüs segmentlerinin her birinde birbirine benzeyen birer çift bacak bulunur; 'isopod' adı bu eşit ayaklılıktan gelir. Böceklerdeki üç çift bacaktan açıkça farklıdır."},{"l":"İki çift anten","v":"Crustacea karakteri","d":"Bir çift belirgin uzun, bir çift çok küçük anten taşır. İki çift anten kabuklu olduğunun kesin göstergesidir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Pill_Woodlouse%2C_Armadillidium_vulgare_%2819200132419%29.jpg/1280px-Pill_Woodlouse%2C_Armadillidium_vulgare_%2819200132419%29.jpg","credit":"AJC1 from UK","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Pill_Woodlouse,_Armadillidium_vulgare_(19200132419).jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Armadillidium_vulgare_115795612.jpg/1280px-Armadillidium_vulgare_115795612.jpg","credit":"Michel Langeveld","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Armadillidium_vulgare_115795612.jpg"}]},{"key":"kirkayak","name":"Kırkayak","latin":"Ommatoiulus sabulosus","group":"myriapoda","desc":"Diplopoda sınıfındandır. Adının aksine ayak sayısı kırk değildir; segment başına iki çift bacak taşır ve toplam sayı türe göre yüzleri bulabilir. Bu iki çift bacak, iki embriyonik segmentin kaynaşmasıyla oluşan diplosegment yapısından kaynaklanır. Yavaş hareket eder, avcı değildir; çürüyen bitki artıklarıyla beslenir.","specs":[{"l":"Diplosegment","v":"Segmente 2 çift bacak","d":"Her görünür gövde halkası aslında iki segmentin kaynaşmasıyla oluşmuştur ve bu yüzden iki çift bacak taşır. Bu yapı kırkayağı çiyandan ayıran en kesin karakterdir."},{"l":"Silindirik gövde","v":"Vücut biçimi","d":"Gövde yuvarlak kesitli ve tüp gibidir, çiyandaki yassı yapıdan farklıdır. Bu biçim toprak ve yaprak altına sokulmayı kolaylaştırır."},{"l":"Kıvrılma savunması","v":"Spiral savunma","d":"Tehdit anında vücudunu sarmal biçimde kıvırarak yumuşak alt yüzeyini ve bacaklarını içeri alır. Dışarıda yalnızca sert sırt plakaları kalır."},{"l":"Savunma bezi","v":"Kimyasal salgı","d":"Gövde yanlarındaki bezlerden kötü kokulu, bazı türlerde siyanür içeren sıvı salgılanır. Zehirli ısırık yerine kimyasal savunma kullanır."},{"l":"Kısa anten","v":"Duyusal üye","d":"Çiyandakine göre belirgin kısa antenler taşır. Yavaş hareket eden, avlanmayan bir yaşam biçimine uygundur."},{"l":"Detritivor beslenme","v":"Çürükçül","d":"Çürümüş yaprak ve bitki artıklarıyla beslenir; zehir aygıtı yoktur. Toprak oluşumunda ayrıştırıcı olarak rol oynar."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ommatoiulus_sabulosus_-_Striped_millipede%2C_Gerenzano%2C_Italia%2C_09.2018.jpg/1280px-Ommatoiulus_sabulosus_-_Striped_millipede%2C_Gerenzano%2C_Italia%2C_09.2018.jpg","credit":"Chindea Ciprian Emil","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Ommatoiulus_sabulosus_-_Striped_millipede,_Gerenzano,_Italia,_09.2018.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Sandschnurf%C3%BC%C3%9Fer_Ommatoiulus_sabulosus_1.jpg/1280px-Sandschnurf%C3%BC%C3%9Fer_Ommatoiulus_sabulosus_1.jpg","credit":"Holger Krisp","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Sandschnurf%C3%BC%C3%9Fer_Ommatoiulus_sabulosus_1.jpg"}]},{"key":"ciyan","name":"Çiyan","latin":"Scolopendra cingulata","group":"myriapoda","desc":"Chilopoda sınıfındandır ve kırkayağın aksine aktif bir avcıdır. Segment başına yalnızca bir çift bacak taşır ve gövdesi yassıdır, bu yüzden hızlı hareket eder. İlk gövde segmentinin bacakları, zehir kanalı taşıyan güçlü birer pençeye (forcipul) dönüşmüştür. Akdeniz bölgesinde yaygındır ve sokması insanda şiddetli ağrı yapar.","specs":[{"l":"Forcipul","v":"Zehir pençesi","d":"İlk gövde segmentinin bacak çifti, ucunda zehir kanalı bulunan kıskaç biçimli pençelere dönüşmüştür. Bu yapı yalnızca Chilopoda'da bulunur ve avı felç etmede kullanılır."},{"l":"Segmente 1 çift bacak","v":"Chilopoda karakteri","d":"Her gövde segmentinde tek çift bacak vardır. Kırkayaktaki iki çiftle karşılaştırıldığında iki sınıfı ayıran en pratik ölçüttür."},{"l":"Yassı gövde","v":"Dorsoventral basıklık","d":"Vücut üstten alta basıktır; bu biçim taş altına girmeyi ve hızlı koşmayı kolaylaştırır. Kırkayağın silindirik gövdesinin tersidir."},{"l":"Uzun anten","v":"Avcı duyusu","d":"Çok segmentli uzun antenler avın yerini belirlemede kullanılır. Avcı yaşam biçimine uygun olarak kırkayaktakinden belirgin uzundur."},{"l":"Son bacak çifti","v":"Sürükleyici üye","d":"En arkadaki bacak çifti uzundur ve yürümekten çok duyu ve savunmada kullanılır; bazen ikinci bir anten gibi çalışır. Tehdit anında baş sanılarak avcıyı yanıltabilir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Europ%C3%A4ische_Riesenl%C3%A4ufer_Scolopendra_cingulata.jpg/1280px-Europ%C3%A4ische_Riesenl%C3%A4ufer_Scolopendra_cingulata.jpg","credit":"Holger Krisp","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Europ%C3%A4ische_Riesenl%C3%A4ufer_Scolopendra_cingulata.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Mediterranean_Banded_Centipede_%28Scolopendra_cingulata%29_found_under_a_stone_..._%2836437553192%29.jpg/1280px-Mediterranean_Banded_Centipede_%28Scolopendra_cingulata%29_found_under_a_stone_..._%2836437553192%29.jpg","credit":"Bernard DUPONT from FRANCE","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Mediterranean_Banded_Centipede_(Scolopendra_cingulata)_found_under_a_stone_..._(36437553192).jpg"}]},{"key":"evciyani","name":"Ev çiyanı","latin":"Scutigera coleoptrata","group":"myriapoda","desc":"Chilopoda sınıfından, evlerde sıkça rastlanan çok uzun bacaklı bir çiyandır. On beş çift ince ve uzun bacağı vardır; bacak uzunluğu arkaya doğru artar. Diğer çiyanlardan farklı olarak gerçek bileşik gözleri vardır ve çok hızlı koşar. İnsana zararı yok denecek kadar azdır; evdeki böcek ve örümcekleri avlar.","specs":[{"l":"On beş çift uzun bacak","v":"Scutigeromorpha","d":"Bacaklar arkaya doğru giderek uzar ve hayvanın hızla koşmasını sağlar. Bu uzunluk onu diğer çiyanlardan ilk bakışta ayırır."},{"l":"Bileşik göz","v":"Gerçek petek göz","d":"Çoğu çiyan yalnızca basit göz taşırken bu türde gerçek bileşik gözler bulunur. Görme, avlanmada etkin biçimde kullanılır."},{"l":"Forcipul","v":"Zehir pençesi","d":"Diğer çiyanlarda olduğu gibi ilk bacak çifti zehir pençesine dönüşmüştür. Ancak zayıf olduğundan insan derisini çoğu zaman delemez."},{"l":"Otomi","v":"Bacak kopartma","d":"Yakalandığında bacağını kopararak kaçar; kopan bacak avcının dikkatini dağıtır. Kaybedilen bacak sonraki deri değişimlerinde kısmen yenilenir."},{"l":"Segmente 1 çift bacak","v":"Chilopoda karakteri","d":"Uzun bacaklarına karşın her segmentte tek çift bacak taşır ve Chilopoda karakterini korur. Bacaklar çok olduğu için kırkayakla karıştırılabilir."}],"photos":[{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Scutigera_coleoptrata_Piazzo_02.jpg/1280px-Scutigera_coleoptrata_Piazzo_02.jpg","credit":"Syrio","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Scutigera_coleoptrata_Piazzo_02.jpg"},{"url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Spinnenl%C3%A4ufer_Scutigera_coleoptrata.jpg/1280px-Spinnenl%C3%A4ufer_Scutigera_coleoptrata.jpg","credit":"Holger Krisp","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Spinnenl%C3%A4ufer_Scutigera_coleoptrata.jpg"}]}];
 const SEMALAR=[{"key":"foto-sivrisinek-0","tip":"foto","ad":"Sivrisinek — işaretli fotoğraf","ozet":"Anten · Baş · Bileşik göz · Toraks · Abdomen · …","latin":"Culex pipiens","url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Culex_pipiens_pallens_%28famale%29_by_Japanese.jpg/1280px-Culex_pipiens_pallens_%28famale%29_by_Japanese.jpg","credit":"根川大橋","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Culex_pipiens_pallens_(famale)_by_Japanese.jpg","isaretler":[{"et":"Anten","ac":"Erkekte yoğun tüylü (plumoz), dişide seyrek tüylüdür; bu fark eşey ayrımında doğrudan kullanılır. Erkek, dişinin kanat çırpma sesini antenindeki Johnston organıyla algılar.","kaynak":"yapı kartı","noktalar":[{"x":34.57,"y":46.11}],"lx":23.75,"ly":29.69},{"et":"Baş","ac":"Vücudun ön tagması; duyu organlarını ve ağız parçalarını taşır. Eklembacaklılarda baş, kaynaşmış birkaç segmentten oluşur.","kaynak":"sözlük","noktalar":[{"x":44.86,"y":47.67}],"lx":34.04,"ly":27.34},{"et":"Bileşik göz","ac":"Çok sayıda ommatidyumdan oluşan petek göz. Her ommatidyum görüntünün küçük bir parçasını alır ve mozaik görme oluşur; çözünürlük düşüktür ama hareket algısı çok hızlıdır.","kaynak":"sözlük","noktalar":[{"x":45.12,"y":50.99}],"lx":27.14,"ly":80.71},{"et":"Toraks","ac":"Göğüs bölümü; üç segmentten oluşur ve hareket organlarının tamamını taşır — üç çift bacak ile varsa kanatlar buraya bağlanır. Bacakların karına değil toraksa bağlanması böceklerin tanımlayıcı düzenidir.","kaynak":"sözlük","noktalar":[{"x":46.94,"y":45.13}],"lx":44.86,"ly":22.26},{"et":"Abdomen","ac":"Karın bölgesi. Sindirim ve üreme organlarının çoğunu barındırır, bacak taşımaz. Yanlarında trake sisteminin dışa açıldığı stigmalar sıralanır.","kaynak":"sözlük","noktalar":[{"x":61.01,"y":51.58}],"lx":79.51,"ly":30.27},{"et":"Bacak","ac":"Eklemli yürüme üyesi. Böceklerde üç çift bulunur ve hepsi toraksa bağlanır; örümceğimsilerde dört çift olup prosomaya bağlanır. Bacak sayısı ve nereye bağlandığı, tayin anahtarlarının en sık kullandığı karakterdir.","kaynak":"sözlük","noktalar":[{"x":54.63,"y":63.7},{"x":42.25,"y":66.44},{"x":82.77,"y":55.23}],"lx":85.85,"ly":80.56},{"et":"Ağız yapısı","ac":"Beslenme biçimine göre özelleşmiş ağız parçaları. Isırıcı-çiğneyici, sokucu-emici, yalayıcı-emici ve emici hortum tipleri vardır; ağız tipi böcek takımlarını ayırmada kullanılan güçlü bir karakterdir.","kaynak":"sözlük","noktalar":[{"x":35.74,"y":57.05}],"lx":19.06,"ly":54.12},{"et":"Halter","ac":"Arka kanat çiftinin körelmiş hâlidir ve uçuş sırasında titreşerek jiroskop gibi yön bilgisi üretir. Diptera takımının en ayırt edici yapısıdır.","kaynak":"yapı kartı","noktalar":[{"x":53.45,"y":46.89}],"lx":80.03,"ly":21.67},{"et":"Pullu kanat","ac":"Kanat damarları ve arka kenarı boyunca dizilmiş pullar bulunur. Bu pul örtüsü sivrisinekleri benzer boydaki diğer küçük sineklerden ayıran temel karakterdir.","kaynak":"yapı kartı","noktalar":[{"x":59.71,"y":34.51}],"lx":59.97,"ly":20.24},{"et":"Stigma","ac":"Trake sisteminin dışa açılan solunum deliği. Vücudun yanlarında sıralanır; hava buradan girip trake borularıyla doğrudan hücrelere ulaşır. Oksijen kanla taşınmadığı için böceklerde solunum pigmentine gerek yoktur.","kaynak":"sözlük","noktalar":[{"x":61.79,"y":55.82}],"lx":71.43,"ly":65.0}],"aciklama":"Hexapoda'nın üç bölümlü gövdesi bu karede doğrudan izlenebilir: baş, toraks ve abdomen. Üç çift bacağın tamamı toraksa bağlıdır — bacakların karına bağlanmaması böcekleri örümceklerden ve kabuklulardan ayıran düzendir. Sivrisinek Diptera olduğu için tek çift işlevsel kanat taşır; arka kanat çifti körelerek halter denen denge organına dönüşmüştür. Ağız, deriyi delip kan emmeye özelleşmiş uzun bir proboscistir."},{"key":"foto-sinek-0","tip":"foto","ad":"Karasinek — işaretli fotoğraf","ozet":"Toraks · Baş · Abdomen · Bileşik göz · Anten · …","latin":"Musca domestica","url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Common_house_fly%2C_Musca_domestica.jpg/1280px-Common_house_fly%2C_Musca_domestica.jpg","credit":"USDAgov","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Common_house_fly,_Musca_domestica.jpg","isaretler":[{"et":"Toraks","ac":"Sırt yüzeyindeki dört koyu boyuna şerit, Musca domestica'nın tür düzeyinde tanınmasını sağlar. Kanat ve bacak kasları bu bölümde yoğunlaşmıştır.","kaynak":"yapı kartı","noktalar":[{"x":40.38,"y":51.71}],"lx":19.92,"ly":28.06},{"et":"Baş","ac":"Vücudun ön tagması; duyu organlarını ve ağız parçalarını taşır. Eklembacaklılarda baş, kaynaşmış birkaç segmentten oluşur.","kaynak":"sözlük","noktalar":[{"x":33.56,"y":57.18}],"lx":14.58,"ly":39.2},{"et":"Abdomen","ac":"Karın bölgesi. Sindirim ve üreme organlarının çoğunu barındırır, bacak taşımaz. Yanlarında trake sisteminin dışa açıldığı stigmalar sıralanır.","kaynak":"sözlük","noktalar":[{"x":60.55,"y":32.36}],"lx":70.78,"ly":15.16},{"et":"Bileşik göz","ac":"Her ommatidyum kendi merceğiyle görüntünün küçük bir parçasını alır; mozaik görme oluşur. Çözünürlük düşüktür ama hareket algısı çok hızlıdır.","kaynak":"yapı kartı","noktalar":[{"x":37.12,"y":67.74}],"lx":41.42,"ly":94.72},{"et":"Anten","ac":"Baştaki duyusal üye çifti; koku, dokunma ve nem algısında kullanılır. Böceklerde bir çift, kabuklularda iki çift bulunur; örümceğimsilerde hiç yoktur. Bu yüzden anten sayısı grubu belirlemede ilk bakılacak karakterdir.","kaynak":"sözlük","noktalar":[{"x":23.48,"y":68.33}],"lx":9.84,"ly":69.3},{"et":"Bacak","ac":"Eklemli yürüme üyesi. Böceklerde üç çift bulunur ve hepsi toraksa bağlanır; örümceğimsilerde dört çift olup prosomaya bağlanır. Bacak sayısı ve nereye bağlandığı, tayin anahtarlarının en sık kullandığı karakterdir.","kaynak":"sözlük","noktalar":[{"x":79.83,"y":66.96},{"x":47.06,"y":78.49},{"x":43.35,"y":70.48}],"lx":69.05,"ly":83.77},{"et":"Ağız yapısı","ac":"Beslenme biçimine göre özelleşmiş ağız parçaları. Isırıcı-çiğneyici, sokucu-emici, yalayıcı-emici ve emici hortum tipleri vardır; ağız tipi böcek takımlarını ayırmada kullanılan güçlü bir karakterdir.","kaynak":"sözlük","noktalar":[{"x":30,"y":74.58}],"lx":11.32,"ly":93.15},{"et":"Kanat","ac":"Toraksa bağlanan uçuş organı. Böceklerde en çok iki çift bulunur; sayısı ve yapısı takıma göre değişir.","kaynak":"sözlük","noktalar":[{"x":81.02,"y":32.36}],"lx":90.21,"ly":20.04},{"et":"Halter","ac":"Körelmiş arka kanat çiftidir; uçuşta saniyede yüzlerce kez titreşerek gövdenin dönüşünü ölçer. Halteri zarar gören sinek dengeli uçamaz.","kaynak":"yapı kartı","noktalar":[{"x":57.59,"y":46.24}],"lx":88.28,"ly":56.21}],"aciklama":"Sivrisinekle aynı takımdan (Diptera) olduğu için karasinekte de tek çift işlevsel kanat ve bir çift halter bulunur — iki kareyi yan yana koymak, halterin türe değil takıma ait bir karakter olduğunu gösterir. Fark ağızda: sivrisineğinki deriyi delen sokucu-emici bir proboscis iken karasineğinki yalayıcı-emici tiptir, ucundaki yastıkçıklarla ancak sıvı besin alır ve ısıramaz. Bileşik gözler burada başın büyük bölümünü kaplar. Üç çift bacağın tamamı yine toraksa bağlıdır."},{"key":"foto-akrep-1","tip":"foto","ad":"Akrep — işaretli fotoğraf","ozet":"Bacak · Pedipalp kıskacı · Pedipalp · Keliser · Telson · …","latin":"Buthus sp.","url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Common_yellow_scorpion_-_Buthus_occitanus.jpg/1280px-Common_yellow_scorpion_-_Buthus_occitanus.jpg","credit":"Bouke ten Cate","lic":"CC BY 4.0","page":"https://commons.wikimedia.org/wiki/File:Common_yellow_scorpion_-_Buthus_occitanus.jpg","isaretler":[{"et":"Bacak","ac":"Eklemli yürüme üyesi. Böceklerde üç çift bulunur ve hepsi toraksa bağlanır; örümceğimsilerde dört çift olup prosomaya bağlanır. Bacak sayısı ve nereye bağlandığı, tayin anahtarlarının en sık kullandığı karakterdir.","kaynak":"sözlük","noktalar":[{"x":71.56,"y":67.15}],"lx":95.66,"ly":50.93},{"et":"Pedipalp kıskacı","ac":"Örümcekteki besleme üyesinin karşılığı olan pedipalp, akrepte güçlü bir kıskaca dönüşmüştür. Av çoğunlukla kıskaçla tutulur; zehir ancak direnen avda kullanılır.","kaynak":"yapı kartı","noktalar":[{"x":18.15,"y":68.52}],"lx":8.9,"ly":62.46},{"et":"Pedipalp","ac":"Keliserin arkasındaki ikinci üye çifti. Gruba göre besleme üyesi, iri kıskaç ya da erkekte sperm aktarma organı olur; bacağa benzer ama yürümede kullanılmaz.","kaynak":"sözlük","noktalar":[{"x":33.78,"y":63.44}],"lx":12.16,"ly":52.49},{"et":"Keliser","ac":"Ağzın hemen önündeki üç parçalı küçük kıskaçlardır ve avı parçalamada kullanılır. Örümcekteki zehir dişinin karşılığıdır ama akrepte zehirsizdir.","kaynak":"yapı kartı","noktalar":[{"x":51.11,"y":71.65}],"lx":42.38,"ly":89.05},{"et":"Telson","ac":"Kuyruğun ucundaki şişkin bölüm zehir bezlerini ve sivri iğneyi taşır. Zehir hem avı felç etmek hem savunma için kullanılır.","kaynak":"yapı kartı","noktalar":[{"x":58.27,"y":36.46}],"lx":82.24,"ly":31.58},{"et":"Prosoma","ac":"Baş ve göğsün kaynaşmasıyla oluşan ön bölüm (sefalotoraks). Gözleri, keliserleri, pedipalpleri ve dört çift yürüme bacağını taşır.","kaynak":"sözlük","noktalar":[{"x":53.37,"y":55.73}],"lx":29.83,"ly":36.31},{"et":"Opistosoma","ac":"Karın bölümü. Solunum organlarını, sindirim ve üreme yapılarını barındırır, bacak taşımaz. Örümceklerde ipek bezleri de buradadır.","kaynak":"sözlük","noktalar":[{"x":62.9,"y":46.29}],"lx":31.81,"ly":21.75},{"et":"Göz","ac":"Işık algılayan organ. Bileşik göz çok sayıda ommatidyumdan oluşur ve hızlı hareket algılar; basit göz (ocellus) tek mercekli olup yalnızca ışık şiddetini ayırt eder. Sayısı ve dizilimi tür ayrımında kullanılır.","kaynak":"sözlük","noktalar":[{"x":55.53,"y":61.61}],"lx":78.53,"ly":54.86}],"aciklama":"Chelicerata'nın iki bölümlü gövdesi burada nettir: öndeki prosoma (baş ve göğsün kaynaşmış hâli) ile arkadaki opistosoma. Anten yoktur — bu, akrebi böcek ve kabuklulardan tek adımda ayırır. Öne uzanan iri kıskaçlar pedipalptir, yani ikinci üye çifti; keliser değildir. Keliser, ağzın hemen önündeki çok daha küçük üç boğumlu çifttir. Kuyruğun ucundaki telson zehir bezlerini ve iğneyi taşır. Bacaklar dört çifttir; böceklerdeki üç çiftle karşılaştırıldığında iki grubu ayıran en pratik karakterdir."},{"key":"temel","ad":"Eklembacaklı temel planı","ozet":"Segment · tagma · eklemli üye · dış iskelet","aciklama":"Bütün eklembacaklıların paylaştığı dört özellik: vücut tekrarlayan segmentlerden oluşur, segmentler işlev gruplarında (tagma) birleşir, üyeler eklemlidir ve vücut kitinli bir dış iskeletle örtülüdür. Dış iskelet esnemediği için büyüme ancak onu atarak olur.","svg":"<svg viewBox=\"0 0 620 300\" class=\"sema-svg\" role=\"img\" aria-label=\"Eklembacaklı temel planı şeması\">\n  <!-- segment dizisi -->\n  <g class=\"govde\">\n    <rect x=\"150\" y=\"110\" width=\"46\" height=\"62\" rx=\"8\"/>\n    <rect x=\"200\" y=\"110\" width=\"46\" height=\"62\" rx=\"8\"/>\n    <rect x=\"250\" y=\"110\" width=\"46\" height=\"62\" rx=\"8\"/>\n    <rect x=\"300\" y=\"110\" width=\"46\" height=\"62\" rx=\"8\"/>\n    <rect x=\"350\" y=\"110\" width=\"46\" height=\"62\" rx=\"8\"/>\n    <rect x=\"400\" y=\"110\" width=\"46\" height=\"62\" rx=\"8\"/>\n  </g>\n  <!-- eklemli uye: uc segmentli bacak -->\n  <g class=\"uye\">\n    <line x1=\"273\" y1=\"172\" x2=\"273\" y2=\"212\"/>\n    <circle cx=\"273\" cy=\"212\" r=\"4.5\" class=\"eklem\"/>\n    <line x1=\"273\" y1=\"212\" x2=\"252\" y2=\"246\"/>\n    <circle cx=\"252\" cy=\"246\" r=\"4.5\" class=\"eklem\"/>\n    <line x1=\"252\" y1=\"246\" x2=\"262\" y2=\"276\"/>\n  </g>\n  <g class=\"uye soluk\">\n    <line x1=\"173\" y1=\"172\" x2=\"173\" y2=\"212\"/><circle cx=\"173\" cy=\"212\" r=\"4\" class=\"eklem\"/>\n    <line x1=\"173\" y1=\"212\" x2=\"152\" y2=\"246\"/><circle cx=\"152\" cy=\"246\" r=\"4\" class=\"eklem\"/>\n    <line x1=\"152\" y1=\"246\" x2=\"162\" y2=\"276\"/>\n    <line x1=\"373\" y1=\"172\" x2=\"373\" y2=\"212\"/><circle cx=\"373\" cy=\"212\" r=\"4\" class=\"eklem\"/>\n    <line x1=\"373\" y1=\"212\" x2=\"352\" y2=\"246\"/><circle cx=\"352\" cy=\"246\" r=\"4\" class=\"eklem\"/>\n    <line x1=\"352\" y1=\"246\" x2=\"362\" y2=\"276\"/>\n  </g>\n  <!-- tagma parantezleri -->\n  <path class=\"tagma\" d=\"M150 96 L150 84 L296 84 L296 96\"/>\n  <path class=\"tagma\" d=\"M300 96 L300 84 L446 84 L446 96\"/>\n  <text class=\"et\" x=\"223\" y=\"76\" text-anchor=\"middle\">TAGMA 1</text>\n  <text class=\"et\" x=\"373\" y=\"76\" text-anchor=\"middle\">TAGMA 2</text>\n  <text class=\"ac\" x=\"298\" y=\"58\" text-anchor=\"middle\">segmentler işlev gruplarına ayrılır</text>\n  <!-- etiketler -->\n  <line class=\"ok\" x1=\"120\" y1=\"141\" x2=\"148\" y2=\"141\"/>\n  <text class=\"et\" x=\"115\" y=\"145\" text-anchor=\"end\">SEGMENT</text>\n  <line class=\"ok\" x1=\"300\" y1=\"262\" x2=\"330\" y2=\"262\"/>\n  <text class=\"et\" x=\"335\" y=\"266\">EKLEMLİ ÜYE</text>\n  <text class=\"ac\" x=\"335\" y=\"281\">her eklem ayrı yönde bükülür</text>\n  <line class=\"ok\" x1=\"446\" y1=\"128\" x2=\"474\" y2=\"128\"/>\n  <text class=\"et\" x=\"479\" y=\"132\">DIŞ İSKELET</text>\n  <text class=\"ac\" x=\"479\" y=\"147\">kitin; esnemez, atılarak büyünür</text>\n</svg>"},{"key":"hexapoda","ad":"Böcek vücut planı","ozet":"1 çift anten · 3 bölüm · 3 çift bacak · trake","uyari":"Şemada genelleştirilmiş kanatlı bir böcek çizilmiştir. Kanat sayısı ve ağız tipi gruba göre değişir: sivrisinekte tek çift kanat, uğur böceğinde ön kanatlar sertleşmiş kın (elytra), karınca işçilerinde kanat yoktur.","aciklama":"Hexapoda'da vücut üç tagmaya ayrılır: baş, toraks ve abdomen. Bir çift anten bulunur. Bacakların tamamı toraksa bağlıdır ve üç çifttir; kanat varsa o da toraksa bağlıdır. Solunum, vücut yanlarındaki stigmalardan başlayıp doku içine dallanan trake borularıyla yapılır; stigmalar yalnız karında değil, göğüs segmentlerinde de bulunur (şemada yalnızca karındakiler işaretlenmiştir). Oksijen kanla taşınmadığı için solunum pigmentine gerek yoktur.","svg":"<svg viewBox=\"0 0 620 330\" class=\"sema-svg\" role=\"img\" aria-label=\"Böcek vücut planı şeması\">\n  <!-- bas -->\n  <circle class=\"govde\" cx=\"128\" cy=\"168\" r=\"34\"/>\n  <circle class=\"goz\" cx=\"116\" cy=\"158\" r=\"7\"/>\n  <!-- anten (1 cift) -->\n  <path class=\"uye\" d=\"M118 140 C112 116 128 100 150 92\"/>\n  <path class=\"uye soluk\" d=\"M126 139 C124 118 140 104 160 98\"/>\n  <!-- toraks -->\n  <rect class=\"govde vurgu\" x=\"160\" y=\"132\" width=\"118\" height=\"72\" rx=\"16\"/>\n  <!-- abdomen: segmentli -->\n  <g class=\"govde\">\n    <path d=\"M282 140 h150 a30 30 0 0 1 0 56 h-150 z\"/>\n  </g>\n  <g class=\"cizgi\">\n    <line x1=\"308\" y1=\"140\" x2=\"308\" y2=\"196\"/>\n    <line x1=\"334\" y1=\"140\" x2=\"334\" y2=\"196\"/>\n    <line x1=\"360\" y1=\"140\" x2=\"360\" y2=\"196\"/>\n    <line x1=\"386\" y1=\"140\" x2=\"386\" y2=\"196\"/>\n    <line x1=\"412\" y1=\"140\" x2=\"412\" y2=\"196\"/>\n  </g>\n  <!-- stigma noktalari -->\n  <g class=\"stigma\">\n    <circle cx=\"321\" cy=\"192\" r=\"3.5\"/><circle cx=\"347\" cy=\"192\" r=\"3.5\"/>\n    <circle cx=\"373\" cy=\"192\" r=\"3.5\"/><circle cx=\"399\" cy=\"192\" r=\"3.5\"/>\n  </g>\n  <!-- 3 cift bacak, hepsi TORAKSTAN -->\n  <g class=\"uye\">\n    <path d=\"M182 204 L166 244 L176 272\"/>\n    <path d=\"M218 204 L212 248 L226 276\"/>\n    <path d=\"M254 204 L262 250 L280 274\"/>\n  </g>\n  <!-- kanat -->\n  <path class=\"kanat\" d=\"M196 130 C230 92 300 86 330 104 C300 118 240 128 196 130 Z\"/>\n  <!-- etiketler -->\n  <line class=\"ok\" x1=\"150\" y1=\"86\" x2=\"176\" y2=\"70\"/>\n  <text class=\"et\" x=\"181\" y=\"68\">ANTEN — 1 çift</text>\n  <line class=\"ok\" x1=\"112\" y1=\"196\" x2=\"88\" y2=\"222\"/>\n  <text class=\"et\" x=\"84\" y=\"226\" text-anchor=\"end\">BAŞ</text>\n  <line class=\"ok\" x1=\"219\" y1=\"128\" x2=\"219\" y2=\"104\"/>\n  <text class=\"et\" x=\"219\" y=\"98\" text-anchor=\"middle\">TORAKS</text>\n  <text class=\"ac\" x=\"219\" y=\"84\" text-anchor=\"middle\">bacak ve kanat buraya bağlanır</text>\n  <line class=\"ok\" x1=\"360\" y1=\"136\" x2=\"360\" y2=\"112\"/>\n  <text class=\"et\" x=\"360\" y=\"106\" text-anchor=\"middle\">ABDOMEN</text>\n  <line class=\"ok\" x1=\"226\" y1=\"276\" x2=\"226\" y2=\"300\"/>\n  <text class=\"et\" x=\"226\" y=\"314\" text-anchor=\"middle\">3 ÇİFT BACAK</text>\n  <line class=\"ok\" x1=\"399\" y1=\"196\" x2=\"424\" y2=\"228\"/>\n  <text class=\"et\" x=\"429\" y=\"232\">STİGMA → TRAKE</text>\n  <text class=\"ac\" x=\"429\" y=\"247\">hava doğrudan dokuya gider</text>\n  <line class=\"ok\" x1=\"318\" y1=\"100\" x2=\"344\" y2=\"82\"/>\n  <text class=\"et\" x=\"349\" y=\"80\">KANAT</text>\n</svg>"},{"key":"chelicerata","ad":"Keliserli vücut planı","ozet":"Anten YOK · keliser · 2 bölüm · 4 çift bacak","uyari":"Genelleştirilmiş bir örümceğimsi çizilmiştir. Göz sayısı ve dizilimi gruba göre değişir (örümceklerde çoğunlukla sekiz, hasatçıda iki); at nalı yengecinde bileşik göz bulunur. Kene gibi bazı gruplarda iki vücut bölümü kaynaşarak tek parça görünür.","aciklama":"Chelicerata'da anten bulunmaz; ağzın önündeki ilk üye çifti keliserdir. Vücut iki tagmaya ayrılır: prosoma (sefalotoraks) ve opistosoma (abdomen). Dört çift yürüme bacağı prosomaya bağlıdır. Keliserin arkasındaki pedipalp çifti gruba göre besleme üyesi, kıskaç ya da çiftleşme organı olur — akrepte iri kıskaç, erkek örümcekte sperm aktarma organıdır. Solunum karnın altındaki kitapsı akciğerlerle, suda yaşayan at nalı yengecinde ise kitapsı solungaçlarla yapılır.","svg":"<svg viewBox=\"0 0 620 330\" class=\"sema-svg\" role=\"img\" aria-label=\"Keliserli vücut planı şeması\">\n  <!-- prosoma -->\n  <path class=\"govde vurgu\" d=\"M150 128 h132 a34 34 0 0 1 0 76 h-132 a34 34 0 0 1 0 -76 z\"/>\n  <!-- opistosoma -->\n  <ellipse class=\"govde\" cx=\"374\" cy=\"166\" rx=\"86\" ry=\"52\"/>\n  <!-- bel (pedisel) -->\n  <rect class=\"govde\" x=\"282\" y=\"156\" width=\"14\" height=\"20\" rx=\"4\"/>\n  <!-- gozler -->\n  <g class=\"goz\"><circle cx=\"166\" cy=\"146\" r=\"4\"/><circle cx=\"180\" cy=\"142\" r=\"4\"/>\n     <circle cx=\"166\" cy=\"158\" r=\"3\"/><circle cx=\"180\" cy=\"154\" r=\"3\"/></g>\n  <!-- keliser -->\n  <path class=\"uye kalin\" d=\"M148 176 L118 190 L104 182\"/>\n  <path class=\"uye kalin\" d=\"M148 186 L120 200 L106 194\"/>\n  <!-- pedipalp -->\n  <path class=\"uye\" d=\"M156 200 L128 232 L142 250\"/>\n  <!-- 4 cift yuruyus bacagi, hepsi PROSOMADAN -->\n  <g class=\"uye\">\n    <path d=\"M186 204 L170 248 L182 276\"/>\n    <path d=\"M214 204 L208 252 L224 280\"/>\n    <path d=\"M242 204 L248 252 L266 278\"/>\n    <path d=\"M268 204 L286 246 L306 270\"/>\n  </g>\n  <!-- kitapsi akciger: alt yuzeyde, kesikli -->\n  <g class=\"ickisim\">\n    <rect x=\"330\" y=\"186\" width=\"52\" height=\"24\" rx=\"3\"/>\n    <line x1=\"336\" y1=\"190\" x2=\"336\" y2=\"206\"/><line x1=\"344\" y1=\"190\" x2=\"344\" y2=\"206\"/>\n    <line x1=\"352\" y1=\"190\" x2=\"352\" y2=\"206\"/><line x1=\"360\" y1=\"190\" x2=\"360\" y2=\"206\"/>\n    <line x1=\"368\" y1=\"190\" x2=\"368\" y2=\"206\"/><line x1=\"376\" y1=\"190\" x2=\"376\" y2=\"206\"/>\n  </g>\n  <!-- etiketler -->\n  <line class=\"ok\" x1=\"104\" y1=\"182\" x2=\"88\" y2=\"152\"/>\n  <text class=\"et\" x=\"84\" y=\"148\" text-anchor=\"end\">KELİSER</text>\n  <text class=\"ac\" x=\"84\" y=\"133\" text-anchor=\"end\">antenin yerini tutmaz — ağız üyesidir</text>\n  <line class=\"ok\" x1=\"136\" y1=\"246\" x2=\"112\" y2=\"266\"/>\n  <text class=\"et\" x=\"108\" y=\"270\" text-anchor=\"end\">PEDİPALP</text>\n  <line class=\"ok\" x1=\"216\" y1=\"126\" x2=\"216\" y2=\"100\"/>\n  <text class=\"et\" x=\"216\" y=\"94\" text-anchor=\"middle\">PROSOMA</text>\n  <text class=\"ac\" x=\"216\" y=\"80\" text-anchor=\"middle\">baş + göğüs birleşik</text>\n  <line class=\"ok\" x1=\"374\" y1=\"116\" x2=\"374\" y2=\"96\"/>\n  <text class=\"et\" x=\"374\" y=\"90\" text-anchor=\"middle\">OPİSTOSOMA</text>\n  <line class=\"ok\" x1=\"244\" y1=\"280\" x2=\"244\" y2=\"302\"/>\n  <text class=\"et\" x=\"244\" y=\"316\" text-anchor=\"middle\">4 ÇİFT BACAK</text>\n  <line class=\"ok\" x1=\"382\" y1=\"204\" x2=\"440\" y2=\"230\"/>\n  <text class=\"et\" x=\"445\" y=\"234\">KİTAPSI AKCİĞER</text>\n  <text class=\"ac\" x=\"445\" y=\"249\">alt yüzeyde — üstten görünmez</text>\n  <text class=\"uyari\" x=\"520\" y=\"120\" text-anchor=\"middle\">ANTEN YOK</text>\n</svg>"},{"key":"crustacea","ad":"Kabuklu vücut planı — on ayaklı örneği","ozet":"2 çift anten · karapaks · solungaç · 3 maksilliped + 5 yürüme ayağı","uyari":"Buradaki üye düzeni Decapoda'ya (on ayaklılar) özgüdür, bütün kabuklulara değil. İki çift anten ve solungaç grubun geneli için geçerlidir; üye sayısı değildir.","aciklama":"Crustacea'yı tanımlayan karakter iki çift antendir; bu, başka hiçbir eklembacaklı grubunda yoktur. Baş ve göğüs çoğunlukla karapaks denen tek bir kabukla örtülüdür. Şemadaki düzen on ayaklılara aittir: göğüsteki sekiz çift üyenin öndeki üçü maksilliped olarak beslenmeye özelleşmiş, arkadaki beşi yürüme ayağı olarak kalmıştır — takımın adı buradan gelir (deca-poda, on ayak). Ancak bu sayı kabukluların geneli için sabit değildir: krillde (Euphausiacea) hiç maksilliped yoktur, barnaklarda bir ilâ üç çift bulunur, tespih böceğinde (Isopoda) yedi çift benzer bacak vardır. Karın altındaki pleopodlar yüzmeye ve yumurta taşımaya yarar. Solunum solungaçlarla yapılır.","kaynak":"Maksilliped sayısındaki değişkenlik: Luque ve ark. (2020), bioRxiv, https://doi.org/10.1101/2020.10.23.352971 · Chan, Garm & Høeg (2008), Journal of Zoology 275(3), 294-306.","svg":"<svg viewBox=\"0 0 620 330\" class=\"sema-svg\" role=\"img\" aria-label=\"Kabuklu vücut planı şeması\">\n  <!-- karapaks -->\n  <path class=\"govde vurgu\" d=\"M120 132 h150 a26 26 0 0 1 26 26 v26 a26 26 0 0 1 -26 26 h-150 a30 40 0 0 1 0 -78 z\"/>\n  <!-- abdomen segmentli -->\n  <g class=\"govde\">\n    <rect x=\"296\" y=\"140\" width=\"34\" height=\"62\" rx=\"6\"/>\n    <rect x=\"332\" y=\"141\" width=\"34\" height=\"60\" rx=\"6\"/>\n    <rect x=\"368\" y=\"143\" width=\"34\" height=\"56\" rx=\"6\"/>\n    <rect x=\"404\" y=\"146\" width=\"34\" height=\"50\" rx=\"6\"/>\n  </g>\n  <!-- telson -->\n  <path class=\"govde\" d=\"M440 152 L488 140 L488 202 L440 190 z\"/>\n  <!-- 2 CIFT ANTEN -->\n  <path class=\"uye kalin\" d=\"M124 148 C96 118 74 106 48 100\"/>\n  <path class=\"uye kalin\" d=\"M124 160 C98 140 76 132 52 128\"/>\n  <path class=\"uye soluk\" d=\"M126 170 C104 166 86 168 68 166\"/>\n  <path class=\"uye soluk\" d=\"M126 178 C106 180 90 186 72 190\"/>\n  <circle class=\"goz\" cx=\"140\" cy=\"140\" r=\"6\"/>\n  <!-- maksilliped (3 cift, one, kisa) -->\n  <g class=\"uye maksil\">\n    <path d=\"M150 210 L142 236 L152 248\"/>\n    <path d=\"M166 210 L160 238 L172 250\"/>\n    <path d=\"M182 210 L178 240 L190 252\"/>\n  </g>\n  <!-- pereiopod (5 cift, uzun) - ilki kiskac -->\n  <g class=\"uye\">\n    <path d=\"M200 210 L196 250 L214 266\"/>\n    <path d=\"M220 210 L220 254 L240 272\"/>\n    <path d=\"M242 210 L248 254 L268 272\"/>\n    <path d=\"M262 210 L274 252 L296 268\"/>\n    <path d=\"M280 208 L296 246 L318 262\"/>\n  </g>\n  <!-- kiskac ucu -->\n  <path class=\"uye kalin\" d=\"M214 266 L228 258 M214 266 L226 274\"/>\n  <!-- pleopod: karin altinda kucuk cift uyeler -->\n  <g class=\"uye soluk\">\n    <path d=\"M312 202 L308 224\"/><path d=\"M348 201 L344 223\"/>\n    <path d=\"M384 199 L380 221\"/><path d=\"M420 196 L416 218\"/>\n  </g>\n  <!-- solungac: karapaks altinda -->\n  <g class=\"ickisim\">\n    <path d=\"M172 176 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0\"/>\n    <path d=\"M172 188 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0\"/>\n  </g>\n  <!-- etiketler -->\n  <line class=\"ok\" x1=\"48\" y1=\"100\" x2=\"60\" y2=\"76\"/>\n  <text class=\"et\" x=\"64\" y=\"72\">ANTEN — 2 ÇİFT</text>\n  <text class=\"ac\" x=\"64\" y=\"58\">yalnızca kabuklularda</text>\n  <line class=\"ok\" x1=\"200\" y1=\"130\" x2=\"200\" y2=\"106\"/>\n  <text class=\"et\" x=\"200\" y=\"100\" text-anchor=\"middle\">KARAPAKS</text>\n  <line class=\"ok\" x1=\"252\" y1=\"182\" x2=\"300\" y2=\"112\"/>\n  <text class=\"et\" x=\"305\" y=\"110\">SOLUNGAÇ</text>\n  <text class=\"ac\" x=\"305\" y=\"96\">karapaksın altında</text>\n  <line class=\"ok\" x1=\"166\" y1=\"250\" x2=\"140\" y2=\"282\"/>\n  <text class=\"et\" x=\"136\" y=\"286\" text-anchor=\"end\">MAKSİLLİPED</text>\n  <text class=\"ac\" x=\"136\" y=\"300\" text-anchor=\"end\">öndeki 3 çift — yürümez, besler</text>\n  <line class=\"ok\" x1=\"268\" y1=\"272\" x2=\"288\" y2=\"300\"/>\n  <text class=\"et\" x=\"293\" y=\"304\">YÜRÜME AYAĞI — 5 çift</text>\n  <line class=\"ok\" x1=\"380\" y1=\"221\" x2=\"400\" y2=\"248\"/>\n  <text class=\"et\" x=\"405\" y=\"252\">PLEOPOD</text>\n  <text class=\"ac\" x=\"405\" y=\"266\">yüzme · yumurta taşıma</text>\n  <line class=\"ok\" x1=\"480\" y1=\"140\" x2=\"490\" y2=\"116\"/>\n  <text class=\"et\" x=\"494\" y=\"112\">TELSON</text>\n</svg>"},{"key":"myriapoda","ad":"Çok ayaklı vücut planı","ozet":"1 çift anten · baş + uzun gövde · segment başına 1 veya 2 çift bacak","uyari":"Myriapoda'nın dört sınıfı vardır: Chilopoda, Diplopoda, Symphyla ve Pauropoda. Şemada yalnızca ilk ikisi gösterilmiştir; dosyadaki türler bu iki sınıftandır.","aciklama":"Myriapoda'da vücut yalnızca iki tagmaya ayrılır: baş ve çok sayıda benzer segmentten oluşan uzun gövde. Bir çift anten vardır. Şemadaki iki sınıfı ayıran karakter segment başına düşen bacak sayısıdır: Chilopoda'da (çiyan) her segmentte bir çift, Diplopoda'da (kırkayak) iki çift bulunur. Kırkayaktaki iki çift, atasal tek bacaklı segmentlerin ikişer ikişer kaynaşmasından doğar; bu yapıya diplosegment denir ve toprağa dalmayı kolaylaştırdığı düşünülür. Çiyanda ilk gövde segmentinin bacak çifti zehir pençesine (forcipul) dönüşmüştür; zehir bezleri başta bulunur ve kanal forcipulden geçer.","kaynak":"Diplosegment: Marek & Shear (2022), Current Biology 32(23), R1294-R1296 · Lhéritier ve ark. (2024), Science Advances 10(41), https://doi.org/10.1126/sciadv.adp6362 · Forcipul: Haddad & Barreiros (2025), Rev. Soc. Bras. Med. Trop. 58, https://doi.org/10.1590/0037-8682-0104-2025","svg":"<svg viewBox=\"0 0 620 340\" class=\"sema-svg\" role=\"img\" aria-label=\"Çok ayaklı vücut planı şeması\">\n  <text class=\"baslikcik\" x=\"60\" y=\"34\">CHILOPODA — çiyan · segmente 1 çift</text>\n  <!-- ciyan bas -->\n  <circle class=\"govde\" cx=\"80\" cy=\"86\" r=\"22\"/>\n  <path class=\"uye\" d=\"M68 70 C52 52 40 46 24 42\"/>\n  <!-- forcipul -->\n  <path class=\"uye kalin\" d=\"M92 100 L112 116 L100 122\"/>\n  <!-- ciyan govde: segmente 1 cift -->\n  <g class=\"govde\">\n    <rect x=\"104\" y=\"64\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"154\" y=\"64\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"204\" y=\"64\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"254\" y=\"64\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"304\" y=\"64\" width=\"46\" height=\"44\" rx=\"7\"/>\n  </g>\n  <g class=\"uye\">\n    <path d=\"M127 108 L118 134\"/><path d=\"M177 108 L168 134\"/>\n    <path d=\"M227 108 L218 134\"/><path d=\"M277 108 L268 134\"/>\n    <path d=\"M327 108 L318 134\"/>\n  </g>\n  <line class=\"ok\" x1=\"104\" y1=\"120\" x2=\"86\" y2=\"146\"/>\n  <text class=\"et\" x=\"82\" y=\"150\" text-anchor=\"end\">FORCİPUL</text>\n  <text class=\"ac\" x=\"82\" y=\"163\" text-anchor=\"end\">zehir pençesi — ilk segmentin bacağı</text>\n  <line class=\"ok\" x1=\"227\" y1=\"134\" x2=\"248\" y2=\"152\"/>\n  <text class=\"et\" x=\"253\" y=\"156\">segment başına 1 çift</text>\n\n  <text class=\"baslikcik\" x=\"60\" y=\"218\">DIPLOPODA — kırkayak · segmente 2 çift</text>\n  <circle class=\"govde\" cx=\"80\" cy=\"266\" r=\"22\"/>\n  <path class=\"uye soluk\" d=\"M70 250 C60 236 52 232 40 230\"/>\n  <!-- kirkayak: diplosegment -->\n  <g class=\"govde\">\n    <rect x=\"104\" y=\"244\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"154\" y=\"244\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"204\" y=\"244\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"254\" y=\"244\" width=\"46\" height=\"44\" rx=\"7\"/>\n    <rect x=\"304\" y=\"244\" width=\"46\" height=\"44\" rx=\"7\"/>\n  </g>\n  <g class=\"uye\">\n    <path d=\"M118 288 L112 312\"/><path d=\"M136 288 L130 312\"/>\n    <path d=\"M168 288 L162 312\"/><path d=\"M186 288 L180 312\"/>\n    <path d=\"M218 288 L212 312\"/><path d=\"M236 288 L230 312\"/>\n    <path d=\"M268 288 L262 312\"/><path d=\"M286 288 L280 312\"/>\n    <path d=\"M318 288 L312 312\"/><path d=\"M336 288 L330 312\"/>\n  </g>\n  <line class=\"ok\" x1=\"227\" y1=\"312\" x2=\"252\" y2=\"330\"/>\n  <text class=\"et\" x=\"257\" y=\"334\">DİPLOSEGMENT — 2 çift</text>\n  <line class=\"ok\" x1=\"40\" y1=\"230\" x2=\"24\" y2=\"212\"/>\n  <text class=\"et\" x=\"20\" y=\"208\" text-anchor=\"end\">ANTEN — 1 çift</text>\n  <text class=\"ac\" x=\"440\" y=\"266\">İki sınıfı ayıran</text>\n  <text class=\"ac\" x=\"440\" y=\"281\">en kesin karakter</text>\n  <text class=\"ac\" x=\"440\" y=\"296\">bacak/segment sayısıdır.</text>\n</svg>"},{"key":"uyeler","ad":"Aynı üye, farklı iş","ozet":"Yürüme ayağı · yüzme ayağı · kıskaç · maksilliped · zehir pençesi","aciklama":"Eklembacaklılarda yüzme ayağı, kıskaç ya da zehir pençesi ayrı organlar değildir: hepsi aynı temel eklemli üyenin değişmiş hâlleridir. Aynı kökenden gelen yapılara homolog denir. Çiyanın zehir pençesi ilk gövde segmentinin bacak çiftinden, ıstakozun kıskacı ilk yürüme ayağından, mavi yengecin küreği son yürüme ayağından türemiştir. Bu yüzden bir yapıyı tanımak için 'ne işe yarıyor' değil, 'vücudun neresinde, kaçıncı üye' diye sormak gerekir — tayin anahtarları bu mantıkla kurulur.","kaynak":"Forcipulün değişmiş bacak olduğu: Marek & Shear (2022), Current Biology 32(23), R1294-R1296 · Haddad & Barreiros (2025), Rev. Soc. Bras. Med. Trop. 58.","svg":"<svg viewBox=\"0 0 640 300\" class=\"sema-svg\" role=\"img\" aria-label=\"Eklemli üyenin farklı işlevlere dönüşmesi\">\n  <text class=\"baslikcik\" x=\"320\" y=\"26\" text-anchor=\"middle\">Hepsi aynı temel üyeden türer</text>\n  <!-- ortak koken -->\n  <g class=\"uye kalin\">\n    <line x1=\"320\" y1=\"42\" x2=\"320\" y2=\"66\"/>\n  </g>\n  <path class=\"dal\" d=\"M320 66 C320 82 90 78 90 100\"/>\n  <path class=\"dal\" d=\"M320 66 C320 82 205 78 205 100\"/>\n  <path class=\"dal\" d=\"M320 66 C320 86 320 86 320 100\"/>\n  <path class=\"dal\" d=\"M320 66 C320 82 435 78 435 100\"/>\n  <path class=\"dal\" d=\"M320 66 C320 82 550 78 550 100\"/>\n\n  <!-- 1 yurume ayagi -->\n  <g class=\"uye\"><path d=\"M90 104 L82 140 L94 168 L88 190\"/>\n    <circle class=\"eklem\" cx=\"82\" cy=\"140\" r=\"4\"/><circle class=\"eklem\" cx=\"94\" cy=\"168\" r=\"4\"/></g>\n  <text class=\"et\" x=\"90\" y=\"216\" text-anchor=\"middle\">YÜRÜME AYAĞI</text>\n  <text class=\"ac\" x=\"90\" y=\"232\" text-anchor=\"middle\">temel biçim</text>\n  <text class=\"ac\" x=\"90\" y=\"246\" text-anchor=\"middle\">çoğu eklembacaklı</text>\n\n  <!-- 2 yuzme ayagi (kurek) -->\n  <g class=\"uye\"><path d=\"M205 104 L198 138\"/><circle class=\"eklem\" cx=\"198\" cy=\"138\" r=\"4\"/></g>\n  <ellipse class=\"kurek\" cx=\"196\" cy=\"168\" rx=\"17\" ry=\"30\" transform=\"rotate(-12 196 168)\"/>\n  <text class=\"et\" x=\"205\" y=\"216\" text-anchor=\"middle\">YÜZME AYAĞI</text>\n  <text class=\"ac\" x=\"205\" y=\"232\" text-anchor=\"middle\">uç segment yassılaşmış</text>\n  <text class=\"ac\" x=\"205\" y=\"246\" text-anchor=\"middle\">mavi yengeç</text>\n\n  <!-- 3 kiskac -->\n  <g class=\"uye\"><path d=\"M320 104 L318 134\"/><circle class=\"eklem\" cx=\"318\" cy=\"134\" r=\"4\"/></g>\n  <path class=\"kiskac\" d=\"M318 134 L308 176 L322 168 L336 182 L330 140 z\"/>\n  <path class=\"kiskac ince\" d=\"M322 168 L344 158\"/>\n  <text class=\"et\" x=\"320\" y=\"216\" text-anchor=\"middle\">KISKAÇ</text>\n  <text class=\"ac\" x=\"320\" y=\"232\" text-anchor=\"middle\">iki parçalı, kavrayıcı</text>\n  <text class=\"ac\" x=\"320\" y=\"246\" text-anchor=\"middle\">ıstakoz · yengeç</text>\n\n  <!-- 4 maksilliped -->\n  <g class=\"uye\"><path d=\"M435 104 L428 130 L440 148 L432 162\"/>\n    <circle class=\"eklem\" cx=\"428\" cy=\"130\" r=\"4\"/><circle class=\"eklem\" cx=\"440\" cy=\"148\" r=\"4\"/></g>\n  <g class=\"kil\"><path d=\"M432 162 L424 172\"/><path d=\"M432 162 L436 174\"/><path d=\"M432 162 L442 170\"/></g>\n  <text class=\"et\" x=\"435\" y=\"216\" text-anchor=\"middle\">MAKSİLLİPED</text>\n  <text class=\"ac\" x=\"435\" y=\"232\" text-anchor=\"middle\">kısalmış, kıllı — besler</text>\n  <text class=\"ac\" x=\"435\" y=\"246\" text-anchor=\"middle\">kabuklular</text>\n\n  <!-- 5 zehir pencesi -->\n  <g class=\"uye\"><path d=\"M550 104 L546 130\"/><circle class=\"eklem\" cx=\"546\" cy=\"130\" r=\"4\"/></g>\n  <path class=\"zehir\" d=\"M546 130 C560 148 562 172 548 186 C544 168 538 148 546 130 z\"/>\n  <circle class=\"zehirnokta\" cx=\"549\" cy=\"184\" r=\"3\"/>\n  <text class=\"et\" x=\"550\" y=\"216\" text-anchor=\"middle\">ZEHİR PENÇESİ</text>\n  <text class=\"ac\" x=\"550\" y=\"232\" text-anchor=\"middle\">ucunda zehir kanalı</text>\n  <text class=\"ac\" x=\"550\" y=\"246\" text-anchor=\"middle\">çiyan (forcipul)</text>\n\n  <text class=\"ac\" x=\"320\" y=\"278\" text-anchor=\"middle\">Aynı kökenden gelen yapılara HOMOLOG denir.</text>\n  <text class=\"ac\" x=\"320\" y=\"292\" text-anchor=\"middle\">İşlev değişir, köken değişmez.</text>\n</svg>"}];
-let S={key:null,photoIdx:0,sema:null};
 
-function menu(){
-  const el=document.getElementById('liste'); el.innerHTML='';
-  for(const gk of ['hexapoda','chelicerata','crustacea','myriapoda']){
-    const g=GROUPS[gk];
-    const grup=TAXA.filter(t=>t.group===gk);
-    if(!grup.length) continue;
-    const h=document.createElement('div'); h.className='grp-hdr'; h.dataset.grp=gk;
-    h.innerHTML='<span class="grp-dot" style="background:'+g.color+'"></span>'+g.label;
-    el.appendChild(h);
-    for(const t of grup){
-      const b=document.createElement('button');
-      b.className='cBtn'; b.id='btn-'+t.key; b.dataset.grp=gk;
-      b.dataset.q=(t.name+' '+t.latin).toLocaleLowerCase('tr');
-      b.innerHTML=t.name+'<i>'+t.latin+'</i>';
-      b.onclick=()=>sec(t.key);
-      el.appendChild(b);
-    }
-  }
+/* =============================================================
+   Bölümler (adım çubuğu)
+   ============================================================= */
+function adimaGit(ad){
+  $$('.adimlar button').forEach(b=>b.classList.toggle('on',b.dataset.adim===ad));
+  $$('.bolum').forEach(s=>s.classList.toggle('on',s.id==='b-'+ad));
+  if(ad==='sonuc') sonucYaz();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
+$$('.adimlar button').forEach(b=>b.onclick=()=>adimaGit(b.dataset.adim));
+$$('[data-git]').forEach(b=>b.onclick=()=>adimaGit(b.dataset.git));
 
-function filtrele(q){
-  q=(q||'').trim().toLocaleLowerCase('tr');
-  const gorunen={};
-  document.querySelectorAll('.cBtn').forEach(b=>{
-    const ok=!q||b.dataset.q.includes(q);
-    b.style.display=ok?'block':'none';
-    if(ok) gorunen[b.dataset.grp]=true;
-  });
-  document.querySelectorAll('.grp-hdr').forEach(h=>{
-    h.style.display=gorunen[h.dataset.grp]?'flex':'none';
-  });
-}
-
-/* ---------- Genel Yapilar ---------- */
-function genelAc(){
-  S.key=null; S.sema=null;
-  document.querySelectorAll('.cBtn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('genelBtn').classList.add('active');
-  document.getElementById('main').classList.add('semaModu');
-  document.getElementById('tname').textContent='Genel Yapılar';
-  document.getElementById('credit').innerHTML='';
-  const c=document.getElementById('content');
-  c.innerHTML='<div class="hint">Bir karta tıkla, o yapıların etiketli çizimi açılsın. '
-    +'Bunlar çizimdir, fotoğraf değildir.</div><div class="sema-grid" id="semaGrid"></div>'
-    +'<div id="semaAlan"></div>';
-  const g=document.getElementById('semaGrid');
+/* =============================================================
+   2. Vücut planları (önceki sürümdeki “Genel Yapılar”)
+   ============================================================= */
+let semaNo=null, fkSabit=null;
+function semaKur(){
+  const g=$('semaGrid');
   SEMALAR.forEach((s,i)=>{
-    const k=document.createElement('div');
+    const k=document.createElement('button');
     k.className='sema-kart'; k.id='sk-'+i;
     k.innerHTML='<b>'+s.ad+'</b><span>'+s.ozet+'</span>';
     k.onclick=()=>semaSec(i);
@@ -282,16 +402,13 @@ function genelAc(){
   });
   semaSec(0);
 }
-
 function semaSec(i){
-  S.sema=i; fkSabit=null;
-  document.querySelectorAll('.sema-kart').forEach(k=>k.classList.remove('active'));
-  const k=document.getElementById('sk-'+i); if(k) k.classList.add('active');
+  semaNo=i; fkSabit=null;
+  $$('.sema-kart').forEach(k=>k.classList.remove('active'));
+  const k=$('sk-'+i); if(k) k.classList.add('active');
   const s=SEMALAR[i];
-  document.getElementById('semaAlan').innerHTML =
-    s.tip==='foto' ? fotoKart(s) : cizimKart(s);
+  $('semaAlan').innerHTML = s.tip==='foto' ? fotoKart(s) : cizimKart(s);
 }
-
 function cizimKart(s){
   let h='<div class="sema-kutu"><span class="sema-rozet">ŞEMA — FOTOĞRAF DEĞİL</span>'+s.svg;
   if(s.uyari) h+='<div class="sema-uyari"><b>Şemanın sınırı:</b> '+s.uyari+'</div>';
@@ -299,25 +416,23 @@ function cizimKart(s){
   if(s.kaynak) h+='<div class="sema-kaynak"><b>Kaynak:</b> '+s.kaynak+'</div>';
   return h+'</div>';
 }
-
+const FK_BOS='<i>Bir etikete dokun ya da üstüne gel; o yapının işlevi ve taksonomik önemi burada açılsın.</i>';
 function fotoKart(s){
-  // cizgiler: her yazidan kendi noktalarina
-  // her cizgi iki kez: once beyaz golge, ustune kirmizi — her zeminde okunur
+  // her çizgi iki kez: önce beyaz gölge, üstüne kırmızı — her zeminde okunur
   let golge='', cizgi='';
   s.isaretler.forEach(m=>{
     m.noktalar.forEach(n=>{
       const d=' x1="'+m.lx+'" y1="'+m.ly+'" x2="'+n.x+'" y2="'+n.y+'"/>';
-      golge+='<line class="golge"'+d;
-      cizgi+='<line class="ana"'+d;
+      golge+='<line class="golge"'+d; cizgi+='<line class="ana"'+d;
     });
   });
-  cizgi = golge + cizgi;
+  cizgi=golge+cizgi;
   let im='';
   s.isaretler.forEach((m,j)=>{
     m.noktalar.forEach(n=>{
       im+='<span class="fk-nokta" data-l="'+j+'" style="left:'+n.x+'%;top:'+n.y+'%"></span>';
     });
-    im+='<span class="fk-yazi" data-l="'+j+'"'
+    im+='<span class="fk-yazi" data-l="'+j+'" role="button" tabindex="0"'
        +' style="left:'+m.lx+'%;top:'+m.ly+'%"'
        +' onmouseenter="fkAc('+j+')" onmouseleave="fkBirak()" onclick="fkAc('+j+',1)">'
        +m.et+(m.noktalar.length>1?' <i>×'+m.noktalar.length+'</i>':'')+'</span>';
@@ -327,22 +442,18 @@ function fotoKart(s){
     +'<div class="fk-sahne"><img class="fk-im" src="'+s.url+'" alt="" loading="lazy">'
     +'<svg class="fk-bag" viewBox="0 0 100 100" preserveAspectRatio="none">'+cizgi+'</svg>'
     +im+'</div>'
-    +'<div class="fk-ac" id="fkAcKutu"><i>Bir etiketin üstüne gel — o yapının işlevi '
-    +'ve taksonomik önemi burada açılsın.</i></div>'
+    +'<div class="fk-ac" id="fkAcKutu">'+FK_BOS+'</div>'
     +'<div class="fk-kaynak">📷 '+s.credit+' · '+s.lic
     +(s.page?' · <a href="'+s.page+'" target="_blank" rel="noopener">kaynak</a>':'')+'</div>'
     +(s.aciklama?'<div class="sema-metin">'+s.aciklama+'</div>':'')
     +'</div>';
 }
-
-// Etiket uzerine gelince aciklamasini goster, isaretlerini vurgula
-let fkSabit=null;
 function fkAc(j,sabitle){
-  const s=SEMALAR[S.sema]; if(!s||!s.isaretler) return;
+  const s=SEMALAR[semaNo]; if(!s||!s.isaretler) return;
   const m=s.isaretler[j]; if(!m) return;
   if(sabitle) fkSabit=(fkSabit===j?null:j);
   fkVurgu(j);
-  const kutu=document.getElementById('fkAcKutu'); if(!kutu) return;
+  const kutu=$('fkAcKutu'); if(!kutu) return;
   kutu.innerHTML='<b>'+m.et+'</b>'
     +(m.kaynak?'<span class="fk-rozet">'+m.kaynak+'</span>':'')
     +'<div>'+(m.ac||'—')+'</div>';
@@ -350,100 +461,414 @@ function fkAc(j,sabitle){
 function fkBirak(){
   if(fkSabit!==null){ fkAc(fkSabit); return; }
   fkVurgu(-1);
-  const kutu=document.getElementById('fkAcKutu');
-  if(kutu) kutu.innerHTML='<i>Bir etiketin üstüne gel — o yapının işlevi '
-    +'ve taksonomik önemi burada açılsın.</i>';
+  const kutu=$('fkAcKutu'); if(kutu) kutu.innerHTML=FK_BOS;
 }
 function fkVurgu(j){
-  document.querySelectorAll('.fk-yazi,.fk-nokta').forEach(el=>{
-    el.classList.toggle('vurgu', String(j)===el.dataset.l);
-  });
+  $$('.fk-yazi,.fk-nokta').forEach(el=>el.classList.toggle('vurgu', String(j)===el.dataset.l));
 }
 
-/* ---------- Taksonlar ---------- */
-function sec(key){
+/* =============================================================
+   3. Tayin anahtarı
+   ============================================================= */
+/* ---- küçük çizimler (yalnız ilk iki soruda) ---- */
+const C='stroke="#3A4540" stroke-width="2.2" fill="none" stroke-linecap="round"';
+const bas=x=>'<ellipse cx="'+x+'" cy="40" rx="20" ry="15" fill="#E3F0FB" stroke="#3A4540" stroke-width="2"/><circle cx="'+(x+10)+'" cy="35" r="3" fill="#3A4540"/>';
+const IKON={
+ anten0:'<svg viewBox="0 0 110 64">'+bas(50)+'<path d="M68 44 l14 -2 l-3 6 M68 38 l14 -6 l-2 7" '+C+'/></svg>',
+ anten1:'<svg viewBox="0 0 110 64">'+bas(50)+'<path d="M64 30 Q80 10 100 8 M66 33 Q84 18 104 18" '+C+'/></svg>',
+ anten2:'<svg viewBox="0 0 110 64">'+bas(50)+'<path d="M64 30 Q80 10 104 4 M66 33 Q84 18 106 14" '+C+'/><path d="M68 38 Q80 30 92 30 M68 41 Q80 36 90 38" '+C+' stroke-width="1.8"/></svg>',
+ bacak3:'<svg viewBox="0 0 110 64"><ellipse cx="30" cy="32" rx="12" ry="10" fill="#E3F0FB" stroke="#3A4540" stroke-width="2"/><ellipse cx="52" cy="32" rx="11" ry="9" fill="#E3F0FB" stroke="#3A4540" stroke-width="2"/><ellipse cx="80" cy="32" rx="18" ry="11" fill="#E3F0FB" stroke="#3A4540" stroke-width="2"/><path d="M46 24 l-6 -14 M52 23 v-15 M58 24 l6 -14 M46 40 l-6 14 M52 41 v15 M58 40 l6 14" '+C+'/></svg>',
+ bacakcok:'<svg viewBox="0 0 110 64">'+[...Array(9)].map((_,i)=>'<rect x="'+(8+i*10.5)+'" y="24" width="10" height="16" rx="4" fill="#E3F0FB" stroke="#3A4540" stroke-width="1.6"/><path d="M'+(13+i*10.5)+' 24 l-3 -12 M'+(13+i*10.5)+' 40 l-3 12" '+C+' stroke-width="1.6"/>').join('')+'</svg>'
+};
+
+/* ---- anahtar ağacı ----
+   her soru: s = soru metni, g = bu soruya girilince bulunan grup (varsa)
+   her seçenek: t = kısa metin, a = açıklama, i = çizim, git = sonraki soru, tur = varılan tür */
+const ANAHTAR={
+ kok:{s:'Antenleri var mı? Varsa kaç çift?',sec:[
+   {t:'Anten yok',a:'Ağzın önünde anten yerine kıskaç ya da iğne biçimli ağız üyeleri (keliser) bulunur.',i:'anten0',git:'kel1'},
+   {t:'1 çift anten',a:'Başta tek bir çift duyarga.',i:'anten1',git:'anten1'},
+   {t:'2 çift anten',a:'Biri uzun biri kısa iki çift; kısa olanı bazen zor görünür.',i:'anten2',git:'kab1'}]},
+ anten1:{s:'Kaç çift bacağı var?',sec:[
+   {t:'3 çift (6) bacak',a:'Vücut baş, göğüs ve karın olarak üç kısım; bacaklar göğüste.',i:'bacak3',git:'boc1'},
+   {t:'Çok sayıda bacak',a:'Uzun, halkalı vücudun hemen her halkasında bacak var.',i:'bacakcok',git:'coc1'}]},
+
+ kel1:{g:'chelicerata',s:'Vücut kaç parça görünüyor?',sec:[
+   {t:'Tek parça',a:'Baş-göğüs ile karın arasında bel yok; vücut tek bir kese gibi.',git:'kelTek'},
+   {t:'İki parça',a:'Baş-göğüs ve karın ayrı ayrı seçiliyor.',git:'kelIki'}]},
+ kelTek:{s:'Bacaklar gövdeye göre nasıl?',sec:[
+   {t:'Gövdenin kat kat uzunu, ip gibi ince',a:'Gövde küçük, yuvarlak bir boncuk gibi.',tur:'hasatci'},
+   {t:'Kısa',a:'Gövde küçük ve yassı; kan emdikçe şişen bir kese.',tur:'kene'}]},
+ kelIki:{s:'Önde ve arkada ne var?',sec:[
+   {t:'Sırtta at nalı biçimli kalkan, arkada uzun sivri kuyruk',a:'Sert kalkan baş-göğsün tamamını örter; kuyruk diken gibi.',tur:'atnali'},
+   {t:'Önde iri kıskaçlar, arkada iğneli kuyruk',a:'Kuyruk yukarı kıvrık, ucunda zehir iğnesi.',tur:'akrep'},
+   {t:'Kıskaç ve kuyruk yok',a:'Karnın ucunda ipek memecikleri var (örümcekler).',git:'orum'}]},
+ orum:{s:'Vücut nasıl?',sec:[
+   {t:'İri ve yoğun kıllı',a:'Yerde, yuvada yaşar; ağ örüp beklemez.',tur:'tarantula'},
+   {t:'Kılları seyrek, karnın sırtında açık renkli haç deseni',a:'Tekerlek biçimli ağ örer.',tur:'bahceorumcegi'}]},
+
+ coc1:{g:'myriapoda',s:'Bir vücut halkasında kaç çift bacak var?',sec:[
+   {t:'2 çift',a:'Gövde silindir gibi yuvarlak; dokununca sarmal biçimde kıvrılır.',tur:'kirkayak'},
+   {t:'1 çift',a:'Gövde yassı; başın altında zehir pençesi.',git:'ciyan2'}]},
+ ciyan2:{s:'Bacaklar nasıl?',sec:[
+   {t:'Kısa ya da orta boy',a:'Gövde uzun ve iri.',tur:'ciyan'},
+   {t:'Çok uzun ve ince (15 çift)',a:'Büyük gözler; çok hızlı koşar, evlerde görülür.',tur:'evciyani'}]},
+
+ boc1:{g:'hexapoda',s:'Kaç çift kanat görünüyor?',sec:[
+   {t:'Kanat yok',a:'Kanat ya da kanat taslağı görünmüyor.',git:'boc0'},
+   {t:'1 çift kanat',a:'Arkada kanat yerine küçük, topuz biçimli denge organları.',git:'boc1k'},
+   {t:'2 çift kanat',a:'Ön ve arka kanatlar.',git:'boc2k'}]},
+ boc0:{s:'Vücut nasıl?',sec:[
+   {t:'Bel çok ince, düğümcüklü',a:'Antenler dirsek gibi kırık.',tur:'karinca'},
+   {t:'Yassı ve oval; baş kalkan altında gizli',a:'Uzun ipliksi antenler (dişilerde kanatlar körelmiştir).',tur:'hamambocegi'}]},
+ boc1k:{s:'Ağız yapısı nasıl?',sec:[
+   {t:'Uzun, iğne gibi hortum',a:'İnce uzun bacaklar; kanat kenarlarında pullar.',tur:'sivrisinek'},
+   {t:'Kısa; ucu sünger gibi yastıkçık',a:'Tıknaz gövde; sıvıyı emerek beslenir.',tur:'sinek'}]},
+ boc2k:{s:'Ön kanatlar nasıl?',sec:[
+   {t:'Sert, kalın bir kın',a:'Arka kanatları üstten örter.',tur:'ugurbocegi'},
+   {t:'Derimsi, dar ve uzun',a:'Kın kadar sert değil, zar kadar ince değil.',git:'bocDeri'},
+   {t:'Renkli, pullarla kaplı ve geniş',a:'Dokununca toz gibi pullar dökülür.',tur:'kelebek'},
+   {t:'İnce, saydam zar',a:'Damarlar arası camsı.',git:'bocZar'}]},
+ bocDeri:{s:'Bacaklar ve gövde nasıl?',sec:[
+   {t:'Arka bacaklar kalın ve uzun (sıçrayıcı)',a:'',tur:'cekirge'},
+   {t:'Gövde yassı, baş kalkan altında; bacaklar koşucu',a:'Erkeklerde kanatlar karnı tam örtmez.',tur:'hamambocegi'}]},
+ bocZar:{s:'Karın ve gözler nasıl?',sec:[
+   {t:'Karın uzun, ince bir çubuk; dev gözler başı kaplar',a:'Kanatlar dinlenirken yana açık durur.',tur:'yusufcuk'},
+   {t:'Göğüs ile karın arası incelmiş (arı beli)',a:'',git:'bocAri'}]},
+ bocAri:{s:'Gövde nasıl?',sec:[
+   {t:'Yoğun kıllı, kahverengimsi',a:'Arka bacakta polen sepeti.',tur:'balarisi'},
+   {t:'Az kıllı, parlak sarı-siyah bantlı',a:'',tur:'esekarisi'}]},
+
+ kab1:{g:'crustacea',s:'Karın (vücudun arka kısmı) nasıl?',sec:[
+   {t:'Karada yaşar; küçük, kubbe gibi halkalı',a:'Dokununca top gibi kıvrılır.',tur:'tespihbocegi'},
+   {t:'Gövdenin altına katlanmış',a:'Gövde geniş ve yassı (yengeçler).',git:'yen'},
+   {t:'Uzun, kaslı ve dışarıda',a:'Istakoz ve karidesler.',git:'ist'}]},
+ yen:{s:'Ayaklar ve kabuk nasıl?',sec:[
+   {t:'Son bacak çifti kürek gibi yassı',a:'Kabuğun iki yanında uzun birer diken.',tur:'maviyengec'},
+   {t:'Kabuk kenarı hamur kenarı gibi kıvrımlı',a:'Kıskaç uçları siyah.',tur:'pavurya'},
+   {t:'Kabuk siğil gibi kabarcıklı',a:'Kıskaçlar gövdeye göre çok iri ve kalın.',tur:'tasyurek'}]},
+ ist:{s:'İlk bacak çifti nasıl?',sec:[
+   {t:'Çok iri, kalın kıskaç',a:'',tur:'istakoz'},
+   {t:'Kıskaç yok',a:'Antenler vücut boyunda, kalın ve dikenli.',tur:'bocekistakoz'},
+   {t:'Küçük kıskaçlar',a:'Vücut yanlardan basık, yarı saydam (karidesler).',git:'kar'}]},
+ kar:{s:'Boyu ve yumurtaları nasıl?',sec:[
+   {t:'Birkaç cm; dişi yumurtalarını karnının altında taşır',a:'',tur:'karides'},
+   {t:'İri (15–20 cm); dişi yumurtalarını suya bırakır',a:'',tur:'irikarides'}]}
+};
+
+/* anahtarın güvenilir biçimde ulaştığı grup (tür değil) */
+const ALT={
+ sivrisinek:['İki kanatlılar','Diptera'], sinek:['İki kanatlılar','Diptera'],
+ esekarisi:['Zar kanatlılar','Hymenoptera'], balarisi:['Zar kanatlılar','Hymenoptera'], karinca:['Zar kanatlılar','Hymenoptera'],
+ yusufcuk:['Yusufçuklar','Odonata'], ugurbocegi:['Kın kanatlılar','Coleoptera'], kelebek:['Pul kanatlılar','Lepidoptera'],
+ cekirge:['Düz kanatlılar','Orthoptera'], hamambocegi:['Hamam böcekleri','Blattodea'],
+ tarantula:['Örümcekler','Araneae'], bahceorumcegi:['Örümcekler','Araneae'], akrep:['Akrepler','Scorpiones'],
+ kene:['Keneler','Ixodida'], hasatci:['Hasatçılar','Opiliones'], atnali:['At nalı yengeçleri','Xiphosura'],
+ istakoz:['Istakozlar','Nephropidae'], bocekistakoz:['Böcek ıstakozları','Palinuridae'],
+ karides:['Karidesler',''], irikarides:['Karidesler',''],
+ maviyengec:['Yengeçler','Brachyura'], tasyurek:['Yengeçler','Brachyura'], pavurya:['Yengeçler','Brachyura'],
+ tespihbocegi:['Eşayaklılar','Isopoda'], kirkayak:['Kırkayaklar','Diplopoda'],
+ ciyan:['Çiyanlar','Chilopoda'], evciyani:['Çiyanlar','Chilopoda']
+};
+/* bu sorulara gelindiğinde grup bulunmuştur; soru yalnızca listedeki türleri ayırır */
+const AYIR={orum:'tarantula',ciyan2:'ciyan',boc1k:'sinek',bocAri:'balarisi',yen:'maviyengec',kar:'karides'};
+const altAd=k=>ALT[k][0]+(ALT[k][1]?' ('+ALT[k][1]+')':'');
+/* her türe giden yol(lar): gizemli canlı modunda nerede saptığını bulmak için */
+const YOLLAR={};
+(function tara(id,yol){
+  ANAHTAR[id].sec.forEach((s,j)=>{
+    const y=yol.concat([[id,j]]);
+    if(s.tur)(YOLLAR[s.tur]=YOLLAR[s.tur]||[]).push(y); else tara(s.git,y);
+  });
+})('kok',[]);
+
+let yol=[], mod='serbest', gizli=null;
+const tur=k=>TAXA.find(t=>t.key===k);
+
+function suankiSoru(){
+  let id='kok';
+  for(const [n,j] of yol){const s=ANAHTAR[n].sec[j]; if(s.tur) return null; id=s.git;}
+  return id;
+}
+function ciz(){
+  const id=suankiSoru();
+  // iz
+  const iz=$('iz'); iz.innerHTML='';
+  if(!yol.length) iz.innerHTML='<li class="bos" style="background:none;border:0;padding:0">Henüz seçim yapmadın.</li>';
+  yol.forEach(([n,j],k)=>{
+    const d=ANAHTAR[n];
+    if(d.g){const g=GROUPS[d.g];const li=document.createElement('li');li.className='grup';
+      li.innerHTML='<i style="width:12px;height:12px;border-radius:50%;background:'+g.color+';margin-top:6px"></i>Grup bulundu: '+g.label+' ('+g.la+')';iz.appendChild(li);}
+    if(AYIR[n]){const li=document.createElement('li');li.className='alt';li.textContent='Grup bulundu: '+altAd(AYIR[n]);iz.appendChild(li);}
+    const li=document.createElement('li');
+    li.innerHTML='<span class="n">'+(k+1)+'</span><span>'+d.sec[j].t+'</span>';
+    const b=document.createElement('button'); b.textContent='Bu soruya dön';
+    b.onclick=()=>{yol=yol.slice(0,k);ciz();};
+    li.appendChild(b); iz.appendChild(li);
+  });
+  $('geriBtn').disabled=!yol.length;
+  const a=$('soruAlan');
+  if(id){
+    const d=ANAHTAR[id]; let grup='';
+    const g=grupBul(); if(g) grup='<div class="grupcip"><i style="background:'+GROUPS[g].color+'"></i>'+GROUPS[g].label+'</div>';
+    const ay=AYIR[id]?'<div class="ayir"><b>Grup bulundu: '+altAd(AYIR[id])+'.</b> Bundan sonraki soru yalnızca listemizdeki türleri birbirinden ayırır.</div>':'';
+    a.innerHTML=grup+ay+'<div class="soruno">SORU '+(yol.length+1)+'</div><div class="sorumetin">'+d.s+'</div><div class="secs" id="secs"></div>';
+    d.sec.forEach((s,j)=>{
+      const b=document.createElement('button');
+      b.className='sec'+(s.i?' ikon':'');
+      b.innerHTML='<span class="harf">'+'ABCD'[j]+'</span>'+(s.i?IKON[s.i]:'')+'<span><b>'+s.t+'</b>'+(s.a?'<small>'+s.a+'</small>':'')+'</span>';
+      b.onclick=()=>{yol.push([id,j]);ciz();};
+      $('secs').appendChild(b);
+    });
+  } else {
+    const [n,j]=yol[yol.length-1]; const t=tur(ANAHTAR[n].sec[j].tur); const g=GROUPS[t.group];
+    const p=t.photos[0];
+    const grupOz=[],ayirOz=[]; let ayr=false;
+    yol.forEach(([n,j])=>{ if(AYIR[n]) ayr=true; (ayr?ayirOz:grupOz).push('<span class="cip">'+ANAHTAR[n].sec[j].t+'</span>'); });
+    const tekTur=TAXA.filter(x=>ALT[x.key][0]===ALT[t.key][0]).length===1;
+    let geri='';
+    if(mod==='gizem'&&gizli){
+      if(t.key===gizli.key) geri='<div class="geri iyi"><b>Doğru buldun!</b> Fotoğraftaki canlı '+t.name+'; grubu '+altAd(t.key)+'.</div>';
+      else if(ALT[t.key][0]===ALT[gizli.key][0]) geri='<div class="geri iyi"><b>Grubu doğru buldun: '+altAd(t.key)+'.</b> Fotoğraftaki canlı bu gruptan başka bir tür; listemizdeki türleri ayıran soruya dönüp yeniden bak.</div>';
+      else{const sap=sapma(gizli.key);
+        geri='<div class="geri kotu"><b>Bu değil.</b> Fotoğraftaki canlı başka bir grupta. '+(sap!==null?(sap+1)+'. soruda farklı bir seçenek seçmen gerekiyordu; “Seçtiklerin” listesinden o soruya dönüp yeniden dene.':'')+'</div>';}
+    }
+    a.innerHTML='<div class="soruno">ULAŞTIĞIN GRUP</div>'
+      +'<div class="grupbas">'+altAd(t.key)+'</div>'
+      +'<div class="yol">Eklem bacaklılar › '+g.label+' › '+ALT[t.key][0]+'</div>'
+      +'<div style="font-weight:700;margin-top:6px">Bu gruba götüren özellikler</div><div class="ciplar">'+grupOz.join('')+'</div>'
+      +(ayirOz.length?'<div style="font-weight:700">Listemizdeki türleri ayıran özellik</div><div class="ciplar">'+ayirOz.join('')+'</div>':'')
+      +'<div class="uyari2">Aradığın canlı aşağıdaki fotoğraftaki tür olmayabilir. Ama özellikleri doğru seçtiysen, aradığın canlı da fotoğraftaki canlıyla aynı grupta, yani <b>'+ALT[t.key][0].toLocaleLowerCase('tr')+'</b> grubunda yer alır.</div>'
+      +'<div class="ornek">'+(p?'<div><img src="'+p.url+'" alt="'+t.name+'" onerror="this.outerHTML=\'<div class=foto-yok>Fotoğraf yüklenemedi — internet bağlantısını kontrol edin</div>\'"><div class="kredi">📷 '+p.credit+' · '+p.lic+'</div></div>':'<div class="foto-yok">Fotoğraf yok</div>')
+      +'<div><div class="soruno">LİSTEMİZDEKİ '+(tekTur?'ÖRNEĞİ':'ÖRNEKLERDEN BİRİ')+'</div><div class="ad">'+t.name+'</div><div class="la" style="font-style:italic;color:var(--metin-3)">'+t.latin+'</div>'
+      +'<p style="font-size:16px">'+t.desc+'</p>'
+      +'<div class="satir"><button class="btn" onclick="turAc(\''+t.key+'\')">Türleri incele’de aç →</button>'
+      +'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="../siniflandirma/index.html#ara" target="_blank">Başka bir canlı mı arıyorsun? Sınıflandırma’da ara ↗</a></div>'
+      +'</div></div>'+geri;
+  }
+}
+function grupBul(){let g=null;for(const [n] of yol) if(ANAHTAR[n].g) g=ANAHTAR[n].g; const id=suankiSoru(); if(id&&ANAHTAR[id].g) g=ANAHTAR[id].g; return g;}
+function sapma(key){
+  // öğrencinin yolunun doğru yollardan ilk ayrıldığı soru
+  let enIyi=null;
+  for(const dy of YOLLAR[key]){
+    let k=0; while(k<yol.length&&k<dy.length&&yol[k][0]===dy[k][0]&&yol[k][1]===dy[k][1]) k++;
+    if(enIyi===null||k>enIyi) enIyi=k;
+  }
+  return enIyi;
+}
+function gizemKur(){
+  const adaylar=TAXA.filter(t=>t.photos.length&&YOLLAR[t.key]);
+  let y; do{ y=adaylar[Math.floor(Math.random()*adaylar.length)]; }while(gizli&&y.key===gizli.key&&adaylar.length>1);
+  gizli=y; yol=[];
+  const p=y.photos[y.photos.length>1?1:0];
+  $('gizemAlan').innerHTML='<div class="gizem"><img src="'+p.url+'" alt="Gizemli canlı" onerror="this.outerHTML=\'<div class=foto-yok>Fotoğraf yüklenemedi</div>\'">'
+    +'<div><b style="font-size:18px">Bu canlı hangisi?</b><p class="ince" style="margin:4px 0 10px">Fotoğraftaki özelliklere bakarak soruları yanıtla. Adını bilsen bile anahtarı kullan: hangi özellikler onu tanımlıyor?</p>'
+    +'<button class="btn" id="yeniGizem">Başka bir canlı</button></div></div>';
+  $('yeniGizem').onclick=gizemKur;
+  ciz();
+}
+$('m-serbest').onclick=()=>{mod='serbest';gizli=null;$('gizemAlan').innerHTML='';$('m-serbest').classList.add('on');$('m-gizem').classList.remove('on');yol=[];ciz();};
+$('m-gizem').onclick=()=>{mod='gizem';$('m-gizem').classList.add('on');$('m-serbest').classList.remove('on');gizemKur();};
+$('geriBtn').onclick=()=>{yol.pop();ciz();};
+$('bastanBtn').onclick=()=>{yol=[];ciz();};
+
+
+/* =============================================================
+   4. Türleri incele (önceki sürümdeki katalog)
+   ============================================================= */
+let S={key:null,photoIdx:0};
+function menu(){
+  const el=$('liste'); el.innerHTML='';
+  for(const gk of ['hexapoda','chelicerata','crustacea','myriapoda']){
+    const g=GROUPS[gk];
+    const grup=TAXA.filter(t=>t.group===gk);
+    if(!grup.length) continue;
+    const h=document.createElement('div'); h.className='grp-hdr'; h.dataset.grp=gk;
+    h.innerHTML='<span class="grp-dot" style="background:'+g.color+'"></span>'+g.label+' · '+g.la;
+    el.appendChild(h);
+    for(const t of grup){
+      const b=document.createElement('button');
+      b.className='cBtn'; b.id='btn-'+t.key; b.dataset.grp=gk;
+      b.dataset.q=(t.name+' '+t.latin).toLocaleLowerCase('tr');
+      b.innerHTML=t.name+'<i>'+t.latin+'</i>';
+      b.onclick=()=>turSec(t.key);
+      el.appendChild(b);
+    }
+  }
+}
+function filtrele(q){
+  q=(q||'').trim().toLocaleLowerCase('tr');
+  const gorunen={};
+  $$('.cBtn').forEach(b=>{
+    const ok=!q||b.dataset.q.includes(q);
+    b.style.display=ok?'block':'none';
+    if(ok) gorunen[b.dataset.grp]=true;
+  });
+  $$('.grp-hdr').forEach(h=>{ h.style.display=gorunen[h.dataset.grp]?'flex':'none'; });
+}
+$('ara').oninput=e=>filtrele(e.target.value);
+
+function turSec(key){
   const t=TAXA.find(x=>x.key===key); if(!t) return;
-  S.key=key; S.photoIdx=0; S.sema=null;
-  document.getElementById('genelBtn').classList.remove('active');
-  document.getElementById('main').classList.remove('semaModu');
-  document.querySelectorAll('.cBtn').forEach(b=>b.classList.remove('active'));
-  const btn=document.getElementById('btn-'+key); if(btn) btn.classList.add('active');
-  document.getElementById('tname').innerHTML=t.name+'<i>'+t.latin+'</i>';
+  S.key=key; S.photoIdx=0;
+  $$('.cBtn').forEach(b=>b.classList.remove('active'));
+  const btn=$('btn-'+key); if(btn){ btn.classList.add('active'); btn.scrollIntoView({block:'nearest'}); }
+  $('tname').innerHTML=t.name+'<i>'+t.latin+'</i>';
   icerikCiz(t); fotoCiz(t);
 }
-
+function turAc(key){ adimaGit('turler'); turSec(key); }
 function icerikCiz(t){
-  const c=document.getElementById('content');
+  const c=$('content');
   c.innerHTML='<div class="desc"><div class="lbl">Tanım</div><div>'+t.desc+'</div></div>'
-    +'<div class="hint">Bir yapıya tıkla, işlevi ve taksonomik önemi açılsın.</div>'
+    +'<div class="hint">Bir yapıya dokun; işlevi ve taksonomik önemi açılsın.</div>'
     +'<div class="specs-grid" id="grid"></div>'
     +'<div class="detail" id="detay"><div class="dtitle" id="dbaslik"></div><div id="dmetin"></div></div>';
-  const g=document.getElementById('grid');
+  const g=$('grid');
   t.specs.forEach((s,i)=>{
-    const k=document.createElement('div');
+    const k=document.createElement('button');
     k.className='sc'; k.id='sc-'+i;
     k.innerHTML='<div class="sc-lbl">'+s.l+'</div><div class="sc-val">'+s.v+'</div>';
     k.onclick=()=>yapiSec(i);
     g.appendChild(k);
   });
 }
-
 function yapiSec(i){
   const t=TAXA.find(x=>x.key===S.key); if(!t) return;
   const s=t.specs[i];
-  document.querySelectorAll('.sc').forEach(k=>k.classList.remove('active'));
-  const k=document.getElementById('sc-'+i); if(k) k.classList.add('active');
-  document.getElementById('dbaslik').textContent=s.l+' — '+s.v;
-  document.getElementById('dmetin').textContent=s.d;
-  document.getElementById('detay').classList.add('show');
+  $$('.sc').forEach(k=>k.classList.remove('active'));
+  const k=$('sc-'+i); if(k) k.classList.add('active');
+  $('dbaslik').textContent=s.l+' — '+s.v;
+  $('dmetin').textContent=s.d;
+  $('detay').classList.add('show');
 }
-
 function fotoCiz(t){
-  const row=document.getElementById('thumb-row');
-  const img=document.getElementById('main-photo');
-  const ov=document.getElementById('overlay');
+  const row=$('thumb-row'), img=$('main-photo'), ov=$('overlay');
   row.innerHTML='';
   if(!t.photos.length){
-    img.style.display='none';
-    ov.classList.remove('hidden');
-    document.getElementById('overlay-inner').innerHTML=
-      '<div class="empty">Bu tür için doğrulanmış fotoğraf yok</div>';
-    document.getElementById('credit').innerHTML='';
-    return;
+    img.style.display='none'; ov.classList.remove('hidden');
+    $('overlay-inner').innerHTML='<div class="empty">Bu tür için doğrulanmış fotoğraf yok</div>';
+    $('credit').innerHTML=''; return;
   }
   t.photos.forEach((p,i)=>{
     const th=document.createElement('img');
     th.className='thumb'+(i===S.photoIdx?' sel':'');
     th.src=p.url; th.alt=''; th.loading='lazy';
-    th.onclick=()=>{S.photoIdx=i;anaFoto(p);
-      document.querySelectorAll('.thumb').forEach((x,j)=>x.classList.toggle('sel',j===i));};
+    th.onclick=()=>{S.photoIdx=i; anaFoto(p);
+      $$('.thumb').forEach((x,j)=>x.classList.toggle('sel',j===i));};
     row.appendChild(th);
   });
   anaFoto(t.photos[S.photoIdx]);
 }
-
 function anaFoto(p){
-  const img=document.getElementById('main-photo');
-  const ov=document.getElementById('overlay');
-  img.style.display='none';
-  ov.classList.remove('hidden');
-  document.getElementById('overlay-inner').innerHTML='<div class="spinner"></div>';
+  const img=$('main-photo'), ov=$('overlay');
+  img.style.display='none'; ov.classList.remove('hidden');
+  $('overlay-inner').innerHTML='<div class="spinner"></div>';
   const tmp=new Image();
   tmp.onload=()=>{
     img.src=tmp.src; img.style.display='block'; ov.classList.add('hidden');
-    document.getElementById('credit').innerHTML=
-      '📷 '+p.credit+' · '+p.lic+(p.page?' · <a href="'+p.page+'" target="_blank" rel="noopener">kaynak</a>':'');
+    $('credit').innerHTML='📷 '+p.credit+' · '+p.lic+(p.page?' · <a href="'+p.page+'" target="_blank" rel="noopener">kaynak</a>':'');
   };
   tmp.onerror=()=>{
     ov.classList.remove('hidden');
-    document.getElementById('overlay-inner').innerHTML=
-      '<div class="empty">Görsel yüklenemedi — internet bağlantısını kontrol edin</div>';
-    document.getElementById('credit').innerHTML='';
+    $('overlay-inner').innerHTML='<div class="empty">Görsel yüklenemedi — internet bağlantısını kontrol edin</div>';
+    $('credit').innerHTML='';
   };
   tmp.src=p.url;
 }
 
-menu();
+/* =============================================================
+   Tahmin, sonuç, kontrol testi
+   git: ['plan', şema no] · ['anahtar'] · ['tur', tür anahtarı]
+   ============================================================= */
+const TAHMIN=[
+ {s:'Örümcek bir böcek midir?',
+  c:['Evet, sekiz bacaklı bir böcektir','Evet, kanatsız böceklerdendir','Hayır; böcekler 3 çift bacaklıdır, örümcek keliserlilerdendir','Hayır, örümcek kabuklulardandır'],d:2,
+  a:'Örümceğin anteni yoktur, 4 çift yürüme bacağı vardır ve vücudu iki kısımdır (baş-göğüs ve karın). Böceklerde ise 1 çift anten, 3 çift bacak ve üç vücut kısmı vardır.',git:['plan',5]},
+ {s:'Tespih böceği hangi gruptandır?',
+  c:['Böcekler','Kabuklular','Çok ayaklılar','Keliserliler'],d:1,
+  a:'Adına rağmen tespih böceği bir kabukludur: 2 çift anteni ve 7 çift bacağı vardır. Karada yaşayan az sayıdaki kabukludan biridir.',git:['tur','tespihbocegi']},
+ {s:'Bir böceğin vücudu kaç kısımdan oluşur?',
+  c:['2: baş-göğüs ve karın','3: baş, göğüs ve karın','Tek parça','Çok sayıda eş halka'],d:1,
+  a:'Böceklerde vücut baş, göğüs ve karın olmak üzere üç kısımdır; bacaklar ve kanatlar göğse bağlıdır.',git:['plan',4]},
+ {s:'Kırkayak ile çiyanı birbirinden ayıran özellik hangisidir?',
+  c:['Bir vücut halkasındaki bacak sayısı: kırkayakta 2 çift, çiyanda 1 çift','Kırkayağın gerçekten kırk bacağı vardır','Fark yoktur, aynı canlının iki adıdır','Çiyan böcektir, kırkayak değildir'],d:0,
+  a:'İkisi de çok ayaklıdır ama ayrı sınıflardadır. Kırkayağın silindir biçimli gövdesinde her halkada 2 çift, çiyanın yassı gövdesinde her halkada 1 çift bacak vardır.',git:['plan',7]}
+];
+const tahmin=TAHMIN.map(()=>null);
+TAHMIN.forEach((q,i)=>{
+  const d=document.createElement('div'); d.className='soru';
+  d.innerHTML='<p class="s">'+(i+1)+'. '+q.s+'</p><div class="secenekler"></div>';
+  const sk=d.querySelector('.secenekler');
+  q.c.forEach((c,j)=>{
+    const b=document.createElement('button'); b.className='secenek'; b.textContent=c;
+    b.onclick=()=>{tahmin[i]=j; sk.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('sec',k===j));
+      $('tahmin-kaydet').disabled=tahmin.includes(null);};
+    sk.appendChild(b);
+  });
+  $('tahminler').appendChild(d);
+});
+$('tahmin-kaydet').onclick=()=>adimaGit('plan');
+
+function sonucYaz(){
+  const kap=$('karsilastir'); kap.innerHTML='';
+  TAHMIN.forEach((q,i)=>{
+    const t=tahmin[i], d=document.createElement('div'); d.className='kars';
+    const durum=t==null?'<p class="d">Tahmin yapılmadı.</p>'
+      :t===q.d?'<p class="d iyi">✓ Tahminin doğruydu: '+q.c[t]+'</p>':'<p class="d kotu">✗ Tahminin: '+q.c[t]+'</p>';
+    d.innerHTML='<p style="margin:0 0 6px;font-weight:600">'+(i+1)+'. '+q.s+'</p>'+durum+'<p style="margin:6px 0">Doğrusu: <b>'+q.c[q.d]+'</b>. '+q.a+'</p>';
+    const b=document.createElement('button'); b.className='btn'; b.textContent='Simülasyonda göster';
+    b.onclick=()=>{
+      if(q.git[0]==='plan'){ adimaGit('plan'); semaSec(q.git[1]); }
+      else if(q.git[0]==='tur') turAc(q.git[1]);
+      else adimaGit(q.git[0]);
+    };
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+const TEST=[
+ {s:'Anteni olmayan, dört çift yürüme bacaklı ve vücudu iki kısımdan oluşan bir eklem bacaklı hangi gruptadır?',
+  c:['Böcekler','Kabuklular','Keliserliler','Çok ayaklılar'],d:2,
+  a:'Anten yokluğu keliserlilerin en belirgin özelliğidir. Örümcekler, akrepler ve keneler bu gruptadır.'},
+ {s:'“At nalı yengeci” hangi gruptadır?',
+  c:['Kabuklular, çünkü adı yengeçtir','Keliserliler, çünkü anteni yoktur ve keliserleri vardır','Böcekler','Çok ayaklılar'],d:1,
+  a:'Adı yanıltıcıdır. At nalı yengecinin anteni yoktur, ağzının önünde keliserler vardır; örümcek ve akreplerle aynı gruptadır.'},
+ {s:'Listemizde gübre böceği yok. Bu anahtarla bir gübre böceğini ararsan ne olur?',
+  c:['Hiçbir sonuca ulaşamazsın','Kabuklulara ulaşırsın','Kın kanatlılar grubuna ulaşırsın; listemizdeki örnek olarak uğur böceği gösterilir','Zar kanatlılara ulaşırsın'],d:2,
+  a:'Gübre böceğinin ön kanatları da sert bir kındır, bu yüzden anahtar onu doğru biçimde kın kanatlılara götürür. Listemizdeki tek kın kanatlı uğur böceği olduğu için örnek olarak o gösterilir; ama aradığın canlı uğur böceği değil, onunla aynı gruptaki başka bir türdür.'},
+ {s:'Sivrisinek ile karasineği aynı grupta (iki kanatlılar) toplayan özellik hangisidir?',
+  c:['İkisinin de kan emmesi','Tek çift uçuş kanatlarının olması; arka kanatların küçük denge organlarına dönüşmesi','İkisinin de sokucu-emici ağzının olması','İkisinin de bileşik gözünün olması'],d:1,
+  a:'İki kanatlıların ayırıcı özelliği tek çift uçuş kanadıdır. Karasinek kan emmez ve ağzı sokucu değil emicidir; bileşik göz ise birçok böcekte bulunur, ayırıcı değildir.'},
+ {s:'Eklem bacaklılar büyürken neden deri değiştirir?',
+  c:['Kitin yapılı dış iskeletleri esnemez, büyümeyi sınırlar','Deri hastalıklarından korunmak için','Renk değiştirerek saklanmak için','Deriden solunum yapabilmek için'],d:0,
+  a:'Sert dış iskelet vücudu korur ama büyümez. Hayvan eski iskeleti atar, yenisi sertleşmeden önce büyür.'},
+ {s:'Tespih böceğinin kabuklulardan olduğunu gösteren özellik hangisidir?',
+  c:['Karada yaşaması','2 çift anteninin olması','Dokununca top gibi kıvrılması','Dış iskeletinin olması'],d:1,
+  a:'2 çift anten yalnızca kabuklularda görülür. Dış iskelet bütün eklem bacaklılarda vardır; kıvrılma ve karada yaşama ise grubu belirleyen özellikler değildir.'}
+];
+const testCevap=TEST.map(()=>null);
+TEST.forEach((q,i)=>{
+  const d=document.createElement('div'); d.className='soru';
+  d.innerHTML='<p class="s">'+(i+1)+'. '+q.s+'</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  const sk=d.querySelector('.secenekler');
+  q.c.forEach((c,j)=>{
+    const b=document.createElement('button'); b.className='secenek'; b.textContent=c;
+    b.onclick=()=>{
+      if(testCevap[i]!=null) return;
+      testCevap[i]=j;
+      sk.querySelectorAll('button').forEach((x,k)=>{x.disabled=true; if(k===q.d) x.classList.add('dogru');});
+      const ok=j===q.d; if(!ok) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML='<div class="geri '+(ok?'iyi':'kotu')+'"><b>'+(ok?'Doğru.':'Yanlış.')+'</b> '+q.a+'</div>';
+      const n=testCevap.filter(x=>x!=null).length, dg=testCevap.filter((x,k)=>x===TEST[k].d).length;
+      $('test-puan').textContent=n===TEST.length?'Sonuç: '+dg+' / '+TEST.length+' doğru':'';
+    };
+    sk.appendChild(b);
+  });
+  $('test').appendChild(d);
+});
+
+semaKur(); menu(); ciz();
 </script>
 </body>
 </html>
