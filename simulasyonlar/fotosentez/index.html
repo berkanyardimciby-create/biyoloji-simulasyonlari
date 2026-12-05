@@ -7,12 +7,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fotosentez Simülatörü</title>
     <link rel="stylesheet" href="css/style.css?v=73">
-<style id="ortak-bar-uyumu">
-/* "← Tüm simülasyonlar" barı için yerleşim uyumu (ortak.js ekler) */
-html.ortak-bar .app { height: calc(100vh - var(--ortak-bar-h)); height: calc(100dvh - var(--ortak-bar-h)); }
+<style id="ortak-duzen">
+/* Ortak sayfa düzeni (koleoptil, arthropoda ile aynı; 10. sınıf yeşili).
+   Sahne motoru (.app) değişmedi; yalnız sayfanın içine bir kutu olarak yerleşti. */
+html,body{height:auto}
+body{overflow:auto;background:var(--zemin);font-family:var(--yazi-govde, inherit)}
+h1,h2,h3{line-height:1.25;margin:0}
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.rozet{display:inline-block;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s10-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 16px}
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.adimlar button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s10)}
+.bolum{display:none;font-size:17px;line-height:1.55}.bolum.on{display:block}
+/* sahne bölümü gizliyken de çizilir (sahne kodu ölçü alıyor): ekran dışında bekler */
+.bolum-sim{display:block;position:absolute;left:-20000px;top:0;width:1200px;visibility:hidden}
+.bolum-sim.on{position:static;width:auto;visibility:visible}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s10-yazi)}
+.ince{color:var(--metin-3);font-size:15px}
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s10);background:var(--s10-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-size:16px;background:var(--s10-acik);color:var(--s10-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:18%}
+.puan{font-size:20px;font-weight:700;color:var(--s10-yazi)}
+.denklem{font-size:19px;font-weight:700;text-align:center;background:var(--s10-acik);color:var(--s10-yazi);border-radius:12px;padding:12px;margin:10px 0 14px}
+.dipnot{color:var(--metin-3);font-size:14px;margin-top:18px}
+/* sahne kutusu */
+.sim-giris{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 10px;font-size:16px}
+.sim-giris b{color:var(--s10-yazi);font-size:18px}
+.sim-giris .ince{margin:0}
+.app{height:calc(100vh - var(--ortak-bar-h, 0px) - 70px);height:calc(100dvh - var(--ortak-bar-h, 0px) - 70px);min-height:540px;
+  border:1px solid var(--cizgi);border-radius:16px;overflow:hidden;background:#c9e9fa}
+.sim-alt{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:12px}
 </style>
 </head>
 <body>
+<div class="sayfa">
+<header class="bas">
+  <span class="rozet">10. sınıf · Enerji</span>
+  <h1>Fotosentez</h1>
+  <p class="giris">Bitki ışık enerjisini kullanarak sudan ve karbondioksitten nasıl besin yapar? Bitkiden yaprağa, yapraktan kloroplasta yakınlaş; ışığın kullanıldığı tepkimeleri ve Calvin döngüsünü izle. Alttaki düğmelerle ışığı, CO₂'yi, suyu ve sıcaklığı değiştirip fotosentez hızının nasıl değiştiğini gör.</p>
+</header>
+
+<nav class="adimlar" aria-label="Bölümler">
+  <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+  <button data-adim="kloroplast"><span class="no">2</span>Fotosentezin temel mantığı</button>
+  <button data-adim="isik"><span class="no">3</span>Işık tepkimeleri</button>
+  <button data-adim="calvin"><span class="no">4</span>Calvin döngüsü ve ürünler</button>
+  <button data-adim="sonuc"><span class="no">5</span>Sonuç</button>
+  <button data-adim="test"><span class="no">6</span>Kontrol testi</button>
+</nav>
+
+<!-- ============ 1. TAHMİN ============ -->
+<section class="bolum on" id="b-tahmin">
+  <div class="kart">
+    <h2>Sence ne olacak?</h2>
+    <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; simülasyonu inceledikten sonra karşılaştıracağız.</p>
+    <div id="tahminler"></div>
+    <div class="satir">
+      <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+      <button class="btn btn-ikincil" data-git="kloroplast">Tahminsiz devam et</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2–4. SAHNE (Bitki → Kloroplast → Işık tepkimeleri → Calvin → Ürünler) ============ -->
+<section class="bolum bolum-sim" id="b-sim">
+  <div class="sim-giris" id="sim-giris"></div>
   <div class="app">
     <nav class="breadcrumb" aria-label="Konum">
         <ol>
@@ -268,6 +352,56 @@ html.ortak-bar .app { height: calc(100vh - var(--ortak-bar-h)); height: calc(100
         </div>
     </footer>
   </div>
+  <div class="sim-alt">
+    <button class="btn btn-ikincil" id="sim-geri">← Önceki adım</button>
+    <button class="btn btn-ana" id="sim-ileri">Sonraki adım →</button>
+  </div>
+</section>
+
+<!-- ============ 5. SONUÇ ============ -->
+<section class="bolum" id="b-sonuc">
+  <div class="kart">
+    <h2>Tahminin ve gözlemin</h2>
+    <div class="karsilastir" id="karsilastir"></div>
+
+    <h3 style="margin-top:22px">Fotosentezin iki evresi</h3>
+    <div class="denklem">6CO₂ + 6H₂O <span style="font-weight:600">—(ışık, klorofil)→</span> C₆H₁₂O₆ + 6O₂</div>
+    <div class="tablo-kap">
+      <table class="ozet">
+        <thead><tr><th></th><th>Işığın kullanıldığı tepkimeler</th><th>Işığın kullanılmadığı tepkimeler (Calvin döngüsü)</th></tr></thead>
+        <tbody>
+          <tr><th>Nerede?</th><td>Kloroplastın granumunda (tilakoit zarı)</td><td>Kloroplastın stromasında</td></tr>
+          <tr><th>Ne kullanılır?</th><td>Işık enerjisi, su (H₂O), ADP + P, NADP⁺</td><td>CO₂, ATP, NADPH, RuBP</td></tr>
+          <tr><th>Ne oluşur?</th><td>O₂ (suyun fotolizinden), ATP, NADPH</td><td>PGAL (glikoz ve öteki organik maddeler için), ADP + P, NADP⁺</td></tr>
+          <tr><th>Işık gerekir mi?</th><td>Evet, doğrudan ışık gerekir.</td><td>Işığı doğrudan kullanmaz; ama ışık tepkimelerinden gelen ATP ve NADPH bitince durur.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:16px">Özetle</h3>
+    <ul>
+      <li>Su kökten, CO₂ stomalardan girer. Açığa çıkan <b>O₂ sudan</b> gelir (suyun fotolizi), CO₂'den gelmez.</li>
+      <li>Işık tepkimelerinde üretilen <b>ATP ve NADPH</b>, Calvin döngüsünde CO₂'nin organik maddeye bağlanmasında harcanır. İki evre birbirine bağlıdır.</li>
+      <li>Calvin döngüsünde oluşan <b>PGAL</b>'den glikoz, nişasta, sükroz, selüloz, yağ ve (kökten gelen azotla) protein yapılır.</li>
+      <li>Fotosentez hızını en az bulunan etken sınırlar (<b>sınırlayıcı etken</b>): ışık şiddeti, CO₂ miktarı, sıcaklık ve su. Biri artırılınca hız bir noktaya kadar artar, sonra başka bir etken sınırlamaya başlar.</li>
+      <li>Klorofil <b>kırmızı ve mavi-mor</b> ışığı iyi soğurur, <b>yeşil</b> ışığın çoğunu yansıtır. Yaprak bu yüzden yeşil görünür; yeşil ışıkta fotosentez yavaşlar.</li>
+      <li>Sıcaklık enzimleri etkiler: hava çok serin ya da çok sıcak olunca Calvin döngüsünün enzimleri yavaşlar. Susuzlukta stomalar kapanır ve CO₂ giremez.</li>
+    </ul>
+    <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+  </div>
+</section>
+
+<!-- ============ 6. TEST ============ -->
+<section class="bolum" id="b-test">
+  <div class="kart">
+    <h2>Kontrol testi</h2>
+    <div id="test"></div>
+    <p class="puan" id="test-puan"></p>
+  </div>
+</section>
+
+<p class="dipnot">10. Sınıf Biyoloji · Enerji teması · Fotosentez. Kloroplast, ışık tepkimeleri ve Calvin döngüsü şemalarının düzeni MEB Biyoloji ders kitabından (Görsel 1.7–1.9) uyarlanmıştır; çizimler ve canlandırmalar özgündür.</p>
+</div>
 
     <!-- Hakkında: hazırlayan, okul, kaynaklar -->
     <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
@@ -305,13 +439,14 @@ html.ortak-bar .app { height: calc(100vh - var(--ortak-bar-h)); height: calc(100
     <script src="js/scene-outdoor.js?v=73"></script>
     <script src="js/scene-leaf.js?v=73"></script>
     <script src="js/molecules.js?v=73"></script>
-    <script src="js/scene-chloroplast.js?v=73"></script>
-    <script src="js/scene-light.js?v=73"></script>
+    <script src="js/scene-chloroplast.js?v=76"></script>
+    <script src="js/scene-light.js?v=74"></script>
     <script src="js/scene-calvin.js?v=73"></script>
     <script src="js/scene-products.js?v=73"></script>
     <script src="js/scene-membrane.js?v=73"></script>
     <script src="js/scene-graphs.js?v=73"></script>
     <script src="js/ui.js?v=73"></script>
     <script src="js/main.js?v=73"></script>
+    <script src="js/duzen.js?v=1"></script>
 </body>
 </html>

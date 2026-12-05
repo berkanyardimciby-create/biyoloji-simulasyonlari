@@ -56,6 +56,13 @@ function drawLightScene() {
 
     // Güneş ve ışık enerjisi
     lr.sun = lrEl('g', { transform: 'translate(120 470)' });
+    // Parlayan hale (nabız gibi büyüyüp küçülür)
+    const lrHalo = lrEl('radialGradient', { id: 'lr-sun-halo' }, defs);
+    lrEl('stop', { offset: 0, 'stop-color': '#ffe27a', 'stop-opacity': 0.85 }, lrHalo);
+    lrEl('stop', { offset: 0.55, 'stop-color': '#ffd54a', 'stop-opacity': 0.35 }, lrHalo);
+    lrEl('stop', { offset: 1, 'stop-color': '#ffd54a', 'stop-opacity': 0 }, lrHalo);
+    const halo = lrEl('circle', { r: 80, fill: 'url(#lr-sun-halo)' }, lr.sun);
+    lrEl('animate', { attributeName: 'r', values: '72;94;72', dur: '2.4s', repeatCount: 'indefinite' }, halo);
     for (let i = 0; i < 24; i++) {
         const angle = i * Math.PI / 12;
         lrEl('line', { class: 'lr-sun-ray', x1: Math.cos(angle) * 40, y1: Math.sin(angle) * 40, x2: Math.cos(angle) * (i % 2 ? 50 : 56), y2: Math.sin(angle) * (i % 2 ? 50 : 56) }, lr.sun);

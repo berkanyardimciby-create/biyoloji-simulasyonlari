@@ -77,9 +77,28 @@ function drawChloroplastScene() {
     // --- Işık evresi bölgesi: granum, ışık, su, O₂ ---
     const light = kpEl('g', { class: 'kp-region', id: 'kp-light-region' });
     kp.lightRegion = light;
+    // Işık oklarının çıktığı parlayan güneş (ışık şiddetiyle söner)
+    const sunGrad = kpEl('radialGradient', { id: 'kp-sun-core' }, defs);
+    kpEl('stop', { offset: 0, 'stop-color': '#fff3a0' }, sunGrad);
+    kpEl('stop', { offset: 1, 'stop-color': '#f4a62a' }, sunGrad);
+    const haloGrad = kpEl('radialGradient', { id: 'kp-sun-halo' }, defs);
+    kpEl('stop', { offset: 0, 'stop-color': '#ffe27a', 'stop-opacity': 0.85 }, haloGrad);
+    kpEl('stop', { offset: 0.55, 'stop-color': '#ffd54a', 'stop-opacity': 0.35 }, haloGrad);
+    kpEl('stop', { offset: 1, 'stop-color': '#ffd54a', 'stop-opacity': 0 }, haloGrad);
+    kp.sun = kpEl('g', { transform: 'translate(12 220)' }, light);
+    const halo = kpEl('circle', { r: 70, fill: 'url(#kp-sun-halo)' }, kp.sun);
+    kpEl('animate', { attributeName: 'r', values: '62;80;62', dur: '2.4s', repeatCount: 'indefinite' }, halo);
+    const rays = kpEl('g', {}, kp.sun);
+    for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        kpEl('line', { x1: Math.cos(a) * 34, y1: Math.sin(a) * 34, x2: Math.cos(a) * (i % 2 ? 44 : 52), y2: Math.sin(a) * (i % 2 ? 44 : 52),
+            stroke: '#f4b400', 'stroke-width': 5, 'stroke-linecap': 'round' }, rays);
+    }
+    kpEl('animateTransform', { attributeName: 'transform', type: 'rotate', from: '0', to: '360', dur: '24s', repeatCount: 'indefinite' }, rays);
+    kpEl('circle', { r: 30, fill: 'url(#kp-sun-core)', stroke: '#f4a62a', 'stroke-width': 3 }, kp.sun);
     kp.lightArrows = KP_LIGHT_ARROWS.map(a =>
         kpArrow(light, `M${a.x1},${a.y1} L${a.x2},${a.y2}`, 'light'));
-    kpEl('text', { class: 'kp-label', x: 64, y: 232, 'text-anchor': 'end' }, light).textContent = 'Işık';
+    kpEl('text', { class: 'kp-label', x: 12, y: 304, 'text-anchor': 'middle' }, light).textContent = 'Işık';
     kpArrow(light, 'M290,62 L290,268', 'water');
     kpEl('text', { class: 'kp-formula', x: 290, y: 50 }, light).textContent = 'H₂O';
     kpArrow(light, 'M290,436 L290,640', 'water');
@@ -286,7 +305,8 @@ function updateChloroplastScene(deltaTime) {
         kp.cycleArrows.setAttribute('transform', `rotate(${kp.cycleAngle.toFixed(1)} ${KP_CALVIN.x} ${KP_CALVIN.y})`);
     }
 
-    // Işık okları ışık şiddetiyle parlar
+    // Işık okları ve güneş ışık şiddetiyle parlar
+    kp.sun.style.opacity = light > 0.01 ? (0.4 + 0.6 * light).toFixed(2) : '0.15';
     const lightColor = state.lightColor === 'white' ? '' : lightColorInfo().beam;
     for (const arrow of kp.lightArrows) {
         arrow.style.opacity = light > 0.01 ? (0.35 + 0.65 * light).toFixed(2) : '0.12';
