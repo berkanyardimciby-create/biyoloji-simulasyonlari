@@ -1775,14 +1775,14 @@ function haritaCiz(d) {
    ===================================================================== */
 var ALEM_RENK = { Animalia: ['#FDE8F0', '#7A1A43'], Plantae: ['#E6F4E6', '#1B5326'], Fungi: ['#F3E8FB', '#4E2368'], Protista: ['#E3F0FB', '#123F66'], Bacteria: ['#FFF6E0', '#6B4A00'], Archaea: ['#ECEEF0', '#3D4650'] };
 var araNo = 0, araSecili = null;
-$('#db-sayac').textContent = 'Listede ' + TEKIL.length + ' canlı var. Listede olmayanlar için Google’da arama önerilir.';
+$('#db-sayac').textContent = 'Listede ' + TEKIL.length + ' canlı var. Listede olmayanlar için görsel ve Vikipedi araması önerilir.';
 function araCalistir() {
     var g = $('#ara-girdi').value; if (!g.trim()) return;
     var m = canliBul(g);
     if (m) { $('#bulunamadi').hidden = true; araGoster(m, true); return; }
     $('#ara-sonuc').hidden = true;
     var q = encodeURIComponent(g);
-    $('#bulunamadi').innerHTML = '<b>“' + esc(g) + '”</b> veritabanımızda henüz yok. <a href="https://www.google.com/search?q=' + q + '+biyolojik+s%C4%B1n%C4%B1fland%C4%B1rma" target="_blank" rel="noopener">Google’da ara ↗</a>';
+    $('#bulunamadi').innerHTML = '<b>“' + esc(g) + '”</b> veritabanımızda henüz yok. <a href="https://www.google.com/search?udm=2&q=' + q + '+canl%C4%B1s%C4%B1+biyoloji" target="_blank" rel="noopener">Görsellerini gör ↗</a> · <a href="https://tr.wikipedia.org/w/index.php?search=' + q + '" target="_blank" rel="noopener">Vikipedi’de sınıflandırmasını oku ↗</a><br><span style="font-size:.92em">Aynı adı taşıyan bir kişi ya da yer çıkarsa aramaya “böceği”, “bitkisi”, “balığı” gibi bir kelime ekle (örn. <i>kara fatma böceği</i>).</span>';
     $('#bulunamadi').hidden = false;
 }
 $('#ara-bul').addEventListener('click', araCalistir);
@@ -1823,7 +1823,7 @@ function araGoster(d, yerinde) {
             img.src = r.src.replace(/\/400px-/, '/600px-');
             gorselKaynagi(r.dosya, kay, function () { return no === araNo; });
         } else {
-            dur.innerHTML = 'Otomatik görsel bulunamadı (internet bağlantısı gerekir). <a href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(d.t) + '" target="_blank" rel="noopener">Google’da gör ↗</a>';
+            dur.innerHTML = 'Otomatik görsel bulunamadı (internet bağlantısı gerekir). <a href="https://www.google.com/search?udm=2&q=' + encodeURIComponent(d.t) + '" target="_blank" rel="noopener">Google’da gör ↗</a>';
         }
     });
 }
