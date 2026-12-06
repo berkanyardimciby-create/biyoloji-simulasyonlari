@@ -266,7 +266,7 @@ table.ozet td.bos{color:var(--metin-3);text-align:center}
             <tr><th>pH</th><td>Her enzimin en iyi çalıştığı bir optimum pH’si vardır. Bu değerden uzaklaştıkça aktif bölge değişir ve aktivite düşer.</td><td>Pepsin midenin asidik ortamında, tripsin ince bağırsağın bazik ortamında çalışır.</td></tr>
             <tr><th>Enzim miktarı</th><td>Substrat yeterliyse enzim arttıkça hız doğru orantılı artar. Substrat sabitse hız önce artar, substrat bitince sıfırlanır.</td><td>Katalaz deneyinde maya miktarı artınca kabarcık sayısı artar.</td></tr>
             <tr><th>Substrat miktarı</th><td>Enzim sabitken hız önce artar. Aktif bölgeler doyunca en yüksek hızda sabitlenir.</td><td>Çok fazla H₂O₂ eklemek, kabarcık sayısını belli bir sınırın üstüne çıkarmaz.</td></tr>
-            <tr><th>Yüzey alanı</th><td>Temas yüzeyi arttıkça hız artar.</td><td>Rendelenmiş elma daha hızlı sindirilir. Kıyma hâline getirilmiş patates daha çok oksijen çıkarır.</td></tr>
+            <tr><th>Yüzey alanı</th><td>Temas yüzeyi arttıkça hız artar.</td><td>Rendelenmiş elma daha hızlı sindirilir. Rendelenmiş patates ya da kıyma yapılmış et daha çok oksijen çıkarır.</td></tr>
             <tr><th>Aktivatör ve inhibitör</th><td>Aktivatör enzimin etkinliğini artırır, inhibitör azaltır.</td><td>Metabolik yolun son ürünü ilk enzimi baskılar (geri bildirim).</td></tr>
           </tbody>
         </table>
@@ -674,20 +674,32 @@ KONU.aktivasyon = {
 /* =====================================================================
    3. METABOLİK YOL VE GERİ BİLDİRİM
    ===================================================================== */
-var YL = { geri: true, D: 3, akt: 1, par: [], uret: 0, ihtiyac: false, t: 0 };
+var YL = { geri: true, D: 3, akt: 1, par: [], uret: 0, ihtiyac: false, t: 0, blok: 0, bir: 0 };
 var YL_X = { A: 60, E1: 150, B: 240, E2: 330, C: 420, E3: 500, D: 568 }, YL_Y = 150;
 var YL_RENK = { A: '#9AA5B1', B: '#3D7DD8', C: '#9B5FC4', D: '#F08A30' };
 KONU.yol = {
   baslik: 'Zincirleme tepkimeler ve geri bildirim',
   metin: '<p>Hücredeki tepkimeler genellikle farklı enzimlerin yürüttüğü <b>tepkime dizileri</b> hâlinde gerçekleşir. Bir enzimin oluşturduğu ürün, sonraki tepkimenin <b>substratı</b> olur. Bu yollara <b>metabolik yol</b> denir. <span class="sayfa-no">(s. 66)</span></p>' +
+    '<div class="tanim-kutu"><b>Enzimler bir takım gibi çalışır</b>Her enzim yalnızca <b>kendi basamağını</b> yürütür ve ürününü sıradaki enzime bırakır: 1. enzim A’yı B’ye, 2. enzim B’yi C’ye, 3. enzim C’yi D’ye çevirir. Takımın bir üyesi çalışmazsa (bloke olursa) <b>substratı birikir</b>, ondan sonraki ürünlerin hiçbiri oluşmaz. Böylece hücresel işlevler düzenli ve koordineli yürür.</div>' +
     '<p><b>Negatif geri bildirim</b>: son ürün fazla üretildiğinde genellikle yolun <b>ilk enzimi baskılanır</b>. Böylece hücrenin kaynakları verimli kullanılır.</p>',
-  ornek: 'Hücre ihtiyacı kadar ürün yapar: D çoğalınca üretim yavaşlar, D kullanılıp azalınca ilk enzim yeniden çalışır. Geri bildirimi kapatıp ne olduğunu gör.',
+  ornek: 'Hücre ihtiyacı kadar ürün yapar: D çoğalınca üretim yavaşlar, D kullanılıp azalınca ilk enzim yeniden çalışır. Geri bildirimi kapatıp ne olduğunu gör. “Bloke et” düğmeleriyle bir enzimi durdur: hangi ürünler oluşuyor, hangileri oluşmuyor, hangi madde birikiyor?',
   kontrol: function (kap) {
     satirEkle(kap, 'Geri bildirim:', [{ id: '1', ad: 'Açık' }, { id: '0', ad: 'Kapalı' }], function (id) { return YL.geri === (id === '1'); }, function (id) { YL.geri = id === '1'; });
     satirEkle(kap, 'Hücre:', [{ id: '0', ad: 'D’yi az kullanıyor' }, { id: '1', ad: 'D’ye ihtiyaç arttı' }], function (id) { return YL.ihtiyac === (id === '1'); }, function (id) { YL.ihtiyac = id === '1'; });
-    satirEkle(kap, '', [{ id: 's', ad: '↺ Baştan başlat' }], null, function () { YL.D = 3; YL.par = []; YL.akt = 1; });
+    satirEkle(kap, 'Bloke et:', [{ id: '0', ad: 'Hiçbiri' }, { id: '1', ad: '1. enzim' }, { id: '2', ad: '2. enzim' }, { id: '3', ad: '3. enzim' }], function (id) { return YL.blok === +id; }, function (id) {
+      // önceki bloke kalkınca biriken madde yeniden yola girer
+      if (YL.blok) for (var i = 0; i < YL.bir; i++) YL.par.push({ x: YL_X['E' + YL.blok] - 14 - i * 9, y: YL_Y + (Math.random() - 0.5) * 14 });
+      YL.blok = +id; YL.bir = 0;
+    });
+    satirEkle(kap, '', [{ id: 's', ad: '↺ Baştan başlat' }], null, function () { YL.D = 3; YL.par = []; YL.akt = 1; YL.bir = 0; });
   },
   alt: function () {
+    if (YL.blok) {
+      var H = ['A', 'B', 'C', 'D'], k = YL.blok, sub = H[k - 1], olu = H.slice(1, k), olm = H.slice(k);
+      return '<b>' + k + '. enzim bloke:</b> ' + sub + ', ' + H[k] + '’ye dönüşemiyor ve <b>birikiyor</b> (' + YL.bir + ' ' + sub + '). ' +
+        '<b style="color:#1B5326">Oluşan ürün: ' + (olu.length ? olu.join(', ') : 'yok') + '</b> · <b style="color:#B3261E">Oluşmayan: ' + olm.join(', ') + '</b>.' +
+        (k > 1 && YL.geri ? ' D azaldığı için geri bildirim kalktı; 1. enzim tam hızla çalışıp ' + sub + ' yığıyor.' : '');
+    }
     if (!YL.geri && YL.D > 16) return '<b>Geri bildirim kapalı:</b> 1. enzim durmadan çalışıyor; D ihtiyaçtan fazla birikiyor ve hücrenin kaynakları boşa harcanıyor.';
     if (YL.geri && YL.akt < 0.6) return '<b>Geri bildirim baskılaması:</b> çoğalan D, yolun 1. enzimine bağlanıp onu baskılıyor. Üretim yavaşladı.';
     if (YL.ihtiyac && YL.D < 6) return 'Hücre D’yi hızla kullanıyor; D azaldığı için 1. enzim baskıdan kurtuldu ve tam hızla çalışıyor.';
@@ -698,16 +710,21 @@ KONU.yol = {
     var hedefAkt = YL.geri ? cl(1 - (YL.D - 7) / 7, 0.05, 1) : 1; YL.akt = tween(YL.akt, hedefAkt, dt * 1.5);
     YL.uret += dt * 2.2 * YL.akt;
     while (YL.uret >= 1) { YL.uret--; YL.par.push({ x: YL_X.A + 16, y: YL_Y + (Math.random() - 0.5) * 14 }); }
-    YL.par.forEach(function (p) { p.x += dt * 130; });
+    YL.par.forEach(function (p) { p.x += dt * 130; if (YL.blok) { var ex = YL_X['E' + YL.blok]; if (p.x >= ex - 14 && p.x < ex + 4) { p.bitti = true; YL.bir = Math.min(24, YL.bir + 1); } } });
+    YL.par = YL.par.filter(function (p) { return !p.bitti; });
     YL.par = YL.par.filter(function (p) { if (p.x >= YL_X.D - 18) { YL.D++; return false; } return true; });
     YL.D = Math.max(0, Math.min(40, YL.D - dt * (YL.ihtiyac ? 2.8 : 0.9)));
     var s = yazi(300, 60, 'Metabolik yol: A → B → C → D', { b: 17, k: 1, r: '#3A4540' });
-    // kutular
-    ['A', 'B', 'C', 'D'].forEach(function (k) { s += daire(YL_X[k], YL_Y, 24, '#fff', YL_RENK[k], 3) + yazi(YL_X[k], YL_Y + 7, k, { b: 20, k: 1, r: YL_RENK[k] }); });
-    s += cizgi(YL_X.A + 26, YL_Y, YL_X.D - 26, YL_Y, '#D5DAD6', 3);
+    // harfler arasındaki oklar (harflerin üstünden geçmez)
+    [['A', 'B'], ['B', 'C'], ['C', 'D']].forEach(function (c) { s += ok(YL_X[c[0]] + 28, YL_Y, YL_X[c[1]] - 28, YL_Y, '#C5CCC7', 3); });
     // enzimler
     [['E1', '1. Enzim'], ['E2', '2. Enzim'], ['E3', '3. Enzim']].forEach(function (z, i) {
       var bas = i === 0 ? 1 - YL.akt : 0;
+      if (YL.blok === i + 1) {
+        var ex = YL_X[z[0]], ey = YL_Y + 34;
+        s += enzimCiz(ex, ey, 32, 18, { bozuk: 1, cep: 11 }) + cizgi(ex - 20, ey - 16, ex + 20, ey + 16, '#C0392B', 4) + cizgi(ex - 20, ey + 16, ex + 20, ey - 16, '#C0392B', 4) + yazi(ex, YL_Y + 76, z[1], { b: 13, k: 1, r: '#C0392B' }) + yazi(ex, YL_Y + 92, 'bloke', { b: 13, k: 1, r: '#C0392B' });
+        return;
+      }
       s += enzimCiz(YL_X[z[0]], YL_Y + 34, 32, 18, { bozuk: bas * 0.6, cep: 11 }) + yazi(YL_X[z[0]], YL_Y + 76, z[1], { b: 13, k: 1, r: '#1F5130' });
     });
     // parçacıklar
@@ -715,20 +732,28 @@ KONU.yol = {
       var k = p.x < YL_X.E1 ? 'A' : p.x < YL_X.E2 ? 'B' : p.x < YL_X.E3 ? 'C' : 'D';
       s += daire(p.x, p.y, 6, YL_RENK[k], '#555', 1);
     });
+    // bloke edilen enzimin substratı, harfinin üstünde yığılır; sonraki ürünlerin üstüne "oluşmuyor"
+    if (YL.blok) {
+      var HB = ['A', 'B', 'C', 'D'], sb = HB[YL.blok - 1];
+      for (var bi = 0; bi < YL.bir; bi++) s += daire(YL_X[sb] - 40 + (bi % 6) * 16, YL_Y - 38 - Math.floor(bi / 6) * 14, 6, YL_RENK[sb], '#555', 1);
+      HB.slice(YL.blok).forEach(function (h) { s += h === 'D' ? yazi(598, YL_Y - 34, '✗ oluşmuyor', { h: 'end', b: 12, k: 1, r: '#C0392B' }) : yazi(YL_X[h], YL_Y - 34, '✗ oluşmuyor', { b: 12, k: 1, r: '#C0392B' }); });
+    }
+    // harf daireleri en üstte: molekül daireye girip dönüşmüş olarak çıkar
+    ['A', 'B', 'C', 'D'].forEach(function (k) { s += daire(YL_X[k], YL_Y, 24, '#fff', YL_RENK[k], 3) + yazi(YL_X[k], YL_Y + 7, k, { b: 20, k: 1, r: YL_RENK[k] }); });
     // A deposu ve D birikimi
-    s += '<rect x="20" y="214" width="84" height="150" rx="10" fill="#F4F6F8" stroke="#9AA5B1" stroke-width="2"/>' + yazi(62, 384, 'A kaynağı', { b: 13, k: 1, r: '#55605A' });
-    for (var i = 0; i < 24; i++) s += daire(34 + (i % 4) * 19, 232 + Math.floor(i / 4) * 21, 6, YL_RENK.A, '#555', 1);
-    var Dn = Math.round(YL.D), dx0 = 466, dy0 = 214;
-    s += '<rect x="' + dx0 + '" y="' + dy0 + '" width="124" height="150" rx="10" fill="' + (Dn > 16 ? '#FDEDE4' : '#FFF8EF') + '" stroke="' + (Dn > 16 ? '#C0392B' : '#F0A030') + '" stroke-width="2"/>';
-    for (i = 0; i < Math.min(40, Dn); i++) s += daire(dx0 + 14 + (i % 6) * 19, dy0 + 136 - Math.floor(i / 6) * 19, 6.5, YL_RENK.D, '#7A4A1E', 1);
-    s += yazi(528, 384, 'Biriken D: ' + Dn, { b: 13, k: 1, r: Dn > 16 ? '#8A2A1A' : '#7A4A1E' });
-    if (Dn > 16 && !YL.geri) s += yazi(528, 204, '⚠ Aşırı üretim', { b: 14, k: 1, r: '#C0392B' });
+    s += '<rect x="20" y="238" width="84" height="134" rx="10" fill="#F4F6F8" stroke="#9AA5B1" stroke-width="2"/>' + yazi(62, 391, 'A kaynağı', { b: 13, k: 1, r: '#55605A' });
+    for (var i = 0; i < 24; i++) s += daire(34 + (i % 4) * 19, 252 + Math.floor(i / 4) * 21, 6, YL_RENK.A, '#555', 1);
+    var Dn = Math.round(YL.D), dx0 = 466, dy0 = 238;
+    s += '<rect x="' + dx0 + '" y="' + dy0 + '" width="124" height="134" rx="10" fill="' + (Dn > 16 ? '#FDEDE4' : '#FFF8EF') + '" stroke="' + (Dn > 16 ? '#C0392B' : '#F0A030') + '" stroke-width="2"/>';
+    for (i = 0; i < Math.min(40, Dn); i++) s += daire(dx0 + 14 + (i % 6) * 19, dy0 + 120 - Math.floor(i / 6) * 18, 6.5, YL_RENK.D, '#7A4A1E', 1);
+    s += yazi(528, 391, 'Biriken D: ' + Dn, { b: 13, k: 1, r: Dn > 16 ? '#8A2A1A' : '#7A4A1E' });
+    if (Dn > 16 && !YL.geri) s += yazi(456, 310, '⚠ Aşırı üretim', { h: 'end', b: 15, k: 1, r: '#C0392B' });
     // geri bildirim oku
     if (YL.geri) {
       var op = 0.35 + 0.65 * (1 - YL.akt);
-      s += '<path d="M466,250 C360,330 220,330 172,214" fill="none" stroke="#C0392B" stroke-width="3" stroke-dasharray="8 6" opacity="' + f(op) + '"/>';
-      s += ok(176, 226, 168, 206, '#C0392B', 3);
-      s += yazi(318, 318, 'Geri bildirim baskılaması', { b: 14, k: 1, r: '#C0392B', op: op });
+      s += '<path d="M466,276 C360,340 240,330 198,220" fill="none" stroke="#C0392B" stroke-width="3" stroke-dasharray="8 6" opacity="' + f(op) + '"/>';
+      s += ok(202, 232, 192, 206, '#C0392B', 3);
+      s += yazi(318, 330, 'Geri bildirim baskılaması', { b: 14, k: 1, r: '#C0392B', op: op });
       var bagli = Math.round((1 - YL.akt) * 3);
       for (var j = 0; j < bagli; j++) s += daire(YL_X.E1 - 22 + j * 22, YL_Y + 58, 6.5, YL_RENK.D, '#7A4A1E', 1);
       if (YL.akt < 0.3) s += yazi(YL_X.E1, YL_Y - 36, '✖ baskılandı', { b: 13, k: 1, r: '#C0392B' });
@@ -971,7 +996,8 @@ KONU.mikC = {
    ===================================================================== */
 function suHiz(w) { var a = 1 / (1 + Math.exp(40 / 9)), b = 1 / (1 + Math.exp(-60 / 9)); return (1 / (1 + Math.exp(-(w - 40) / 9)) - a) / (b - a); }
 var SU = { w: 80, t: 0, pr: 0, urun: [], mol: [], inp: null };
-for (var sj = 0; sj < 14; sj++) SU.mol.push({ x: 40 + Math.random() * 230, y: 110 + Math.random() * 200, e: sj < 4, f: Math.random() * 6.28 });
+// moleküllerin yeri su katmanına göreli (ry: 0 = dip, 1 = yüzey); su azalınca dibe toplanır, hiçbiri suyun dışında kalmaz
+for (var sj = 0; sj < 14; sj++) SU.mol.push({ x: 44 + ((sj * 5) % 14) / 13 * 222 + (Math.random() - 0.5) * 12, ry: Math.random(), e: sj % 4 === 0, f: Math.random() * 6.28 });
 KONU.su = {
   baslik: 'Ortamdaki su miktarı',
   metin: '<p>Enzimlerin çalışabilmesi için ortamda <b>belirli bir oranda su</b> olması gerekir. Kurutulmuş sebze ve meyvelerde ve su oranı çok azaltılmış pekmez gibi gıdalarda enzimlerin aktivitesi azalır ya da enzimler çalışmaz. Bu sebeple <b>mikroorganizmalar</b> bu tür ortamlarda çoğalamaz. <span class="sayfa-no">(s. 67, Grafik 1.1)</span></p>',
@@ -986,15 +1012,20 @@ KONU.su = {
   },
   ciz: function (dt) {
     SU.t += dt; var s = '', w = SU.w / 100, h = suHiz(SU.w);
-    s += '<path d="M24,90 L24,340 Q24,362 46,362 L270,362 Q292,362 292,340 L292,90" fill="none" stroke="#7B8794" stroke-width="3"/>';
+    // su ve moleküller cam kabın iç şekliyle kırpılır (yuvarlak dip köşelerinden taşmaz)
+    s += '<clipPath id="su-kap"><path d="M25.5,80 L25.5,340 Q25.5,360.5 46,360.5 L270,360.5 Q290.5,360.5 290.5,340 L290.5,80 Z"/></clipPath><g clip-path="url(#su-kap)">';
     s += '<rect x="26" y="' + f(360 - 268 * Math.max(0.06, w)) + '" width="264" height="' + f(268 * Math.max(0.06, w)) + '" fill="#9CCBEE" opacity="' + f(0.25 + 0.45 * w) + '"/>';
+    var ust = 360 - 268 * Math.max(0.06, w), yUst = Math.min(ust + 18, 346), yAlt = 346;
     SU.mol.forEach(function (m) {
-      var gen = 2 + 14 * h, x = m.x + Math.sin(SU.t * (1 + 3 * h) + m.f) * gen, y = m.y + Math.cos(SU.t * (1.3 + 3 * h) + m.f) * gen;
+      var gen = 2 + 14 * h, x = m.x + Math.sin(SU.t * (1 + 3 * h) + m.f) * gen, y = lerp(yAlt, yUst, m.ry) + Math.cos(SU.t * (1.3 + 3 * h) + m.f) * gen;
+      y = cl(y, yUst, yAlt); x = cl(x, m.e ? 48 : 36, m.e ? 268 : 280); m.y = y;
       s += m.e ? enzimCiz(x, y, 20, 12, { cep: 7 }) : substrat(x, y, 8);
     });
-    SU.pr += dt * h * 2.4; while (SU.pr >= 1) { SU.pr--; var m = SU.mol[Math.floor(Math.random() * 4)]; SU.urun.push({ x: m.x, y: m.y - 16, t: 0 }); }
-    SU.urun.forEach(function (u) { u.t += dt; s += urunCiz(u.x, u.y - u.t * 30, 5 + u.t * 8, 1 - u.t); });
+    SU.pr += dt * h * 2.4; while (SU.pr >= 1) { SU.pr--; var en = SU.mol.filter(function (q) { return q.e; }), m = en[Math.floor(Math.random() * en.length)]; SU.urun.push({ x: m.x, y: m.y - 16, t: 0 }); }
+    SU.urun.forEach(function (u) { u.t += dt; var uy = u.y - u.t * 30; if (uy > ust + 6) s += urunCiz(u.x, uy, 5 + u.t * 8, 1 - u.t); });
     SU.urun = SU.urun.filter(function (u) { return u.t < 1; });
+    s += '</g>';
+    s += '<path d="M24,90 L24,340 Q24,362 46,362 L270,362 Q292,362 292,340 L292,90" fill="none" stroke="#7B8794" stroke-width="3"/>';
     // mikroorganizmalar
     var nb = Math.round(1 + 7 * h * h);
     for (var i = 0; i < nb; i++) s += '<rect x="' + (36 + i * 30) + '" y="58" width="22" height="11" rx="5.5" fill="#B05FC4" stroke="#6B2E80" stroke-width="1.5"/>';
@@ -1025,17 +1056,29 @@ KONU.yuzey = {
     YZ.t += dt; var B = YZ_BILGI[YZ.sekil];
     if (YZ.cal) { YZ.ilerleme = Math.min(1, YZ.ilerleme + dt * 0.015 * B.yuz); if (YZ.ilerleme >= 1) YZ.cal = false; }
     var k = Math.sqrt(Math.max(0, 1 - YZ.ilerleme)), s = '', cx = 155, cy = 210, parca = [], i;
-    if (YZ.sekil === 'butun') parca.push({ x: cx, y: cy, r: 92 });
+    if (YZ.sekil === 'butun') parca.push({ x: cx, y: cy + 14, r: 92 });
     else if (YZ.sekil === 'dilim') for (i = 0; i < 8; i++) parca.push({ x: cx - 84 + (i % 4) * 56, y: cy - 30 + Math.floor(i / 4) * 64, r: 32 });
     else for (i = 0; i < 36; i++) parca.push({ x: cx - 105 + (i % 6) * 42, y: cy - 95 + Math.floor(i / 6) * 38, r: 13 });
+    // bütün elma: kullanıcının Gemini görseli (elma.webp, 440x500; gövde merkezi 222,325, yarıçap 214x170 piksel)
+    // dilim ve rende parçaları aynı renklerle (krem et, kırmızı kabuk) kodla çiziliyor
+    var ET = '#F4ECD3', ET_K = '#D8C89C', KABUK = '#C0453A';
     parca.forEach(function (p, j) {
       var r = p.r * k; if (r < 1) return;
-      s += YZ.sekil === 'butun' ? daire(p.x, p.y, r, '#F6E7B0', '#C94A3A', 6) : '<rect x="' + f(p.x - r) + '" y="' + f(p.y - r * 0.7) + '" width="' + f(2 * r) + '" height="' + f(1.4 * r) + '" rx="' + f(r * 0.3) + '" fill="#F6E7B0" stroke="#C9B37A" stroke-width="1.5" transform="rotate(' + ((j * 37) % 40 - 20) + ' ' + f(p.x) + ' ' + f(p.y) + ')"/>';
-      var n = YZ.sekil === 'butun' ? 12 : YZ.sekil === 'dilim' ? 4 : 2;
-      for (var q = 0; q < n; q++) { var a = q / n * 6.28 + YZ.t * (YZ.cal ? 1.2 : 0.2) + j; s += daire(p.x + Math.cos(a) * (r + 7), p.y + Math.sin(a) * (r * (YZ.sekil === 'butun' ? 1 : 0.7) + 7), 4.5, '#7CC39A', '#3F7F5B', 1.2); }
+      if (YZ.sekil === 'butun') {
+        var sc = 0.5 * k, rx = 214 * sc, ry = 170 * sc;
+        s += '<image href="elma.webp" x="' + f(p.x - 222 * sc) + '" y="' + f(p.y - 325 * sc) + '" width="' + f(440 * sc) + '" height="' + f(500 * sc) + '"/>';
+        for (var q = 0; q < 12; q++) { var a = q / 12 * 6.28 + YZ.t * (YZ.cal ? 1.2 : 0.2); s += daire(p.x + Math.cos(a) * (rx + 8), p.y + Math.sin(a) * (ry + 8), 4.5, '#7CC39A', '#3F7F5B', 1.2); }
+        return;
+      }
+      var dilim = YZ.sekil === 'dilim', yh = dilim ? 0.7 : 0.45;
+      s += '<g transform="rotate(' + ((j * 37) % 40 - 20) + ' ' + f(p.x) + ' ' + f(p.y) + ')"><rect x="' + f(p.x - r) + '" y="' + f(p.y - r * yh) + '" width="' + f(2 * r) + '" height="' + f(2 * yh * r) + '" rx="' + f(r * 0.3) + '" fill="' + ET + '" stroke="' + ET_K + '" stroke-width="1.5"/>';
+      if (dilim || j % 3 === 0) s += '<line x1="' + f(p.x - r * 0.8) + '" y1="' + f(p.y - r * yh) + '" x2="' + f(p.x + r * 0.8) + '" y2="' + f(p.y - r * yh) + '" stroke="' + KABUK + '" stroke-width="' + (dilim ? 4 : 2.5) + '" stroke-linecap="round"/>';
+      s += '</g>';
+      var n = dilim ? 4 : 2;
+      for (var q2 = 0; q2 < n; q2++) { var a2 = q2 / n * 6.28 + YZ.t * (YZ.cal ? 1.2 : 0.2) + j; s += daire(p.x + Math.cos(a2) * (r + 7), p.y + Math.sin(a2) * (r * yh + 7), 4.5, '#7CC39A', '#3F7F5B', 1.2); }
     });
-    if (YZ.sekil === 'butun' && k > 0.1) s += '<path d="M' + cx + ',' + f(cy - 92 * k) + ' q6,-22 18,-30" stroke="#6B4E2A" stroke-width="5" fill="none" stroke-linecap="round"/>';
     s += daire(26, 370, 5, '#7CC39A', '#3F7F5B', 1.2) + yazi(36, 374, 'sindirim enzimi', { h: 'start', b: 12, r: '#55605A' });
+    if (YZ.sekil === 'butun') s += yazi(26, 392, 'Elma görseli yapay zekâ ile üretilmiştir.', { h: 'start', b: 11, r: '#8A938E' });
     // çubuk grafik
     var g = eksen({ x: 360, y: 50, w: 220, h: 260, x0: 0, x1: 3, y0: 0, y1: 6.5, yEt: 'Temas yüzeyi / sindirim hızı' });
     s += g.s;
@@ -1093,7 +1136,9 @@ KONU.aktivator = {
 function katalazSicaklik(T) { return T <= 37 ? Math.pow(2, (T - 37) / 10) : Math.max(0, 1 - Math.pow((T - 37) / 25, 1.6)); }
 function sureYaz(u) { var sn = Math.round(u * 300); return Math.floor(sn / 60) + ':' + (sn % 60 < 10 ? '0' : '') + (sn % 60); }
 var MATERYAL = { patates: { ad: 'Patates', renk: '#EFDDA0', kenar: '#B39B52', k: 1 }, et: { ad: 'Çiğ et', renk: '#C2504A', kenar: '#7E2A26', k: 0.8 } };
-var SEKIL = { butun: { ad: 'Tek büyük parça', k: 0.18 }, parca: { ad: 'Küçük parçalar', k: 0.5 }, kiyma: { ad: 'Kıyma / rendelenmiş', k: 1 } };
+var SEKIL = { butun: { ad: 'Tek büyük parça', k: 0.18 }, parca: { ad: 'Küçük parçalar', k: 0.5 }, kiyma: { ad: 'Rendelenmiş (patates) / kıyma (et)', k: 1 } };
+// patates rendelenir, et kıyma yapılır: tablo ve etiketlerde malzemeye uygun ad
+function sekilAd(sk, mat) { return sk !== 'kiyma' ? SEKIL[sk].ad : mat === 'et' ? 'Kıyma' : 'Rendelenmiş'; }
 function duzenekCiz(D) {
   var s = '', tx = 118, tw = 44, tTop = 112, tBot = 300;
   // sehpa ve kıskaç
@@ -1183,7 +1228,7 @@ function katalazKur(id, cfg) {
     if (D.tur === 'sicaklik') return k.T + ' °C';
     if (D.tur === 'ph') return 'pH ' + k.pH;
     if (D.tur === 'miktar') return String(k.h2o2).replace('.', ',') + ' ml H₂O₂ · ' + String(k.maya).replace('.', ',') + ' ml maya';
-    return MATERYAL[k.mat].ad + ' · ' + SEKIL[k.sekil].ad.toLowerCase();
+    return MATERYAL[k.mat].ad + ' · ' + sekilAd(k.sekil, k.mat).toLowerCase();
   }
   function bitir() {
     D.cal = false; D.n = Math.round(D.n);
@@ -1197,7 +1242,7 @@ function katalazKur(id, cfg) {
     var bas = D.tur === 'sicaklik' ? '<th>Ortam sıcaklığı</th>' : D.tur === 'ph' ? '<th>Ortamın pH değeri</th>' : D.tur === 'miktar' ? '<th>Substrat (H₂O₂)</th><th>Enzim kaynağı (maya)</th>' : '<th>Materyal (10 g)</th><th>Biçim</th>';
     var sut = D.tur === 'miktar' || D.tur === 'yuzey' ? 3 : 2;
     var satir = D.kayit.map(function (k) {
-      var h = D.tur === 'sicaklik' ? '<td>' + k.T + ' °C</td>' : D.tur === 'ph' ? '<td>pH ' + k.pH + '</td>' : D.tur === 'miktar' ? '<td>' + String(k.h2o2).replace('.', ',') + ' ml</td><td>' + String(k.maya).replace('.', ',') + ' ml</td>' : '<td>' + MATERYAL[k.mat].ad + '</td><td>' + SEKIL[k.sekil].ad + '</td>';
+      var h = D.tur === 'sicaklik' ? '<td>' + k.T + ' °C</td>' : D.tur === 'ph' ? '<td>pH ' + k.pH + '</td>' : D.tur === 'miktar' ? '<td>' + String(k.h2o2).replace('.', ',') + ' ml</td><td>' + String(k.maya).replace('.', ',') + ' ml</td>' : '<td>' + MATERYAL[k.mat].ad + '</td><td>' + sekilAd(k.sekil, k.mat) + '</td>';
       return '<tr>' + h + '<td><b>' + k.n + '</b></td></tr>';
     }).join('');
     tablo.innerHTML = '<table class="ozet dar orta"><thead><tr>' + bas + '<th>Beş dakikada sayılan hava kabarcığı</th></tr></thead><tbody>' + (satir || '<tr><td class="bos" colspan="' + sut + '">Henüz ölçüm yok</td></tr>') + '</tbody></table>';
@@ -1232,7 +1277,7 @@ function katalazKur(id, cfg) {
       g = eksen({ x: 62, y: 20, w: 262, h: 200, x0: 0, x1: 3, y0: 0, y1: ust, yt: yt, yEt: 'Çıkan kabarcık sayısı' });
       s += g.s;
       Object.keys(SEKIL).forEach(function (sk, j) {
-        s += yazi(g.X(j + 0.5), 238, SEKIL[sk].ad.split(' ')[0] === 'Kıyma' ? 'Kıyma/rende' : SEKIL[sk].ad.split(' ').slice(0, 2).join(' '), { b: 11, k: 1, r: '#3A4540' });
+        s += yazi(g.X(j + 0.5), 238, sk === 'kiyma' ? 'Rende/kıyma' : SEKIL[sk].ad.split(' ').slice(0, 2).join(' '), { b: 11, k: 1, r: '#3A4540' });
         Object.keys(MATERYAL).forEach(function (mk, q) {
           var dl = D.kayit.filter(function (k) { return k.sekil === sk && k.mat === mk; }); if (!dl.length) return;
           var o = dl.reduce(function (a, k) { return a + k.n; }, 0) / dl.length, x = g.X(j + 0.5) + (q ? 2 : -26);
@@ -1301,15 +1346,15 @@ katalazKur('dn-kat-mik', {
 });
 katalazKur('dn-kat-yuz', {
   adim: 'diger', tur: 'yuzey', ek: true, etk: 'Ek deney (kitap dışı)', baslik: 'Yüzey alanının katalaz aktivitesine etkisi: patates ve et',
-  aciklama: 'Patates ve çiğ et hücrelerinde de katalaz bulunur. Aynı kütlede (10 g) materyali <b>tek büyük parça</b>, <b>küçük parçalar</b> ve <b>kıyma ya da rendelenmiş</b> hâlde 10 ml hidrojen peroksitle tepkimeye sok. Burada parçalanan, <b>enzim kaynağıdır</b>: parçalar küçüldükçe H₂O₂ ile temas eden hücre ve katalaz miktarı artar. Kitaptaki elma örneğinde ise parçalanan substrattır. İki durumda da temas yüzeyi artınca tepkime hızlanır.',
+  aciklama: 'Patates ve çiğ et hücrelerinde de katalaz bulunur. Aynı kütlede (10 g) materyali <b>tek büyük parça</b>, <b>küçük parçalar</b> ve <b>rendelenmiş (patates) ya da kıyma (et)</b> hâlde 10 ml hidrojen peroksitle tepkimeye sok. Burada parçalanan, <b>enzim kaynağıdır</b>: parçalar küçüldükçe H₂O₂ ile temas eden hücre ve katalaz miktarı artar. Kitaptaki elma örneğinde ise parçalanan substrattır. İki durumda da temas yüzeyi artınca tepkime hızlanır.',
   ipucu: 'Önce aynı materyalde üç biçimi karşılaştır. Patatesle eti karşılaştırmak ayrı bir sorudur: o zaman bağımsız değişken materyal türü olur.',
   planBaslik: 'Deneyi planla: problem, hipotez ve değişkenler',
   on: [{ s: '<span style="font-weight:500">Problem: “Materyalin parça büyüklüğü (yüzey alanı) katalaz aktivitesini etkiler mi?”</span><br>Bu probleme uygun hipotez hangisidir?', c: ['Parçalar küçüldükçe (yüzey alanı arttıkça) açığa çıkan oksijen artar.', 'Patates ve et sağlıklı besinlerdir.', 'Hidrojen peroksit kuvvetli bir ağartıcıdır.', 'Katalaz enzimi her canlıda aynı miktardadır.'], d: 0, a: 'Hipotez, probleme verilen ve deneyle sınanabilen bir yanıttır. Diğer ifadeler doğru ya da yanlış olabilir ama bu deneyle sınanmaz.' }],
-  degisken: degiskenSorulari(['Materyalin parça büyüklüğü: tek parça, küçük parçalar, kıyma/rendelenmiş', 'Beş dakikada sayılan hava kabarcığı (açığa çıkan oksijen)', 'Materyalin türü ve kütlesi (10 g), H₂O₂ miktarı, sıcaklık, süre', 'Kabarcıkların rengi']),
+  degisken: degiskenSorulari(['Materyalin parça büyüklüğü: tek parça, küçük parçalar, rendelenmiş (patates) ya da kıyma (et)', 'Beş dakikada sayılan hava kabarcığı (açığa çıkan oksijen)', 'Materyalin türü ve kütlesi (10 g), H₂O₂ miktarı, sıcaklık, süre', 'Kabarcıkların rengi']),
   tartis: [
-    ['Neden her denemede aynı kütlede materyal kullanılmalı?', 'Kütle de katalaz miktarını etkiler. Kıymanın kütlesi daha fazla olsaydı, kabarcık artışının yüzey alanından mı yoksa fazla materyalden mi kaynaklandığını bilemezdik. Kütle kontrol değişkenidir.'],
-    ['Patates kıyma hâline getirilince neden daha çok kabarcık çıktı?', 'Parçalanan dokuda daha çok hücre açılır; H₂O₂ ile temas eden yüzey ve katalaz miktarı artar. Temas eden enzim arttıkça birim zamanda parçalanan H₂O₂ ve açığa çıkan oksijen artar.'],
-    ['Bu deneyin sonucu, kitaptaki rendelenmiş elma örneğine nasıl benzer?', 'İki durumda da parçalama temas yüzeyini artırır. Rendelenmiş elmada sindirim enzimleri daha geniş bir substrat yüzeyine ulaşır; kıyma patateste ise daha çok katalaz H₂O₂ ile karşılaşır. Sonuçta tepkime hızlanır.']
+    ['Neden her denemede aynı kütlede materyal kullanılmalı?', 'Kütle de katalaz miktarını etkiler. Rendelenmiş patatesin ya da kıymanın kütlesi daha fazla olsaydı, kabarcık artışının yüzey alanından mı yoksa fazla materyalden mi kaynaklandığını bilemezdik. Kütle kontrol değişkenidir.'],
+    ['Patates rendelenince ya da et kıyma yapılınca neden daha çok kabarcık çıktı?', 'Parçalanan dokuda daha çok hücre açılır; H₂O₂ ile temas eden yüzey ve katalaz miktarı artar. Temas eden enzim arttıkça birim zamanda parçalanan H₂O₂ ve açığa çıkan oksijen artar.'],
+    ['Bu deneyin sonucu, kitaptaki rendelenmiş elma örneğine nasıl benzer?', 'İki durumda da parçalama temas yüzeyini artırır. Rendelenmiş elmada sindirim enzimleri daha geniş bir substrat yüzeyine ulaşır; rendelenmiş patateste ya da kıymada ise daha çok katalaz H₂O₂ ile karşılaşır. Sonuçta tepkime hızlanır.']
   ]
 });
 
@@ -1543,7 +1588,7 @@ var TEST = [
     a: 'Soğukta bekletilen enzim bozulmamıştır; oda sıcaklığında yeniden çalışır. 70 °C’de bekletilen enzim ise kalıcı olarak denatüre olmuştur.' },
   { s: 'Bir enzimin etkinliğini artıran moleküle ne ad verilir?', c: ['İnhibitör', 'Aktivatör', 'Substrat', 'Ürün'], d: 1,
     a: 'Etkinliği artıran moleküle aktivatör, azaltan moleküle inhibitör denir.' },
-  { s: 'Aynı kütledeki patatesin tek parça yerine kıyma hâlinde H₂O₂’ye konması kabarcık sayısını neden artırır?', c: ['Kıymada katalaz denatüre olur', 'Temas yüzeyi artar, daha çok katalaz H₂O₂ ile karşılaşır', 'Kıyma H₂O₂’yi soğutur', 'Kıyma daha az su içerir'], d: 1,
+  { s: 'Aynı kütledeki patatesin tek parça yerine rendelenmiş hâlde H₂O₂’ye konması kabarcık sayısını neden artırır?', c: ['Rendelenince katalaz denatüre olur', 'Temas yüzeyi artar, daha çok katalaz H₂O₂ ile karşılaşır', 'Rendelenmiş patates H₂O₂’yi soğutur', 'Rendelenmiş patates daha az su içerir'], d: 1,
     a: 'Parçalanma temas yüzeyini artırır; daha çok enzim substratla karşılaşır ve tepkime hızlanır.' }
 ];
 var testCevap = TEST.map(function () { return null; });

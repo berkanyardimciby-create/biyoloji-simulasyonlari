@@ -52,6 +52,13 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 |---|---|---|---|---|
 | `bocek-su-yuzeyi.mp4` | Kullanıcının Google Gemini ile ürettiği yapay zekâ videosu (`Masaüstü/KULAK GEMİNİ/gemini böcek su yüzeyi.mp4`, 10 sn, 1280x720, H.264, 2026-12-06). Değiştirilmeden kullanıldı. "Yüzey gerilimi" kartında gösteriliyor; diğer canlandırmalar kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ ürünü olduğu için telif koruması beklenmiyor | 🟢 Videonun altında "Video yapay zekâ ile üretilmiştir" notu var; korunmalı |
 
+## enzim-aktivitesi
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `elma.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (ortadan kesilmiş elma, renkli kalem görünümü, 1408x768, 2026-12-06). Elma kırpıldı, kâğıt zemini saydamlaştırıldı, 440x500 webp. "Yüzey alanı" konusunda bütün elma olarak gösteriliyor; dilimlenmiş ve rendelenmiş parçalar aynı renklerle kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ görseli olduğu için telif koruması beklenmiyor | 🟢 Sahnede "Elma görseli yapay zekâ ile üretilmiştir" notu var; korunmalı |
+| Aktivasyon enerjisi sahnesi | Kullanıcının Gemini ile ürettiği HTML koddan (2026-12-06) uyarlandı: fikir ve düzen alındı, SVG ile yeniden yazıldı; Tailwind ve Google Fonts (CDN) kullanılmadı | Yapay zekâ üretimi + proje yazarı | Depo lisansı | ✅ |
+| Diğer tüm çizimler | Özgün, SVG koduyla çizildi | Proje yazarı | Depo lisansı | ✅ |
+
 ## Ortak
 | dosya | kaynak | lisans |
 |---|---|---|
