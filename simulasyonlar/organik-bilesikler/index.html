@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organik Bileşikler</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s9-acik);color:var(--s9-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s9-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s9-yazi)}
+.onbilgi a,.yonlendir a,.metin a{color:var(--s9-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-size:14px}
+.adimlar button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s9)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s9-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s9);background:var(--s9-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.serit{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.ana{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.on{background:var(--s9-acik);border-color:var(--s9);color:var(--s9-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:10px}
+.k-etiket{font-size:14px;font-weight:700;color:var(--metin-3);min-width:64px}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px)}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+.konu-baslik{font-size:20px!important;color:var(--s9-yazi)}
+
+/* özellik kartları */
+.ozellikler{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s9-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+
+/* sınıflandırma oyunu */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px}
+.madde .sec2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2)}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* vitaminler */
+.vitler{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.vit{min-width:0;min-height:96px;border-radius:12px;border:2px solid var(--cizgi);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.vit .sb{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font-family:var(--yazi-baslik);font-size:24px;font-weight:700}
+.vit .ad{font-size:13px;font-weight:600;color:var(--metin-2);text-align:center;line-height:1.2}
+.vit.sec{border-color:var(--s9);background:var(--s9-acik)}
+.vit-detay{margin-top:12px}
+.vit-detay h3{display:flex;align-items:center;gap:10px;font-size:21px;color:var(--s9-yazi)}
+.vit-detay h3 .sb{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font-size:22px}
+.vit-tablo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.vit-tablo{grid-template-columns:1fr}}
+.vit-tablo div{border-radius:12px;padding:10px 12px;background:var(--kart-acik);border:1px solid var(--cizgi);font-size:16px}
+.vit-tablo div b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.3px;color:var(--metin-3);margin-bottom:3px}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--metin-2);margin:0 0 10px}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s9-acik);color:var(--s9-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:18%}
+table.ozet.dar{min-width:0}
+table.ozet .ev,table.ozet .ha{font-weight:700;white-space:nowrap}
+table.ozet .ev{color:#1B5326}table.ozet .ha{color:#8A2A1A}
+table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:13.5px;color:var(--metin-2);margin-top:2px}
+.kullanim{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:6px 0 16px}
+.kullanim .oz b{font-size:17px}
+#amino-asitler summary{cursor:pointer;font-family:var(--yazi-baslik);font-weight:700;font-size:18px;color:var(--s9-yazi);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+#amino-asitler summary::-webkit-details-marker{display:none}
+#amino-asitler summary::before{content:'▸';transition:transform .2s}
+#amino-asitler details[open] summary::before{transform:rotate(90deg)}
+#amino-asitler summary span{font-family:inherit;font-weight:500;font-size:14px;color:var(--metin-2)}
+.aa20{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:10px;align-items:start}
+@media (max-width:780px){.aa20{grid-template-columns:1fr}}
+.aa-liste{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.aa-btn{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--metin);cursor:pointer}
+.aa-btn.on{background:var(--s9-acik);border-color:var(--s9-yazi);color:var(--s9-yazi)}
+.aa-btn.esans{background:#FFF1C9;border-color:#E0B54A;color:#6B4E00}
+.aa-btn.esans.on{background:#F7D774;border-color:#B07400;color:#4A3500}
+.aa-btn .es{color:#C98A00;margin-left:4px;font-size:21px;line-height:1;vertical-align:-2px}
+.tanim-kutu{border-left:5px solid var(--s9-yazi);background:var(--s9-acik);border-radius:10px;padding:12px 16px;margin:4px 0 14px;font-size:17px;line-height:1.6}
+.tanim-kutu b:first-child{display:block;font-family:var(--yazi-baslik);font-size:18px;color:var(--s9-yazi);margin-bottom:2px}
+.baz-grup{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 16px}
+.baz-grup .oz{display:flex;gap:12px;align-items:center}
+.baz-grup svg{flex:none}
+.esitlik{list-style:none;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}
+.esitlik li{border:1px solid var(--cizgi);border-radius:10px;padding:8px 12px;background:#fff;font-size:15.5px}
+.baz-grup .oz span>b:first-child{display:block;margin-bottom:3px;color:var(--s9-yazi);font-size:16px}
+.esitlik li .f{display:block;font-family:var(--yazi-baslik);font-size:18px;font-weight:700;color:var(--s9-yazi);margin-bottom:2px}
+.dipnot{font-size:14.5px;color:var(--metin-2);line-height:1.6}
+.aa-panel{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:#fff}
+.aa-panel h4{margin:0 0 2px;font-size:18px}
+.aa-panel svg{width:100%;height:auto;display:block}
+.aa-panel p{margin:4px 0 0;font-size:14px;color:var(--metin-2)}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s9-yazi)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">9. sınıf · Temel bileşenler</span>
+    <h1>Organik Bileşikler</h1>
+    <p class="giris">Kahvaltıdaki ekmek ve reçel <b>karbohidrat</b>, öğle yemeğindeki tavuk ya da fasulye <b>protein</b>, akşamki zeytinyağlı yemek <b>yağ</b> içerir. Canlıların ürettiği bu büyük moleküllerin yapı birimlerini, nasıl birleştiklerini ve görevlerini incele.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../inorganik-bilesikler/">İnorganik Bileşikler</a> (su, polarite, mineraller)</span>
+    <span>🔬 <b>Devamı:</b> Enzim Aktivitesi <span class="yakinda">hazırlanıyor</span></span>
+    <span>🧬 <b>İleri konu (12. sınıf Biyoloji):</b> <a href="../protein-sentezi/">Protein Sentezi</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="tanim"><span class="no">2</span>Organik bileşikler</button>
+    <button data-adim="karbo"><span class="no">3</span>Karbohidratlar</button>
+    <button data-adim="lipit"><span class="no">4</span>Lipitler</button>
+    <button data-adim="protein"><span class="no">5</span>Proteinler</button>
+    <button data-adim="enzim"><span class="no">6</span>Enzimler</button>
+    <button data-adim="hormon"><span class="no">7</span>Hormonlar</button>
+    <button data-adim="nukleik"><span class="no">8</span>Nükleik asitler</button>
+    <button data-adim="vitamin"><span class="no">9</span>Vitaminler</button>
+    <button data-adim="sonuc"><span class="no">10</span>Sonuç</button>
+    <button data-adim="test"><span class="no">11</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="tanim">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ORGANİK BİLEŞİKLER -->
+  <section class="bolum" id="b-tanim">
+    <div class="kart">
+      <h2>Organik bileşikler nelerdir?</h2>
+      <p class="metin"><b>Organik moleküller</b>, karbon atomlarına hidrojen, oksijen, azot, kükürt gibi elementlerin ve çeşitli grupların bağlanmasıyla oluşur. Bitkiler, hayvanlar ve mikroorganizmalar tarafından üretilir; laboratuvarda yapay olarak da üretilebilir. <b>Karbohidratlar, lipitler, proteinler, nükleik asitler ve vitaminler</b> doğal organik moleküllerdir. <span class="sayfa-no">(s. 56)</span></p>
+      <div class="ozellikler">
+        <div class="oz"><b>Karbon iskeleti vardır</b><span>Hepsinin temelinde birbirine bağlı karbon atomları bulunur.</span></div>
+        <div class="oz"><b>Canlılarca üretilir</b><span>İnorganik bileşiklerden farklı olarak canlıların kendi hücrelerinde üretilir.</span></div>
+        <div class="oz"><b>Büyük yapılıdır</b><span>İnorganik moleküllerden büyüktür; lipit, karbohidrat, protein ve nükleik asitlere <b>makromolekül</b> denir.</span></div>
+        <div class="oz"><b>Çoğu sindirilerek kullanılır</b><span>Büyük moleküller sindirimle yapı birimlerine ayrılır; bu birimler hücreye geçer. Monosakkaritler, vitaminler ve kolesterol gibi küçük moleküller <b>sindirilmeden</b> emilir.</span></div>
+        <div class="oz"><b>Enerji ve yapı sağlar</b><span>Hücrelerde enerji kaynağı olarak, büyüme ve gelişme için yapı malzemesi olarak kullanılır.</span></div>
+        <div class="oz"><b>Dengeli alınmalıdır</b><span>Fazlası obezite, diyabet, kalp-damar hastalıklarına; eksikliği gelişme geriliği ve bağışıklık zayıflığına yol açabilir.</span></div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="konu-alan" data-adim="tanim"></div>
+      <div class="tablo-kap" style="margin-top:14px">
+        <table class="ozet">
+          <thead><tr><th>Molekül</th><th>Yapı birimi (monomer)</th><th>Polimer</th><th>Monomerler arasındaki bağ</th></tr></thead>
+          <tbody>
+            <tr><th>Karbohidrat</th><td>Monosakkarit (ör. glikoz)</td><td>Polisakkarit (nişasta, glikojen, selüloz)</td><td>Glikozit bağı</td></tr>
+            <tr><th>Protein</th><td>Amino asit</td><td>Polipeptit, protein</td><td>Peptit bağı</td></tr>
+            <tr><th>Nükleik asit</th><td>Nükleotit</td><td>DNA, RNA</td><td>Fosfodiester bağı</td></tr>
+            <tr><th>Lipit</th><td colspan="3">Polimer oluşturmaz. Yağ asitleri ve gliserol gibi birimlerden oluşur.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="karbo">Karbohidratlara geç →</button></div>
+  </section>
+
+  <!-- 3. KARBOHİDRATLAR -->
+  <section class="bolum" id="b-karbo">
+    <div class="kart">
+      <h2>Karbohidratlar</h2>
+      <p class="metin">Karbohidratlar <b>karbon, hidrojen ve oksijenden</b> oluşur; bazıları azot da içerir. Birçoğu enerji sağlayan temel besin ögesidir. Tek birimli <b>monosakkaritler</b>, iki birimli <b>disakkaritler</b> ve çok birimli <b>polisakkaritler</b> olarak gruplanır. <span class="sayfa-no">(s. 57)</span></p>
+      <div class="konu-alan" data-adim="karbo"></div>
+    </div>
+    <div class="kart" id="ay-karbo"></div>
+    <div class="kart"><button class="btn btn-ana" data-git="lipit">Lipitlere geç →</button></div>
+  </section>
+
+  <!-- 4. LİPİTLER -->
+  <section class="bolum" id="b-lipit">
+    <div class="kart">
+      <h2>Lipitler (yağlar)</h2>
+      <p class="metin">Lipitler suda çok az çözünen, <b>hidrofobik</b> (suyu sevmeyen) ve enerjisi zengin moleküllerdir. Hücre zarının yapısına katılır, enerjiyi uzun süre depolar, vücut sıcaklığını korur, hücrelerin haberleşmesinde görev alır. Protein ve karbohidratlardan farklı olarak <b>polimer oluşturmaz</b>. <span class="sayfa-no">(s. 61)</span></p>
+      <div class="konu-alan" data-adim="lipit"></div>
+    </div>
+    <div class="kart" id="ay-lipit"></div>
+    <div class="kart"><button class="btn btn-ana" data-git="protein">Proteinlere geç →</button></div>
+  </section>
+
+  <!-- 5. PROTEİNLER -->
+  <section class="bolum" id="b-protein">
+    <div class="kart">
+      <h2>Proteinler</h2>
+      <p class="metin">Proteinler hücre ve dokuların yapısını oluşturur, tepkimeleri gerçekleştirir, maddeleri taşır, vücudu savunur ve hareketi sağlar. Yapı birimleri <b>amino asitlerdir</b>. <span class="sayfa-no">(s. 63)</span></p>
+      <div class="konu-alan" data-adim="protein"></div>
+    </div>
+    <div class="kart" id="amino-asitler">
+      <details>
+        <summary>🔬 20 amino asidi gör <span>adına dokun, yapısı açılsın</span></summary>
+        <div class="aa20">
+          <div class="aa-liste" id="aa-liste"></div>
+          <div class="aa-panel" id="aa-panel"></div>
+        </div>
+        <p class="dipnot" style="margin-top:10px">Bütün amino asitlerde ortak kısım aynıdır: amino grubu (H₂N), karboksil grubu (COOH) ve merkez karbona bağlı hidrojen. <b>Kesikli kutu R grubunu</b> gösterir; amino asitleri birbirinden ayıran yalnızca bu kısımdır. <span style="background:#FFF1C9;border:1px solid #E0B54A;border-radius:6px;padding:0 6px"><span style="color:#C98A00;font-size:18px">★</span> Sarı kutular</span>: vücudun üretemediği <b>esansiyel</b> amino asitler (yetişkinde). Formüller ek bilgidir, ezberlenmez.<br>
+        🧬 Bu amino asitlerin DNA'da nasıl şifrelendiği ve ribozomda nasıl dizildiği: <a href="../protein-sentezi/">Protein Sentezi</a> (12. sınıf Biyoloji)</p>
+      </details>
+    </div>
+    <div class="kart">
+      <h3>Proteinlerin görevleri</h3>
+      <div class="ozellikler">
+        <div class="oz"><b>🧱 Yapı</b><span>Hücre ve dokuların bütünlüğünü sağlar. <i>Ör.</i> deri ve kemikteki kolajen, saç ve tırnaktaki keratin.</span></div>
+        <div class="oz"><b>⚙️ Tepkimeleri hızlandırma</b><span>Enzimlerin çoğu proteindir. <i>Ör.</i> sindirim enzimleri.</span></div>
+        <div class="oz"><b>🚚 Taşıma</b><span>Oksijen, demir gibi maddeleri taşır. <i>Ör.</i> kandaki hemoglobin oksijen taşır.</span></div>
+        <div class="oz"><b>📡 Düzenleme ve iletişim</b><span>Protein yapılı hormonlar ve reseptörler metabolizmayı düzenler, hücreler arası sinyali iletir. <i>Ör.</i> insülin.</span></div>
+        <div class="oz"><b>🛡️ Savunma</b><span>Antikorlar vücuda giren yabancı maddelere karşı savunma yapar.</span></div>
+        <div class="oz"><b>💪 Hareket</b><span>Hareket proteinleri kas kasılmasını ve hücre içinde moleküllerin taşınmasını sağlar.</span></div>
+        <div class="oz"><b>🔋 Enerji</b><span>Gerektiğinde enerji kaynağı olarak da kullanılır.</span></div>
+      </div>
+      <div class="yonlendir">
+        <span>🧬 <b>Proteinler nasıl üretilir?</b> <a href="../protein-sentezi/">Protein Sentezi</a> (12. sınıf Biyoloji)</span>
+        <span>📡 <b>Protein yapılı hormonlar (FSH, LH):</b> <a href="../menstrual-dongu/">Menstrual Döngü</a> (12. sınıf Biyoloji)</span>
+        <span>⚙️ <b>Enzimler:</b> <a href="#" data-git="enzim">Enzimler adımı</a> · Enzim Aktivitesi <span class="yakinda">hazırlanıyor</span></span>
+        <span>🍽️ Proteinlerin sindirimi: Besinlerin Sindirimi <span class="yakinda">hazırlanıyor</span></span>
+        <span>🛡️ Antikorlar: Bağışıklık ve Salgın <span class="yakinda">planlanıyor</span></span>
+      </div>
+    </div>
+    <div class="kart" id="ay-protein"></div>
+    <div class="kart"><button class="btn btn-ana" data-git="enzim">Enzimlere geç →</button></div>
+  </section>
+
+  <!-- 6. ENZİMLER -->
+  <section class="bolum" id="b-enzim">
+    <div class="kart">
+      <h2>Enzimler</h2>
+      <div class="tanim-kutu"><b>Enzim nedir?</b>Enzimler, hücre içinde gerçekleşen kimyasal reaksiyonların <b>hızını artıran</b>, bu reaksiyonların düşük sıcaklıklarda ve daha az enerjiyle gerçekleşmesini sağlayan <b>biyolojik katalizörlerdir</b>. Genellikle <b>protein</b> yapılıdır. <span class="sayfa-no">(s. 64)</span><br><span style="font-size:15px;color:var(--metin-2)"><b style="display:inline;font-size:15px">Katalizör:</b> kimyasal reaksiyonların hızını artıran, reaksiyon sonunda kendi yapısında değişiklik olmayan maddedir.</span></div>
+      <h3 style="margin:0 0 8px">Enzimlerin özellikleri</h3>
+      <div class="ozellikler" style="margin-bottom:14px">
+        <div class="oz"><b>⚡ Çok hızlı çalışır</b><span>Bir enzim molekülü saniyede binlerce substrat molekülüne etki edebilir. Bu yüzden <b>az miktarı yeterlidir</b>.</span></div>
+        <div class="oz"><b>♻️ Değişmeden çıkar</b><span>Tepkimeden sonra yapısı bozulmaz; <b>tekrar tekrar</b> kullanılır.</span></div>
+        <div class="oz"><b>🔑 Substratına özgüdür</b><span>Her enzim belirli bir substrata etki eder. <i>Ör.</i> sükraz sükrozu parçalar, maltoza etki etmez.</span></div>
+        <div class="oz"><b>🌡️ Ortam koşullarından etkilenir</b><span>Su miktarı, sıcaklık, pH, substrat miktarı, enzim miktarı ve yüzey alanı enzimin çalışmasını değiştirir <span class="sayfa-no">(s. 67)</span>. Ayrıntısı Enzim Aktivitesi sayfasında.</span></div>
+      </div>
+      <p class="metin">Hücredeki tepkimeler enzimler sayesinde vücut sıcaklığında ve hızla gerçekleşir. Burada enzimleri kısaca tanıyacaksın; enzimlerin çalışmasını etkileyen koşulları ayrı bir simülasyonda deneyeceksin. <span class="sayfa-no">(s. 64–66)</span></p>
+      <div class="konu-alan" data-adim="enzim"></div>
+      <div class="yonlendir">
+        <span>🔬 <b>Devamı:</b> Enzim Aktivitesi <span class="yakinda">hazırlanıyor</span></span>
+        <span>Aktivasyon enerjisi; sıcaklık, pH, su miktarı, enzim ve substrat miktarı, yüzey alanının etkisi <span class="sayfa-no">(s. 66–67, 79)</span></span>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="hormon">Hormonlara geç →</button></div>
+  </section>
+
+  <!-- 7. HORMONLAR -->
+  <section class="bolum" id="b-hormon">
+    <div class="kart">
+      <h2>Hormonlar</h2>
+      <p class="metin">Vücudun uzak bölgeleri arasındaki haberleşmeyi sağlayan kimyasal habercilerdir. Hormonların bir kısmı <b>protein</b>, bir kısmı <b>lipit (steroit)</b> yapılıdır. Bu yüzden organik moleküller arasında yer alır.</p>
+      <div class="konu-alan" data-adim="hormon"></div>
+    </div>
+    <div class="kart">
+      <h3>Yapılarına göre hormonlar</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Yapısı</th><th>Örnekler</th><th>Özelliği</th></tr></thead>
+          <tbody>
+            <tr><th>Protein yapılı</th><td>İnsülin, glukagon, büyüme hormonu</td><td>Amino asitlerden oluşur. Hücre zarından geçemez; zardaki reseptöre bağlanır.</td></tr>
+            <tr><th>Steroit yapılı</th><td>Östrojen, progesteron, testosteron, kortizol</td><td>Kolesterolden üretilen lipitlerdir. Hücre zarından geçer; hücre içindeki reseptöre bağlanır.</td></tr>
+            <tr><th>Amino asit türevi</th><td>Tiroksin, adrenalin</td><td>Tek bir amino asitten türetilir. Tiroksinin yapısında <b>iyot</b> bulunur.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ozellikler">
+        <div class="oz"><b>Çok az miktarda etkilidir</b><span>Kandaki miktarları çok düşük olduğu hâlde güçlü etki gösterir.</span></div>
+        <div class="oz"><b>Kanla taşınır</b><span>Salgı bezinden kana verilir, tüm vücuda ulaşır ama yalnızca hedef hücreleri etkiler.</span></div>
+        <div class="oz"><b>Düzenleyicidir</b><span>Büyüme, gelişme, üreme, metabolizma, kan şekeri, su-tuz dengesi gibi olayları düzenler.</span></div>
+      </div>
+      <div class="yonlendir">
+        <span>🔗 <b>Hormonları iş başında gör:</b> <a href="../menstrual-dongu/">Menstrual Döngü</a> (12. sınıf Biyoloji · östrojen, progesteron)</span>
+        <span>İnsanda Şeker Metabolizması (insülin, glukagon) <span class="yakinda">hazırlanıyor</span></span>
+        <span>Ayrıntısı 11. sınıf endokrin sistem konusundadır.</span>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="nukleik">Nükleik asitlere geç →</button></div>
+  </section>
+
+  <!-- 8. NÜKLEİK ASİTLER -->
+  <section class="bolum" id="b-nukleik">
+    <div class="kart">
+      <h2>Nükleik asitler</h2>
+      <p class="metin">Nükleik asitler hücrenin <b>bilgi taşıyan</b> molekülleridir. Protein sentezini yönlendirir, canlının kalıtsal özelliklerini belirler. Bölünme, büyüme, gelişme gibi yaşamsal olaylarda doğrudan ya da dolaylı görev alır. <span class="sayfa-no">(s. 68)</span></p>
+      <div class="konu-alan" data-adim="nukleik"></div>
+    </div>
+    <div class="kart">
+      <h3>Azotlu bazlar: pürinler ve pirimidinler <span class="sayfa-no">(s. 69)</span></h3>
+      <div class="baz-grup">
+        <div class="oz"><svg width="92" height="64" viewBox="0 0 92 64"><polygon points="30,6 52,18 52,44 30,56 8,44 8,18" fill="#F4B6B0" stroke="#B5463A" stroke-width="2.5"/><polygon points="52,18 76,12 88,32 76,52 52,44" fill="#F4B6B0" stroke="#B5463A" stroke-width="2.5"/></svg><span><b>Pürinler: Guanin (G), Adenin (A)</b>İki halkalı yapılarıyla pirimidinlerden <b>daha büyük ve karmaşıktır</b>. Hem DNA’da hem RNA’da bulunur.</span></div>
+        <div class="oz"><svg width="92" height="64" viewBox="0 0 92 64"><polygon points="46,6 68,18 68,44 46,56 24,44 24,18" fill="#B9D8F2" stroke="#2D6FA8" stroke-width="2.5"/></svg><span><b>Pirimidinler: Sitozin (C), Timin (T), Urasil (U)</b><b>Tek halkalı</b> yapıya sahiptir. <b>Timin yalnızca DNA’da</b>, <b>urasil yalnızca RNA’da</b> bulunur; sitozin ikisinde de vardır.</span></div>
+      </div>
+      <p class="metin" style="margin:0 0 4px">DNA’nın çift sarmalında bir zincirdeki <b>A</b> bazı daima karşı zincirdeki <b>T</b> bazı ile, <b>G</b> bazı ise <b>C</b> bazı ile eşleşir. Dolayısıyla her zaman bir pürin bazının karşısına bir pirimidin bazı gelir. Bu kurala <b>komplementer baz eşleşmesi</b> denir. <span class="sayfa-no">(s. 70)</span></p>
+      <h3 style="margin-top:16px">Çift sarmal DNA’daki eşitlikler <span class="sayfa-no">(s. 70)</span></h3>
+      <ul class="esitlik">
+        <li><span class="f">A = T &nbsp;·&nbsp; G = C</span>Adenin sayısı timine, guanin sayısı sitozine eşittir.</li>
+        <li><span class="f">A + G = C + T</span>Toplam pürin sayısı = toplam pirimidin sayısı.</li>
+        <li><span class="f">(A + G) / (T + C) = 1</span>Pürin / pirimidin oranı her DNA’da 1’dir.</li>
+        <li><span class="f">A + C = G + T</span>Eşleşme kuralından çıkan bir başka eşitlik.</li>
+        <li><span class="f">nükleotit = şeker = fosfat = baz</span>Her nükleotitte birer şeker, fosfat ve baz bulunur; sayıları eşittir.</li>
+        <li><span class="f">A = T : 2 H bağı · G ≡ C : 3 H bağı</span>A ile T arasında ikili, G ile C arasında üçlü hidrojen bağı bulunur. Toplam H bağı = 2 × (A–T çifti) + 3 × (G–C çifti).</li>
+      </ul>
+      <div class="tanim-kutu" style="font-size:16px"><b>Örnek</b>Çift iplikli bir DNA’da 30 adenin ve 20 guanin olsun.<br>T = A = <b>30</b>, C = G = <b>20</b> → toplam nükleotit = 30 + 30 + 20 + 20 = <b>100</b>.<br>Pürin = 30 + 20 = 50 = pirimidin. Hidrojen bağı = 2 × 30 + 3 × 20 = <b>120</b>.</div>
+      <p class="dipnot">⚠️ RNA tek ipliklidir; bazları karşılıklı eşleşmediği için bu eşitlikler <b>RNA’da geçerli değildir</b>.</p>
+    </div>
+    <div class="kart">
+      <h3>DNA ile RNA’nın karşılaştırması</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th></th><th>DNA (deoksiribonükleik asit)</th><th>RNA (ribonükleik asit)</th></tr></thead>
+          <tbody>
+            <tr><th>Şeker</th><td>Deoksiriboz</td><td>Riboz</td></tr>
+            <tr><th>Bazlar</th><td>A, G, C, <b>T (timin)</b></td><td>A, G, C, <b>U (urasil)</b></td></tr>
+            <tr><th>Yapı</th><td>Genellikle çift iplikli sarmal</td><td>Tek iplikli</td></tr>
+            <tr><th>Görev</th><td>Kalıtsal bilgiyi uzun süre depolar ve aktarır</td><td>Protein sentezi gibi süreçlerde aracılık eder</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="yonlendir">
+        <span>🧬 <b>12. sınıf Biyoloji’de devam:</b> <a href="../protein-sentezi/">Protein Sentezi</a></span>
+        <span>DNA Replikasyonu <span class="yakinda">hazırlanıyor</span></span>
+        <span>Nükleik Asitlerin Keşfi <span class="yakinda">planlanıyor</span></span>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="vitamin">Vitaminlere geç →</button></div>
+  </section>
+
+  <!-- 9. VİTAMİNLER -->
+  <section class="bolum" id="b-vitamin">
+    <div class="kart">
+      <h2>Vitaminler</h2>
+      <p class="metin">Vitaminler sağlıklı büyüme, gelişme ve yaşamın sürmesi için gerekli organik moleküllerdir. Vücut ihtiyacını karşılayacak kadar üretemediği için besinlerden alınmalıdır. Diğer organik moleküllerden farklı olarak yapıya katılmaz; vücuttaki tepkimeleri düzenler. <span class="sayfa-no">(s. 71)</span></p>
+      <div class="ozellikler">
+        <div class="oz"><b>Sindirilmez, enerji vermez</b><span>Doğrudan emilir. Enerji vermez ama enerji üreten tepkimelere aracılık eder.</span></div>
+        <div class="oz"><b>Az miktarda gerekir</b><span>Diğer organik moleküllere göre çok daha az miktarda ihtiyaç duyulur.</span></div>
+        <div class="oz"><b>Düzenleyicidir</b><span>Birçoğu enzimlerin <b>koenzimi</b> ya da koenziminin öncülüdür.</span></div>
+        <div class="oz"><b>Bazıları vücutta üretilir</b><span>K vitamini ve bazı B vitaminleri bağırsak bakterilerince, D vitamini güneş ışığıyla deride üretilir.</span></div>
+        <div class="oz"><b>Kolay bozunur</b><span>Çoğu yüksek sıcaklık, ışık, oksijen, asit ve bazdan etkilenerek bozulur.</span></div>
+        <div class="oz"><b>İhtiyaç canlıya göre değişir</b><span>İnsan C vitaminini üretemez; diğer canlıların çoğu ise üretebilir.</span></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Bir vitamine dokun</h3>
+      <div class="lejant"><span><i style="background:#D9921A"></i>Yağda çözünenler: A, D, E, K</span><span><i style="background:#2F7FC8"></i>Suda çözünenler: B grubu, C</span></div>
+      <div class="vitler" id="vitler"></div>
+      <div class="vit-detay" id="vit-detay"></div>
+      <p class="ince" style="margin:10px 0 0">Yağda çözünen vitaminler yağ içeren besinlerle birlikte daha iyi emilir ve vücutta depolanabilir. Suda çözünenlerin fazlası idrarla atılır; bu yüzden düzenli alınmaları gerekir.</p>
+    </div>
+    <div class="kart">
+      <h3>Yağda mı, suda mı çözünür?</h3>
+      <p class="ince" style="margin:0">Her vitamin için doğru grubu seç.</p>
+      <div class="siniflar" id="vit-siniflar"></div>
+      <p class="puan" id="vit-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 10. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Organik moleküller</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Molekül</th><th>Yapı birimi</th><th>Örnekler</th><th>Başlıca görevi</th><th>Ayıracı</th></tr></thead>
+          <tbody>
+            <tr><th>Karbohidratlar</th><td>Monosakkarit (ör. glikoz)</td><td>Glikoz, fruktoz, sükroz, laktoz, nişasta, glikojen, selüloz, kitin</td><td>Temel enerji kaynağı; depo (nişasta, glikojen) ve yapı (selüloz, kitin)</td><td>Lugol: nişasta → mavi-mor<br>Benedict: glikoz → kiremit kırmızısı</td></tr>
+            <tr><th>Lipitler</th><td>Polimer değil; yağ asitleri ve gliserol</td><td>Trigliserit, fosfolipit, kolesterol, steroit hormonlar</td><td>Uzun süreli enerji deposu, yalıtım, hücre zarının yapısı, düzenleme</td><td>Sudan III: kırmızı-turuncu</td></tr>
+            <tr><th>Proteinler</th><td>Amino asit</td><td>Enzimler, hemoglobin, antikor, kolajen, insülin</td><td>Yapı, tepkimeleri hızlandırma, taşıma, savunma, hareket, düzenleme</td><td>Biüret: mor</td></tr>
+            <tr><th>Nükleik asitler</th><td>Nükleotit</td><td>DNA, RNA</td><td>Kalıtsal bilgiyi taşıma, protein sentezini yönetme</td><td>—</td></tr>
+            <tr><th>Vitaminler</th><td>Polimer değil</td><td>A, D, E, K (yağda) · B, C (suda)</td><td>Tepkimeleri düzenleme, koenzim</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:22px">Vücutta nasıl kullanılır?</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Molekül</th><th>Sindirime uğrar mı?</th><th>Enerji verir mi?</th><th>Yapıya katılır mı?</th><th>Düzenleyici mi?</th></tr></thead>
+          <tbody>
+            <tr><th>Monosakkaritler<br><small>glikoz, fruktoz, galaktoz</small></th><td><span class="ha">✖ Hayır</span><small>Sindirilmeden doğrudan emilir.</small></td><td><span class="ev">✔ Evet</span><small>Glikoz hücrenin ilk tercih ettiği enerji kaynağıdır.</small></td><td><span class="ev">✔ Evet</span><small>Riboz ve deoksiriboz nükleik asitlerin yapısına katılır.</small></td><td><span class="ha">✖ Hayır</span></td></tr>
+            <tr><th>Disakkaritler<br><small>maltoz, sükroz, laktoz</small></th><td><span class="ev">✔ Evet</span><small>Monosakkaritlere ayrılır.</small></td><td><span class="ev">✔ Evet</span><small>Monosakkaritlerine ayrıldıktan sonra.</small></td><td><span class="ha">✖ Hayır</span></td><td><span class="ha">✖ Hayır</span></td></tr>
+            <tr><th>Nişasta, glikojen</th><td><span class="ev">✔ Evet</span><small>Glikozlara ayrılır.</small></td><td><span class="ev">✔ Evet</span><small>Depo enerji kaynağıdır.</small></td><td><span class="ha">✖ Hayır</span></td><td><span class="ha">✖ Hayır</span></td></tr>
+            <tr><th>Selüloz</th><td><span class="ha">✖ İnsanda hayır</span><small>Bağı koparan enzim yoktur. Geviş getirenlerde mikroorganizmalar sindirir.</small></td><td><span class="ha">✖ İnsanda hayır</span></td><td><span class="ev">✔ Evet</span><small>Bitki hücre duvarını oluşturur.</small></td><td><span class="ha">✖ Hayır</span><small>Lif olarak bağırsak hareketlerine yardım eder.</small></td></tr>
+            <tr><th>Trigliseritler<br><small>yağlar</small></th><td><span class="ev">✔ Evet</span><small>Yağ asitleri ve gliserole ayrılır.</small></td><td><span class="ev">✔ Evet</span><small>Gram başına en çok enerjiyi verir; uzun süreli depodur.</small></td><td><span class="ha">✖ Hayır</span><small>Deri altında yalıtım, organların çevresinde koruma sağlar.</small></td><td><span class="ha">✖ Hayır</span></td></tr>
+            <tr><th>Fosfolipitler</th><td><span class="ev">✔ Evet</span></td><td><span class="ha">✖ Hayır</span><small>Başlıca görevi enerji değildir.</small></td><td><span class="ev">✔ Evet</span><small>Hücre zarının temel yapısıdır.</small></td><td><span class="ha">✖ Hayır</span></td></tr>
+            <tr><th>Kolesterol, steroitler</th><td><span class="ha">✖ Hayır</span><small>Sindirilmeden emilir.</small></td><td><span class="ha">✖ Hayır</span></td><td><span class="ev">✔ Evet</span><small>Hayvan hücre zarına katılır.</small></td><td><span class="ev">✔ Evet</span><small>Steroit hormonların ve D vitamininin yapımında kullanılır.</small></td></tr>
+            <tr><th>Proteinler</th><td><span class="ev">✔ Evet</span><small>Amino asitlere ayrılır.</small></td><td><span class="ev">✔ Son seçenek</span><small>Karbohidrat ve yağ yetmezse kullanılır.</small></td><td><span class="ev">✔ Evet</span><small>Temel yapı maddesidir (kas, kolajen, keratin).</small></td><td><span class="ev">✔ Evet</span><small>Enzimler ve protein yapılı hormonlar.</small></td></tr>
+            <tr><th>Enzimler</th><td><span class="ev">✔ Evet</span><small>Besinle alınırsa protein gibi amino asitlere ayrılır.</small></td><td><span class="ha">✖ Hayır</span></td><td><span class="ha">✖ Hayır</span></td><td><span class="ev">✔ Evet</span><small>Tepkimeleri hızlandırır.</small></td></tr>
+            <tr><th>Hormonlar</th><td>Protein yapılılar <span class="ev">✔ evet</span>, steroit yapılılar <span class="ha">✖ hayır</span><small>İnsülin sindirildiği için ağızdan değil, iğneyle verilir.</small></td><td><span class="ha">✖ Hayır</span></td><td><span class="ha">✖ Hayır</span></td><td><span class="ev">✔ Evet</span><small>Hedef hücrelerin çalışmasını düzenler.</small></td></tr>
+            <tr><th>Nükleik asitler<br><small>DNA, RNA</small></th><td><span class="ev">✔ Evet</span><small>Nükleotitlere ayrılır.</small></td><td><span class="ha">✖ Hayır</span></td><td><span class="ev">✔ Evet</span><small>Kromozomların ve ribozomların yapısında bulunur.</small></td><td><span class="ev">✔ Yönetici</span><small>Kalıtsal bilgiyle protein sentezini ve hücre faaliyetlerini yönetir.</small></td></tr>
+            <tr><th>Vitaminler</th><td><span class="ha">✖ Hayır</span><small>Sindirilmeden doğrudan emilir.</small></td><td><span class="ha">✖ Hayır</span></td><td><span class="ha">✖ Hayır</span></td><td><span class="ev">✔ Evet</span><small>Koenzim olarak tepkimeleri düzenler.</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kullanim">
+        <div class="oz"><b>🔥 Enerji veren</b><span>Karbohidratlar, yağlar, proteinler. Kullanım sırası: önce <b>karbohidrat</b>, sonra <b>yağ</b>, en son <b>protein</b>. Gram başına en çok enerjiyi <b>yağ</b> verir.</span></div>
+        <div class="oz"><b>🧱 Yapıya katılan</b><span><b>Proteinler</b> (temel yapı maddesi), fosfolipitler ve kolesterol (hücre zarı), selüloz (hücre duvarı), nükleik asitler.</span></div>
+        <div class="oz"><b>⚙️ Düzenleyici</b><span><b>Vitaminler</b>, enzimler, hormonlar (protein ya da steroit yapılı). Enerji vermezler.</span></div>
+        <div class="oz"><b>🚪 Sindirilmeden emilen</b><span>Monosakkaritler, vitaminler, kolesterol ve sindirimin ürünleri (amino asit, yağ asidi, gliserol, nükleotit). İnorganik maddeler de (su, mineraller) sindirilmez: <a href="../inorganik-bilesikler/">İnorganik Bileşikler</a>.</span></div>
+      </div>
+
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>Monomerler <b>dehidrasyonla</b> (su çıkışıyla) birleşerek polimerleri oluşturur; polimerler <b>hidrolizle</b> (su kullanılarak) monomerlerine ayrılır.</li>
+        <li><b>Enzimler</b> genellikle protein yapılı biyolojik katalizörlerdir; substratlarına özgüdür ve tepkimeden değişmeden çıkar.</li>
+        <li><b>Hormonlar</b> kanla taşınan düzenleyici moleküllerdir; protein ya da steroit (lipit) yapılı olabilir, yalnızca reseptörü olan hedef hücreleri etkiler.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 11. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">9. Sınıf Biyoloji · 1. Tema: Yaşam · 1.6 Organik Moleküller ve 1.7 Besinlerdeki organik moleküllerin belirlenmesi. Kavramlar ve sayfa numaraları MEB 9. sınıf Biyoloji ders kitabına göredir; çizimler ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+function tween(u, h, adim) { return u < h ? Math.min(h, u + adim) : Math.max(h, u - adim); }
+function rastgele(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+
+/* ---------- ortak çizim parçaları ---------- */
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">' + t + '</text>';
+}
+function ok(x1, y1, x2, y2, renk, k) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(12, k * 3.6), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"/>';
+}
+function cizgi(x1, y1, x2, y2, renk, k, ek) {
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + (renk || '#4A5550') + '" stroke-width="' + (k || 3) + '" stroke-linecap="round"' + (ek || '') + '/>';
+}
+function kirikCizgi(pts, renk, k, ek) {
+  return '<polyline points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" fill="none" stroke="' + renk + '" stroke-width="' + (k || 3) + '" stroke-linejoin="round" stroke-linecap="round"' + (ek || '') + '/>';
+}
+function poligon(pts, dolgu, kenar, k, ek) {
+  return '<polygon points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="' + (k == null ? 2 : k) + '" stroke-linejoin="round"' + (ek || '') + '/>';
+}
+function duzgun(n, x, y, r, a0) {
+  var p = []; for (var i = 0; i < n; i++) { var a = (a0 == null ? -Math.PI / 2 : a0) + i * 2 * Math.PI / n; p.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } return p;
+}
+// dikey bir kenara (xe; y1–y2) yapışık beşgen (halkaların kaynaşması için)
+function besgenYapisik(xe, y1, y2) {
+  var L = y2 - y1, R = L / (2 * Math.sin(Math.PI / 5)), a = L / (2 * Math.tan(Math.PI / 5)), cx = xe + a, cy = (y1 + y2) / 2;
+  return [144, 216, 288, 0, 72].map(function (d) { var r = d * Math.PI / 180; return [cx + R * Math.cos(r), cy + R * Math.sin(r)]; });
+}
+function renkKaris(a, b, p) {
+  var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), r = [16, 8, 0].map(function (s) { return Math.round(lerp((x >> s) & 255, (y >> s) & 255, cl(p, 0, 1))); });
+  return 'rgb(' + r.join(',') + ')';
+}
+function opak(op) { return op != null && op < 1 ? ' opacity="' + f(Math.max(0, op)) + '"' : ''; }
+// küçük su molekülü
+function suCiz(x, y, s, op) {
+  s = s || 1; var o = op == null ? 1 : op; if (o <= 0.01) return '';
+  return '<g' + opak(o) + '><circle cx="' + f(x - 9 * s) + '" cy="' + f(y + 7 * s) + '" r="' + f(5.5 * s) + '" fill="#F4F6F8" stroke="#9AA5B1"/><circle cx="' + f(x + 9 * s) + '" cy="' + f(y + 7 * s) + '" r="' + f(5.5 * s) + '" fill="#F4F6F8" stroke="#9AA5B1"/><circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(8.5 * s) + '" fill="#E2483D" stroke="#A8322A"/>' +
+    yazi(x, y - 15 * s, 'H₂O', { b: f(14 * s), k: 1, r: '#1D5FA8' }) + '</g>';
+}
+var SEKER = {
+  glikoz: { ad: 'Glikoz', n: 6, renk: '#F4C04E', c: '#A8790E' },
+  fruktoz: { ad: 'Fruktoz', n: 5, renk: '#F08A5D', c: '#A9512A' },
+  galaktoz: { ad: 'Galaktoz', n: 6, renk: '#8CC97A', c: '#4B8A3B' },
+  riboz: { ad: 'Riboz', n: 5, renk: '#C3A8EC', c: '#7A57B5' },
+  deoksiriboz: { ad: 'Deoksiriboz', n: 5, renk: '#A9C3F0', c: '#4F72B8' }
+};
+function sekerCiz(tip, x, y, r, o) {
+  o = o || {}; var S = SEKER[tip];
+  var s = '<g' + opak(o.op) + '>' + poligon(duzgun(S.n, x, y, r), S.renk, S.c, o.k || 2.2);
+  if (o.yazi !== false) s += yazi(x, y + (S.n === 5 ? r * 0.25 : r * 0.12) + 4, o.etiket || S.ad, { b: o.b || f(Math.max(10, r * 0.34)), k: 1, r: '#2A2A2A' });
+  return s + '</g>';
+}
+var BAZ_RENK = { A: '#E5534B', T: '#F0A030', G: '#3FA34D', C: '#3D7DD8', U: '#B05FC4' };
+var BAZ_AD = { A: 'Adenin', T: 'Timin', G: 'Guanin', C: 'Sitozin', U: 'Urasil' };
+var PURIN = { A: 1, G: 1 };
+var ESI = { A: 'T', T: 'A', G: 'C', C: 'G' };
+// azotlu baz: pürin = altıgen + beşgen (çift halka), pirimidin = altıgen
+function bazCiz(harf, x, y, r, o) {
+  o = o || {}; var renk = BAZ_RENK[harf], k = renkKaris(renk, '#000000', 0.35), s = '<g' + opak(o.op) + '>';
+  if (PURIN[harf]) s += poligon(besgenYapisik(x + r * Math.cos(Math.PI / 6), y - r / 2, y + r / 2), renk, k, 2);
+  s += poligon(duzgun(6, x, y, r), renk, k, 2);
+  if (o.harf !== false) s += yazi(x, y + r * 0.28, harf, { b: f(r * 0.8), k: 1, r: '#fff' });
+  return s + '</g>';
+}
+function fosfatCiz(x, y, r, op) {
+  return '<g' + opak(op) + '><circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#F5C542" stroke="#A8790E" stroke-width="2"/>' + yazi(x, y + r * 0.35, 'P', { b: f(r * 0.95), k: 1, r: '#5A4100' }) + '</g>';
+}
+
+/* =====================================================================
+   BÖLÜMLER ve KONU SİSTEMİ
+   ===================================================================== */
+var ADIM_KONU = {
+  tanim: { liste: [['zincir', 'Monomer ve polimer']], aktif: 'zincir', tek: true },
+  karbo: { liste: [['mono', 'Monosakkaritler'], ['di', 'Disakkaritler'], ['poli', 'Polisakkaritler']], aktif: 'mono' },
+  lipit: { liste: [['yagasidi', 'Yağ asitleri'], ['trigliserit', 'Trigliseritler'], ['fosfolipit', 'Fosfolipitler'], ['steroit', 'Steroitler']], aktif: 'yagasidi' },
+  protein: { liste: [['amino', 'Amino asitler'], ['peptit', 'Peptit bağı'], ['denatur', 'Üç boyutlu yapı']], aktif: 'amino' },
+  enzim: { liste: [['substrat', 'Enzim ve substrat'], ['kofaktor', 'Basit ve bileşik enzimler']], aktif: 'substrat' },
+  hormon: { liste: [['hormon', 'Hormon']], aktif: 'hormon', tek: true },
+  nukleik: { liste: [['nukleotit', 'Nükleotit'], ['dnarna', 'DNA ve RNA'], ['eslesme', 'Baz eşleşmesi']], aktif: 'nukleotit' }
+};
+var KONU = {};
+var sonAlt = {};
+
+function satirEkle(kap, etiketMetni, liste, seciliFn, tikFn) {
+  var d = document.createElement('div'); d.className = 'satir';
+  if (etiketMetni) d.innerHTML = '<span class="k-etiket">' + etiketMetni + '</span>';
+  function guncelle() { if (seciliFn) d.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', seciliFn(b.dataset.id)); }); }
+  liste.forEach(function (it) {
+    var b = document.createElement('button'); b.className = 'dugme' + (it.ana ? ' ana' : ''); b.innerHTML = it.ad; b.dataset.id = it.id;
+    if (it.renk) { b.style.borderColor = it.renk; b.style.borderWidth = '2px'; b.style.minWidth = '52px'; }
+    b.addEventListener('click', function () { tikFn(it.id, b); guncelle(); });
+    d.appendChild(b);
+  });
+  guncelle(); kap.appendChild(d); return d;
+}
+
+Object.keys(ADIM_KONU).forEach(function (ad) {
+  var kap = document.querySelector('.konu-alan[data-adim="' + ad + '"]'), A = ADIM_KONU[ad];
+  kap.innerHTML = (A.tek ? '' : '<div class="serit" id="serit-' + ad + '">' + A.liste.map(function (k) { return '<button data-k="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>') +
+    '<div class="iki"><div><div class="sahne"><svg id="svg-' + ad + '" viewBox="0 0 600 400" role="img"></svg></div><div class="kontrol" id="kon-' + ad + '"></div><p class="altyazi" id="alt-' + ad + '"></p></div>' +
+    '<div><h3 class="konu-baslik" id="bas-' + ad + '"></h3><div class="metin" id="met-' + ad + '"></div><div class="oz" id="orn-' + ad + '" style="margin-top:12px"></div></div></div>';
+  if (!A.tek) kap.querySelectorAll('.serit button').forEach(function (b) { b.addEventListener('click', function () { konuAc(ad, b.dataset.k); }); });
+});
+
+function konuAc(ad, k) {
+  var A = ADIM_KONU[ad], K = KONU[k]; A.aktif = k;
+  document.querySelectorAll('#serit-' + ad + ' button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
+  var svg = $('#svg-' + ad); svg.setAttribute('viewBox', K.vb || '0 0 600 400'); svg.setAttribute('aria-label', K.baslik);
+  $('#bas-' + ad).textContent = K.baslik;
+  $('#met-' + ad).innerHTML = K.metin;
+  var o = $('#orn-' + ad);
+  if (K.ornek) { o.hidden = false; o.innerHTML = '<b>🌍 Günlük hayatta / canlılarda</b><span>' + K.ornek + '</span>'; } else o.hidden = true;
+  var kon = $('#kon-' + ad); kon.innerHTML = ''; if (K.kontrol) K.kontrol(kon);
+  sonAlt[ad] = null;
+}
+
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ADIM_KONU[ad]) konuAc(ad, ADIM_KONU[ad].aktif);
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  if (b.dataset.konu && ADIM_KONU[b.dataset.git]) ADIM_KONU[b.dataset.git].aktif = b.dataset.konu;
+  adimaGit(b.dataset.git);
+});
+
+/* =====================================================================
+   2. MONOMER VE POLİMER (dehidrasyon / hidroliz)
+   ===================================================================== */
+var ZN = { tip: 'glikoz', n: 3, an: null, t: 0, son: '' };
+var ZTIP = {
+  glikoz: { ad: 'Glikoz', grup: 'Karbohidrat', iki: 'Disakkarit (ör. maltoz)', pol: 'Polisakkarit (ör. nişasta)', bag: 'glikozit bağı' },
+  amino: { ad: 'Amino asit', grup: 'Protein', iki: 'Dipeptit', pol: 'Polipeptit → protein', bag: 'peptit bağı' },
+  nukleotit: { ad: 'Nükleotit', grup: 'Nükleik asit', iki: 'Dinükleotit', pol: 'Nükleik asit (DNA, RNA)', bag: 'fosfodiester bağı' }
+};
+var AA_RENK = ['#E07A5F', '#81B29A', '#F2CC8F', '#7A9CC6', '#C08BC9', '#E5989B', '#8FB3A0', '#D4A373'];
+var NUK = ['A', 'T', 'G', 'C', 'G', 'A', 'C', 'T'];
+function monomerCiz(tip, i, x, y, op) {
+  var s = '<g' + opak(op) + '>';
+  if (tip === 'glikoz') s += poligon(duzgun(6, x, y, 25), SEKER.glikoz.renk, SEKER.glikoz.c, 2);
+  else if (tip === 'amino') s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="23" fill="' + AA_RENK[i % AA_RENK.length] + '" stroke="#555" stroke-width="1.5"/>' + yazi(x, y + 5, 'aa', { b: 14, k: 1, r: '#2A2A2A' });
+  else {
+    var h = NUK[i % NUK.length];
+    s += '<rect x="' + f(x - 10) + '" y="' + f(y + 12) + '" width="20" height="36" rx="4" fill="' + BAZ_RENK[h] + '" stroke="#555" stroke-width="1"/>' + yazi(x, y + 37, h, { b: 13, k: 1, r: '#fff' });
+    s += poligon(duzgun(5, x, y, 16), SEKER.deoksiriboz.renk, SEKER.deoksiriboz.c, 1.8);
+    s += fosfatCiz(x - 32, y, 9);
+  }
+  return s + '</g>';
+}
+KONU.zincir = {
+  baslik: 'Monomer ve polimer',
+  metin: '<p>Karbohidratlar, proteinler ve nükleik asitler küçük yapı birimlerinin (<b>monomer</b>) art arda bağlanmasıyla büyük moleküller (<b>polimer</b>) oluşturur. <span class="sayfa-no">(s. 57)</span></p>' +
+    '<p>Monomerler enzimlerle birbirine bağlanır; bu olay enerji gerektirir ve her bağda <b>bir su molekülü çıkar</b>. Buna <b>dehidrasyon</b> denir. Polimerler ise su kullanılarak monomerlerine ayrılır. Buna <b>hidroliz</b> denir; sindirim bir hidroliz olayıdır.</p>',
+  ornek: 'n tane monomer birleşirse <b>n − 1</b> bağ kurulur ve <b>n − 1</b> su açığa çıkar. Yediğimiz nişasta sindirimde hidrolizle glikozlara ayrılır.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Monomer:', [{ id: 'glikoz', ad: 'Glikoz' }, { id: 'amino', ad: 'Amino asit' }, { id: 'nukleotit', ad: 'Nükleotit' }],
+      function (id) { return ZN.tip === id; }, function (id) { if (ZN.an) return; ZN.tip = id; ZN.son = ''; });
+    satirEkle(kap, '', [{ id: 'e', ad: '➕ Bağla (dehidrasyon)', ana: true }, { id: 'c', ad: '➖ Ayır (hidroliz)' }], null, function (id) {
+      if (ZN.an) return;
+      if (id === 'e') { if (ZN.n >= 7) { ZN.son = 'Zincir yeterince uzun; bir monomer ayırmayı dene.'; return; } ZN.n++; ZN.an = 'ekle'; ZN.son = 'ekle'; }
+      else { if (ZN.n <= 1) { ZN.son = 'Tek monomer kaldı; ayrılacak bağ yok.'; return; } ZN.an = 'cikar'; ZN.son = 'cikar'; }
+      ZN.t = 0;
+    });
+  },
+  alt: function () {
+    var T = ZTIP[ZN.tip];
+    if (ZN.son === 'ekle') return '<b>Dehidrasyon:</b> yeni ' + T.ad.toLowerCase() + ' zincire ' + T.bag + 'yla bağlandı, bir su molekülü çıktı.';
+    if (ZN.son === 'cikar') return '<b>Hidroliz:</b> bir su molekülü kullanıldı, ' + T.bag + ' koptu, monomer serbest kaldı.';
+    return ZN.son || 'Zincire monomer ekle ya da zincirden monomer ayır; çıkan ve kullanılan suyu izle.';
+  },
+  ciz: function (dt) {
+    if (ZN.an) { ZN.t += dt; if (ZN.t >= 1.5) { if (ZN.an === 'cikar') ZN.n--; ZN.an = null; } }
+    var T = ZTIP[ZN.tip], y = 200, d = 64, s = '', an = ZN.an, t = ZN.t, havuz = [544, 104], i;
+    s += '<rect x="494" y="36" width="100" height="134" rx="12" fill="#F7F9FB" stroke="#C9CFC9" stroke-dasharray="5 4"/>';
+    s += monomerCiz(ZN.tip, 6, 544, 64, 0.35);
+    s += yazi(544, 190, 'Serbest', { b: 13, r: '#6B7570' }) + yazi(544, 206, 'monomerler', { b: 13, r: '#6B7570' });
+    var P = [];
+    for (i = 0; i < ZN.n; i++) {
+      var x = 80 + i * d, yy = y;
+      if (i === ZN.n - 1 && an) {
+        var p = an === 'ekle' ? ease(t / 0.8) : 1 - ease((t - 0.7) / 0.8);
+        x = lerp(havuz[0], x, p); yy = lerp(havuz[1], y, p);
+      }
+      P.push([x, yy]);
+    }
+    for (i = 1; i < P.length; i++) {
+      var sonBag = i === P.length - 1 && an;
+      if (!sonBag || (an === 'ekle' ? t > 0.8 : t < 0.7)) s += cizgi(P[i - 1][0], y, P[i][0], y, '#4A5550', 4);
+    }
+    P.forEach(function (q, k) { s += monomerCiz(ZN.tip, k, q[0], q[1]); });
+    var bx = 80 + (ZN.n - 1.5) * d;
+    if (an === 'ekle' && t > 0.7) { var w = (t - 0.7) / 0.8; s += suCiz(bx, y - 24 - ease(w) * 100, 1.1, 1 - cl((w - 0.6) / 0.4, 0, 1)); }
+    if (an === 'cikar' && t < 0.8) { var w2 = t / 0.8; s += suCiz(bx, y - 124 + ease(w2) * 100, 1.1, cl(w2 * 3, 0, 1) * (1 - cl((w2 - 0.85) / 0.15, 0, 1))); }
+    var nS = ZN.n - (((an === 'ekle' && t < 0.8) || (an === 'cikar' && t >= 0.7)) ? 1 : 0);
+    var ad = nS === 1 ? T.ad + ' (monomer)' : nS === 2 ? T.iki : T.pol;
+    s += yazi(28, 42, T.grup, { h: 'start', b: 16, r: '#6B7570' }) + yazi(28, 70, ad, { h: 'start', b: 22, k: 1, r: '#1F5130' });
+    if (nS >= 2) {
+      var lx = 80 + d / 2;
+      s += cizgi(lx, y + 76, lx, y + 14, '#8A4B0F', 2, ' stroke-dasharray="4 3"') + yazi(lx - 22, y + 96, T.bag, { h: 'start', b: 15, k: 1, r: '#8A4B0F' });
+    }
+    s += yazi(300, 372, 'Monomer: ' + nS + '   ·   Bağ: ' + Math.max(0, nS - 1) + '   ·   Çıkan su: ' + Math.max(0, nS - 1), { b: 18, k: 1, r: '#2A3A33' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   3. KARBOHİDRATLAR
+   ===================================================================== */
+var MO = { sec: 'glikoz', t: 0 };
+var MONO = {
+  riboz: { x: 190, y: 100, r: 40, ad: 'Riboz', alt: 'RNA’nın şekeri', bilgi: '<b>Riboz</b> beş karbonlu bir şekerdir (pentoz). RNA’nın (ribonükleik asit) yapısında bulunur.' },
+  deoksiriboz: { x: 410, y: 100, r: 40, ad: 'Deoksiriboz', alt: 'DNA’nın şekeri', bilgi: '<b>Deoksiriboz</b> da beş karbonludur ve DNA’nın yapısında bulunur. Ribozdan farkı <b>bir oksijen atomunun eksik</b> olmasıdır (deoksi = oksijeni eksik).' },
+  glikoz: { x: 110, y: 300, r: 44, ad: 'Glikoz', alt: 'kan şekeri, üzüm şekeri', bilgi: '<b>Glikoz</b> doğada en yaygın monosakkarittir ve hücrelerin temel enerji kaynağıdır. Bitkilerde fotosentezle üretilir. Hayvanlarda glikojen, bitkilerde nişasta olarak depolanır.' },
+  fruktoz: { x: 300, y: 300, r: 46, ad: 'Fruktoz', alt: 'meyve şekeri', bilgi: '<b>Fruktoz</b> meyvelerde, balda ve bazı sebzelerde bulunur; glikozdan daha tatlıdır. Paketli gıdalarda çok kullanılır; aşırı tüketildiğinde karaciğer yağlanması, obezite, diyabet gibi hastalıklara yol açabilir.' },
+  galaktoz: { x: 490, y: 300, r: 44, ad: 'Galaktoz', alt: 'süt ürünlerinde', bilgi: '<b>Galaktoz</b> süt ve süt ürünlerinde bulunur; diğer heksozlar kadar tatlı değildir. Hücrelerde glikoza dönüştürülerek enerji için kullanılır.' }
+};
+KONU.mono = {
+  baslik: 'Monosakkaritler', vb: '0 0 600 420',
+  metin: '<p>Karbohidratların en küçük birimleri <b>monosakkaritlerdir</b>; genel formülleri (CH₂O)ₙ’dir. Üç, dört, beş, altı ve yedi karbonlu çeşitleri vardır. Beş karbonlulara <b>pentoz</b>, altı karbonlulara <b>heksoz</b> denir. <span class="sayfa-no">(s. 57–58)</span></p>' +
+    '<p>Glikoz, fruktoz ve galaktozun kapalı formülü aynıdır (C₆H₁₂O₆) ama atomlarının dizilişi farklıdır. Bu tür moleküllere <b>yapısal izomer</b> denir.</p>',
+  ornek: 'Riboz ve deoksiriboz nükleik asitlerin yapısına katılır. Glikoz, fruktoz ve galaktoz canlılarda en çok üretilen ve kullanılan heksozlardır.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Seç:', Object.keys(MONO).map(function (k) { return { id: k, ad: MONO[k].ad }; }), function (id) { return MO.sec === id; }, function (id) { MO.sec = id; MO.t = 0; });
+  },
+  alt: function () { return MONO[MO.sec].bilgi; },
+  ciz: function (dt) {
+    MO.t += dt; var s = '';
+    s += '<rect x="14" y="14" width="572" height="182" rx="14" fill="#F6F1FD"/><rect x="14" y="206" width="572" height="204" rx="14" fill="#FFF8E6"/>';
+    s += yazi(30, 40, 'Pentozlar (5 karbonlu)', { h: 'start', b: 16, k: 1, r: '#5A3E8C' });
+    s += yazi(30, 232, 'Heksozlar (6 karbonlu) · kapalı formülleri aynı: C₆H₁₂O₆', { h: 'start', b: 16, k: 1, r: '#7A5B00' });
+    Object.keys(MONO).forEach(function (k) {
+      var m = MONO[k], sec = MO.sec === k, olc = sec ? 1 + 0.05 * Math.sin(MO.t * 3.2) : 1, op = sec ? 1 : 0.6, r = m.r * olc;
+      if (sec) s += '<circle cx="' + m.x + '" cy="' + m.y + '" r="' + f(r + 12) + '" fill="#fff" stroke="' + SEKER[k].c + '" stroke-width="2" stroke-dasharray="5 4"/>';
+      s += sekerCiz(k, m.x, m.y, r, { op: op, yazi: k !== 'deoksiriboz', b: 14 });
+      if (k === 'deoksiriboz') s += yazi(m.x, m.y + 4, 'Deoksi-', { b: 13, k: 1, r: '#2A2A2A', op: op }) + yazi(m.x, m.y + 19, 'riboz', { b: 13, k: 1, r: '#2A2A2A', op: op });
+      if (k === 'riboz' || k === 'deoksiriboz') {
+        var vx = m.x + r * Math.cos(54 * Math.PI / 180), vy = m.y + r * Math.sin(54 * Math.PI / 180);
+        s += cizgi(vx, vy, vx + 24, vy + 6, '#555', 2);
+        if (k === 'riboz') s += yazi(vx + 40, vy + 13, 'OH', { b: 16, k: 1, r: '#C0392B', op: op });
+        else s += '<circle cx="' + f(vx + 38) + '" cy="' + f(vy + 7) + '" r="14" fill="#FBE9E7" stroke="#C0392B" stroke-width="2"' + opak(op) + '/>' + yazi(vx + 38, vy + 13, 'H', { b: 16, k: 1, r: '#C0392B', op: op }) + yazi(vx + 58, vy + 12, 'O yok', { h: 'start', b: 13, k: 1, r: '#C0392B', op: op });
+      }
+      s += yazi(m.x, m.y + m.r + 26, m.ad, { b: 16, k: 1, op: op }) + yazi(m.x, m.y + m.r + 44, m.alt, { b: 13, r: '#5B6660', op: op });
+    });
+    return s;
+  }
+};
+
+var DI = { a: 'glikoz', b: 'glikoz', u: 0, hedef: 0, ret: 0 };
+var DISAK = {
+  'glikoz+glikoz': ['Maltoz', 'arpa şekeri', 'iki glikozdan oluşur. Çimlenen tohumlarda ve nişastanın sindirimi sırasında oluşur.'],
+  'fruktoz+glikoz': ['Sükroz', 'çay şekeri', 'glikoz ve fruktozdan oluşur. Sakkaroz da denir; çoğunlukla şeker kamışı ve şeker pancarından elde edilir.'],
+  'galaktoz+glikoz': ['Laktoz', 'süt şekeri', 'glikoz ve galaktozdan oluşur; sütte bulunur. Bağırsaktaki enzimlerle monomerlerine ayrılır.']
+};
+function diAnahtar() { return [DI.a, DI.b].sort().join('+'); }
+KONU.di = {
+  baslik: 'Disakkaritler',
+  metin: '<p>İki monosakkaritin <b>glikozit bağıyla</b> birleşmesi (dehidrasyon) sonucu <b>disakkarit</b> oluşur. Disakkaritler sindirim enzimleriyle monosakkaritlere ayrılarak kullanılır. <span class="sayfa-no">(s. 58–59)</span></p>' +
+    '<p>İki şeker seç ve birleştir. Hangi ikililer canlılarda yaygın bir disakkarit oluşturuyor?</p>',
+  ornek: 'Bazı insanlar laktozu parçalayan enzimi yeterince üretemez. Sütteki laktozu bağırsak bakterileri parçalar ve sindirim sorunları ortaya çıkar. Bu duruma <b>laktoz intoleransı</b> denir.',
+  kontrol: function (kap) {
+    var L = [{ id: 'glikoz', ad: 'Glikoz' }, { id: 'fruktoz', ad: 'Fruktoz' }, { id: 'galaktoz', ad: 'Galaktoz' }];
+    satirEkle(kap, '1. şeker:', L, function (id) { return DI.a === id; }, function (id) { DI.a = id; DI.u = 0; DI.hedef = 0; DI.ret = 0; });
+    satirEkle(kap, '2. şeker:', L, function (id) { return DI.b === id; }, function (id) { DI.b = id; DI.u = 0; DI.hedef = 0; DI.ret = 0; });
+    satirEkle(kap, '', [{ id: 'b', ad: '➕ Birleştir (dehidrasyon)', ana: true }, { id: 'a', ad: '➖ Ayır (hidroliz)' }], null, function (id) {
+      if (id === 'b') { if (DISAK[diAnahtar()]) DI.hedef = 1; else DI.ret = 1.6; } else DI.hedef = 0;
+    });
+  },
+  alt: function () {
+    var D = DISAK[diAnahtar()];
+    if (DI.ret > 0) return '✗ <b>' + SEKER[DI.a].ad + ' + ' + SEKER[DI.b].ad + '</b> canlılarda yaygın bir disakkarit oluşturmaz. Kitapta yer alanlar: maltoz, sükroz, laktoz.';
+    if (DI.u > 0.95) return '<b>' + D[0] + ' (' + D[1] + ')</b> ' + D[2];
+    if (DI.hedef === 0 && DI.u > 0) return 'Hidroliz: su kullanılarak glikozit bağı koparılıyor.';
+    return 'İki şeker seç, sonra <b>Birleştir</b>.';
+  },
+  ciz: function (dt) {
+    DI.u = tween(DI.u, DI.hedef, dt / 1.4); if (DI.ret > 0) DI.ret = Math.max(0, DI.ret - dt);
+    var s = '', y = 200, m = ease(cl(DI.u / 0.55, 0, 1));
+    if (DI.ret > 0) m = 0.8 * Math.sin(Math.PI * (1 - DI.ret / 1.6));
+    var xa = lerp(165, 252, m), xb = lerp(435, 348, m);
+    if (DI.u > 0.5) s += cizgi(xa + 30, y, xb - 30, y, '#4A5550', 5);
+    s += sekerCiz(DI.a, xa, y, 44, { b: 14 }) + sekerCiz(DI.b, xb, y, 44, { b: 14 });
+    if (DI.u > 0.45) { var w = (DI.u - 0.45) / 0.55; s += suCiz(300, y - 34 - ease(w) * 110, 1.2, 1 - cl((w - 0.7) / 0.3, 0, 1)); }
+    if (DI.ret > 0 && m > 0.5) s += yazi(300, 120, '✗ Yaygın bir disakkarit oluşmaz', { b: 18, k: 1, r: '#C0392B', op: (m - 0.5) * 3 });
+    var D = DISAK[diAnahtar()];
+    if (DI.u > 0.95 && D) {
+      s += yazi(300, 52, D[0] + ' (' + D[1] + ')', { b: 26, k: 1, r: '#1F5130' });
+      s += cizgi(300, y + 70, 300, y + 12, '#8A4B0F', 2, ' stroke-dasharray="4 3"') + yazi(300, y + 92, 'glikozit bağı', { b: 15, k: 1, r: '#8A4B0F' });
+    }
+    s += yazi(300, 360, SEKER[DI.a].ad + ' + ' + SEKER[DI.b].ad + (DI.u > 0.95 && D ? '  →  ' + D[0] + ' + Su' : ''), { b: 19, k: 1, r: '#2A3A33' });
+    return s;
+  }
+};
+
+var PO = { sec: 'nisasta', geo: {} };
+var POLI = {
+  nisasta: { ad: 'Nişasta', tur: 'Depo polisakkariti', renk: '#F4C04E', c: '#A8790E', bilgi: '<b>Nişasta</b> bitkilerin depo polisakkaritidir. Fotosentezle üretilen glikoz köklerde, yumrularda (patates) ve tohumlarda (mısır, buğday) nişasta olarak depolanır. Yapısı glikojene benzer. İnsanlar nişastayı sindirebilir.' },
+  glikojen: { ad: 'Glikojen', tur: 'Depo polisakkariti', renk: '#F4C04E', c: '#A8790E', bilgi: '<b>Glikojen</b> hayvanlarda ve bazı mantarlarda glikozdan üretilen, çok dallanmış depo polisakkaritidir. Memelilerde karaciğer ve kas hücrelerinde depolanır: karaciğerde kan şekerinin düzenlenmesinde, kaslarda egzersiz sırasında glikoz kaynağı olarak kullanılır.' },
+  seluloz: { ad: 'Selüloz', tur: 'Yapısal polisakkarit', renk: '#F4C04E', c: '#A8790E', bilgi: '<b>Selüloz</b> bitki hücre duvarının temel bileşenidir; glikozlardan oluşan düz zincirler yan yana dizilerek lifli bir yapı kurar. İnsan dâhil çoğu canlı selülozu sindiremez, çünkü glikozlar farklı biçimde bağlıdır ve bu bağı koparan enzim yoktur. Lifli yapısıyla bağırsak hareketlerini düzenler.' },
+  kitin: { ad: 'Kitin', tur: 'Yapısal polisakkarit', renk: '#8CC97A', c: '#4B8A3B', bilgi: '<b>Kitin</b> azotlu bir glikoz türevinden oluşur; selüloza göre daha esnektir. Böceklerin ve diğer eklem bacaklıların dış iskeletinin, mantarların hücre duvarının yapısındadır. Kendiliğinden eriyen cerrahi dikiş ipliklerinin üretiminde kullanılır.' }
+};
+function poliGeo(tip) {
+  var pts = [], seg = [], hb = [], i, j, q;
+  function ekle(x, y, onceki) { pts.push([x, y]); var k = pts.length - 1; if (onceki != null) seg.push([onceki, k]); return k; }
+  if (tip === 'nisasta') {
+    var dal1, dal2; q = null;
+    for (i = 0; i < 15; i++) { q = ekle(i * 30, Math.sin(i * 0.55) * 26, q); if (i === 4) dal1 = q; if (i === 10) dal2 = q; }
+    q = dal1; for (i = 1; i <= 5; i++) q = ekle(pts[dal1][0] + i * 24, pts[dal1][1] - i * 20, q);
+    q = dal2; for (i = 1; i <= 4; i++) q = ekle(pts[dal2][0] + i * 24, pts[dal2][1] + i * 22, q);
+  } else if (tip === 'glikojen') {
+    var YAY = [0, 0.32, 0.42, 0.62], UZ = [2, 3, 3, 3];
+    var dal = function (x, y, a, d, onceki) {
+      var o = onceki, nx = x, ny = y;
+      for (var k = 1; k <= UZ[d]; k++) { nx = x + Math.cos(a) * 26 * k; ny = y + Math.sin(a) * 26 * k; o = ekle(nx, ny, o); }
+      if (d > 0) { dal(nx, ny, a - YAY[d], d - 1, o); dal(nx, ny, a + YAY[d], d - 1, o); }
+    };
+    var kok = ekle(0, 0, null); dal(0, 0, -Math.PI / 2, 3, kok);
+  } else {
+    var sat = [];
+    for (j = 0; j < 4; j++) { q = null; sat.push([]); for (i = 0; i < 14; i++) { q = ekle(i * 30, j * 40 + (tip === 'kitin' ? Math.sin(i * 0.6 + j) * 7 : 0), q); sat[j].push(q); } }
+    for (j = 0; j < 3; j++) for (i = 0; i < 14; i += 2) hb.push([sat[j][i], sat[j + 1][i]]);
+  }
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  pts.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  var olc = Math.min(470 / Math.max(1, x1 - x0), 230 / Math.max(1, y1 - y0), 1.25), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  pts = pts.map(function (p) { return [300 + (p[0] - cx) * olc, 222 + (p[1] - cy) * olc]; });
+  return { pts: pts, seg: seg, hb: hb, r: Math.min(12, 12 * olc) };
+}
+KONU.poli = {
+  baslik: 'Polisakkaritler',
+  metin: '<p>Çok sayıda monosakkaritin dehidrasyonla bağlanmasıyla oluşan uzun zincirlerdir. Glikozu depolamak için <b>depo polisakkaritleri</b> (nişasta, glikojen), hücreye ve canlıya destek için <b>yapısal polisakkaritler</b> (selüloz, kitin) üretilir. <span class="sayfa-no">(s. 59–61)</span></p>' +
+    '<p>Nişasta, glikojen ve selülozun üçü de glikozdan oluşur; farkları glikozların birbirine bağlanma biçimidir.</p>',
+  ornek: 'Koyun, keçi, inek gibi geviş getiren hayvanların ve termitlerin sindirim sisteminde selülozu sindiren mikroorganizmalar yaşar; bu canlılar selülozdan enerji elde eder. Karbohidratlar fazla tüketildiğinde yağa dönüştürülerek depolanır.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Seç:', Object.keys(POLI).map(function (k) { return { id: k, ad: POLI[k].ad }; }), function (id) { return PO.sec === id; }, function (id) { PO.sec = id; });
+  },
+  alt: function () { return POLI[PO.sec].bilgi; },
+  ciz: function () {
+    var P = POLI[PO.sec], G = PO.geo[PO.sec] || (PO.geo[PO.sec] = poliGeo(PO.sec)), s = '';
+    s += yazi(28, 44, P.ad, { h: 'start', b: 24, k: 1, r: '#1F5130' });
+    var dep = P.tur.indexOf('Depo') === 0, w = P.tur.length * 8.2 + 20;
+    s += '<rect x="' + (580 - w) + '" y="22" width="' + f(w) + '" height="30" rx="15" fill="' + (dep ? '#FFF1C9' : '#E3F2E1') + '" stroke="' + (dep ? '#C9A227' : '#4B8A3B') + '"/>' + yazi(580 - w / 2, 42, P.tur, { b: 14, k: 1, r: dep ? '#6B5200' : '#2E5E25' });
+    G.hb.forEach(function (h) { var a = G.pts[h[0]], b = G.pts[h[1]]; s += cizgi(a[0], a[1] + G.r, b[0], b[1] - G.r, '#5A8FCB', 2, ' stroke-dasharray="3 4"'); });
+    G.seg.forEach(function (sg) { var a = G.pts[sg[0]], b = G.pts[sg[1]]; s += cizgi(a[0], a[1], b[0], b[1], '#6B5A3A', 2.5); });
+    G.pts.forEach(function (p) {
+      s += poligon(duzgun(6, p[0], p[1], G.r), P.renk, P.c, 1.5);
+      if (PO.sec === 'kitin') s += yazi(p[0], p[1] + 4, 'N', { b: 10, k: 1, r: '#24451D' });
+    });
+    var not = PO.sec === 'kitin' ? 'Her altıgen: azotlu glikoz türevi' : 'Her altıgen: bir glikoz';
+    if (PO.sec === 'seluloz') not += ' · kesikli çizgiler: zincirler arası çekim';
+    s += yazi(300, 380, not, { b: 15, r: '#5B6660' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   AYIRAÇ DENEYİ (karbohidrat, lipit, protein adımlarında)
+   ===================================================================== */
+function ayiracKur(id, cfg) {
+  var kap = document.getElementById(id), S = { a: 0, b: null, t: 0, z: 0, cal: false };
+  kap.innerHTML = '<h3>🧪 Ayıraç deneyi: ' + cfg.baslik + '</h3><p class="ince" style="margin:0 0 10px">' + cfg.aciklama + '</p>' +
+    '<div class="iki"><div><div class="sahne"><svg viewBox="0 0 600 330" role="img" aria-label="Deney tüpü ve ayıraç"></svg></div><div class="kontrol"></div></div>' +
+    '<div><div class="oz ay-sonuc"><b>Bir besin seç</b><span>Besin tüpe konur, ayıraç damlatılır; renk değişimini izle. Saf su kontrol tüpüdür: ayıracın kendi rengini gösterir.</span></div>' +
+    '<div class="tablo-kap">' + cfg.tablo + '</div></div></div>';
+  var svg = kap.querySelector('svg'), kon = kap.querySelector('.kontrol'), son = kap.querySelector('.ay-sonuc');
+  if (cfg.ayiraclar.length > 1) satirEkle(kon, 'Ayıraç:', cfg.ayiraclar.map(function (a, i) { return { id: String(i), ad: a.ad }; }), function (i) { return S.a === +i; }, function (i) { S.a = +i; S.b = null; S.t = 0; ciz(); bSatir.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); son.innerHTML = '<b>' + cfg.ayiraclar[S.a].ad + '</b><span>' + cfg.ayiraclar[S.a].not + '</span>'; });
+  var bSatir = satirEkle(kon, 'Besin:', cfg.besinler.map(function (b, i) { return { id: String(i), ad: b.ad }; }), function (i) { return S.b === +i; }, function (i) {
+    S.b = +i; S.t = 0; S.z = 0;
+    son.innerHTML = '<b>' + cfg.besinler[S.b].ad + ' + ' + cfg.ayiraclar[S.a].kisa + '</b><span>Ayıraç damlatılıyor…</span>';
+    if (!S.cal) { S.cal = true; requestAnimationFrame(adim); }
+  });
+  function ciz() {
+    var A = cfg.ayiraclar[S.a], B = S.b != null ? cfg.besinler[S.b] : null, R = B ? cfg.sonuc(S.a, S.b) : null, t = S.t, s = '';
+    var x0 = 262, x1 = 338, ust = 40, alt = 262, sivi = 150;
+    var damla = B ? ease((t - 0.2) / 0.8) : 0, boya = B ? ease((t - 1.0) / 1.3) : 0;
+    var isit = B && A.isit && t > 0.9;
+    if (isit) {
+      var io = cl((t - 0.9) * 3, 0, 1);
+      s += '<g opacity="' + f(io) + '"><rect x="190" y="190" width="220" height="110" rx="10" fill="#D6ECFA" stroke="#7FA9C9" stroke-width="2"/>';
+      for (var k = 0; k < 6; k++) { var by = 290 - ((t * 40 + k * 23) % 90); s += '<circle cx="' + (206 + k * 38) + '" cy="' + f(by) + '" r="4" fill="#fff" stroke="#9CC3E0"/>'; }
+      s += yazi(420, 262, 'Su banyosunda', { h: 'start', b: 14, k: 1, r: '#2A6FB0' }) + yazi(420, 280, 'ısıtılıyor', { h: 'start', b: 14, k: 1, r: '#2A6FB0' }) + '</g>';
+    }
+    var sivR = B ? (R.katman ? B.renk : renkKaris(B.renk, R.renk, boya)) : '#F4F7FA';
+    var govde = 'M' + x0 + ',' + sivi + ' L' + x0 + ',' + alt + ' A38,38 0 0 0 ' + x1 + ',' + alt + ' L' + x1 + ',' + sivi + ' Z';
+    s += '<path d="' + govde + '" fill="' + (B ? sivR : '#F4F7FA') + '"/>';
+    if (B && R.katman) s += '<rect x="' + (x0 + 1) + '" y="' + sivi + '" width="' + (x1 - x0 - 2) + '" height="22" fill="' + renkKaris(B.ust || B.renk, R.renk, boya) + '"/>';
+    if (B) s += cizgi(x0, sivi, x1, sivi, '#9AA5B1', 1.5);
+    s += '<path d="M' + (x0 - 8) + ',' + ust + ' L' + x0 + ',' + (ust + 6) + ' L' + x0 + ',' + alt + ' A38,38 0 0 0 ' + x1 + ',' + alt + ' L' + x1 + ',' + (ust + 6) + ' L' + (x1 + 8) + ',' + ust + '" fill="none" stroke="#7B8794" stroke-width="3"/>';
+    // damlalık
+    if (B && t < 1.4) {
+      var dy = lerp(-60, 0, ease(t / 0.3)) - lerp(0, 60, ease((t - 1.1) / 0.3));
+      s += '<g transform="translate(0,' + f(dy) + ')"><rect x="292" y="0" width="16" height="44" rx="4" fill="#E8EEF2" stroke="#7B8794" stroke-width="2"/><ellipse cx="300" cy="0" rx="13" ry="9" fill="#5B6B78"/><path d="M296,44 L300,58 L304,44 Z" fill="#E8EEF2" stroke="#7B8794" stroke-width="2"/></g>';
+      for (var d = 0; d < 3; d++) { var dt2 = t - 0.3 - d * 0.22; if (dt2 > 0 && dt2 < 0.35) s += '<ellipse cx="300" cy="' + f(62 + dt2 / 0.35 * (sivi - 62)) + '" rx="4" ry="6" fill="' + A.renk + '"/>'; }
+    }
+    s += yazi(300, alt + 56, B ? B.ad : 'Tüp boş', { b: 15, k: 1, r: '#3A4540' });
+    s += yazi(450, 100, A.kisa, { b: 15, k: 1, r: '#3A4540' }) + '<circle cx="450" cy="126" r="14" fill="' + A.renk + '" stroke="#555"/>' + yazi(450, 162, 'ayıracın rengi', { b: 12, r: '#6B7570' });
+    if (R && t > 2.3) s += yazi(150, 110, R.poz ? '✓ Renk değişti' : 'Renk değişmedi', { b: 17, k: 1, r: R.poz ? '#1B5326' : '#8A2A1A' });
+    svg.innerHTML = s;
+    if (R && t > 2.3 && !S.yazildi) { S.yazildi = true; son.innerHTML = '<b>' + (R.poz ? '✓ ' : '✗ ') + R.baslik + '</b><span>' + R.metin + '</span>'; }
+  }
+  function adim(z) {
+    var dt = S.z ? Math.min(0.05, (z - S.z) / 1000) : 0; S.z = z; S.t += dt; if (S.t < 0.05) S.yazildi = false;
+    ciz();
+    if (S.t < 3) requestAnimationFrame(adim); else S.cal = false;
+  }
+  ciz();
+  AYR[id] = function (a, b, t) { S.a = a; S.b = b; S.t = t; S.yazildi = false; ciz(); };
+}
+var AYR = {};
+
+ayiracKur('ay-karbo', {
+  baslik: 'nişasta ve glikoz', aciklama: 'Ayıraçlar aradıkları molekülle etkileşince renk değiştirir. Önce ayıracı, sonra besini seç. <span class="sayfa-no">(s. 74–75)</span>',
+  ayiraclar: [
+    { ad: 'Lugol (iyot çözeltisi)', kisa: 'Lugol', renk: '#C98A2B', not: 'Lugol çözeltisi sarımsı kahverengidir. Nişastayla mavi-mor renk verir.' },
+    { ad: 'Benedict çözeltisi', kisa: 'Benedict', renk: '#3F7FD0', isit: true, not: 'Benedict çözeltisi mavidir. Glikoz, fruktoz gibi şekerlerle ısıtılınca kiremit kırmızısı renk verir.' }
+  ],
+  besinler: [{ ad: 'Nişasta çözeltisi', renk: '#F1EFE8' }, { ad: 'Glikoz çözeltisi', renk: '#F7F8F3' }, { ad: 'Bal çözeltisi', renk: '#F3DC9C' }, { ad: 'Saf su', renk: '#E3F1FB' }],
+  sonuc: function (a, b) {
+    if (a === 0) return b === 0 ? { poz: 1, renk: '#3B2A6B', baslik: 'Nişasta var', metin: 'Lugol nişastayla <b>mavi-mor</b> renk verdi.' }
+      : { poz: 0, renk: '#D9A441', baslik: 'Nişasta yok', metin: 'Renk Lugol’ün kendi rengi olan sarımsı kahverengide kaldı. Glikoz ve bal nişasta içermez.' };
+    return (b === 1 || b === 2) ? { poz: 1, renk: '#C1440E', baslik: 'Glikoz / fruktoz var', metin: 'Isıtılan Benedict çözeltisi <b>kiremit kırmızısına</b> döndü. Bal glikoz ve fruktoz içerir.' }
+      : { poz: 0, renk: '#4A86D4', baslik: 'Glikoz yok', metin: 'Benedict mavi kaldı. ' + (b === 0 ? 'Nişasta glikozlardan oluşsa da bir polimerdir; Benedict ile renk vermez.' : 'Saf suda şeker yoktur.') };
+  },
+  tablo: '<table class="ozet dar"><thead><tr><th>Molekül</th><th>Ayıraç</th><th>Renk</th></tr></thead><tbody>' +
+    '<tr><td>Nişasta</td><td>Lugol (iyot)</td><td>Mavi-mor</td></tr><tr><td>Glikojen</td><td>Lugol (iyot)</td><td>Kahverengi-kırmızı</td></tr>' +
+    '<tr><td>Selüloz</td><td>İyotlu çinko klorür</td><td>Açık mavi ya da yeşil</td></tr><tr><td>Glikoz, fruktoz</td><td>Benedict, Fehling</td><td>Kiremit kırmızısı</td></tr></tbody></table>'
+});
+ayiracKur('ay-lipit', {
+  baslik: 'yağlar', aciklama: 'Sudan III yağları boyayan bir ayıraçtır. Yağ sudan hafif olduğu için üstte toplanır. <span class="sayfa-no">(s. 75)</span>',
+  ayiraclar: [{ ad: 'Sudan III', kisa: 'Sudan III', renk: '#D9553A', not: 'Sudan III yağlarla kırmızı-turuncu renk verir.' }],
+  besinler: [{ ad: 'Su + ayçiçeği yağı', renk: '#E3F1FB', ust: '#F6E58C' }, { ad: 'Ezilmiş ceviz + su', renk: '#EDE3D2', ust: '#E9D9A8' }, { ad: 'Glikoz çözeltisi', renk: '#F7F8F3' }, { ad: 'Saf su', renk: '#E3F1FB' }],
+  sonuc: function (a, b) {
+    return b < 2 ? { poz: 1, katman: 1, renk: '#D9452A', baslik: 'Yağ var', metin: 'Üstte toplanan yağ tabakası <b>kırmızı-turuncu</b> boyandı.' + (b === 1 ? ' Ceviz yağca zengin bir besindir.' : '') }
+      : { poz: 0, renk: '#F3D2C8', baslik: 'Yağ yok', metin: 'Kırmızı-turuncu bir yağ tabakası oluşmadı; boya suda soluk kaldı.' };
+  },
+  tablo: '<table class="ozet dar"><thead><tr><th>Molekül</th><th>Ayıraç</th><th>Renk</th></tr></thead><tbody>' +
+    '<tr><td>Yağlar</td><td>Sudan III, Sudan IV</td><td>Kırmızı ya da turuncu</td></tr><tr><td>Yağlar</td><td>Sudan kırmızısı</td><td>Kırmızı</td></tr>' +
+    '<tr><td>Doymamış yağlar</td><td>Osmik asit</td><td>Siyah ya da koyu kahverengi</td></tr></tbody></table>'
+});
+ayiracKur('ay-protein', {
+  baslik: 'proteinler', aciklama: 'Biüret ayıracı proteinlerdeki peptit bağlarıyla renk verir. <span class="sayfa-no">(s. 75)</span>',
+  ayiraclar: [{ ad: 'Biüret', kisa: 'Biüret', renk: '#6FA3DD', not: 'Biüret ayıracı açık mavidir. Proteinlerle mor renk verir.' }],
+  besinler: [{ ad: 'Yumurta akı', renk: '#F3F0DC' }, { ad: 'Süt', renk: '#FAFAF4' }, { ad: 'Glikoz çözeltisi', renk: '#F7F8F3' }, { ad: 'Saf su', renk: '#E3F1FB' }],
+  sonuc: function (a, b) {
+    return b < 2 ? { poz: 1, renk: '#7B4FA8', baslik: 'Protein var', metin: 'Biüret <b>mor</b> renk verdi. ' + (b === 0 ? 'Yumurta akı proteince zengindir.' : 'Süt protein içerir.') }
+      : { poz: 0, renk: '#7FB0E2', baslik: 'Protein yok', metin: 'Biüret açık mavi kaldı.' };
+  },
+  tablo: '<table class="ozet dar"><thead><tr><th>Molekül</th><th>Ayıraç</th><th>Renk</th></tr></thead><tbody>' +
+    '<tr><td>Proteinler</td><td>Biüret</td><td>Açık mavi ya da mor</td></tr><tr><td>Proteinler</td><td>Nitrik asit</td><td>Sarı</td></tr>' +
+    '<tr><td>Amino asitler</td><td>Ninhidrin</td><td>Sarı ya da mor</td></tr></tbody></table>'
+});
+
+/* =====================================================================
+   4. LİPİTLER
+   ===================================================================== */
+function zigzag(x, y, n, adim, gen, kirAt, kirAci, yon) {
+  var pts = [[x, y]], bx = x, by = y; yon = yon || 0;
+  for (var i = 1; i <= n; i++) {
+    if (i === kirAt) yon += kirAci;
+    bx += Math.cos(yon) * adim; by += Math.sin(yon) * adim;
+    var sg = (i % 2 ? 1 : -1) * gen; pts.push([bx - Math.sin(yon) * sg, by + Math.cos(yon) * sg]);
+  }
+  return pts;
+}
+var YA = { hedef: 0, k: 0, t: 0 };
+KONU.yagasidi = {
+  baslik: 'Yağ asitleri',
+  metin: '<p><b>Yağ asitleri</b>, bir karboksil grubuna (–COOH) bağlı uzun hidrokarbon zincirinden oluşur; trigliseritlerin ve fosfolipitlerin yapı taşıdır. <span class="sayfa-no">(s. 61–62)</span></p>' +
+    '<p><b>Doymuş</b> yağ asitlerinde karbon zincirindeki karbonlar arasındaki bağların <b>hepsi tek bağdır</b>; her karbon bağlayabileceği kadar hidrojen bağlamıştır. <b>Doymamış</b> yağ asitlerinde zincirdeki <b>bazı karbonlar arasında çift bağ</b> vardır; çift bağlı karbonlar birer hidrojen eksiktir ve zincir bu noktada bükülür.</p>',
+  ornek: 'Margarin, laboratuvarda hidrojen eklenerek doyurulmuş ve katılaştırılmış bitkisel yağdır. Vücudun üretemediği <b>esansiyel yağ asitleri</b> zeytin, balık gibi besinlerden hazır alınır.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Seç:', [{ id: '0', ad: 'Doymuş' }, { id: '1', ad: 'Doymamış' }], function (id) { return YA.hedef === +id; }, function (id) { YA.hedef = +id; });
+  },
+  alt: function () {
+    return YA.hedef ? '<b>Doymamış:</b> çift bağ zinciri büker; moleküller sıkı dizilemez. Zeytinyağı, ayçiçeği yağı gibi bitkisel yağlar oda sıcaklığında <b>sıvıdır</b>.'
+      : '<b>Doymuş:</b> zincir düzdür; moleküller sıkı dizilir. Tereyağı gibi hayvansal yağlar oda sıcaklığında <b>katıdır</b>.';
+  },
+  ciz: function (dt) {
+    YA.k += (YA.hedef - YA.k) * Math.min(1, dt * 3); YA.t += dt;
+    var k = YA.k, s = '';
+    s += yazi(28, 36, YA.hedef ? 'Doymamış yağ asidi' : 'Doymuş yağ asidi', { h: 'start', b: 19, k: 1, r: '#7A5B00' });
+    s += yazi(572, 36, YA.hedef ? 'Bazı karbonlar arasında çift bağ var' : 'Karbonlar arası bağların hepsi tek bağ', { h: 'end', b: 14, k: 1, r: YA.hedef ? '#D9381E' : '#3A4540' });
+    /* açık formül: COOH – C – C – ... – C – H ; çift bağlar 3=4 ve 6=7 karbonlar arasında */
+    var n = 10, x0 = 140, ad = 44, y = 104, cift = { 3: 1, 6: 1 }, eksikH = { 3: 1, 4: 1, 6: 1, 7: 1 };
+    s += '<rect x="30" y="86" width="72" height="36" rx="10" fill="#E2483D"/>' + yazi(66, 110, 'COOH', { b: 15, k: 1, r: '#fff' });
+    s += cizgi(102, y, x0 - 11, y, '#5A5A5A', 2.5);
+    for (var c = 0; c < n; c++) {
+      var x = x0 + c * ad;
+      if (c < n - 1) {
+        var x1 = x + 11, x2 = x + ad - 11;
+        if (cift[c]) {
+          s += cizgi(x1, y - 4 * k, x2, y - 4 * k, k > 0.5 ? '#D9381E' : '#5A5A5A', 2.5) + cizgi(x1, y + 4 * k, x2, y + 4 * k, '#D9381E', 2.5, opak(k));
+        } else s += cizgi(x1, y, x2, y, '#5A5A5A', 2.5);
+      } else s += cizgi(x + 11, y, x + 24, y, '#5A5A5A', 2) + yazi(x + 33, y + 6, 'H', { b: 15, k: 1, r: '#4A6FA8' });
+      s += cizgi(x, y - 12, x, y - 22, '#5A5A5A', 2) + yazi(x, y - 26, 'H', { b: 15, k: 1, r: '#4A6FA8' });
+      var hop = eksikH[c] ? 1 - k : 1;
+      if (hop > 0.02) s += '<g opacity="' + f(hop) + '">' + cizgi(x, y + 12, x, y + 22, '#5A5A5A', 2) + yazi(x, y + 38, 'H', { b: 15, k: 1, r: '#4A6FA8' }) + '</g>';
+      s += yazi(x, y + 6, 'C', { b: 18, k: 1, r: cift[c] || cift[c - 1] ? renkKaris('#2A2A2A', '#D9381E', k) : '#2A2A2A' });
+    }
+    if (k > 0.05) {
+      s += yazi(x0 + 3.5 * ad, y + 40, 'çift bağ', { b: 13, k: 1, r: '#D9381E', op: k }) + yazi(x0 + 6.5 * ad, y + 40, 'çift bağ', { b: 13, k: 1, r: '#D9381E', op: k });
+    }
+    s += yazi(66, 146, 'karboksil', { b: 13, r: '#8A2A1A' });
+    s += '<rect x="28" y="172" width="544" height="214" rx="14" fill="' + renkKaris('#FFF3C9', '#FFF9E8', k) + '" stroke="#E5D39A"/>';
+    var n = 9, gap = lerp(20, 44, k), xb = 300 - (n - 1) * gap / 2;
+    for (var i = 0; i < n; i++) {
+      var jx = k * 4 * Math.sin(YA.t * 2.2 + i * 1.7), jy = k * 3 * Math.cos(YA.t * 1.8 + i), xi = xb + i * gap + jx, yon = Math.PI / 2 + k * (i % 2 ? 0.18 : -0.15);
+      var z = zigzag(xi, 206 + jy, 9, 14, 4, 5, k * (i % 2 ? 0.55 : -0.55), yon);
+      s += kirikCizgi(z, '#6B5A3A', 2.5) + '<circle cx="' + f(xi) + '" cy="' + f(198 + jy) + '" r="8" fill="#E2483D"/>';
+    }
+    s += yazi(300, 372, k < 0.5 ? 'Düz zincirler sıkı dizilir → oda sıcaklığında KATI' : 'Bükük zincirler sıkı dizilemez → oda sıcaklığında SIVI', { b: 16, k: 1, r: '#6B4E00' });
+    return s;
+  }
+};
+
+var TG = { u: 0, hedef: 0 };
+KONU.trigliserit = {
+  baslik: 'Trigliseritler',
+  metin: '<p><b>Trigliserit</b>, bir <b>gliserol</b> molekülüne <b>ester bağıyla</b> bağlanan <b>üç yağ asidinden</b> oluşur. Her bağ kurulurken bir su çıkar (dehidrasyon). <span class="sayfa-no">(s. 62)</span></p>' +
+    '<p>İnsan vücudunda en çok bulunan lipittir. Enerji depolar, ısı yalıtımı sağlar ve organları darbelere karşı korur. Gerektiğinde yağ asitleri enzimlerle serbest bırakılarak enerji için kullanılır.</p>',
+  ornek: 'Lipitler enerjiyi uzun süreli depolar. Deri altındaki yağ dokusu hem enerji deposu hem ısı yalıtımıdır.',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'b', ad: '➕ Birleştir (dehidrasyon)', ana: true }, { id: 'a', ad: '➖ Ayır (hidroliz)' }], null, function (id) { TG.hedef = id === 'b' ? 1 : 0; });
+  },
+  alt: function () { return TG.u > 0.95 ? '<b>Trigliserit oluştu:</b> 3 ester bağı kuruldu, 3 su çıktı.' : TG.u < 0.05 ? 'Gliserolün üç –OH grubu var; her birine bir yağ asidi bağlanabilir.' : (TG.hedef ? 'Dehidrasyon: su çıkıyor…' : 'Hidroliz: su kullanılarak ester bağları kopuyor…'); },
+  ciz: function (dt) {
+    TG.u = tween(TG.u, TG.hedef, dt / 1.8);
+    var u = TG.u, s = '', Y = [100, 190, 280], kay = -95 * ease(cl((u - 0.35) / 0.5, 0, 1)), m = ease(cl(u / 0.45, 0, 1)), bagli = u > 0.9;
+    var gl = ['H₂C', 'HC', 'H₂C'];
+    s += cizgi(80, Y[0] + 14, 80, Y[1] - 18, '#555', 3) + cizgi(80, Y[1] + 14, 80, Y[2] - 18, '#555', 3);
+    Y.forEach(function (y, i) {
+      s += yazi(80, y + 7, gl[i], { b: 20, k: 1 });
+      s += cizgi(106, y, 128, y, '#555', 3) + yazi(142, y + 7, 'O', { b: 20, k: 1, r: '#C0392B' });
+      var hop = 1 - cl((u - 0.4) / 0.08, 0, 1);
+      if (m < 0.05) s += cizgi(152, y, 158, y, '#555', 2.5) + cizgi(242, y, 252, y, '#555', 2.5);
+      if (hop > 0) {
+        s += yazi(lerp(166, 210, m), lerp(y + 7, y - 30, m), 'H', { b: 20, k: 1, r: '#1D5FA8', op: hop });
+        s += yazi(lerp(262, 236, m), lerp(y + 7, y - 30, m), 'HO', { b: 20, k: 1, r: '#1D5FA8', op: hop });
+      }
+      if (u > 0.4) { var w = cl((u - 0.45) / 0.55, 0, 1); s += suCiz(222 + ease(w) * 60, y - 36 - ease(w) * 16, 0.9, cl((u - 0.4) / 0.08, 0, 1) * (1 - cl((w - 0.7) / 0.3, 0, 1))); }
+      var cx = 300 + kay;
+      if (bagli) s += cizgi(153, y, cx - 11, y, '#D9381E', 3.5) + yazi((153 + cx) / 2, y + 26, 'ester bağı', { b: 12.5, k: 1, r: '#D9381E' });
+      s += yazi(cx, y + 7, 'C', { b: 20, k: 1 }) + cizgi(cx - 3, y - 11, cx - 3, y - 24, '#555', 2) + cizgi(cx + 3, y - 11, cx + 3, y - 24, '#555', 2) + yazi(cx, y - 28, 'O', { b: 18, k: 1, r: '#C0392B' });
+      s += cizgi(cx + 11, y, cx + 18, y, '#555', 2.5) + kirikCizgi(zigzag(cx + 18, y, 10, 23, 7, 0, 0, 0), '#8A6D1E', 3);
+    });
+    s += yazi(80, 340, 'Gliserol', { b: 16, k: 1, r: '#2A3A33' }) + yazi(420 + kay, 340, '3 yağ asidi', { b: 16, k: 1, r: '#7A5B00' });
+    s += yazi(300, 382, bagli ? 'Gliserol + 3 yağ asidi  →  Trigliserit + 3 H₂O' : 'Gliserol + 3 yağ asidi', { b: 18, k: 1, r: '#2A3A33' });
+    return s;
+  }
+};
+
+var FL = { u: 0, hedef: 0, t: 0 };
+function fosfolipitCiz(x, y, a, sc) {
+  return '<g transform="translate(' + f(x) + ',' + f(y) + ') rotate(' + f(a * 180 / Math.PI) + ') scale(' + (sc || 1) + ')">' +
+    kirikCizgi([[-4, 9], [-7, 19], [-3, 29], [-7, 39], [-4, 49]], '#D9A23A', 2.6) + kirikCizgi([[4, 9], [7, 19], [3, 29], [9, 37], [12, 47]], '#D9A23A', 2.6) +
+    '<circle cx="0" cy="0" r="10" fill="#4F86D6" stroke="#2D5C9E" stroke-width="1.5"/></g>';
+}
+function hucreCiz(x, y, r, kare) {
+  var s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#FFF8E8" stroke="#4F86D6" stroke-width="' + f(r / 18) + '"/>' +
+    '<circle cx="' + x + '" cy="' + f(y + r * 0.08) + '" r="' + f(r * 0.3) + '" fill="#D9C7EC" stroke="#8A6FB0" stroke-width="' + f(r / 50) + '"/>';
+  if (kare) s += '<rect x="' + f(x - r * 0.17) + '" y="' + f(y - r * 1.17) + '" width="' + f(r * 0.34) + '" height="' + f(r * 0.34) + '" fill="none" stroke="#C2452D" stroke-width="' + f(Math.max(1.5, r / 60)) + '" stroke-dasharray="' + f(r / 30) + ' ' + f(r / 40) + '"/>';
+  return s;
+}
+KONU.fosfolipit = {
+  baslik: 'Fosfolipitler ve hücre zarı',
+  metin: '<p><b>Fosfolipitte</b> gliserole iki yağ asidi ve bir <b>fosfat grubu</b> bağlıdır. Fosfatlı <b>baş</b> kısmı suyu sever (<b>hidrofilik</b>), yağ asitlerinden oluşan <b>kuyruk</b> kısmı suyu sevmez (<b>hidrofobik</b>). <span class="sayfa-no">(s. 62)</span></p>' +
+    '<p>Hücre zarı fosfolipitlerden oluşan bir <b>çift katmandır</b>. Zarın iki yüzü de suyla temas eder: dışta <b>hücre dışı sıvı</b>, içte <b>sitoplazma</b>. Bu yüzden başlar iki yüzdeki suya dönüktür; kuyruklar zarın ortasında birbirine dönük durur ve sudan korunur.</p>',
+  ornek: 'Hücre zarındaki <b>kolesterol</b> de fosfolipitlerin arasına yerleşir ve zarın akışkanlığını düzenler (bkz. Steroitler).',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'd', ad: '🔍 Zara yakınlaş', ana: true }, { id: 'k', ad: '↺ Hücreye dön' }], null, function (id) { FL.hedef = id === 'd' ? 1 : 0; });
+  },
+  alt: function () {
+    return FL.u > 0.95 ? '<b>Hücre zarının kesiti:</b> başlar hücre dışındaki ve sitoplazmadaki suya dönük, kuyruklar zarın ortasında birbirine dönük.'
+      : FL.u < 0.05 ? 'Hücreyi saran ince tabaka <b>hücre zarıdır</b>. İşaretli bölgeye <b>yakınlaş</b> ve fosfolipitlerin nasıl dizildiğini gör.' : 'Hücre zarına yakınlaşılıyor…';
+  },
+  ciz: function (dt) {
+    FL.u = tween(FL.u, FL.hedef, dt / 2.4); FL.t += dt;
+    var e = ease(FL.u), s = '';
+    /* 1) hücre: işaretli bölgeye doğru büyüyüp kaybolur */
+    var hc = 1 - ease((FL.u - 0.35) / 0.4);
+    if (hc > 0) {
+      var k = 1 + 7 * e;
+      s += '<rect width="600" height="400" fill="#E6F3FC"/>';
+      s += '<g opacity="' + f(hc) + '" transform="translate(300,' + f(lerp(66, 200, e)) + ') scale(' + f(k) + ') translate(-300,-66)">' + hucreCiz(300, 216, 150, true) + '</g>';
+      if (e < 0.1) s += yazi(300, 230, 'Çekirdek', { b: 15, k: 1, r: '#5E4A80' }) + yazi(300, 330, 'Sitoplazma', { b: 16, k: 1, r: '#8A6D1E' }) +
+        ok(498, 108, 410, 120, '#2D5C9E', 2.5) + yazi(504, 104, 'Hücre zarı', { b: 16, k: 1, r: '#2D5C9E', h: 'start' }) + yazi(504, 124, 'işaretli bölge', { b: 13, r: '#C2452D', h: 'start' });
+    }
+    /* 2) zar kesiti */
+    var zo = ease((FL.u - 0.45) / 0.45);
+    if (zo > 0) {
+      var y0 = 200, boy = 48;
+      s += '<g opacity="' + f(zo) + '">';
+      s += '<rect width="600" height="' + (y0 - boy) + '" fill="#E6F3FC"/><rect y="' + (y0 + boy) + '" width="600" height="' + (400 - y0 - boy) + '" fill="#FFF8E8"/>';
+      s += '<rect x="0" y="' + (y0 - boy) + '" width="600" height="' + (2 * boy) + '" fill="#FFF6D8"/>';
+      for (var i = 0; i < 14; i++) {
+        var x = 150 + i * 32, d1 = 1.5 * Math.sin(FL.t * 1.7 + i), d2 = 1.5 * Math.sin(FL.t * 1.5 + i * 1.3);
+        s += fosfolipitCiz(x, y0 - boy + d1, 0) + fosfolipitCiz(x + 8, y0 + boy + d2, Math.PI);
+      }
+      s += yazi(330, 62, 'Hücre dışı sıvı (su)', { b: 17, k: 1, r: '#2A6FB0' }) + yazi(330, 352, 'Sitoplazma (su)', { b: 17, k: 1, r: '#8A6D1E' });
+      /* sol açıklamalar */
+      s += yazi(16, y0 - boy + 5, 'hidrofilik baş', { b: 14, k: 1, r: '#2D5C9E', h: 'start' }) + cizgi(116, y0 - boy, 134, y0 - boy, '#2D5C9E', 2);
+      s += yazi(16, y0 - 4, 'hidrofobik', { b: 14, k: 1, r: '#8A6D1E', h: 'start' }) + yazi(16, y0 + 14, 'kuyruklar', { b: 14, k: 1, r: '#8A6D1E', h: 'start' }) + cizgi(116, y0, 134, y0, '#8A6D1E', 2);
+      s += yazi(16, y0 + boy + 5, 'hidrofilik baş', { b: 14, k: 1, r: '#2D5C9E', h: 'start' }) + cizgi(116, y0 + boy, 134, y0 + boy, '#2D5C9E', 2);
+      /* sağda çift katman kaşlı ayracı */
+      s += '<path d="M588,' + (y0 - boy - 12) + ' q8,0 8,10 v' + (boy - 4) + ' q0,6 6,6 q-6,0 -6,6 v' + (boy - 4) + ' q0,10 -8,10" fill="none" stroke="#2A3A33" stroke-width="2"/>';
+      s += yazi(560, y0 - boy - 22, 'çift katman', { b: 13, k: 1, r: '#2A3A33', h: 'end' });
+      /* köşede küçük hücre: neresi büyütüldü */
+      s += '<rect x="512" y="296" width="80" height="96" rx="10" fill="#FFFFFF" stroke="#C9D3CE"/>' + hucreCiz(552, 350, 28, true) + yazi(552, 314, 'büyütülen yer', { b: 11, k: 1, r: '#5A6660' });
+      s += '</g>';
+    }
+    return s;
+  }
+};
+
+var ST = { sec: 'kolesterol' };
+var STER = {
+  kolesterol: ['Kolesterol', 'Hücre zarında bulunur; sıcaklığa göre zarın akışkanlığını düzenler. Sıcakta zarın aşırı akışkanlaşmasını önler, soğukta akışkanlığını korur. Diğer steroitlerin üretiminde başlangıç maddesidir.'],
+  hormon: ['Steroit hormonlar', 'Östrojen, progesteron, testosteron gibi hormonlar kolesterolden üretilir ve vücuttaki birçok olayı düzenler. <a href="#" data-git="hormon">Hormonlar adımına git →</a>'],
+  safra: ['Safra asitleri', 'Karaciğerde üretilir; yağların sindirilmesine yardımcı olur.'],
+  dvit: ['D vitamini', 'Kemik sağlığında ve kalsiyum kullanımında görevlidir; güneş ışığıyla deride üretilir. <a href="#" data-git="vitamin">Vitaminler adımına git →</a>']
+};
+KONU.steroit = {
+  baslik: 'Steroitler',
+  metin: '<p><b>Steroitler</b> dört halkalı karbon yapısına sahip lipitlerdir. Bu halkalı yapı hepsinde ortaktır; halkalara bağlanan farklı gruplar çeşitli steroitleri oluşturur. <span class="sayfa-no">(s. 62)</span></p>' +
+    '<p>En bilinen steroitler <b>kolesterol, steroit hormonlar, safra asitleri ve D vitaminidir</b>. Birini seç.</p>',
+  ornek: 'Hücre zarındaki kolesterol miktarı arttıkça zarın akışkanlığı azalır. Bu özellik hücrelerin sıcak ve soğuk ortamlara uyumunu kolaylaştırır.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Seç:', Object.keys(STER).map(function (k) { return { id: k, ad: STER[k][0] }; }), function (id) { return ST.sec === id; }, function (id) { ST.sec = id; });
+  },
+  alt: function () { return '<b>' + STER[ST.sec][0] + ':</b> ' + STER[ST.sec][1]; },
+  ciz: function () {
+    var r = 44, h = r * Math.cos(Math.PI / 6), A = [190, 255], B = [190 + 2 * h, 255], C = [190 + 3 * h, 255 - 1.5 * r], s = '';
+    var D = besgenYapisik(C[0] + h, C[1] - r / 2, C[1] + r / 2);
+    s += yazi(300, 40, 'Dört halkalı yapı (tüm steroitlerde ortak)', { b: 17, k: 1, r: '#7A5B00' });
+    [A, B, C].forEach(function (c) { s += poligon(duzgun(6, c[0], c[1], r), '#FBE7A1', '#9A7414', 3); });
+    s += poligon(D, '#FBE7A1', '#9A7414', 3);
+    var va = [A[0] - h, A[1] + r / 2], vd = D[2];
+    if (ST.sec === 'kolesterol') {
+      s += cizgi(va[0], va[1], va[0] - 26, va[1] + 16, '#555', 3) + yazi(va[0] - 46, va[1] + 26, 'HO', { b: 18, k: 1, r: '#C0392B' });
+      s += kirikCizgi(zigzag(vd[0], vd[1], 7, 22, 8, 0, 0, -0.5), '#555', 3);
+    } else {
+      s += '<circle cx="' + f(va[0] - 28) + '" cy="' + f(va[1] + 18) + '" r="16" fill="#fff" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 3"/>' + yazi(va[0] - 28, va[1] + 24, '?', { b: 16, k: 1, r: '#C0392B' });
+      s += '<circle cx="' + f(vd[0] + 22) + '" cy="' + f(vd[1] - 14) + '" r="16" fill="#fff" stroke="#C0392B" stroke-width="2" stroke-dasharray="4 3"/>' + yazi(vd[0] + 22, vd[1] - 8, '?', { b: 16, k: 1, r: '#C0392B' });
+      s += yazi(470, 300, 'farklı gruplar →', { b: 14, r: '#C0392B' }) + yazi(470, 318, 'farklı steroitler', { b: 14, r: '#C0392B' });
+    }
+    s += yazi(300, 375, STER[ST.sec][0], { b: 22, k: 1, r: '#1F5130' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   5. PROTEİNLER
+   ===================================================================== */
+var AM = { sec: 'glisin', t: 0 };
+var AMINO = {
+  glisin: ['Glisin', 'H', '#B9D7EA', 'R grubu yalnızca bir hidrojen atomudur; en basit amino asittir.'],
+  alanin: ['Alanin', 'CH₃', '#F2CC8F', 'R grubu bir metil grubudur (–CH₃).'],
+  serin: ['Serin', 'CH₂OH', '#A8D5BA', 'R grubunda bir –OH grubu vardır.'],
+  sistein: ['Sistein', 'CH₂SH', '#F5E17A', 'R grubunda <b>kükürt (S)</b> vardır. Kükürtlü R grupları proteinin üç boyutlu yapısının korunmasında önemlidir.']
+};
+KONU.amino = {
+  baslik: 'Amino asitler',
+  metin: '<p>Proteinlerin yapı birimi <b>amino asitlerdir</b>. Her amino asitte merkezdeki karbon atomuna bir <b>amino grubu</b> (–NH₂), bir <b>karboksil grubu</b> (–COOH), bir <b>hidrojen</b> ve bir <b>değişken (R) grup</b> bağlıdır. <span class="sayfa-no">(s. 63)</span></p>' +
+    '<p>Amino asitler birbirinden yalnızca <b>R grubuyla</b> ayrılır. Canlılarda proteinlerin yapısına 20 çeşit amino asit katılır. Proteinlerin yapısında fosfor da bulunabilir.</p>',
+  ornek: 'Vücudun üretemediği amino asitlere <b>esansiyel amino asitler</b> denir; et, süt, yumurta, baklagiller gibi besinlerden alınmaları gerekir.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'R grubu:', Object.keys(AMINO).map(function (k) { return { id: k, ad: AMINO[k][0] }; }), function (id) { return AM.sec === id; }, function (id) { AM.sec = id; AM.t = 0; });
+  },
+  alt: function () { return '<b>' + AMINO[AM.sec][0] + ':</b> ' + AMINO[AM.sec][3]; },
+  ciz: function (dt) {
+    AM.t += dt; var A = AMINO[AM.sec], pop = 1 + 0.25 * Math.exp(-AM.t * 5) * Math.sin(AM.t * 18), s = '', y = 200;
+    s += yazi(300, 44, A[0], { b: 26, k: 1, r: '#1F5130' });
+    s += '<rect x="122" y="166" width="118" height="62" rx="12" fill="#E3EEFB" stroke="#7FA6D8"/>' + yazi(181, 156, 'Amino grubu', { b: 15, k: 1, r: '#2D5C9E' });
+    s += '<rect x="358" y="166" width="130" height="62" rx="12" fill="#E3F4E3" stroke="#7FBF7F"/>' + yazi(423, 156, 'Karboksil grubu', { b: 15, k: 1, r: '#2E6B2E' });
+    s += yazi(180, y + 10, 'H₂N', { b: 30, k: 1, r: '#2D5C9E' }) + yazi(300, y + 10, 'C', { b: 32, k: 1 }) + yazi(423, y + 10, 'COOH', { b: 30, k: 1, r: '#2E6B2E' });
+    s += cizgi(232, y, 282, y, '#555', 3) + cizgi(318, y, 366, y, '#555', 3) + cizgi(300, y - 22, 300, y - 58, '#555', 3) + cizgi(300, y + 20, 300, y + 52, '#555', 3);
+    s += yazi(300, y - 66, 'H', { b: 28, k: 1 });
+    var rr = 40 * pop;
+    s += '<circle cx="300" cy="' + (y + 94) + '" r="' + f(rr) + '" fill="' + A[2] + '" stroke="#8A6D1E" stroke-width="2.5"/>' + yazi(300, y + 101, A[1], { b: A[1].length > 3 ? 17 : 22, k: 1 });
+    s += yazi(356, y + 100, 'Değişken (R) grup', { h: 'start', b: 15, k: 1, r: '#8A6D1E' });
+    s += yazi(256, y - 76, 'merkez karbon →', { h: 'end', b: 13, r: '#6B7570' });
+    return s;
+  }
+};
+
+var PE = { u: 0, hedef: 0 };
+function bagCiz(xa, ya, xb, yb, renk, k, kis) {
+  var dx = xb - xa, dy = yb - ya, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L; kis = kis == null ? 14 : kis;
+  return cizgi(xa + ux * kis, ya + uy * kis, xb - ux * kis, yb - uy * kis, renk || '#555', k || 2.5);
+}
+function aaCiz(x, y, R, o) {
+  o = o || {}; var s = '', N = [x - 62, y], C = [x, y], C2 = [x + 62, y];
+  s += yazi(N[0], y + 8, 'N', { b: 24, k: 1, r: '#2D5C9E' }) + yazi(N[0], y - 36, 'H', { b: 22, k: 1 }) + bagCiz(N[0], y, N[0], y - 44);
+  if (o.solH !== false) s += yazi(x - 100, y + 8, 'H', { b: 22, k: 1 }) + bagCiz(x - 100, y, N[0], y);
+  s += bagCiz(N[0], y, C[0], y) + yazi(x, y + 8, 'C', { b: 24, k: 1 }) + yazi(x, y - 36, 'H', { b: 22, k: 1 }) + bagCiz(x, y, x, y - 44);
+  s += bagCiz(x, y, x, y + 46) + yazi(x, y + 58, R, { b: 20, k: 1, r: '#8A6D1E' });
+  s += bagCiz(x, y, C2[0], y) + yazi(C2[0], y + 8, 'C', { b: 24, k: 1 }) + yazi(C2[0], y - 36, 'O', { b: 22, k: 1, r: '#C0392B' });
+  s += cizgi(C2[0] - 3, y - 14, C2[0] - 3, y - 28, '#555', 2.5) + cizgi(C2[0] + 3, y - 14, C2[0] + 3, y - 28, '#555', 2.5);
+  if (o.sagOH !== false) s += bagCiz(C2[0], y, x + 104, y) + yazi(x + 108, y + 8, 'OH', { b: 22, k: 1, r: '#C0392B' });
+  return s;
+}
+KONU.peptit = {
+  baslik: 'Peptit bağı',
+  metin: '<p>Bir amino asidin karboksil grubu ile diğerinin amino grubu arasında <b>peptit bağı</b> kurulur; bu sırada bir su çıkar (dehidrasyon). <span class="sayfa-no">(s. 63)</span></p>' +
+    '<p>Ribozomlarda çok sayıda amino asidin peptit bağlarıyla sırayla bağlanmasıyla <b>polipeptit</b> zinciri oluşur. Hangi amino asidin hangi sırayla bağlanacağını ve zincirin uzunluğunu <b>nükleik asitlerdeki bilgi</b> belirler.</p>' +
+    '<p>🧬 Bu bilginin DNA’dan nasıl okunduğu: <a href="../protein-sentezi/">Protein Sentezi</a> (12. sınıf Biyoloji)</p>',
+  ornek: 'n amino asitten oluşan bir polipeptitte <b>n − 1</b> peptit bağı vardır ve oluşurken <b>n − 1</b> su çıkar.',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'b', ad: '➕ Birleştir (dehidrasyon)', ana: true }, { id: 'a', ad: '➖ Ayır (hidroliz)' }], null, function (id) { PE.hedef = id === 'b' ? 1 : 0; });
+  },
+  alt: function () { return PE.u > 0.95 ? '<b>Dipeptit oluştu:</b> karboksil grubundan –OH, amino grubundan –H ayrıldı ve su oluştu.' : PE.u < 0.05 ? 'İki amino asit: alanin (R = CH₃) ve glisin (R = H).' : (PE.hedef ? 'Dehidrasyon: su çıkıyor…' : 'Hidroliz: su kullanılarak peptit bağı kopuyor…'); },
+  ciz: function (dt) {
+    PE.u = tween(PE.u, PE.hedef, dt / 2);
+    var u = PE.u, y = 190, s = '', m = ease(cl(u / 0.4, 0, 1)), kay = ease(cl((u - 0.35) / 0.5, 0, 1)), x1 = 125, x2 = lerp(430, 304, kay);
+    var hop = 1 - cl((u - 0.38) / 0.06, 0, 1);
+    s += aaCiz(x1, y, 'CH₃', { sagOH: false }) + aaCiz(x2, y, 'H', { solH: false });
+    if (hop > 0) {
+      var ohx = lerp(x1 + 108, 278, m), ohy = lerp(y, y - 84, m), hx = lerp(330, 252, m), hy = lerp(y, y - 84, m);
+      if (m < 0.05) s += bagCiz(x1 + 62, y, x1 + 104, y) + bagCiz(330, y, 368, y);
+      s += yazi(ohx, ohy + 8, 'OH', { b: 22, k: 1, r: '#C0392B', op: hop }) + yazi(hx, hy + 8, 'H', { b: 22, k: 1, r: '#2D5C9E', op: hop });
+    }
+    if (u > 0.38) { var w = cl((u - 0.4) / 0.6, 0, 1); s += suCiz(266, y - 86 - ease(w) * 40, 1.1, cl((u - 0.38) / 0.06, 0, 1) * (1 - cl((w - 0.7) / 0.3, 0, 1))); }
+    if (kay > 0.95) {
+      s += cizgi(x1 + 74, y, x2 - 74, y, '#E07A1E', 5);
+      s += cizgi(214, y + 80, 214, y + 12, '#E07A1E', 2, ' stroke-dasharray="4 3"') + yazi(214, y + 100, 'peptit bağı', { b: 15, k: 1, r: '#B5600F' });
+    }
+    if (kay < 0.5) s += yazi(x1, 330, 'Amino asit (alanin)', { b: 15, k: 1, r: '#5B6660' }) + yazi(x2, 330, 'Amino asit (glisin)', { b: 15, k: 1, r: '#5B6660' });
+    else s += yazi(214, 330, 'Dipeptit', { b: 18, k: 1, r: '#1F5130' });
+    s += yazi(300, 380, u > 0.95 ? 'Amino asit + Amino asit  →  Dipeptit + H₂O' : 'Amino asit + Amino asit', { b: 18, k: 1, r: '#2A3A33' });
+    return s;
+  }
+};
+
+var DN = { tur: 'sut', u: 0, hu: 0, v: 0, hv: 0, T: 37, hT: 37, beyaz: 0, isindi: false };
+function dnNokta(i, N) {
+  var t = i / (N - 1);
+  var th = t * Math.PI * 2 * 3.2, r = 56 + 26 * Math.sin(th * 1.6 + 0.8);
+  var a = [310 + r * Math.cos(th) + 16 * Math.sin(t * 23), 205 + r * Math.sin(th) * 0.8 + 12 * Math.cos(t * 17)];
+  var b = [100 + 420 * t, 205 + 24 * Math.sin(t * 30)];
+  var th2 = t * Math.PI * 2 * 2.4, r2 = 40 + 42 * Math.sin(th2 * 2.7 + 2);
+  var c = [310 + r2 * Math.cos(th2) * 1.25 + 26 * Math.sin(t * 41), 210 + r2 * Math.sin(th2) * 0.75 + 22 * Math.cos(t * 29)];
+  var p = [lerp(a[0], b[0], DN.u), lerp(a[1], b[1], DN.u)];
+  return [lerp(p[0], c[0], DN.v), lerp(p[1], c[1], DN.v)];
+}
+KONU.denatur = {
+  baslik: 'Üç boyutlu yapı ve denatürasyon',
+  metin: '<p>Yeni üretilen polipeptit işlevsel değildir; çalışabilmesi için kıvrılarak <b>üç boyutlu yapı</b> kazanması, bazen birden fazla polipeptitin bir araya gelmesi gerekir. <span class="sayfa-no">(s. 63–64)</span></p>' +
+    '<p>Sıcaklık, pH, tuz miktarı gibi koşullar değişince protein doğal şeklini kaybeder ve işlevsiz kalır: <b>denatürasyon</b>. Koşullar normale dönünce yeniden aktif şeklini kazanabilir: <b>renatürasyon</b>. Bazen bu geri dönüş olmaz.</p>',
+  ornek: 'Süt ısıtılınca proteinleri denatüre olur; soğuyunca yapılarını geri kazanabilir. Yumurta akındaki proteinler ise pişince kalıcı olarak bozulur; yumurta soğusa da çiğ hâline dönmez.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Protein:', [{ id: 'sut', ad: 'Süt proteini' }, { id: 'yumurta', ad: 'Yumurta akı proteini' }], function (id) { return DN.tur === id; }, function (id) {
+      DN.tur = id; DN.u = DN.hu = DN.v = DN.hv = 0; DN.T = DN.hT = 37; DN.beyaz = 0; DN.isindi = false;
+    });
+    satirEkle(kap, '', [{ id: 'i', ad: '🔥 Isıt', ana: true }, { id: 's', ad: '❄️ Soğut' }], null, function (id) {
+      if (id === 'i') { DN.hu = 1; DN.hv = 0; DN.hT = 75; DN.isindi = true; }
+      else { DN.hT = 25; if (DN.tur === 'sut') DN.hu = 0; else if (DN.isindi) DN.hv = 1; }
+    });
+  },
+  alt: function () {
+    if (DN.v > 0.5) return '<b>Soğudu ama düzelmedi:</b> yumurta akı proteinleri yanlış biçimde kümelendi; yapı kalıcı olarak bozuldu.';
+    if (DN.u > 0.5) return '<b>Denatürasyon:</b> yüksek sıcaklık proteinin üç boyutlu yapısını bozdu; protein işlevini kaybetti.';
+    if (DN.isindi && DN.tur === 'sut') return '<b>Renatürasyon:</b> soğuyunca süt proteini doğal şeklini geri kazandı.';
+    return 'Protein doğal üç boyutlu yapısında, <b>aktif</b>. Isıtarak ne olduğunu gözle.';
+  },
+  ciz: function (dt) {
+    DN.u = tween(DN.u, DN.hu, dt / 1.6); DN.v = tween(DN.v, DN.hv, dt / 1.6); DN.T += (DN.hT - DN.T) * Math.min(1, dt * 1.5);
+    if (DN.tur === 'yumurta' && DN.u > 0.5) DN.beyaz = Math.min(1, DN.beyaz + dt / 1.5);
+    var s = '', N = 150, pts = [], bozuk = Math.max(DN.u, DN.v);
+    for (var i = 0; i < N; i++) pts.push(dnNokta(i, N));
+    s += kirikCizgi(pts, renkKaris('#2E7D5B', '#B5532B', bozuk), 5);
+    var akt = bozuk < 0.5;
+    s += yazi(310, 44, akt ? 'Aktif protein' : 'İnaktif protein (denatüre)', { b: 22, k: 1, r: akt ? '#1F6B3A' : '#A0331A' });
+    s += yazi(310, 70, akt ? 'doğal üç boyutlu yapı' : (DN.v > 0.5 ? 'yapı kalıcı olarak bozuldu' : 'üç boyutlu yapı bozuldu'), { b: 15, r: '#5B6660' });
+    var sev = 330 - cl(DN.T / 90, 0, 1) * 230;
+    s += '<rect x="34" y="92" width="16" height="240" rx="8" fill="#fff" stroke="#7B8794" stroke-width="2"/><rect x="38" y="' + f(sev) + '" width="8" height="' + f(334 - sev) + '" fill="#D9381E"/><circle cx="42" cy="342" r="16" fill="#D9381E" stroke="#7B8794" stroke-width="2"/>';
+    s += yazi(42, 80, Math.round(DN.T) + ' °C', { b: 15, k: 1, r: '#A0331A' });
+    var sivi = DN.tur === 'sut' ? '#FAFAF2' : renkKaris('#F3EFC8', '#FFFFFF', DN.beyaz);
+    s += '<path d="M512,40 L512,104 Q512,112 520,112 L572,112 Q580,112 580,104 L580,40" fill="none" stroke="#7B8794" stroke-width="2.5"/><rect x="514" y="62" width="64" height="48" rx="6" fill="' + sivi + '"' + (DN.tur === 'yumurta' ? ' opacity="' + f(0.55 + 0.45 * DN.beyaz) + '"' : '') + '/>';
+    s += yazi(546, 132, DN.tur === 'sut' ? 'Süt' : 'Yumurta akı', { b: 14, k: 1, r: '#3A4540' });
+    if (DN.tur === 'yumurta') s += yazi(546, 150, DN.beyaz > 0.5 ? 'beyazladı' : 'saydam', { b: 12, r: '#6B7570' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   6. ENZİMLER
+   ===================================================================== */
+var EZ = { mod: null, t: 0, say: 0, son: '' };
+function substratCiz(tip, x, y, ayri, op) {
+  var dx = 31 + ayri, s = '';
+  if (ayri < 3) s += cizgi(x - 6, y, x + 6, y, '#4A5550', 4, opak(op));
+  s += sekerCiz('glikoz', x - dx, y, 28, { op: op, yazi: false });
+  s += sekerCiz(tip === 'sukroz' ? 'fruktoz' : 'glikoz', x + dx, y, tip === 'sukroz' ? 30 : 28, { op: op, yazi: false });
+  return s;
+}
+KONU.substrat = {
+  baslik: 'Enzim ve substrat',
+  metin: '<p>Enzimin etki ettiği maddeye <b>substrat</b>, substratın bağlandığı bölgeye <b>aktif bölge</b> denir. <span class="sayfa-no">(s. 64–66)</span></p>' +
+    '<p>Enzimler genellikle substratlarına <b>özgüdür</b>: sükraz enzimi sükrozu parçalar ama ona benzeyen maltoza etki etmez. Enzim tepkimeden <b>değişmeden çıkar</b> ve yeniden kullanılır.</p>' +
+    '<p>Bazı enzimlerde substrat aktif bölgeye anahtarın kilide uyması gibi oturur (<b>anahtar-kilit modeli</b>). Bazılarında ise enzim, substratı bağlarken şeklini biraz değiştirerek onu sarar (<b>indüklenmiş uyum</b>).</p>',
+  ornek: 'Enzimler hücre içinde üretilir ve çoğunlukla hücre içinde çalışır. Pepsin, kimotripsin gibi bazı sindirim enzimleri ise hücre dışına salgılanır ve sindirim kanalında çalışır.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Substrat:', [{ id: 'sukroz', ad: 'Sükroz ver (glikoz + fruktoz)', ana: true }, { id: 'maltoz', ad: 'Maltoz ver (glikoz + glikoz)' }], null, function (id) { if (EZ.mod) return; EZ.mod = id; EZ.t = 0; EZ.son = id; });
+  },
+  alt: function () {
+    if (EZ.son === 'sukroz') return EZ.t < 1 && EZ.mod ? 'Sükroz aktif bölgeye yaklaşıyor…' : EZ.mod && EZ.t < 2 ? 'Sükroz aktif bölgeye tam oturdu; su kullanılarak bağ koparılıyor (hidroliz).' : '<b>Sükroz glikoz ve fruktoza ayrıldı.</b> Sükraz enzimi değişmeden kaldı; yeni bir sükrozu parçalamaya hazır.';
+    if (EZ.son === 'maltoz') return '<b>Maltoz aktif bölgeye uymadı.</b> Sükraz yalnızca sükroza etki eder; enzimler substratlarına özgüdür.';
+    return 'Enzime bir substrat ver. Sükraz enziminin aktif bölgesi hangisine uyuyor?';
+  },
+  ciz: function (dt) {
+    if (EZ.mod) { EZ.t += dt; var son = EZ.mod === 'sukroz' ? 4.2 : 3.4; if (EZ.t >= son) { if (EZ.mod === 'sukroz') EZ.say++; EZ.mod = null; } }
+    var s = '', t = EZ.t, cep = 232;
+    s += '<ellipse cx="300" cy="300" rx="190" ry="100" fill="#7CC39A" stroke="#3F7F5B" stroke-width="3"/>';
+    s += poligon(duzgun(6, 269, cep, 31), '#fff', '#3F7F5B', 2, ' stroke-dasharray="5 4"') + poligon(duzgun(5, 331, cep, 33), '#fff', '#3F7F5B', 2, ' stroke-dasharray="5 4"');
+    s += '<rect x="262" y="228" width="76" height="12" fill="#fff"/>';
+    s += yazi(300, 336, 'Sükraz (enzim)', { b: 20, k: 1, r: '#1F5130' });
+    s += cizgi(468, 214, 372, 226, '#3F7F5B', 2) + yazi(476, 210, 'Aktif bölge', { h: 'start', b: 15, k: 1, r: '#1F5130' });
+    s += yazi(24, 32, 'Parçalanan sükroz: ' + EZ.say, { h: 'start', b: 15, k: 1, r: '#3A4540' });
+    if (EZ.mod === 'sukroz') {
+      if (t < 2) {
+        var y = lerp(40, cep, ease(t)), bag = t < 1.6 || t < 2 && (2 - t) / 0.4 > 0.5;
+        s += substratCiz('sukroz', 300, y, bag ? 0 : 6, 1);
+        if (t > 1 && t < 1.7) { var w = (t - 1) / 0.6; s += suCiz(lerp(430, 300, ease(w)), lerp(110, 178, ease(w)), 1, 1 - cl((w - 0.85) / 0.15, 0, 1)); }
+      } else {
+        var e = ease((t - 2) / 1.2), op = 1 - cl((t - 3.4) / 0.6, 0, 1);
+        s += sekerCiz('glikoz', lerp(269, 120, e), lerp(cep, 90, e), 28, { op: op, b: 12 }) + sekerCiz('fruktoz', lerp(331, 480, e), lerp(cep, 90, e), 30, { op: op, b: 12 });
+      }
+      if (t > 2.4) s += yazi(300, 388, '✓ Enzim değişmeden kaldı, yeniden kullanılabilir', { b: 16, k: 1, r: '#1B5326', op: cl((t - 2.4) * 2, 0, 1) });
+    } else if (EZ.mod === 'maltoz') {
+      var my = t < 1 ? lerp(40, 168, ease(t)) : t < 2 ? 168 : lerp(168, -60, ease((t - 2) / 1.2)), mx = t > 1 && t < 2 ? 300 + 10 * Math.sin((t - 1) * 22) : 300;
+      s += substratCiz('maltoz', mx, my, 0, 1);
+      if (t > 1 && t < 2.6) s += yazi(300, 110, '✗ Aktif bölgeye uymuyor', { b: 18, k: 1, r: '#C0392B' });
+    } else s += yazi(300, 110, 'Bir substrat seç', { b: 17, r: '#6B7570' });
+    return s;
+  }
+};
+
+var KF = { tip: 'metal', u: 0, hedef: 0, t: 0, uyari: '' };
+KONU.kofaktor = {
+  baslik: 'Basit ve bileşik enzimler',
+  metin: '<p>Yalnızca proteinden oluşan enzimlere <b>basit enzim</b> denir. Bazı enzimler çalışmak için protein olmayan bir yardımcı kısma ihtiyaç duyar; bunlara <b>bileşik enzim</b> denir. <span class="sayfa-no">(s. 65)</span></p>' +
+    '<p>Bileşik enzimin protein kısmı <b>apoenzim</b>, yardımcı kısmı <b>kofaktördür</b>. Kofaktör çinko, demir, bakır gibi bir <b>metal iyonu</b> (inorganik) olabilir; organik bir molekülse <b>koenzim</b> adını alır. Apoenzim yardımcı kısımla birleşince aktif enzim, yani <b>holoenzim</b> oluşur.</p>',
+  ornek: '<b>Vitaminler</b> enzimlerin koenzimi ya da koenzimlerin öncülüdür. Çinko, magnezyum, demir gibi mineraller de enzimlerin çalışmasına yardım eder (<a href="../inorganik-bilesikler/">İnorganik Bileşikler → Mineraller</a>).',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'metal', ad: '➕ Metal iyonu ekle (Zn²⁺)', ana: true }, { id: 'koenzim', ad: '➕ Koenzim ekle (vitamin türevi)', ana: true }, { id: 'ayir', ad: '➖ Yardımcı kısmı ayır' }], null, function (id) {
+      KF.uyari = '';
+      if (id === 'ayir') { KF.hedef = 0; return; }
+      if (KF.u > 0.01 && KF.tip !== id) { KF.uyari = 'Bu enzimin yardımcı kısmı zaten bağlı. Önce ayır, sonra diğerini dene.'; return; }
+      KF.tip = id; KF.hedef = 1;
+    });
+  },
+  alt: function () {
+    if (KF.uyari) return KF.uyari;
+    if (KF.u > 0.95) return '<b>Holoenzim (aktif):</b> apoenzim + ' + (KF.tip === 'metal' ? 'kofaktör (metal iyonu, inorganik)' : 'koenzim (organik molekül)') + '. Enzim artık tepkimeyi hızlandırabilir.';
+    if (KF.u < 0.05) return '<b>Apoenzim (inaktif):</b> yalnızca protein kısım. Yardımcı kısım olmadan çalışamaz.';
+    return KF.hedef ? 'Yardımcı kısım enzime bağlanıyor…' : 'Yardımcı kısım ayrılıyor; enzim yeniden etkinliğini kaybediyor…';
+  },
+  ciz: function (dt) {
+    KF.u = tween(KF.u, KF.hedef, dt / 1.2); KF.t += dt;
+    var u = KF.u, e = ease(u), s = '', akt = u > 0.95, px = lerp(510, 380, e), py = lerp(78, 196, e);
+    s += '<ellipse cx="280" cy="270" rx="170" ry="90" fill="' + renkKaris('#B8C2BC', '#7CC39A', e) + '" stroke="' + renkKaris('#7B8794', '#3F7F5B', e) + '" stroke-width="3"/>';
+    s += '<circle cx="380" cy="196" r="27" fill="#fff" stroke="#7B8794" stroke-width="2" stroke-dasharray="5 4"/>';
+    s += poligon(duzgun(6, 196, 196, 26), '#fff', '#7B8794', 2, ' stroke-dasharray="5 4"');
+    s += yazi(270, 280, akt ? 'Holoenzim (aktif)' : 'Apoenzim (inaktif)', { b: 21, k: 1, r: akt ? '#1F5130' : '#4A5550' });
+    s += yazi(270, 306, akt ? 'protein kısım + yardımcı kısım' : 'protein kısım', { b: 14, r: '#3A4540' });
+    if (KF.tip === 'metal') s += '<circle cx="' + f(px) + '" cy="' + f(py) + '" r="24" fill="#8E9BAA" stroke="#4A5866" stroke-width="2"/>' + yazi(px, py + 6, 'Zn²⁺', { b: 15, k: 1, r: '#fff' });
+    else s += '<rect x="' + f(px - 25) + '" y="' + f(py - 22) + '" width="50" height="44" rx="10" fill="#F2B134" stroke="#A8790E" stroke-width="2"/>' + yazi(px, py + 5, 'Ko-', { b: 12, k: 1 }) + yazi(px, py + 18, 'enzim', { b: 11, k: 1 });
+    if (u < 0.5) s += yazi(590, 134, KF.tip === 'metal' ? 'Kofaktör: metal iyonu (inorganik)' : 'Koenzim: organik molekül', { h: 'end', b: 14, k: 1, r: '#5B6660', op: 1 - u * 2 });
+    if (akt) {
+      for (var i = 0; i < 8; i++) { var a = KF.t * 1.5 + i * Math.PI / 4; if (Math.sin(a) < 0.3) s += cizgi(196 + Math.cos(a) * 36, 196 + Math.sin(a) * 36, 196 + Math.cos(a) * 48, 196 + Math.sin(a) * 48, '#F2B134', 3.5); }
+      s += yazi(196, 136, 'aktif bölge çalışıyor', { b: 13, k: 1, r: '#8A6D1E' });
+    } else s += yazi(196, 150, 'aktif bölge', { b: 13, r: '#6B7570' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   7. HORMONLAR
+   ===================================================================== */
+var HO = { tip: 'protein', par: [], sayac: 0, emit: 0, glow: [0, 0, 0], t: 0 };
+var HCELL = [[205, 318], [370, 318], [530, 318]], HSIRA = [0, null, 2, null];
+KONU.hormon = {
+  baslik: 'Hormon hedef hücreyi nasıl bulur?', vb: '0 0 600 410',
+  metin: '<p><b>Hormonlar</b>, salgı bezlerinde üretilip kana verilen, kanla taşınarak uzaktaki <b>hedef hücrelerde</b> etki gösteren düzenleyici moleküllerdir. Çok az miktarları bile etkilidir.</p>' +
+    '<p>Hormon kanla bütün vücuda ulaşır ama yalnızca kendisine uygun <b>reseptörü</b> olan hücreleri etkiler. <b>Protein yapılı</b> hormonlar hücre zarından geçemez, zardaki reseptöre bağlanır. <b>Steroit yapılı</b> hormonlar lipit oldukları için hücre zarından geçer ve hücre içindeki reseptöre bağlanır.</p>',
+  ornek: 'İnsülin kan şekerini düşürür. Östrojen ve progesteron üreme döngüsünü düzenler. Büyüme hormonu boyun uzamasını sağlar.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Hormon:', [{ id: 'protein', ad: 'Protein yapılı (ör. insülin)' }, { id: 'steroit', ad: 'Steroit yapılı (ör. östrojen)' }], function (id) { return HO.tip === id; }, function (id) { HO.tip = id; HO.par = []; HO.glow = [0, 0, 0]; HO.emit = 0; });
+  },
+  alt: function () {
+    return HO.tip === 'protein' ? '<b>Protein yapılı hormon</b> (mavi kare) hücre zarındaki reseptöre bağlanır. Ortadaki hücrede uygun reseptör olmadığı için etkilenmez.'
+      : '<b>Steroit yapılı hormon</b> (turuncu) hücre zarından geçer, hücre içindeki reseptöre bağlanır. Ortadaki hücrede uygun reseptör yoktur.';
+  },
+  ciz: function (dt) {
+    HO.t += dt; HO.emit -= dt;
+    if (HO.emit <= 0) { HO.emit = 0.9; HO.par.push({ x: 78, y: 180, h: HSIRA[HO.sayac++ % HSIRA.length], faz: 0, s: 0 }); }
+    var ster = HO.tip === 'steroit', s = '', i;
+    for (i = 0; i < 3; i++) HO.glow[i] = Math.max(0, HO.glow[i] - dt * 0.5);
+    HO.par = HO.par.filter(function (p) {
+      if (p.faz === 0) {
+        p.x += 120 * dt; p.y = 180 + 9 * Math.sin(p.x / 30);
+        if (p.h != null && p.x >= HCELL[p.h][0]) p.faz = 1;
+        return p.x < 620;
+      }
+      var c = HCELL[p.h], hx = ster ? c[0] + 20 : c[0], hy = ster ? c[1] - 6 : c[1] - 61;
+      if (p.faz === 1) {
+        var dx = hx - p.x, dy = hy - p.y, L = Math.hypot(dx, dy), v = 95 * dt;
+        if (L <= v) { p.x = hx; p.y = hy; p.faz = 2; } else { p.x += dx / L * v; p.y += dy / L * v; }
+        return true;
+      }
+      p.s += dt; HO.glow[p.h] = 1; return p.s < 2.2;
+    });
+    s += '<ellipse cx="50" cy="180" rx="42" ry="58" fill="#E9A1B5" stroke="#B5677F" stroke-width="2.5"/>' + yazi(50, 262, 'Salgı', { b: 14, k: 1, r: '#8A3A55' }) + yazi(50, 279, 'bezi', { b: 14, k: 1, r: '#8A3A55' });
+    s += '<rect x="86" y="150" width="520" height="60" fill="#F7D4D4" stroke="#C97B7B" stroke-width="2"/>' + yazi(590, 140, 'Kan damarı', { h: 'end', b: 14, k: 1, r: '#9A3B3B' });
+    for (i = 0; i < 9; i++) { var rx = 90 + ((i * 61 + HO.t * 60) % 510); s += '<ellipse cx="' + f(rx) + '" cy="' + (160 + (i % 3) * 20) + '" rx="9" ry="5" fill="#D9534F" opacity=".45"/>'; }
+    HCELL.forEach(function (c, k) {
+      var hedef = k !== 1;
+      s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="55" fill="' + renkKaris('#FFF5E1', '#FFD95A', HO.glow[k]) + '" stroke="#C9A66B" stroke-width="3"/>';
+      s += '<circle cx="' + (c[0] - 16) + '" cy="' + (c[1] + 14) + '" r="15" fill="#D8C3A5" stroke="#A8916E"/>';
+      var rx2 = ster ? c[0] + 20 : c[0], ry2 = ster ? c[1] - 1 : c[1] - 56;
+      if (hedef) s += '<path d="M' + (rx2 - 11) + ',' + (ry2 - 12) + ' L' + (rx2 - 11) + ',' + ry2 + ' L' + (rx2 + 11) + ',' + ry2 + ' L' + (rx2 + 11) + ',' + (ry2 - 12) + '" fill="none" stroke="' + (ster ? '#C77A12' : '#2D5C9E') + '" stroke-width="4"/>';
+      else s += '<path d="M' + (rx2 - 11) + ',' + (ry2 - 12) + ' L' + rx2 + ',' + ry2 + ' L' + (rx2 + 11) + ',' + (ry2 - 12) + '" fill="none" stroke="#8E8E8E" stroke-width="4"/>';
+      s += yazi(c[0], c[1] + 76, hedef ? 'Hedef hücre' : 'Hedef olmayan hücre', { b: 14, k: 1, r: hedef ? '#7A5B00' : '#6B7570' });
+      if (HO.glow[k] > 0.3) s += yazi(c[0] + 30, c[1] + 40, 'yanıt', { b: 13, k: 1, r: '#B5600F', op: HO.glow[k] });
+    });
+    HO.par.forEach(function (p) {
+      var op = p.faz === 2 ? 1 - cl((p.s - 1.6) / 0.6, 0, 1) : 1;
+      if (ster) s += poligon(duzgun(6, p.x, p.y, 8), '#F0A030', '#B5701A', 1.5, opak(op));
+      else s += '<rect x="' + f(p.x - 6) + '" y="' + f(p.y - 6) + '" width="12" height="12" rx="3" fill="#3D7DD8" stroke="#1F4F95"' + opak(op) + '/>';
+    });
+    s += yazi(300, 40, ster ? 'Steroit yapılı hormon → hücre içindeki reseptör' : 'Protein yapılı hormon → zardaki reseptör', { b: 17, k: 1, r: ster ? '#B5600F' : '#1F4F95' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   8. NÜKLEİK ASİTLER
+   ===================================================================== */
+var NU = { seker: 'deoksiriboz', baz: 'A', t: 0 };
+KONU.nukleotit = {
+  baslik: 'Nükleotit',
+  metin: '<p>Nükleik asitlerin yapı birimi <b>nükleotittir</b>. Her nükleotit üç kısımdan oluşur: <b>fosfat grubu</b>, beş karbonlu <b>şeker</b> (pentoz) ve <b>azotlu organik baz</b>. <span class="sayfa-no">(s. 68–69)</span></p>' +
+    '<p>Şekeri <b>riboz</b> olan nükleotite ribonükleotit, <b>deoksiriboz</b> olana deoksiribonükleotit denir. Bazlar ikiye ayrılır: çift halkalı <b>pürinler</b> (adenin, guanin) ve tek halkalı <b>pirimidinler</b> (sitozin, timin, urasil).</p>',
+  ornek: 'Nükleotitler, fosfat ile şeker arasında kurulan <b>fosfodiester bağlarıyla</b> birleşerek uzun zincirler oluşturur; her bağda bir su çıkar.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Şeker:', [{ id: 'deoksiriboz', ad: 'Deoksiriboz' }, { id: 'riboz', ad: 'Riboz' }], function (id) { return NU.seker === id; }, function (id) { NU.seker = id; NU.t = 0; });
+    satirEkle(kap, 'Baz:', 'AGCTU'.split('').map(function (h) { return { id: h, ad: BAZ_AD[h] + ' (' + h + ')', renk: BAZ_RENK[h] }; }), function (id) { return NU.baz === id; }, function (id) { NU.baz = id; NU.t = 0; });
+  },
+  alt: function () {
+    var dna = NU.seker === 'deoksiriboz';
+    if (dna && NU.baz === 'U') return '✗ <b>Urasil DNA’da bulunmaz.</b> Deoksiribozlu nükleotitlerde A, G, C ve T bazları bulunur.';
+    if (!dna && NU.baz === 'T') return '✗ <b>Timin RNA’da bulunmaz.</b> Ribozlu nükleotitlerde A, G, C ve U bazları bulunur.';
+    return '<b>' + (dna ? 'Deoksiribonükleotit' : 'Ribonükleotit') + '</b> · baz: ' + BAZ_AD[NU.baz] + ' (' + (PURIN[NU.baz] ? 'pürin, çift halka' : 'pirimidin, tek halka') + '). ' + (dna ? 'DNA’nın' : 'RNA’nın') + ' yapısına katılır.';
+  },
+  ciz: function (dt) {
+    NU.t += dt; var s = '', dna = NU.seker === 'deoksiriboz', gecersiz = (dna && NU.baz === 'U') || (!dna && NU.baz === 'T'), pop = 1 + 0.12 * Math.exp(-NU.t * 5) * Math.sin(NU.t * 16);
+    s += yazi(300, 44, (dna ? 'Deoksiribonükleotit' : 'Ribonükleotit'), { b: 24, k: 1, r: gecersiz ? '#A0331A' : '#1F5130' });
+    s += yazi(300, 70, gecersiz ? (dna ? 'DNA’da urasil bulunmaz' : 'RNA’da timin bulunmaz') : (dna ? 'DNA’nın yapı birimi' : 'RNA’nın yapı birimi'), { b: 15, k: gecersiz ? 1 : 0, r: gecersiz ? '#C0392B' : '#5B6660' });
+    s += cizgi(152, 214, 212, 214, '#555', 4) + cizgi(290, 212, 352, 206, '#555', 4);
+    s += yazi(182, 246, 'ester bağı', { b: 12, r: '#6B7570' }) + yazi(322, 240, 'glikozit bağı', { b: 12, r: '#6B7570' });
+    s += fosfatCiz(124, 214, 30);
+    s += sekerCiz(NU.seker, 250, 222, 44, { etiket: dna ? 'Deoksi-' : 'Riboz', b: 14 });
+    if (dna) s += yazi(250, 246, 'riboz', { b: 14, k: 1, r: '#2A2A2A' });
+    var br = 36 * pop;
+    s += bazCiz(NU.baz, 390, 194, br, { op: gecersiz ? 0.4 : 1 });
+    if (gecersiz) s += cizgi(360, 160, 440, 230, '#C0392B', 5) + cizgi(440, 160, 360, 230, '#C0392B', 5);
+    s += yazi(124, 300, 'Fosfat grubu', { b: 15, k: 1, r: '#7A5B00' });
+    s += yazi(250, 300, 'Pentoz şeker', { b: 15, k: 1, r: SEKER[NU.seker].c }) + yazi(250, 318, SEKER[NU.seker].ad, { b: 13, r: '#5B6660' });
+    s += yazi(410, 300, 'Azotlu organik baz', { b: 15, k: 1, r: '#3A4540' }) + yazi(410, 318, BAZ_AD[NU.baz] + ' · ' + (PURIN[NU.baz] ? 'pürin (çift halka)' : 'pirimidin (tek halka)'), { b: 13, r: '#5B6660' });
+    s += yazi(300, 375, 'Pürinler: A, G   ·   Pirimidinler: C, T, U', { b: 15, k: 1, r: '#3A4540' });
+    return s;
+  }
+};
+
+var DR = { t: 0 }, DNA_DIZI = 'ATGCGTACTAGC', RNA_DIZI = 'AUGCGUACUAGC';
+KONU.dnarna = {
+  baslik: 'DNA ve RNA', vb: '0 0 600 410',
+  metin: '<p><b>DNA</b> genellikle <b>çift iplikli sarmal</b>, <b>RNA</b> ise <b>tek ipliklidir</b>. DNA’da deoksiriboz şekeri ve A, T, G, C bazları; RNA’da riboz şekeri ve A, U, G, C bazları bulunur. <span class="sayfa-no">(s. 69–70)</span></p>' +
+    '<p>DNA kalıtsal bilgiyi uzun süre depolar ve yeni hücrelere aktarır. RNA, protein sentezi gibi süreçlerde aracı olarak görev yapar.</p>',
+  ornek: 'Proteinlerin amino asit dizisi, DNA’daki <b>gen</b> adı verilen kalıtsal birimlerde şifrelenmiştir.',
+  alt: function () { return 'DNA’da iki iplik bazlar arasındaki hidrojen bağlarıyla bir arada durur ve sarmal oluşturur. RNA tek ipliktir; timin yerine <b>urasil</b> taşır.'; },
+  ciz: function (dt) {
+    DR.t += dt; var s = '', cx = 170, i, k, y0 = 74, ad = 25;
+    s += yazi(cx, 32, 'DNA', { b: 22, k: 1, r: '#1F4F95' }) + yazi(cx, 52, 'çift iplik · deoksiriboz', { b: 13, r: '#5B6660' });
+    s += yazi(452, 32, 'RNA', { b: 22, k: 1, r: '#6B2E7A' }) + yazi(452, 52, 'tek iplik · riboz', { b: 13, r: '#5B6660' });
+    for (i = 0; i < 12; i++) {
+      var y = y0 + i * ad, fi = DR.t * 1.1 + i * 0.55, sn = Math.sin(fi), x1 = cx + 62 * sn, x2 = cx - 62 * sn, b1 = DNA_DIZI[i], b2 = ESI[b1];
+      var op = 0.45 + 0.55 * Math.abs(sn);
+      s += cizgi(x1, y, cx, y, BAZ_RENK[b1], 7, opak(op)) + cizgi(cx, y, x2, y, BAZ_RENK[b2], 7, opak(op));
+    }
+    [1, -1].forEach(function (yon) {
+      var pts = [];
+      for (k = 0; k <= 66; k++) { var yy = y0 + k * (11 * ad) / 66, ff = DR.t * 1.1 + (yy - y0) / ad * 0.55; pts.push([cx + yon * 62 * Math.sin(ff), yy]); }
+      s += kirikCizgi(pts, yon > 0 ? '#5A6B7B' : '#7B6A5A', 5);
+    });
+    var rp = [];
+    for (i = 0; i < 12; i++) {
+      var ry = y0 + i * ad, rx = 420 + 12 * Math.sin(DR.t * 1.3 + i * 0.6), b = RNA_DIZI[i];
+      rp.push([rx, ry]); s += cizgi(rx, ry, rx + 40, ry, BAZ_RENK[b], 7) + yazi(rx + 54, ry + 5, b, { b: 13, k: 1, r: BAZ_RENK[b] });
+    }
+    s += kirikCizgi(rp, '#7A57B5', 5);
+    var lx = 40;
+    'ATGCU'.split('').forEach(function (h, j) {
+      var x = lx + j * 110;
+      s += '<rect x="' + x + '" y="372" width="18" height="18" rx="4" fill="' + BAZ_RENK[h] + '"/>' + yazi(x + 24, 386, BAZ_AD[h] + ' (' + h + ')', { h: 'start', b: 13, r: '#3A4540' });
+    });
+    return s;
+  }
+};
+
+var ES = { ust: [], alt: [], hata: 0, mesaj: '' };
+function esYeni() { var r = Math.random; ES.ust = []; for (var i = 0; i < 8; i++) ES.ust.push('ATGC'[Math.floor(r() * 4)]); ES.alt = []; ES.hata = 0; ES.mesaj = ''; }
+esYeni();
+function esKoy(h) {
+  var i = ES.alt.length; if (i >= ES.ust.length) return;
+  var dogru = ESI[ES.ust[i]];
+  if (h === dogru) { ES.alt.push(h); ES.mesaj = ES.alt.length === ES.ust.length ? 'tamam' : ''; }
+  else { ES.hata = 0.8; ES.mesaj = '✗ <b>' + BAZ_AD[ES.ust[i]] + ' (' + ES.ust[i] + ')</b> karşısına ' + BAZ_AD[h] + ' gelmez. ' + (h === 'U' ? '' : 'A daima T ile, G daima C ile eşleşir.'); }
+}
+KONU.eslesme = {
+  baslik: 'Baz eşleşmesi',
+  metin: '<p>DNA’nın çift sarmalında iki iplik, karşılıklı bazlar arasındaki <b>hidrojen bağlarıyla</b> bir arada durur. <b>A daima T ile</b>, <b>G daima C ile</b> eşleşir. Bu kurala <b>komplementer (tamamlayıcı) baz eşleşmesi</b> denir. <span class="sayfa-no">(s. 70)</span></p>' +
+    '<p>A ile T arasında <b>2</b>, G ile C arasında <b>3</b> hidrojen bağı vardır. Her pürinin karşısına bir pirimidin geldiği için A sayısı = T sayısı, G sayısı = C sayısı, toplam pürin sayısı = toplam pirimidin sayısıdır.</p>' +
+    '<p><b>Alttaki ipliği tamamla:</b> bir harfe dokun, sıradaki boşluğa yerleşsin.</p>',
+  ornek: 'Bir DNA molekülünde 30 adenin varsa 30 timin de vardır. Eşleşme kuralı DNA’nın kendini eşlemesinde ve protein sentezinde de kullanılır.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Baz:', 'ATGC'.split('').map(function (h) { return { id: h, ad: h, renk: BAZ_RENK[h] }; }), null, function (h) { esKoy(h); });
+    satirEkle(kap, '', [{ id: 'g', ad: '↩ Geri al' }, { id: 'y', ad: '🔄 Yeni dizi' }, { id: 'o', ad: 'Kendisi tamamlasın' }], null, function (id) {
+      if (id === 'g') { ES.alt.pop(); ES.mesaj = ''; } else if (id === 'y') esYeni(); else { ES.alt = ES.ust.map(function (h) { return ESI[h]; }); ES.mesaj = 'tamam'; }
+    });
+  },
+  alt: function () {
+    if (ES.mesaj === 'tamam') return '✓ <b>İplik tamamlandı.</b> Karşılıklı her bazda bir pürin ile bir pirimidin eşleşti.';
+    return ES.mesaj || 'Sıradaki boşluk mavi çerçeveli. Üstteki bazın karşısına hangi baz gelir?';
+  },
+  ciz: function (dt) {
+    if (ES.hata > 0) ES.hata = Math.max(0, ES.hata - dt);
+    var s = '', yU = 96, yA = 304, n = ES.ust.length, x0 = 90, ad = 60, i, LP = 90, LY = 70;
+    s += yazi(24, 62, 'Verilen iplik', { h: 'start', b: 15, k: 1, r: '#3A4540' }) + yazi(24, 344, 'Tamamlayıcı iplik', { h: 'start', b: 15, k: 1, r: '#3A4540' });
+    s += cizgi(x0, yU, x0 + (n - 1) * ad, yU, '#7B8794', 4) + cizgi(x0, yA, x0 + (n - 1) * ad, yA, '#7B8794', 4);
+    var h = 0, sayi = { A: 0, T: 0, G: 0, C: 0 };
+    for (i = 0; i < n; i++) {
+      var x = x0 + i * ad, bu = ES.ust[i], ba = ES.alt[i], Lu = PURIN[bu] ? LP : LY;
+      sayi[bu]++;
+      s += '<rect x="' + (x - 13) + '" y="' + (yU + 12) + '" width="26" height="' + Lu + '" rx="5" fill="' + BAZ_RENK[bu] + '"/>' + yazi(x, yU + 34, bu, { b: 17, k: 1, r: '#fff' });
+      if (ba) {
+        var La = PURIN[ba] ? LP : LY, ust = yU + 12 + Lu, altY = yA - 12 - La, nb = (bu === 'A' || bu === 'T') ? 2 : 3;
+        sayi[ba]++; h += nb;
+        s += '<rect x="' + (x - 13) + '" y="' + altY + '" width="26" height="' + La + '" rx="5" fill="' + BAZ_RENK[ba] + '"/>' + yazi(x, yA - 20, ba, { b: 17, k: 1, r: '#fff' });
+        for (var k = 0; k < nb; k++) { var hx = x + (nb === 2 ? (k ? 6 : -6) : (k - 1) * 9); s += cizgi(hx, ust + 3, hx, altY - 3, '#222', 2, ' stroke-dasharray="3 2"'); }
+      } else {
+        var siradaki = i === ES.alt.length, kr = siradaki ? (ES.hata > 0 ? '#C0392B' : '#3D7DD8') : '#B8C0C8';
+        s += '<rect x="' + (x - 14) + '" y="' + (yA - 12 - 80) + '" width="28" height="80" rx="5" fill="#fff" stroke="' + kr + '" stroke-width="' + (siradaki ? 3 : 1.5) + '" stroke-dasharray="5 4"/>' + yazi(x, yA - 46, '?', { b: 16, k: 1, r: kr });
+      }
+      s += poligon(duzgun(5, x, yU, 11), SEKER.deoksiriboz.renk, SEKER.deoksiriboz.c, 1.5) + poligon(duzgun(5, x, yA, 11), SEKER.deoksiriboz.renk, SEKER.deoksiriboz.c, 1.5);
+      if (i < n - 1) s += fosfatCiz(x + ad / 2, yU, 7) + fosfatCiz(x + ad / 2, yA, 7);
+    }
+    if (ES.alt.length === n) s += yazi(300, 372, 'A = T = ' + sayi.A + '   ·   G = C = ' + sayi.G + '   ·   Pürin (A+G) = Pirimidin (T+C) = ' + (sayi.A + sayi.G) + '   ·   H bağı: ' + h, { b: 14.5, k: 1, r: '#1F5130' });
+    else s += yazi(300, 372, 'Hidrojen bağı: ' + h + '   (A–T arasında 2, G–C arasında 3)', { b: 15, k: 1, r: '#3A4540' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   9. VİTAMİNLER
+   ===================================================================== */
+var VIT = [
+  ['A', 'yag', 'Görme (ışığın gözde algılanması), bağışıklık, cilt hücrelerinin büyümesi ve bölünmesi', 'Tereyağı, yumurta sarısı, bal kabağı, havuç, tatlı patates, ıspanak, lahana, kuru kayısı', 'Gece körlüğü (karanlıkta görme zorluğu), bağışıklık zayıflığı, cilt hastalıkları'],
+  ['D', 'yag', 'Kalsiyum ve fosfor emilimini artırarak kemik ve diş sağlığını korur; bağışıklığı düzenler. Steroit yapılıdır; güneş ışığıyla (UVB) deride üretilir.', 'Yumurta sarısı, karaciğer, süt ve süt ürünleri; güneş ışığı', 'Kemik ve dişlerin zayıflaması; çocuklarda kemiklerin yumuşayıp eğrilmesi (raşitizm)'],
+  ['E', 'yag', 'Güçlü antioksidan: hücre zarını ve yağ yapılı bileşenleri zararlı maddelere karşı korur', 'Ay çekirdeği, badem, yer fıstığı, avokado, kivi, mango, badem yağı', 'Nadir görülür; hücre zarları zarar görebilir, kas ve sinir sorunları oluşabilir'],
+  ['K', 'yag', 'Kanın pıhtılaşmasını sağlayarak kan kaybını önler; kalsiyumun kemiğe bağlanmasına yardım eder. Bağırsak bakterileri de üretir.', 'Yeşil yapraklı sebzeler, bitkisel yağlar, kuru yemişler, yumurta sarısı, süt ürünleri, fermente gıdalar', 'Kanın geç pıhtılaşması, kanamaların zor durması'],
+  ['B', 'su', 'Enerji veren tepkimelerde görevli enzimlerin koenzimidir. Büyüme, sağlıklı cilt, sinirlerin ve kalbin çalışması, alyuvar oluşumu için gereklidir. B grubu birçok vitaminden oluşur.', 'Kırmızı et, karaciğer, somon, yumurta, süt, kabuklu deniz ürünleri, yeşil yapraklı sebzeler, fındık, badem, ayçiçeği tohumu', 'Enerji metabolizmasının aksaması, sinir sistemi sorunları, kansızlık, cilt sorunları'],
+  ['C', 'su', 'Güçlü antioksidan (askorbik asit). Cilt, bağ doku, kemik ve dişin yapısal proteini kolajenin üretiminde görev alır; enfeksiyonlara karşı savunmayı güçlendirir.', 'Limon, portakal, greyfurt, kırmızı ve yeşil biber, brokoli', 'Diş eti kanaması ve yaraların geç iyileşmesi (skorbüt), bağışıklık zayıflığı']
+];
+var VR = { yag: '#D9921A', su: '#2F7FC8' };
+VIT.forEach(function (v, i) {
+  var b = document.createElement('button'); b.className = 'vit';
+  b.innerHTML = '<span class="sb" style="background:' + VR[v[1]] + '">' + v[0] + '</span><span class="ad">' + v[0] + ' vitamini</span>';
+  b.addEventListener('click', function () { vitSec(i); });
+  $('#vitler').appendChild(b);
+});
+function vitSec(i) {
+  var v = VIT[i];
+  document.querySelectorAll('.vit').forEach(function (b, k) { b.classList.toggle('sec', k === i); });
+  $('#vit-detay').innerHTML = '<h3><span class="sb" style="background:' + VR[v[1]] + '">' + v[0] + '</span>' + v[0] + ' vitamini <small style="font-size:14px;color:var(--metin-3);font-weight:600">' + (v[1] === 'yag' ? 'yağda çözünür' : 'suda çözünür') + '</small></h3>' +
+    '<div class="vit-tablo"><div><b>Görevleri</b>' + v[2] + '</div><div><b>Bulunduğu besinler</b>' + v[3] + '</div><div><b>Eksikliğinde</b>' + v[4] + '</div></div>';
+}
+vitSec(0);
+var vitCevap = VIT.map(function () { return null; });
+VIT.forEach(function (v, i) {
+  var d = document.createElement('div'); d.className = 'madde';
+  d.innerHTML = '<div class="ad">' + v[0] + ' vitamini</div><div class="sec2"><button data-v="yag">Yağda</button><button data-v="su">Suda</button></div><div class="not" hidden></div>';
+  d.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (vitCevap[i] != null) return;
+      vitCevap[i] = b.dataset.v; var dg = b.dataset.v === v[1];
+      d.classList.add(dg ? 'dogru' : 'yanlis');
+      d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === v[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+      var n = d.querySelector('.not'); n.hidden = false; n.textContent = (dg ? '✓ ' : '✗ ') + v[0] + ' vitamini ' + (v[1] === 'yag' ? 'yağda' : 'suda') + ' çözünür.';
+      var cev = vitCevap.filter(function (x) { return x != null; }).length, dogru = vitCevap.filter(function (x, k) { return x === VIT[k][1]; }).length;
+      $('#vit-puan').textContent = cev === VIT.length ? dogru + ' / ' + VIT.length + ' doğru' : '';
+    });
+  });
+  $('#vit-siniflar').appendChild(d);
+});
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Ekmeği ağızda uzun süre çiğneyince tadı tatlanır. Sence neden?',
+    c: ['Tükürük ekmeğe şeker ekler', 'Ekmekteki nişasta daha küçük şekerlere parçalanır', 'Ekmek ağızda ısınınca tatlanır', 'Ekmekteki proteinler şekere dönüşür'], d: 1,
+    a: 'Tükürükteki enzim nişastayı su kullanarak (hidroliz) daha küçük şekerlere ayırır. Polimerler hidrolizle monomerlerine ayrılır.', git: 'tanim' },
+  { s: 'Tereyağı oda sıcaklığında katı, zeytinyağı sıvıdır. Sence neden?',
+    c: ['Tereyağında daha çok su vardır', 'Zeytinyağında hiç yağ yoktur', 'Tereyağındaki yağ asitlerinin çoğu doymuştur; düz zincirler sıkı dizilir', 'Zeytinyağı her zaman daha sıcaktır'], d: 2,
+    a: 'Doymuş yağ asitlerinin zinciri düzdür, sıkı dizilir; bu yağlar oda sıcaklığında katıdır. Doymamış yağ asitlerinde çift bağ zinciri büker; bu yağlar sıvıdır.', git: 'lipit', konu: 'yagasidi' },
+  { s: 'Pişen yumurta soğutulursa ne olur?',
+    c: ['Yeniden sıvı ve saydam hâline döner', 'Proteinlerinin yapısı kalıcı olarak bozulduğu için çiğ hâline dönmez', 'İçindeki yağlar erir', 'Hiçbir değişiklik olmaz; zaten pişmemiştir'], d: 1,
+    a: 'Yüksek sıcaklık yumurta akı proteinlerini denatüre eder. Bu proteinler soğuyunca da eski üç boyutlu yapılarını geri kazanamaz.', git: 'protein', konu: 'denatur' },
+  { s: 'İnek otla (selüloz) beslenip enerji elde eder ama insan selülozdan enerji elde edemez. Sence neden?',
+    c: ['Selüloz yalnızca ineklerde glikozdan oluşur', 'İnsan selülozu hiç yiyemez', 'İneğin sindirim sisteminde selülozu sindiren mikroorganizmalar yaşar', 'Selüloz insan vücudunda yağa dönüşür'], d: 2,
+    a: 'İnsanda selülozdaki glikozlar arası bağı koparacak enzim yoktur. Geviş getirenlerin sindirim sistemindeki mikroorganizmalar selülozu sindirir.', git: 'karbo', konu: 'poli' }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('tanim'); });
+
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.dataset.git = q.git; if (q.konu) b.dataset.konu = q.konu;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+var TEST = [
+  { s: 'Beş glikoz molekülü dehidrasyonla birleşerek bir zincir oluşturursa kaç su molekülü açığa çıkar?', c: ['5', '4', '6', '10'], d: 1,
+    a: 'n monomer birleşirken n − 1 bağ kurulur ve n − 1 su çıkar: 5 − 1 = 4.' },
+  { s: 'Çay şekeri (sükroz) hangi monosakkaritlerin birleşmesiyle oluşur?', c: ['Glikoz + glikoz', 'Glikoz + galaktoz', 'Glikoz + fruktoz', 'Fruktoz + galaktoz'], d: 2,
+    a: 'Sükroz glikoz ve fruktozdan oluşur. Maltoz glikoz + glikoz, laktoz glikoz + galaktozdur.' },
+  { s: 'Aşağıdakilerden hangisi yapısal bir polisakkarittir?', c: ['Nişasta', 'Glikojen', 'Selüloz', 'Laktoz'], d: 2,
+    a: 'Selüloz bitki hücre duvarının, kitin ise mantar hücre duvarı ve eklem bacaklıların dış iskeletinin yapısal polisakkaritidir. Nişasta ve glikojen depo polisakkaritidir.' },
+  { s: 'Hayvanlarda karaciğer ve kaslarda depolanan polisakkarit hangisidir?', c: ['Nişasta', 'Glikojen', 'Selüloz', 'Kitin'], d: 1,
+    a: 'Glikojen hayvanların depo polisakkaritidir; karaciğer ve kas hücrelerinde depolanır.' },
+  { s: 'Doymamış yağ asitleri için hangisi doğrudur?', c: ['Karbonlar arasında çift bağ yoktur', 'Karbonlar arasında en az bir çift bağ vardır', 'Oda sıcaklığında hep katıdır', 'Yalnızca hayvansal yağlarda bulunur'], d: 1,
+    a: 'Doymamış yağ asitlerinde karbonlar arasında bir ya da daha fazla çift bağ bulunur; bu yağlar (ör. zeytinyağı) oda sıcaklığında genellikle sıvıdır.' },
+  { s: 'Hücre zarının çift katmanlı temel yapısını oluşturan lipit hangisidir?', c: ['Trigliserit', 'Fosfolipit', 'Kolesterol', 'Yağ asidi'], d: 1,
+    a: 'Fosfolipitlerin hidrofilik başları suya, hidrofobik kuyrukları birbirine dönük dizilerek hücre zarının çift katmanını oluşturur.' },
+  { s: 'Amino asitleri birbirinden farklı kılan kısım hangisidir?', c: ['Amino grubu', 'Karboksil grubu', 'Değişken (R) grup', 'Merkezdeki karbon atomu'], d: 2,
+    a: 'Tüm amino asitlerde amino grubu, karboksil grubu ve hidrojen ortaktır; amino asitler R grubuyla birbirinden ayrılır.' },
+  { s: 'Sıcaklık, pH ya da tuz miktarı değişince proteinin üç boyutlu yapısının bozulup işlevini kaybetmesine ne denir?', c: ['Hidroliz', 'Dehidrasyon', 'Denatürasyon', 'Renatürasyon'], d: 2,
+    a: 'Proteinin doğal şeklini kaybetmesine denatürasyon, koşullar düzelince eski şeklini geri kazanmasına renatürasyon denir.' },
+  { s: 'Enzimler için hangisi yanlıştır?', c: ['Genellikle protein yapılıdır', 'Tepkimeleri hızlandırır', 'Tepkimeden sonra yapısı değişir ve bir daha kullanılamaz', 'Genellikle substratına özgüdür'], d: 2,
+    a: 'Enzimler tepkimeden değişmeden çıkar ve tekrar tekrar kullanılabilir.' },
+  { s: 'Bileşik bir enzimin protein kısmına ne ad verilir?', c: ['Koenzim', 'Apoenzim', 'Holoenzim', 'Substrat'], d: 1,
+    a: 'Protein kısım apoenzim, yardımcı kısım kofaktör (organikse koenzim), ikisinin birleşimi holoenzimdir.' },
+  { s: 'Steroit yapılı bir hormonun hedef hücreyi etkileme biçimi hangisidir?', c: ['Hücre zarından geçemez, zardaki reseptöre bağlanır', 'Hücre zarından geçer, hücre içindeki reseptöre bağlanır', 'Tüm hücreleri aynı şekilde etkiler', 'Kana verilmeden doğrudan etki eder'], d: 1,
+    a: 'Steroit hormonlar lipittir; hücre zarından geçer ve hücre içindeki reseptöre bağlanır. Protein yapılı hormonlar zardaki reseptöre bağlanır.' },
+  { s: 'DNA’da bulunup RNA’da bulunmayan yapılar hangileridir?', c: ['Riboz ve urasil', 'Deoksiriboz ve timin', 'Fosfat ve adenin', 'Guanin ve sitozin'], d: 1,
+    a: 'DNA’da deoksiriboz şekeri ve timin bazı bulunur; RNA’da bunların yerine riboz ve urasil vardır.' },
+  { s: 'Çift sarmal bir DNA molekülünde 30 adenin ve 20 guanin varsa kaç timin vardır?', c: ['20', '30', '50', '100'], d: 1,
+    a: 'A daima T ile eşleşir; adenin sayısı timin sayısına eşittir: 30.' },
+  { s: 'Aşağıdaki vitaminlerden hangisi suda çözünür?', c: ['A vitamini', 'D vitamini', 'K vitamini', 'C vitamini'], d: 3,
+    a: 'A, D, E ve K vitaminleri yağda; B grubu ve C vitamini suda çözünür.' },
+  { s: 'Aşağıdakilerden hangisi sindirime uğramadan doğrudan emilir?', c: ['Nişasta', 'Protein', 'Glikoz', 'Trigliserit'], d: 2,
+    a: 'Glikoz bir monosakkarittir; daha küçük birimlere ayrılmaz, doğrudan emilir. Nişasta, protein ve trigliserit sindirimle yapı birimlerine ayrılır.' },
+  { s: 'Aşağıdaki organik moleküllerden hangisi enerji vermez, düzenleyici olarak görev yapar?', c: ['Glikojen', 'Vitamin', 'Yağ', 'Nişasta'], d: 1,
+    a: 'Vitaminler enerji vermez; koenzim olarak tepkimelerin düzenlenmesinde görev alır. Glikojen, nişasta ve yağ enerji kaynağıdır.' },
+  { s: 'Bir besine Lugol çözeltisi damlatıldığında mavi-mor renk oluşuyorsa besinde hangi molekül vardır?', c: ['Glikoz', 'Nişasta', 'Protein', 'Yağ'], d: 1,
+    a: 'Lugol (iyot çözeltisi) nişastayla mavi-mor renk verir. Glikoz Benedict ile, protein biüret ile, yağ Sudan III ile belirlenir.' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (testCevap[i] != null) return;
+      testCevap[i] = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x, k) { return x === TEST[k].d; }).length;
+      $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+    });
+    sk.appendChild(b);
+  });
+  $('#test').appendChild(d);
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z;
+  var A = ADIM_KONU[aktifBolum];
+  if (A) {
+    var K = KONU[A.aktif];
+    $('#svg-' + aktifBolum).innerHTML = K.ciz(dt);
+    if (K.alt) { var a = K.alt(); if (a !== sonAlt[aktifBolum]) { sonAlt[aktifBolum] = a; $('#alt-' + aktifBolum).innerHTML = a; } }
+  }
+  requestAnimationFrame(dongu);
+}
+
+/* =====================================================================
+   20 AMİNO ASİT (yapı çizimi Protein Sentezi sayfasıyla aynı kod)
+   ===================================================================== */
+(function () {
+  const AA = {
+    Phe:{ad:'Fenilalanin'}, Leu:{ad:'Lösin'}, Ile:{ad:'İzolösin'}, Met:{ad:'Metiyonin'}, Val:{ad:'Valin'}, Ser:{ad:'Serin'},
+    Pro:{ad:'Prolin'}, Thr:{ad:'Treonin'}, Ala:{ad:'Alanin'}, Tyr:{ad:'Tirozin'}, His:{ad:'Histidin'}, Gln:{ad:'Glutamin'},
+    Asn:{ad:'Asparajin'}, Lys:{ad:'Lizin'}, Asp:{ad:'Aspartik asit'}, Glu:{ad:'Glutamik asit'}, Cys:{ad:'Sistein'},
+    Trp:{ad:'Triptofan'}, Arg:{ad:'Arjinin'}, Gly:{ad:'Glisin'}
+  };
+  const ESANSIYEL = { His:1, Ile:1, Leu:1, Lys:1, Met:1, Phe:1, Thr:1, Trp:1, Val:1 };
+  const esc = m => String(m).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function T(x,y,m,o={}){
+    return `<text x="${f(x)}" y="${f(y)}" font-size="${o.b||24}" text-anchor="${o.h||'middle'}" dominant-baseline="central" fill="${o.r||'#1f2937'}"${o.k?' font-weight="700"':''} font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">${esc(m)}</text>`;
+  }
+  /* ---- Amino asit kimyasal yapısı (ek bilgi) ---- */
+  const YAPI = {
+    Gly:['H'], Ala:['CH₃'], Val:[{t:'CH',r:'CH₃'},'CH₃'], Leu:['CH₂',{t:'CH',r:'CH₃'},'CH₃'], Ile:[{t:'CH',r:'CH₃'},'CH₂','CH₃'],
+    Met:['CH₂','CH₂','S','CH₃'], Phe:['CH₂',{halka:'benzen'}], Tyr:['CH₂',{halka:'benzen',alt:'OH'}], Trp:['CH₂',{halka:'indol'}],
+    Ser:['CH₂','OH'], Thr:[{t:'CH',r:'OH'},'CH₃'], Cys:['CH₂','SH'], Asn:['CH₂',{t:'C',r:'O',cift:true},'NH₂'],
+    Gln:['CH₂','CH₂',{t:'C',r:'O',cift:true},'NH₂'], Asp:['CH₂',{t:'C',r:'O',cift:true},'OH'], Glu:['CH₂','CH₂',{t:'C',r:'O',cift:true},'OH'],
+    Lys:['CH₂','CH₂','CH₂','CH₂','NH₂'], Arg:['CH₂','CH₂','CH₂','NH',{t:'C',r:'NH',cift:true},'NH₂'], His:['CH₂',{halka:'imidazol'}], Pro:'ozel'
+  };
+  function aaYapiSVG(k){
+    const X=150, Y=70, B=20; let s='', y=Y, alt=Y+15;
+    const yz=(x,yy,m,o={})=>T(x,yy,m,{b:o.b||B,k:1,r:o.r||'#1f2937',h:o.h});
+    const bag=(x1,y1,x2,y2)=>cizgi(x1,y1,x2,y2,'#333',2.5);
+    const ciftBag=(x1,y1,x2,y2)=>{ const dx=y2-y1, dy=x1-x2, L=Math.hypot(dx,dy)||1, ox=dx/L*3.5, oy=dy/L*3.5; return bag(x1+ox,y1+oy,x2+ox,y2+oy)+bag(x1-ox,y1-oy,x2-ox,y2-oy); };
+    const etiketNokta=(x,yy,m)=>`<circle cx="${f(x)}" cy="${f(yy)}" r="${m.length>1?17:12}" fill="#fff"/>`+yz(x,yy,m,{b:17,r:'#1c4fb8'});
+    const cokgen=(cx,cy,r,n,a0)=>{ const p=[]; for(let i=0;i<n;i++){ const a=a0+i*2*Math.PI/n; p.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); } return p; };
+    const icCizgi=(p,q,c)=>{ const m=0.2; const a=[lerp(p[0],c[0],m),lerp(p[1],c[1],m)], b=[lerp(q[0],c[0],m),lerp(q[1],c[1],m)]; const a2=[lerp(a[0],b[0],.15),lerp(a[1],b[1],.15)], b2=[lerp(a[0],b[0],.85),lerp(a[1],b[1],.85)]; return bag(a2[0],a2[1],b2[0],b2[1]); };
+    const poly=p=>`<polygon points="${p.map(q=>f(q[0])+','+f(q[1])).join(' ')}" fill="none" stroke="#333" stroke-width="2.5"/>`;
+    // omurga: H2N – C – COOH, üstte H
+    if(YAPI[k]==='ozel'){ // Prolin
+      const N=[78,Y], Ca=[150,Y], Cb=[168,Y+66], Cg=[114,Y+104], Cd=[58,Y+66];
+      s += poly([N,Ca,Cb,Cg,Cd]);
+      s += `<circle cx="${N[0]}" cy="${N[1]}" r="18" fill="#fff"/>`+yz(N[0]-4,N[1],'HN',{b:19});
+      s += bag(Ca[0],Ca[1]-14,Ca[0],Ca[1]-34)+yz(150,Y-46,'H');
+      s += bag(Ca[0]+2,Ca[1],205,Y)+yz(248,Y,'COOH');
+      s += yz(Cb[0]+34,Cb[1],'CH₂',{b:16})+yz(Cg[0],Cg[1]+20,'CH₂',{b:16})+yz(Cd[0]-30,Cd[1],'CH₂',{b:16});
+      s += `<circle cx="${Ca[0]}" cy="${Ca[1]}" r="12" fill="#fff"/>`+yz(Ca[0],Ca[1],'C');
+      alt = Cg[1]+40;
+    } else {
+      s += yz(55,Y,'H₂N')+bag(84,Y,134,Y)+yz(X,Y,'C')+bag(166,Y,206,Y)+yz(250,Y,'COOH')+bag(X,Y-14,X,Y-34)+yz(X,Y-46,'H');
+      s += `<rect x="${X-60}" y="${Y+22}" width="120" height="0" />`;
+      let onceki = Y+14;
+      YAPI[k].forEach(it=>{
+        if(typeof it==='string' || it.t){
+          y = y + 58;
+          const m = typeof it==='string'?it:it.t;
+          s += bag(X,onceki,X,y-14) + yz(X,y,m);
+          if(it.r){ s += (it.cift? ciftBag(X+22,y,X+58,y) : bag(X+24,y,X+58,y)) + yz(X+60,y,it.r,{h:'start'}); }
+          onceki = y+14;
+        } else if(it.halka){
+          const r=34, ust=y+50;
+          if(it.halka==='benzen'){
+            const c=[X,ust+r], p=cokgen(c[0],c[1],r,6,-Math.PI/2);
+            s += bag(X,onceki,X,ust) + poly(p) + icCizgi(p[0],p[1],c)+icCizgi(p[2],p[3],c)+icCizgi(p[4],p[5],c);
+            y = ust+2*r;
+            if(it.alt){ s += bag(X,y,X,y+26)+yz(X,y+40,it.alt); y+=40; }
+          } else if(it.halka==='imidazol'){
+            const rr=30, c=[X,ust+rr], p=cokgen(c[0],c[1],rr,5,-Math.PI/2);
+            s += bag(X,onceki,X,ust) + poly(p) + icCizgi(p[4],p[0],c) + icCizgi(p[1],p[2],c);
+            s += etiketNokta(p[1][0]+4,p[1][1],'N') + etiketNokta(p[3][0]-6,p[3][1],'NH');
+            y = ust+2*rr+10;
+          } else if(it.halka==='indol'){
+            const rr=30, c=[X,ust+rr], p=cokgen(c[0],c[1],rr,5,-Math.PI/2);
+            s += bag(X,onceki,X,ust) + poly(p) + icCizgi(p[0],p[1],c);
+            // kaynaşık benzen halkası: p[4]–p[3] kenarının dışında
+            const P=p[4], Q=p[3], M=[(P[0]+Q[0])/2,(P[1]+Q[1])/2], kenar=Math.hypot(P[0]-Q[0],P[1]-Q[1]);
+            let nx=M[0]-c[0], ny=M[1]-c[1]; const L=Math.hypot(nx,ny); nx/=L; ny/=L;
+            const hc=[M[0]+nx*kenar*Math.sqrt(3)/2, M[1]+ny*kenar*Math.sqrt(3)/2];
+            const a0=Math.atan2(P[1]-hc[1],P[0]-hc[0]), a1=Math.atan2(Q[1]-hc[1],Q[0]-hc[0]);
+            let yon = ((a1-a0+3*Math.PI)%(2*Math.PI))-Math.PI > 0 ? 1 : -1;
+            const h=[]; for(let i=0;i<6;i++){ const a=a0+yon*i*Math.PI/3; h.push([hc[0]+kenar*Math.cos(a), hc[1]+kenar*Math.sin(a)]); }
+            s += poly(h) + icCizgi(h[0],h[1],hc) + icCizgi(h[2],h[3],hc) + icCizgi(h[4],h[5],hc);
+            s += etiketNokta(p[2][0]+6,p[2][1]+4,'NH');
+            y = Math.max(ust+2*rr, h.reduce((m,q)=>Math.max(m,q[1]),0))+12;
+          }
+          onceki = y;
+        }
+      });
+      alt = y+30;
+      s += `<rect x="${X-70}" y="${Y+26}" width="140" height="${f(alt-Y-30)}" rx="14" fill="none" stroke="#f0a500" stroke-width="2" stroke-dasharray="6 5"/>`;
+      s += T(X+108, Y+44, 'R grubu', {b:15,r:'#b07400',k:1});
+    }
+    const yuk = Math.max(alt+10, 170);
+    return `<svg viewBox="0 0 320 ${f(yuk)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  }
+
+  const liste = document.getElementById('aa-liste'), panel = document.getElementById('aa-panel');
+  const sirali = Object.keys(AA).sort((a, b) => AA[a].ad.localeCompare(AA[b].ad, 'tr'));
+  let secili = null;
+  function goster(k) {
+    secili = k;
+    panel.innerHTML = `<h4>${AA[k].ad}${ESANSIYEL[k] ? ' <span style="color:#C98A00;font-size:16px"><span style="font-size:22px">★</span> esansiyel</span>' : ''}</h4>` + aaYapiSVG(k) +
+      `<p>R grubu: kesikli kutunun içi.</p>`;
+    liste.querySelectorAll('.aa-btn').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  }
+  sirali.forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'aa-btn' + (ESANSIYEL[k] ? ' esans' : ''); b.dataset.k = k;
+    b.innerHTML = AA[k].ad + (ESANSIYEL[k] ? '<span class="es">★</span>' : '');
+    b.addEventListener('click', () => goster(k));
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') goster(k); });
+    liste.appendChild(b);
+  });
+  goster('Gly');
+  window.aminoAsitleriAc = function () {
+    adimaGit('protein');
+    document.querySelector('#amino-asitler details').open = true;
+    setTimeout(() => document.getElementById('amino-asitler').scrollIntoView({ behavior: 'smooth', block: 'start' }), 450);
+  };
+})();
+// Kontrol için: #bolum=lipit&konu=fosfolipit&dugme=0
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), k = h.match(/konu=(\w+)/), d = h.match(/dugme=([\d,]+)/);
+  if (h === '#amino-asitler') aminoAsitleriAc();
+  if (b) { if (k && ADIM_KONU[b[1]]) ADIM_KONU[b[1]].aktif = k[1]; adimaGit(b[1]); }
+  if (b && d) d[1].split(',').forEach(function (n) { var bt = document.querySelectorAll('#kon-' + b[1] + ' button')[+n]; if (bt) bt.click(); });
+  var ileri = h.match(/ileri=([\d.]+)/), A = b && ADIM_KONU[b[1]];
+  if (ileri && A) for (var i = 0; i < +ileri[1] * 20; i++) KONU[A.aktif].ciz(0.05);
+  var ay = h.match(/ayirac=([\w-]+),(\d),(\d),([\d.]+)/);
+  if (ay) AYR[ay[1]](+ay[2], +ay[3], +ay[4]);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>

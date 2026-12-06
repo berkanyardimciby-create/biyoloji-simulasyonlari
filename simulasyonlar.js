@@ -13,6 +13,7 @@
 
 const SIMULASYONLAR = [
   // ---- Hazır ----
+  { id: "organik-bilesikler", baslik: "Organik Bileşikler", aciklama: "Karbohidratlar, lipitler, proteinler, enzimler, hormonlar, nükleik asitler ve vitaminler: yapı birimleri, görevleri ve ayıraçları.", sinif: 9, tema: "yasam", tur: "Model", durum: "yayinda" },
   { id: "inorganik-bilesikler", baslik: "İnorganik Bileşikler", aciklama: "Su ve mineraller: suyun polar yapısı, adezyon, kohezyon, yüzey gerilimi, çözücülük, ısı kapasitesi ve minerallerin görevleri.", sinif: 9, tema: "yasam", tur: "Model", durum: "yayinda" },
   { id: "protein-sentezi", baslik: "Protein Sentezi", aciklama: "Amino asit sırası DNA'da nasıl saklanır, nasıl okunur? Transkripsiyon, genetik kod ve translasyonu kesintisiz izle.", sinif: 12, tema: "gen", tur: "Süreç", durum: "yayinda" },
   { id: "fotosentez", baslik: "Fotosentez", aciklama: "Bitkiden kloroplasta yakınlaş; ışık tepkimelerini, Calvin döngüsünü ve sınırlayıcı etkenleri (ışık, CO₂, sıcaklık) keşfet.", sinif: 10, tema: "enerji", tur: "Deney", durum: "yayinda" },
@@ -36,7 +37,6 @@ const SIMULASYONLAR = [
   { id: "ureme-cesitleri", baslik: "Canlılarda Üreme Çeşitleri", aciklama: "Eşeyli ve eşeysiz üremeyi örneklerle karşılaştır.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
 
   // ---- Planlanan ----
-  { id: "organik-bilesikler", baslik: "Organik Bileşikler", aciklama: "Karbonhidratlar, yağlar, proteinler, enzimler, hormonlar, nükleik asitler ve ATP: yapı birimleri ve görevleri.", sinif: 9, tema: "yasam", tur: "Model", durum: "planlanan" },
   { id: "nukleik-asitlerin-kesfi", baslik: "Nükleik Asitlerin Keşfi", aciklama: "Miescher'den Watson–Crick'e: DNA'nın kalıtım maddesi olduğu hangi deneylerle anlaşıldı?", sinif: 12, tema: "gen", tur: "Klasik deney", durum: "planlanan" },
   { id: "enzim-aktivitesi", baslik: "Enzim Aktivitesi", aciklama: "Sıcaklık, pH ve substrat derişiminin tepkime hızına etkisi.", sinif: 9, tema: "yasam", tur: "Deney", durum: "planlanan" },
   { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "planlanan" },

@@ -251,6 +251,9 @@ legend{font-weight:800;padding:0 .3rem}
 .rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
 .ust-bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
 .giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 16px}
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b,.onbilgi a{color:var(--s12-yazi)}
+.onbilgi a{font-weight:700}
 .adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
 .adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px}
 .adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
@@ -318,6 +321,11 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
   <h1>Protein Sentezi</h1>
   <p class="giris">Proteinler amino asitlerin belirli bir sırayla dizilmesiyle oluşur. Bu sıra DNA'da nasıl saklanır, nasıl okunur? mRNA'nın yazılmasını, genetik şifrenin okunmasını ve ribozomda proteinin kurulmasını izle; sonunda santral dogmayla tüm yolculuğu özetle.</p>
 </header>
+
+<div class="onbilgi" aria-label="Ön bilgi">
+  <span>📘 <b>Ön bilgi (9. sınıf):</b> <a href="../organik-bilesikler/">Organik Bileşikler</a> (amino asitler, peptit bağı, nükleotit, DNA ve RNA)</span>
+  <span>🔬 <b>Bakınız:</b> <a href="../organik-bilesikler/#amino-asitler">20 amino asidin yapısı</a> (Organik Bileşikler)</span>
+</div>
 
 <nav class="adimlar" aria-label="Bölümler">
   <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
@@ -2275,7 +2283,7 @@ function ipucuGoster(k,x,y){
   if(!k || !(AA[k]||k==='DUR')) return;
   if(ipucuAa!==k){
     if(k==='DUR') ipucu.innerHTML=`<div class="bas"><span class="kisa">DUR</span><span class="tam">Durdurma kodonu</span></div><div class="kodonlar">UAA · UAG · UGA</div><div>Amino asit şifrelemez; protein sentezi sona erer. tRNA'da karşılığı yoktur (s. 37).</div>`;
-    else ipucu.innerHTML=`<div class="bas"><span class="kisa" style="background:${AA[k].renk};border-radius:10px;padding:0 .35rem">${k}</span><span class="tam">${AA[k].ad}</span></div><div class="kodonlar">Kodonlar: ${aaKodonlari(k).join(' · ')}</div>${aaYapiSVG(k)}<div style="font-size:.75rem;color:var(--soluk)">Kimyasal yapı <span class="ek">ek bilgi</span> · kesikli kutu: amino asidi farklı kılan R grubu</div>`;
+    else ipucu.innerHTML=`<div class="bas"><span class="kisa" style="background:${AA[k].renk};border-radius:10px;padding:0 .35rem">${k}</span><span class="tam">${AA[k].ad}</span></div><div class="kodonlar">Kodonlar: ${aaKodonlari(k).join(' · ')}</div>${aaYapiSVG(k)}<div style="font-size:.75rem;color:var(--soluk)">Kimyasal yapı <span class="ek">ek bilgi</span> · kesikli kutu: amino asidi farklı kılan R grubu<br>20 amino asidin hepsi: 9. sınıf Organik Bileşikler (yukarıdaki Bakınız)</div>`;
     ipucuAa=k;
   }
   ipucu.style.display='block';
