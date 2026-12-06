@@ -55,4 +55,14 @@
   } else {
     barEkle();
   }
+
+  // Ziyaret sayacı (GoatCounter): çerez ve kişisel veri yok; sitede görünmez.
+  // Betik depoda (ortak/goatcounter.js), internetten çekilmez. Panel: https://berkanyardimci.goatcounter.com
+  if (!document.querySelector("script[data-goatcounter]")) {
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = new URL("goatcounter.js", script ? script.src : location.href).href;
+    gc.setAttribute("data-goatcounter", "https://berkanyardimci.goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
 })();
