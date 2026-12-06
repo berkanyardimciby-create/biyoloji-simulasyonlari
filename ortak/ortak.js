@@ -56,6 +56,14 @@
     barEkle();
   }
 
+  // Sekme simgesi (Anadolu parsı): sayfa kendi simgesini tanımlamadıysa ekle
+  if (!document.querySelector('link[rel~="icon"]')) {
+    var ik = document.createElement("link");
+    ik.rel = "icon"; ik.type = "image/png";
+    ik.href = new URL("favicon.png", script ? script.src : location.href).href;
+    document.head.appendChild(ik);
+  }
+
   // Ziyaret sayacı (GoatCounter): çerez ve kişisel veri yok; sitede görünmez.
   // Betik depoda (ortak/goatcounter.js), internetten çekilmez. Panel: https://berkanyardimci.goatcounter.com
   if (!document.querySelector("script[data-goatcounter]")) {

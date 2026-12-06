@@ -63,5 +63,6 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | dosya | kaynak | lisans |
 |---|---|---|
 | `LICENSE` | Creative Commons resmî metni: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt | CC BY-NC-SA 4.0 |
+| `ortak/favicon.png`, `ortak/apple-touch-icon.png` | `ortak/anadolu-parsi.webp`'den (Gemini görseli, ana sayfa bölümüne bakın) yüz kırpıldı; 64 px yuvarlak sekme simgesi ve 180 px telefon ana ekran simgesi (2026-12-07) | Yapay zekâ görseli (ana sayfadaki pars ile aynı) |
 | `ortak/goatcounter.js` | GoatCounter sayaç betiği, https://gc.zgo.at/count.js (2026-12-07 indirildi, değiştirilmedi). Ziyaret sayacı için; çerez ve kişisel veri kullanmaz. Okul ağında engellenmesin diye depoda tutuluyor. Panel: https://berkanyardimci.goatcounter.com | ISC |
 | `ortak/okul-logo.jpg` | Mezitli 100. Yıl Anadolu Lisesi'nin kendi logosu; öğretmenin arşivinden (`04 PROJELER/MERSİN KALELERİ HAZIRLIK DOSYASI/logolar/okul.jpg`). Tüm simülasyonların üst barında gösterilir (2026-12-02) | Okula aittir; depo lisansının (CC BY-NC-SA) kapsamında değildir |
