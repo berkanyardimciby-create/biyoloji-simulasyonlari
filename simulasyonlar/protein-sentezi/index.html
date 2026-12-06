@@ -19,7 +19,7 @@ html,body{margin:0;background:var(--zemin);color:var(--yazi);
   font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-#uygulama{display:grid;grid-template-rows:auto auto 1fr auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);min-height:560px;
+#uygulama{display:grid;grid-template-rows:auto auto 1fr auto;grid-template-columns:minmax(0,1fr);height:calc(100vh - 64px);height:calc(100dvh - 64px);min-height:560px;
   border:1px solid var(--cizgi);border-radius:16px;overflow:hidden;background:var(--zemin)}
 
 /* ---- üst ---- */
@@ -69,7 +69,14 @@ main{display:grid;grid-template-columns:1fr clamp(300px,25vw,480px);min-height:0
 .zincir-cip .d{font-weight:800;font-size:1.05rem;letter-spacing:1px;font-family:Consolas,"Courier New",monospace;white-space:nowrap}
 #degisim .ok{align-self:center;line-height:1}
 #degisim .ok.asagi{flex-basis:100%;text-align:center}
-.ok{font-size:1.2rem;color:var(--soluk)}
+/* 4 dizi sığmayınca zikzak: DNA → mRNA, mRNA ↓ tRNA (kodon–antikodon alt alta), tRNA ← amino asit tarafına */
+#degisim.yilan{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;justify-items:center;gap:.35rem .5rem}
+#degisim.yilan>:nth-child(1){grid-area:1/1} #degisim.yilan>:nth-child(2){grid-area:1/2} #degisim.yilan>:nth-child(3){grid-area:1/3}
+#degisim.yilan>:nth-child(4){grid-area:2/3} #degisim.yilan>:nth-child(5){grid-area:3/3}
+#degisim.yilan>:nth-child(6){grid-area:3/2;transform:scaleX(-1)} #degisim.yilan>:nth-child(7){grid-area:3/1}
+/* paneldeki oklar yazı karakteri değil çizim: uçları belirgin olsun (metin ekran okuyucu için kalır) */
+.ok{font-size:0;color:transparent;display:inline-block;width:34px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M2 11H22' stroke='%23495057' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M19 3L32 11L19 19Z' fill='%23495057'/%3E%3C/svg%3E") no-repeat center/contain}
+#degisim .ok.asagi{height:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 30'%3E%3Cpath d='M11 2V18' stroke='%23495057' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M3 15L11 28L19 15Z' fill='%23495057'/%3E%3C/svg%3E")}
 .b{display:inline-block;min-width:1.25em;text-align:center;border-radius:5px;color:#fff;margin:0 1px;font-family:Consolas,"Courier New",monospace;font-weight:800;padding:0 .1em}
 .bA{background:var(--A)}.bT{background:var(--T)}.bG{background:var(--G);color:#1b1b1b}.bC{background:var(--C)}.bU{background:var(--U)}.bX{background:#adb5bd}
 .aa-cip{font-family:"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;display:inline-block;border-radius:999px;padding:.05rem .55rem;font-weight:800;border:2px solid rgba(0,0,0,.2);cursor:help}
@@ -82,7 +89,7 @@ main{display:grid;grid-template-columns:1fr clamp(300px,25vw,480px);min-height:0
 .gizli-aciklama{color:var(--soluk);font-style:italic}
 
 /* ---- alt kontrol ---- */
-#alt{display:flex;align-items:center;gap:.5rem;padding:.45rem .7rem;background:#fff;border-top:1px solid var(--cizgi)}
+#alt{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;padding:.45rem .7rem;background:#fff;border-top:1px solid var(--cizgi)}
 .kbtn{min-height:3.1rem;min-width:3.4rem;padding:.2rem .8rem;border-radius:14px;border:2px solid var(--cizgi);background:#f4f6fb;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:.35rem;justify-content:center}
 .kbtn:hover{background:#FDE8F0}
 .kbtn:disabled{opacity:.4;cursor:default}
@@ -91,12 +98,18 @@ main{display:grid;grid-template-columns:1fr clamp(300px,25vw,480px);min-height:0
 .hiz{display:flex;border:2px solid var(--cizgi);border-radius:14px;overflow:hidden}
 .hiz button{border:0;background:#f4f6fb;padding:.2rem .7rem;min-height:2.9rem;font-weight:700}
 .hiz button.secili{background:var(--ana-koyu);color:#fff}
-#adim-noktalar{flex:1;display:flex;align-items:center;gap:.25rem;min-width:0;overflow-x:auto;padding:.2rem}
+#adim-noktalar{flex:1 1 8rem;display:flex;align-items:center;gap:.25rem;min-width:0;overflow-x:auto;padding:.2rem}
 #adim-noktalar button{flex:1 1 0;min-width:.9rem;max-width:3.4rem;height:1.6rem;border-radius:8px;border:2px solid var(--cizgi);background:#eef1f7;padding:0}
 #adim-noktalar button.gecti{background:#EDB3CC;border-color:#EDB3CC}
 #adim-noktalar button.simdi{background:var(--ana);border-color:var(--ana-koyu)}
 #adim-noktalar button.soru::after{content:"?";font-size:.75rem;font-weight:800;color:#a35d00}
 #adim-yazi{font-weight:700;white-space:nowrap;color:var(--soluk)}
+/* kesintisiz akış: Geri/İleri yalnız "Adım adım" açıkken */
+#uygulama:not(.adimadim) #btn-geri, #uygulama:not(.adimadim) #btn-ileri{display:none}
+#uygulama.adimadim #btn-adimadim{background:var(--ana);color:#fff;border-color:var(--ana)}
+#btn-sonraki[hidden]{display:none}
+#btn-sonraki{animation:nabizBtn 1.4s infinite}
+@keyframes nabizBtn{0%,100%{box-shadow:0 0 0 0 rgba(176,48,106,.5)}50%{box-shadow:0 0 0 8px rgba(176,48,106,0)}}
 
 /* ---- pencereler ---- */
 .ortu{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
@@ -256,6 +269,26 @@ legend{font-weight:800;padding:0 .3rem}
 .secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
 .secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
 .secenek:disabled{cursor:default}
+.alis{border:2px solid var(--cizgi);border-radius:16px;padding:14px 16px;margin:18px 0;background:#fff}
+.alis h3{margin:0 0 4px;font-size:18px;color:var(--s12-yazi)}
+.alis .ince{margin:0 0 10px}
+.alis-izgara{display:grid;grid-template-columns:max-content max-content;justify-content:start;gap:8px 12px;align-items:center;overflow-x:auto;padding:4px 2px 8px}
+.alis-ad{font-weight:700;font-size:15px;white-space:nowrap}
+.alis-ad small{display:block;font-weight:500;color:var(--metin-3);font-size:12px}
+.alis-satir{display:flex;gap:14px}
+.alis-kodon{display:flex;gap:3px}
+.akutu{width:44px;height:48px;border-radius:9px;border:2px dashed #b9c3d6;background:#f7f9fd;font:800 22px Consolas,"Courier New",monospace;color:#fff;padding:0;cursor:pointer}
+.akutu.dolu{border-style:solid;border-color:rgba(0,0,0,.18)}
+.akutu.verili{cursor:default;border-style:solid;border-color:rgba(0,0,0,.18)}
+.akutu.secili{outline:4px solid var(--s12);outline-offset:2px}
+.akutu.dogru{box-shadow:0 0 0 4px #2E7D3A}
+.akutu.yanlis{box-shadow:0 0 0 4px #C0392B}
+.alis-palet{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.alis-palet .baz{width:56px;height:52px;border-radius:12px;border:2px solid rgba(0,0,0,.2);color:#fff;font:800 24px Consolas,"Courier New",monospace;cursor:pointer}
+.alis-palet .ara{width:10px}
+.alis-dugmeler{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.alis-geri{margin-top:10px}
+.dizi-yazi{font-family:Consolas,"Courier New",monospace;font-weight:700;letter-spacing:1px;word-spacing:4px}
 .geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
 .geri.iyi{background:#E6F4E6;color:#1B5326}
 .geri.kotu{background:#FBE9E7;color:#7A1F14}
@@ -283,19 +316,18 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 <header class="ust-bas">
   <span class="rozet">12. sınıf · Genden proteine</span>
   <h1>Protein Sentezi</h1>
-  <p class="giris">DNA'daki bilgi nasıl proteine dönüşür? DNA'nın yapısından ve eşlenmesinden başla; mRNA'nın yazılmasını, genetik şifrenin okunmasını ve ribozomda proteinin kurulmasını adım adım izle. Sonunda gende tek bir nükleotidi değiştirip mutasyonun proteine etkisini gör.</p>
+  <p class="giris">Proteinler amino asitlerin belirli bir sırayla dizilmesiyle oluşur. Bu sıra DNA'da nasıl saklanır, nasıl okunur? mRNA'nın yazılmasını, genetik şifrenin okunmasını ve ribozomda proteinin kurulmasını izle; sonunda santral dogmayla tüm yolculuğu özetle.</p>
 </header>
 
 <nav class="adimlar" aria-label="Bölümler">
   <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
-  <button data-adim="dna"><span class="no">2</span>DNA'nın yapısı</button>
-  <button data-adim="eslenme"><span class="no">3</span>DNA'nın eşlenmesi</button>
-  <button data-adim="transkripsiyon"><span class="no">4</span>Transkripsiyon</button>
-  <button data-adim="kod"><span class="no">5</span>Genetik kod</button>
-  <button data-adim="translasyon"><span class="no">6</span>Translasyon ve protein</button>
-  <button data-adim="mutasyon"><span class="no">7</span>Mutasyon</button>
-  <button data-adim="sonuc"><span class="no">8</span>Sonuç</button>
-  <button data-adim="test"><span class="no">9</span>Kontrol testi</button>
+  <button data-adim="amino"><span class="no">2</span>Amino asitler ve protein</button>
+  <button data-adim="transkripsiyon"><span class="no">3</span>Transkripsiyon (yazılım)</button>
+  <button data-adim="kod"><span class="no">4</span>Genetik kod</button>
+  <button data-adim="translasyon"><span class="no">5</span>Translasyon (okuma)</button>
+  <button data-adim="dogma"><span class="no">6</span>Santral dogma</button>
+  <button data-adim="sonuc"><span class="no">7</span>Sonuç</button>
+  <button data-adim="test"><span class="no">8</span>Kontrol testi</button>
 </nav>
 
 <!-- ============ 1. TAHMİN ============ -->
@@ -306,7 +338,7 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
     <div id="tahminler"></div>
     <div class="dsatir">
       <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
-      <button class="btn btn-ikincil" data-git="dna">Tahminsiz devam et</button>
+      <button class="btn btn-ikincil" data-git="amino">Tahminsiz devam et</button>
     </div>
   </div>
 </section>
@@ -318,10 +350,6 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
   <header id="ust">
     <div id="dizi-bilgi" title="Seçili dizi"></div>
     <button class="ust-btn" id="btn-dizi">🧾 Dizi Seç</button>
-    <div class="mod-sec" role="group" aria-label="Mod">
-      <button id="mod-ogretmen" class="secili" title="Animasyon durmadan akar">▶ Sadece izle</button>
-      <button id="mod-soru" title="Animasyon bazı adımlarda durup soru sorar">❓ Sorularla ilerle</button>
-    </div>
     <button class="ust-btn" id="btn-sozluk">📖 Sözlük</button>
     <button class="ust-btn" id="btn-tam" title="Tam ekran">⛶</button>
   </header>
@@ -339,7 +367,7 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
     </aside>
   </main>
   <footer id="alt">
-    <button class="kbtn" id="btn-basa" title="Başa dön (Home)">⏮ Başa dön</button>
+    <button class="kbtn" id="btn-basa" title="Baştan izle (Home)">↺ Baştan</button>
     <button class="kbtn" id="btn-geri" title="Bir adım geri (←)">◀ Geri</button>
     <button class="kbtn oynat" id="btn-oynat" title="Oynat / Duraklat (Boşluk)">▶ Oynat</button>
     <button class="kbtn" id="btn-ileri" title="Bir adım ileri (→)">İleri ▶</button>
@@ -348,6 +376,8 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
     </div>
     <div id="adim-noktalar"></div>
     <div id="adim-yazi"></div>
+    <button class="kbtn" id="btn-adimadim" title="Geri / İleri düğmelerini göster (öğretmen için)">Adım adım</button>
+    <button class="kbtn oynat" id="btn-sonraki" hidden>Sonraki adım →</button>
   </footer>
 </div>
   <div class="sim-alt">
@@ -366,25 +396,24 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
     <div class="dogma">DNA <span style="font-weight:600">—(transkripsiyon)→</span> mRNA <span style="font-weight:600">—(translasyon)→</span> Protein</div>
     <div class="tablo-kap">
       <table class="dozet">
-        <thead><tr><th></th><th>Eşlenme (replikasyon)</th><th>Transkripsiyon (yazılma)</th><th>Translasyon (okunma)</th></tr></thead>
+        <thead><tr><th></th><th>Transkripsiyon (yazılım)</th><th>Translasyon (okuma)</th></tr></thead>
         <tbody>
-          <tr><th>Nerede? (ökaryot)</th><td>Çekirdekte</td><td>Çekirdekte</td><td>Sitoplazmada, ribozomda</td></tr>
-          <tr><th>Kalıp</th><td>DNA'nın iki zinciri de</td><td>DNA'nın kalıp zinciri (gen bölgesi)</td><td>mRNA (kodonlar)</td></tr>
-          <tr><th>Görevliler</th><td>Helikaz, DNA polimeraz, DNA ligaz</td><td>RNA polimeraz</td><td>Ribozom (rRNA), tRNA; amino asitlerin aktifleşmesi için enzim + ATP</td></tr>
-          <tr><th>Eşleşme</th><td>A–T, G–C</td><td>DNA'daki A karşısına U, T karşısına A, G–C</td><td>Kodon–antikodon: A–U, G–C</td></tr>
-          <tr><th>Ürün</th><td>İki DNA; her birinde bir eski, bir yeni zincir (yarı korunumlu)</td><td>mRNA</td><td>Polipeptit (protein)</td></tr>
+          <tr><th>Nerede? (ökaryot)</th><td>Çekirdekte</td><td>Sitoplazmada, ribozomda</td></tr>
+          <tr><th>Kalıp</th><td>DNA'nın kalıp zinciri (gen bölgesi)</td><td>mRNA (kodonlar)</td></tr>
+          <tr><th>Görevliler</th><td>RNA polimeraz</td><td>Ribozom (rRNA), tRNA; amino asitlerin aktifleşmesi için enzim + ATP</td></tr>
+          <tr><th>Eşleşme</th><td>DNA'daki A karşısına U, T karşısına A, G–C</td><td>Kodon–antikodon: A–U, G–C</td></tr>
+          <tr><th>Ürün</th><td>mRNA</td><td>Polipeptit (protein)</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3 style="margin-top:16px">Özetle</h3>
     <ul>
-      <li>DNA'nın iki zinciri bazlar arasındaki zayıf hidrojen bağlarıyla bir arada durur: <b>A–T arasında iki, G–C arasında üç</b> bağ.</li>
+      <li>Proteinin çeşidini amino asitlerin <b>sayısı, çeşidi ve dizilişi</b> belirler. Bu sıra <b>DNA'daki genlerde</b> şifrelidir.</li>
       <li>Genetik şifre <b>üçlüdür</b>: 4³ = 64 kodon; 61'i amino asit şifreler, 3'ü (UAA, UAG, UGA) <b>durdurma kodonudur</b>. <b>AUG</b> başlatma kodonudur ve metiyonini şifreler.</li>
       <li>Bir amino asidi birden çok kodon şifreleyebilir. Durdurma kodonlarının tRNA'da karşılığı yoktur; ribozoma durdurma kodonu gelince sentez biter.</li>
       <li>Ribozomda amino asitler arasında <b>peptit bağı</b> kurulur; n amino asitlik bir zincirde n−1 peptit bağı vardır.</li>
-      <li><b>Mutasyon</b>, kalıtım materyalinin değişimidir. Tek nükleotit değişimi etkisiz kalabilir, tek bir amino asidi değiştirebilir ya da proteini erken bitirebilir. Bir ya da iki nükleotit eklenir veya çıkarsa okuma kayar ve sonraki amino asitlerin hepsi değişebilir.</li>
-      <li>Eşey (üreme) hücrelerindeki mutasyonlar yeni nesillere aktarılabilir.</li>
+      <li><b>Santral dogma:</b> genetik bilgi DNA → mRNA → protein yönünde aktarılır. DNA, amino asitlerle doğrudan temas etmez.</li>
     </ul>
     <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
   </div>
@@ -396,6 +425,7 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
     <h2>Kontrol testi</h2>
     <div id="test"></div>
     <p class="puan" id="test-puan"></p>
+    <div id="dizi-alistirma"></div>
   </div>
 </section>
 
@@ -455,14 +485,13 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
    Animasyon motoruna yalnız sahneKur / adimaGit / D / GRUPLAR üzerinden dokunur.
    ===================================================================== */
 const SIM_GIRIS = {
-  dna:{b:'DNA\'nın yapısı', y:'Nükleotidin yapısından çift zincire: bazlar nasıl eşleşir, aralarında kaç hidrojen bağı kurulur? ▶ Oynat ile izle ya da İleri ile adım adım ilerle.'},
-  eslenme:{b:'DNA\'nın eşlenmesi', y:'Helikaz zincirleri açar, DNA polimeraz yeni zinciri kurar, ligaz parçaları birleştirir. İkinci sekmede Meselson–Stahl deneyiyle yarı korunumlu eşlenmenin kanıtını gör.'},
-  transkripsiyon:{b:'Transkripsiyon (yazılma)', y:'RNA polimeraz gen bölgesini açar ve kalıp zincire göre mRNA yazar. Üstteki “Dizi Seç” ile başka bir DNA dizisi deneyebilirsin.'},
+  amino:{b:'Amino asitler ve protein', y:'Proteinler amino asitlerden oluşur; sırayı değiştirirsen protein değişir. Peki bu sıra nerede yazılı? Animasyon kendiliğinden başlar; ⏸ ile durdurabilirsin.'},
+  transkripsiyon:{b:'Transkripsiyon (yazılım)', y:'RNA polimeraz gen bölgesini açar ve kalıp zincire göre mRNA yazar; mRNA çekirdekten çıkar. Üstteki “Dizi Seç” ile başka bir DNA dizisi deneyebilirsin.'},
   kod:{b:'Genetik kod', y:'mRNA üçerli kodonlara ayrılır; her kodonun hangi amino asidi şifrelediğini kodon tablosunda bul.'},
-  translasyon:{b:'Translasyon ve protein', y:'Ribozom mRNA\'yı okur, tRNA\'lar amino asit getirir, peptit bağları kurulur. İkinci sekmede oluşan proteini, polizomu ve santral dogmayı gör.'},
-  mutasyon:{b:'Mutasyon', y:'Mutasyonun ne olduğunu ve nasıl oluştuğunu izle. “Nükleotit Değişimi” sekmesinde kalıp DNA\'da bir bazı değiştir, ekle ya da sil; proteine etkisini gör.'}
+  translasyon:{b:'Translasyon (okuma)', y:'Ribozom mRNA\'yı okur, tRNA\'lar amino asit getirir, peptit bağları kurulur. Sonunda polizomu gör.'},
+  dogma:{b:'Santral dogma', y:'Genetik bilgi DNA\'dan mRNA\'ya, mRNA\'dan proteine aktarılır. Önce genel şemayı, sonra seçili genin üçlü üçlü yolculuğunu gör.'}
 };
-const BOLUM_SIRA = ['tahmin','dna','eslenme','transkripsiyon','kod','translasyon','mutasyon','sonuc','test'];
+const BOLUM_SIRA = ['tahmin','amino','transkripsiyon','kod','translasyon','dogma','sonuc','test'];
 let BOLUM = 'tahmin';
 
 function bolumAc(ad, kaydirma){
@@ -472,9 +501,10 @@ function bolumAc(ad, kaydirma){
   document.querySelectorAll('.bolum').forEach(s=>s.classList.toggle('on', simde ? s.id==='b-sim' : s.id==='b-'+ad));
   if(simde){
     document.getElementById('sim-giris').innerHTML = '<b>'+SIM_GIRIS[ad].b+'</b><span class="ince">'+SIM_GIRIS[ad].y+'</span>';
-    document.getElementById('sim-ileri').textContent = ad==='mutasyon' ? 'Sonuca geç →' : 'Sonraki adım →';
+    document.getElementById('sim-ileri').textContent = ad==='dogma' ? 'Sonuca geç →' : 'Sonraki adım →';
     if(!kaydirma){
-      if(sahneGrubu(D.sahne)===ad) adimaGit(D.adim,0); else sahneKur(GRUPLAR[ad][0]);
+      sahneKur(GRUPLAR[ad][0]);
+      if(!ADIMLAR[0].etkilesimli){ D.oynuyor=true; D.tekAdim=false; butonlar(); }  // kesintisiz akış
     }
   } else if(typeof D!=='undefined'){ D.oynuyor=false; butonlar(); }
   if(ad==='sonuc') sonucYaz();
@@ -490,10 +520,10 @@ document.getElementById('sim-ileri').onclick=()=>bolumAc(BOLUM_SIRA[BOLUM_SIRA.i
 
 /* ---------- 1. Tahmin ---------- */
 const TAHMIN = [
-  { s:'DNA eşlendikten sonra oluşan iki DNA molekülünün zincirleri nasıldır?',
-    c:['Biri tamamen eski, diğeri tamamen yeni zincirlerden oluşur','Her birinde bir eski, bir yeni zincir bulunur','Her zincirde eski ve yeni parçalar karışık bulunur','İki DNA\'nın zincirleri de tamamen yenidir'], d:1,
-    a:'Eşlenmede her eski zincir kalıp olur ve karşısına yeni zincir kurulur. Bu yüzden her yeni DNA bir eski, bir yeni zincir taşır: yarı korunumlu eşlenme. Meselson ve Stahl bunu ağır azotlu (¹⁵N) DNA ile göstermiştir.',
-    git:'eslenme' },
+  { s:'İki proteinde aynı amino asitler aynı sayıda bulunuyor ama sıraları farklı. Bu iki protein için ne söylenebilir?',
+    c:['Aynı proteindir, çünkü amino asitleri aynıdır','Farklı proteinlerdir, çünkü amino asitlerin sırası da proteini belirler','Hiçbiri işlev göremez','Sıra yalnızca proteinin rengini değiştirir'], d:1,
+    a:'Proteinin çeşidini amino asitlerin sayısı, çeşidi ve dizilişi belirler. Aynı amino asitler farklı sırayla dizilirse farklı bir protein oluşur. Bu sıra DNA\'daki genlerde şifrelidir.',
+    git:'amino' },
   { s:'Protein sentezi hücrenin neresinde gerçekleşir?',
     c:['Çekirdekte, doğrudan DNA üzerinde','Sitoplazmada, ribozomda','Mitokondride','Hücre zarında'], d:1,
     a:'DNA çekirdekten çıkmaz. Çekirdekte DNA\'nın kalıp zincirine göre mRNA yazılır (transkripsiyon); mRNA sitoplazmaya geçer ve ribozomda okunarak protein yapılır (translasyon).',
@@ -502,10 +532,14 @@ const TAHMIN = [
     c:['1','2','3','4'], d:2,
     a:'Dört çeşit nükleotit var. Tekli şifre 4, ikili şifre 4² = 16 amino asidi karşılayabilir; bu, 20 amino asit için yetmez. Üçlü şifre 4³ = 64 kodon verir: 61\'i amino asit şifreler, 3\'ü durdurma kodonudur.',
     git:'kod' },
-  { s:'Bir gende tek bir nükleotit değişirse proteine ne olur?',
-    c:['Protein her zaman tamamen bozulur','Protein hiçbir zaman etkilenmez','Değişim etkisiz kalabilir, tek bir amino asit değişebilir ya da protein erken bitebilir','Protein iki kat uzar'], d:2,
-    a:'Bir amino asidi birden çok kodon şifreleyebildiği için değişim etkisiz kalabilir. Kodon başka bir amino asidin kodonuna dönüşürse tek amino asit değişir; durdurma kodonuna dönüşürse protein erken biter. “Nükleotit Değişimi” sekmesinde hazır örneklerle dene.',
-    git:'mutasyon' }
+  { s:'DNA\'daki bilgi proteine hangi sırayla aktarılır?',
+    c:['DNA → Protein → mRNA','DNA → mRNA → Protein','mRNA → DNA → Protein','Protein → mRNA → DNA'], d:1,
+    a:'Önce çekirdekte DNA\'nın kalıp zincirine göre mRNA yazılır (transkripsiyon); sonra mRNA ribozomda okunarak protein yapılır (translasyon). DNA amino asitlerle doğrudan temas etmez. Bu aktarıma santral dogma denir.',
+    git:'dogma' },
+  { s:'Bir genin kalıp DNA zinciri: <span class="dizi-yazi">TAC AGA GAT AAT TGT</span><br>Bu kalıba göre yazılan mRNA\'nın kodonları hangisidir?', kod:true,
+    c:['ATG TCT CTA TTA ACA','UAC AGA GAU AAU UGU','AUG UCU CUA UUA ACA','UGU UAA UAG AGA CAU'], d:2,
+    a:'Kalıp zincirdeki A karşısına U, T karşısına A, G karşısına C, C karşısına G gelir: TAC → AUG, AGA → UCU, GAT → CUA, AAT → UUA, TGT → ACA. RNA\'da timin (T) bulunmaz, yerine urasil (U) gelir (kitap Görsel 1.24, s. 36).',
+    git:'transkripsiyon' }
 ];
 const tahmin = TAHMIN.map(()=>null);
 TAHMIN.forEach((q,i)=>{
@@ -513,14 +547,14 @@ TAHMIN.forEach((q,i)=>{
   d.innerHTML='<p class="s">'+(i+1)+'. '+q.s+'</p><div class="dsecenekler"></div>';
   const sk=d.querySelector('.dsecenekler');
   q.c.forEach((c,j)=>{
-    const b=document.createElement('button'); b.className='secenek'; b.textContent=c;
+    const b=document.createElement('button'); b.className='secenek'+(q.kod?' dizi-yazi':''); b.textContent=c;
     b.onclick=()=>{ tahmin[i]=j; sk.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('sec',k===j));
       document.getElementById('tahmin-kaydet').disabled = tahmin.includes(null); };
     sk.appendChild(b);
   });
   document.getElementById('tahminler').appendChild(d);
 });
-document.getElementById('tahmin-kaydet').onclick=()=>bolumAc('dna');
+document.getElementById('tahmin-kaydet').onclick=()=>bolumAc('amino');
 
 /* ---------- 8. Sonuç ---------- */
 function sonucYaz(){
@@ -538,9 +572,9 @@ function sonucYaz(){
 
 /* ---------- 9. Kontrol testi ---------- */
 const TEST = [
-  { s:'DNA eşlenmesinde helikaz enziminin görevi nedir?',
-    c:['Kalıp zincire uygun nükleotitleri ekler','İki zinciri bir arada tutan hidrojen bağlarını yıkar','Okazaki parçalarını birleştirir','mRNA sentezler'], d:1,
-    a:'Helikaz, ATP harcayarak zincirler arasındaki zayıf hidrojen bağlarını yıkar ve replikasyon çatalını oluşturur. Nükleotitleri DNA polimeraz ekler, Okazaki parçalarını DNA ligaz birleştirir, mRNA\'yı RNA polimeraz sentezler.' },
+  { s:'mRNA\'daki AUG başlatma kodonuna hangi antikodonlu tRNA gelir?',
+    c:['TAC','UAC','AUG','GUA'], d:1,
+    a:'Antikodon, kodonun tamamlayıcısıdır: A–U, U–A, G–C. AUG kodonunun antikodonu UAC\'dir. tRNA bir RNA olduğu için T içermez; bu tRNA metiyonin getirir.' },
   { s:'Transkripsiyonda DNA kalıp zincirindeki adenin (A) karşısına hangi nükleotit gelir?',
     c:['Timin (T)','Urasil (U)','Guanin (G)','Sitozin (C)'], d:1,
     a:'RNA\'da timin yoktur; kalıp zincirdeki A\'nın karşısına urasil (U) gelir. T\'nin karşısına A, G\'nin karşısına C, C\'nin karşısına G gelir.' },
@@ -553,9 +587,9 @@ const TEST = [
   { s:'AUG ile başlayıp durdurma kodonuyla biten bir mRNA\'da toplam 7 kodon vardır. Oluşan polipeptitte kaç amino asit ve kaç peptit bağı bulunur?',
     c:['7 amino asit, 6 peptit bağı','6 amino asit, 5 peptit bağı','6 amino asit, 6 peptit bağı','7 amino asit, 7 peptit bağı'], d:1,
     a:'Durdurma kodonu amino asit şifrelemez; 7 kodondan 6 amino asit gelir. n amino asit arasında n−1 peptit bağı kurulur: 6 − 1 = 5.' },
-  { s:'Bir gene tek bir nükleotit eklenmesi, çoğu zaman tek bir nükleotidin değişmesinden daha büyük etki yapar. Nedeni nedir?',
-    c:['Eklenen nükleotit DNA\'yı koparır','Eklenen nükleotitten sonraki kodonların okunuşu kayar, sonraki amino asitler değişebilir','Eklenen nükleotit her zaman durdurma kodonu oluşturur','Tek nükleotit değişimi proteini hiç etkilemez'], d:1,
-    a:'Şifre üçerli okunur. Bir nükleotit eklenince ondan sonraki bütün üçlüler kayar; sonraki amino asitlerin çoğu değişebilir, erken bir durdurma kodonu da çıkabilir. Tek nükleotit değişiminde ise yalnız bir kodon etkilenir.' }
+  { s:'Santral dogmaya göre transkripsiyonun ürünü nedir ve bu ürün nerede okunur?',
+    c:['Protein; çekirdekte okunur','mRNA; ribozomda okunur','DNA; ribozomda okunur','tRNA; çekirdekte okunur'], d:1,
+    a:'Transkripsiyonda çekirdekte mRNA yazılır. mRNA sitoplazmaya geçer ve ribozomda okunarak (translasyon) protein yapılır: DNA → mRNA → Protein.' }
 ];
 const testCevap = TEST.map(()=>null);
 TEST.forEach((q,i)=>{
@@ -576,6 +610,75 @@ TEST.forEach((q,i)=>{
   });
   document.getElementById('test').appendChild(d);
 });
+
+/* ---------- Kontrol testi: kutuları doldurarak dizi yazma ----------
+   1. alıştırma: kalıp DNA verilir → mRNA ve tRNA antikodonları doldurulur.
+   2. alıştırma: mRNA verilir → kalıp DNA ve tRNA antikodonları doldurulur.
+   Klavye yok: kutuya dokun, alttaki bazlardan seç; sıradaki kutuya kendiliğinden geçer. */
+(function(){
+  const RNK={A:'#2f9e44',T:'#e03131',G:'#f0a500',C:'#1c7ed6',U:'#9c36b5'};
+  const RNA_KALIP={A:'T',U:'A',G:'C',C:'G'}, RNA_ANTI={A:'U',U:'A',G:'C',C:'G'};
+  const DUR=['UAA','UAG','UGA'];
+  const rastgeleMRNA=()=>{ const n=4+Math.floor(Math.random()*2); let m='AUG';
+    while(m.length<n*3){ const k=[0,1,2].map(()=>'AUGC'[Math.floor(Math.random()*4)]).join(''); if(!DUR.includes(k)&&k!=='AUG') m+=k; }
+    return m; };
+  const satirlar=m=>({dna:[...m].map(b=>RNA_KALIP[b]).join(''), mrna:m, trna:[...m].map(b=>RNA_ANTI[b]).join('')});
+  const SATIR_AD={dna:['Kalıp DNA','DNA zinciri'],mrna:['mRNA','kodonlar'],trna:['tRNA','antikodonlar']};
+  const ALIS=[
+    {baslik:'Alıştırma 1 · DNA\'dan mRNA\'ya, oradan tRNA\'ya', verili:'dna',
+     yonerge:'Kalıp DNA verildi. Altına mRNA kodonlarını, onun altına da bu kodonlara gelen tRNA antikodonlarını diz.', ilk:null},
+    {baslik:'Alıştırma 2 · mRNA\'dan geriye ve ileriye', verili:'mrna',
+     yonerge:'Ortada mRNA verildi. Üstüne bu mRNA\'nın yazıldığı kalıp DNA\'yı, altına tRNA antikodonlarını diz.', ilk:null}
+  ];
+  const kap=document.getElementById('dizi-alistirma');
+  ALIS.forEach(A=>{
+    const el=document.createElement('div'); el.className='alis'; kap.appendChild(el);
+    let D, cevap, sec;   // D: doğru diziler; cevap: {satir:[harf|null]}; sec: [satir,i]
+    const doldurulan=()=>['dna','mrna','trna'].filter(r=>r!==A.verili);
+    function kur(m){ D=satirlar(m); cevap={}; doldurulan().forEach(r=>cevap[r]=Array(m.length).fill(null)); sec=[doldurulan()[0],0]; ciz(); }
+    function kutu(r,i,kontrol){
+      const verili=r===A.verili, h=verili?D[r][i]:cevap[r][i];
+      let c='akutu'+(verili?' verili':h?' dolu':'')+(!verili&&sec&&sec[0]===r&&sec[1]===i?' secili':'');
+      if(kontrol&&!verili&&h) c+= h===D[r][i]?' dogru':' yanlis';
+      return `<button class="${c}" data-r="${r}" data-i="${i}" ${verili?'disabled':''} style="${h?'background:'+RNK[h]:''}" aria-label="${SATIR_AD[r][0]} ${i+1}. baz">${h||''}</button>`;
+    }
+    function ciz(kontrol){
+      const n=D.mrna.length; let g='';
+      ['dna','mrna','trna'].forEach(r=>{
+        g+=`<div class="alis-ad">${SATIR_AD[r][0]}<small>${SATIR_AD[r][1]}${r===A.verili?' · verildi':''}</small></div><div class="alis-satir">`;
+        for(let k=0;k<n;k+=3){ g+='<div class="alis-kodon">'; for(let i=k;i<k+3;i++) g+=kutu(r,i,kontrol); g+='</div>'; }
+        g+='</div>';
+      });
+      el.innerHTML=`<h3>${A.baslik}</h3><p class="ince">${A.yonerge} Bir kutuya dokun, sonra aşağıdan bazı seç.</p>
+        <div class="alis-izgara">${g}</div>
+        <div class="alis-palet">${['A','T','G','C'].map(b=>`<button class="baz" data-b="${b}" style="background:${RNK[b]}">${b}</button>`).join('')}<span class="ara"></span><button class="baz" data-b="U" style="background:${RNK.U}">U</button><span class="ara"></span><button class="btn btn-ikincil" data-act="sil">⌫ Sil</button></div>
+        <div class="alis-dugmeler"><button class="btn btn-ana" data-act="kontrol">Kontrol et</button><button class="btn btn-ikincil" data-act="temizle">Temizle</button><button class="btn btn-ikincil" data-act="yeni">Yeni dizi</button></div>
+        <div class="alis-geri"></div>`;
+    }
+    function ilerle(){ const rs=doldurulan(); let [r,i]=sec; i++; if(i>=D.mrna.length){ const ri=rs.indexOf(r)+1; if(ri<rs.length){ r=rs[ri]; i=0; } else i=D.mrna.length-1; } sec=[r,i]; }
+    function kontrolEt(){
+      const rs=doldurulan(), n=D.mrna.length; let dogru=0, bos=0, tRna=false, uDna=false;
+      rs.forEach(r=>cevap[r].forEach((h,i)=>{ if(!h) bos++; else if(h===D[r][i]) dogru++; if(r!=='dna'&&h==='T') tRna=true; if(r==='dna'&&h==='U') uDna=true; }));
+      sec=null; ciz(true);
+      const top=rs.length*n, ok=dogru===top, ip=[];
+      if(bos) ip.push(`${bos} kutu boş.`);
+      if(tRna) ip.push('RNA\'da (mRNA ve tRNA) <b>timin (T) bulunmaz</b>; yerine urasil (U) gelir.');
+      if(uDna) ip.push('DNA\'da <b>urasil (U) bulunmaz</b>; A karşısına T gelir.');
+      ip.push('Eşleşme: kalıp DNA → mRNA: A→U, T→A, G→C, C→G · kodon → antikodon: A→U, U→A, G→C, C→G.');
+      el.querySelector('.alis-geri').innerHTML=`<div class="geri ${ok?'iyi':'kotu'}"><b>${ok?'Tamamı doğru!':dogru+' / '+top+' kutu doğru.'}</b> ${ok?'Antikodonların kalıp DNA\'ya benzediğine dikkat et: tek fark T yerine U bulunması.':ip.join(' ')}</div>`;
+    }
+    el.addEventListener('click',e=>{
+      const k=e.target.closest('.akutu'); if(k&&!k.disabled){ sec=[k.dataset.r,+k.dataset.i]; ciz(); return; }
+      const b=e.target.closest('[data-b]'); if(b){ if(!sec) sec=[doldurulan()[0],0]; cevap[sec[0]][sec[1]]=b.dataset.b; ilerle(); ciz(); return; }
+      const a=e.target.closest('[data-act]'); if(!a) return;
+      if(a.dataset.act==='sil'){ if(!sec) return; let [r,i]=sec; if(!cevap[r][i] && i>0) i--; cevap[r][i]=null; sec=[r,i]; ciz(); }
+      else if(a.dataset.act==='temizle'){ kur(D.mrna); }
+      else if(a.dataset.act==='yeni'){ kur(rastgeleMRNA()); }
+      else if(a.dataset.act==='kontrol'){ kontrolEt(); }
+    });
+    kur(A.ilk||rastgeleMRNA());
+  });
+})();
 </script>
 <script>
 "use strict";
@@ -879,8 +982,9 @@ function fosfat(x,y,r=9){ return `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fil
 function kutu(x,y,w,h,renk,o=''){ return `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="14" fill="${renk}" ${o}/>`; }
 function etiketKutu(x,y,s,o={}){ const b=o.b||22, w=s.length*b*.56+24; return `<g${o.op!=null?` opacity="${f(o.op)}"`:''}><rect x="${f(x-w/2)}" y="${f(y-b*.85)}" width="${f(w)}" height="${f(b*1.7)}" rx="10" fill="${o.zemin||'#fff'}" stroke="${o.cerceve||'#cbd3e1'}" stroke-width="2"/>${T(x,y,s,{b,r:o.r||'#1f2937',k:o.k})}</g>`; }
 function okIsareti(x1,y1,x2,y2,renk='#495057',k=4,op=1){
-  const a=Math.atan2(y2-y1,x2-x1), u=14;
-  return `<g opacity="${f(op)}">${cizgi(x1,y1,x2,y2,renk,k)}<polygon points="${f(x2)},${f(y2)} ${f(x2-u*Math.cos(a-0.45))},${f(y2-u*Math.sin(a-0.45))} ${f(x2-u*Math.cos(a+0.45))},${f(y2-u*Math.sin(a+0.45))}" fill="${renk}"/></g>`;
+  // uç, çizgi kalınlığıyla büyür; çizgi ucun tabanında biter ki uç sivri ve belirgin görünsün
+  const a=Math.atan2(y2-y1,x2-x1), u=Math.max(18,k*4.2), xb=x2-u*.8*Math.cos(a), yb=y2-u*.8*Math.sin(a);
+  return `<g opacity="${f(op)}">${cizgi(x1,y1,xb,yb,renk,k)}<polygon points="${f(x2)},${f(y2)} ${f(x2-u*Math.cos(a-0.45))},${f(y2-u*Math.sin(a-0.45))} ${f(x2-u*Math.cos(a+0.45))},${f(y2-u*Math.sin(a+0.45))}" fill="${renk}"/></g>`;
 }
 function aaBoncuk(x,y,k,r=28,op=1){
   if(op<=0.01) return '';
@@ -1317,21 +1421,33 @@ function hucreGorunumu(ctx,t){
   s += `<ellipse cx="470" cy="430" rx="400" ry="330" fill="#f3f0ff" stroke="#7950f2" stroke-width="10"/><ellipse cx="470" cy="430" rx="384" ry="314" fill="none" stroke="#b197fc" stroke-width="4"/>`;
   // por
   s += `<rect x="852" y="380" width="40" height="100" fill="#fff9f0"/>`+cizgi(856,380,888,380,'#7950f2',6)+cizgi(856,480,888,480,'#7950f2',6);
-  s += etiketKutu(870,540,'Çekirdek poru',{b:22,k:1,r:'#5f3dc4'})+T(330,150,'Çekirdek',{b:28,k:1,r:'#6741d9'});
+  s += etiketKutu(870,330,'Çekirdek poru',{b:22,k:1,r:'#5f3dc4'})+T(330,150,'Çekirdek',{b:28,k:1,r:'#6741d9'});
   // DNA sarmalı (kısaltılmış)
   const p1=[],p2=[]; for(let x=150;x<=620;x+=6){ p1.push([x,300+40*Math.sin(x/30)]); p2.push([x,300-40*Math.sin(x/30)]); }
   s += yol(p1,ESKI,6)+yol(p2,'#5c7cfa',6)+T(380,370,'DNA (çekirdekte kalır)',{b:22});
   // mRNA şerit: başlangıç çekirdekte, sona doğru dışarı
-  const ilerle=ease(cl(t/0.85)), uz=Math.min(ctx.mrna.length,24), w=30;
+  // tüm mRNA sitoplazmaya sığsın diye nükleotit genişliği uzunluğa göre ayarlanır
+  const ilerle=ease(cl(t/0.85)), uz=ctx.mrna.length, w=Math.min(30,620/Math.max(uz,1)), fs=Math.min(18,w*.62);
   const bx=lerp(280,960,ilerle), by=430;
   for(let i=0;i<uz;i++){
     // şerit por boyunca akar: nükleotitler x'e göre sıralanır, por önünde tek sıra
-    const x=bx+i*w*0+ (i)*w, y=by+12*Math.sin(i*0.7+t*6)*(x<840?1:0.3);
-    s += nuk(x,y,ctx.mrna[i],{w:w-3,h:34,fs:18});
+    const x=bx+i*w, y=by+12*Math.sin(i*0.7+t*6)*(x<840?1:0.3);
+    s += nuk(x,y,ctx.mrna[i],{w:w-3,h:34,fs});
   }
   s += etiketKutu(bx+uz*w/2,by-60,'mRNA',{b:24,k:1,r:'#862e9c'});
   // ribozom alt birimleri sitoplazmada
   const o=faz(t,.6,1);
+  // başlangıç ve bitiş kodonları şeridin altında işaretlenir
+  const bas=ctx.mrna.indexOf('AUG');
+  if(bas>=0){
+    let bit=-1; for(let k=bas;k+3<=uz;k+=3){ if(['UAA','UAG','UGA'].includes(ctx.mrna.slice(k,k+3))){ bit=k; break; } }
+    const isaret=(i0,renk,yazi,dy)=>{ const xa=bx+i0*w-w/2+3, xb=bx+(i0+2)*w+w/2-3, yb=by+26;
+      return `<path d="M${f(xa)},${f(yb)} L${f(xa)},${f(yb+10)} L${f(xb)},${f(yb+10)} L${f(xb)},${f(yb)}" fill="none" stroke="${renk}" stroke-width="4"/>`
+        +cizgi((xa+xb)/2,yb+10,(xa+xb)/2,yb+dy-18,renk,3)
+        +etiketKutu(Math.min(Math.max((xa+xb)/2,170),1420),yb+dy,yazi,{b:20,k:1,r:renk,cerceve:renk}); };
+    s += `<g opacity="${f(o)}">`+isaret(bas,'#2b8a3e','Başlangıç kodonu ('+ctx.mrna.slice(bas,bas+3)+')',60)
+      +(bit>=0?isaret(bit,'#c92a2a','Bitiş kodonu ('+ctx.mrna.slice(bit,bit+3)+')',110):'')+'</g>';
+  }
   s += `<g opacity="${f(o)}"><ellipse cx="1300" cy="640" rx="120" ry="48" fill="#8ce99a" stroke="#2b8a3e" stroke-width="4"/>${T(1300,640,'Küçük alt birim',{b:20,k:1,r:'#1b5e20'})}<ellipse cx="1300" cy="230" rx="150" ry="80" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="4"/>${T(1300,230,'Büyük alt birim',{b:20,k:1,r:'#1b5e20'})}${T(1300,320,'Ribozom alt birimleri',{b:20,r:'#2b8a3e'})}</g>`;
   return s;
 }
@@ -1406,7 +1522,7 @@ function sahneGenetikKod(ctx){
         metin: dur? `<b>${k.kodon}</b> bir <b>durdurma (bitiş) kodonudur</b>. Durdurma kodonlarının tRNA'da karşılığı olmadığı için amino asit getirilmez; sentez burada sona erer.`
                   : `<b>${k.kodon}</b> kodonu <b>${AA[k.aa].ad} (${k.aa})</b> amino asidini şifreler.`+(aaKodonlari(k.aa).length>1?` ${AA[k.aa].ad} amino asidini ${aaKodonlari(k.aa).length} farklı kodon şifreler.`:''),
         ciz:t=>mrnaSatir({soluk:true,parantez:true,aktif:ki})+kodonTablosu(k.kodon),
-        degisim:[D_DNA(transkripsiyon(k.kodon).replace(/U/g,'T')===''?'':mrnadanKalip(k.kodon)),D_RNA(k.kodon),D_AA(dur?'DUR':k.aa)]};
+        degisim:[D_DNA(mrnadanKalip(k.kodon)),D_RNA(k.kodon),D_AA(dur?'DUR':k.aa)]};
       if(!dur && (ki===1 || ki===3)){
         const yanlis=karistir(AA_LISTE.filter(x=>x!==k.aa)).slice(0,3);
         a.soru=soruYap(`mRNA'daki ${k.kodon} kodonu hangi amino asidi şifreler? (Kodon tablosunu kullanın)`, `${k.aa} – ${AA[k.aa].ad}`, yanlis.map(x=>`${x} – ${AA[x].ad}`), `Tabloda birinci baz ${k.kodon[0]}, ikinci baz ${k.kodon[1]}, üçüncü baz ${k.kodon[2]} satırına bakılır.`);
@@ -1442,12 +1558,24 @@ function sahneTranslasyon(ctx){
   const m=ctx.mrna, n=m.length, tr=ctx.tr, bas=tr.baslangic, W=56, xL=650, yM=600, LAYER={};
   const kodonlar=tr.kodonlar, K=kodonlar.length;
   const kodonX=(k,kam)=>xL+(k-kam)*3*W;
-  const mrnaCiz=(kam,dx=0)=>{
+  const mrnaCiz=(kam,dx=0,basOp=0)=>{
     let s=''; const xs=[];
     for(let j=0;j<n;j++){ const x=xL+((j-bas)-1-3*kam)*W+dx; if(x<-60||x>1660) continue; xs.push(x);
       const okunmaz= j<bas || (tr.durdurma && j>=tr.durdurma.i+3);
       s+=cizgi(x,yM+22,x,yM+40,'#862e9c',3)+nuk(x,yM,m[j],{w:W-6,h:44,op:okunmaz?.45:1}); }
     if(xs.length) s = cizgi(Math.min(...xs)-W/2,yM+40,Math.max(...xs)+W/2,yM+40,RNA_OMURGA,7)+s;
+    // başlatma kodonu: büyük alt birim gelene kadar yeşil çerçeve + etiket (basOp ile söner)
+    if(basOp>0){ const xa=xL+(-1-3*kam)*W+dx-W/2+1, xb=xa+3*W-2, yz=`Başlangıç kodonu (${m.slice(bas,bas+3)})`,
+        lx=Math.max(xa-150,150), sag=lx+(yz.length*22*.56+24)/2;
+      s += `<g opacity="${f(basOp)}"><rect x="${f(xa)}" y="${f(yM-30)}" width="${f(xb-xa)}" height="60" rx="10" fill="none" stroke="#2b8a3e" stroke-width="5"/>`
+        + cizgi(xa+14,yM+30,sag-24,yM+92,'#2b8a3e',3)
+        + etiketKutu(lx,yM+110,yz,{b:22,k:1,r:'#2b8a3e',cerceve:'#2b8a3e'})+'</g>'; }
+    // bitiş kodonu mRNA üzerinde baştan işaretli: kırmızı çerçeve + alttaki etiket
+    if(tr.durdurma){ const x0=xL+((tr.durdurma.i-bas)-1-3*kam)*W+dx, xa=x0-W/2+1, xb=x0+2*W+W/2-1, xm=(xa+xb)/2;
+      if(xb>-20 && xa<1620){
+        s += `<rect x="${f(xa)}" y="${f(yM-30)}" width="${f(xb-xa)}" height="60" rx="10" fill="none" stroke="#c92a2a" stroke-width="5"/>`
+          + (()=>{ const yz=`Bitiş kodonu (${tr.durdurma.kodon})`, lx=Math.min(xb+150,1470), sol=lx-(yz.length*22*.56+24)/2;
+              return cizgi(xb-14,yM+30,sol+24,yM+92,'#c92a2a',3)+etiketKutu(lx,yM+110,yz,{b:22,k:1,r:'#c92a2a',cerceve:'#c92a2a'}); })(); } }
     return s;
   };
   const ribozom=(kucukY=0,buyukY=0,kucukOp=1,buyukOp=1)=>{
@@ -1484,15 +1612,15 @@ function sahneTranslasyon(ctx){
        s+=atp(1450,780,faz(t,0,.2),'Özel enzim + ATP'); return s; }},
     {baslik:'mRNA küçük alt birime bağlanır', aktor:'mrna', sure:3500, sayfa:'s. 38',
      metin:'Çekirdekten gelen <b>mRNA</b>, sitoplazmada ribozomun <b>küçük alt birimine</b> bağlanır ve protein sentezinde kalıp olarak görev yapar.',
-     ciz:t=>{ const r=ribozom((1-faz(t,0,.5))*250,0,faz(t,0,.4),0); return sitoplazma+r.alt+r.ust+mrnaCiz(0,(1-faz(t,.3,1))*1400)+etiketKutu(1450,yM-60,'mRNA',{b:22,k:1,r:'#862e9c'}); }},
+     ciz:t=>{ const r=ribozom((1-faz(t,0,.5))*250,0,faz(t,0,.4),0); return sitoplazma+r.alt+r.ust+mrnaCiz(0,(1-faz(t,.3,1))*1400,faz(t,.7,1))+etiketKutu(1450,yM-60,'mRNA',{b:22,k:1,r:'#862e9c'}); }},
     {baslik:'Başlatıcı tRNA (Met) gelir', aktor:'trna', sure:3500, sayfa:'s. 38',
      metin:`Protein sentezine başlama sinyalini <b>AUG</b> kodonu verir. Antikodonu <b>${antikodon(ilkKodon)}</b> olan tRNA, <b>metiyonin (Met)</b> amino asidini getirir.`,
-     ciz:t=>{ const r=ribozom(0,0,1,0); const a=faz(t,0,.8); return sitoplazma+r.alt+r.ust+mrnaCiz(0)+trnaCiz(kodonX(0,0),ilkKodon,'Met',{dy:(1-a)*-330,dx:(1-a)*-200,op:a,antikodonYazi:t>.8,kodonYazi:t>.8}); },
+     ciz:t=>{ const r=ribozom(0,0,1,0); const a=faz(t,0,.8); return sitoplazma+r.alt+r.ust+mrnaCiz(0,0,1)+trnaCiz(kodonX(0,0),ilkKodon,'Met',{dy:(1-a)*-330,dx:(1-a)*-200,op:a,antikodonYazi:t>.8,kodonYazi:t>.8}); },
      degisim:[D_DNA(mrnadanKalip(ilkKodon)),D_RNA(ilkKodon),{e:'tRNA antikodonu',d:antikodon(ilkKodon),t:'rna'},D_AA('Met')],
      soru:soruYap(`mRNA'daki AUG başlatma kodonuna hangi antikodonlu tRNA gelir?`,'UAC',['TAC','AUG','GUA'],'Antikodon, kodonun tamamlayıcısıdır: A–U, U–A, G–C. AUG kodonunun antikodonu UAC\'dir. RNA\'da T bulunmaz.')},
     {baslik:'Ribozom alt birimleri birleşir', aktor:'ribozom', sure:3000, sayfa:'s. 39 (Görsel 1.25)',
      metin:'<b>Büyük alt birim</b> de gelir ve ribozom alt birimleri birleşir. Ribozom, uygun antikodona sahip tRNA\'yı kendisine bağlar ve protein sentezi başlar.',
-     ciz:t=>{ const r=ribozom(0,(1-faz(t,0,.8))*-400,1,faz(t,0,.5)); return sitoplazma+r.alt+r.ust+mrnaCiz(0)+trnaCiz(kodonX(0,0),ilkKodon,'Met')+etiketKutu(xL+84,yM+170,'Ribozom',{b:24,k:1,r:'#2b8a3e',op:faz(t,.6,1)}); },
+     ciz:t=>{ const r=ribozom(0,(1-faz(t,0,.8))*-400,1,faz(t,0,.5)); return sitoplazma+r.alt+r.ust+mrnaCiz(0,0,1-faz(t,.5,.9))+trnaCiz(kodonX(0,0),ilkKodon,'Met')+etiketKutu(xL+84,yM+170,'Ribozom',{b:24,k:1,r:'#2b8a3e',op:faz(t,.6,1)}); },
      sayac:sayac(1)}
   ];
   for(let k=1;k<K;k++){
@@ -1574,24 +1702,24 @@ function sahneProtein(ctx){
        if(a>.7) s+=`<ellipse cx="800" cy="420" rx="${f(90+N*13)}" ry="${f(80+N*10)}" fill="#40c057" opacity="${f((a-.7)*.4)}"/>`; return s; }},
     {baslik:'Örnek proteinler', aktor:'protein', sure:1500, sayfa:'s. 40, 221', ek:true,
      metin: eslesen ? `Seçili dizi, <b>${ORNEK_PROTEINLER.find(p=>p.id===eslesen).ad}</b> geninin başlangıcıdır (kısaltılmış). Gerçek proteinler yüzlerce amino asitten oluşur.` :
-       'Sizin oluşturduğunuz kısa zincir bir örnektir. Gerçek proteinler yüzlerce amino asitten oluşur. Proteinler canlıda yapı elemanı, hormon, enzim, taşıyıcı ve desteklik gibi görevler yapar.',
+       'Seçili genin şifrelediği kısa zincir bir örnektir. Gerçek proteinler yüzlerce amino asitten oluşur. Proteinler canlıda yapı elemanı, hormon, enzim, taşıyıcı ve desteklik gibi görevler yapar.',
      html:()=>`<h2 class="html-baslik">Amino asitler bir araya gelince: örnek proteinler <span class="ek">ek bilgi</span></h2>
        <div class="kartlar">${ORNEK_PROTEINLER.map((p,i)=>`<div class="pkart${p.id===eslesen?' eslesti':''}" style="animation-delay:${i*0.08}s"><div class="ikon">${p.ikon}</div><h4>${p.ad}</h4><span class="gorev">${p.gorev}</span><p>${p.metin}</p>${p.id===eslesen?'<p><b>✔ Seçili dizi bu proteinin geninden alındı.</b></p>':''}</div>`).join('')}</div>
-       <div class="not-kutu">Sizin zinciriniz: ${aa.map(k=>`<span class="aa-cip" data-aa="${k}" style="background:${AA[k].renk}">${k}</span>`).join(' – ')}<br>Hemoglobin ve insülin genlerini denemek için <b>🧾 Dizi Seç</b> menüsündeki hazır örnekleri kullanın.</div>`},
+       <div class="not-kutu">Seçili genin şifrelediği zincir: ${aa.map(k=>`<span class="aa-cip" data-aa="${k}" style="background:${AA[k].renk}">${k}</span>`).join(' – ')}<br>Hemoglobin ve insülin genlerini denemek için <b>🧾 Dizi Seç</b> menüsündeki hazır örnekleri kullanın.</div>`},
     {baslik:'Polizom', aktor:'polizom', sure:3500, sayfa:'s. 39 (Görsel 1.26)',
      metin:'Bir mRNA üzerine birden fazla ribozomun tutunmasıyla oluşan yapılara <b>polizom</b> (poliribozom) denir. Böylece kısa zamanda <b>aynı proteinden</b> fazla miktarda üretilir.',
      ciz:t=>{ let s=''; const p=[]; for(let x=80;x<=1520;x+=8) p.push([x,560+18*Math.sin(x/60)]); s+=yol(p,RNA_OMURGA,10)+T(1500,610,'mRNA',{b:24,k:1,r:'#862e9c'});
        for(let r=0;r<4;r++){ const x=lerp(250+r*330,320+r*330,t), y=560+18*Math.sin(x/60), uz=2+r*2;
          s+=`<ellipse cx="${f(x)}" cy="${f(y+30)}" rx="80" ry="34" fill="#8ce99a" stroke="#2b8a3e" stroke-width="3"/><ellipse cx="${f(x)}" cy="${f(y-40)}" rx="95" ry="62" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="3"/>`;
          let px=x, py=y-90; for(let i=0;i<uz;i++){ const nx=x-10+16*Math.sin(i*1.2), ny=y-110-i*34; s+=cizgi(px,py,nx,ny,'#495057',3); px=nx; py=ny; s+=`<circle cx="${f(nx)}" cy="${f(ny)}" r="13" fill="${AA[aa[i%N]].renk}" stroke="#495057" stroke-width="1.5"/>`; } }
-       s+=okIsareti(200,720,500,720,'#2b8a3e',5)+T(350,750,'Ribozomların ilerleme yönü',{b:20,k:1,r:'#2b8a3e'})+T(1100,740,'Her ribozom aynı proteini üretir',{b:24,k:1}); return s; }},
+       s+=okIsareti(200,720,500,720,'#2b8a3e',7)+T(350,750,'Ribozomların ilerleme yönü',{b:20,k:1,r:'#2b8a3e'})+T(1100,740,'Her ribozom aynı proteini üretir',{b:24,k:1}); return s; }},
     {baslik:'Santral dogma', aktor:'protein', sure:3500, sayfa:'s. 39 (Görsel 1.27)',
      metin:'DNA protein sentezinde amino asitlerle doğrudan temas etmez. DNA\'daki genetik bilginin aktarımına <b>santral dogma</b> denir. Bu aktarım <b>replikasyon, transkripsiyon ve translasyonla</b> olur.',
      ciz:t=>{ const k=[['DNA',220,'#1c7ed6'],['RNA',700,'#9c36b5'],['Protein',1250,'#2b8a3e']]; let s='';
        k.forEach((r,i)=>{ const op=faz(t,i*.25,i*.25+.25); s+=`<g opacity="${f(op)}">${kutu(r[1]-130,360,260,120,r[2])}${T(r[1],420,r[0],{b:44,k:1,r:'#fff'})}</g>`; });
-       s+=`<g opacity="${f(faz(t,.15,.4))}">${okIsareti(360,420,560,420,'#c92a2a',8)}${T(460,380,'Transkripsiyon',{b:24,k:1})}${T(460,460,'(yazılma)',{b:20})}</g>`;
-       s+=`<g opacity="${f(faz(t,.45,.7))}">${okIsareti(840,420,1110,420,'#1c7ed6',8)}${T(975,380,'Translasyon',{b:24,k:1})}${T(975,460,'(okunma) · ribozom',{b:20})}</g>`;
-       s+=`<g opacity="${f(faz(t,.05,.3))}"><path d="M150,355 C 100,200 340,200 290,355" fill="none" stroke="#f0a500" stroke-width="8"/><polygon points="290,358 275,330 305,334" fill="#f0a500"/>${T(220,215,'Replikasyon',{b:24,k:1})}</g>`;
+       s+=`<g opacity="${f(faz(t,.15,.4))}">${okIsareti(360,420,560,420,'#c92a2a',8)}${T(460,380,'Transkripsiyon',{b:24,k:1})}${T(460,460,'(yazılım)',{b:20})}</g>`;
+       s+=`<g opacity="${f(faz(t,.45,.7))}">${okIsareti(840,420,1110,420,'#1c7ed6',8)}${T(975,380,'Translasyon',{b:24,k:1})}${T(975,460,'(okuma) · ribozom',{b:20})}</g>`;
+       s+=`<g opacity="${f(faz(t,.05,.3))}"><path d="M150,355 C 100,200 340,200 296,326" fill="none" stroke="#f0a500" stroke-width="8"/><polygon points="290,358 271,322 311,330" fill="#f0a500"/>${T(220,215,'Replikasyon',{b:24,k:1})}</g>`;
        return s; }}
   ];
 }
@@ -1631,7 +1759,7 @@ function sahneMutasyonNedir(ctx){
          s+=T(380,595,'DNA 1 (normal)',{b:20,k:1})+satirMini(160,650,t1,dnaEsi(t1),[])+T(1200,595,'DNA 2 (değişmiş)',{b:20,k:1,r:'#c92a2a'})+satirMini(980,650,t2,dnaEsi(t2),[6])+'</g>'; }
        return s; }},
     {baslik:'Nükleotit değişir, eklenir ya da çıkar', aktor:'mutajen', sure:4500, sayfa:'s. 207',
-     metin:'DNA\'da bir nükleotit <b>başka bir nükleotitle değişebilir</b>, araya <b>yeni bir nükleotit eklenebilir</b> ya da bir nükleotit <b>çıkabilir</b>. Bu değişimlerin proteine etkisini <b>Nükleotit Değişimi</b> sekmesinde deneyebilirsiniz.',
+     metin:'DNA\'da bir nükleotit <b>başka bir nükleotitle değişebilir</b>, araya <b>yeni bir nükleotit eklenebilir</b> ya da bir nükleotit <b>çıkabilir</b>. Bu değişimlerin proteine etkisini birazdan <b>kendin deneyeceksin</b>.',
      ciz:t=>{ const g=dna; let s=''; const ornek=[['Değişme',g.slice(0,5)+'G'+g.slice(6),[5]],['Ekleme',g.slice(0,5)+'C'+g.slice(5),[5]],['Çıkma',g.slice(0,5)+g.slice(6),[]]];
        s+=T(320,90,'Normal kalıp DNA:',{b:24,k:1,h:'start'}); [...g].forEach((b,i)=>{ s+=nuk(560+i*62,90,b,{w:54,h:46}); });
        ornek.forEach((o,k)=>{ const op=faz(t,k*.28,k*.28+.3), y=250+k*200; s+=`<g opacity="${f(op)}">`+sinir(120,y-70,1360,160,['#fff9db','#e6fcf5','#fff5f5'][k])+T(160,y,o[0],{b:30,k:1,h:'start'});
@@ -1696,7 +1824,7 @@ function sahneMutasyonNedir(ctx){
        s+=T(800,90,'Aynı amino asidi şifreleyen kodonlar',{b:28,k:1});
        k.forEach((c,i)=>{ const x=320+i*320, op=faz(t,i*.15,i*.15+.3); s+=`<g opacity="${f(op)}">`; [...c].forEach((b,j)=>{ s+=nuk(x-56+j*56,190,b,{w:50,h:50,vurgu:j===2}); }); s+=okIsareti(x,230,x,300,'#495057',4)+aaBoncuk(x,345,'Gly',36)+'</g>'; });
        s+=etiketKutu(800,460,'Üçüncü baz değişse bile amino asit aynı kalır: Glisin',{b:26,k:1,r:'#2b8a3e',op:faz(t,.6,.9)});
-       s+=`<g opacity="${f(faz(t,.75,1))}">${etiketKutu(800,600,'👉 Etkisini kendiniz görmek için “Nükleotit Değişimi” sekmesine geçin',{b:26,k:1,r:'#1c64d6',zemin:'#e8f0ff',cerceve:'#9ec5fe'})}</g>`;
+       s+=`<g opacity="${f(faz(t,.75,1))}">${etiketKutu(800,600,'👉 Sırada: bir nükleotidi kendin değiştir',{b:26,k:1,r:'#1c64d6',zemin:'#e8f0ff',cerceve:'#9ec5fe'})}</g>`;
        return s; }}
   ];
 }
@@ -1784,17 +1912,100 @@ function sahneDegisim(ctx){
     metin:'Kalıp DNA\'da bir bazı <b>değiştirin, ekleyin veya silin</b>. Değişikliğin mRNA\'ya, kodonlara ve amino asit dizisine etkisi normal diziyle yan yana gösterilir. Farklılaşan kodon ve amino asitler kırmızı çerçevelidir.'}];
 }
 
+/* ---------------- Amino asitler ve protein (9. sınıf hatırlatması + asıl soru) ---------------- */
+function sahneAmino(ctx){
+  const aa5=['Met','Phe','Gly','Lys','Arg'], aa5b=['Met','Gly','Arg','Phe','Lys'];
+  const W=170, x0=800-2*W;
+  const satirAA=(y,aa,op,etiket,renk)=>{ let s=''; for(let i=1;i<aa.length;i++) s+=cizgi(x0+(i-1)*W,y,x0+i*W,y,'#495057',6);
+    aa.forEach((k,i)=>{ s+=aaBoncuk(x0+i*W,y,k,40); }); if(etiket) s+=T(x0-150,y,etiket,{b:24,k:1,r:renk||'#1f2937'}); return `<g opacity="${f(op)}">${s}</g>`; };
+  const ornek = sahneProtein(ctx).find(a=>a.baslik==='Örnek proteinler');
+  const adimlar=[
+    {baslik:'Proteinin yapı taşı: amino asitler', aktor:'protein', sure:4500, sayfa:'9. sınıf hatırlatması',
+     metin:'Proteinler <b>amino asitlerden</b> oluşur. Canlılarda <b>20 çeşit</b> amino asit bulunur. Amino asitler birbirine <b>peptit bağıyla</b> bağlanır; her peptit bağı kurulurken <b>1 molekül su</b> açığa çıkar.',
+     ciz:t=>{ const a=ease(faz(t,.1,.6)), b=faz(t,.6,.8), c=faz(t,.75,1);
+       const bas=[[260,230],[560,650],[800,200],[1060,640],[1340,260]]; let s=T(800,90,'20 çeşit amino asit, peptit bağlarıyla zincir oluşturur',{b:28,k:1});
+       const p=aa5.map((k,i)=>[lerp(bas[i][0],x0+i*W,a),lerp(bas[i][1],430,a)]);
+       for(let i=1;i<5;i++){ s+=`<g opacity="${f(b)}">${cizgi(p[i-1][0],p[i-1][1],p[i][0],p[i][1],'#495057',6)}</g>`;
+         s+=T((p[i-1][0]+p[i][0])/2,382,'peptit bağı',{b:17,k:1,r:'#c92a2a',op:b})+T((p[i-1][0]+p[i][0])/2,500,'+ H₂O',{b:20,k:1,r:'#1c7ed6',op:c}); }
+       aa5.forEach((k,i)=>{ s+=aaBoncuk(p[i][0],p[i][1],k,40); });
+       s+=etiketKutu(800,640,'5 amino asit · 4 peptit bağı · 4 molekül su',{b:26,k:1,op:c});
+       s+=T(800,760,'Amino asitlerin üzerine gelin veya dokunun: tam ad ve kimyasal yapı görünür.',{b:20,r:'#5b6577',op:c});
+       return s; },
+     sayac:()=>[['Amino asit',5],['Peptit bağı',4],['H₂O',4]]},
+    {baslik:'Sıra önemlidir', aktor:'protein', sure:4500, sayfa:'9. sınıf hatırlatması',
+     metin:'Proteinin çeşidini amino asitlerin <b>sayısı, çeşidi ve dizilişi</b> belirler. Aynı amino asitler farklı bir sırayla dizilirse <b>farklı bir protein</b> oluşur.',
+     ciz:t=>{ const a=faz(t,0,.35), b=faz(t,.35,.7), c=faz(t,.7,1);
+       return T(800,100,'Aynı amino asitler, farklı sıra',{b:30,k:1})+satirAA(260,aa5,a,'Protein 1')+satirAA(470,aa5b,b,'Protein 2','#c92a2a')
+         +etiketKutu(800,650,'Dizilişi farklı → başka bir protein, başka bir görev',{b:28,k:1,r:'#c92a2a',op:c}); }}
+  ];
+  if(ornek) adimlar.push(ornek);
+  const aa=ctx.tr.aminoAsitler, grup=kodonGrupla(ctx.kalip).slice(0,6);
+  adimlar.push({baslik:'Bu sıra nerede yazılı?', aktor:'dna', sure:4500, sayfa:'s. 38–39',
+    metin:'Amino asitlerin hangi sırayla dizileceği <b>DNA\'daki genlerde</b> şifrelidir. Sıradaki adımlarda bu şifrenin önce çekirdekte <b>mRNA\'ya yazılmasını</b> (transkripsiyon), sonra ribozomda <b>okunmasını</b> (translasyon) izleyeceksin.',
+    ciz:t=>{ const a=faz(t,0,.3), b=faz(t,.3,.6), c=faz(t,.6,.9); let s='';
+      const harf=grup.join(''), n=harf.length, Wn=Math.min(62,1100/Math.max(n,1)), xn=800-(n-1)*Wn/2;
+      s+=`<g opacity="${f(a)}">`+T(800,110,'Gen (kalıp DNA)',{b:26,k:1,r:'#1c64d6'});
+      [...harf].forEach((b2,i)=>{ s+=nuk(xn+i*Wn,180,b2,{w:Wn-6,h:46}); }); s+='</g>';
+      s+=`<g opacity="${f(b)}">`+okIsareti(800,250,800,470,'#495057',8)+`<circle cx="800" cy="360" r="46" fill="#fff" stroke="#e67700" stroke-width="5"/>`+T(800,362,'?',{b:52,k:1,r:'#e67700'})+'</g>';
+      if(aa.length){ const Wa=Math.min(130,1200/aa.length), xa=800-(aa.length-1)*Wa/2;
+        s+=`<g opacity="${f(c)}">`; for(let i=1;i<aa.length;i++) s+=cizgi(xa+(i-1)*Wa,560,xa+i*Wa,560,'#495057',6);
+        aa.forEach((k,i)=>{ s+=aaBoncuk(xa+i*Wa,560,k,36); }); s+=T(800,640,'Protein (amino asit dizisi)',{b:26,k:1,r:'#2b8a3e'})+'</g>'; }
+      else s+=etiketKutu(800,560,'Bu dizide başlatma kodonu yok: protein oluşmaz',{b:26,k:1,r:'#c92a2a',op:c});
+      return s; },
+    degisim:[D_DNA(grup.join(' ')), aa.length?D_AA(aa.join('–')):null]});
+  return adimlar;
+}
+/* ---------------- Santral dogma: genel çizim + seçili genin yolculuğu ---------------- */
+function sahneDogma(ctx){
+  // genel çizim eski "Protein" sahnesinden (amino asit sayısına bağlı değil)
+  const genel = sahneProtein(Object.assign({}, ctx, {tr:Object.assign({}, ctx.tr, {aminoAsitler:['Met']})})).find(a=>a.baslik==='Santral dogma');
+  const tr=ctx.tr, kod=tr.kodonlar.slice(0,6);
+  if(tr.durdurma && kod.length===tr.kodonlar.length && kod.length<6) kod.push({kodon:tr.durdurma.kodon, i:tr.durdurma.i, aa:'DUR'});
+  const adimlar=[genel];
+  if(!kod.length) return adimlar;
+  const W=50, Wk=3*W+50, K=kod.length, x0=800-(K-1)*Wk/2+90;
+  const yD=170, yR=390, yA=610;
+  adimlar.push({baslik:'Seçili genin yolculuğu', aktor:'protein', sure:6000, sayfa:'s. 38–39',
+    metin:'Seçili gendeki bilgi önce çekirdekte <b>mRNA\'ya yazıldı</b> (transkripsiyon), sonra ribozomda <b>okunarak</b> amino asit dizisine çevrildi (translasyon). Kalıp DNA\'daki her üçlüye mRNA\'da bir <b>kodon</b>, her kodona bir <b>amino asit</b> karşılık gelir.',
+    ciz:t=>{ const a=faz(t,0,.25), b=faz(t,.3,.55), c=faz(t,.6,.85), d=faz(t,.85,1); let s='';
+      const sol=(y,et,alt,renk,op)=>`<g opacity="${f(op)}">${T(150,y-8,et,{b:24,k:1,r:renk})}${T(150,y+22,alt,{b:17,r:'#5b6577'})}</g>`;
+      s+=sol(yD,'Kalıp DNA','çekirdek','#1c64d6',a)+sol(yR,'mRNA','çekirdek → sitoplazma','#862e9c',b)+sol(yA,'Protein','ribozom','#2b8a3e',c);
+      s+=`<g opacity="${f(b)}">${okIsareti(x0-Wk/2-30,yD+40,x0-Wk/2-30,yR-40,'#c92a2a',8)}${T(x0-Wk/2-40,(yD+yR)/2,'Transkripsiyon',{b:20,k:1,r:'#c92a2a',h:'end'})}</g>`;
+      s+=`<g opacity="${f(c)}">${okIsareti(x0-Wk/2-30,yR+40,x0-Wk/2-30,yA-40,'#1c7ed6',8)}${T(x0-Wk/2-40,(yR+yA)/2,'Translasyon',{b:20,k:1,r:'#1c7ed6',h:'end'})}</g>`;
+      kod.forEach((k,j)=>{ const xc=x0+j*Wk, kal=ctx.kalip.substr(k.i,3);
+        s+=`<g opacity="${f(a)}">`; [...kal].forEach((h,q)=>{ s+=nuk(xc+(q-1)*W,yD,h,{w:W-6,h:44}); }); s+='</g>';
+        s+=`<g opacity="${f(b)}">`; [...k.kodon].forEach((h,q)=>{ s+=nuk(xc+(q-1)*W,yR,h,{w:W-6,h:44}); });
+        s+=`<path d="M${xc-1.5*W+4},${yR+30} L${xc-1.5*W+4},${yR+38} L${xc+1.5*W-4},${yR+38} L${xc+1.5*W-4},${yR+30}" fill="none" stroke="#862e9c" stroke-width="3"/>`+T(xc,yR+56,`${j+1}. kodon`,{b:15,k:1,r:'#862e9c'})+'</g>';
+        s+=`<g opacity="${f(c)}">`+(k.aa==='DUR'? etiketKutu(xc,yA,'DUR',{b:22,k:1,r:'#fff',zemin:'#343a40',cerceve:'#343a40'}) : aaBoncuk(xc,yA,k.aa,36))+'</g>';
+        if(j>0 && k.aa!=='DUR') s+=`<g opacity="${f(c)}">${cizgi(xc-Wk+38,yA,xc-38,yA,'#495057',5)}</g>`;
+      });
+      if(tr.kodonlar.length>kod.filter(k=>k.aa!=='DUR').length) s+=T(x0+(K-1)*Wk+Wk/2+10,yA,'…',{b:36,k:1,op:c});
+      s+=etiketKutu(800,770,'DNA → mRNA → Protein: bilgi tek yönde aktarılır',{b:26,k:1,r:'#2b8a3e',op:d});
+      return s; },
+    degisim:[D_DNA(kod.map(k=>ctx.kalip.substr(k.i,3)).join(' ')), D_RNA(kod.map(k=>k.kodon).join(' ')), D_AA(kod.filter(k=>k.aa!=='DUR').map(k=>k.aa).join('–'))]});
+  return adimlar;
+}
+/* Translasyonun sonu: zincirin özeti ve polizom (eski "Protein" sahnesinden) */
+function proteinSonu(ctx){
+  const p=sahneProtein(ctx); if(p.length<2) return [];
+  return p.filter(a=>['Polipeptit zinciri','Polizom'].includes(a.baslik));
+}
+/* Mutasyon: bu sayfadan çıkarıldı (2026-12-06); "Mutasyon ve Modifikasyon" sayfasına taşınacak.
+   mutasyonGiris, sahneMutasyonNedir, sahneDegisim ve MUT kodu o zamana kadar burada kullanılmadan durur. */
+function mutasyonGiris(ctx){
+  const m=sahneMutasyonNedir(ctx);
+  return m.filter(a=>['Mutasyon nedir?','Nükleotit değişir, eklenir ya da çıkar','Mutasyonun proteine etkisi'].includes(a.baslik));
+}
+
 const SAHNELER = [
-  {ad:'DNA\'nın Yapısı', kisa:'DNA', adimlar:sahneDNA},
-  {ad:'DNA\'nın Eşlenmesi', kisa:'Eşlenme', adimlar:sahneEslenme},
-  {ad:'Meselson–Stahl', kisa:'Meselson–Stahl', adimlar:sahneMeselson},
+  {ad:'Amino asitler ve protein', kisa:'Amino asitler', adimlar:sahneAmino},
   {ad:'Transkripsiyon', kisa:'Transkripsiyon', adimlar:sahneTranskripsiyon},
   {ad:'Genetik Kod', kisa:'Genetik Kod', adimlar:sahneGenetikKod},
-  {ad:'Translasyon', kisa:'Translasyon', adimlar:sahneTranslasyon},
-  {ad:'Protein', kisa:'Protein', adimlar:sahneProtein},
-  {ad:'Mutasyon Nedir?', kisa:'Mutasyon Nedir?', adimlar:sahneMutasyonNedir, mut:true},
-  {ad:'Nükleotit Değişimi (Mutasyon)', kisa:'Nükleotit Değişimi', adimlar:sahneDegisim, mut:true}
+  {ad:'Translasyon', kisa:'Translasyon', adimlar:ctx=>sahneTranslasyon(ctx).concat(proteinSonu(ctx))},
+  {ad:'Santral dogma', kisa:'Santral dogma', adimlar:sahneDogma}
 ];
+/* Not: sahneDNA, sahneEslenme, sahneMeselson bu sayfada kullanılmıyor; "Nükleik Asitler" ve
+   "DNA Replikasyonu" sayfalarına taşınacak, taşınınca buradan silinecek. */
 
 /* ---------------- SÖZLÜK (kitaptaki tanımlar) ---------------- */
 const SOZLUK = [
@@ -1815,13 +2026,13 @@ const SOZLUK = [
   ['Replikasyon (eşlenme)','DNA\'nın hücre bölüneceği zaman kendini eşlemesi.','s. 27'],
   ['Replikasyon orijini','Replikasyonun başladığı nokta. Prokaryotlarda bir, ökaryotlarda çok sayıdadır.','s. 27'],
   ['Replikasyon çatalı','Helikaz etkisiyle DNA üzerinde zincirlerin ayrıldığı bölge.','s. 28'],
-  ['Helikaz','DNA\'nın iki ipliğini bir arada tutan hidrojen bağlarını yıkan enzim. ATP harcanır.','s. 27'],
+  ['Helikaz','DNA\'nın iki ipliğini bir arada tutan hidrojen bağlarını yıkan enzim. ATP harcanır. Eşlenmede zincirleri helikaz açar; transkripsiyonda bu işi RNA polimerazın kendisi yapar.','s. 27'],
   ['DNA polimeraz','Kalıp DNA zincirine uygun nükleotitleri ekleyerek yeni zincir sentezleyen enzim; hataların onarımında da görev yapar.','s. 28'],
   ['DNA ligaz','Okazaki parçalarını fosfodiester bağlarıyla birleştiren enzim. ATP harcanır.','s. 28'],
   ['Okazaki parçaları','Kesintili sentezlenen yeni DNA zincirindeki parçalar.','s. 28'],
   ['Yarı korunumlu eşlenme','DNA\'nın her bir ipliğinin kalıp görevi yaparak yeni bir iplik oluşturması; her yeni DNA bir eski zincir taşır.','s. 28'],
-  ['Transkripsiyon (yazılma)','RNA polimerazın DNA\'nın kalıp zincirine göre mRNA sentezlemesi.','s. 38'],
-  ['RNA polimeraz','DNA\'nın gen bölgesini açarak mRNA\'yı sentezleyen ve sonra bölgeyi tekrar sarmal hâle getiren enzim.','s. 38'],
+  ['Transkripsiyon (yazılım)','RNA polimerazın DNA\'nın kalıp zincirine göre mRNA sentezlemesi.','s. 38'],
+  ['RNA polimeraz','DNA\'nın gen bölgesini açarak mRNA\'yı sentezleyen ve sonra bölgeyi tekrar sarmal hâle getiren enzim. Eşlenmede zincirleri helikaz açar; transkripsiyonda bu işi RNA polimerazın kendisi yapar.','s. 38'],
   ['Kalıp zincir','mRNA sentezinde DNA\'nın şifre veren zinciri (TAC ile başlar).','s. 38'],
   ['Kalıp olmayan zincir','mRNA sentezinde DNA\'nın şifre vermeyen zinciri. Okunmaz; ama dizisi mRNA\'ya benzer (T yerine U gelir).','s. 38'],
   ['mRNA (mesajcı RNA)','Protein sentezi için gerekli genetik bilgiyi DNA\'dan alıp ribozoma iletir; kodonları taşır.','s. 24'],
@@ -1833,7 +2044,7 @@ const SOZLUK = [
   ['Antikodon','Kodonlara uygunluk gösteren tRNA\'daki üçlü nükleotit dizisi.','s. 38'],
   ['Başlatma kodonu','AUG. Protein sentezini başlatır ve metiyonini şifreler.','s. 35, 37'],
   ['Durdurma (bitiş) kodonu','UAA, UAG, UGA. tRNA\'da karşılıkları yoktur; protein sentezini sonlandırır.','s. 35, 37'],
-  ['Translasyon (okunma)','mRNA\'nın ribozomda okunarak protein sentezlenmesi.','s. 38'],
+  ['Translasyon (okuma)','mRNA\'nın ribozomda okunarak protein sentezlenmesi.','s. 38'],
   ['Peptit bağı','Amino asitler arasında ribozomda kurulan bağ; her peptit bağında bir molekül su açığa çıkar.','s. 25, 58'],
   ['Polipeptit','Amino asitlerin peptit bağlarıyla bağlanmasıyla oluşan zincir.','s. 38–39'],
   ['Protein','Amino asitlerin peptit bağlarıyla bağlanmasıyla oluşan; yapı elemanı, hormon, enzim, taşıyıcı gibi görevler yapan polimer.','s. 221'],
@@ -1856,7 +2067,7 @@ function depola(k,v){ try{ localStorage.setItem('dnaProtein.'+k, JSON.stringify(
 function oku(k){ try{ const v=localStorage.getItem('dnaProtein.'+k); return v?JSON.parse(v):null; }catch(e){ return null; } }
 
 /* Ortak düzendeki adımlar: her adım bir ya da iki sahneyi kapsar; şerit yalnız o adımın sahnelerini gösterir */
-const GRUPLAR = {dna:[0], eslenme:[1,2], transkripsiyon:[3], kod:[4], translasyon:[5,6], mutasyon:[7,8]};
+const GRUPLAR = {amino:[0], transkripsiyon:[1], kod:[2], translasyon:[3], dogma:[4]};
 function sahneGrubu(i){ return Object.keys(GRUPLAR).find(g=>GRUPLAR[g].includes(i)); }
 let SAHNE_GRUP=null;
 function sahneDugmeleri(){
@@ -1871,7 +2082,7 @@ function sahneDugmeleri(){
 }
 function sahneKur(i, adim=0){
   D.sahne=i; ADIMLAR=SAHNELER[i].adimlar(CTX); D.oynuyor=false; D.tekAdim=false;
-  if(SAHNELER[i].adimlar===sahneDegisim && (MUT.orijinal==null)) mutBaslat(CTX.kalip, CTX.ad);
+  if(ADIMLAR.some(a=>a.etkilesimli) && (MUT.orijinal==null)) mutBaslat(CTX.kalip, CTX.ad);
   const g=sahneGrubu(i); if(g!==SAHNE_GRUP){ SAHNE_GRUP=g; sahneDugmeleri(); }
   [...$('#sahneler').querySelectorAll('button')].forEach(b=>b.classList.toggle('secili',+b.dataset.i===i));
   adimaGit(Math.min(adim,ADIMLAR.length-1),0);
@@ -1910,9 +2121,17 @@ function degisimSigdir(){
     while(d.getBoundingClientRect().width>gen && fs>9){ fs-=.5; d.style.fontSize=fs+'px'; }
   });
   // ok, satır sonunda tek kalmasın: bir sonraki dizi alt satıra geçtiyse ok aşağıyı göstersin
+  const dg=document.getElementById('degisim'); dg.classList.remove('yilan');
   document.querySelectorAll('#degisim .ok').forEach(o=>{ o.classList.remove('asagi'); o.textContent='→'; });
   document.querySelectorAll('#degisim .ok').forEach(o=>{ const o1=o.previousElementSibling, o2=o.nextElementSibling;
     if(o1 && o2 && (o2.offsetTop>o1.offsetTop+5)){ o.classList.add('asagi'); o.textContent='↓'; } });
+  // dört dizi (DNA, mRNA, tRNA, amino asit) iki satıra bölündüyse zikzak düzen: aşağı ok mRNA'nın altındaki tRNA'yı göstersin
+  const oklar=dg.querySelectorAll('.ok');
+  if(dg.querySelectorAll('.zincir-cip').length===4 && dg.querySelector('.ok.asagi')){
+    oklar.forEach((o,i)=>{ o.classList.toggle('asagi',i===1); o.textContent= i===1?'↓':'→'; });
+    dg.classList.add('yilan');
+    if(dg.scrollWidth>dg.clientWidth+2){ dg.classList.remove('yilan'); }
+  }
 }
 addEventListener('resize',degisimSigdir);
 function cipIcerik(d){
@@ -1927,6 +2146,9 @@ function sayacGuncelle(){
 }
 function butonlar(){
   $('#btn-oynat').innerHTML = D.oynuyor ? '⏸ Duraklat' : '▶ Oynat';
+  const bitti = ADIMLAR.length && D.adim>=ADIMLAR.length-1 && (D.t>=1 || ADIMLAR[D.adim].etkilesimli);
+  $('#btn-sonraki').hidden = !bitti;
+  $('#btn-sonraki').textContent = (typeof BOLUM!=='undefined' && BOLUM==='dogma') ? 'Sonuca geç →' : 'Sonraki adım →';
   $('#btn-geri').disabled = D.adim===0;
   $('#btn-ileri').disabled = D.adim>=ADIMLAR.length-1 && D.t>=1;
   const etk = !!ADIMLAR[D.adim].etkilesimli;
@@ -1952,7 +2174,7 @@ function dongu(ts){
     if(D.t<1){ D.t=Math.min(1, D.t+dt*D.hiz/(a.sure||3000)); if(D.t>=1) butonlar(); }
     else {
       D.bekle+=dt*D.hiz;
-      if(D.bekle>1400){ D.bekle=0;
+      if(D.bekle>500){ D.bekle=0;  // alt adımlar arasında kısa bekleme: akış kesilmesin
         if(D.tekAdim){ D.oynuyor=false; D.tekAdim=false; butonlar(); }
         else if(D.adim<ADIMLAR.length-1){ adimaGit(D.adim+1,0); }
         else { D.oynuyor=false; butonlar(); }
@@ -2006,7 +2228,7 @@ function diziUygula(dizi, sessiz){
   $('#dizi-bilgi').innerHTML=`Dizi: <b>${esc(dizi.ad)}</b> · ${esc(kodonGrupla(dizi.kalip).join(' '))}`;
   depola('dizi',{ad:dizi.ad,kalip:dizi.kalip,id:dizi.id,ornek:dizi.ornek||null});
   sahneKur(D.sahne,0);
-  if(!sessiz) bildir('✔ Yeni dizi yüklendi: '+dizi.ad, 'Kalıp DNA: '+kodonGrupla(dizi.kalip).join(' ')+(SAHNELER[D.sahne].adimlar===sahneMeselson||SAHNELER[D.sahne].adimlar===sahneMutasyonNedir?'  ·  (bu sahne diziden bağımsızdır)':''));
+  if(!sessiz) bildir('✔ Yeni dizi yüklendi: '+dizi.ad, 'Kalıp DNA: '+kodonGrupla(dizi.kalip).join(' ')+(false?'  ·  (bu sahne diziden bağımsızdır)':''));
 }
 $('#btn-dizi').onclick=()=>{ hazirListe(); $('#dizi-simdi').innerHTML=`Şu an seçili: <b>${esc(SECILI_DIZI.ad)}</b> · <span style="font-family:Consolas,monospace">${esc(kodonGrupla(SECILI_DIZI.kalip).join(' '))}</span>`; $('#dizi-hata').textContent=''; $('#dizi-uyari').textContent=''; $('#dizi-ortu').classList.add('acik'); };
 $('#hazir-liste').onclick=e=>{ const b=e.target.closest('[data-h]'); if(!b) return; diziUygula(HAZIR[+b.dataset.h]); $('#dizi-ortu').classList.remove('acik'); };
@@ -2022,10 +2244,11 @@ document.querySelectorAll('[data-kapat]').forEach(b=>b.onclick=()=>$('#'+b.datas
 $('#dizi-ortu').onclick=e=>{ if(e.target.id==='dizi-ortu') e.target.classList.remove('acik'); };
 
 /* ---- mod ---- */
-function modSec(m){ D.mod=m; $('#mod-ogretmen').classList.toggle('secili',m==='ogretmen'); $('#mod-soru').classList.toggle('secili',m==='soru'); D.cevaplanan={}; depola('mod',m); adimaGit(D.adim,0); }
-$('#mod-ogretmen').onclick=()=>modSec('ogretmen'); $('#mod-soru').onclick=()=>modSec('soru');
+/* "Sorularla ilerle" modu 2026-12-06'da kaldırıldı (akışı kesiyordu); D.mod hep 'ogretmen'. */
 
 /* ---- kontroller ---- */
+$('#btn-adimadim').onclick=()=>$('#uygulama').classList.toggle('adimadim');
+$('#btn-sonraki').onclick=()=>$('#sim-ileri').click();
 $('#btn-oynat').onclick=oynat; $('#btn-ileri').onclick=ileri; $('#btn-geri').onclick=geri; $('#btn-basa').onclick=basa;
 document.querySelectorAll('.hiz button').forEach(b=>b.onclick=()=>{ D.hiz=+b.dataset.hiz; document.querySelectorAll('.hiz button').forEach(c=>c.classList.toggle('secili',c===b)); });
 $('#btn-tam').onclick=()=>{ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }catch(e){} };
@@ -2085,14 +2308,13 @@ htmlEl.addEventListener('click',e=>{
   if(location.hash==='#test'){
     const r=testleriCalistir(); const pre=$('#test-sonuc'); pre.textContent=r.metin; pre.style.display='block'; document.title=r.ozet; return;
   }
-  const kayitliMod=oku('mod'); if(kayitliMod==='soru'){ D.mod='soru'; $('#mod-ogretmen').classList.remove('secili'); $('#mod-soru').classList.add('secili'); }
   const kd=oku('dizi'); let dizi=HAZIR[0];
   if(kd && kd.kalip && diziDogrula(kd.kalip,'DNA').ok) dizi=HAZIR.find(h=>h.id===kd.id)||{id:kd.id||'ozel',ad:kd.ad||'Kendi diziniz',kalip:kd.kalip,ornek:kd.ornek};
   const ks=oku('sahne'); if(typeof ks==='number' && ks>=0 && ks<SAHNELER.length) D.sahne=ks;
   diziUygula(dizi, true);
   // Doğrudan bir adımı açma (kontrol için): #goster=sahne,adım,t[,diziNo]  ör. #goster=6,5,0.5
   const g=location.hash.match(/^#goster=(\d+),(\d+)(?:,([\d.]+))?(?:,(\d+))?/);
-  if(g){ bolumAc(sahneGrubu(+g[1]-1), true); if(location.hash.includes('&soru')) modSec('soru'); if(g[4]!=null) diziUygula(HAZIR[+g[4]],true); sahneKur(+g[1]-1); adimaGit(Math.min(+g[2]-1,ADIMLAR.length-1), g[3]!=null?+g[3]:1);
+  if(g){ bolumAc(sahneGrubu(+g[1]-1), true); if(g[4]!=null) diziUygula(HAZIR[+g[4]],true); sahneKur(+g[1]-1); adimaGit(Math.min(+g[2]-1,ADIMLAR.length-1), g[3]!=null?+g[3]:1);
     const ip=location.hash.match(/&ipucu=(\w+)/); if(ip) ipucuGoster(ip[1],300,200);
     if(location.hash.includes('&dizi')) $('#btn-dizi').click();
     const hs=location.hash.match(/&hazirsec=(\d)/); if(hs){ $('#btn-dizi').click(); $('#hazir-liste').children[+hs[1]].click(); }
