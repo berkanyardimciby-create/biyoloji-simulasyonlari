@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnorganik Bileşikler</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s9-acik);color:var(--s9-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s9-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s9-yazi)}
+.onbilgi .yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px}
+
+.adimlar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-size:14px}
+.adimlar button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s9)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s9-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s9);background:var(--s9-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.serit{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.ana{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.on{background:var(--s9-acik);border-color:var(--s9);color:var(--s9-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px)}
+.altyazi{font-size:15px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+
+/* özellik kartları */
+.ozellikler{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s9-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+
+/* sınıflandırma */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .ad small{font-weight:500;color:var(--metin-3)}
+.madde .sec2{display:flex;gap:6px}
+.madde .sec2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2)}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* mineraller */
+.mineraller{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.min{min-width:0;min-height:92px;border-radius:12px;border:2px solid var(--cizgi);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.min .sb{font-family:var(--yazi-baslik);font-size:28px;font-weight:700;line-height:1}
+.min .ad{font-size:13.5px;font-weight:600;color:var(--metin-2);text-align:center;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+.min.sec{border-color:var(--s9);background:var(--s9-acik)}
+.min-detay{margin-top:12px}
+.min-detay h3{display:flex;align-items:center;gap:10px;font-size:21px;color:var(--s9-yazi)}
+.min-detay h3 .sb{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:10px;color:#fff;font-size:22px}
+.min-tablo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.min-tablo{grid-template-columns:1fr}}
+.min-tablo div{border-radius:12px;padding:10px 12px;background:var(--kart-acik);border:1px solid var(--cizgi);font-size:16px}
+.min-tablo div b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.3px;color:var(--metin-3);margin-bottom:3px}
+
+/* ek bilgi kartı (TYMM dışı) */
+details.ek-bilgi{border:2px dashed #C9A227;background:#FFFDF4}
+details.ek-bilgi summary{list-style:none;cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+details.ek-bilgi summary::-webkit-details-marker{display:none}
+.ek-rozet{background:#F6E7B0;color:#6B5200;font-weight:700;font-size:13.5px;border-radius:999px;padding:3px 10px}
+.ek-baslik{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--metin)}
+.ek-ac{margin-left:auto;color:var(--metin-3);font-size:14px;border:1px solid var(--cizgi-2);border-radius:999px;padding:4px 12px;background:#fff}
+details.ek-bilgi[open] .ek-ac{background:var(--s9-acik);color:var(--s9-yazi)}
+.ek-not{background:#FBF1CF;border-radius:10px;padding:8px 12px;color:#5A4500;font-size:15px;margin:12px 0}
+.abt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.abt{grid-template-columns:1fr}}
+.abt-asit{border-left:5px solid #D9381E}.abt-baz{border-left:5px solid #3E4FA8}.abt-tuz{border-left:5px solid #5DB84A}
+.ph-kap{max-width:900px;margin:34px 0 0}
+.ph-bar{position:relative;height:30px;border-radius:8px;background:linear-gradient(90deg,#C0392B,#E8541E 14%,#F5A623 28%,#F2C80F 36%,#9CCB3B 44%,#5DB84A 50%,#2FA36B 57%,#1F8A8A 64%,#2A6FB0 72%,#3E4FA8 80%,#5B3A9E 88%,#5A2370)}
+.ph-isaret{position:absolute;top:-10px;width:4px;height:50px;margin-left:-2px;background:#1A1A1A;border-radius:2px;transition:left .35s}
+.ph-isaret::after{content:attr(data-ph);position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.ph-sayi,.ph-uc{display:flex;justify-content:space-between;font-size:14px;color:var(--metin-3);margin-top:3px}
+.ph-sayi{font-weight:700;color:var(--metin-2)}
+.ph-maddeler{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ph-maddeler button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ph-maddeler button i{display:inline-block;width:12px;height:12px;border-radius:50%}
+.ph-maddeler button.on{border-color:var(--s9);background:var(--s9-acik);color:var(--s9-yazi)}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s9-acik);color:var(--s9-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:18%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s9-yazi)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">9. sınıf · Temel bileşenler</span>
+    <h1>İnorganik Bileşikler</h1>
+    <p class="giris">Hücrelerde organik moleküllerin yanı sıra <b>su, mineraller ve tuzlar</b> gibi inorganik bileşikler de bulunur. Basit görünen bu bileşikler yaşam için vazgeçilmezdir. Suyun yapısını, özelliklerini ve minerallerin görevlerini incele.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> atom, elektron ve kovalent bağ (Kimya dersi)</span>
+    <span>➡️ <b>Sonraki konu:</b> Organik Bileşikler <span class="yakinda">hazırlanıyor</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="tanim"><span class="no">2</span>İnorganik bileşikler</button>
+    <button data-adim="yapi"><span class="no">3</span>Suyun yapısı</button>
+    <button data-adim="ozellik"><span class="no">4</span>Suyun özellikleri</button>
+    <button data-adim="mineral"><span class="no">5</span>Mineraller</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="tanim">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. İNORGANİK BİLEŞİKLER -->
+  <section class="bolum" id="b-tanim">
+    <div class="kart">
+      <h2>İnorganik bileşikler nelerdir?</h2>
+      <p class="metin"><b>İnorganik bileşikler</b>, canlılar tarafından üretilmeyen, doğada hazır olarak bulunan bileşiklerdir. Genellikle karbon içermezler. <b>Su, mineraller ve tuzlar</b> inorganik moleküllerdir. Canlılar bunları besinlerle ve suyla dışarıdan hazır olarak alır. <span class="sayfa-no">(s. 45)</span></p>
+      <p class="metin">Hücrenin temel organik molekülleri ise karbohidratlar, yağlar, proteinler ve nükleik asitlerdir; bunları canlılar kendileri üretebilir.</p>
+      <h3 style="margin-top:14px">Genel özellikleri</h3>
+      <div class="ozellikler">
+        <div class="oz"><b>Doğada hazır bulunur</b><span>Canlılar tarafından üretilmez; besinler ve suyla dışarıdan alınır.</span></div>
+        <div class="oz"><b>Sindirilmez</b><span>Küçük yapılı oldukları için sindirime uğramadan kana ve hücrelere geçerler.</span></div>
+        <div class="oz"><b>Hücre zarından geçer</b><span>Sindirilmeden doğrudan hücre zarından geçebilirler.</span></div>
+        <div class="oz"><b>Enerji vermez</b><span>Hücresel solunumda enerji kaynağı olarak kullanılmazlar.</span></div>
+        <div class="oz"><b>Canlı yapısına katılır</b><span>Su hücrenin büyük kısmını oluşturur; kalsiyum ve fosfor kemik ile dişin yapısına katılır.</span></div>
+        <div class="oz"><b>Düzenleyicidir</b><span>Yaşamsal faaliyetlerin düzenlenmesinde görev alır: vücut sıcaklığı, su dengesi, sinir ve kasların çalışması.</span></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hangisi inorganik?</h3>
+      <p class="ince" style="margin:0">Her madde için doğru grubu seç.</p>
+      <div class="siniflar" id="siniflar"></div>
+      <p class="puan" id="sinif-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="yapi">Suyun yapısına geç →</button></div>
+  </section>
+
+  <!-- 3. SUYUN YAPISI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart">
+      <h2>Suyun yapısı</h2>
+      <p class="metin">Su, inorganik moleküllerin en önemlisidir. Doğada ve organizmaların yapısında en çok bulunan maddedir; hücre yapısının büyük kısmını oluşturur. <span class="sayfa-no">(s. 45)</span></p>
+      <div class="iki" style="margin-top:10px">
+        <div>
+          <div class="sahne"><svg id="svg-molekul" viewBox="0 0 600 440" role="img" aria-label="Su molekülü: bir oksijen ve iki hidrojen atomu"></svg></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme on" id="btn-elektron" aria-pressed="true">Paylaşılan elektronlar</button>
+            <button class="dugme on" id="btn-yuk" aria-pressed="true">Kısmi yükler (δ)</button>
+          </div>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Su molekülü <b>iki hidrojen</b> ve <b>bir oksijen</b> atomundan oluşur. Atomlar bir araya gelirken aralarında <b>elektron paylaşımı</b> gerçekleşir.</p>
+          <p class="metin">Oksijenin elektron çekme gücü (elektronegatifliği) fazla olduğu için paylaşılan elektronları kendine doğru daha çok çeker. Böylece oksijen tarafı kısmen <b>negatif (δ−)</b>, hidrojen tarafları kısmen <b>pozitif (δ+)</b> yüklenir. Su molekülü bu nedenle <b>asimetrik</b> yapıdadır; bu yapıya <b>polarite</b> denir. <span class="sayfa-no">(s. 46–47)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Su molekülleri birbirini çeker</h3>
+      <div class="iki">
+        <div>
+          <div class="sahne"><svg id="svg-ag" viewBox="0 0 600 380" role="img" aria-label="Hareket eden su molekülleri ve aralarındaki çekim"></svg></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme on" id="btn-bag" aria-pressed="true">Moleküller arası çekimi göster</button>
+          </div>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Bir molekülün kısmen pozitif hidrojeni, komşu molekülün kısmen negatif oksijenini çeker. Bu zayıf çekime <b>hidrojen bağı</b> denir; kesik çizgilerle gösterildi. Moleküller hareket ettikçe bu bağlar sürekli kopar ve yeniden kurulur.</p>
+          <p class="metin">Polarite, suyun diğer moleküllerle nasıl etkileşime girdiğini belirler. Suyun <b>adezyon, kohezyon, yüzey gerilimi, ısı tutma kapasitesi ve çözücülük</b> gibi özellikleri bu yapıdan kaynaklanır. <span class="sayfa-no">(s. 47)</span></p>
+          <button class="btn btn-ana" data-git="ozellik">Suyun özelliklerine geç →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SUYUN ÖZELLİKLERİ -->
+  <section class="bolum" id="b-ozellik">
+    <div class="kart">
+      <h2>Suyun özellikleri</h2>
+      <p class="ince" style="margin:0 0 10px">Bir özellik seç; canlandırmayı izle ve günlük hayattaki örneğini oku.</p>
+      <div class="serit" id="oz-serit">
+        <button data-oz="adkoh" class="on">Adezyon ve kohezyon</button>
+        <button data-oz="yuzey">Yüzey gerilimi</button>
+        <button data-oz="cozucu">Çözücülük</button>
+        <button data-oz="isi">Isı kapasitesi</button>
+        <button data-oz="buz">Buzun yüzmesi</button>
+      </div>
+      <div class="iki">
+        <div>
+          <div class="sahne"><svg id="svg-oz" viewBox="0 0 600 440" role="img" aria-label="Suyun özelliğini gösteren canlandırma"></svg></div>
+          <div class="satir" id="oz-kontrol" style="margin-top:10px"></div>
+          <p class="altyazi" id="oz-altyazi"></p>
+        </div>
+        <div>
+          <h3 id="oz-baslik" style="font-size:20px;color:var(--s9-yazi)"></h3>
+          <div class="metin" id="oz-metin"></div>
+          <div class="oz" style="margin-top:12px"><b>🌍 Günlük hayatta / canlılarda</b><span id="oz-ornek"></span></div>
+          <div id="oz-video" hidden style="margin-top:12px">
+            <video id="bocek-video" src="bocek-su-yuzeyi.mp4" loop muted playsinline preload="metadata" style="width:100%;border-radius:12px;display:block;background:#000"></video>
+            <p class="ince" style="margin:6px 0 0;font-size:14px">Su yüzeyinde yürüyen böcek. Ayakların suya batmadığına, yalnızca yüzeyde küçük halkalar oluşturduğuna dikkat et. <i>Video yapay zekâ ile üretilmiştir.</i></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="mineral">Minerallere geç →</button></div>
+  </section>
+
+  <!-- 5. MİNERALLER -->
+  <section class="bolum" id="b-mineral">
+    <div class="kart">
+      <h2>Mineraller</h2>
+      <p class="metin">Mineraller, organizmaların ihtiyaç duyduğu ama kendi bünyesinde üretemediği inorganik moleküllerdir. Doğal olarak toprakta, suda ve kayalarda bulunurlar. <b>Bitkiler</b> mineralleri suda çözünmüş olarak topraktan alır; <b>hayvanlar</b> ise bitkileri ve içme suyunu tüketerek mineralleri vücutlarına alır. <span class="sayfa-no">(s. 51)</span></p>
+      <p class="metin">Mineraller kemiklerin güçlenmesinde, kas ve sinir sisteminin çalışmasında, su dengesinin düzenlenmesinde görev alır; hormonların ve enzimlerin yapısını destekler. Eksikliklerinde çeşitli sağlık sorunları ortaya çıkar. Bu nedenle <b>yeterli ve dengeli beslenmek</b> gerekir.</p>
+    </div>
+    <div class="kart">
+      <h3>Bir minerale dokun</h3>
+      <div class="mineraller" id="mineraller"></div>
+      <div class="min-detay" id="min-detay"></div>
+      <p class="ince" style="margin:10px 0 0">Bilgiler ders kitabındaki "Mineraller ve Görevleri ile İlgili Çalışma Kâğıdı"ndan (Form 8, s. 170) alınmıştır.</p>
+    </div>
+    <details class="kart ek-bilgi" id="ek-asit">
+      <summary><span class="ek-rozet">Ek bilgi · TYMM dışı</span> <span class="ek-baslik">Asitler, bazlar ve tuzlar</span> <span class="ek-ac">aç / kapat</span></summary>
+      <p class="ek-not">Bu konu 9. sınıf Biyoloji öğretim programında (TYMM) yer almaz; ayrıntısını Kimya dersinde göreceksin. Canlılarla ilgisini kısaca tanıman için eklendi. Kontrol testine dahil değildir.</p>
+      <div class="abt">
+        <div class="oz abt-asit"><b>Asit</b><span>Suda çözündüğünde ortama <b>H⁺ (hidrojen iyonu)</b> verir. Tadı ekşidir, mavi turnusol kâğıdını kırmızıya çevirir. <i>Örnek:</i> mide özsuyundaki hidroklorik asit (HCl), limon, sirke.</span></div>
+        <div class="oz abt-baz"><b>Baz</b><span>Suda çözündüğünde ortama <b>OH⁻ (hidroksit iyonu)</b> verir. Tadı acıdır, ele kayganlık hissi verir, kırmızı turnusol kâğıdını maviye çevirir. <i>Örnek:</i> sabun, çamaşır suyu, sodyum hidroksit (NaOH).</span></div>
+        <div class="oz abt-tuz"><b>Tuz</b><span>Bir asit ile bir baz tepkimeye girdiğinde <b>tuz ve su</b> oluşur (nötrleşme). Tuzlar suda iyonlarına ayrışır. <i>Örnek:</i> sofra tuzu (NaCl), kemiklerdeki kalsiyum fosfat, yumurta kabuğundaki kalsiyum karbonat.</span></div>
+      </div>
+      <p class="ince" style="margin:8px 0 0">HCl + NaOH → NaCl + H₂O &nbsp;·&nbsp; Asit ve bazların bir kısmı inorganiktir (HCl, NaOH); limondaki sitrik asit, kaslarda oluşan laktik asit gibi bazıları ise organiktir.</p>
+
+      <h3 style="margin-top:16px">Turnusol kâğıdı deneyi</h3>
+      <p class="metin" style="margin-top:0">Turnusol kâğıdı bir <b>ayıraçtır</b>: asit ya da baza değince rengi değişir. Bir çözelti seç; mavi ve kırmızı turnusol kâğıtlarını içine batır.</p>
+      <div class="iki" style="margin-top:6px">
+        <div>
+          <div class="sahne"><svg id="svg-turnusol" viewBox="0 0 600 330" role="img" aria-label="Turnusol kâğıdı deneyi: beher ve iki turnusol kâğıdı"></svg></div>
+          <div class="satir" id="trn-dugmeler" style="margin-top:10px"></div>
+        </div>
+        <div>
+          <div class="oz" id="trn-sonuc"><b>Bir çözelti seç</b><span>Kâğıtlar çözeltiye batırılacak; ıslanan kısmın rengine dikkat et.</span></div>
+          <div class="tablo-kap" style="margin-top:10px">
+            <table class="ozet" style="min-width:0">
+              <thead><tr><th></th><th>Mavi turnusol</th><th>Kırmızı turnusol</th></tr></thead>
+              <tbody>
+                <tr><th>Asit</th><td>Kırmızı olur</td><td>Değişmez</td></tr>
+                <tr><th>Nötr</th><td>Değişmez</td><td>Değişmez</td></tr>
+                <tr><th>Baz</th><td>Değişmez</td><td>Mavi olur</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px">pH cetveli</h3>
+      <p class="metin" style="margin-top:0">Bir çözeltinin ne kadar asidik ya da bazik olduğu <b>pH</b> ile ölçülür: 7 nötr, 7'den küçük asidik, 7'den büyük baziktir. Bir maddeye dokun, cetvelde yerini gör.</p>
+      <div class="ph-kap">
+        <div class="ph-bar"><div class="ph-isaret" id="ph-isaret" hidden></div></div>
+        <div class="ph-sayi"><span>0</span><span>7</span><span>14</span></div>
+        <div class="ph-uc"><span>← asidik</span><span>nötr</span><span>bazik →</span></div>
+      </div>
+      <div class="ph-maddeler" id="ph-maddeler"></div>
+      <div class="oz" id="ph-bilgi" style="margin-top:10px"><b>Bir madde seç</b><span>Vücut sıvıları ve günlük hayattan maddeler farklı pH değerlerine sahiptir.</span></div>
+
+      <h3 style="margin-top:16px">Canlılar için önemi</h3>
+      <ul class="metin" style="margin-top:4px">
+        <li>Vücut sıvılarında asit-baz dengesinin korunması homeostazinin bir parçasıdır <span class="sayfa-no">(s. 39)</span>. Kanın pH'si 7,35–7,45 gibi dar bir aralıkta tutulur.</li>
+        <li>Her enzim belirli bir pH'de en iyi çalışır: mide enzimi pepsin asidik, ince bağırsak enzimi tripsin bazik ortamda çalışır <span class="sayfa-no">(s. 67)</span>. Ayrıntısı Organik Bileşikler'deki enzimler konusundadır.</li>
+        <li>Mide asidi besinlerle gelen mikroorganizmaların çoğunu öldürür.</li>
+        <li>Toprağın pH'si bitkilerin mineral almasını etkiler. Asit yağmurları göl ve toprakların pH'sini düşürerek canlılara zarar verir.</li>
+      </ul>
+    </details>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Suyun özellikleri</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Özellik</th><th>Ne demek?</th><th>Canlılar için önemi / örnek</th></tr></thead>
+          <tbody>
+            <tr><th>Adezyon</th><td>Farklı moleküllerin birbirini çekmesi (su–cam, su–bitki borusu).</td><td>Suyun cam yüzeye tutunması; damlacıkların yaprağa tutunması.</td></tr>
+            <tr><th>Kohezyon</th><td>Aynı tür moleküllerin birbirini çekmesi (su–su).</td><td>Su damlası oluşması, dolu bardağın ağzında bombe. Adezyonla birlikte bitkilerde suyun köklerden yapraklara taşınması.</td></tr>
+            <tr><th>Yüzey gerilimi</th><td>Kohezyon nedeniyle su yüzeyinin görünmez bir film gibi davranması.</td><td>Bazı küçük canlıların su yüzeyinde batmadan yürümesi.</td></tr>
+            <tr><th>Çözücülük</th><td>Polar bir çözücü olan suda pek çok madde çözünür.</td><td>Besinlerin taşınması, kimyasal tepkimeler; bitkilerin topraktaki mineralleri alması.</td></tr>
+            <tr><th>Isı kapasitesi</th><td>Suyun sıcaklığını değiştirmek için çok ısı gerekir; geç ısınır, geç soğur.</td><td>Canlıları ani sıcaklık değişimlerinden korur.</td></tr>
+            <tr><th>Yoğunluk</th><td>Buzun yoğunluğu sıvı sudan düşüktür; buz suyun üstünde yüzer.</td><td>Göllerin yüzeyi donar, altı sıvı kalır; su altındaki canlılar korunur.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>İnorganik bileşikler canlılar tarafından üretilmez, doğada hazır bulunur. <b>Su, mineraller ve tuzlar</b> inorganiktir.</li>
+        <li>İnorganik bileşikler sindirilmeden hücre zarından geçer, enerji vermez; canlının yapısına katılır ve yaşamsal faaliyetleri düzenler.</li>
+        <li>Su molekülü <b>polardır</b>: oksijen kısmen negatif, hidrojenler kısmen pozitiftir. Suyun özellikleri bu yapıdan kaynaklanır.</li>
+        <li>Mineraller bitkilere topraktan, hayvanlara besin ve sudan geçer. Eksiklikleri hastalıklara yol açar; <b>yeterli ve dengeli beslenme</b> önemlidir.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 7. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">9. Sınıf Biyoloji · 1. Tema: Yaşam · 1.5 İnorganik Moleküller. Kavramlar ve sayfa numaraları MEB 9. sınıf Biyoloji ders kitabına göredir; çizimler ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+var NS = 'http://www.w3.org/2000/svg';
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+var RENK = { O: '#E2483D', H: '#F4F6F8', Hk: '#9AA5B1', su: '#4DA3E0', suA: '#CFE8FA', bag: '#1D5FA8', koh: '#E08A1E', adh: '#2E7D3A' };
+
+/* ---------- ortak çizim parçaları ---------- */
+// Su molekülü: (x,y) oksijen merkezi, a = açı (radyan, H'lerin ortalama yönü), r = oksijen yarıçapı
+function suMol(x, y, a, r, o) {
+  o = o || {};
+  var aci = 52.25 * Math.PI / 180, d = r * (o.dk || 1.25), rh = r * 0.62, s = '';
+  var h1x = x + Math.cos(a - aci) * d, h1y = y + Math.sin(a - aci) * d;
+  var h2x = x + Math.cos(a + aci) * d, h2y = y + Math.sin(a + aci) * d;
+  s += '<circle cx="' + f(h1x) + '" cy="' + f(h1y) + '" r="' + f(rh) + '" fill="' + RENK.H + '" stroke="' + RENK.Hk + '" stroke-width="' + (o.ince ? 1 : 2) + '"/>';
+  s += '<circle cx="' + f(h2x) + '" cy="' + f(h2y) + '" r="' + f(rh) + '" fill="' + RENK.H + '" stroke="' + RENK.Hk + '" stroke-width="' + (o.ince ? 1 : 2) + '"/>';
+  s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + RENK.O + '" stroke="#A8322A" stroke-width="' + (o.ince ? 1 : 2) + '"/>';
+  if (o.harf) s += '<text x="' + f(x) + '" y="' + f(y + r * 0.38) + '" text-anchor="middle" font-size="' + f(r * 1.05) + '" font-weight="700" fill="#fff">O</text>' +
+    '<text x="' + f(h1x) + '" y="' + f(h1y + rh * 0.4) + '" text-anchor="middle" font-size="' + f(rh * 1.1) + '" font-weight="700" fill="#3A4540">H</text>' +
+    '<text x="' + f(h2x) + '" y="' + f(h2y + rh * 0.4) + '" text-anchor="middle" font-size="' + f(rh * 1.1) + '" font-weight="700" fill="#3A4540">H</text>';
+  return { s: s, h: [[h1x, h1y], [h2x, h2y]] };
+}
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">' + t + '</text>';
+}
+function etiket(x, y, t, o) {
+  o = o || {};
+  var b = o.b || 16, w = t.length * b * 0.56 + 18;
+  return '<g' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '><rect x="' + f(x - w / 2) + '" y="' + f(y - b * 0.95) + '" width="' + f(w) + '" height="' + f(b * 1.65) + '" rx="8" fill="' + (o.z || '#fff') + '" stroke="' + (o.c || '#C9CFC9') + '" stroke-width="1.5"/>' + yazi(x, y + b * 0.05, t, { b: b, k: o.k, r: o.r }) + '</g>';
+}
+function ok(x1, y1, x2, y2, renk, k) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(12, k * 3.6), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"/>';
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'ozellik') ozAc(ozAktif); else bocekVideo(false);
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   2. HANGİSİ İNORGANİK?
+   ===================================================================== */
+var MADDELER = [
+  ['Su', 'H₂O', 'i', 'Su, inorganik moleküllerin en önemlisidir.'],
+  ['Sofra tuzu', 'NaCl', 'i', 'Tuzlar inorganiktir; sodyum ve klor mineralleri içerir.'],
+  ['Glikoz', 'şeker', 'o', 'Glikoz bir karbohidrattır; canlılar tarafından (ör. fotosentezle) üretilir.'],
+  ['Kalsiyum', 'Ca', 'i', 'Kalsiyum bir mineraldir; kemik ve dişin yapısına katılır.'],
+  ['Protein', '', 'o', 'Proteinler canlılar tarafından ribozomlarda üretilir.'],
+  ['Demir', 'Fe', 'i', 'Demir bir mineraldir; kanda oksijen taşınmasında görev alır.'],
+  ['Nişasta', '', 'o', 'Nişasta bitkilerin ürettiği bir karbohidrattır.'],
+  ['İyot', 'I', 'i', 'İyot bir mineraldir; tiroksin hormonunun üretimi için gereklidir.'],
+  ['Yağ', '', 'o', 'Yağlar canlılar tarafından üretilen organik moleküllerdir.'],
+  ['DNA', '', 'o', 'DNA bir nükleik asittir; organiktir.']
+];
+var sinifCevap = MADDELER.map(function () { return null; });
+MADDELER.forEach(function (m, i) {
+  var d = document.createElement('div'); d.className = 'madde';
+  d.innerHTML = '<div class="ad">' + m[0] + (m[1] ? ' <small>' + m[1] + '</small>' : '') + '</div><div class="sec2"><button data-v="i">İnorganik</button><button data-v="o">Organik</button></div><div class="not" hidden></div>';
+  d.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (sinifCevap[i] != null) return;
+      sinifCevap[i] = b.dataset.v;
+      var ok2 = b.dataset.v === m[2];
+      d.classList.add(ok2 ? 'dogru' : 'yanlis');
+      d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[2]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+      var n = d.querySelector('.not'); n.hidden = false; n.textContent = (ok2 ? '✓ ' : '✗ ') + m[3];
+      var cev = sinifCevap.filter(function (x) { return x != null; }).length;
+      var dg = sinifCevap.filter(function (x, k) { return x === MADDELER[k][2]; }).length;
+      $('#sinif-puan').textContent = cev === MADDELER.length ? dg + ' / ' + MADDELER.length + ' doğru' : '';
+    });
+  });
+  $('#siniflar').appendChild(d);
+});
+
+/* =====================================================================
+   3. SUYUN YAPISI
+   ===================================================================== */
+var gElektron = true, gYuk = true, gBag = true;
+function molekulCiz(t) {
+  var s = '', x = 300, y = 170, r = 62, a = Math.PI / 2;
+  var m = suMol(x, y, a, r, { harf: true, dk: 1.6 });
+  // atomlar arası bağ çizgisi
+  m.h.forEach(function (h) { s += '<line x1="' + x + '" y1="' + y + '" x2="' + f(h[0]) + '" y2="' + f(h[1]) + '" stroke="#8A949E" stroke-width="8"/>'; });
+  s += m.s;
+  if (gElektron) {
+    m.h.forEach(function (h) {
+      // paylaşılan elektron çifti: iki atomun arasında ama oksijene daha yakın
+      var dd = Math.hypot(h[0] - x, h[1] - y), p = (r + 6) / dd + 0.015 * Math.sin(t * 3);
+      var ex = lerp(x, h[0], p), ey = lerp(y, h[1], p);
+      var nx = -(h[1] - y), ny = (h[0] - x), nl = Math.hypot(nx, ny); nx /= nl; ny /= nl;
+      s += '<circle cx="' + f(ex + nx * 9) + '" cy="' + f(ey + ny * 9) + '" r="6.5" fill="#FFD43B" stroke="#8A6D00" stroke-width="1.5"/>';
+      s += '<circle cx="' + f(ex - nx * 9) + '" cy="' + f(ey - ny * 9) + '" r="6.5" fill="#FFD43B" stroke="#8A6D00" stroke-width="1.5"/>';
+    });
+    s += etiket(470, 112, 'Paylaşılan elektronlar', { b: 15, r: '#6B5300', c: '#E6C23A' });
+    s += ok(470, 124, 372, 228, '#B38B00', 2.5);
+  }
+  if (gYuk) {
+    s += yazi(300, 92, 'δ−', { b: 34, k: 1, r: '#C0392B' });
+    s += yazi(196, 318, 'δ+', { b: 30, k: 1, r: '#1D5FA8' });
+    s += yazi(404, 318, 'δ+', { b: 30, k: 1, r: '#1D5FA8' });
+    s += yazi(300, 420, 'Oksijen tarafı kısmen negatif, hidrojen tarafları kısmen pozitif', { b: 15, r: '#3A4540' });
+  }
+  s += yazi(300, 40, 'Su molekülü (H₂O)', { b: 22, k: 1, r: '#123F66' });
+  $('#svg-molekul').innerHTML = s;
+}
+// moleküller arası çekim: basit hareket
+var AG = [];
+(function () {
+  var sat = 4, sut = 6;
+  for (var i = 0; i < sat; i++) for (var j = 0; j < sut; j++) {
+    AG.push({ x: 60 + j * 88 + (i % 2) * 34 + Math.random() * 10, y: 55 + i * 80 + Math.random() * 10, vx: (Math.random() - 0.5) * 22, vy: (Math.random() - 0.5) * 22, a: Math.random() * 6.28, va: (Math.random() - 0.5) * 1.2 });
+  }
+})();
+function agCiz(dt) {
+  var s = '', W = 600, H = 380, r = 17, lst = [];
+  AG.forEach(function (m) {
+    m.x += m.vx * dt; m.y += m.vy * dt; m.a += m.va * dt;
+    if (m.x < 30 || m.x > W - 30) m.vx *= -1; if (m.y < 30 || m.y > H - 30) m.vy *= -1;
+    m.x = cl(m.x, 30, W - 30); m.y = cl(m.y, 30, H - 30);
+    var aci = 52.25 * Math.PI / 180, d = r * 1.25;
+    m.h = [[m.x + Math.cos(m.a - aci) * d, m.y + Math.sin(m.a - aci) * d], [m.x + Math.cos(m.a + aci) * d, m.y + Math.sin(m.a + aci) * d]];
+  });
+  if (gBag) {
+    AG.forEach(function (m, i) {
+      m.h.forEach(function (h) {
+        var en = null, ed = 1e9;
+        AG.forEach(function (n, j) { if (i === j) return; var dd = Math.hypot(n.x - h[0], n.y - h[1]); if (dd < ed) { ed = dd; en = n; } });
+        if (en && ed < 78 && ed > r) {
+          var op = cl((78 - ed) / 30, 0.35, 1);
+          lst.push('<line x1="' + f(h[0]) + '" y1="' + f(h[1]) + '" x2="' + f(en.x) + '" y2="' + f(en.y) + '" stroke="' + RENK.bag + '" stroke-width="2.5" stroke-dasharray="5 5" opacity="' + f(op) + '"/>');
+        }
+      });
+    });
+  }
+  s += lst.join('');
+  AG.forEach(function (m) { s += suMol(m.x, m.y, m.a, r, { ince: true }).s; });
+  if (gBag) s += etiket(500, 362, '- - -  hidrojen bağı', { b: 15, r: RENK.bag });
+  $('#svg-ag').innerHTML = s;
+}
+function dugmeBagla(id, cb) {
+  var b = $(id);
+  b.addEventListener('click', function () { var v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); b.classList.toggle('on', v); cb(v); });
+}
+dugmeBagla('#btn-elektron', function (v) { gElektron = v; });
+dugmeBagla('#btn-yuk', function (v) { gYuk = v; });
+dugmeBagla('#btn-bag', function (v) { gBag = v; });
+
+/* =====================================================================
+   4. SUYUN ÖZELLİKLERİ
+   ===================================================================== */
+var OZ = {
+  adkoh: { b: 'Adezyon ve kohezyon',
+    m: '<p><b>Adezyon</b>, farklı moleküllerin birbirini çekmesidir: suyun cam yüzeye tutunması ya da bir yüzeyde yayılması gibi. <b>Kohezyon</b> ise aynı tür moleküllerin birbirini çekmesidir: suyun damla oluşturması ya da dolu bir tüpün ağzında bombe yapması gibi. <span class="sayfa-no">(s. 50)</span></p><p>Bitkilerde suyun köklerden yapraklara taşınması, suyun adezyon ve kohezyon özelliğiyle sağlanır.</p>',
+    o: 'Ağaçlarda su, metrelerce yukarıdaki yapraklara kadar ince borularda kesintisiz bir sütun olarak çıkar. Yaprak üzerindeki su damlaları dağılmadan durur ve yaprağa tutunur.' },
+  yuzey: { b: 'Yüzey gerilimi',
+    m: '<p>Su molekülleri arasındaki yüksek kohezyon kuvveti nedeniyle su, yüzeyinde görünmez bir film varmış gibi davranır. Bu duruma <b>yüzey gerilimi</b> denir. <span class="sayfa-no">(s. 51)</span></p><p>Yüzeydeki moleküllerin üstünde su yoktur; bu moleküller yanlara ve aşağıya doğru çekilir. Bu yüzden yüzey gergin bir zar gibi olur.</p>',
+    o: 'Bazı küçük canlılar su yüzeyinde batmadan yürüyebilir. Bunun nedeni su molekülleri arasındaki kohezyon kuvvetinin, böcek ayağı ile su arasındaki adezyon kuvvetinden büyük olmasıdır.' },
+  cozucu: { b: 'Çözücülük',
+    m: '<p>Su <b>polar bir çözücüdür</b>; içinde pek çok madde yüksek oranda çözünebilir. Suyun kısmen negatif oksijen tarafı pozitif iyonlara, kısmen pozitif hidrojen tarafı negatif iyonlara yönelir ve iyonları birbirinden ayırarak sarar. <span class="sayfa-no">(s. 51)</span></p><p>Bu özellik sayesinde organizmada kimyasal tepkimeler gerçekleşir, besinler taşınır ve metabolik atıklar uzaklaştırılır.</p>',
+    o: 'Bitkiler topraktaki mineralleri suda çözünmüş olarak alır. Kanımızdaki su, besinleri ve atıkları çözünmüş hâlde taşır.' },
+  isi: { b: 'Isı kapasitesi',
+    m: '<p><b>Isı kapasitesi</b>, bir maddenin sıcaklığını 1 °C değiştirmek için gerekli ısı miktarıdır. Suyun ısı kapasitesi oldukça yüksektir: aynı ısıyı alan sıvı yağa göre <b>daha geç ısınır, daha geç soğur</b>. <span class="sayfa-no">(s. 51)</span></p><p>Sıcaklık değişimlerine karşı dirençli olmasını sağlayan bu özellik, canlıları ani sıcaklık değişimlerine karşı korur.</p>',
+    o: 'Vücudumuzun büyük kısmı su olduğu için vücut sıcaklığı kolay kolay değişmez. Deniz ve göl kenarlarında gece ile gündüz arasındaki sıcaklık farkı daha azdır.' },
+  buz: { b: 'Buzun yüzmesi (yoğunluk)',
+    m: '<p>Düşük sıcaklıklarda katılaşan suyun <b>yoğunluğu sıvı hâlden daha düşüktür</b>. Buzda moleküller düzenli ve aralıklı dizilir; bu yüzden buz suyun üstünde yüzer. <span class="sayfa-no">(s. 51)</span></p><p>Soğuk havalarda su yüzeyi buzla kaplanır, alttaki su sıvı kalır. Bu durum su altındaki ekosistemleri soğuk havanın etkisinden korur.</p>',
+    o: 'Kışın göllerin yüzeyi donar ama balıklar ve diğer canlılar buzun altındaki sıvı suda yaşamaya devam eder.' }
+};
+var ozAktif = 'adkoh', ozT = 0, ozDurum = {};
+function ozAc(k) {
+  ozAktif = k; ozT = 0; ozDurum = { bas: 0 };
+  document.querySelectorAll('#oz-serit button').forEach(function (b) { b.classList.toggle('on', b.dataset.oz === k); });
+  $('#oz-baslik').textContent = OZ[k].b; $('#oz-metin').innerHTML = OZ[k].m; $('#oz-ornek').textContent = OZ[k].o;
+  var kn = $('#oz-kontrol'); kn.innerHTML = '';
+  function dg(ad, fn, ana) { var b = document.createElement('button'); b.className = 'dugme' + (ana ? ' ana' : ''); b.textContent = ad; b.addEventListener('click', fn); kn.appendChild(b); return b; }
+  if (k === 'adkoh') {
+    ozDurum.goster = 'ikisi';
+    var bt = [dg('İkisi birlikte', function () { sec('ikisi'); }), dg('Yalnız kohezyon', function () { sec('koh'); }), dg('Yalnız adezyon', function () { sec('adh'); })];
+    var sec = function (v) { ozDurum.goster = v; bt.forEach(function (b, i) { b.classList.toggle('on', ['ikisi', 'koh', 'adh'][i] === v); }); };
+    sec('ikisi');
+  } else if (k === 'yuzey') {
+    ozDurum.yakin = false;
+    var by = dg('Yüzeyi yakından gör', function () { ozDurum.yakin = !ozDurum.yakin; by.classList.toggle('on', ozDurum.yakin); by.textContent = ozDurum.yakin ? 'Böceği gör' : 'Yüzeyi yakından gör'; });
+  } else if (k === 'cozucu') {
+    ozDurum.atildi = true; ozDurum.bas = 1.2; // kart açılınca kendiliğinden başlar
+    dg('↻ Tekrar başlat', function () { ozDurum.bas = ozT + 0.8; ozDurum.atildi = true; }, true);
+  } else if (k === 'isi') {
+    ozDurum.dk = 0; ozDurum.mod = 'bekle'; ozDurum.su = 20; ozDurum.yag = 20; ozDurum.kayit = [[0, 20, 20]];
+    dg('🔥 Isıt (10 dk)', function () { if (ozDurum.mod === 'bekle') ozDurum.mod = 'isit'; }, true);
+    dg('❄️ Soğumaya bırak (10 dk)', function () { if (ozDurum.mod === 'isitti') ozDurum.mod = 'sogut'; });
+    dg('Baştan', function () { ozAc('isi'); });
+  } else if (k === 'buz') {
+    ozDurum.sic = 8;
+    var lbl = document.createElement('label'); lbl.className = 'satir'; lbl.style.fontWeight = '600';
+    lbl.innerHTML = 'Hava sıcaklığı: <input type="range" min="-12" max="12" step="1" value="8" style="width:220px;min-height:44px"> <span>8 °C</span>';
+    lbl.querySelector('input').addEventListener('input', function (e) { ozDurum.sic = +e.target.value; lbl.querySelector('span').textContent = e.target.value + ' °C'; });
+    kn.appendChild(lbl); ozDurum.buz = 0;
+  }
+  $('#oz-altyazi').textContent = '';
+  bocekVideo(k === 'yuzey');
+}
+function bocekVideo(ac) {
+  var kap = $('#oz-video'), v = $('#bocek-video'); if (!kap || !v) return;
+  kap.hidden = !ac;
+  if (ac) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+}
+document.querySelectorAll('#oz-serit button').forEach(function (b) { b.addEventListener('click', function () { ozAc(b.dataset.oz); }); });
+
+function ozCiz(dt) {
+  ozT += dt; var t = ozT, s = '', alt = '';
+  if (ozAktif === 'adkoh') {
+    // bitki borusu: iki duvar, içinde yükselen su sütunu
+    var x1 = 220, x2 = 380, yU = 40, yA = 420, R = 15;
+    s += yazi(300, 28, 'Bitkide su taşıyan ince boru (büyütülmüş)', { b: 16, k: 1, r: '#2E5E2E' });
+    s += '<rect x="' + (x1 - 26) + '" y="' + yU + '" width="26" height="' + (yA - yU) + '" fill="#A8D08D" stroke="#5E8C46" stroke-width="2"/>';
+    s += '<rect x="' + x2 + '" y="' + yU + '" width="26" height="' + (yA - yU) + '" fill="#A8D08D" stroke="#5E8C46" stroke-width="2"/>';
+    var yol2 = t * 22, tur = Math.floor(yol2 / 42), kayma = yol2 - tur * 42, mol = [];
+    for (var i = -1; i < 12; i++) { var y = yA - 10 - i * 42 - kayma; if (y < yU + 18 || y > yA - 8) continue;
+      var sira = i - tur; // molekül sırası: dönüşte sıçrama olmasın
+      for (var j = 0; j < 3; j++) mol.push({ x: x1 + 28 + j * 52 + ((sira % 2) ? 12 : 0), y: y + (j === 1 ? 8 : 0), a: Math.PI / 2 + Math.sin(t * 2 + sira + j) * 0.6, j: j }); }
+    var g = ozDurum.goster;
+    if (g !== 'adh') mol.forEach(function (m, ii) { mol.forEach(function (n, jj) { if (jj <= ii) return; var d = Math.hypot(m.x - n.x, m.y - n.y); if (d < 60) s += '<line x1="' + f(m.x) + '" y1="' + f(m.y) + '" x2="' + f(n.x) + '" y2="' + f(n.y) + '" stroke="' + RENK.koh + '" stroke-width="3" stroke-dasharray="5 4"/>'; }); });
+    if (g !== 'koh') mol.forEach(function (m) { if (m.j === 0) s += '<line x1="' + x1 + '" y1="' + f(m.y) + '" x2="' + f(m.x) + '" y2="' + f(m.y) + '" stroke="' + RENK.adh + '" stroke-width="3.5" stroke-dasharray="5 4"/>'; if (m.j === 2 && m.x + 30 > x2 - 40) s += '<line x1="' + f(m.x) + '" y1="' + f(m.y) + '" x2="' + x2 + '" y2="' + f(m.y) + '" stroke="' + RENK.adh + '" stroke-width="3.5" stroke-dasharray="5 4"/>'; });
+    mol.forEach(function (m) { s += suMol(m.x, m.y, m.a, R, { ince: true }).s; });
+    s += ok(470, 360, 470, 120, '#1D5FA8', 5) + yazi(470, 395, 'Suyun', { b: 15, k: 1, r: '#1D5FA8' }) + yazi(470, 413, 'yükselişi', { b: 15, k: 1, r: '#1D5FA8' });
+    if (g !== 'adh') s += etiket(110, 150, 'Kohezyon: su–su', { b: 16, k: 1, r: '#8A4F00', c: RENK.koh });
+    if (g !== 'koh') s += etiket(110, 230, 'Adezyon: su–boru', { b: 16, k: 1, r: '#1B5326', c: RENK.adh });
+    alt = g === 'koh' ? 'Turuncu çizgiler: su molekülleri birbirini çeker ve kopmayan bir sütun oluşturur.' : g === 'adh' ? 'Yeşil çizgiler: su molekülleri borunun duvarına tutunur.' : 'Su molekülleri hem birbirini (kohezyon) hem boru duvarını (adezyon) çeker; su sütunu yukarı taşınır.';
+  } else if (ozAktif === 'yuzey') {
+    var su = 250;
+    if (!ozDurum.yakin) {
+      s += '<rect x="0" y="0" width="600" height="' + su + '" fill="#F1F8FD"/>';
+      s += '<rect x="0" y="' + su + '" width="600" height="' + (440 - su) + '" fill="' + RENK.suA + '"/>';
+      var bx = 120 + ((t * 40) % 420), ay = [-60, -10, 45], yol = '';
+      // yüzey çizgisi, ayak altlarında çukur
+      var p = []; for (var x = 0; x <= 600; x += 6) { var dy = 0; ay.forEach(function (o) { var ax = bx + o * 1.6, d = x - ax; dy += 9 * Math.exp(-(d * d) / 260); }); p.push(x + ',' + f(su + dy)); }
+      s += '<polyline points="' + p.join(' ') + '" fill="none" stroke="#1D5FA8" stroke-width="3"/>';
+      // böcek: gövde + 6 bacak
+      var by = su - 46;
+      ay.forEach(function (o, i) { var ax = bx + o * 1.6, sw = Math.sin(t * 6 + i) * 4; s += '<path d="M' + f(bx + o * 0.25) + ',' + f(by + 6) + ' Q' + f(bx + o * 0.9) + ',' + f(by - 30 + sw) + ' ' + f(ax) + ',' + f(su + 8) + '" fill="none" stroke="#3B2F2F" stroke-width="3"/>'; });
+      s += '<ellipse cx="' + f(bx) + '" cy="' + f(by) + '" rx="40" ry="9" fill="#5B4636"/><circle cx="' + f(bx + 44) + '" cy="' + f(by - 2) + '" r="8" fill="#5B4636"/>';
+      s += etiket(300, 60, 'Su yüzeyi gergin bir zar gibi davranır', { b: 17, k: 1, r: '#123F66' });
+      s += yazi(300, 330, 'Ayakların altında yüzey çöker ama yırtılmaz', { b: 16, r: '#123F66' });
+      alt = 'Böceğin ayakları yüzeyi yalnızca çukurlaştırır; yüzeydeki moleküller birbirini güçlü çektiği için böcek batmaz.';
+    } else {
+      s += '<rect x="0" y="0" width="600" height="110" fill="#F1F8FD"/><rect x="0" y="110" width="600" height="330" fill="' + RENK.suA + '"/>';
+      s += '<line x1="0" y1="110" x2="600" y2="110" stroke="#1D5FA8" stroke-width="3"/>';
+      var pos = []; for (var i2 = 0; i2 < 5; i2++) pos.push([90 + i2 * 105, 140]); for (var j2 = 0; j2 < 4; j2++) pos.push([140 + j2 * 105, 300]);
+      pos.forEach(function (q, k2) { s += suMol(q[0], q[1] + Math.sin(t * 2 + k2) * 3, Math.PI / 2 + Math.sin(t + k2) * 0.5, 20, { ince: true }).s; });
+      // yüzey molekülü (2. sıradaki 3.): yanlara ve aşağı
+      var yx = 300, yy = 140, oz2 = '#C0392B';
+      s += ok(yx - 26, yy, yx - 78, yy, oz2, 4) + ok(yx + 26, yy, yx + 78, yy, oz2, 4) + ok(yx, yy + 26, yx, yy + 82, oz2, 4);
+      var ix = 350, iy = 300;
+      s += ok(ix - 26, iy, ix - 78, iy, oz2, 4) + ok(ix + 26, iy, ix + 78, iy, oz2, 4) + ok(ix, iy + 26, ix, iy + 82, oz2, 4) + ok(ix, iy - 26, ix, iy - 82, oz2, 4);
+      s += etiket(300, 60, 'Yüzeydeki molekül: yalnızca yanlara ve aşağıya çekilir', { b: 15, k: 1, r: '#7A1F14' });
+      s += etiket(350, 420, 'İçerideki molekül: her yöne eşit çekilir', { b: 15, k: 1, r: '#7A1F14' });
+      alt = 'Yüzeydeki moleküllerin üstünde su molekülü yoktur; içe doğru çekilirler. Bu yüzden yüzey gerilir.';
+    }
+  } else if (ozAktif === 'cozucu') {
+    s += '<rect x="0" y="0" width="600" height="440" fill="' + RENK.suA + '" opacity=".55"/>';
+    var tt = ozDurum.atildi ? (t - ozDurum.bas) : -1;
+    var iyon = []; for (var a = 0; a < 4; a++) for (var b = 0; b < 4; b++) iyon.push({ gx: a, gy: b, na: (a + b) % 2 === 0 });
+    iyon.forEach(function (q, k3) {
+      var cx = 240 + q.gx * 38, cy = 160 + q.gy * 38;
+      // dağılınca her iyon kendi yerine gider (yerler çakışmaz, alttaki etiketlere inmez)
+      var yer = [0, 3, 12, 15, 1, 7, 8, 14, 4, 2, 13, 11, 5, 10, 6, 9][k3], sr = Math.floor(yer / 4);
+      var hedx = (sr % 2 ? 120 : 60) + (yer % 4) * 120, hedy = 55 + sr * 92;
+      var ilk = k3 % 8 * 0.45 + (k3 > 7 ? 2.6 : 0), p2 = tt < 0 ? 0 : ease((tt - ilk) / 2.2);
+      var x = lerp(cx, hedx, p2) + (p2 > 0.99 ? Math.sin(t * 2 + k3) * 5 : 0), y = lerp(cy, hedy, p2) + (p2 > 0.99 ? Math.cos(t * 1.7 + k3) * 5 : 0);
+      if (p2 > 0.15) { // çevreleyen su molekülleri
+        for (var w = 0; w < 4; w++) { var aa = w * Math.PI / 2 + t * 0.4 + k3, rr = q.na ? 32 : 36;
+          var mx = x + Math.cos(aa) * rr, my = y + Math.sin(aa) * rr;
+          // Na+ için O iyona dönük (H'ler dışa), Cl- için H'ler iyona dönük
+          var yon = q.na ? aa : aa + Math.PI;
+          s += '<g opacity="' + f(cl((p2 - 0.15) * 2, 0, 1)) + '">' + suMol(mx, my, yon, 10, { ince: true }).s + '</g>'; } }
+      s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + (q.na ? 14 : 19) + '" fill="' + (q.na ? '#9C6ADE' : '#3BB273') + '" stroke="#333" stroke-width="1.5"/>' + yazi(x, y + 5, q.na ? 'Na⁺' : 'Cl⁻', { b: 12, k: 1, r: '#fff' });
+    });
+    if (tt < 0) { for (var k4 = 0; k4 < 14; k4++) { var ang = k4 * 0.45 + t * 0.3, xx = 300 + Math.cos(ang) * 230, yy2 = 220 + Math.sin(ang * 1.3) * 170; if (xx > 200 && xx < 410 && yy2 > 125 && yy2 < 320) continue; s += suMol(xx, yy2, ang * 2, 11, { ince: true }).s; } }
+    s += etiket(115, 425, 'Na⁺ sodyum iyonu', { b: 14, r: '#5B2C99' }) + etiket(300, 425, 'Cl⁻ klor iyonu', { b: 14, r: '#1E6B47' }) + etiket(480, 425, 'H₂O su molekülü', { b: 14, r: '#A8322A' });
+    alt = tt < 0 ? 'Sofra tuzu (NaCl) kristali: sodyum ve klor iyonları düzenli dizilmiş. Tuz suya atılıyor…' : (tt < 6 ? 'Su molekülleri iyonları kristalden koparıyor: oksijen tarafı Na⁺ iyonuna, hidrojen tarafı Cl⁻ iyonuna yöneliyor.' : 'Tuz çözündü: her iyon su molekülleriyle sarıldı ve suya dağıldı.');
+  } else if (ozAktif === 'isi') {
+    var D = ozDurum, hiz = 1.0; // 1 sn = 1 dk
+    var Cw = 1, Co = 0.44, Pg = 4.5, h = 0.03;
+    if (D.mod === 'isit' || D.mod === 'sogut') {
+      var adim2 = Math.min(dt * hiz, 0.25), isit = D.mod === 'isit' ? Pg : 0;
+      D.su += (isit - h * (D.su - 20)) / Cw * adim2; D.yag += (isit - h * (D.yag - 20)) / Co * adim2; D.dk += adim2;
+      var son = D.kayit[D.kayit.length - 1][0]; if (D.dk - son >= 2 - 1e-6) D.kayit.push([Math.round(D.dk), D.su, D.yag]);
+      if (D.mod === 'isit' && D.dk >= 10 - 1e-6) { D.mod = 'isitti'; }
+      if (D.mod === 'sogut' && D.dk >= 20 - 1e-6) { D.mod = 'bitti'; }
+    }
+    // kaplar
+    var kap = function (x, ad, T, renk, alev) {
+      var r2 = '<rect x="' + (x - 60) + '" y="70" width="120" height="110" rx="6" fill="#DDE3E8" stroke="#6C7A86" stroke-width="3"/><rect x="' + (x - 54) + '" y="96" width="108" height="78" fill="' + renk + '"/>';
+      r2 += '<rect x="' + (x + 30) + '" y="30" width="10" height="120" rx="5" fill="#fff" stroke="#6C7A86"/><rect x="' + (x + 32) + '" y="' + f(148 - cl((T - 0) / 120, 0, 1) * 110) + '" width="6" height="' + f(cl((T - 0) / 120, 0, 1) * 110) + '" fill="#E2483D"/>';
+      if (alev) for (var q = 0; q < 4; q++) r2 += '<path d="M' + (x - 36 + q * 24) + ',205 q6,-' + f(18 + Math.sin(t * 9 + q) * 5) + ' 12,0 z" fill="#F28C28"/>';
+      r2 += yazi(x, 230, ad, { b: 16, k: 1 }) + yazi(x - 8, 60, f(T).toFixed(1) + ' °C', { b: 17, k: 1, r: '#A8322A' });
+      return r2;
+    };
+    s += kap(150, 'Su', D.su, '#8EC9F0', D.mod === 'isit') + kap(450, 'Sıvı yağ', D.yag, '#F2D16B', D.mod === 'isit');
+    // grafik
+    var gx = 70, gy = 252, gw = 500, gh = 140;
+    s += '<rect x="' + gx + '" y="' + gy + '" width="' + gw + '" height="' + gh + '" fill="#FAFBF9" stroke="#C9CFC9"/>';
+    for (var m2 = 0; m2 <= 20; m2 += 2) { var xx2 = gx + m2 / 20 * gw; s += '<line x1="' + f(xx2) + '" y1="' + (gy + gh) + '" x2="' + f(xx2) + '" y2="' + (gy + gh + 5) + '" stroke="#888"/>' + yazi(xx2, gy + gh + 20, m2, { b: 12, r: '#55605A' }); }
+    s += yazi(gx + gw / 2, gy + gh + 34, 'Süre (dakika)  ·  0–10 ısıtma, 10–20 soğuma', { b: 12, r: '#55605A' });
+    [20, 60, 100].forEach(function (T) { var y3 = gy + gh - (T - 0) / 120 * gh; s += yazi(gx - 8, y3 + 4, T + '°', { b: 12, h: 'end', r: '#55605A' }) + '<line x1="' + gx + '" y1="' + f(y3) + '" x2="' + (gx + gw) + '" y2="' + f(y3) + '" stroke="#E3E6E1"/>'; });
+    var cizgi = function (idx, renk) { var p3 = D.kayit.map(function (k5) { return f(gx + k5[0] / 20 * gw) + ',' + f(gy + gh - k5[idx] / 120 * gh); }); p3.push(f(gx + D.dk / 20 * gw) + ',' + f(gy + gh - (idx === 1 ? D.su : D.yag) / 120 * gh)); return '<polyline points="' + p3.join(' ') + '" fill="none" stroke="' + renk + '" stroke-width="3.5"/>'; };
+    s += cizgi(1, '#1D5FA8') + cizgi(2, '#C9A227');
+    s += etiket(gx + 60, gy + 18, '— su', { b: 13, r: '#1D5FA8' }) + etiket(gx + 140, gy + 18, '— sıvı yağ', { b: 13, r: '#8A6D00' });
+    alt = D.mod === 'bekle' ? 'Eşit miktarda su ve sıvı yağ, aynı ocakta aynı ayarda ısıtılacak. "Isıt" düğmesine bas.' :
+      D.mod === 'isit' ? 'Isıtılıyor… ' + Math.floor(D.dk) + '. dakika' :
+      D.mod === 'isitti' ? '10 dakikada su ' + f(D.su - 20) + ' °C, sıvı yağ ' + f(D.yag - 20) + ' °C ısındı. Şimdi soğumaya bırak.' :
+      D.mod === 'sogut' ? 'Soğuyor… ' + Math.floor(D.dk) + '. dakika' :
+      'Sıvı yağ hızlı ısındı ve hızlı soğudu; su geç ısındı, geç soğudu. Suyun ısı kapasitesi yüksektir.';
+    s += yazi(300, 26, 'Aynı ısıyı alan su ve sıvı yağ', { b: 16, k: 1, r: '#123F66' });
+  } else if (ozAktif === 'buz') {
+    var D2 = ozDurum, hedef = D2.sic < 0 ? cl(-D2.sic / 12, 0, 1) : 0;
+    D2.buz += (hedef - D2.buz) * Math.min(1, dt * 0.8);
+    var yuz = 150, kal = D2.buz * 70;
+    s += '<rect x="0" y="0" width="600" height="' + yuz + '" fill="' + (D2.sic < 0 ? '#E8EEF6' : '#EAF6FF') + '"/>';
+    s += '<path d="M0,' + yuz + ' L600,' + yuz + ' L560,430 L40,430 Z" fill="#7FB8E6"/>';
+    s += '<path d="M' + f(0) + ',' + yuz + ' L600,' + yuz + ' L' + f(600 - kal * 0.3) + ',' + f(yuz + kal) + ' L' + f(kal * 0.3) + ',' + f(yuz + kal) + ' Z" fill="#EAF6FF" stroke="#9DC3E6" stroke-width="2" opacity="' + f(cl(D2.buz * 3, 0, 1)) + '"/>';
+    if (D2.buz > 0.05) s += etiket(300, yuz + kal / 2 + 6, 'Buz (yüzeyde)', { b: 15, k: 1, r: '#123F66' });
+    s += etiket(300, 400, D2.sic < 0 ? 'Alttaki su sıvı kalır (yaklaşık 4 °C)' : 'Göl suyu', { b: 15, r: '#123F66' });
+    for (var b2 = 0; b2 < 3; b2++) { var fx = 120 + ((t * (24 + b2 * 6) + b2 * 170) % 380), fy = 290 + b2 * 30 + Math.sin(t * 2 + b2) * 6;
+      s += '<g><ellipse cx="' + f(fx) + '" cy="' + f(fy) + '" rx="22" ry="10" fill="#F4A259"/><path d="M' + f(fx - 20) + ',' + f(fy) + ' l-14,-9 l0,18 z" fill="#F4A259"/><circle cx="' + f(fx + 12) + '" cy="' + f(fy - 2) + '" r="2.5" fill="#333"/></g>'; }
+    // moleküller: sıvı ve buz yakın görünüm
+    var kutu2 = function (x, y, baslik, buzMu) {
+      var r3 = '<rect x="' + x + '" y="' + y + '" width="150" height="118" rx="10" fill="#fff" stroke="#9DC3E6" stroke-width="2"/>' + yazi(x + 75, y + 20, baslik, { b: 13, k: 1, r: '#123F66' });
+      if (buzMu) { for (var q2 = 0; q2 < 6; q2++) { var aq = q2 * Math.PI / 3; r3 += suMol(x + 75 + Math.cos(aq) * 36, y + 70 + Math.sin(aq) * 30, aq + Math.PI, 8, { ince: true }).s; } }
+      else { for (var q3 = 0; q3 < 9; q3++) r3 += suMol(x + 25 + (q3 % 3) * 48 + Math.sin(t * 3 + q3) * 4, y + 45 + Math.floor(q3 / 3) * 26 + Math.cos(t * 2.5 + q3) * 3, t + q3, 8, { ince: true }).s; }
+      return r3;
+    };
+    s += kutu2(20, 12, 'Sıvı su: sık, düzensiz', false) + kutu2(430, 12, 'Buz: düzenli, aralıklı', true);
+    alt = D2.sic < 0 ? 'Hava ' + D2.sic + ' °C: göl yüzeyden donuyor. Buz yüzer, altındaki su sıvı kalır ve canlılar yaşamaya devam eder.' : 'Hava ' + D2.sic + ' °C. Sıcaklığı 0 °C\'nin altına indir ve gölü izle.';
+  }
+  $('#svg-oz').innerHTML = s;
+  $('#oz-altyazi').textContent = alt;
+}
+
+/* =====================================================================
+   5. MİNERALLER (Form 8, s. 170)
+   ===================================================================== */
+var MIN = [
+  ['Fe', 'Demir', '#B5553C', 'Kanda oksijenin taşınması, enzimlerin çalışması, antioksidan sistemlerin desteklenmesi', 'Kırmızı et, tahıl, yumurta sarısı, yeşil yapraklı sebzeler', 'Kansızlık, solunum zorluğu, tırnak kırılması, kabızlık, çabuk yorulma'],
+  ['Ca', 'Kalsiyum', '#6C8EAD', 'Kemik gelişimi, kas kasılması, hücre iletişimi, kanın pıhtılaşması', 'Süt ve süt ürünleri, brokoli, lahana, badem, ceviz, fındık', 'Kalsiyum ve D vitamininin yetersizliğinde çocuklarda raşitizm, yetişkin kadınlarda osteomalazi ve yaşlılarda osteoporoz'],
+  ['P', 'Fosfor', '#D08C2E', 'Kas ve kemik gelişimi, enerji metabolizması, hücresel iletişim, nükleik asitlerin sentezi', 'Proteince zengin besinler, kuru yemişler, tahıllar', 'Güçsüzlük, kemik bozukluğu, kalsiyum kaybı, iştah kaybı'],
+  ['I', 'İyot', '#7B3FA0', 'Büyüme, gelişme ve metabolizmanın kontrolünde görevli tiroksin hormonunun üretimi', 'Deniz ürünleri, yeşil yapraklı sebzeler', 'Basit guatr'],
+  ['K', 'Potasyum', '#C0392B', 'Sinir sisteminin çalışması, su dengesinin korunması', 'Meyve ve sebzeler (muz, incir, avokado, kabak, patates)', 'Kas yorgunluğu, solunum yetersizliği, kalp atışlarında düzensizlik, kabızlık, uykusuzluk'],
+  ['Na', 'Sodyum', '#2E86AB', 'Sinir sisteminin çalışması, su dengesinin korunması, besinlerin emilimi', 'İyotlu tuz, kırmızı et ve et ürünleri, balık, ekmek, maden suyu', 'Kusma, ishal, zihnî bulanıklık, kas yorgunluğu, ağrı, solunum yetersizliği, iştah azalması'],
+  ['Cl', 'Klor', '#3BB273', 'Vücudun sıvı ve elektrolit dengesi, sindirim ve emilime yardım', 'Sofra tuzu', 'Kas krampları, kusma'],
+  ['Mg', 'Magnezyum', '#2E7D3A', 'Enerji metabolizması, hücresel iletişim, enzimlerin çalışması', 'Badem, fıstık, fındık, ceviz, koyu yeşil yapraklı sebzeler, tam tahıllar', 'Sinir ve kas fonksiyonlarının bozukluğu, kas zayıflığı ve spazmı, davranış bozukluğu, albino bitkiler'],
+  ['S', 'Kükürt', '#B59A00', 'Protein sentezi, antioksidan sistemlerin çalışması', 'Et ve et ürünleri, deniz ürünleri, kuru yemiş, tohumlar', 'Saç, cilt ve tırnakların sağlıksız olması; bitkilerin genç yapraklarının soluk yeşil veya açık sarı olması'],
+  ['Zn', 'Çinko', '#5D6D7E', 'Enzimlerin çalışması, büyüme, gelişme ve üreme, bağışıklık sisteminin gelişimi', 'Kırmızı et, beyaz et, yumurta, karaciğer, kabak çekirdeği, kabuklu yemişler', 'Bağışıklığın zayıflaması'],
+  ['F', 'Flor (Florid)', '#1D8A99', 'Kemik ve diş yapısının korunması', 'Çay, balık, içme suyu', 'Diş çürüğü']
+];
+MIN.forEach(function (m, i) {
+  var b = document.createElement('button'); b.className = 'min';
+  b.innerHTML = '<span class="sb" style="color:' + m[2] + '">' + m[0] + '</span><span class="ad">' + m[1] + '</span>';
+  b.addEventListener('click', function () { minSec(i); });
+  $('#mineraller').appendChild(b);
+});
+function minSec(i) {
+  var m = MIN[i];
+  document.querySelectorAll('.min').forEach(function (b, k) { b.classList.toggle('sec', k === i); });
+  $('#min-detay').innerHTML = '<h3><span class="sb" style="background:' + m[2] + '">' + m[0] + '</span>' + m[1] + '</h3>' +
+    '<div class="min-tablo"><div><b>İşlevleri</b>' + m[3] + '</div><div><b>Bulunduğu besinler</b>' + m[4] + '</div><div><b>Eksikliğinde</b>' + m[5] + '</div></div>';
+}
+minSec(0);
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Mineraller ve su için hangisi doğrudur?',
+    c: ['Vücudumuz bunları kendisi üretir', 'Doğada hazır bulunur; besinler ve suyla dışarıdan alınır', 'Hücrede enerji kaynağı olarak kullanılır', 'Sindirilerek daha küçük parçalara ayrılır'], d: 1,
+    a: 'İnorganik bileşikler canlılar tarafından üretilmez, doğada hazır bulunur. Sindirilmeden hücre zarından geçer ve enerji vermez.', git: 'tanim' },
+  { s: 'Eşit miktarda su ve sıvı yağ aynı ocakta aynı sürede ısıtılırsa ne olur?',
+    c: ['Su daha hızlı ısınır', 'Sıvı yağ daha hızlı ısınır', 'İkisi aynı hızda ısınır', 'İkisi de hiç ısınmaz'], d: 1,
+    a: 'Suyun ısı kapasitesi yüksektir: geç ısınır, geç soğur. Sıvı yağ aynı ısıyla daha çabuk ısınır.', git: 'ozellik', oz: 'isi' },
+  { s: 'Kışın göl yüzeyi donduğunda gölün dibindeki canlılara ne olur?',
+    c: ['Göl tamamen donar, canlılar ölür', 'Buz dibe çöker', 'Buz yüzeyde kalır; altındaki su sıvı olduğu için canlılar yaşar', 'Göl suyu buharlaşır'], d: 2,
+    a: 'Buzun yoğunluğu sıvı sudan düşüktür; buz yüzer. Yüzeydeki buz tabakası alttaki suyu soğuktan korur.', git: 'ozellik', oz: 'buz' },
+  { s: 'Bazı küçük böcekler suyun üstünde batmadan nasıl yürüyebilir?',
+    c: ['Böceklerin ayakları sudan hafif olduğu için', 'Su yüzeyi, molekülleri birbirini çektiği için gergin bir zar gibi davrandığı için', 'Böcekler sürekli uçtuğu için', 'Su yüzeyi donduğu için'], d: 1,
+    a: 'Su molekülleri arasındaki kohezyon, yüzeyde yüzey gerilimi oluşturur. Kohezyon kuvveti, böcek ayağı ile su arasındaki adezyondan büyüktür.', git: 'ozellik', oz: 'yuzey' }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('tanim'); });
+
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { if (q.oz) ozAktif = q.oz; adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* ---------- Ek bilgi (TYMM dışı): pH cetveli ---------- */
+var PH = [
+  ['Mide özsuyu (HCl)', 1.5, '1,5–2', 'Hidroklorik asit (HCl) içerir; çok asidiktir. Pepsin enzimi bu ortamda çalışır, besinlerle gelen mikropların çoğu ölür.'],
+  ['Limon suyu (C₆H₈O₇)', 2.2, 'yaklaşık 2', 'Sitrik asit (C₆H₈O₇) içerir; organik bir asittir. Ekşi tadı asitten gelir.'],
+  ['Sirke (CH₃COOH)', 2.8, 'yaklaşık 3', 'Asetik asit (CH₃COOH) içerir; organik bir asittir.'],
+  ['Kahve', 5, 'yaklaşık 5', 'Hafif asidiktir.'],
+  ['İdrar', 6, 'yaklaşık 6', 'Böbrekler fazla asit ya da bazı idrarla atarak vücudun asit-baz dengesine yardım eder; idrarın pH’si bu yüzden değişebilir.'],
+  ['Tükürük', 6.8, '6,5–7,5', 'Nötre yakındır. Ağızdaki sindirim enzimi bu ortamda çalışır.'],
+  ['Saf su (H₂O)', 7, '7', 'Nötrdür: ne asidik ne baziktir.'],
+  ['Kan', 7.4, '7,35–7,45', 'Hafif baziktir ve bu dar aralıkta tutulur. Bu aralığın dışına çıkılması hayati tehlike oluşturur.'],
+  ['İnce bağırsak (HCO₃⁻)', 8, 'yaklaşık 8', 'Pankreas özsuyundaki bikarbonat iyonu (HCO₃⁻) mideden gelen asidi nötrleştirir; tripsin gibi enzimler bu hafif bazik ortamda çalışır.'],
+  ['Deniz suyu', 8.1, 'yaklaşık 8', 'Hafif baziktir. Havadaki karbondioksidin artması deniz suyunun pH’sini düşürür; bu durum kabuklu canlılara zarar verir.'],
+  ['Sabun', 10, 'yaklaşık 10', 'Baziktir; ele kayganlık hissi verir.'],
+  ['Çamaşır suyu (NaOCl)', 12.5, 'yaklaşık 12,5', 'Sodyum hipoklorit (NaOCl) içerir. Çok baziktir, tahriş edicidir. Asitli temizlik ürünleriyle karıştırılmamalıdır.']
+];
+function phRenk(p) {
+  var R = ['#C0392B', '#D9381E', '#E8541E', '#F07A1A', '#F5A623', '#F2C80F', '#9CCB3B', '#5DB84A', '#2FA36B', '#1F8A8A', '#2A6FB0', '#3E4FA8', '#5B3A9E', '#6A2C8E', '#5A2370'];
+  return R[cl(Math.round(p), 0, 14)];
+}
+PH.forEach(function (m, i) {
+  var b = document.createElement('button');
+  b.innerHTML = '<i style="background:' + phRenk(m[1]) + '"></i>' + m[0];
+  b.addEventListener('click', function () {
+    document.querySelectorAll('#ph-maddeler button').forEach(function (x, k) { x.classList.toggle('on', k === i); });
+    var is = $('#ph-isaret'); is.hidden = false; is.style.left = (m[1] / 14 * 100) + '%'; is.dataset.ph = 'pH ' + m[2];
+    var tur = m[1] < 6.9 ? 'asidik' : m[1] > 7.1 ? 'bazik' : 'nötr';
+    $('#ph-bilgi').innerHTML = '<b>' + m[0] + ': pH ' + m[2] + ' (' + tur + ')</b><span>' + m[3] + '</span>';
+  });
+  $('#ph-maddeler').appendChild(b);
+});
+
+/* ---------- Ek bilgi: turnusol kâğıdı deneyi ---------- */
+var TRN_COZ = {
+  asit: { ad: 'Limon suyu', tur: 'asit', sivi: '#F7EFA6', mavi: '#D9434E', kirmizi: '#D9434E',
+    s: '<b>Limon suyu asidiktir.</b><span>Mavi turnusol kâğıdı <b>kırmızıya</b> döndü; kırmızı kâğıt değişmedi. Asitler mavi turnusolu kırmızıya çevirir.</span>' },
+  notr: { ad: 'Saf su', tur: 'nötr', sivi: '#DCEFFB', mavi: '#4F74C9', kirmizi: '#D9434E',
+    s: '<b>Saf su nötrdür.</b><span>İki kâğıdın da rengi değişmedi. Nötr çözeltiler turnusolun rengini değiştirmez.</span>' },
+  baz: { ad: 'Sabun çözeltisi', tur: 'baz', sivi: '#EEF1F4', mavi: '#4F74C9', kirmizi: '#4F74C9',
+    s: '<b>Sabun çözeltisi baziktir.</b><span>Kırmızı turnusol kâğıdı <b>maviye</b> döndü; mavi kâğıt değişmedi. Bazlar kırmızı turnusolu maviye çevirir.</span>' }
+};
+var TRN = { k: null, t: 0, z: 0 };
+var MAVI = '#4F74C9', KIRMIZI = '#D9434E';
+function renkKaris(a, b, p) {
+  var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), r = [16, 8, 0].map(function (s) { return Math.round(lerp((x >> s) & 255, (y >> s) & 255, p)); });
+  return 'rgb(' + r.join(',') + ')';
+}
+function turnusolCiz() {
+  var c = TRN.k ? TRN_COZ[TRN.k] : null, t = TRN.t, s = '';
+  var inis = c ? ease(t / 0.8) - ease((t - 2.4) / 0.7) : 0;        // kâğıtlar iner, sonra kalkar
+  var boya = c ? ease((t - 0.9) / 1.2) : 0;                          // ıslanan kısmın renk değişimi
+  var sivi = 205, bx1 = 190, bx2 = 410, by2 = 305;
+  // beher
+  s += '<path d="M' + bx1 + ',' + sivi + ' L' + bx1 + ',' + (by2 - 12) + ' Q' + bx1 + ',' + by2 + ' ' + (bx1 + 12) + ',' + by2 + ' L' + (bx2 - 12) + ',' + by2 + ' Q' + bx2 + ',' + by2 + ' ' + bx2 + ',' + (by2 - 12) + ' L' + bx2 + ',' + sivi + ' Z" fill="' + (c ? c.sivi : '#F4F7FA') + '"/>';
+  if (c && TRN.k === 'baz') for (var i = 0; i < 7; i++) s += '<circle cx="' + (205 + i * 30) + '" cy="' + (sivi + 4 + (i % 2) * 5) + '" r="' + (4 + i % 3) + '" fill="#fff" stroke="#C9D3DC"/>';
+  s += '<path d="M' + (bx1 - 8) + ',130 L' + bx1 + ',138 L' + bx1 + ',' + (by2 - 12) + ' Q' + bx1 + ',' + by2 + ' ' + (bx1 + 12) + ',' + by2 + ' L' + (bx2 - 12) + ',' + by2 + ' Q' + bx2 + ',' + by2 + ' ' + bx2 + ',' + (by2 - 12) + ' L' + bx2 + ',130" fill="none" stroke="#7B8794" stroke-width="3"/>';
+  if (c) s += '<line x1="' + bx1 + '" y1="' + sivi + '" x2="' + bx2 + '" y2="' + sivi + '" stroke="#9AA5B1" stroke-width="1.5"/>';
+  s += yazi(300, by2 + 20, c ? c.ad : 'Çözelti seç', { b: 15, k: 1, r: '#3A4540' });
+  // kâğıtlar
+  [[255, MAVI, c ? c.mavi : MAVI, 'Mavi turnusol'], [345, KIRMIZI, c ? c.kirmizi : KIRMIZI, 'Kırmızı turnusol']].forEach(function (k) {
+    var x = k[0], w = 30, h = 165, ust = 18 + inis * 92, alt = ust + h;
+    var islak = Math.max(0, alt - sivi + 10); // ıslanan uzunluk (kâğıt çıkınca da ıslak kalır)
+    var il = Math.max(islak, c && t > 1 ? 80 : 0);
+    s += '<rect x="' + (x - w / 2) + '" y="' + f(ust) + '" width="' + w + '" height="' + h + '" rx="3" fill="' + k[1] + '" stroke="#555" stroke-width="1.2"/>';
+    if (c && il > 0) s += '<rect x="' + (x - w / 2) + '" y="' + f(alt - il) + '" width="' + w + '" height="' + f(il) + '" rx="3" fill="' + renkKaris(k[1], k[2], boya) + '" stroke="#555" stroke-width="1.2"/>';
+    s += yazi(x + (x < 300 ? -100 : 100), 60, k[3], { b: 14, k: 1, r: k[1] === MAVI ? '#2A4A8F' : '#8F1F2A' });
+  });
+  // beherin önü (sıvının içindeki kâğıt kısmı hafif örtülsün)
+  if (c) s += '<rect x="' + (bx1 + 2) + '" y="' + sivi + '" width="' + (bx2 - bx1 - 4) + '" height="' + (by2 - sivi - 2) + '" fill="' + c.sivi + '" opacity=".35"/>';
+  $('#svg-turnusol').innerHTML = s;
+  if (c && t > 2.2) $('#trn-sonuc').innerHTML = c.s;
+}
+function turnusolAdim(z) {
+  var dt = TRN.z ? Math.min(0.05, (z - TRN.z) / 1000) : 0; TRN.z = z; TRN.t += dt;
+  turnusolCiz();
+  if (TRN.t < 3.2) requestAnimationFrame(turnusolAdim); else TRN.calisiyor = false;
+}
+['asit', 'notr', 'baz'].forEach(function (k) {
+  var b = document.createElement('button'); b.className = 'dugme'; b.textContent = TRN_COZ[k].ad;
+  b.addEventListener('click', function () {
+    document.querySelectorAll('#trn-dugmeler button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    TRN.k = k; TRN.t = 0; TRN.z = 0;
+    $('#trn-sonuc').innerHTML = '<b>Kâğıtlar ' + TRN_COZ[k].ad.toLowerCase() + ' içine batırılıyor…</b><span>Islanan kısmın rengine dikkat et.</span>';
+    if (!TRN.calisiyor) { TRN.calisiyor = true; requestAnimationFrame(turnusolAdim); }
+  });
+  $('#trn-dugmeler').appendChild(b);
+});
+turnusolCiz();
+
+var TEST = [
+  { s: 'İnorganik bileşikler için hangisi doğrudur?',
+    c: ['Canlılar tarafından üretilir', 'Canlılar tarafından üretilmez, doğada hazır bulunur', 'Hücresel solunumda enerji kaynağı olarak kullanılır', 'Hücre zarından geçebilmek için önce sindirilir'], d: 1,
+    a: 'İnorganik bileşikler (su, mineraller, tuzlar) canlılar tarafından üretilmez; doğada hazır bulunur ve dışarıdan alınır.' },
+  { s: 'Hangisi inorganik bir bileşiktir?',
+    c: ['Glikoz', 'Nişasta', 'Sofra tuzu', 'Protein'], d: 2,
+    a: 'Sofra tuzu (NaCl) inorganiktir. Glikoz, nişasta ve protein canlıların ürettiği organik moleküllerdir.' },
+  { s: 'Su molekülünün polar olmasının nedeni hangisidir?',
+    c: ['Oksijenin paylaşılan elektronları kendine daha çok çekmesi', 'Hidrojen atomlarının elektron kaybetmesi', 'Molekülde karbon bulunması', 'Molekülün tek atomdan oluşması'], d: 0,
+    a: 'Oksijenin elektronegatifliği fazladır; paylaşılan elektronları kendine çeker. Oksijen tarafı kısmen negatif, hidrojen tarafları kısmen pozitif olur.' },
+  { s: 'Bitkilerde suyun köklerden yapraklara taşınmasını sağlayan özellikler hangileridir?',
+    c: ['Adezyon ve kohezyon', 'Isı kapasitesi ve yoğunluk', 'Yalnızca çözücülük', 'Yalnızca yüzey gerilimi'], d: 0,
+    a: 'Su molekülleri birbirini (kohezyon) ve borunun duvarını (adezyon) çeker; böylece kesintisiz bir su sütunu yukarı taşınır.' },
+  { s: 'Deniz ve göl kenarlarında gece ile gündüz arasındaki sıcaklık farkının az olması suyun hangi özelliğiyle ilgilidir?',
+    c: ['Yüzey gerilimi', 'Isı kapasitesinin yüksek olması', 'Adezyon', 'Çözücülük'], d: 1,
+    a: 'Suyun ısı kapasitesi yüksektir; geç ısınır, geç soğur. Bu özellik sıcaklık değişimlerini yumuşatır.' },
+  { s: 'Kışın göllerin yüzeyden donması ve alttaki canlıların yaşamaya devam etmesi suyun hangi özelliğiyle açıklanır?',
+    c: ['Buzun yoğunluğunun sıvı sudan düşük olması', 'Suyun çözücü olması', 'Adezyon', 'Suyun ısı kapasitesinin düşük olması'], d: 0,
+    a: 'Buzun yoğunluğu sıvı sudan düşüktür; buz yüzer ve alttaki suyu soğuktan korur.' },
+  { s: 'Eksikliğinde basit guatr görülen, tiroksin hormonunun üretimi için gerekli mineral hangisidir?',
+    c: ['Demir', 'Kalsiyum', 'İyot', 'Flor'], d: 2,
+    a: 'İyot, büyüme ve metabolizmayı kontrol eden tiroksin hormonunun üretimi için gereklidir; eksikliğinde basit guatr görülür.' },
+  { s: 'Kanda oksijenin taşınmasında görevli olan ve eksikliğinde kansızlık görülen mineral hangisidir?',
+    c: ['Demir', 'Potasyum', 'Çinko', 'Klor'], d: 0,
+    a: 'Demir kanda oksijenin taşınmasında görev alır; eksikliğinde kansızlık, çabuk yorulma görülür.' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (testCevap[i] != null) return;
+      testCevap[i] = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      var cev = testCevap.filter(function (x) { return x != null; }).length;
+      var dg = testCevap.filter(function (x, k) { return x === TEST[k].d; }).length;
+      $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+    });
+    sk.appendChild(b);
+  });
+  $('#test').appendChild(d);
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0, gecen = 0;
+function dongu(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z; gecen += dt;
+  if (aktifBolum === 'yapi') { molekulCiz(gecen); agCiz(dt); }
+  else if (aktifBolum === 'ozellik') ozCiz(dt);
+  requestAnimationFrame(dongu);
+}
+ozAc('adkoh');
+// Kontrol için: #bolum=ozellik&oz=isi
+(function () {
+  var h = location.hash, b = h.match(/bolum=(\w+)/), o = h.match(/oz=(\w+)/);
+  if (o) ozAktif = o[1];
+  if (b) adimaGit(b[1]);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>

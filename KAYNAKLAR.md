@@ -47,6 +47,11 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | `siluet.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (2026-12-03). Görseldeki yazılar, hormon okları ve geri bildirim halkası silindi (OpenCV inpaint); bunlar hormon düzeyine göre kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Yukarıdakiyle aynı | 🟢 Sayfada not var |
 | Diğer tüm çizimler | Özgün, Canvas koduyla çizildi | Proje yazarı | Depo lisansı | ✅ |
 
+## inorganik-bilesikler
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `bocek-su-yuzeyi.mp4` | Kullanıcının Google Gemini ile ürettiği yapay zekâ videosu (`Masaüstü/KULAK GEMİNİ/gemini böcek su yüzeyi.mp4`, 10 sn, 1280x720, H.264, 2026-12-06). Değiştirilmeden kullanıldı. "Yüzey gerilimi" kartında gösteriliyor; diğer canlandırmalar kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ ürünü olduğu için telif koruması beklenmiyor | 🟢 Videonun altında "Video yapay zekâ ile üretilmiştir" notu var; korunmalı |
+
 ## Ortak
 | dosya | kaynak | lisans |
 |---|---|---|
