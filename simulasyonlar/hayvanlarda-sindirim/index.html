@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayvanlarda Sindirim Yapıları</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s10-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s10-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.altyazi a{color:var(--s10-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.adimlar button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s10)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s10-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s10);background:var(--s10-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.serit{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme.ana{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme.on{background:var(--s10-acik);border-color:var(--s10);color:var(--s10-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:10px}
+.k-etiket{font-size:14px;font-weight:700;color:var(--metin-3);min-width:64px}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);touch-action:manipulation}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+.konu-baslik{font-size:20px!important;color:var(--s10-yazi)}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s10-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.tanim-kutu{border-left:5px solid var(--s10-yazi);background:var(--s10-acik);border-radius:10px;padding:12px 16px;margin:4px 0 14px;font-size:17px;line-height:1.6}
+.tanim-kutu b:first-child{display:block;font-family:var(--yazi-baslik);font-size:18px;color:var(--s10-yazi);margin-bottom:2px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#5A4300;margin:10px 0 0}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 12px}
+table.ozet{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s10-acik);color:var(--s10-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+table.ozet select{width:100%;min-height:44px;font:inherit;font-size:15px;border:2px solid var(--cizgi-2);border-radius:10px;padding:0 8px;background:#fff;color:var(--metin)}
+table.ozet select.dogru{border-color:#2E7D3A;background:#E6F4E6}
+table.ozet select.yanlis{border-color:#C0392B;background:#FBE9E7}
+
+/* sınıflandırma oyunu */
+.siniflat{display:grid;gap:8px}
+.sn-satir{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--cizgi);border-radius:12px;padding:8px 12px;background:#fff}
+.sn-satir .ad{flex:1 1 260px;font-weight:600}
+.sn-satir .sonuc{flex:1 1 100%;font-size:14.5px;color:var(--metin-2)}
+.sn-satir.iyi{border-color:#2E7D3A;background:#F1F9F1}
+.sn-satir.kotu{border-color:#C0392B;background:#FDF3F1}
+
+/* yapılandırılmış grid */
+.grid12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+@media (max-width:640px){.grid12{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid12 button{min-height:64px;border:2px solid var(--cizgi-2);border-radius:12px;background:#fff;font:inherit;font-weight:600;font-size:15px;color:var(--metin);cursor:pointer;padding:6px 10px;text-align:left;display:flex;gap:8px;align-items:center}
+.grid12 button .n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.grid12 button.sec{border-color:var(--s10);background:var(--s10-acik)}
+.grid12 button.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.grid12 button.yanlis{border-color:#C0392B;background:#FBE9E7}
+.grid12 button.eksik{border-color:#2E7D3A;border-style:dashed}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s10-yazi)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">10. sınıf · Enerji</span>
+    <h1>Hayvanlarda Sindirim Yapıları</h1>
+    <p class="giris">İnek saatlerce ot yer, sonra dinlenirken çenesini oynatmayı sürdürür. Tavuğun dişi yoktur ama sert tohumları sindirir. Kurt bir öğünde çok miktarda et yiyip günlerce aç kalabilir. Bu farklar hayvanların <b>diş, mide ve bağırsak yapılarından</b> kaynaklanır. Kuş, kurt, inek ve insanın sindirim yapılarını inceleyip karşılaştır.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce bunları bilmelisin:</b> <a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler</a> (monomer, polimer, hidroliz)</span>
+    <span><a href="../enzim-aktivitesi/">Enzim Aktivitesi</a> (pH, yüzey alanı)</span>
+    <span>Hücre zarından madde geçişi (endositoz, ekzositoz) <span class="yakinda">hazırlanıyor</span></span>
+    <span>🍽️ <b>Sonraki konu:</b> İnsanda Sindirim Sistemi <span class="yakinda">hazırlanıyor</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="sindirim"><span class="no">2</span>Sindirim nedir?</button>
+    <button data-adim="hucre"><span class="no">3</span>Hücre içi ve hücre dışı</button>
+    <button data-adim="dis"><span class="no">4</span>Diş uyumları</button>
+    <button data-adim="kus"><span class="no">5</span>Kuşlarda sindirim</button>
+    <button data-adim="mide"><span class="no">6</span>Mide ve geviş getirme</button>
+    <button data-adim="bagirsak"><span class="no">7</span>Bağırsak ve kör bağırsak</button>
+    <button data-adim="karsilastir"><span class="no">8</span>Dört canlıyı karşılaştır</button>
+    <button data-adim="sonuc"><span class="no">9</span>Sonuç</button>
+    <button data-adim="test"><span class="no">10</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="sindirim">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SİNDİRİM NEDİR -->
+  <section class="bolum" id="b-sindirim">
+    <div class="kart">
+      <h2>Sindirim nedir?</h2>
+      <p class="metin">Canlının dış ortamdan besinleri alma ve kullanma sürecine <b>beslenme</b> denir. <b>Ototrof</b> canlılar besinlerini kendileri üretir (fotosentez ya da kemosentez). <b>Heterotrof</b> canlılar ise enerji ihtiyaçlarını dışarıdan organik maddeler alarak karşılar. <span class="sayfa-no">(s. 44)</span></p>
+      <div class="tanim-kutu"><b>Sindirim</b>Karbohidrat, yağ, protein gibi büyük moleküllü besin maddelerinin kendilerini oluşturan yapı taşlarına parçalanarak <b>hücre zarından geçebilecek hâle gelmesine</b> sindirim denir. Tüketilen besinler vücutta <b>besinlerin alınması → sindirim → emilim → atıkların uzaklaştırılması</b> şeklinde işlenir. <span class="sayfa-no">(s. 44)</span></div>
+      <div class="konu-alan" data-adim="sindirim"></div>
+      <div class="yonlendir"><span>📘 Monomer, polimer ve hidroliz: <a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler</a></span><span>🌿 Ototrof beslenme: <a href="../fotosentez/">Fotosentez</a></span><span>⚙️ Yüzey alanı ve enzim hızı: <a href="../enzim-aktivitesi/#bolum=diger&amp;konu=yuzey">Enzim Aktivitesi</a></span></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="hucre">Hücre içi ve hücre dışı sindirime geç →</button></div>
+  </section>
+
+  <!-- 3. HÜCRE İÇİ / HÜCRE DIŞI -->
+  <section class="bolum" id="b-hucre">
+    <div class="kart">
+      <h2>Kimyasal sindirim nerede gerçekleşir?</h2>
+      <p class="metin">Kimyasal sindirim, gerçekleştiği yere göre <b>hücre içi</b> ve <b>hücre dışı</b> sindirim olmak üzere ikiye ayrılır. <span class="sayfa-no">(s. 41)</span></p>
+      <div class="konu-alan" data-adim="hucre"></div>
+      <div class="yonlendir"><span>📘 Endositoz, ekzositoz, aktif ve pasif taşıma: Hücre Zarından Madde Geçişi <span class="yakinda">hazırlanıyor</span></span></div>
+    </div>
+    <div class="kart">
+      <h2>🧩 Hangi sindirim?</h2>
+      <p class="ince" style="margin-top:0">Her örnek için sindirimin hücre içinde mi, hücre dışında mı gerçekleştiğini seç.</p>
+      <div class="siniflat" id="siniflat"></div>
+      <p class="puan" id="sn-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="dis">Diş uyumlarına geç →</button></div>
+  </section>
+
+  <!-- 4. DİŞ -->
+  <section class="bolum" id="b-dis">
+    <div class="kart">
+      <h2>Diş uyumları</h2>
+      <p class="metin">Omurgalı hayvanların sindirim sistemleri birbirine benzese de ağız, çene, diş, mide ve ince bağırsak gibi yapılarında farklılıklar bulunur. Memelilerin sindirim sistemi, tükettikleri besin türlerine göre değişir. Bu farklılıklar özellikle <b>diş, mide ve bağırsak</b> yapılarında belirgindir. <span class="sayfa-no">(s. 45)</span></p>
+      <div class="konu-alan" data-adim="dis"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kus">Kuşlarda sindirime geç →</button></div>
+  </section>
+
+  <!-- 5. KUŞ -->
+  <section class="bolum" id="b-kus">
+    <div class="kart">
+      <h2>Kuşlarda sindirim sistemi</h2>
+      <div class="konu-alan" data-adim="kus"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="mide">Mide ve geviş getirmeye geç →</button></div>
+  </section>
+
+  <!-- 6. MİDE -->
+  <section class="bolum" id="b-mide">
+    <div class="kart">
+      <h2>Mide uyumları</h2>
+      <p class="metin">Beslenmedeki farklılıklar omurgalıların mide yapılarında da görülür. Beslenmeye bağlı en belirgin değişiklik geyik, koyun, inek gibi <b>otçulların</b> mide yapılarındadır. <span class="sayfa-no">(s. 40, 46)</span></p>
+      <div class="konu-alan" data-adim="mide"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="bagirsak">Bağırsak uyumlarına geç →</button></div>
+  </section>
+
+  <!-- 7. BAĞIRSAK -->
+  <section class="bolum" id="b-bagirsak">
+    <div class="kart">
+      <h2>Bağırsak uyumları</h2>
+      <div class="konu-alan" data-adim="bagirsak"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="karsilastir">Dört canlıyı karşılaştırmaya geç →</button></div>
+  </section>
+
+  <!-- 8. KARŞILAŞTIR -->
+  <section class="bolum" id="b-karsilastir">
+    <div class="kart">
+      <h2>Kuş, kurt, inek ve insan</h2>
+      <p class="metin">Öğrendiklerini kullanarak tabloyu doldur. Her hücrede açılır listeden seçim yap, sonra <b>Kontrol et</b>. <span class="sayfa-no">(5. Etkinlik, s. 43)</span></p>
+      <div class="tablo-kap">
+        <table class="ozet" id="kars-tablo"></table>
+      </div>
+      <div class="satir">
+        <button class="dugme ana" id="kars-kontrol">Kontrol et</button>
+        <button class="dugme" id="kars-goster">Cevapları göster</button>
+        <span id="kars-sonuc" style="font-weight:700"></span>
+      </div>
+      <p class="ince" style="margin-bottom:0">Dört canlının dördünde de hem <b>hücre içi</b> hem <b>hücre dışı</b> sindirim görülür. <span class="sayfa-no">(s. 47)</span></p>
+    </div>
+    <div class="kart">
+      <h2>🧩 Yapılandırılmış grid</h2>
+      <p class="metin">Kitaptaki 5. Etkinliğin değerlendirmesi. Bir soru seç, cevap olan kutucuklara dokun, sonra <b>Kontrol et</b>. Aynı kutucuk birden fazla sorunun cevabı olabilir. <span class="sayfa-no">(s. 44)</span></p>
+      <div class="serit" id="grid-sorular"></div>
+      <p id="grid-soru" style="font-weight:600;font-size:17px;margin:4px 0"></p>
+      <div class="grid12" id="grid12"></div>
+      <div class="satir">
+        <button class="dugme ana" id="grid-kontrol">Kontrol et</button>
+        <button class="dugme" id="grid-temizle">Seçimi temizle</button>
+      </div>
+      <div id="grid-geri"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 9. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Canlılarda sindirim çeşitleri ve yapıları <span class="sayfa-no">(s. 47)</span></h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Canlı</th><th>Sindirim çeşidi</th><th>Mide yapısı</th><th>Diş yapısı</th><th>Beslenme tipi</th><th>Bağırsak uzunluğu</th></tr></thead>
+          <tbody>
+            <tr><th>İnsan</th><td>Hücre içi ve hücre dışı</td><td>Tek bölmeli mide</td><td>Karma diş yapısı: kesici, köpek ve azı dişleri</td><td>Hem etçil hem otçul</td><td>Uzun</td></tr>
+            <tr><th>Kurt</th><td>Hücre içi ve hücre dışı</td><td>Tek bölmeli mide</td><td>Kesici, köpek ve azı dişleri</td><td>Etçil</td><td>Kısa</td></tr>
+            <tr><th>İnek</th><td>Hücre içi ve hücre dışı</td><td>Dört bölmeli mide</td><td>Kesici ve azı dişleri</td><td>Otçul</td><td>Uzun</td></tr>
+            <tr><th>Kuş</th><td>Hücre içi ve hücre dışı</td><td>Bezli mide, kaslı mide (taşlık)</td><td>Diş yoktur</td><td>Etçil veya otçul</td><td>Kısa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li><b>Mekanik sindirim</b> besinleri enzimsiz olarak küçük parçalara ayırır. <b>Kimyasal sindirim</b> su ve enzimlerle hidroliz yaparak besinleri yapı taşlarına ayırır.</li>
+        <li><b>Hücre içi sindirim</b> lizozom enzimleriyle besin kofulunda gerçekleşir (amip, öglena, sünger, akyuvar). <b>Hücre dışı sindirim</b> salgılanan enzimlerle hücre dışında gerçekleşir (çürükçüller, salyangoz, denizkestanesi, omurgalılar).</li>
+        <li>Etçillerde sivri <b>köpek dişleri</b>, otçullarda geniş yüzeyli <b>öğütücü azı dişleri</b> bulunur. Kuşlarda diş yoktur; besini <b>taşlık</b> öğütür.</li>
+        <li>Geviş getirenlerde selüloz, <b>işkembe ve börkenekteki</b> mikroorganizmaların enzimleriyle sindirilir. At ve tavşanda bu mikroorganizmalar <b>kör bağırsaktadır</b>.</li>
+        <li>Otçulların sindirim kanalı vücut boylarına göre <b>daha uzundur</b>: sindirim için daha fazla zaman, emilim için daha geniş yüzey sağlar.</li>
+      </ul>
+      <div class="yonlendir"><span>🍽️ <b>Sırada:</b> İnsanda Sindirim Sistemi → Besinlerin Sindirimi → İnsanda Emilim ve Taşınma <span class="yakinda">hazırlanıyor</span></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 10. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.5 Sindirim (s. 40–47), 5. Etkinlik: Sindirim Sistemlerini Karşılaştırma (s. 41–44). Kavramlar ve sayfa numaraları MEB 10. sınıf Biyoloji ders kitabına göredir. Kafatası, tavuk ve inek midesi görselleri yapay zekâ (Google Gemini) ile üretilmiştir; diğer çizimler ve canlandırmalar kodla özgün olarak hazırlanmış şemalardır; organ boyutları ve bağırsak uzunluk oranları temsilîdir. İnsanda sindirim (1.6) üç ayrı sayfada işlenecektir: İnsanda Sindirim Sistemi, Besinlerin Sindirimi, İnsanda Emilim ve Taşınma.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+function uzak(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+
+/* ---------- ortak çizim parçaları ---------- */
+var YAZI_AILE = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(cl(o.op, 0, 1)) + '"' : '') + YAZI_AILE + '>' + t + '</text>';
+}
+// okunaklı etiket: beyaz kenarlı yazı + isteğe bağlı gösterge çizgisi
+function etiket(x, y, t, hx, hy, o) {
+  o = o || {}; var s = '';
+  if (hx != null) s += cizgi(hx, hy, x, y - 5, o.cr || '#6B7570', 1.5) + daire(hx, hy, 2.5, o.cr || '#6B7570');
+  s += '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 14) + '" font-weight="700" fill="' + (o.r || '#2F3A35') + '" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"' + YAZI_AILE + (o.org ? ' data-org="' + o.org + '" style="cursor:pointer"' : '') + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '>' + t + '</text>';
+  return s;
+}
+function ok(x1, y1, x2, y2, renk, k) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(10, k * 3.4), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"/>';
+}
+function cizgi(x1, y1, x2, y2, renk, k, ek) {
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + (renk || '#4A5550') + '" stroke-width="' + (k || 3) + '" stroke-linecap="round"' + (ek || '') + '/>';
+}
+function kirikCizgi(pts, renk, k, ek) {
+  return '<polyline points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" fill="none" stroke="' + renk + '" stroke-width="' + (k || 3) + '" stroke-linejoin="round" stroke-linecap="round"' + (ek || '') + '/>';
+}
+function poligon(pts, dolgu, kenar, k, ek) {
+  return '<polygon points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="' + (k == null ? 2 : k) + '" stroke-linejoin="round"' + (ek || '') + '/>';
+}
+function duzgun(n, x, y, r, a0) {
+  var p = []; for (var i = 0; i < n; i++) { var a = (a0 == null ? -Math.PI / 2 : a0) + i * 2 * Math.PI / n; p.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } return p;
+}
+function opak(op) { return op != null && op < 1 ? ' opacity="' + f(Math.max(0, op)) + '"' : ''; }
+function daire(x, y, r, dolgu, kenar, k, ek) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function elips(x, y, rx, ry, dolgu, kenar, k, ek) { return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function yol(d, dolgu, kenar, k, ek) { return '<path d="' + d + '" fill="' + (dolgu || 'none') + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '" stroke-linejoin="round" stroke-linecap="round"' : '') + (ek || '') + '/>'; }
+function noktalar(pts) { return 'M' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' L'); }
+// Catmull-Rom ile yumuşak eğri örnekleme (çizim ve hareket aynı noktaları kullanır)
+function egri(pts, k) {
+  k = k || 8; if (pts.length < 3) return pts.slice();
+  var out = [];
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+    for (var j = 0; j < k; j++) {
+      var t = j / k, t2 = t * t, t3 = t2 * t, q = [];
+      for (var e = 0; e < 2; e++) q.push(0.5 * (2 * p1[e] + (-p0[e] + p2[e]) * t + (2 * p0[e] - 5 * p1[e] + 4 * p2[e] - p3[e]) * t2 + (-p0[e] + 3 * p1[e] - 3 * p2[e] + p3[e]) * t3));
+      out.push(q);
+    }
+  }
+  out.push(pts[pts.length - 1]); return out;
+}
+function rota(pts) { var L = [0]; for (var i = 1; i < pts.length; i++) L.push(L[i - 1] + uzak(pts[i], pts[i - 1])); return { p: pts, L: L, top: L[L.length - 1] }; }
+function rotaNokta(R, u) {
+  var d = cl(u, 0, 1) * R.top;
+  for (var i = 1; i < R.p.length; i++) if (d <= R.L[i] || i === R.p.length - 1) { var t = cl((d - R.L[i - 1]) / ((R.L[i] - R.L[i - 1]) || 1), 0, 1); return [lerp(R.p[i - 1][0], R.p[i][0], t), lerp(R.p[i - 1][1], R.p[i][1], t)]; }
+  return R.p[0];
+}
+// boru (sindirim kanalı parçası): kenar + dolgu + isteğe bağlı parlama ve dokunma alanı
+function boru(pts, renk, w, o) {
+  o = o || {}; var d = noktalar(pts), s = '';
+  if (o.parla) s += yol(d, 'none', '#FFD54F', w + 16, ' opacity="0.85"');
+  s += yol(d, 'none', o.kenar || '#8A4F48', w + 4) + yol(d, 'none', renk, w);
+  if (o.org) s += '<path d="' + d + '" fill="none" stroke="transparent" stroke-width="' + Math.max(28, w + 14) + '" stroke-linecap="round" data-org="' + o.org + '" style="cursor:pointer"/>';
+  return s;
+}
+function vbYenile(ad) { var K = KONU[ADIM_KONU[ad].aktif]; $('#svg-' + ad).setAttribute('viewBox', (typeof K.vb === 'function' ? K.vb() : K.vb) || '0 0 600 400'); sonSvg[ad] = null; }
+function rotaKesit(R, u) {
+  var d = cl(u, 0, 1) * R.top, out = [R.p[0]];
+  for (var i = 1; i < R.p.length; i++) { if (R.L[i] <= d) out.push(R.p[i]); else { out.push(rotaNokta(R, u)); break; } }
+  return out;
+}
+// besinin geçtiği yol: beyaz kenarlı çizgi + ok ucu + sıra numarası
+function izCiz(pts, renk, kesik, no, nk) {
+  if (pts.length < 2) return '';
+  var son = pts[pts.length - 1], j = pts.length - 2; while (j > 0 && uzak(pts[j], son) < 12) j--;
+  var s = '<g pointer-events="none">' + kirikCizgi(pts, '#fff', 8, ' opacity="0.85"') + kirikCizgi(pts, renk, 4, kesik ? ' stroke-dasharray="9 7"' : '');
+  if (uzak(pts[j], son) > 6) s += ok(pts[j][0], pts[j][1], son[0], son[1], renk, 4);
+  if (no && pts.length > 4) { var m = pts[Math.floor(pts.length * (nk || 0.5))]; s += daire(m[0], m[1], 10, '#fff', renk, 2.5) + yazi(m[0], m[1] + 5, no, { b: 13, k: 1, r: renk }); }
+  return s + '</g>';
+}
+function parlama(x, y, rx, ry) { return elips(x, y, rx + 9, ry + 9, '#FFD54F', null, 0, ' opacity="0.75"'); }
+
+/* küçük molekül simgeleri */
+function glikoz(x, y, r, op) { return poligon(duzgun(6, x, y, r || 10), '#F4C04E', '#A8790E', 1.5, opak(op)); }
+var AA_RENK = ['#E57373', '#64B5F6', '#81C784', '#BA68C8', '#FFB74D', '#4DB6AC'];
+function aminoAsit(x, y, i, r, op) { return daire(x, y, r || 10, AA_RENK[i % 6], '#4A5550', 1.5, opak(op)); }
+function yagAsidi(x, y, uz, op) {
+  var p = [], n = Math.round(uz / 14); for (var i = 0; i <= n; i++) p.push([x + i * uz / n, y + (i % 2 ? 6 : -6)]);
+  return '<g' + opak(op) + '>' + kirikCizgi(p, '#C9A227', 5) + kirikCizgi(p, '#F5DC6E', 2.5) + '</g>';
+}
+function gliserol(x, y, h, op) { return '<rect x="' + f(x - 12) + '" y="' + f(y - h / 2) + '" width="24" height="' + f(h) + '" rx="10" fill="#90CAF9" stroke="#1E5F99" stroke-width="2"' + opak(op) + '/>'; }
+function kucukEnzim(x, y, op) {
+  return '<g' + opak(op) + '>' + elips(x, y, 22, 13, '#7CC39A', '#3F7F5B', 2) + poligon([[x - 8, y - 14], [x - 4, y - 4], [x + 4, y - 4], [x + 8, y - 14]], '#fff', '#3F7F5B', 1.5) + '</g>';
+}
+function bakteri(x, y, a, op, renk) {
+  return '<g transform="translate(' + f(x) + ',' + f(y) + ') rotate(' + f(a || 0) + ')"' + opak(op) + '><path d="M22,0 q10,-6 18,2" fill="none" stroke="#33691E" stroke-width="1.5"/><rect x="-22" y="-10" width="44" height="20" rx="10" fill="' + (renk || '#9CCC65') + '" stroke="#33691E" stroke-width="2"/>' + daire(-8, 0, 2, '#33691E') + daire(6, 2, 2, '#33691E') + '</g>';
+}
+function damla(x, y, r, renk, op) { r = r || 7; return '<path d="M' + f(x) + ',' + f(y - r * 1.6) + ' Q' + f(x + r * 1.1) + ',' + f(y - r * 0.2) + ' ' + f(x) + ',' + f(y + r) + ' Q' + f(x - r * 1.1) + ',' + f(y - r * 0.2) + ' ' + f(x) + ',' + f(y - r * 1.6) + 'Z" fill="' + (renk || '#64B5F6') + '" stroke="#1E5F99" stroke-width="1.2"' + opak(op) + '/>'; }
+function mikrop(x, y, op) { return elips(x, y, 4, 2.6, '#8E24AA', null, 0, opak(op)); }
+
+/* =====================================================================
+   BÖLÜMLER ve KONU SİSTEMİ
+   ===================================================================== */
+var ADIM_KONU = {
+  sindirim: { liste: [['mekanik', 'Mekanik sindirim'], ['kimyasal', 'Kimyasal sindirim']], aktif: 'mekanik' },
+  hucre: { liste: [['hucreici', 'Hücre içi sindirim'], ['hucredisi', 'Hücre dışı sindirim']], aktif: 'hucreici' },
+  dis: { liste: [['etcil', '🐺 Etçil: kurt'], ['otcul', '🐄 Otçul: inek'], ['hepcil', '🧑 Hepçil: insan'], ['kusdis', '🐦 Kuş: diş yok']], aktif: 'etcil' },
+  kus: { liste: [['kus', 'Kuş']], aktif: 'kus', tek: true },
+  mide: { liste: [['tek', 'Tek bölmeli mide'], ['dort', 'Dört bölmeli mide ve geviş']], aktif: 'tek' },
+  bagirsak: { liste: [['uzunluk', 'Bağırsak uzunluğu'], ['kor', 'Kör bağırsak ve selüloz']], aktif: 'uzunluk' }
+};
+var KONU = {}, sonAlt = {}, sonSvg = {};
+
+function satirEkle(kap, etiketMetni, liste, seciliFn, tikFn) {
+  var d = document.createElement('div'); d.className = 'satir';
+  if (etiketMetni) d.innerHTML = '<span class="k-etiket">' + etiketMetni + '</span>';
+  function guncelle() { if (seciliFn) d.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', seciliFn(b.dataset.id)); }); }
+  liste.forEach(function (it) {
+    var b = document.createElement('button'); b.className = 'dugme' + (it.ana ? ' ana' : ''); b.innerHTML = it.ad; b.dataset.id = it.id;
+    b.addEventListener('click', function () { tikFn(it.id, b); guncelle(); });
+    d.appendChild(b);
+  });
+  d.guncelle = guncelle; guncelle(); kap.appendChild(d); return d;
+}
+
+Object.keys(ADIM_KONU).forEach(function (ad) {
+  var kap = document.querySelector('.konu-alan[data-adim="' + ad + '"]'), A = ADIM_KONU[ad];
+  kap.innerHTML = (A.tek ? '' : '<div class="serit" id="serit-' + ad + '">' + A.liste.map(function (k) { return '<button data-k="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>') +
+    '<div class="iki"><div><div class="sahne"><svg id="svg-' + ad + '" viewBox="0 0 600 400" role="img"></svg></div><div class="kontrol" id="kon-' + ad + '"></div><p class="altyazi" id="alt-' + ad + '"></p></div>' +
+    '<div><h3 class="konu-baslik" id="bas-' + ad + '"></h3><div class="metin" id="met-' + ad + '"></div><div class="oz" id="orn-' + ad + '" style="margin-top:12px"></div></div></div>';
+  if (!A.tek) kap.querySelectorAll('.serit button').forEach(function (b) { b.addEventListener('click', function () { konuAc(ad, b.dataset.k); }); });
+  // çizimdeki organlara / dişlere dokunma (çizim her karede yenilendiği için pointerdown)
+  $('#svg-' + ad).addEventListener('pointerdown', function (e) {
+    var t = e.target.closest('[data-org]'); if (!t) return;
+    var K = KONU[ADIM_KONU[ad].aktif]; if (K.tik) { e.preventDefault(); K.tik(t.getAttribute('data-org')); }
+  });
+});
+
+function konuAc(ad, k) {
+  var A = ADIM_KONU[ad], K = KONU[k]; A.aktif = k;
+  document.querySelectorAll('#serit-' + ad + ' button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
+  var svg = $('#svg-' + ad); svg.setAttribute('viewBox', (typeof K.vb === 'function' ? K.vb() : K.vb) || '0 0 600 400'); svg.setAttribute('aria-label', K.baslik);
+  $('#bas-' + ad).textContent = K.baslik;
+  $('#met-' + ad).innerHTML = K.metin;
+  var o = $('#orn-' + ad);
+  if (K.ornek) { o.hidden = false; o.innerHTML = '<b>🌍 Günlük hayatta / canlılarda</b><span>' + K.ornek + '</span>'; } else o.hidden = true;
+  var kon = $('#kon-' + ad); kon.innerHTML = ''; if (K.kontrol) K.kontrol(kon);
+  if (K.ac) K.ac();
+  sonAlt[ad] = null; sonSvg[ad] = null;
+}
+
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ADIM_KONU[ad]) konuAc(ad, ADIM_KONU[ad].aktif);
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  if (b.dataset.konu && ADIM_KONU[b.dataset.git]) ADIM_KONU[b.dataset.git].aktif = b.dataset.konu;
+  adimaGit(b.dataset.git);
+});
+
+/* ---------- soru yardımcısı ---------- */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+
+/* =====================================================================
+   2a. MEKANİK SİNDİRİM — besin parçası dişle ezilir / yağ damlası safrayla bölünür.
+   Her parçalanmada parçaların toplam çevresi (yüzey) iki katına çıkar; moleküller değişmez.
+   ===================================================================== */
+var MK = { mod: 'cig', L: 0, anim: 1, dis: 0 };
+KONU.mekanik = {
+  baslik: 'Mekanik sindirim',
+  metin: '<p>Sindirim <b>mekanik</b> ve <b>kimyasal</b> sindirim olmak üzere iki çeşittir. <b>Mekanik sindirim</b> besinlerin fiziksel olarak küçük parçalara ayrılmasıdır. <span class="sayfa-no">(s. 44)</span></p>' +
+    '<p>Örneğin ağızda <b>dişlerle çiğneme</b>, midedeki <b>kas hareketleriyle</b> besinlerin ezilmesi ve yağların <b>safrayla</b> küçük damlacıklara ayrılması mekanik sindirimdir.</p>' +
+    '<p>Mekanik sindirimde <b>enzimler kullanılmaz</b>. Mekanik sindirimle küçük parçalara ayrılan besinler kimyasal sindirime uğrar. <span class="sayfa-no">(s. 45)</span></p>',
+  ornek: 'Lokmayı iyice çiğnemek sindirimi kolaylaştırır: parçalar küçüldükçe sindirim enzimlerinin temas ettiği yüzey artar. Yüzey alanının enzim hızına etkisini <a href="../enzim-aktivitesi/#bolum=diger&amp;konu=yuzey">Enzim Aktivitesi</a> sayfasında deneyebilirsin.',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Örnek:', [{ id: 'cig', ad: '🦷 Dişlerle çiğneme' }, { id: 'safra', ad: '🟡 Safra ve yağ damlası' }], function (id) { return id === MK.mod; }, function (id) { MK.mod = id; MK.L = 0; MK.anim = 1; });
+    satirEkle(kap, '', [{ id: 'p', ad: 'Parçala ▶', ana: 1 }, { id: 's', ad: '↺ Baştan' }], null, function (id) {
+      if (id === 'p') { if (MK.L < 3) { MK.L++; MK.anim = 0; MK.dis = 1; } }
+      else { MK.L = 0; MK.anim = 1; }
+    });
+  },
+  alt: function () {
+    var x = Math.pow(2, MK.L);
+    if (MK.L === 0) return MK.mod === 'cig' ? 'Besin tek ve büyük bir parça. <b>Parçala</b> düğmesine basarak çiğne.' : 'Büyük bir yağ damlası. <b>Parçala</b> düğmesine basarak safra ekle.';
+    var m = MK.mod === 'cig' ? 'Besin ' + MK.L + ' kez ezildi: parçalar küçüldü, toplam yüzey <b>×' + x + '</b> arttı.' : 'Safra, yağı küçük damlacıklara ayırdı: toplam yüzey <b>×' + x + '</b> arttı.';
+    m += ' Moleküllerin yapısı <b>değişmedi</b>; enzim kullanılmadı. Bu <b>mekanik sindirimdir</b>.';
+    if (MK.L === 3) m += ' <a href="#" data-git="sindirim" data-konu="kimyasal">Şimdi kimyasal sindirime geç →</a>';
+    return m;
+  },
+  ciz: function (dt) {
+    MK.anim = Math.min(1, MK.anim + dt * 1.6); MK.dis = Math.max(0, MK.dis - dt * 2.2);
+    var s = '', L = MK.L, n = Math.pow(2, L), g = L ? 9 * ease(MK.anim) : 0, cx = 165, cy = 228;
+    if (MK.mod === 'cig') {
+      var S = 160, p = (S - 0) / n, top = S + g * (n - 1), x0 = cx - top / 2, y0 = cy - top / 2;
+      // alt diş
+      s += yol('M95,' + (cy + top / 2 + 6) + ' h140 q6,0 6,8 v26 q0,8 -10,10 l-10,26 h-18 l-8,-22 h-30 l-8,22 h-18 l-10,-26 q-10,-2 -10,-10 v-26 q0,-8 6,-8 z', '#FBFAF5', '#9AA29C', 2.5);
+      for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) s += '<rect x="' + f(x0 + i * (p + g)) + '" y="' + f(y0 + j * (p + g)) + '" width="' + f(p) + '" height="' + f(p) + '" rx="' + f(Math.min(6, p / 4)) + '" fill="#D9A066" stroke="#9C6A35" stroke-width="2"/>';
+      // üst diş: bastıkça iner
+      var bite = Math.sin(Math.PI * (1 - MK.dis)) * (MK.dis > 0 ? 1 : 0), ty = lerp(y0 - 70, y0 - 12, bite);
+      s += yol('M95,' + f(ty) + ' h140 q6,0 6,-8 v-26 q0,-8 -10,-10 l-10,-26 h-18 l-8,22 h-30 l-8,-22 h-18 l-10,26 q-10,2 -10,10 v26 q0,8 6,8 z', '#FBFAF5', '#9AA29C', 2.5);
+      s += etiket(cx, 30, 'Besin parçası (dişlerle çiğneme)', null, null, { b: 15 });
+    } else {
+      var R = 82, r = R / n, ara = 2 * r + g, top2 = ara * n - g;
+      for (var a = 0; a < n; a++) for (var b = 0; b < n; b++) {
+        var dx = cx - top2 / 2 + r + a * ara, dy = cy - top2 / 2 + r + b * ara;
+        s += daire(dx, dy, r, '#FFE082', '#C9A227', 2);
+        if (L) { s += daire(dx + r * 0.75, dy - r * 0.75, 2.6, '#7CB342') + daire(dx - r * 0.8, dy + r * 0.6, 2.6, '#7CB342'); }
+      }
+      s += etiket(cx, 30, L ? 'Yağ damlacıkları + safra' : 'Büyük yağ damlası', null, null, { b: 15 });
+      if (L) s += daire(40, 380, 4, '#7CB342') + yazi(50, 384, 'safra tuzları', { h: 'start', b: 12, r: '#55605A' });
+    }
+    // büyüteç: molekül düzeyi
+    var mx = 462, my = 172, mr = 100;
+    s += cizgi(cx + 70, cy - 40, mx - mr + 6, my + 30, '#9AA5B1', 1.5, ' stroke-dasharray="5 4"');
+    s += daire(mx, my, mr, '#FBFCFB', '#7B8794', 3) + yazi(mx, 56, 'Büyütülmüş: molekül düzeyi', { b: 13, k: 1, r: '#55605A' });
+    if (MK.mod === 'cig') {
+      [-48, -6, 36].forEach(function (yy, k) { for (var q = 0; q < 6; q++) { s += glikoz(mx - 62 + q * 25 + (k % 2) * 8, my + yy, 10); if (q < 5) s += cizgi(mx - 52 + q * 25 + (k % 2) * 8, my + yy, mx - 47 + q * 25 + (k % 2) * 8, my + yy, '#A8790E', 2); } });
+      s += yazi(mx, my + 72, 'nişasta: aynı moleküller', { b: 12, k: 1, r: '#1B5326' });
+    } else {
+      [-46, 4].forEach(function (yy) { [-40, 40].forEach(function (xx) { s += gliserol(mx + xx - 26, my + yy, 44); [-14, 0, 14].forEach(function (z) { s += yagAsidi(mx + xx - 14, my + yy + z, 42); }); }); });
+      s += yazi(mx, my + 70, 'yağ: aynı moleküller', { b: 12, k: 1, r: '#1B5326' });
+    }
+    // yüzey çubuğu
+    var w = 210 * Math.pow(2, L) / 8;
+    s += yazi(360, 316, 'Toplam yüzey alanı', { h: 'start', b: 14, k: 1, r: '#3A4540' });
+    s += '<rect x="360" y="326" width="210" height="20" rx="10" fill="#EEF1EF"/><rect x="360" y="326" width="' + f(w) + '" height="20" rx="10" fill="#2E7D3A"/>';
+    s += yazi(575, 341, '×' + Math.pow(2, L), { h: 'end', b: 15, k: 1, r: w > 180 ? '#fff' : '#1B5326' });
+    s += yazi(360, 372, 'Enzim: kullanılmadı', { h: 'start', b: 13, r: '#55605A' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   2b. KİMYASAL SİNDİRİM — enzim her bağı bir su molekülüyle koparır (hidroliz).
+   Yapı taşları hücre zarından geçer; büyük molekül geçemez.
+   ===================================================================== */
+var KM = { tur: 'karbo', kirik: 0, t: 0, cal: false, dus: [] };
+var KM_AD = { karbo: ['Nişasta (polisakkarit)', 'glikoz (monosakkarit)', 'Karbohidrat'], protein: ['Protein (polipeptit)', 'amino asitler', 'Protein'], yag: ['Yağ (trigliserit)', 'gliserol ve yağ asitleri', 'Yağ'] };
+function kmDuzen(tur) {
+  var mon = [], bag = [];
+  if (tur === 'yag') {
+    mon.push({ x: 190, y: 112, tip: 'gl' });
+    [82, 112, 142].forEach(function (y, i) { mon.push({ x: 222, y: y, tip: 'ya' }); bag.push({ x: 212, y: y, ayr: i + 1 }); });
+  } else {
+    for (var i = 0; i < 6; i++) { mon.push({ x: 160 + i * 52, y: 112, tip: tur === 'karbo' ? 'gk' : 'aa', i: i }); if (i < 5) bag.push({ x: 186 + i * 52, y: 112, ayr: i }); }
+  }
+  return { mon: mon, bag: bag };
+}
+function kmMon(m, x, y, op) {
+  if (m.tip === 'gk') return glikoz(x, y, 14, op);
+  if (m.tip === 'aa') return aminoAsit(x, y, m.i, 13, op);
+  if (m.tip === 'gl') return gliserol(x, y, 88, op);
+  return yagAsidi(x, y, 150, op);
+}
+function kmSifirla() { KM.kirik = 0; KM.t = 0; KM.cal = false; KM.dus = []; }
+KONU.kimyasal = {
+  baslik: 'Kimyasal sindirim',
+  metin: '<p><b>Kimyasal sindirim</b>, büyük moleküllü besinlerin <b>hidrolizle</b> yapı taşlarına ayrışmasıdır. Hidroliz için <b>su ve enzimler</b> gereklidir. <span class="sayfa-no">(s. 45)</span></p>' +
+    '<p>Sonuçta karbohidratlar <b>monosakkaritlere</b>, yağlar <b>gliserol ve yağ asitlerine</b>, proteinler <b>amino asitlere</b> parçalanır.</p>' +
+    '<p>Hayvan türlerinin birçoğunda hidroliz büyük ölçüde <b>hücre dışı sindirimle</b> gerçekleşir. <span class="sayfa-no">(s. 42)</span> Hidrolizin tersi olan dehidrasyon sentezini <a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler</a> sayfasında görebilirsin.</p>',
+  ornek: 'Ekmeği uzun süre çiğneyince hafif tatlanır: tükürükteki enzim nişastayı daha küçük şekerlere parçalamaya başlar. İnsanda hangi enzimin nerede çalıştığı: Besinlerin Sindirimi <span class="yakinda">hazırlanıyor</span>',
+  kontrol: function (kap) {
+    satirEkle(kap, 'Besin:', [{ id: 'karbo', ad: '🍞 Karbohidrat' }, { id: 'protein', ad: '🥩 Protein' }, { id: 'yag', ad: '🧈 Yağ' }], function (id) { return id === KM.tur; }, function (id) { KM.tur = id; kmSifirla(); });
+    satirEkle(kap, '', [{ id: 'bas', ad: '💧 Hidrolizi başlat', ana: 1 }, { id: 'sif', ad: '↺ Sıfırla' }], null, function (id) {
+      if (id === 'bas') { if (KM.kirik === 0 && !KM.cal) KM.cal = true; else if (!KM.cal) { kmSifirla(); KM.cal = true; } }
+      else kmSifirla();
+    });
+  },
+  alt: function () {
+    var D = kmDuzen(KM.tur), n = D.bag.length, A = KM_AD[KM.tur];
+    if (!KM.cal && KM.kirik === 0) return '<b>' + A[0] + '</b> büyük bir molekül: hücre zarından geçemez. <b>Hidrolizi başlat</b>.';
+    if (KM.kirik < n) return 'Enzim her bağı bir <b>su</b> molekülü kullanarak koparıyor: <b>hidroliz</b>. Koparılan bağ: <b>' + KM.kirik + ' / ' + n + '</b>';
+    return 'Sindirim tamamlandı: <b>' + A[1] + '</b> oluştu. Yapı taşları küçük olduğu için <b>hücre zarından geçebildi</b>.';
+  },
+  ciz: function (dt) {
+    var D = kmDuzen(KM.tur), n = D.bag.length, s = '';
+    s += yazi(12, 24, 'Sindirim kanalı boşluğu', { h: 'start', b: 13, k: 1, r: '#55605A' });
+    // zar
+    for (var x = 8; x < 600; x += 12) s += cizgi(x, 307, x, 323, '#B0BEC5', 1.5) + daire(x, 303, 5, '#7FB3D5', '#3E6E8E', 1) + daire(x, 327, 5, '#7FB3D5', '#3E6E8E', 1);
+    s += etiket(592, 295, 'Hücre zarı', null, null, { h: 'end', b: 13 }) + yazi(300, 388, 'Hücre içi', { b: 13, k: 1, r: '#55605A' });
+    // zamanlama
+    if (KM.cal) {
+      KM.t += dt;
+      if (KM.t >= 0.9) {
+        KM.t = 0; var bg = D.bag[KM.kirik]; KM.kirik++;
+        KM.dus.push({ i: bg.ayr, t: 0, k: KM.dus.length });
+        if (KM.kirik >= n) {
+          KM.cal = false;
+          D.mon.forEach(function (m, i) { if (!KM.dus.some(function (d) { return d.i === i; })) KM.dus.push({ i: i, t: -0.3, k: KM.dus.length }); });
+        }
+      }
+    }
+    var dusen = {}; KM.dus.forEach(function (d) { d.t += dt; dusen[d.i] = d; });
+    // bağlar
+    D.bag.forEach(function (bg, i) { if (i >= KM.kirik) s += cizgi(bg.x - 5, bg.y, bg.x + 5, bg.y, '#4A5550', 4); });
+    if (KM.kirik === 0 && !KM.cal) {
+      s += yazi(300, 52, KM_AD[KM.tur][0], { b: 16, k: 1, r: '#3A4540' });
+      s += ok(300, 175, 300, 280, '#C0392B', 3) + yazi(300, 230, '✕', { b: 40, k: 1, r: '#C0392B' }) + etiket(300, 270, 'Büyük molekül zardan geçemez', null, null, { b: 14, r: '#8A2A1A' });
+    }
+    // moleküller
+    var toplam = D.mon.length;
+    D.mon.forEach(function (m, i) {
+      var d = dusen[i], x = m.x, y = m.y, op = 1;
+      if (d && d.t > 0) {
+        var hx = 70 + (d.k + 0.5) * (460 / toplam), hy = 280, t1 = cl(d.t / 1.0, 0, 1), t2 = cl((d.t - 1.0) / 0.7, 0, 1);
+        if (m.tip === 'ya') hx -= 70;
+        x = lerp(m.x, hx, ease(t1)); y = lerp(m.y, hy, ease(t1)) + t2 * 80; op = 1 - cl((d.t - 1.5) / 0.4, 0, 1) * 0.6;
+      }
+      s += kmMon(m, x, y, op);
+    });
+    // su damlası ve enzim
+    if (KM.kirik < n && (KM.cal || KM.kirik > 0)) {
+      var bg = D.bag[KM.kirik], tt = KM.cal ? cl(KM.t / 0.7, 0, 1) : 0;
+      s += kucukEnzim(bg.x, bg.y + 34) + yazi(bg.x, bg.y + 62, 'enzim', { b: 12, k: 1, r: '#1F5130' });
+      if (KM.cal) { var dy = lerp(20, bg.y - 14, ease(tt)); s += damla(bg.x, dy, 8, '#64B5F6', 1 - cl((tt - 0.85) / 0.15, 0, 1)) + yazi(bg.x + 14, dy, 'H₂O', { h: 'start', b: 12, k: 1, r: '#1E5F99' }); }
+    }
+    if (KM.kirik >= n) s += etiket(300, 52, 'Yapı taşları: ' + KM_AD[KM.tur][1], null, null, { b: 16, r: '#1B5326' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   3a. HÜCRE İÇİ SİNDİRİM — akyuvarın bakteriyi sindirmesi (7 aşama).
+   ===================================================================== */
+var HI = { faz: 0, p: 1, oyna: false, bekle: 0 };
+var HI_FAZ = [
+  ['Akyuvar bakteriyi algılar', 'Akyuvar hücresi bir bakteriye yaklaşıyor. Bakteri, akyuvar için yok edilecek bir “besin”dir.'],
+  ['Yalancı ayaklar bakteriyi sarar', 'Hücre zarı <b>yalancı ayaklar</b> oluşturarak bakteriyi sarar. Bakteri <b>endositozla</b> hücreye alınır.'],
+  ['Besin kofulu oluşur', 'Bakteri, hücre zarından oluşan bir <b>besin kofulunun</b> içinde sitoplazmaya taşınır.'],
+  ['Lizozom besin kofuluyla birleşir', '<b>Lizozom</b> organeli besin kofuluyla birleşir; böylece <b>sindirim kofulu</b> oluşur.'],
+  ['Lizozom enzimleri bakteriyi parçalar', 'Lizozomdaki enzimler bakteriyi <b>yapı taşlarına kadar</b> parçalar: hücre içi sindirim.'],
+  ['Yapı taşları sitoplazmaya geçer', 'Oluşan glikoz, amino asit, yağ asidi gibi yapı taşları koful zarından <b>sitoplazmaya</b> geçer.'],
+  ['Atıklar ekzositozla atılır', 'Kofulda kalan atıklar <b>ekzositozla</b> hücre zarından dışarı atılır.']
+];
+var HI_C = [250, 215], HI_R = 130, HI_B = [462, 188], HI_V = [305, 200];
+var HI_PARCA = [[-12, -6], [10, -8], [-4, 9], [13, 7], [-15, 6], [2, -2]];
+var HI_YT = [[190, 130], [150, 200], [215, 300], [330, 290], [345, 135], [262, 112]];
+KONU.hucreici = {
+  baslik: 'Hücre içi sindirim',
+  metin: '<p><b>Hücre içi sindirim</b>; insan akyuvar hücrelerinde, amip ve öglena gibi tek hücreli canlılarda ve süngerlerde görülen sindirim biçimidir. <span class="sayfa-no">(s. 41)</span></p>' +
+    '<p>Besinler, hücre zarı tarafından <b>koful</b> oluşturularak <b>endositozla</b> hücreye alınır. Koful ile <b>lizozom</b> birleşir. Lizozomdaki enzimler besinleri yapı taşlarına kadar parçalar. Oluşan yapı taşları koful zarından sitoplazmaya geçer. Kofulda kalan atıklar <b>ekzositozla</b> dışarı atılır.</p>',
+  ornek: 'İnsanda akyuvar hücrelerinin mikroorganizmaları yok etmesi ve karaciğerdeki <b>Kupffer hücrelerinin</b> yaşlanmış alyuvarları parçalaması hücre içi sindirime örnektir. <span class="sayfa-no">(s. 41)</span>',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'g', ad: '◀ Geri' }, { id: 'i', ad: 'Sonraki aşama ▶', ana: 1 }, { id: 'o', ad: '▶ Baştan oynat' }], null, function (id) {
+      if (id === 'i') { if (HI.faz < 6) { HI.faz++; HI.p = 0; } HI.oyna = false; }
+      else if (id === 'g') { if (HI.faz > 0) { HI.faz--; HI.p = 1; } HI.oyna = false; }
+      else { HI.faz = 0; HI.p = 1; HI.oyna = true; HI.bekle = 0; }
+    });
+  },
+  alt: function () { return '<b>Aşama ' + (HI.faz + 1) + ' / 7 · ' + HI_FAZ[HI.faz][0] + ':</b> ' + HI_FAZ[HI.faz][1]; },
+  ciz: function (dt) {
+    if (HI.p < 1) HI.p = Math.min(1, HI.p + dt / 1.4);
+    else if (HI.oyna) { HI.bekle += dt; if (HI.bekle > 1.3) { HI.bekle = 0; if (HI.faz < 6) { HI.faz++; HI.p = 0; } else HI.oyna = false; } }
+    var F = HI.faz, p = ease(HI.p), s = '', C = HI_C, R = HI_R, B = HI_B;
+    var sit = '#F6E7F0', zar = '#8E4A72';
+    // koful konumu
+    var V = F <= 1 ? B : F === 2 ? [lerp(B[0], HI_V[0], p), lerp(B[1], HI_V[1], p)] : HI_V;
+    var V6 = [250, 338];
+    if (F === 6) V = [lerp(HI_V[0], V6[0], ease(Math.min(1, HI.p * 1.6))), lerp(HI_V[1], V6[1], ease(Math.min(1, HI.p * 1.6)))];
+    // hücre şekli: ana daire + yalancı ayaklar + koful çıkıntısı (birleşik kenar)
+    var a0 = Math.atan2(B[1] - C[1], B[0] - C[0]), kol = [];
+    if (F === 1 || (F === 2 && HI.p < 0.15)) {
+      var pr = F === 1 ? p : 1;
+      [-1, 1].forEach(function (sg) {
+        var st = [C[0] + R * Math.cos(a0 + sg * 0.5), C[1] + R * Math.sin(a0 + sg * 0.5)];
+        kol.push({ d: 'M' + f(st[0]) + ',' + f(st[1]) + ' Q' + f(B[0] - 18) + ',' + f(B[1] + sg * 64) + ' ' + f(B[0] + 44) + ',' + f(B[1] + sg * 4), p: pr });
+      });
+    }
+    var cikinti = F === 2 && HI.p >= 0.15 ? 44 : 0;
+    s += daire(C[0], C[1], R, sit, zar, 3);
+    kol.forEach(function (k) { s += '<path d="' + k.d + '" pathLength="100" stroke-dasharray="' + f(k.p * 100) + ' 200" fill="none" stroke="' + zar + '" stroke-width="34" stroke-linecap="round"/>'; });
+    if (cikinti) s += daire(V[0], V[1], cikinti + 3, zar);
+    kol.forEach(function (k) { s += '<path d="' + k.d + '" pathLength="100" stroke-dasharray="' + f(k.p * 100) + ' 200" fill="none" stroke="' + sit + '" stroke-width="28" stroke-linecap="round"/>'; });
+    if (cikinti) s += daire(V[0], V[1], cikinti, sit);
+    s += daire(C[0], C[1], R - 1.5, sit);
+    // ekzositoz: zarda açıklık
+    if (F === 6 && HI.p > 0.6) s += elips(V6[0], C[1] + R, 22 * (1 - cl((HI.p - 0.85) / 0.15, 0, 1)), 5, sit);
+    // çekirdek (loblu)
+    s += daire(190, 232, 24, '#9C7BB5', '#5E3A7A', 2) + daire(214, 256, 22, '#9C7BB5', '#5E3A7A', 2) + daire(198, 206, 20, '#9C7BB5', '#5E3A7A', 2);
+    s += daire(190, 232, 22, '#9C7BB5') + daire(214, 256, 20, '#9C7BB5') + daire(198, 206, 18, '#9C7BB5');
+    // lizozom
+    var Lz = F < 3 ? [300, 305] : F === 3 ? [lerp(300, HI_V[0], p), lerp(305, HI_V[1] + 20, p)] : null;
+    if (Lz && !(F === 3 && HI.p > 0.85)) { s += daire(Lz[0], Lz[1], 17, '#FFCC80', '#E08A1E', 2.5); [[-6, -5], [6, -4], [0, 6], [-7, 6], [7, 5]].forEach(function (q) { s += daire(Lz[0] + q[0], Lz[1] + q[1], 2.2, '#C2410C'); }); }
+    // koful + bakteri
+    var sindirim = F > 3 || (F === 3 && HI.p > 0.85), bakOp = F < 4 ? 1 : F === 4 ? 1 - p : 0;
+    if (F >= 2 && !(F === 6 && HI.p > 0.6)) {
+      s += daire(V[0], V[1], sindirim ? 40 : 34, sindirim ? '#FFF3E0' : '#FFFFFF', sindirim ? '#E08A1E' : zar, 2.5);
+      if (sindirim && F < 6) for (var e = 0; e < 8; e++) { var ae = e * 0.785 + HI.p * 2; s += daire(V[0] + Math.cos(ae) * 30, V[1] + Math.sin(ae) * 30, 2.2, '#C2410C'); }
+    }
+    if (bakOp > 0) s += bakteri(F <= 1 ? B[0] : V[0], F <= 1 ? B[1] : V[1], F <= 1 ? 0 : -20, bakOp);
+    if (F === 4) HI_PARCA.forEach(function (q, i) { s += i % 2 ? glikoz(V[0] + q[0] * p * 1.4, V[1] + q[1] * p * 1.4, 4.5, p) : aminoAsit(V[0] + q[0] * p * 1.4, V[1] + q[1] * p * 1.4, i, 4, p); });
+    if (F >= 5) HI_YT.forEach(function (q, i) {
+      var pp = F === 5 ? p : 1, x = lerp(HI_V[0], q[0], pp), y = lerp(HI_V[1], q[1], pp);
+      s += i % 3 === 0 ? glikoz(x, y, 7) : i % 3 === 1 ? aminoAsit(x, y, i, 6) : yagAsidi(x - 12, y, 26);
+    });
+    // atıklar
+    if (F >= 4) {
+      var atk = [[-10, 8], [8, 10], [0, -6]];
+      atk.forEach(function (q) {
+        var x = V[0] + q[0], y = V[1] + q[1];
+        if (F === 6 && HI.p > 0.6) { var tt = cl((HI.p - 0.6) / 0.4, 0, 1); x = V6[0] + q[0]; y = lerp(V6[1], 388, tt) + q[1] * 0.5; }
+        s += poligon(duzgun(5, x, y, 5, q[0] * 0.1), '#9E9E9E', '#616161', 1.2);
+      });
+    }
+    // etiketler
+    s += etiket(98, 60, 'Akyuvar', 160, 112) + etiket(120, 330, 'Çekirdek', 185, 256);
+    if (F <= 1) s += etiket(480, 128, 'Bakteri', 470, 176);
+    if (F === 1) s += etiket(560, 270, 'Yalancı ayak', 470, 240, { h: 'end' });
+    if (F === 2) s += etiket(470, 290, 'Besin kofulu', V[0] + 20, V[1] + 28);
+    if (F <= 3 && !(F === 3 && HI.p > 0.85)) s += etiket(420, 350, 'Lizozom', Lz[0] + 14, Lz[1] + 10);
+    if (F >= 3 && F <= 5 && sindirim) s += etiket(470, 92, 'Sindirim kofulu', V[0] + 24, V[1] - 30);
+    if (F >= 5) s += etiket(470, 380, 'Yapı taşları (sitoplazmada)', 345, 142, { h: 'end' });
+    if (F === 6) s += etiket(420, 392, 'Atıklar (ekzositoz)', 262, 372, { h: 'end' });
+    // aşama şeridi
+    for (var k = 0; k < 7; k++) s += daire(330 + k * 22, 22, 7, k <= F ? '#2E7D3A' : '#E3E6E1');
+    return s;
+  }
+};
+
+/* =====================================================================
+   3b. HÜCRE DIŞI SİNDİRİM — epitel hücreleri enzim salgılar; büyük moleküller
+   hücre dışında parçalanır, yapı taşları hücre içine alınır.
+   ===================================================================== */
+var HD = { buyuk: [], enz: [], kucuk: [], al: [], say: { parca: 0, alinan: 0 }, spawn: 0 };
+function hdYeniBuyuk() { return { x: 60 + Math.random() * 480, y: 50 + Math.random() * 150, vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 30, a: Math.random() * 360 }; }
+function hdSifirla() { HD.buyuk = []; HD.enz = []; HD.kucuk = []; HD.al = []; HD.say = { parca: 0, alinan: 0 }; for (var i = 0; i < 4; i++) HD.buyuk.push(hdYeniBuyuk()); }
+hdSifirla();
+function hdHareket(o, dt, h, ymax) {
+  o.vx += (Math.random() - 0.5) * h * dt; o.vy += (Math.random() - 0.5) * h * dt;
+  var v = Math.hypot(o.vx, o.vy), m = h * 0.5; if (v > m) { o.vx *= m / v; o.vy *= m / v; }
+  o.x += o.vx * dt; o.y += o.vy * dt;
+  if (o.x < 20 || o.x > 580) { o.vx *= -1; o.x = cl(o.x, 20, 580); }
+  if (o.y < 40) { o.vy = Math.abs(o.vy); o.y = 40; }
+  if (o.y > ymax) { o.vy = -Math.abs(o.vy); o.y = ymax; }
+}
+function hdSalgila() { for (var i = 0; i < 6; i++) { var c = i % 6; HD.enz.push({ x: 62 + c * 95 + (Math.random() - 0.5) * 30, y: 252, vx: (Math.random() - 0.5) * 20, vy: -40 - Math.random() * 30 }); } }
+KONU.hucredisi = {
+  baslik: 'Hücre dışı sindirim',
+  metin: '<p><b>Hücre dışı sindirim</b>; çürükçül canlılarda, salyangoz ve denizkestanesi gibi bazı omurgasızlarda ve omurgalılarda görülen sindirim biçimidir. <span class="sayfa-no">(s. 42)</span></p>' +
+    '<p>Büyük moleküllü besinler, hücreden <b>salgılanan enzimler</b> yardımıyla hücre dışında sindirilir. Oluşan küçük besinler <b>aktif ya da pasif taşımayla</b> hücre içine alınır.</p>' +
+    '<p>Hayvanların sindirim enzimlerinin kendi hücre ve dokularını sindirmesini önlemek için özelleşmiş kısımlar gelişmiştir; bu kısımlar <b>sindirim sistemini</b> oluşturur. Gelişmiş hayvanlarda ağızda başlayıp anüste sonlanan, iki açıklığı olan bir <b>sindirim kanalı</b> bulunur.</p>',
+  ornek: 'Ölü bitki ve hayvanlar, üzerlerinde yaşayan çürükçül bakteri ve mantarların salgıladığı enzimlerle parçalanır. Doğada <b>çürüme</b> hücre dışı sindirim sayesinde gerçekleşir. <span class="sayfa-no">(s. 44)</span>',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'e', ad: '🧪 Enzim salgıla', ana: 1 }, { id: 'b', ad: '🍞 Besin ekle' }, { id: 's', ad: '↺ Sıfırla' }], null, function (id) {
+      if (id === 'e') hdSalgila(); else if (id === 'b') { for (var i = 0; i < 3; i++) HD.buyuk.push(hdYeniBuyuk()); } else hdSifirla();
+    });
+  },
+  alt: function () {
+    if (!HD.say.parca && !HD.enz.length) return 'Bağırsak boşluğunda büyük moleküller var. Epitel hücrelerinden <b>enzim salgıla</b>.';
+    return 'Enzimler hücre dışında büyük molekülleri parçaladı (<b>' + HD.say.parca + '</b>). Yapı taşlarından <b>' + HD.say.alinan + '</b> tanesi zardan geçerek hücrelere alındı.';
+  },
+  ciz: function (dt) {
+    var s = '', Y = 262;
+    s += '<rect x="0" y="0" width="600" height="' + Y + '" fill="#FFFDF5"/>';
+    s += yazi(12, 24, 'Sindirim kanalı boşluğu (hücre dışı)', { h: 'start', b: 13, k: 1, r: '#55605A' });
+    for (var c = 0; c < 6; c++) {
+      var x = 15 + c * 95;
+      s += '<rect x="' + (x + 2) + '" y="' + Y + '" width="91" height="140" rx="12" fill="#FCE4EC" stroke="#AD5A79" stroke-width="2.5"/>' + elips(x + 47, Y + 72, 16, 12, '#C48BA6', '#7E3F5C', 1.5);
+    }
+    s += etiket(300, 392, 'Bağırsak epitel hücreleri', null, null, { b: 13 });
+    // fizik
+    HD.buyuk.forEach(function (b) { hdHareket(b, dt, 40, 225); b.a += dt * 20; });
+    HD.enz.forEach(function (e) { hdHareket(e, dt, 70, 240); });
+    HD.kucuk.forEach(function (k) { hdHareket(k, dt, 90, 262); k.vy += 14 * dt; });
+    // enzim büyük molekülle karşılaşınca parçalar
+    for (var i = HD.buyuk.length - 1; i >= 0; i--) {
+      var b = HD.buyuk[i];
+      if (HD.enz.some(function (e) { return Math.hypot(e.x - b.x, e.y - b.y) < 34; })) {
+        HD.buyuk.splice(i, 1); HD.say.parca++;
+        for (var j = 0; j < 4; j++) HD.kucuk.push({ x: b.x + (j - 1.5) * 16, y: b.y, vx: (Math.random() - 0.5) * 60, vy: (Math.random() - 0.5) * 60 });
+      }
+    }
+    // yapı taşı zara ulaşınca hücreye alınır
+    for (var k = HD.kucuk.length - 1; k >= 0; k--) { var m = HD.kucuk[k]; if (m.y >= 258) { HD.kucuk.splice(k, 1); HD.al.push({ x: m.x, t: 0 }); HD.say.alinan++; } }
+    HD.al.forEach(function (a) { a.t += dt; }); HD.al = HD.al.filter(function (a) { return a.t < 1.2; });
+    // çizim
+    HD.buyuk.forEach(function (b) {
+      var g = '<g transform="translate(' + f(b.x) + ',' + f(b.y) + ') rotate(' + f(b.a) + ')">';
+      for (var q = 0; q < 4; q++) { g += glikoz(-27 + q * 18, 0, 8.5); }
+      s += g + '</g>';
+    });
+    HD.enz.forEach(function (e) { s += '<g transform="translate(' + f(e.x) + ',' + f(e.y) + ') scale(0.6)">' + kucukEnzim(0, 0) + '</g>'; });
+    HD.kucuk.forEach(function (m) { s += glikoz(m.x, m.y, 7); });
+    HD.al.forEach(function (a) { s += glikoz(a.x, Y + 8 + a.t * 40, 7, 1 - a.t / 1.2); });
+    // lejant
+    s += '<g transform="translate(470,26) scale(0.5)">' + kucukEnzim(0, 0) + '</g>' + yazi(484, 30, 'enzim', { h: 'start', b: 12, r: '#55605A' });
+    s += glikoz(530, 26, 6) + yazi(540, 30, 'yapı taşı', { h: 'start', b: 12, r: '#55605A' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   4. DİŞ UYUMLARI — Gemini kafatası görselleri + kodla çizilen dokunulabilir diş bölgeleri.
+   Koordinatlar 600 genişlikli görsel uzayındadır.
+   ===================================================================== */
+var DS = { sec: null };
+var DIS_RENK = { kesici: '#2BA6E0', kopek: '#E5675A', azi: '#F39C2D', buyuk: '#C8641B', gaga: '#8E7CC3' };
+var DIS_AD = { kesici: 'Kesici dişler', kopek: 'Köpek dişleri', azi: 'Azı dişleri', buyuk: 'Büyük azı dişleri', gaga: 'Gaga' };
+var DIS_G = {
+  etcil: { img: 'dis-kurt.webp', h: 497, tipler: ['kesici', 'kopek', 'azi'],
+    bolge: [
+      { t: 'kesici', p: [[20, 246], [57, 240], [60, 281], [24, 283]] }, { t: 'kesici', p: [[30, 283], [72, 281], [76, 314], [38, 314]] },
+      { t: 'kopek', p: [[57, 236], [90, 238], [82, 294], [66, 298]] }, { t: 'kopek', p: [[94, 320], [126, 322], [120, 260], [104, 254]] },
+      { t: 'azi', p: [[128, 238], [358, 238], [356, 300], [128, 308]] }],
+    et: { kesici: [40, 226], kopek: [92, 222], azi: [245, 226] },
+    bilgi: { kesici: 'Küçük, keskin kesici dişler et parçalarını koparıp keser.', kopek: 'Büyük, sivri köpek dişleri avı yakalayıp öldürmeye ve eti koparmaya yarar.', azi: 'Azı dişleri tırtıklı yapıları sayesinde besinleri ezip parçalar.' } },
+  otcul: { img: 'dis-inek.webp', h: 514, tipler: ['kesici', 'kopek', 'azi'],
+    bolge: [
+      { t: 'kesici', p: [[18, 352], [102, 360], [100, 390], [22, 390]] }, { t: 'kesici', p: [[18, 300], [80, 306], [82, 348], [18, 350]], yok: 1 },
+      { t: 'kopek', p: [[104, 346], [188, 346], [188, 374], [104, 374]], yok: 1 },
+      { t: 'azi', p: [[190, 298], [366, 294], [364, 346], [342, 374], [188, 374]] }],
+    et: { kesici: [60, 418], kopek: [146, 410], azi: [278, 284] },
+    bilgi: { kesici: 'Kesici dişler bitki parçalarını koparmaya yarar. İnekte kesici dişler yalnız <b>alt çenededir</b>; üst çenenin ön ucunda diş bulunmaz, alt kesiciler buraya bastırarak otu koparır (ek bilgi).', kopek: 'İnekte <b>köpek dişi bulunmaz</b>. Bazı otçul türlerinde köpek dişleri bulunmayabilir; kesici dişlerle azı dişleri arasında boşluk vardır.', azi: 'Geniş ve çıkıntılı yüzeyli azı dişleri, sert bitkisel besinleri <b>öğütmek</b> için özelleşmiştir.' } },
+  hepcil: { img: 'dis-insan.webp', h: 515, tipler: ['kesici', 'kopek', 'azi', 'buyuk'],
+    bolge: [
+      { t: 'kesici', p: [[70, 352], [110, 352], [112, 414], [80, 414]] }, { t: 'kopek', p: [[110, 354], [130, 354], [130, 413], [112, 413]] },
+      { t: 'azi', p: [[130, 354], [172, 354], [172, 411], [130, 411]] }, { t: 'buyuk', p: [[172, 356], [238, 358], [238, 404], [172, 409]] }],
+    et: { kesici: [70, 440], kopek: [118, 340], azi: [160, 440], buyuk: [212, 340] },
+    bilgi: { kesici: 'Kesici dişler <b>ısırmak</b> içindir. Ağzın her iki yanında 4 kesici diş bulunur.', kopek: 'Köpek dişleri <b>koparmak</b> içindir. Ağzın her iki yanında 2 köpek dişi bulunur. İnsanın köpek dişleri etçillerdeki kadar uzun değildir.', azi: 'Azı dişleri <b>öğütmek</b> içindir. Ağzın her iki yanında 4 azı dişi bulunur.', buyuk: 'Büyük azı dişleri <b>ezmek</b> içindir. Ağzın her iki yanında 6 büyük azı dişi bulunur.' } },
+  kusdis: { img: 'dis-kus.webp', h: 497, tipler: ['gaga'],
+    bolge: [{ t: 'gaga', p: [[20, 356], [62, 290], [150, 246], [252, 254], [262, 322], [200, 342], [70, 352]] }],
+    et: { gaga: [130, 395] },
+    bilgi: { gaga: 'Kuşlarda <b>diş bulunmaz</b>; ağız gaga şeklindedir. Besin çiğnenmeden yutulur; mekanik sindirimi kaslı mide (<b>taşlık</b>) yapar. <a href="#" data-git="kus">Kuşlarda sindirime git →</a>' } }
+};
+function disKonu(id, baslik, metin, ornek) {
+  var G = DIS_G[id];
+  return {
+    baslik: baslik, metin: metin, ornek: ornek, vb: '0 0 600 ' + G.h,
+    ac: function () { DS.sec = G.tipler.length === 1 ? G.tipler[0] : null; },
+    tik: function (o) { DS.sec = DS.sec === o && G.tipler.length > 1 ? null : o; },
+    kontrol: function (kap) {
+      var sat = satirEkle(kap, 'Diş:', G.tipler.map(function (t) { return { id: t, ad: '<span style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:' + DIS_RENK[t] + '"></span>' + DIS_AD[t] + (G.bolge.some(function (b) { return b.t === t && !b.yok; }) || t === 'gaga' ? '' : ' (yok)') }; }),
+        function (t) { return DS.sec === t; }, function (t) { DS.sec = DS.sec === t && G.tipler.length > 1 ? null : t; });
+      DS.satir = sat;
+    },
+    alt: function () {
+      if (DS.satir) DS.satir.guncelle();
+      if (DS.sec && G.bilgi[DS.sec]) return '<b>' + DIS_AD[DS.sec] + ':</b> ' + G.bilgi[DS.sec];
+      return 'Görseldeki renkli bölgelere ya da alttaki düğmelere dokunarak dişlerin görevini oku.' + (id === 'hepcil' ? ' Yetişkin bir insanda toplam <b>32 diş</b> vardır.' : '');
+    },
+    ciz: function () {
+      var s = '<image href="' + G.img + '" x="0" y="0" width="600" height="' + G.h + '"/>';
+      G.bolge.forEach(function (b) {
+        var on = DS.sec === b.t, soluk = DS.sec && !on, r = DIS_RENK[b.t];
+        s += poligon(b.p, r, on ? '#fff' : r, on ? 3 : 2, ' fill-opacity="' + (on ? (b.yok ? 0.25 : 0.45) : soluk ? 0.04 : 0.16) + '" stroke-opacity="' + (soluk ? 0.35 : 1) + '"' + (b.yok ? ' stroke-dasharray="6 5"' : '') + ' data-org="' + b.t + '" style="cursor:pointer"');
+      });
+      if (DS.sec && G.et[DS.sec]) { var e = G.et[DS.sec], yok = G.bolge.every(function (b) { return b.t !== DS.sec || b.yok; }); s += etiket(e[0], e[1], DIS_AD[DS.sec] + (yok ? ' yok' : ''), null, null, { b: 17, r: '#16211C' }); }
+      s += '<text x="592" y="' + (G.h - 10) + '" text-anchor="end" font-size="12" fill="#C9D3DD"' + YAZI_AILE + '>Görsel yapay zekâ ile üretilmiştir</text>';
+      return s;
+    }
+  };
+}
+KONU.etcil = disKonu('etcil', 'Etçil (karnivor): kurt',
+  '<p>Etçiller (karnivor), örneğin köpek ve kedi ailesine mensup hayvanlar, <b>büyük ve sivri köpek dişlerine</b> ve <b>küçük, keskin kesici dişlere</b> sahiptir. Bu dişler avlarını yakalayıp öldürmelerine, et parçalarını koparıp kesmelerine yardımcı olur. <span class="sayfa-no">(s. 45)</span></p><p><b>Azı dişleri</b> tırtıklı yapıları sayesinde besinleri ezip parçalar.</p>',
+  'Kurt, köpek, kedi ve aslan etçildir. Köpeklerin kemik kemirirken ağzın arka tarafını kullanması, buradaki güçlü azı dişleri sayesindedir.');
+KONU.otcul = disKonu('otcul', 'Otçul (herbivor): inek',
+  '<p>Otçullar (herbivor), örneğin atlar ve geyikler, <b>geniş ve çıkıntılı yüzeyleri olan azı dişlerine</b> sahiptir. Bu dişler sert bitkisel besinleri öğütmek için özelleşmiştir. <span class="sayfa-no">(s. 45)</span></p><p>Kesici dişler ve köpek dişleri genellikle bitki parçalarını koparmak için uyarlanmıştır. Bazı otçul türlerinde <b>köpek dişleri bulunmayabilir</b>. İnekte kesici ve azı dişleri bulunur. <span class="sayfa-no">(s. 47)</span></p>',
+  'İnek, koyun, at ve geyik otçuldur. İnek otu çenesini yana doğru oynatarak geniş azı dişleri arasında öğütür.');
+KONU.hepcil = disKonu('hepcil', 'Hepçil (omnivor): insan',
+  '<p>Hepçiller (omnivor), örneğin insan, ayı ve fare, hem bitkisel hem hayvansal besinleri tüketmeye uyum sağlamıştır. <span class="sayfa-no">(s. 45)</span></p><p>Yetişkin bir insanın ağzında toplam <b>32 diş</b> bulunur. Ağzın her iki yanında önden arkaya doğru sırasıyla <b>dört kesici diş</b> (ısırmak için), <b>iki köpek dişi</b> (koparmak için), <b>dört azı dişi</b> (öğütmek için) ve <b>altı büyük azı dişi</b> (ezmek için) yer alır.</p>',
+  'İnsanın karma diş yapısı, beslenmesinin hem etçil hem otçul olmasıyla uyumludur. <span class="sayfa-no">(s. 47)</span> Görselde yalnız bir yan görünür.');
+KONU.kusdis = disKonu('kusdis', 'Kuş: diş yok',
+  '<p>Omurgalıların sindirim sistemleri birbirine benzese de ağız, çene ve diş yapılarında farklılıklar bulunur. Örneğin <b>kuşlarda diş bulunmaz</b>; ağız <b>gaga</b> şeklindedir. <span class="sayfa-no">(s. 45)</span></p><p>Dişi olmayan kuşlarda besinleri fiziksel olarak parçalama işini kaslı mide (taşlık) üstlenir.</p>',
+  'Gaganın biçimi beslenmeye göre değişir: tohum yiyen kuşların gagası kısa ve kalın, et yiyen kuşlarınki kancalıdır (ek bilgi).');
+
+/* =====================================================================
+   5. KUŞLARDA SİNDİRİM — tohumun yolculuğu; organa dokununca görevi.
+   ===================================================================== */
+var KUS_ORG = [
+  { org: 'agiz', pts: [[52, 123], [104, 125]], sure: 0.7 },
+  { org: 'yutak', pts: [[104, 125], [136, 134]], sure: 0.6, renk: '#E9A8A0', w: 9 },
+  { org: 'yemek', pts: [[136, 134], [152, 160], [166, 182]], sure: 0.8, renk: '#E9A8A0', w: 8 },
+  { org: 'kursak', pts: [[166, 182], [178, 200], [190, 214]], sure: 2.4 },
+  { org: 'yemek', pts: [[190, 214], [214, 226], [238, 232]], sure: 0.7, renk: '#E9A8A0', w: 8 },
+  { org: 'bezli', pts: [[238, 232], [258, 236], [276, 242]], sure: 1.8 },
+  { org: 'taslik', pts: [[276, 242], [298, 258], [318, 276]], sure: 2.6 },
+  { org: 'ince', pts: [[318, 276], [340, 292], [372, 289], [396, 272], [382, 254], [352, 260], [348, 280], [378, 300], [410, 302], [430, 289]], sure: 3.0, renk: '#F4A6A6', w: 10 },
+  { org: 'kalin', pts: [[430, 289], [452, 293], [472, 297]], sure: 1.4, renk: '#C98B6B', w: 13 },
+  { org: 'kloak', pts: [[472, 297], [492, 302]], sure: 0.8, renk: '#8D6E63', w: 13 }
+];
+KUS_ORG.forEach(function (o) { o.e = egri(o.pts, 6); o.R = rota(o.e); });
+var KUS_BILGI = {
+  agiz: ['Ağız (gaga)', 'Kuşlarda diş bulunmaz; ağız gaga şeklindedir. Besin gagayla alınır.'],
+  yutak: ['Yutak', 'Besin ağızdan yutağa, oradan yemek borusuna geçer.'],
+  yemek: ['Yemek borusu', 'Gagayla alınan besinler yemek borusuyla kursağa iletilir.'],
+  kursak: ['Kursak', 'Yemek borusunun genişlemesiyle oluşur. Besinlerin bir süre <b>depolanmasını ve yumuşamasını</b> sağlar.'],
+  bezli: ['Bezli mide', 'Midenin ilk bölümüdür. Sindirim <b>enzimleri ve asit</b> salgılanarak besinlerin <b>kimyasal sindirimi</b> başlatılır.'],
+  taslik: ['Taşlık (kaslı mide)', 'Midenin devamıdır. Güçlü kas yapısı sayesinde besinleri fiziksel olarak parçalar: <b>mekanik sindirim</b>.'],
+  ince: ['İnce bağırsak', 'Besinlerin kimyasal parçalanması tamamlanır ve yapı taşları <b>emilir</b>.'],
+  kalin: ['Kalın bağırsak', 'Sindirilmeyen artıklar kalın bağırsaktan kloağa ilerler.'],
+  kloak: ['Kloak', 'Sindirim, üreme ve boşaltım sistemlerinin dışarıya açıldığı <b>ortak açıklık</b>. Artıklar buradan atılır.'],
+  karaciger: ['Karaciğer', 'Sindirime yardımcı organdır; yağların sindirimine yardım eden <b>safrayı</b> üretir. Ayrıntısı: İnsanda Sindirim Sistemi <span class="yakinda">hazırlanıyor</span>'],
+  pankreas: ['Pankreas', 'Sindirime yardımcı organdır; <b>sindirim enzimleri</b> salgılayarak ince bağırsaktaki kimyasal sindirime katılır.']
+};
+var KS = { oyna: false, i: 0, u: 0, bitti: false, sec: null, t: 0, kan: [], gorunum: 'sema' };
+function TV(p) { return [p[0] * 0.6, p[1] * 0.6]; }
+var KUS_ORG_G = [
+  { org: 'agiz', pts: [[12, 66], [80, 82]], sure: 0.7 },
+  { org: 'yutak', pts: [[80, 82], [115, 96]], sure: 0.6 },
+  { org: 'yemek', pts: [[115, 96], [160, 160], [214, 232]], sure: 0.8 },
+  { org: 'kursak', pts: [[214, 232], [262, 268], [300, 288]], sure: 2.4 },
+  { org: 'yemek', pts: [[300, 288], [322, 295]], sure: 0.5 },
+  { org: 'bezli', pts: [[322, 295], [340, 300], [356, 308]], sure: 1.8 },
+  { org: 'taslik', pts: [[356, 308], [392, 335], [432, 322]], sure: 2.6 },
+  { org: 'ince', pts: [[432, 322], [500, 292], [560, 262], [620, 300], [690, 332], [640, 390], [560, 372], [600, 318], [700, 262], [780, 272]], sure: 3.0 },
+  { org: 'kalin', pts: [[780, 272], [850, 250], [915, 232]], sure: 1.4 },
+  { org: 'kloak', pts: [[915, 232], [940, 224]], sure: 0.8 }
+];
+KUS_ORG_G.forEach(function (o) { o.e = egri(o.pts.map(TV), 6); o.R = rota(o.e); });
+function kusOrg() { return KS.gorunum === 'gercek' ? KUS_ORG_G : KUS_ORG; }
+var KUS_BOLGE_G = [
+  ['agiz', 'e', [30, 62, 34, 30]], ['yemek', 'p', [[100, 78], [134, 74], [226, 222], [200, 242]]], ['kursak', 'e', [262, 268, 62, 52]],
+  ['bezli', 'e', [338, 299, 20, 20], 1], ['taslik', 'e', [392, 332, 60, 64]], ['karaciger', 'e', [455, 236, 40, 56]], ['pankreas', 'e', [552, 215, 60, 22]],
+  ['ince', 'p', [[500, 252], [560, 222], [700, 200], [790, 260], [800, 330], [760, 402], [650, 440], [520, 432], [498, 362]]],
+  ['kalin', 'p', [[790, 250], [860, 222], [930, 205], [942, 240], [870, 278], [800, 292]]], ['kloak', 'e', [940, 226, 18, 18]]
+];
+var KUS_ET_G = [['agiz', 130, 32, 40, 62], ['yemek', 100, 232, 160, 165], ['kursak', 190, 418, 250, 305], ['bezli', 300, 470, 338, 316], ['taslik', 450, 508, 410, 390], ['karaciger', 430, 96, 455, 186], ['pankreas', 640, 150, 565, 205], ['ince', 700, 500, 660, 432], ['kalin', 860, 168, 848, 246], ['kloak', 990, 305, 942, 236]];
+function kusGercek(aktif, parla) {
+  var s = '<image href="tavuk-gercek.webp" x="0" y="0" width="600" height="327"/>', O = KUS_ORG_G;
+  KUS_BOLGE_G.forEach(function (b) {
+    var on = parla(b[0]), ek = ' fill-opacity="' + (on ? 0.28 : 0.01) + '" stroke-opacity="' + (on ? 1 : 0) + '"' + (b[3] ? ' stroke-dasharray="5 4"' : '') + ' data-org="' + b[0] + '" style="cursor:pointer"';
+    if (b[1] === 'e') { var c = TV([b[2][0], b[2][1]]); s += elips(c[0], c[1], b[2][2] * 0.6, b[2][3] * 0.6, on ? '#FFD54F' : '#fff', '#F9A825', 3, ek); }
+    else s += poligon(b[2].map(TV), on ? '#FFD54F' : '#fff', '#F9A825', 3, ek);
+  });
+  // tüm yol (soluk) ve geçilen yol
+  var tum = []; O.forEach(function (o) { tum = tum.concat(o.e); });
+  s += kirikCizgi(tum, '#fff', 3, ' stroke-dasharray="4 6" opacity="0.75" pointer-events="none"');
+  if (KS.oyna || KS.u > 0) {
+    var gec = []; for (var j = 0; j < KS.i; j++) gec = gec.concat(O[j].e);
+    gec = gec.concat(rotaKesit(O[KS.i].R, KS.u)); s += izCiz(gec, '#2E7D3A', false);
+    var P = rotaNokta(O[KS.i].R, KS.u), i = KS.i;
+    if (!KS.bitti) {
+      if (!ksParcali()) s += elips(P[0], P[1], 9, 7, i < 3 ? '#8D6E63' : '#C8A27C', '#3E2723', 2);
+      else [[-5, -3], [5, -4], [-3, 5], [5, 4]].forEach(function (q) { s += daire(P[0] + q[0], P[1] + q[1], 3.6, i >= 8 ? '#6D4C41' : '#B08968', '#3E2723', 1.2); });
+      if (i === 7 && KS.oyna && Math.random() < 0.08) KS.kan.push({ x: P[0], y: P[1], t: 0 });
+    }
+  }
+  KS.kan.forEach(function (k) { s += daire(k.x, k.y - k.t * 30, 3, '#E53935', null, 0, opak(1 - k.t)); });
+  KUS_ET_G.forEach(function (e) { var a = TV([e[1], e[2]]), b = TV([e[3], e[4]]); s += etiket(a[0], a[1], KUS_BILGI[e[0]][0] + (e[0] === 'bezli' ? ' (yaklaşık)' : ''), b[0], b[1], { org: e[0], b: 13.5, h: e[0] === 'kloak' ? 'end' : 'middle', r: parla(e[0]) ? '#B45309' : '#2F3A35' }); });
+  s += '<text x="8" y="319" font-size="12" font-weight="600" fill="#2F3A35" stroke="#fff" stroke-width="3.5" paint-order="stroke"' + YAZI_AILE + '>Görsel yapay zekâ ile üretilmiştir</text>';
+  return s;
+}
+function ksParcali() { return KS.i > 6 || (KS.i === 6 && KS.u > 0.55); }
+KONU.kus = {
+  baslik: 'Kuşlarda sindirim sistemi', vb: function () { return KS.gorunum === 'gercek' ? '0 0 600 327' : '0 0 600 400'; },
+  metin: '<p>Kuşlarda <b>diş bulunmaz</b>; ağız gaga şeklindedir. Kuşlarda ağız, yutak, yemek borusu, <b>kursak</b>, mide, <b>taşlık</b>, ince bağırsak, kalın bağırsak ve <b>kloak</b> adı verilen açıklıktan oluşan bir sindirim kanalı vardır. <span class="sayfa-no">(s. 45)</span></p>' +
+    '<p>Gagayla alınan besinler yemek borusundan kursağa iletilir. Kursak besinlerin bir süre depolanmasını ve yumuşamasını sağlar. Kuşlarda mide iki bölümlüdür: <b>bezli midede</b> enzim ve asit salgılanarak kimyasal sindirim başlar; <b>kaslı mide (taşlık)</b> besinleri fiziksel olarak parçalar. Kimyasal parçalanma ve emilim <b>ince bağırsakta</b> gerçekleşir.</p>',
+  ornek: 'Kasaplarda satılan tavuk taşlığı, kuşun kaslı midesidir; kalın ve sert kas duvarı besinleri öğütmeye yarar. Birçok kuşun taşlığında yuttuğu küçük taşlar bulunur ve öğütmeye yardım eder (ek bilgi).',
+  tik: function (o) { KS.sec = KS.sec === o ? null : o; },
+  kontrol: function (kap) {
+    satirEkle(kap, 'Görünüm:', [{ id: 'sema', ad: '✏️ Şema' }, { id: 'gercek', ad: '🔍 Gerçek görünüm (diseksiyon)' }], function (id) { return id === KS.gorunum; }, function (id) { KS.gorunum = id; KS.sec = null; vbYenile('kus'); });
+    satirEkle(kap, '', [{ id: 'v', ad: '🌾 Tohum ver', ana: 1 }, { id: 'd', ad: '⏸ Duraklat / sürdür' }], null, function (id) {
+      if (id === 'v') { KS.oyna = true; KS.i = 0; KS.u = 0; KS.bitti = false; KS.sec = null; KS.kan = []; }
+      else if (!KS.bitti && (KS.i > 0 || KS.u > 0)) KS.oyna = !KS.oyna;
+    });
+  },
+  alt: function () {
+    if (KS.sec) return '<b>' + KUS_BILGI[KS.sec][0] + ':</b> ' + KUS_BILGI[KS.sec][1];
+    if (KS.bitti) return 'Sindirilmeyen artıklar <b>kloaktan</b> dışarı atıldı. Bir organa dokunarak görevini yeniden oku.';
+    if (KS.oyna || KS.i > 0 || KS.u > 0) { var o = KUS_ORG[KS.i].org; return '<b>' + KUS_BILGI[o][0] + ':</b> ' + KUS_BILGI[o][1]; }
+    return '<b>Tohum ver</b> ve besinin yolunu izle. İstediğin organa dokunarak görevini oku.';
+  },
+  ciz: function (dt) {
+    KS.t += dt;
+    var KO = kusOrg(); KS.kan.forEach(function (k) { k.t += dt; }); KS.kan = KS.kan.filter(function (k) { return k.t < 1; });
+    if (KS.oyna) { KS.u += dt / KO[KS.i].sure; if (KS.u >= 1) { if (KS.i < KO.length - 1) { KS.i++; KS.u = 0; } else { KS.u = 1; KS.oyna = false; KS.bitti = true; } } }
+    var aktif = (KS.oyna || (KS.u > 0 && !KS.bitti)) ? KUS_ORG[KS.i].org : null, s = '';
+    function parla(o) { return KS.sec === o || (!KS.sec && aktif === o); }
+    if (KS.gorunum === 'gercek') return kusGercek(aktif, parla);
+    // dal, bacaklar, kuyruk
+    s += '<rect x="190" y="360" width="290" height="14" rx="7" fill="#8D6E63"/>';
+    s += kirikCizgi([[298, 316], [292, 360]], '#E08A1E', 5) + kirikCizgi([[336, 318], [338, 360]], '#E08A1E', 5) + kirikCizgi([[278, 362], [292, 360], [306, 364]], '#E08A1E', 4) + kirikCizgi([[324, 363], [338, 360], [352, 364]], '#E08A1E', 4);
+    s += poligon([[440, 175], [588, 214], [592, 240], [486, 266]], '#F5D76E', '#B8902A', 2.5);
+    // gövde, boyun, baş
+    var govde = 'M150,200 C150,130 320,118 430,168 C478,192 500,240 495,290 C470,322 380,330 300,322 C220,314 150,270 150,200 Z';
+    s += yol(govde, '#FFF6DE', '#C9A15A', 3);
+    s += poligon([[96, 142], [148, 126], [196, 170], [162, 216], [138, 190]], '#FFF6DE', 'none', 0);
+    s += daire(124, 112, 40, '#FFF6DE', '#C9A15A', 3) + poligon([[96, 142], [148, 126], [180, 160], [150, 175]], '#FFF6DE', 'none', 0);
+    s += poligon([[92, 107], [38, 124], [92, 139]], '#F39C2D', '#B36B12', 2.5) + cizgi(44, 124, 92, 124, '#B36B12', 1.5);
+    s += daire(116, 100, 5.5, '#1D2421') + daire(118, 98, 1.6, '#fff');
+    // organlar
+    KUS_ORG.forEach(function (o) { if (o.renk) s += boru(o.e, o.renk, o.w, { org: o.org, parla: parla(o.org) }); });
+    if (parla('kursak')) s += parlama(178, 200, 23, 23);
+    var kb = KS.i === 3 && KS.oyna ? 1 + 0.06 * Math.sin(KS.u * 6) : 1;
+    s += daire(178, 200, 23 * kb, '#F6D58A', '#B8902A', 3, ' data-org="kursak" style="cursor:pointer"');
+    if (parla('bezli')) s += parlama(258, 237, 22, 13);
+    s += elips(258, 237, 22, 13, '#EF9A9A', '#B23A3A', 3, ' transform="rotate(14 258 237)" data-org="bezli" style="cursor:pointer"');
+    var sk = KS.i === 6 && KS.oyna ? 1 + 0.08 * Math.sin(KS.t * 16) : 1;
+    if (parla('taslik')) s += parlama(298, 259, 27, 27);
+    s += daire(298, 259, 26 * sk, '#C46A4E', '#7A2E1F', 7, ' data-org="taslik" style="cursor:pointer"');
+    [[-8, -6], [7, -9], [-3, 8], [10, 6], [-11, 6]].forEach(function (q) { s += elips(298 + q[0] * sk, 259 + q[1] * sk, 4, 3, '#9E9E9E', '#616161', 1); });
+    if (parla('agiz')) s += parlama(70, 124, 26, 13);
+    s += elips(70, 124, 28, 14, 'transparent', null, 0, ' data-org="agiz" style="cursor:pointer"');
+    s += daire(492, 302, 6, '#5D4037') + daire(492, 302, 16, 'transparent', null, 0, ' data-org="kloak" style="cursor:pointer"');
+    // besin
+    if (KS.oyna || KS.u > 0) {
+      var O = KUS_ORG[KS.i], P = rotaNokta(O.R, KS.u), i = KS.i;
+      var renk = i < 3 ? '#8D6E63' : i === 3 ? renkAra('#8D6E63', '#C8A27C', KS.u) : i < 6 ? '#C8A27C' : '#B08968';
+      if (!KS.bitti) {
+        if (!ksParcali()) { var r = i < 3 ? 7 : 8; s += elips(P[0], P[1], r * 1.3, r, renk, '#4E342E', 1.5); if (i === 5) for (var d = 0; d < 5; d++) { var a = KS.t * 3 + d * 1.25; s += daire(P[0] + Math.cos(a) * 16, P[1] + Math.sin(a) * 16, 2.6, '#9CCC65'); } }
+        else { var kc = i >= 8 ? 0.6 : i === 7 ? 1 - KS.u * 0.4 : 1; [[-5, -3], [5, -4], [-3, 5], [5, 4]].forEach(function (q) { s += daire(P[0] + q[0], P[1] + q[1], 3.4 * kc, i >= 8 ? '#6D4C41' : '#B08968', '#4E342E', 1); }); }
+        if (i === 7 && KS.oyna && Math.random() < dt * 5) KS.kan.push({ x: P[0], y: P[1], t: 0 });
+      }
+    }
+    KS.kan.forEach(function (k) { s += daire(k.x, k.y - k.t * 30, 3, '#E53935', null, 0, opak(1 - k.t)); });
+    // etiketler (dokunulabilir)
+    var E = [['agiz', 60, 90, 70, 118], ['yutak', 186, 84, 134, 132], ['yemek', 248, 116, 160, 172], ['kursak', 88, 252, 160, 208], ['bezli', 335, 106, 258, 226], ['taslik', 222, 348, 286, 280], ['ince', 432, 126, 382, 256], ['kalin', 548, 330, 455, 294], ['kloak', 548, 384, 492, 306]];
+    E.forEach(function (e) { s += etiket(e[1], e[2], KUS_BILGI[e[0]][0], e[3], e[4], { org: e[0], b: 14, r: parla(e[0]) ? '#B45309' : '#2F3A35' }); });
+    return s;
+  }
+};
+function renkAra(a, b, p) {
+  var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), r = [16, 8, 0].map(function (s) { return Math.round(lerp((x >> s) & 255, (y >> s) & 255, cl(p, 0, 1))); });
+  return '#' + r.map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+}
+
+/* =====================================================================
+   6a. TEK BÖLMELİ MİDE — kas hareketi, mide öz suyu, asidin bakterileri yok etmesi.
+   ===================================================================== */
+var MIDE_D = 'M236,30 L236,118 C160,140 120,200 132,262 C145,330 230,370 320,362 C400,355 448,310 462,276 L560,276 L560,240 L450,240 C430,268 395,300 345,306 C290,312 245,290 238,250 C232,215 252,180 300,160 C300,150 272,128 272,118 L272,30 Z';
+var MIDE_R = rota(egri([[254, 30], [254, 118], [225, 150], [192, 195], [185, 245], [205, 300], [250, 333], [310, 338], [380, 322], [430, 295], [460, 262], [505, 258], [560, 258]], 6));
+var TM = { par: [], dml: [], t: 0, sp: 0, yok: 0 };
+function tmNokta(s, off) {
+  var P = rotaNokta(MIDE_R, s), Q = rotaNokta(MIDE_R, Math.min(1, s + 0.01)), dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy) || 1;
+  var amp = s < 0.18 ? 8 : s > 0.86 ? 8 : 24;
+  return [P[0] - dy / L * off * amp, P[1] + dx / L * off * amp];
+}
+function tmGonder() {
+  for (var i = 0; i < 9; i++) TM.par.push({ s: -i * 0.025, off: Math.random() * 2 - 1, tip: 'b', yas: 0, ph: Math.random() * 6 });
+  for (var j = 0; j < 3; j++) TM.par.push({ s: -0.05 - j * 0.04, off: Math.random() * 2 - 1, tip: 'bak', yas: 0, ph: Math.random() * 6, a: Math.random() * 180 });
+}
+function tmIcinde() { return TM.par.some(function (p) { return p.s > 0.2 && p.s < 0.82; }); }
+KONU.tek = {
+  baslik: 'Tek bölmeli mide',
+  metin: '<p>Tüm omurgalılarda mide benzer özellikler gösterir. Mide besinlerin <b>geçici olarak depolanmasını</b>, <b>fiziksel (mekanik) ve kimyasal sindirimin</b> yapılmasını sağlar. Mide üst kısmından yemek borusuyla, alt kısmından ince bağırsakla bağlantılıdır. <span class="sayfa-no">(s. 41)</span></p>' +
+    '<p>Mide duvarının iç kısmında mukus ve sindirim enzimlerini salgılayan hücrelerin oluşturduğu <b>mukoza</b> bulunur. Kaslı mide duvarları besinleri <b>mide öz suyuyla</b> karıştırır. Mide öz suyu <b>HCl (hidroklorik asit), enzim ve mukus</b> içerir. Besinlerle gelen bakteriler midenin yüksek asidik ortamı sayesinde yok edilir.</p>' +
+    '<p>Etçil bir hayvan olan köpek <b>tek bölmeli mideye</b> sahiptir. İnsanlar, bazı maymun türleri, etçil memeliler ve tavşan, at, eşek, katır gibi <b>geviş getirmeyen otçullar</b> da tek bölmeli mideye sahiptir. <span class="sayfa-no">(s. 40, 46)</span></p>',
+  ornek: 'Genişleyebilen mideler, öğünler arasında uzun süre yiyecek tüketmeden bekleyebilen etçil omurgalılarda yaygındır: mide bir öğünde çok miktarda besin alabilir. <span class="sayfa-no">(s. 40)</span>',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'g', ad: '🍽️ Besin gönder', ana: 1 }, { id: 's', ad: '↺ Sıfırla' }], null, function (id) { if (id === 'g') tmGonder(); else { TM.par = []; TM.dml = []; TM.yok = 0; } });
+  },
+  alt: function () {
+    if (!TM.par.length) return TM.yok ? 'Besinler ince bağırsağa geçti. Midede yok edilen bakteri: <b>' + TM.yok + '</b>. Yeniden besin gönderebilirsin.' : '<b>Besin gönder</b> ve midede neler olduğunu izle.';
+    if (tmIcinde()) return 'Kaslı mide duvarı kasılıp gevşeyerek besinleri <b>mide öz suyuyla</b> karıştırıyor. Asit, besinlerle gelen <b>bakterileri yok ediyor</b> (' + TM.yok + '). <b>Mukus</b> mide duvarını korur.';
+    return 'Besinler yemek borusundan mideye iniyor.';
+  },
+  ciz: function (dt) {
+    TM.t += dt; var ic = tmIcinde(), s = '';
+    TM.par.forEach(function (p) {
+      p.yas += dt;
+      if (p.s < 0.2) p.s += dt * 0.22;
+      else if (p.s < 0.82 && p.yas < 8) p.s = cl(p.s + Math.sin(TM.t * 2.2 + p.ph) * dt * 0.1 + dt * 0.012, 0.2, 0.8);
+      else p.s += dt * 0.1;
+      p.off = cl(p.off + Math.sin(TM.t * 3 + p.ph) * dt * 0.6, -1, 1);
+      if (p.tip === 'bak' && p.s > 0.25) { p.olum = (p.olum || 0) + dt; }
+    });
+    TM.par = TM.par.filter(function (p) { if (p.tip === 'bak' && p.olum > 1.6) { TM.yok++; return false; } return p.s < 1; });
+    if (ic) { TM.sp += dt; while (TM.sp > 0.12) { TM.sp -= 0.12; var ss = 0.25 + Math.random() * 0.5, sg = Math.random() < 0.5 ? -1 : 1; TM.dml.push({ s: ss, off: sg * 1.6, t: 0, tip: Math.random() < 0.6 ? 'h' : 'e' }); } }
+    TM.dml.forEach(function (d) { d.t += dt; d.off *= Math.pow(0.25, dt); }); TM.dml = TM.dml.filter(function (d) { return d.t < 1; });
+    var kas = ic ? 1 + 0.025 * Math.sin(TM.t * 3.2) : 1;
+    s += '<defs><clipPath id="midekl"><path d="' + MIDE_D + '"/></clipPath></defs>';
+    s += '<g transform="translate(300,230) scale(' + f(kas * 1000) / 1000 + ') translate(-300,-230)">';
+    s += yol(MIDE_D, '#FDECEE') + yol(MIDE_D, 'none', '#D6EEF5', 34, ' clip-path="url(#midekl)"') + yol(MIDE_D, 'none', '#C4596C', 20, ' clip-path="url(#midekl)"') + yol(MIDE_D, 'none', '#8E3446', 2);
+    s += '</g>';
+    TM.dml.forEach(function (d) { var P = tmNokta(d.s, d.off); s += d.tip === 'h' ? daire(P[0], P[1], 3, '#C0CA33', null, 0, opak(1 - d.t)) : daire(P[0], P[1], 3, '#26A69A', null, 0, opak(1 - d.t)); });
+    TM.par.forEach(function (p) {
+      var P = tmNokta(Math.max(0, p.s), p.off);
+      if (p.s < 0) return;
+      if (p.tip === 'b') s += daire(P[0], P[1], Math.max(3.5, 9 - Math.max(0, p.yas - 2) * 0.6), '#C68B4E', '#7A5230', 1.5);
+      else { var op = 1 - cl((p.olum || 0) / 1.6, 0, 1); s += '<g transform="translate(' + f(P[0]) + ',' + f(P[1]) + ') scale(0.45)">' + bakteri(0, 0, p.a, op, '#AED581') + '</g>'; if (p.olum > 0.2) s += yazi(P[0], P[1] + 5, '✕', { b: 16, k: 1, r: '#C62828', op: op }); }
+    });
+    s += etiket(330, 26, 'Yemek borusu', 272, 60, { h: 'start' }) + etiket(60, 120, 'Mide', 150, 180) + etiket(70, 360, 'Kas tabakası', 148, 300) + etiket(420, 390, 'Mukoza ve mukus', 330, 356, { h: 'start' }) + etiket(560, 225, 'İnce bağırsak', 540, 244, { h: 'end' });
+    s += daire(380, 112, 4, '#C0CA33') + yazi(390, 116, 'HCl (asit)', { h: 'start', b: 12.5, r: '#3A4540' }) + daire(380, 132, 4, '#26A69A') + yazi(390, 136, 'enzim', { h: 'start', b: 12.5, r: '#3A4540' });
+    s += yazi(375, 92, 'Mide öz suyu', { h: 'start', b: 13, k: 1, r: '#3A4540' }) + '<g transform="translate(386,156) scale(0.3)">' + bakteri(0, 0, 0, 1, '#AED581') + '</g>' + yazi(400, 160, 'bakteri', { h: 'start', b: 12.5, r: '#3A4540' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   6b. DÖRT BÖLMELİ MİDE VE GEVİŞ — izle ya da yolu sen bul.
+   ===================================================================== */
+var GV_AGIZ = [50, 224];
+var GV_YEMEK = [[50, 224], [90, 214], [130, 198], [175, 178], [230, 160], [270, 152], [296, 160]];
+var GV_ORG = {
+  agiz: ['Ağız', 'Geviş getirme: besin börkenekten <b>ağza geri getirilir</b> ve yeniden çiğnenir.'],
+  iskembe: ['1. İşkembe', 'Çiğnenmiş besinler işkembede geçici olarak depolanır. Buradaki <b>mikroorganizmaların salgıladığı enzimlerle selüloz sindirilir</b>.'],
+  borkenek: ['2. Börkenek', 'Besinler börkenekte de geçici olarak depolanır ve mikroorganizmalar selülozu sindirir. Besin buradan <b>ağza geri getirilir</b> (geviş getirme).'],
+  kirkbayir: ['3. Kırkbayır', 'Geviş getirildikten sonra yutulan besinler kırkbayıra gelir. Burada besinlerdeki <b>suyun büyük bir kısmı uzaklaştırılır</b>.'],
+  sirden: ['4. Şirden', 'Şirdende sindirim <b>ineğin kendi enzimleriyle</b> devam eder. Besinler kısmen sindirilmiş olarak ince bağırsağa geçer.'],
+  ince: ['İnce bağırsak', 'Sindirim <b>tamamlanır</b> ve besinlerin <b>emilimi</b> gerçekleşir.'],
+  yemek: ['Yemek borusu', 'Besini ağızdan mideye, geviş getirmede ise börkenekten ağza taşır.']
+};
+var GV_SIRA = ['iskembe', 'borkenek', 'agiz', 'kirkbayir', 'sirden', 'ince'];
+var GV_YOL = [
+  GV_YEMEK.concat([[330, 170], [385, 188]]),
+  [[385, 188], [330, 202], [272, 200]],
+  [[272, 200], [286, 178]].concat(GV_YEMEK.slice().reverse()),
+  GV_YEMEK.concat([[292, 185], [287, 215], [290, 244]]),
+  [[290, 244], [318, 264], [370, 271]],
+  [[370, 271], [430, 272], [455, 272], [480, 282], [500, 272], [488, 258], [510, 252], [522, 262]]
+].map(function (p) { return rota(egri(p, 6)); });
+var GV = { mod: 'izle', adim: -1, u: 0, bekle: 0, oyna: true, hata: null, hataT: 0, t: 0, sec: null, gorunum: 'sema' };
+function gvSifirla() { GV.adim = -1; GV.u = 1; GV.bekle = 0; GV.oyna = GV.mod === 'izle'; GV.hata = null; GV.sec = null; }
+function MZ(p) { return [(p[0] - 130) * 0.70588, p[1] * 0.70588]; }
+var GV_AGIZ_G = MZ([478, 8]);
+var GV_YOL_G = [
+  [[478, 8], [478, 90], [470, 165], [400, 200], [310, 245], [250, 290]],
+  [[250, 290], [330, 305], [420, 285]],
+  [[420, 285], [465, 215], [478, 120], [478, 8]],
+  [[478, 8], [486, 120], [520, 185], [600, 205], [670, 225]],
+  [[670, 225], [690, 300], [700, 380]],
+  [[700, 380], [800, 392], [870, 402], [960, 402]]
+].map(function (p) { return rota(egri(p.map(MZ), 6)); });
+var GV_BOLGE_G = {
+  iskembe: [[170, 200], [230, 140], [330, 150], [352, 250], [340, 400], [260, 432], [180, 385]],
+  borkenek: [[326, 240], [400, 200], [560, 198], [562, 300], [500, 360], [462, 420], [400, 402], [342, 330]],
+  kirkbayir: [[590, 170], [650, 132], [742, 148], [778, 232], [762, 300], [650, 300], [600, 262]],
+  sirden: [[500, 332], [560, 302], [760, 300], [822, 340], [880, 368], [890, 420], [840, 442], [700, 452], [560, 450], [500, 402]],
+  ince: [[880, 360], [995, 360], [995, 445], [880, 445]],
+  yemek: [[452, 25], [508, 25], [508, 165], [452, 165]]
+};
+var GV_ET_G = [['iskembe', 250, 112, 250, 152], ['borkenek', 430, 508, 440, 412], ['kirkbayir', 690, 112, 680, 150], ['sirden', 740, 508, 720, 452], ['yemek', 370, 62, 470, 92]];
+function gvYol() { return GV.gorunum === 'gercek' ? GV_YOL_G : GV_YOL; }
+function gvKonum() {
+  if (GV.adim < 0) return GV.gorunum === 'gercek' ? GV_AGIZ_G : GV_AGIZ;
+  return rotaNokta(gvYol()[GV.adim], GV.u);
+}
+function gvIz() {
+  var s = '', Y = gvYol();
+  for (var k = 0; k <= GV.adim && k < 6; k++) {
+    var pts = rotaKesit(Y[k], k < GV.adim ? 1 : GV.u);
+    // şemada geviş dönüşü yemek borusunun hemen üstünden, ona paralel çizilir
+    if (k === 2 && GV.gorunum === 'sema') pts = pts.map(function (p) { return [p[0] + (p[0] > 280 ? 8 : 0), p[1] - 11]; });
+    s += izCiz(pts, k === 2 ? '#E67E22' : '#2E7D3A', k === 2, k + 1, k === 3 ? 0.82 : k === 2 ? 0.6 : k === 0 ? 0.86 : 0.5);
+  }
+  return s;
+}
+function gvTopak() {
+  var P = gvKonum(), A = Math.max(-1, GV.adim), r = A >= 2 ? 7 : 9, renk = A < 0 ? '#689F38' : A < 2 ? '#8BC34A' : A < 3 ? '#9CCC65' : A < 4 ? '#7C8B3A' : '#C0A35A';
+  return daire(P[0], P[1], r + 1.5, '#fff') + daire(P[0], P[1], r, renk, '#33691E', 2);
+}
+function gvGercek(yer, parla) {
+  var s = '<image href="mide-gercek.webp" x="0" y="0" width="600" height="367"/>', hata = GV.hataT > 0 ? GV.hata : null;
+  Object.keys(GV_BOLGE_G).forEach(function (o) {
+    var on = parla(o), hb = hata === o;
+    s += poligon(GV_BOLGE_G[o].map(MZ), hb ? '#EF5350' : on ? '#FFD54F' : '#fff', hb ? '#C62828' : on ? '#F9A825' : '#fff', on || hb ? 3 : 1.5,
+      ' fill-opacity="' + (hb ? 0.35 : on ? 0.25 : 0.01) + '" stroke-opacity="' + (on || hb ? 1 : GV.mod === 'oyun' ? 0.75 : 0) + '"' + (on || hb ? '' : ' stroke-dasharray="6 5"') + ' data-org="' + o + '" style="cursor:pointer"');
+  });
+  var ab = parla('agiz') ? '#FFD54F' : hata === 'agiz' ? '#EF9A9A' : '#fff';
+  s += '<rect x="262" y="3" width="96" height="32" rx="9" fill="' + ab + '" stroke="#55605A" stroke-width="2" data-org="agiz" style="cursor:pointer"/><text x="310" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#2F3A35" data-org="agiz" style="cursor:pointer"' + YAZI_AILE + '>↑ Ağız</text>';
+  s += gvIz() + gvTopak();
+  if (yer === 'kirkbayir' && GV.adim === 3) { var c1 = MZ([670, 225]); for (var w = 0; w < 4; w++) { var tt = (GV.t * 0.8 + w / 4) % 1; s += damla(c1[0] + Math.cos(w * 1.6) * (14 + tt * 34), c1[1] + Math.sin(w * 1.6) * (14 + tt * 34), 4.5, '#64B5F6', 1 - tt); } }
+  if (yer === 'sirden' && GV.adim === 4) { var c2 = MZ([700, 380]); for (var z = 0; z < 5; z++) { var c = GV.t * 2 + z * 1.25; s += daire(c2[0] + Math.cos(c) * 40, c2[1] + Math.sin(c) * 12, 3, '#26A69A', '#fff', 1); } }
+  if (yer === 'agiz' && GV.adim === 2) s += etiket(368, 25, '↻ yeniden çiğneme', null, null, { h: 'start', b: 14, r: '#B45309' });
+  GV_ET_G.forEach(function (e) { var a = MZ([e[1], e[2]]), b = MZ([e[3], e[4]]); s += etiket(a[0], a[1], GV_ORG[e[0]][0], b[0], b[1], { org: e[0], b: 15, r: parla(e[0]) ? '#B45309' : '#2F3A35' }); });
+  var ia = MZ([965, 470]), ib = MZ([935, 425]); s += etiket(ia[0], ia[1], 'İnce bağırsağa', ib[0], ib[1], { org: 'ince', b: 14, h: 'end', r: parla('ince') ? '#B45309' : '#2F3A35' });
+  if (GV.mod === 'oyun') s += etiket(592, 24, 'Adım ' + Math.min(6, GV.adim + 1) + ' / 6', null, null, { h: 'end', b: 14, r: '#1B5326' });
+  s += '<text x="8" y="16" font-size="12" font-weight="600" fill="#2F3A35" stroke="#fff" stroke-width="3.5" paint-order="stroke"' + YAZI_AILE + '>Görsel yapay zekâ ile üretilmiştir</text>';
+  return s;
+}
+KONU.dort = {
+  baslik: 'Dört bölmeli mide ve geviş getirme', vb: function () { return GV.gorunum === 'gercek' ? '0 0 600 367' : '0 0 600 400'; },
+  metin: '<p>Geviş getiren memelilerden biri olan inekte mide; <b>işkembe, börkenek, kırkbayır ve şirden</b> olmak üzere dört bölümden oluşur. <span class="sayfa-no">(s. 46)</span></p>' +
+    '<p>Diğer hayvanlarda olduğu gibi otçullar da selülozu kendi enzimleriyle sindiremez. İşkembe ve börkenekteki <b>mikroorganizmalardan salgılanan enzimler</b> sayesinde bitkisel besinlerdeki selüloz sindirilir.</p>' +
+    '<p>Besinler börkenekten ağza tekrar getirilerek yeniden çiğnenir. Bu olaya <b>geviş getirme</b> denir. Geviş getirildikten sonra tekrar yutulan besinler kırkbayıra, daha sonra şirdene gönderilir. Besinler kısmen sindirilmiş olarak ince bağırsağa geçer; burada sindirim tamamlanır ve emilim gerçekleşir.</p>',
+  ornek: 'Koyun, keçi, inek ve geyik geviş getiren memelilerdir. Bu hayvanların otlamadıkları zamanlarda da çenelerini oynatmaları geviş getirmedir.',
+  ac: function () { gvSifirla(); },
+  tik: function (o) {
+    if (GV.mod === 'izle' || GV.oyna || GV.adim >= 5) { GV.sec = GV.sec === o ? null : o; return; }
+    var hedef = GV_SIRA[GV.adim + 1];
+    if (o === hedef) { GV.adim++; GV.u = 0; GV.oyna = true; GV.hata = null; GV.sec = null; }
+    else { GV.hata = o; GV.hataT = 1.2; }
+  },
+  kontrol: function (kap) {
+    satirEkle(kap, 'Görünüm:', [{ id: 'sema', ad: '✏️ Şema (inek)' }, { id: 'gercek', ad: '🔍 Gerçek görünüm (mide)' }], function (id) { return id === GV.gorunum; }, function (id) { GV.gorunum = id; gvSifirla(); vbYenile('mide'); });
+    satirEkle(kap, 'Mod:', [{ id: 'izle', ad: '▶ İzle' }, { id: 'oyun', ad: '🧩 Yolu sen bul' }], function (id) { return id === GV.mod; }, function (id) { GV.mod = id; gvSifirla(); });
+    satirEkle(kap, '', [{ id: 'b', ad: '↺ Baştan başlat' }], null, function () { gvSifirla(); });
+  },
+  alt: function () {
+    if (GV.sec && GV_ORG[GV.sec]) return '<b>' + GV_ORG[GV.sec][0] + ':</b> ' + GV_ORG[GV.sec][1];
+    if (GV.mod === 'oyun' && GV.hata && GV.hataT > 0) return '<b>' + GV_ORG[GV.hata][0] + ' değil.</b> İpucu: ' + (GV.adim < 0 ? 'çiğnenen besin önce en büyük bölmeye gider.' : GV.adim === 0 ? 'işkembenin hemen önündeki küçük bölme.' : GV.adim === 1 ? 'besin yeniden çiğnenmek için nereye döner?' : GV.adim === 2 ? 'ikinci kez yutulan besin işkembeye değil, suyun alındığı bölmeye gider.' : GV.adim === 3 ? 'ineğin kendi enzimlerinin çalıştığı bölme.' : 'sindirimin tamamlandığı yer.');
+    var yer = GV.adim < 0 ? null : GV_SIRA[GV.adim];
+    if (GV.mod === 'oyun' && !GV.oyna) {
+      if (GV.adim >= 5) return '✓ <b>Tebrikler!</b> Yol: ağız → işkembe → börkenek → ağız (geviş) → kırkbayır → şirden → ince bağırsak.';
+      return (yer ? '<b>' + GV_ORG[yer][0] + ':</b> ' + GV_ORG[yer][1] + ' ' : '<b>Ağız:</b> ot koparılıp çiğnendi ve yutuldu. ') + '<br><b>Besin şimdi nereye gider?</b> Doğru yere dokun.';
+    }
+    if (GV.adim < 0) return '<b>Ağız:</b> ot koparılıp kısaca çiğnenir ve yutulur.';
+    return '<b>' + GV_ORG[yer][0] + ':</b> ' + GV_ORG[yer][1];
+  },
+  ciz: function (dt) {
+    GV.t += dt; if (GV.hataT > 0) GV.hataT -= dt;
+    if (GV.oyna) {
+      if (GV.u < 1) GV.u = Math.min(1, GV.u + dt / (GV.adim === 2 || GV.adim === 3 ? 2.2 : 1.3));
+      else if (GV.mod === 'izle') { GV.bekle += dt; if (GV.bekle > 2.6) { GV.bekle = 0; if (GV.adim < 5) { GV.adim++; GV.u = 0; } else GV.oyna = false; } }
+      else GV.oyna = false;
+    }
+    var yer = GV.adim < 0 ? 'agiz' : GV.u >= 1 ? GV_SIRA[GV.adim] : null, s = '';
+    function parla(o) { return GV.sec === o || (!GV.sec && yer === o && GV.mod === 'izle'); }
+    if (GV.gorunum === 'gercek') return gvGercek(yer, parla);
+    // inek
+    s += '<rect x="198" y="290" width="26" height="76" rx="6" fill="#F4EFE7" stroke="#7D7468" stroke-width="2.5"/><rect x="238" y="290" width="26" height="76" rx="6" fill="#F4EFE7" stroke="#7D7468" stroke-width="2.5"/>';
+    s += '<rect x="452" y="290" width="26" height="76" rx="6" fill="#F4EFE7" stroke="#7D7468" stroke-width="2.5"/><rect x="492" y="290" width="26" height="76" rx="6" fill="#F4EFE7" stroke="#7D7468" stroke-width="2.5"/>';
+    [198, 238, 452, 492].forEach(function (x) { s += '<rect x="' + x + '" y="360" width="26" height="12" rx="3" fill="#4E4A44"/>'; });
+    s += yol('M536,148 Q578,200 562,282', 'none', '#7D7468', 5) + elips(562, 290, 7, 12, '#4E4A44');
+    s += yol('M180,135 C250,115 430,115 500,130 C540,140 548,200 538,250 C530,290 505,300 470,300 L210,300 C180,298 166,262 168,212 C170,172 172,148 180,135 Z', '#F4EFE7', '#7D7468', 3);
+    s += poligon([[182, 140], [118, 152], [98, 205], [180, 236]], '#F4EFE7', '#7D7468', 3) + poligon([[178, 146], [120, 158], [104, 202], [178, 230]], '#F4EFE7', 'none', 0);
+    var cene = yer === 'agiz' && GV.adim === 2 ? 4 * Math.sin(GV.t * 9) : 0;
+    s += poligon([[62, 165], [115, 158], [128, 205], [88, 242 + cene], [46, 234 + cene], [40, 200]], '#F4EFE7', '#7D7468', 3);
+    s += yol('M104,160 q4,-18 16,-26', 'none', '#B8AFA2', 5) + elips(128, 170, 15, 7, '#E8DFD2', '#7D7468', 2, ' transform="rotate(-20 128 170)"');
+    s += daire(94, 186, 4.5, '#1D2421') + daire(52, 212, 2.5, '#4E4A44');
+    // bölmeler birbirine bitişik: şirden → kırkbayır → işkembe → börkenek, en üstte yemek borusu
+    var hata = GV.hataT > 0 ? GV.hata : null;
+    function bolme(o, ciz, px, py, rx, ry) { var t = ''; if (parla(o)) t += parlama(px, py, rx, ry); if (hata === o) t += elips(px, py, rx + 8, ry + 8, '#EF5350', null, 0, ' opacity="0.5"'); return t + ciz; }
+    // bağırsak: şirdenden çıkar, kıvrılır, kuyruk altında dışarı açılır
+    s += boru(egri([[522, 262], [534, 230], [538, 196], [540, 168]], 6), '#E7B9A8', 7, {});
+    s += boru(egri([[452, 272], [480, 282], [500, 272], [488, 258], [510, 252], [522, 262]], 6), '#F4A6A6', 10, { org: 'ince', parla: parla('ince') });
+    s += bolme('sirden', yol('M298,262 C320,250 400,250 446,260 C462,264 462,282 446,286 C400,294 330,292 306,280 Z', '#F8BBD0', '#C2185B', 3, ' data-org="sirden" style="cursor:pointer"'), 378, 271, 80, 20);
+    for (var q = 0; q < 4; q++) s += yol('M' + (330 + q * 30) + ',258 q6,13 0,26', 'none', '#E57399', 1.5, ' pointer-events="none"');
+    s += bolme('kirkbayir', daire(290, 244, 23, '#FFE0B2', '#EF6C00', 3, ' data-org="kirkbayir" style="cursor:pointer"'), 290, 244, 23, 23);
+    for (var k = 0; k < 6; k++) s += cizgi(290, 244, 290 + Math.cos(k * 0.52 - 1.3) * 19, 244 + Math.sin(k * 0.52 - 1.3) * 19, '#F4A261', 1.5, ' pointer-events="none"');
+    s += bolme('iskembe', yol('M300,168 C318,136 380,128 430,134 C470,140 482,170 480,196 C478,226 456,246 410,248 C362,250 318,240 304,218 C296,204 294,186 300,168 Z', '#C5E1A5', '#558B2F', 3, ' data-org="iskembe" style="cursor:pointer"'), 388, 190, 92, 58);
+    s += yol('M392,140 C380,170 384,214 400,244', 'none', '#7CB342', 2, ' stroke-dasharray="5 4" pointer-events="none"');
+    s += bolme('borkenek', daire(272, 198, 29, '#DCEDC8', '#689F38', 3, ' data-org="borkenek" style="cursor:pointer"'), 272, 198, 29, 29);
+    for (var hx = 0; hx < 3; hx++) for (var hy = 0; hy < 3; hy++) s += poligon(duzgun(6, 258 + hx * 13 + (hy % 2) * 6, 187 + hy * 11, 5.5), 'none', '#8BC34A', 1, ' pointer-events="none"');
+    s += boru(egri(GV_YEMEK, 6), '#E9A8A0', 8, { org: 'yemek', parla: parla('yemek') });
+    s += daire(296, 160, 6, '#E9A8A0', '#8A4F48', 2, ' pointer-events="none"');
+    if (parla('agiz')) s += parlama(56, 222, 16, 14);
+    if (hata === 'agiz') s += elips(56, 222, 24, 22, '#EF5350', null, 0, ' opacity="0.5"');
+    s += daire(56, 222, 22, 'transparent', null, 0, ' data-org="agiz" style="cursor:pointer"');
+    // mikroorganizmalar
+    for (var m = 0; m < 22; m++) { var a = m * 2.4 + GV.t * (0.3 + (m % 4) * 0.1); s += mikrop(392 + Math.cos(a) * (18 + (m * 7) % 60), 190 + Math.sin(a * 1.3) * (10 + (m * 5) % 36)); }
+    for (var n = 0; n < 6; n++) { var b = n * 1.9 + GV.t * 0.5; s += mikrop(272 + Math.cos(b) * 14, 200 + Math.sin(b) * 12); }
+    // geçilen yol ve besin topağı
+    s += gvIz() + gvTopak();
+    if (yer === 'kirkbayir' && GV.adim === 3) for (var w = 0; w < 4; w++) { var tt = (GV.t * 0.8 + w / 4) % 1; s += damla(290 + Math.cos(w * 1.6) * (16 + tt * 30), 244 + Math.sin(w * 1.6) * (16 + tt * 30), 4, '#64B5F6', 1 - tt); }
+    if (yer === 'sirden' && GV.adim === 4) for (var z = 0; z < 5; z++) { var c = GV.t * 2 + z * 1.25; s += daire(378 + Math.cos(c) * 50, 271 + Math.sin(c) * 10, 2.6, '#26A69A'); }
+    if (yer === 'agiz' && GV.adim === 2) s += etiket(60, 268, '↻ yeniden çiğneme', null, null, { b: 13, r: '#B45309' });
+    // etiketler
+    var E = [['iskembe', 410, 102, 410, 134], ['borkenek', 236, 108, 262, 178], ['kirkbayir', 250, 346, 284, 266], ['sirden', 380, 346, 380, 290], ['ince', 480, 390, 490, 280], ['agiz', 30, 300, 48, 236], ['yemek', 120, 112, 160, 186]];
+    E.forEach(function (e) { s += etiket(e[1], e[2], GV_ORG[e[0]][0], e[3], e[4], { org: e[0], b: 14, r: parla(e[0]) ? '#B45309' : '#2F3A35' }); });
+    if (GV.mod === 'oyun') s += etiket(592, 26, 'Adım ' + Math.min(6, GV.adim + 1) + ' / 6', null, null, { h: 'end', b: 14, r: '#1B5326' });
+    s += mikrop(18, 22) + yazi(28, 26, 'mikroorganizmalar', { h: 'start', b: 12, r: '#55605A' });
+    return s;
+  }
+};
+
+/* =====================================================================
+   7a. BAĞIRSAK UZUNLUĞU — tilki (etçil) ve tavşan (otçul); oranlar temsilîdir.
+   ===================================================================== */
+var UZ = { p: 0, hedef: 0, yuru: false, u: [0, 0], sure: [0, 0] };
+var UZ_H = [{ ad: 'Tilki (etçil)', em: '🦊', y: 120, kat: 4 }, { ad: 'Tavşan (otçul)', em: '🐇', y: 290, kat: 10 }];
+var UZ_B = 46, UZ_V = 80;
+function uzEgri(h, p) {
+  var Lt = h.kat * UZ_B, W = 120, N = 160, pts = [], dalga = Lt / 14;
+  for (var i = 0; i <= N; i++) { var u = i / N; pts.push([100 + u * (W + (Lt - W) * p), h.y + 36 * (1 - p) * Math.sin(u * dalga)]); }
+  return pts;
+}
+KONU.uzunluk = {
+  baslik: 'Bağırsak uzunluğu',
+  metin: '<p>Beslenme şeklindeki farklılık, sindirim kanalının uzunluğunda da belirgin olarak görülür. Otçul ve hepçillerin sindirim kanalları, <b>vücut boyutlarına göre</b> etçillerden daha uzundur. <span class="sayfa-no">(s. 47)</span></p>' +
+    '<p>Otçul olan tavşan ile etçil olan tilki karşılaştırıldığında tavşanın, boyutuna göre daha uzun bağırsağa sahip olması buna örnektir. Bitkisel besinler <b>selüloz</b> içerdiğinden sindirimleri ete oranla daha zordur. Sindirim kanalının uzun olması otçullara sindirim için <b>daha fazla zaman</b>, emilim için <b>daha geniş yüzey alanı</b> sağlar.</p>' +
+    '<p>Etçillerin mide ve bağırsakları, protein ve yağca zengin hayvansal besinleri sindirmeye uygun olacak şekilde <b>daha kısa ve basit</b> yapıdadır; bu besinler hızlıca parçalanıp kolayca emilir. <span class="sayfa-no">(s. 46)</span></p>',
+  ornek: 'Görseldeki uzunluk oranları temsilîdir; amaç iki canlıyı kendi vücut boylarına göre karşılaştırmaktır. Her çentik o canlının bir vücut boyunu gösterir.',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'c', ad: '📏 Bağırsakları aç', ana: 1 }, { id: 'y', ad: '🟢 Besini yürüt' }, { id: 's', ad: '↺ Sar' }], null, function (id) {
+      if (id === 'c') UZ.hedef = 1;
+      else if (id === 'y') { UZ.hedef = 1; UZ.yuru = true; UZ.u = [0, 0]; UZ.sure = [0, 0]; }
+      else { UZ.hedef = 0; UZ.yuru = false; UZ.u = [0, 0]; UZ.sure = [0, 0]; }
+    });
+  },
+  alt: function () {
+    if (UZ.yuru || UZ.sure[1] > 0) {
+      var t = function (v) { return v.toFixed(1).replace('.', ','); };
+      return 'Aynı hızla ilerleyen besin tilkide <b>' + t(UZ.sure[0]) + ' sn</b>, tavşanda <b>' + t(UZ.sure[1]) + ' sn</b> bağırsakta kaldı (model). Uzun bağırsak = sindirime daha fazla zaman + daha geniş emilim yüzeyi.';
+    }
+    if (UZ.p > 0.95) return 'Açılan bağırsakları vücut boyuyla karşılaştır: tavşanın bağırsağı, <b>boyuna göre</b> tilkininkinden çok daha uzun. Şimdi <b>Besini yürüt</b>.';
+    return 'İki canlının bağırsağı karın boşluğuna kıvrılmış hâlde. <b>Bağırsakları aç</b> ve uzunluklarını karşılaştır.';
+  },
+  ciz: function (dt) {
+    UZ.p += (UZ.hedef - UZ.p) * Math.min(1, dt * 2.5); if (Math.abs(UZ.hedef - UZ.p) < 0.002) UZ.p = UZ.hedef;
+    var s = '';
+    UZ_H.forEach(function (h, k) {
+      s += '<text x="46" y="' + (h.y + 14) + '" text-anchor="middle" font-size="46">' + h.em + '</text>' + yazi(46, h.y + 46, h.ad, { b: 13, k: 1, r: '#3A4540' });
+      // vücut boyu ölçeği
+      s += cizgi(100, h.y - 58, 100 + UZ_B, h.y - 58, '#2E7D3A', 4) + cizgi(100, h.y - 64, 100, h.y - 52, '#2E7D3A', 2) + cizgi(100 + UZ_B, h.y - 64, 100 + UZ_B, h.y - 52, '#2E7D3A', 2) + yazi(100 + UZ_B + 6, h.y - 54, 'vücut boyu', { h: 'start', b: 12, k: 1, r: '#1B5326' });
+      var pts = uzEgri(h, UZ.p);
+      s += kirikCizgi(pts, '#A85A52', 12) + kirikCizgi(pts, '#F2B1A8', 8);
+      if (UZ.p > 0.95) for (var c = 1; c <= h.kat; c++) s += cizgi(100 + c * UZ_B, h.y - 12, 100 + c * UZ_B, h.y + 12, '#2E7D3A', 2);
+      if (UZ.yuru && UZ.p > 0.95) {
+        var Lt = h.kat * UZ_B; if (UZ.u[k] < 1) { UZ.u[k] = Math.min(1, UZ.u[k] + dt * UZ_V / Lt); UZ.sure[k] += dt; }
+        s += daire(100 + UZ.u[k] * Lt, h.y, 7, '#43A047', '#1B5E20', 2);
+      }
+    });
+    if (UZ.yuru && UZ.u[0] >= 1 && UZ.u[1] >= 1) UZ.yuru = false;
+    return s;
+  }
+};
+
+/* =====================================================================
+   7b. KÖR BAĞIRSAK VE SELÜLOZ — inek, at/tavşan, kurt/insan.
+   ===================================================================== */
+var KR = { par: [], say: [[0, 0], [0, 0], [0, 0]] };
+var KR_S = [
+  { ad: 'İnek', alt: '(geviş getiren)', x: 105, yer: 'mide' },
+  { ad: 'At, tavşan', alt: '(geviş getirmeyen otçul)', x: 300, yer: 'kor' },
+  { ad: 'Kurt, insan', alt: '(etçil / hepçil)', x: 495, yer: null }
+];
+function krRota(k) {
+  var x = KR_S[k].x, p = k === 0 ? [[x, 66], [x, 94], [x - 16, 120], [x + 5, 110], [x + 8, 132], [x + 20, 148], [x + 4, 158]] : [[x, 66], [x, 100], [x, 140]];
+  p = p.concat([[x, 170], [x - 30, 186], [x + 30, 202], [x - 30, 218], [x + 30, 234], [x - 20, 252], [x, 270]]);
+  if (k === 1) p = p.concat([[x + 26, 282], [x + 50, 300], [x + 52, 322], [x + 30, 300], [x + 6, 292]]);
+  p = p.concat([[x, 292], [x, 340], [x, 376]]);
+  return rota(egri(p, 5));
+}
+var KR_R = [0, 1, 2].map(krRota);
+var KR_DUR = [0.24, 0.7, -1];
+// selüloz, mikroorganizmaların bulunduğu yerde durup sindirilir: inekte işkembe (mide bölgesindeki en sol nokta), at/tavşanda kör bağırsak (en sağ nokta)
+KR_R.forEach(function (R, k) {
+  if (k === 2) return;
+  var en = k === 1 ? -1e9 : 1e9, enU = 0;
+  for (var i = 0; i <= 400; i++) { var u = i / 400, P = rotaNokta(R, u); if (k === 0 && P[1] > 150) continue; if (k === 1 ? P[0] > en : P[0] < en) { en = P[0]; enU = u; } }
+  KR_DUR[k] = enU;
+});
+KONU.kor = {
+  baslik: 'Kör bağırsak ve selüloz sindirimi',
+  metin: '<p>Diğer hayvanlarda olduğu gibi otçullar da selülozu kendi enzimleriyle sindiremez; selülozu <b>mikroorganizmaların</b> enzimleri sindirir. <span class="sayfa-no">(s. 46)</span></p>' +
+    '<p>Geviş getirenlerde bu mikroorganizmalar <b>işkembe ve börkenekte</b> bulunur. Tavşan, eşek, katır, at gibi geviş getirmeyen otçul memelilerin mideleri <b>tek bölmelidir</b>; bu hayvanların <b>kör bağırsağında</b> selülozu sindiren mikroorganizmalar bulunur.</p>' +
+    '<p>İnsanlar, bazı maymun türleri ve etçil memeliler de tek bölmeli mideye sahiptir. Bu canlıların sindirim sistemlerinde selülozu sindirecek enzimleri üreten bakteriler bulunmadığından <b>selüloz sindirimi gerçekleşmez</b>.</p>',
+  ornek: 'Sebze ve meyvelerdeki selüloz (lif) insanda sindirilmeden kalın bağırsağa ulaşır ve dışkıyla atılır. Kalın bağırsaktaki bazı bakteriler liflerin <b>çok küçük bir kısmını</b> parçalayabilir; ancak bu miktar besin olarak önemsizdir, yani insanda selüloz sindirimi <b>neredeyse hiç yoktur</b> (ek bilgi). Lifler sindirilmese de bağırsak hareketlerini kolaylaştırır. Görseldeki organ boyutları şematiktir.',
+  kontrol: function (kap) {
+    satirEkle(kap, '', [{ id: 'v', ad: '🌿 Selüloz ver', ana: 1 }, { id: 's', ad: '↺ Sıfırla' }], null, function (id) {
+      if (id === 'v') { for (var k = 0; k < 3; k++) for (var i = 0; i < 4; i++) KR.par.push({ k: k, u: -i * 0.05, dur: 0, sin: false, a: Math.random() * 180 }); }
+      else { KR.par = []; KR.say = [[0, 0], [0, 0], [0, 0]]; }
+    });
+  },
+  alt: function () {
+    var t = KR.say;
+    if (!t[0][0] && !t[0][1] && !KR.par.length) return '<b>Selüloz ver</b>: aynı bitkisel besin üç farklı sindirim sisteminden geçecek.';
+    return 'Sindirilen selüloz → İnek: <b>' + t[0][0] + '</b> · At/tavşan: <b>' + t[1][0] + '</b> · Kurt/insan: <b>' + t[2][0] + '</b>. Sindirilmeden atılan → kurt/insan: <b>' + t[2][1] + '</b>.';
+  },
+  ciz: function (dt) {
+    var s = '', T = Date.now() / 1000;
+    KR_S.forEach(function (S, k) {
+      var x = S.x, R = KR_R[k];
+      s += yazi(x, 22, S.ad, { b: 15, k: 1, r: '#1B5326' }) + yazi(x, 40, S.alt, { b: 11.5, r: '#55605A' });
+      // kör bağırsak: ince ve kalın bağırsağın birleştiği yerden çıkan, ucu kapalı kese (kalın bağırsağın başlangıcı)
+      var korR = k === 1 ? [x + 40, 310, 0, 0] : k === 0 ? [x + 22, 304, 0, 0] : [x + 14, 298, 0, 0];
+      var kp = egri(k === 1 ? [[x, 290], [x + 24, 294], [x + 40, 306], [x + 42, 324]] : k === 0 ? [[x, 292], [x + 16, 296], [x + 24, 308]] : [[x, 292], [x + 12, 298], [x + 16, 304]], 5), kw = k === 1 ? 30 : k === 0 ? 17 : 11;
+      var e = egri([[x, 66], [x, 100], [x, 140], [x, 170], [x - 30, 186], [x + 30, 202], [x - 30, 218], [x + 30, 234], [x - 20, 252], [x, 270], [x, 292], [x, 340], [x, 376]], 5);
+      var kal = e.slice(45);
+      s += kirikCizgi(kp, '#7A4A44', kw + 4);
+      if (k === 2) s += kirikCizgi([[x + 16, 304], [x + 19, 318]], '#7A4A44', 6) + kirikCizgi([[x + 16, 304], [x + 19, 318]], '#D7A98C', 3);
+      s += kirikCizgi(e.slice(0, 26), '#7A4A44', 10) + kirikCizgi(e.slice(0, 26), '#E9A8A0', 6);
+      s += kirikCizgi(e.slice(15, 46), '#7A4A44', 10) + kirikCizgi(e.slice(15, 46), '#F4A6A6', 6);
+      s += kirikCizgi(kal, '#7A4A44', 15) + kirikCizgi(kp, '#D7A98C', kw) + kirikCizgi(kal, '#D7A98C', 11);
+      s += kirikCizgi(e.slice(40, 47), '#F4A6A6', 6);
+      // mide
+      if (k === 0) { s += elips(x + 20, 148, 17, 7, '#F8BBD0', '#C2185B', 2, ' transform="rotate(12 ' + (x + 20) + ' 148)"') + daire(x + 8, 132, 9, '#FFE0B2', '#EF6C00', 2) + elips(x - 15, 120, 23, 18, '#C5E1A5', '#558B2F', 2.5) + daire(x + 5, 110, 10, '#DCEDC8', '#689F38', 2); }
+      else s += elips(x, 128, 26, 20, '#F7C6CE', '#8E3446', 2.5);
+      if (k === 2) s += yazi(x + 32, 128, 'tek bölmeli', { h: 'start', b: 11.5, k: 1, r: '#3A4540' }) + yazi(x + 32, 142, 'mide', { h: 'start', b: 11.5, k: 1, r: '#3A4540' });
+      else s += yazi(x + 46, 132, k === 0 ? '4 bölmeli mide' : 'tek bölmeli mide', { h: 'start', b: 11.5, k: 1, r: '#3A4540' });
+      s += yazi(x - 40, 222, 'ince b.', { h: 'end', b: 11.5, r: '#3A4540' }) + yazi(x - 12, 352, 'kalın b.', { h: 'end', b: 11.5, r: '#3A4540' }) + (k === 1 ? '' : yazi(korR[0] + kw / 2 + 6, korR[1] + 4, 'kör b.', { h: 'start', b: 11.5, r: '#3A4540' }));
+      // selülozu sindiren mikroorganizmaların bulunduğu bölüm
+      var G = { b: 12, k: 1, r: '#1B5326', h: 'start' };
+      if (k === 0) s += mikrop(x + 50, 152) + yazi(x + 58, 156, 'İşkembe ve', G) + yazi(x + 46, 171, 'börkenekte', G) + yazi(x + 46, 186, 'mikroorganizmalar', G);
+      if (k === 1) s += mikrop(x + 66, 302) + yazi(x + 74, 306, 'Kör', G) + yazi(x + 62, 321, 'bağırsakta', G) + yazi(x + 62, 336, 'mikro-', G) + yazi(x + 62, 351, 'organizmalar', G);
+      if (k === 2) { G.r = '#8A2A1A'; ['Selülozu', 'sindiren', 'mikro-', 'organizma', 'yok'].forEach(function (t, i) { s += yazi(x + 26, 324 + i * 13, t, G); }); }
+      // mikroorganizmalar
+      if (k === 0) for (var m = 0; m < 9; m++) { var a = m * 2.1 + T * 0.6; s += mikrop(x - 17 + Math.cos(a) * 12, 120 + Math.sin(a) * 9); }
+      if (k === 1) for (var n = 0; n < 12; n++) { var b = n * 1.7 + T * 0.5; s += mikrop(korR[0] - 4 + Math.cos(b) * 9, korR[1] + Math.sin(b * 1.2) * 9); }
+      s += yazi(x, 396, 'Sindirildi: ' + KR.say[k][0] + (k === 2 ? ' · Atıldı: ' + KR.say[k][1] : ''), { b: 12.5, k: 1, r: k === 2 ? '#8A2A1A' : '#1B5326' });
+    });
+    // selüloz lifleri
+    KR.par.forEach(function (p) {
+      var dur = KR_DUR[p.k];
+      if (p.dur > 0) { p.dur -= dt; if (p.dur <= 0) p.sin = true; }
+      else if (!p.bitti) {
+        var once = p.u; p.u += dt * 0.12;
+        if (dur > 0 && once < dur && p.u >= dur && !p.sin) { p.u = dur; p.dur = 1.6; }
+      }
+      if (p.u >= 1 && !p.bitti) { p.bitti = true; KR.say[p.k][p.sin ? 0 : 1] += p.sin ? 0 : 1; }
+      if (p.sin && !p.sayildi) { p.sayildi = true; KR.say[p.k][0]++; }
+    });
+    KR.par = KR.par.filter(function (p) { return !(p.bitti || (p.sin && p.u > (KR_DUR[p.k] + 0.05))) || (p.sin && p.ft < 1); });
+    KR.par.forEach(function (p) {
+      if (p.u < 0) return;
+      var P = rotaNokta(KR_R[p.k], Math.min(1, p.u));
+      if (p.sin) { p.ft = (p.ft || 0) + dt; s += glikoz(P[0], P[1], 6, 1 - p.ft); }
+      else s += '<rect x="' + f(P[0] - 9) + '" y="' + f(P[1] - 3) + '" width="18" height="6" rx="3" fill="#66BB6A" stroke="#2E7D32" stroke-width="1.2" transform="rotate(' + f(p.a) + ' ' + f(P[0]) + ' ' + f(P[1]) + ')"' + (p.dur > 0 ? ' opacity="' + f(0.4 + p.dur / 2.7) + '"' : '') + '/>';
+    });
+    KR.par = KR.par.filter(function (p) { return !(p.sin && p.ft >= 1) && !(p.bitti && !p.sin); });
+    return s;
+  }
+};
+
+/* =====================================================================
+   3. HANGİ SİNDİRİM? (sınıflandırma)
+   ===================================================================== */
+var SN = [
+  ['Amip', 'ici', 'Amip tek hücrelidir; besinini besin kofuluna alıp lizozom enzimleriyle sindirir.'],
+  ['Öglena', 'ici', 'Öglena gibi tek hücrelilerde hücre içi sindirim görülür.'],
+  ['Sünger', 'ici', 'Süngerlerde hücre içi sindirim görülür.'],
+  ['İnsan akyuvarının bakteriyi yok etmesi', 'ici', 'Akyuvar bakteriyi endositozla alır, lizozom enzimleriyle sindirir.'],
+  ['Karaciğerdeki Kupffer hücrelerinin yaşlı alyuvarları parçalaması', 'ici', 'Kupffer hücreleri yaşlı alyuvarları hücre içinde sindirir.'],
+  ['Çürükçül bakteri ve mantarlar', 'disi', 'Çürükçüller enzimlerini dışarı salgılar; çürüme hücre dışı sindirimle olur.'],
+  ['Salyangoz', 'disi', 'Salyangoz gibi bazı omurgasızlarda hücre dışı sindirim görülür.'],
+  ['Denizkestanesi', 'disi', 'Denizkestanesinde hücre dışı sindirim görülür.'],
+  ['Kurdun midesinde etin parçalanması', 'disi', 'Omurgalılarda besinler sindirim kanalında, hücre dışında sindirilir.']
+];
+var snDogru = 0, snCevap = 0;
+SN.forEach(function (it) {
+  var d = document.createElement('div'); d.className = 'sn-satir';
+  d.innerHTML = '<span class="ad">' + it[0] + '</span><button class="dugme" data-c="ici">Hücre içi</button><button class="dugme" data-c="disi">Hücre dışı</button><span class="sonuc" hidden></span>';
+  d.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (d.dataset.bitti) return; d.dataset.bitti = 1;
+      var dm = b.dataset.c === it[1]; d.classList.add(dm ? 'iyi' : 'kotu'); b.classList.add('on');
+      d.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+      var so = d.querySelector('.sonuc'); so.hidden = false; so.innerHTML = (dm ? '✓ ' : '✗ Doğrusu: <b>' + (it[1] === 'ici' ? 'hücre içi' : 'hücre dışı') + '</b>. ') + it[2];
+      snCevap++; if (dm) snDogru++;
+      if (snCevap === SN.length) $('#sn-puan').textContent = 'Sonuç: ' + snDogru + ' / ' + SN.length + ' doğru';
+    });
+  });
+  $('#siniflat').appendChild(d);
+});
+
+/* =====================================================================
+   8. DÖRT CANLIYI KARŞILAŞTIR — tablo ve yapılandırılmış grid
+   ===================================================================== */
+var KT_SUT = [
+  ['Mide yapısı', ['Tek bölmeli mide', 'Dört bölmeli mide', 'Bezli mide + kaslı mide (taşlık)']],
+  ['Diş yapısı', ['Diş yoktur', 'Kesici, köpek ve azı dişleri', 'Kesici ve azı dişleri']],
+  ['Beslenme tipi', ['Etçil', 'Otçul', 'Hem etçil hem otçul', 'Etçil veya otçul']],
+  ['Bağırsak uzunluğu', ['Kısa', 'Uzun']]
+];
+var KT_SATIR = [['🐦 Kuş', [2, 0, 3, 0]], ['🐺 Kurt', [0, 1, 0, 0]], ['🐄 İnek', [1, 2, 1, 1]], ['🧑 İnsan', [0, 1, 2, 1]]];
+(function () {
+  var t = $('#kars-tablo'), h = '<thead><tr><th>Canlı</th>' + KT_SUT.map(function (c) { return '<th>' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>';
+  KT_SATIR.forEach(function (r, i) {
+    h += '<tr><th>' + r[0] + '</th>' + KT_SUT.map(function (c, j) { return '<td><select data-i="' + i + '" data-j="' + j + '" aria-label="' + r[0].replace(/^\S+ /, '') + ' – ' + c[0] + '"><option value="">Seç…</option>' + c[1].map(function (o, k) { return '<option value="' + k + '">' + o + '</option>'; }).join('') + '</select></td>'; }).join('') + '</tr>';
+  });
+  t.innerHTML = h + '</tbody>';
+  t.querySelectorAll('select').forEach(function (s) { s.addEventListener('change', function () { s.classList.remove('dogru', 'yanlis'); }); });
+  $('#kars-kontrol').addEventListener('click', function () {
+    var d = 0, bos = 0;
+    t.querySelectorAll('select').forEach(function (s) {
+      s.classList.remove('dogru', 'yanlis');
+      if (s.value === '') { bos++; return; }
+      var ok_ = +s.value === KT_SATIR[+s.dataset.i][1][+s.dataset.j]; s.classList.add(ok_ ? 'dogru' : 'yanlis'); if (ok_) d++;
+    });
+    $('#kars-sonuc').textContent = d + ' / 16 doğru' + (bos ? ' · ' + bos + ' boş hücre' : '') + (d === 16 ? ' 🎉' : '');
+  });
+  $('#kars-goster').addEventListener('click', function () {
+    t.querySelectorAll('select').forEach(function (s) { s.value = KT_SATIR[+s.dataset.i][1][+s.dataset.j]; s.classList.remove('yanlis'); s.classList.add('dogru'); });
+    $('#kars-sonuc').textContent = 'Doğru cevaplar gösterildi.';
+  });
+})();
+
+var GRID = ['Hücre içi sindirim', 'Kesici dişler', 'Dört bölmeli mide', 'Kaslı mide', 'Öğütücü dişler', 'Hücre dışı sindirim', 'Uzun bağırsak', 'Kısa bağırsak', 'Etçil beslenme', 'Otçul beslenme', 'Etçil ve otçul beslenme', 'Tek bölmeli mide'];
+var GRID_S = [
+  { h: 'a', s: 'Hangisi/hangileri insan ve inekte ortak olarak bulunur?', d: [1, 2, 5, 6, 7], a: 'İkisinde de hücre içi ve hücre dışı sindirim (1, 6), kesici dişler (2), öğütücü azı dişleri (5) ve uzun bağırsak (7) bulunur. Mide yapıları farklıdır: insanda tek, inekte dört bölmeli.' },
+  { h: 'b', s: 'Hangisi/hangileri sadece inekte bulunur?', d: [3], a: 'Dört kuş, kurt, inek ve insan içinde yalnız inekte dört bölmeli mide (3) vardır. Otçul beslenme (10) kuşlarda da görülebildiği için yalnızca ineğe özgü değildir.' },
+  { h: 'c', s: 'Hangi yapılar beslenme şekline göre farklılık gösterebilir?', d: [2, 3, 4, 5, 7, 8, 12], a: 'Beslenmeye göre değişen yapılar dişler (2, 5), mide (3, 4, 12) ve bağırsak uzunluğudur (7, 8).' },
+  { h: 'ç', s: 'Hangi sindirim çeşidi sayesinde doğada çürüme/kokuşma gerçekleşir?', d: [6], a: 'Çürükçüller enzimlerini dışarı salgılar: hücre dışı sindirim (6).' },
+  { h: 'd', s: 'Hangileri kuş, kurt, inek ve insanda ortak olarak bulunur?', d: [1, 6], a: 'Dördünde de hücre içi (1) ve hücre dışı (6) sindirim görülür. Kuşta diş olmadığı için kesici dişler (2) ortak değildir.' }
+];
+var GS = { i: 0, sec: GRID_S.map(function () { return {}; }), bitti: GRID_S.map(function () { return false; }) };
+function gridCiz() {
+  var q = GRID_S[GS.i], sec = GS.sec[GS.i], bt = GS.bitti[GS.i];
+  $('#grid-sorular').innerHTML = GRID_S.map(function (g, i) { return '<button data-i="' + i + '" class="' + (i === GS.i ? 'on' : '') + '">' + g.h + ')' + (GS.bitti[i] ? ' ✓' : '') + '</button>'; }).join('');
+  $('#grid-soru').textContent = q.h + ') ' + q.s;
+  $('#grid12').innerHTML = GRID.map(function (g, k) {
+    var n = k + 1, c = '';
+    if (bt) { var olmali = q.d.indexOf(n) >= 0; c = sec[n] ? (olmali ? 'dogru' : 'yanlis') : (olmali ? 'eksik' : ''); } else if (sec[n]) c = 'sec';
+    return '<button data-n="' + n + '" class="' + c + '"' + (bt ? ' disabled' : '') + '><span class="n">' + n + '</span>' + g + '</button>';
+  }).join('');
+  if (!bt) $('#grid-geri').innerHTML = '';
+}
+$('#grid-sorular').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; GS.i = +b.dataset.i; gridCiz(); if (GS.bitti[GS.i]) gridGeri(); });
+$('#grid12').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || GS.bitti[GS.i]) return; var n = +b.dataset.n, sec = GS.sec[GS.i]; sec[n] = !sec[n]; gridCiz(); });
+function gridGeri() {
+  var q = GRID_S[GS.i], sec = GS.sec[GS.i], tam = q.d.every(function (n) { return sec[n]; }) && Object.keys(sec).every(function (n) { return !sec[n] || q.d.indexOf(+n) >= 0; });
+  $('#grid-geri').innerHTML = '<div class="geri ' + (tam ? 'iyi' : 'kotu') + '"><b>' + (tam ? 'Doğru.' : 'Eksik ya da yanlış seçim var.') + '</b> Cevap: ' + q.d.join(', ') + '. ' + q.a + ' Kesikli çerçeve: seçmediğin doğru kutucuk.</div>';
+}
+$('#grid-kontrol').addEventListener('click', function () { GS.bitti[GS.i] = true; gridCiz(); gridGeri(); });
+$('#grid-temizle').addEventListener('click', function () { GS.sec[GS.i] = {}; GS.bitti[GS.i] = false; gridCiz(); });
+gridCiz();
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'İnek, otların yapısındaki selülozu nasıl sindirir?', c: ['Kendi ürettiği enzimlerle', 'Midesinde yaşayan mikroorganizmaların enzimleriyle', 'Yalnızca dişleriyle öğüterek', 'Selülozu hiç sindiremez'], d: 1,
+    a: 'Otçullar da selülozu kendi enzimleriyle sindiremez. İşkembe ve börkenekteki mikroorganizmaların salgıladığı enzimler selülozu sindirir.', git: 'mide', konu: 'dort' },
+  { s: 'Kuşların dişi yoktur. Sert tohumları nasıl parçalarlar?', c: ['Kursakta enzimlerle', 'Kaslı midede (taşlık) kas hareketiyle', 'Gagalarıyla çiğneyerek', 'Kalın bağırsakta'], d: 1,
+    a: 'Kaslı mide (taşlık) güçlü kas yapısıyla besinleri fiziksel olarak parçalar: mekanik sindirim.', git: 'kus' },
+  { s: 'Vücut boyuna göre hangisinin bağırsağı daha uzundur?', c: ['Tilki (etçil)', 'Tavşan (otçul)', 'İkisi eşittir', 'Bağırsak uzunluğu beslenmeyle ilgili değildir'], d: 1,
+    a: 'Otçulların sindirim kanalı vücut boylarına göre daha uzundur: selülozlu besinlerin sindirimi zordur ve uzun kanal daha fazla zaman ve geniş emilim yüzeyi sağlar.', git: 'bagirsak', konu: 'uzunluk' },
+  { s: 'Akyuvarın bir bakteriyi yutup yok etmesi hangi sindirime örnektir?', c: ['Hücre dışı sindirim', 'Hücre içi sindirim', 'Mekanik sindirim', 'Bu bir sindirim değildir'], d: 1,
+    a: 'Akyuvar bakteriyi endositozla alır; besin kofulu lizozomla birleşir ve bakteri lizozom enzimleriyle sindirilir: hücre içi sindirim.', git: 'hucre', konu: 'hucreici' },
+  { s: 'Büyük, sivri köpek dişleri hangi beslenme tipine uygundur?', c: ['Otçul', 'Etçil', 'Yalnızca hepçil', 'Diş yapısı beslenmeyle ilişkili değildir'], d: 1,
+    a: 'Etçillerin büyük, sivri köpek dişleri avı yakalayıp öldürmeye yarar.', git: 'dis', konu: 'etcil' }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('sindirim'); });
+
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.dataset.git = q.git; if (q.konu) b.dataset.konu = q.konu;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+var TEST = [
+  { s: 'Sindirim için en doğru tanım hangisidir?', c: ['Besinlerin ağızdan alınması', 'Büyük moleküllü besinlerin yapı taşlarına parçalanarak hücre zarından geçebilecek hâle gelmesi', 'Besinlerin kana geçmesi', 'Artıkların vücuttan atılması'], d: 1,
+    a: 'Sindirim, büyük moleküllü besinlerin yapı taşlarına parçalanarak hücre zarından geçebilecek hâle gelmesidir. Kana geçiş emilimdir.' },
+  { s: 'Hangisi mekanik sindirime örnek <b>değildir</b>?', c: ['Dişlerle çiğneme', 'Midedeki kas hareketleriyle besinlerin ezilmesi', 'Yağların safrayla küçük damlacıklara ayrılması', 'Proteinlerin amino asitlere parçalanması'], d: 3,
+    a: 'Proteinlerin amino asitlere parçalanması enzimle gerçekleşen hidrolizdir: kimyasal sindirim.' },
+  { s: 'Kimyasal sindirimde hidroliz için hangileri gereklidir?', c: ['Su ve enzimler', 'Safra ve dişler', 'Yalnızca asit', 'Oksijen ve ATP'], d: 0,
+    a: 'Hidroliz için su ve enzimler gereklidir.' },
+  { s: 'Hücre içi sindirimde besin kofuluyla birleşerek enzimlerini aktaran organel hangisidir?', c: ['Mitokondri', 'Ribozom', 'Lizozom', 'Kloroplast'], d: 2,
+    a: 'Koful ile lizozom birleşir; lizozomdaki enzimler besinleri yapı taşlarına kadar parçalar.' },
+  { s: 'Hangisi hücre içi sindirime örnektir?', c: ['Çürükçül mantarların ölü yaprağı parçalaması', 'Kupffer hücrelerinin yaşlanmış alyuvarları parçalaması', 'Kurdun midesinde etin parçalanması', 'Denizkestanesinin besinini sindirmesi'], d: 1,
+    a: 'Karaciğerdeki Kupffer hücrelerinin yaşlanmış alyuvarları parçalaması hücre içi sindirime örnektir.' },
+  { s: 'Hücre dışı sindirimde oluşan küçük besin molekülleri hücreye nasıl alınır?', c: ['Yalnızca endositozla', 'Aktif ya da pasif taşımayla', 'Ekzositozla', 'Hiç alınmaz'], d: 1,
+    a: 'Hücre dışında sindirilerek oluşan küçük besinler aktif ya da pasif taşımayla hücre içine alınır.' },
+  { s: 'Kuşlarda kursağın görevi nedir?', c: ['Besinleri kimyasal olarak sindirmek', 'Besinlerin bir süre depolanmasını ve yumuşamasını sağlamak', 'Besinleri öğütmek', 'Besinleri emmek'], d: 1,
+    a: 'Yemek borusunun genişlemesiyle oluşan kursak, besinlerin bir süre depolanmasını ve yumuşamasını sağlar.' },
+  { s: 'Kuşlarda besinlerin kimyasal sindirimi midenin hangi bölümünde başlar?', c: ['Taşlık', 'Bezli mide', 'Kursak', 'Kloak'], d: 1,
+    a: 'Bezli midede sindirim enzimleri ve asit salgılanarak kimyasal sindirim başlatılır. Taşlık mekanik sindirim yapar.' },
+  { s: 'Geviş getirmede besin ağza hangi bölmeden geri getirilir?', c: ['Şirden', 'Kırkbayır', 'Börkenek', 'İnce bağırsak'], d: 2,
+    a: 'Besinler börkenekten ağza tekrar getirilerek yeniden çiğnenir.' },
+  { s: 'İnekte besinlerdeki suyun büyük bir kısmının uzaklaştırıldığı bölme hangisidir?', c: ['İşkembe', 'Börkenek', 'Kırkbayır', 'Şirden'], d: 2,
+    a: 'Kırkbayırda besinlerdeki suyun büyük bir kısmı uzaklaştırılır.' },
+  { s: 'İnekte sindirimin ineğin kendi enzimleriyle devam ettiği bölme hangisidir?', c: ['Şirden', 'İşkembe', 'Börkenek', 'Kırkbayır'], d: 0,
+    a: 'Şirdende ineğin kendi enzimleriyle sindirim devam eder.' },
+  { s: 'At ve tavşanda selülozu sindiren mikroorganizmalar nerede bulunur?', c: ['İşkembede', 'Kör bağırsakta', 'Ağızda', 'Bu hayvanlarda selüloz sindirilmez'], d: 1,
+    a: 'Geviş getirmeyen otçulların midesi tek bölmelidir; kör bağırsaklarında selülozu sindiren mikroorganizmalar bulunur.' },
+  { s: 'Otçullarda sindirim kanalının vücut boyuna göre uzun olmasının yararı nedir?', c: ['Besinlerin daha hızlı atılması', 'Sindirim için daha fazla zaman ve emilim için daha geniş yüzey', 'Selülozun kendi enzimleriyle sindirilmesi', 'Daha az su emilmesi'], d: 1,
+    a: 'Uzun sindirim kanalı sindirim için daha fazla zaman kazandırır ve emilim için daha geniş yüzey alanı sağlar.' },
+  { s: 'Yetişkin bir insanın ağzında toplam kaç diş ve bunlardan kaçı köpek dişi bulunur?', c: ['28 diş, 2 köpek dişi', '32 diş, 4 köpek dişi', '32 diş, 8 köpek dişi', '30 diş, 4 köpek dişi'], d: 1,
+    a: 'Toplam 32 diş vardır. Ağzın her iki yanında 2 köpek dişi bulunduğundan toplam 4 köpek dişi vardır.' },
+  { s: 'Midenin yüksek asidik ortamının görevlerinden biri hangisidir?', c: ['Besinlerle gelen bakterileri yok etmek', 'Selülozu sindirmek', 'Safra üretmek', 'Suyu emmek'], d: 0,
+    a: 'Besinlerle mideye ulaşan bakteriler midenin yüksek asidik ortamı sayesinde yok edilir.' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z;
+  var A = ADIM_KONU[aktifBolum];
+  if (A) {
+    var K = KONU[A.aktif];
+    var yeni = K.ciz(dt); if (yeni !== sonSvg[aktifBolum]) { sonSvg[aktifBolum] = yeni; $('#svg-' + aktifBolum).innerHTML = yeni; }
+    if (K.alt) { var a = K.alt(); if (a !== sonAlt[aktifBolum]) { sonAlt[aktifBolum] = a; $('#alt-' + aktifBolum).innerHTML = a; } }
+  }
+  requestAnimationFrame(dongu);
+}
+// Kontrol için: #bolum=mide&konu=dort&dugme=0,2&ileri=3&tik=iskembe
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), k = h.match(/konu=(\w+)/), d = h.match(/dugme=([\d,]+)/), ileri = h.match(/ileri=([\d.]+)/), tk = h.match(/tik=([\w,]+)/);
+  if (b) { if (k && ADIM_KONU[b[1]]) ADIM_KONU[b[1]].aktif = k[1]; adimaGit(b[1]); }
+  var kok = b ? document.getElementById('kon-' + b[1]) : null;
+  if (kok && d) d[1].split(',').forEach(function (n) { var bt = kok.querySelectorAll('button')[+n]; if (bt) bt.click(); });
+  function sar(sn) { for (var i = 0; i < sn * 20; i++) { var A = ADIM_KONU[b[1]]; if (A) KONU[A.aktif].ciz(0.05); } }
+  if (b && ileri) sar(+ileri[1]);
+  if (b && tk && ADIM_KONU[b[1]]) tk[1].split(',').forEach(function (o) { var K = KONU[ADIM_KONU[b[1]].aktif]; if (K.tik) K.tik(o); sar(2.5); });
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>

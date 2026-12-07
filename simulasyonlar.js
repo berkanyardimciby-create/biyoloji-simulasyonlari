@@ -32,14 +32,16 @@ const SIMULASYONLAR = [
   // ---- Hazırlanıyor ----
   { id: "dna-replikasyonu", baslik: "DNA Replikasyonu", aciklama: "DNA kendini nasıl eşler? Üç modeli Meselson–Stahl deneyiyle sına.", sinif: 12, tema: "gen", tur: "Model", durum: "hazirlaniyor" },
   { id: "sinirsel-iletim", baslik: "Sinirsel İletim", aciklama: "Aksiyon potansiyeli, miyelinin etkisi ve sinapsta iletim.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "hazirlaniyor" },
-  { id: "sindirim", baslik: "Besinlerin Sindirimi", aciklama: "Besinin sindirim kanalındaki yolculuğu, sindirim ve emilim.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "insanda-sindirim-sistemi", baslik: "İnsanda Sindirim Sistemi", aciklama: "Ağızdan anüse sindirim kanalı ve yardımcı organlar: karaciğer, safra kesesi, pankreas; besinin yolculuğu.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "sindirim", baslik: "Besinlerin Sindirimi", aciklama: "Karbonhidrat, protein ve yağların nerede, hangi enzimlerle yapı birimlerine parçalandığı.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "emilim-ve-tasinma", baslik: "İnsanda Emilim ve Taşınma", aciklama: "Villus ve mikrovillus, yapı birimlerinin kana ve lenfe geçişi, şilomikron; besinlerden enerji elde etme yolları.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
   { id: "ekosistem", baslik: "Ekosistem Ekolojisi", aciklama: "Besin ağı, ekolojik piramit ve istilacı bir türün etkisi.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "hazirlaniyor" },
   { id: "ureme-cesitleri", baslik: "Canlılarda Üreme Çeşitleri", aciklama: "Eşeyli ve eşeysiz üremeyi örneklerle karşılaştır.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
   { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "hazirlaniyor" },
   { id: "nukleik-asitlerin-kesfi", baslik: "Nükleik Asitlerin Keşfi", aciklama: "Miescher'den Watson–Crick'e: DNA'nın kalıtım maddesi olduğu hangi deneylerle anlaşıldı?", sinif: 12, tema: "gen", tur: "Klasik deney", durum: "hazirlaniyor" },
   { id: "hucresel-solunum", baslik: "Hücresel Solunum", aciklama: "Glikoliz, Krebs döngüsü ve ETS; oksijenli ve oksijensiz solunumda ATP kazancını karşılaştır.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
   { id: "fermantasyon", baslik: "Fermantasyon", aciklama: "Laktik asit ve alkol fermantasyonunu karşılaştır; mayalı balon deneyi.", sinif: 10, tema: "enerji", tur: "Deney", durum: "hazirlaniyor" },
-  { id: "hayvanlarda-sindirim", baslik: "Hayvanlarda Sindirim Yapıları", aciklama: "İnsan, kuş, etçil ve otçul memelilerde sindirim yapılarını ve görevlerini karşılaştır: kursak, taşlık, işkembe, sekum.", sinif: 10, tema: "enerji", tur: "Karşılaştırma", durum: "hazirlaniyor" },
+  { id: "hayvanlarda-sindirim", baslik: "Hayvanlarda Sindirim Yapıları", aciklama: "İnsan, kuş, etçil ve otçul memelilerde sindirim yapılarını ve görevlerini karşılaştır: kursak, taşlık, işkembe, sekum.", sinif: 10, tema: "enerji", tur: "Karşılaştırma", durum: "yayinda" },
 
   // ---- Planlanan ----
   { id: "caprazlama", baslik: "Çaprazlama Laboratuvarı", aciklama: "Mendel çaprazlamaları, kan grupları, eşeye bağlı kalıtım ve soyağacı.", sinif: 12, tema: "gen", tur: "Model", durum: "planlanan" },

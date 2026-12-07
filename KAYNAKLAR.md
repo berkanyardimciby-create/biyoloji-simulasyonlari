@@ -59,6 +59,15 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | Aktivasyon enerjisi sahnesi | Kullanıcının Gemini ile ürettiği HTML koddan (2026-12-06) uyarlandı: fikir ve düzen alındı, SVG ile yeniden yazıldı; Tailwind ve Google Fonts (CDN) kullanılmadı | Yapay zekâ üretimi + proje yazarı | Depo lisansı | ✅ |
 | Diğer tüm çizimler | Özgün, SVG koduyla çizildi | Proje yazarı | Depo lisansı | ✅ |
 
+## hayvanlarda-sindirim
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `dis-kurt.webp`, `dis-inek.webp`, `dis-insan.webp`, `dis-kus.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini DİŞLER 2 .jpeg`, 2048x2048, dört panel, 2026-12-07). Önceki sürümdeki hatalar (gagada diş, ineğin üst çenesinde kesici diş, insanda uzun köpek dişleri) Gemini'de yeniden üretilerek düzeltildi. Paneller kesildi, başlık yazıları ("Güvercin", "Boz Kurt" vb.) ve arka plandaki silik yazılar dışarıda bırakıldı; her biri 900 px genişlikte webp. Diş bölgeleri, etiketler ve açıklamalar kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ görseli olduğu için telif koruması beklenmiyor | 🟢 Sahnede "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
+| `tavuk-gercek.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini TAVUK SİNDİRİM SİSTEMİ.jpeg`, 2816x1536, 2026-12-07): tavuk sindirim sistemi diseksiyon görünümü, yazısız. 1400 px webp'ye küçültüldü. 5. adımda "Gerçek görünüm" seçeneği; organ bölgeleri, etiketler ve besinin yolu kodla çiziliyor. Bezli mide görselde belirsiz olduğundan "(yaklaşık)" diye işaretlendi | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sahnede "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
+| `mide-gercek.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini_İNEK MİDE.jpeg`, 2816x1536, 2026-12-07): tepside dört bölmeli geviş getiren midesi, yazısız. Kenarları kırpılıp 1400 px webp yapıldı. 6. adımda "Gerçek görünüm"; bölmeler, numaralı yol okları (geviş kesikli turuncu) kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sahnede "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
+| `inek-tum.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini İNEK SİNDİRİM SİSTEMİ.jpeg`, 2816x1536, 2026-12-07): ineğin tüm sindirim sistemi. 1400 px webp. 8. adımdaki dört canlı görsel satırı için hazırlandı (kurt ve insan görselleri bekleniyor); henüz sayfada kullanılmıyor | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | ⏳ Kullanılınca "Görsel yapay zekâ ile üretilmiştir" notu eklenecek |
+| Diğer tüm çizimler | Özgün, SVG koduyla çizildi | Proje yazarı | Depo lisansı | ✅ |
+
 ## Ortak
 | dosya | kaynak | lisans |
 |---|---|---|
