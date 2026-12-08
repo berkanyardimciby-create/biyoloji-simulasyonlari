@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinirsel İletim</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a{color:var(--s11-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.iki.genis-sol{grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr)}
+@media (max-width:860px){.iki,.iki.genis-sol{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.k-etiket{font-size:14px;font-weight:700;color:var(--metin-3);min-width:56px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s11)}
+.kaydir output{font-family:var(--yazi-baslik);font-size:20px;color:var(--s11-yazi);min-width:3ch}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.foto{position:relative;max-width:540px;margin:0 auto;background:#0b1220}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s11-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.ekacil{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;margin:10px 0 0;color:#3B2A63}
+.ekacil>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 12px;font-weight:700;color:#4A2C82;font-size:15px;list-style:none}
+.ekacil>summary::-webkit-details-marker{display:none}
+.ekacil>summary::after{content:"▸ aç";margin-left:auto;font-size:13px;color:#6A50A0}
+.ekacil[open]>summary::after{content:"▾ kapat"}
+.ekacil .ic{padding:0 12px 12px;font-size:14.5px;line-height:1.55}
+.ekacil .ic p{margin:0 0 8px}
+.acilir{background:#FFF8E1;border:1px solid #F3D27A;border-radius:12px;color:#4A3B12}
+.acilir>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:6px 12px;font-weight:700;color:#8A5A00;font-size:15.5px;list-style:none}
+.acilir>summary::-webkit-details-marker{display:none}
+.acilir>summary::after{content:"▸ aç";margin-left:auto;font-size:13px;color:#8A5A00;white-space:nowrap}
+.acilir[open]>summary::after{content:"▾ kapat"}
+.acilir .ic{padding:0 12px 12px;font-size:14.5px;line-height:1.55}
+.acilir .ic p{margin:0 0 8px}
+.dugme.alarm{background:#FDECEA;border-color:#D32F2F;color:#B71C1C;font-weight:700}
+.dugme.alarm:hover{background:#F9D4D0}
+.dugme.alarm.on{background:#D32F2F;border-color:#9A1B1B;color:#fff;box-shadow:0 0 0 3px rgba(211,47,47,.25)}
+.ekkutu-ic{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:10px;padding:8px 10px;color:#3B2A63}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0}
+.lejant i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
+
+/* parça kartı */
+.parca-kart{border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;background:#fff;min-height:150px;margin-top:10px}
+.parca-kart h3{font-size:21px;color:var(--s11-yazi);margin:0 0 4px}
+.parca-kart ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;color:var(--metin-2)}
+.parca-kart li{margin-bottom:4px}
+.bul-gorev{font-size:18px;font-weight:700;margin:6px 0;min-height:1.6em}
+.durum-yazi{font-size:16.5px;color:var(--metin-2);margin:8px 0 0;line-height:1.55;min-height:3.2em}
+.durum-yazi b{color:var(--metin)}
+.faz-ad{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;margin:4px 0 0}
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15px}
+.zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:6px 10px;font-weight:600}
+.zincir span.n{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.zincir em{font-style:normal;color:var(--metin-3);font-weight:700}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+@keyframes nabiz{0%,100%{opacity:1}50%{opacity:.45}}
+.nabiz{animation:nabiz 1.2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Sinirsel İletim</h1>
+    <p class="giris">Parmağın sıcak bir yüzeye değdiği anda elini çekersin. Bu kadar hızlı haber nasıl taşınır? Bir <b>nöronun yapısını</b> incele, uyartının <b>akson boyunca nasıl ilerlediğini</b>, <b>miyelin kılıfın</b> iletimi nasıl hızlandırdığını ve uyartının <b>sinapstan</b> komşu hücreye nasıl geçtiğini adım adım izle.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce bunları bilmelisin:</b> Hücre Zarından Madde Geçişi <span class="yakinda">hazırlanıyor</span> (iyonların zardan geçişi, aktif taşıma)</span>
+    <span><a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler</a> (lipit, protein, ATP'nin enerji kaynağı olması)</span>
+    <span>👁️ <b>Sonraki konu (duyu organları):</b> <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="yapi"><span class="no">2</span>Nöronun yapısı</button>
+    <button data-adim="esik"><span class="no">3</span>Eşik değer</button>
+    <button data-adim="zar"><span class="no">4</span>Zar potansiyeli</button>
+    <button data-adim="miyelin"><span class="no">5</span>Miyelinin etkisi</button>
+    <button data-adim="sinaps"><span class="no">6</span>Sinaps</button>
+    <button data-adim="sonuc"><span class="no">7</span>Sonuç</button>
+    <button data-adim="test"><span class="no">8</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="yapi">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. YAPI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart">
+      <h2>Nöronun yapısı</h2>
+      <p class="metin">Sinir hücresine <b>nöron</b> denir. Nöron; uyarıları almayı, değerlendirmeyi ve oluşturulan cevapları kas, salgı bezleri gibi yapılara iletmeyi sağlar. Bir nöron <b>hücre gövdesi, dendrit ve akson</b> olmak üzere üç temel kısımdan oluşur. <span class="sayfa-no">(s. 49)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto" id="foto">
+            <img src="noron.webp" width="1200" height="1600" alt="Bir nöronun görseli: hücre gövdesi, dallanmış dendritler, miyelin kılıflı akson ve dallanmış akson ucu">
+            <svg id="svg-yapi" viewBox="0 0 1200 1600" role="img" aria-label="Nöron görseli; yapılara dokun"></svg>
+          </div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve vurgular kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <p class="ince" style="margin-top:0">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
+          <div class="kontrol" id="kon-yapi"></div>
+          <div class="parca-kart" id="parca-kart"></div>
+          <div class="oz" style="margin-top:12px"><b>⚡ Uyartı hangi yönde ilerler?</b><span>Nöronlarda uyartının ilerleme yönü <b>dendritten aksona</b> doğrudur: dendrit → hücre gövdesi → akson → akson ucu. <span class="sayfa-no">(s. 50)</span></span>
+            <div class="satir" style="margin-top:8px"><button class="dugme ana" id="yol-goster">⚡ Uyartının yolunu göster</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>🎯 Yapıyı bul</h2>
+      <p class="ince" style="margin-top:0">Görevi oku, sonra yukarıdaki görselde o görevi yapan yapıya dokun. Görsel ekranda değilse yukarı kaydır.</p>
+      <p class="bul-gorev" id="bul-gorev"></p>
+      <div id="bul-geri"></div>
+      <div class="satir" style="margin-top:8px">
+        <button class="dugme ana" id="bul-basla">Oyunu başlat</button>
+        <button class="dugme" id="bul-gec" disabled>Bu görevi geç</button>
+        <span class="puan" id="bul-puan"></span>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>İşlevlerine göre nöron çeşitleri</h2>
+      <p class="metin">Nöronlar temel işlevleri açısından benzer olsa da bazı işlevleri yerine getirmek için özelleşmiştir. İşlevlerine göre nöronlar <b>duyu nöronu, ara nöron ve motor nöron</b> şeklinde sınıflandırılır. <span class="sayfa-no">(s. 76)</span></p>
+      <div class="zincir" aria-label="Uyartının yolu">
+        <span>Reseptör</span><em>→</em><span class="n">Duyu nöronu</span><em>→</em><span class="n">Ara nöron</span><em>→</em><span class="n">Motor nöron</span><em>→</em><span>Kas ya da bez (tepki organı)</span>
+      </div>
+      <div class="uc">
+        <div class="oz"><b>Duyu nöronu</b><span>Duyu organlarında ve iç organlarda bulunur. İç ve dış ortamdan gelen uyaranları reseptörler yoluyla alıp <b>merkezî sinir sistemine</b> iletir. Dendritleri reseptörlerle, aksonları diğer nöronlarla bağlantı kurar. <span class="sayfa-no">(s. 76)</span></span></div>
+        <div class="oz"><b>Ara nöron</b><span>Çoğunlukla <b>beyin ve omurilikte</b> bulunur; duyu ve motor nöronlar arasında bağlantı kurar. Gelen uyartıları değerlendirerek tepki oluşumunu sağlar; düşünme, karar verme ve bilgi depolama ara nöronlarda gerçekleşir. Çok sayıda dendrite ve genellikle bir aksona sahiptir. <span class="sayfa-no">(s. 76)</span></span></div>
+        <div class="oz"><b>Motor nöron</b><span>Merkezî sinir sisteminde oluşan cevabı (motor çıktı) ilgili <b>kas veya salgı bezine</b> iletir. Dendritleri ara nöronlarla, aksonları tepki organlarıyla bağlantılıdır. <span class="sayfa-no">(s. 77)</span></span></div>
+      </div>
+      <p class="ince" style="margin:10px 0 0">Bu üç nöronun refleks yayında birlikte çalışması ve insan sinir sisteminin bölümleri ders kitabında 1.7 ve 1.8 konularında işlenir.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="esik">Sonraki adım: Eşik değer →</button></div>
+  </section>
+
+  <!-- 3. EŞİK DEĞER -->
+  <section class="bolum" id="b-esik">
+    <div class="kart">
+      <h2>Eşik değer: ya hep ya hiç</h2>
+      <p class="metin">Belli bir nöronda uyartı oluşabilmesi için gereken <b>en düşük uyaran şiddetine eşik değer</b> denir. Uyaran şiddetini değiştir; tek bir nöronla bir sinir demetinin nasıl farklı tepki verdiğini karşılaştır. <span class="sayfa-no">(s. 50)</span></p>
+      <div class="satir" id="esik-mod" style="margin:6px 0 10px">
+        <span class="k-etiket">Uyarılan:</span>
+        <button class="dugme on" data-mod="tek">Tek nöron (sinir teli)</button>
+        <button class="dugme" data-mod="demet">Sinir demeti (sinir kordonu)</button>
+      </div>
+      <div class="kaydir"><label for="esik-s">⚡ Uyaran şiddeti</label><input type="range" id="esik-s" min="0" max="10" step="0.5" value="0"><output id="esik-o">0</output></div>
+      <div class="iki genis-sol" style="margin-top:8px">
+        <div class="sahne"><svg id="svg-esik" viewBox="0 0 620 330" role="img" aria-label="Uyarılan akson ve uyartı kaydı"></svg></div>
+        <div class="sahne"><svg id="svg-grafik" viewBox="0 0 440 330" role="img" aria-label="Uyaran şiddeti - tepki şiddeti grafiği"></svg></div>
+      </div>
+      <p class="durum-yazi" id="esik-yazi"></p>
+      <div class="satir"><button class="dugme" id="grafik-tamamla">📈 Grafiği tamamla</button><button class="dugme" id="grafik-sil">Noktaları sil</button></div>
+      <div class="iki" style="margin-top:12px">
+        <div class="oz"><b>Tek nöronda: ya hep ya hiç yasası</b><span>Nöron, eşik değeri ve üzerindeki uyarılara <b>maksimum ve aynı şiddette</b> tepki verir; eşik değerin altındaki uyarılara tepki vermez. Uyaran şiddeti arttıkça uyartının hızı, şiddeti ve tepki şiddeti değişmez, <b>birim zamanda oluşan uyartı sayısı artar</b>. <span class="sayfa-no">(s. 50)</span></span></div>
+        <div class="oz"><b>Sinir demetinde: merdiven etkisi</b><span>Sinir demetindeki aksonların eşik değerleri farklıdır. Uyaran şiddeti arttıkça <b>uyarılan nöron sayısı</b> ve tepki şiddeti kademeli artar. Belli bir değerden sonra uyaran artsa bile tepki şiddeti değişmez. İletim hızı ise değişmez. <span class="sayfa-no">(s. 50)</span></span></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>🪡🔨 Günlük hayatta merdiven etkisi: iğne mi, çekiç mi?</h2>
+      <p class="metin">Parmağına iğne ucu değmesiyle çekiçle vurulması arasındaki farkı beyin nasıl anlar? Doku hasarına duyarlı <b>ağrı reseptörlerinden</b> (nosiseptör) gelen uyartıları taşıyan sinir, eşik değerleri farklı çok sayıda aksondan oluşan bir <b>sinir demetidir</b>. Olayı seç ve demette kaç aksonun uyarıldığını izle. <span class="sayfa-no">(s. 49–50)</span></p>
+      <div class="satir" id="olay-sec"><button class="dugme on" data-olay="igne">🪡 İğne ucu değdi</button><button class="dugme" data-olay="carpma">🪑 Parmağını masaya çarptın</button><button class="dugme" data-olay="cekic">🔨 Çekiçle vuruldu</button></div>
+      <div class="sahne" style="margin-top:10px"><svg id="svg-olay" viewBox="0 0 910 280" role="img" aria-label="Parmağa gelen uyaran, sinir demeti ve acı hissi"></svg></div>
+      <p class="gorsel-not" style="text-align:left">Parmak ve çekiç görselleri yapay zekâ (Google Gemini) ile üretilmiştir.</p>
+      <p class="durum-yazi" id="olay-yazi"></p>
+      <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Bu örnek ders kitabında yoktur; kitaptaki merdiven etkisinin vücuttaki karşılığını göstermek için eklendi. Gerçekte beyin uyaranın şiddetini iki yolla birlikte anlar: <b>her aksonda uyartı sıklığının artması</b> (aşağıdaki ılık/sıcak örneği) ve <b>uyarılan akson sayısının artması</b> (merdiven etkisi). Çekiç darbesinde ikisi birlikte olur. Aynı mantık kas kuvvetinde de görülür: kalem kaldırırken kastaki az sayıda motor nöron, dolu bir çanta kaldırırken çok daha fazlası devreye girer.</div>
+    </div>
+    <div class="kart">
+      <h2>🌡️ Ilık mı, sıcak mı?</h2>
+      <p class="metin">Uyartıların şiddeti hep aynıysa beyin ılık bir cismi sıcak bir cisimden nasıl ayırt eder? Cismi seç ve oluşan uyartıları izle. <span class="sayfa-no">(s. 50)</span></p>
+      <div class="satir" id="isi-sec"><button class="dugme on" data-isi="20">20 °C sıcaklıkta cisim</button><button class="dugme" data-isi="45">45 °C sıcaklıkta cisim</button></div>
+      <div class="sahne" style="margin-top:10px"><svg id="svg-isi" viewBox="0 0 620 210" role="img" aria-label="Dokunulan cisim ve oluşan uyartılar"></svg></div>
+      <p class="durum-yazi" id="isi-yazi"></p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="zar">Sonraki adım: Zar potansiyeli →</button></div>
+  </section>
+
+  <!-- 4. ZAR POTANSİYELİ -->
+  <section class="bolum" id="b-zar">
+    <div class="kart">
+      <h2>Akson boyunca uyartı: zar potansiyeli</h2>
+      <p class="metin">Uyartı iletiminin olmadığı durumda nöron <b>dinlenme hâlindedir</b>. Akson zarının iç ve dış tarafı arasındaki elektriksel yük farkına <b>dinlenme potansiyeli (zar potansiyeli)</b> denir. Aksonu uyar; zarın iki yanındaki yüklerin nasıl değiştiğini ve kayıt noktasındaki grafiği birlikte izle. <span class="sayfa-no">(s. 50–51)</span></p>
+      <div class="satir" style="margin:4px 0 8px">
+        <button class="dugme ana" id="zar-uyar">⚡ Aksonu uyar</button>
+        <span class="k-etiket" style="margin-left:6px">Hız:</span>
+        <button class="dugme on" data-hiz="1">Normal</button><button class="dugme" data-hiz="0.35">Yavaş</button>
+        <span class="k-etiket" style="margin-left:6px">Dondur:</span>
+        <button class="dugme" data-faz="polar">Polarizasyon</button><button class="dugme" data-faz="depolar">Depolarizasyon</button><button class="dugme" data-faz="repolar">Repolarizasyon</button>
+      </div>
+      <div class="sahne"><svg id="svg-zar" viewBox="0 0 900 320" role="img" aria-label="Akson zarı ve iki yanındaki yükler"></svg></div>
+      <div class="lejant"><span><i style="background:#E67E22"></i>hücre içine giren pozitif iyon</span><span><i style="background:#2E9E5B"></i>hücre dışına çıkan pozitif iyon</span><span><b style="color:#C0392B">+</b> / <b style="color:#1E5AA8">−</b> zarın iki yanındaki yük</span></div>
+      <div class="uyari" id="zar-uyari" hidden></div>
+      <div class="sahne" style="margin-top:10px"><svg id="svg-ap" viewBox="0 0 900 210" role="img" aria-label="Kayıt noktasında zar potansiyeli grafiği"></svg></div>
+      <p class="faz-ad" id="faz-ad"></p>
+      <p class="durum-yazi" id="faz-yazi" style="margin-top:2px"></p>
+      <div class="uc" style="margin-top:12px">
+        <div class="oz"><b>Polarizasyon (kutuplaşma)</b><span>Dinlenme hâlinde hücre içi <b>negatif (−)</b>, hücre dışı <b>pozitif (+)</b> yüklüdür. <span class="sayfa-no">(s. 50)</span></span></div>
+        <div class="oz"><b>Depolarizasyon</b><span>Nöron uyarıldığında <b>pozitif iyonlar hücre içine girer</b>; hücre içi pozitif, hücre dışı negatif olur. Bu iyon değişimi akson boyunca devam eder ve uyartı iletilir. <span class="sayfa-no">(s. 50–51)</span></span></div>
+        <div class="oz"><b>Repolarizasyon</b><span>Pozitif iyonlar tekrar <b>hücre dışına çıkar</b>; zar dinlenme hâline geri döner. Repolarizasyon olmadan o bölgeden ikinci bir uyartı geçemez. <span class="sayfa-no">(s. 51)</span></span></div>
+      </div>
+      <div class="oz" style="margin-top:10px"><b>Aksiyon potansiyeli</b><span>Nöronun zar potansiyelinde kısa süre içinde görülen bu değişikliklere (depolarizasyon dalgası) <b>aksiyon potansiyeli</b> denir. Nöronda uyartı iletimi iyon geçişlerine dayandığı için <b>elektriksel</b>, ATP harcanmasını gerektirdiği için <b>kimyasaldır</b>; bu nedenle <b>elektrokimyasal</b> bir süreçtir. <span class="sayfa-no">(s. 50–51)</span></span></div>
+      <details class="ekacil">
+        <summary>📘 Ek bilgi (ders kitabında yer almaz): Bu iyonlar hangileri?</summary>
+        <div class="ic">
+          <p><b style="color:#E67E22">● Hücre içine giren pozitif iyon: sodyum (Na⁺).</b> Uyarılan bölgede zardaki sodyum kanalları açılır; Na⁺ iyonları hücre içine akar ve iç taraf pozitif olur.</p>
+          <p><b style="color:#2E9E5B">● Hücre dışına çıkan pozitif iyon: potasyum (K⁺).</b> Hemen ardından potasyum kanalları açılır; K⁺ iyonları dışarı çıkar ve iç taraf yeniden negatif olur.</p>
+          <p><b>Sayılarla:</b> Dinlenme potansiyeli yaklaşık <b>−70 mV</b>'tur (iç taraf dışa göre negatif). Aksiyon potansiyelinin tepesinde iç taraf yaklaşık <b>+30 mV</b>'a çıkar. Bütün bu değişim yaklaşık 1–2 milisaniye sürer.</p>
+          <p><b>Sodyum-potasyum pompası:</b> Zardaki bu pompa <b>ATP harcayarak</b> Na⁺ iyonlarını dışarı, K⁺ iyonlarını içeri taşır ve iyonların dinlenme hâlindeki dağılımını korur. Kitaptaki “ATP harcanmasını gerektirdiği için kimyasaldır” ifadesi bu aktif taşımayı anlatır.</p>
+        </div>
+      </details>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="miyelin">Sonraki adım: Miyelinin etkisi →</button></div>
+  </section>
+
+  <!-- 5. MİYELİN -->
+  <section class="bolum" id="b-miyelin">
+    <div class="kart">
+      <h2>Miyelin kılıf iletimi nasıl hızlandırır?</h2>
+      <p class="metin">Miyelin kılıf aksonu elektriksel olarak yalıtır. <b>Miyelinli sinirlerde aksiyon potansiyeli yalnızca Ranvier boğumlarında oluşur</b>; uyartı boğumdan boğuma atlayarak ilerler. Buna <b>atlamalı uyartı iletimi</b> denir. İki aksonu yarıştır. <span class="sayfa-no">(s. 50–51)</span></p>
+      <div class="satir" style="margin:4px 0 8px">
+        <button class="dugme ana" id="yaris-basla">🏁 Yarışı başlat</button>
+        <span class="k-etiket" style="margin-left:6px">Miyelinsiz akson:</span>
+        <button class="dugme on" data-cap="ince">İnce</button><button class="dugme" data-cap="kalin">Kalın</button>
+      </div>
+      <div class="sahne"><svg id="svg-miyelin" viewBox="0 0 900 350" role="img" aria-label="Miyelinsiz ve miyelinli akson yarışı"></svg></div>
+      <p class="durum-yazi" id="yaris-yazi"></p>
+      <div class="iki" style="margin-top:8px">
+        <div class="oz"><b>Akson çapı</b><span>Akson çapı ne kadar kalınsa uyartının iletimi o kadar hızlıdır. Miyelinsiz aksonu “Kalın” yapıp yarışı tekrarla. <span class="sayfa-no">(s. 50)</span></span></div>
+        <div class="oz"><b>Nerede miyelin var?</b><span>Beyin ve omurilikten <b>iskelet kaslarına</b> giden sinirler genellikle miyelinli sinirlerden oluşur. <b>İç organlara ve düz kaslara</b> giden sinirlerde ise genellikle miyelin kılıf bulunmaz. <span class="sayfa-no">(s. 50)</span></span></div>
+      </div>
+      <details class="ekacil">
+        <summary>📘 Ek bilgi (ders kitabında yer almaz): Gerçek hızlar ve miyelin hasarı</summary>
+        <div class="ic">
+          <p>Yarıştaki hızlar temsilîdir. Gerçekte ince, miyelinsiz aksonlarda uyartı saniyede yaklaşık <b>0,5–2 metre</b>, kalın miyelinli aksonlarda saniyede <b>100 metreden fazla</b> yol alabilir.</p>
+          <p><b>Multipl skleroz (MS):</b> Merkezî sinir sistemindeki miyelin kılıfın zarar gördüğü bir hastalıktır. Uyartı iletimi yavaşlar ya da kesintiye uğrar; görme, hareket ve denge sorunları görülebilir.</p>
+        </div>
+      </details>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sinaps">Sonraki adım: Sinaps →</button></div>
+  </section>
+
+  <!-- 6. SİNAPS -->
+  <section class="bolum" id="b-sinaps">
+    <div class="kart">
+      <h2>Sinaps: uyartı komşu hücreye nasıl geçer?</h2>
+      <p class="metin">Nöronların birbiriyle veya alıcı hücrelerle iletişime geçtiği bağlantı noktalarına <b>sinaps</b> denir. Kimyasal sinapslarda iki hücre birbirine çok yaklaşır ama <b>temas etmez</b>; aralarında <b>sinaps boşluğu</b> bulunur. Akson ucuna ulaşan uyartı bu boşluğu, kopan kablodan elektriğin geçemediği gibi, doğrudan geçemez. <span class="sayfa-no">(s. 51)</span></p>
+      <h3>🔬 Sinapsa yakından bak</h3>
+      <p class="ince" style="margin-top:0">Kimyasal bir sinapsın kesiti: üstte uyartıyı getiren nöronun akson ucu, altta komşu nöron var. Bir yapıya dokun ya da yandan seç.</p>
+      <div class="iki">
+        <div>
+          <div class="foto" id="foto-s">
+            <img src="sinaps.webp" width="1200" height="1600" alt="Kimyasal sinapsın kesiti: sinaptik yumru, kesecikler, sinaps boşluğundaki nörotransmitterler ve komşu hücrenin zarındaki reseptörler">
+            <svg id="svg-syapi" viewBox="0 0 1200 1600" role="img" aria-label="Sinaps görseli; yapılara dokun"></svg>
+          </div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve vurgular kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <div class="kontrol" id="kon-s"></div>
+          <div class="parca-kart" id="sparca-kart"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>▶️ Şimdi olayı adım adım izle (kimyasal sinaps)</h2>
+      <p class="metin">Yukarıda yapılarını gördüğün sinapsı şimdi sade bir şemada izle. Uyartı gönder; sinaps türünü ve nörotransmitterin sonra ne olacağını seç. <span class="sayfa-no">(s. 51–52)</span></p>
+      <div class="satir" style="margin:4px 0 8px">
+        <button class="dugme ana" id="sinaps-gonder">⚡ Uyartı gönder</button>
+        <button class="dugme" id="sinaps-ters">⇅ Ters yönde göndermeyi dene</button>
+        <button class="dugme on" id="sinaps-ad">🏷️ Adlar</button>
+      </div>
+      <div class="satir" style="margin:0 0 8px">
+        <span class="k-etiket">Sinaps:</span>
+        <button class="dugme on" data-stur="kol">Kolaylaştırıcı</button><button class="dugme" data-stur="dur">Durdurucu</button>
+        <span class="k-etiket" style="margin-left:6px">Sonra:</span>
+        <button class="dugme on" data-temiz="enzim">Enzimle parçalanır</button><button class="dugme" data-temiz="geri">Geri alınır</button><button class="dugme alarm" data-temiz="yok">⚠️ Temizlenmezse?</button>
+      </div>
+      <div class="iki genis-sol">
+        <div class="sahne"><svg id="svg-sinaps" viewBox="0 0 900 700" role="img" aria-label="Kimyasal sinaps"></svg></div>
+        <div>
+          <p class="faz-ad" id="sinaps-baslik" style="margin-top:0"></p>
+          <p class="durum-yazi" id="sinaps-yazi"></p>
+          <div class="uyari" id="sinaps-uyari" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Sinapsta neler önemli?</h2>
+      <div class="iki">
+        <div class="oz"><b>Tek yönlü iletim</b><span>Nöronlar arasındaki uyartı iletimi genellikle bir nöronun <b>akson ucundan</b> diğer nöronun <b>dendritine</b> doğru tek yönlüdür. Beyin hücrelerindeki bazı sinapslarda iletim her iki yönde de olabilir. <span class="sayfa-no">(s. 51)</span></span></div>
+        <div class="oz"><b>Seçici direnç</b><span>Bir nöron birden çok nöronla sinaps yapabilir ve oluşan uyartıların tümü her sinapstan geçmez. Böylece her uyartıyla vücuttaki bütün tepki organları uyarılmaz, gereksiz tepkiler verilmez. <span class="sayfa-no">(s. 51)</span></span></div>
+        <div class="oz"><b>Kolaylaştırıcı ve durdurucu sinaps</b><span>Nörotransmitter maddeler kolaylaştırıcı sinapslarda <b>depolarizasyona</b> neden olarak uyartı iletimini sağlar; durdurucu sinapslarda <b>yüksek polarizasyona (hiperpolarizasyona)</b> yol açarak uyartı iletimini engeller. <span class="sayfa-no">(s. 51)</span></span></div>
+        <div class="oz"><b>Nörotransmitter ne olur?</b><span>Görevini tamamlayan nörotransmitter, sinaps boşluğundaki <b>enzimlerle parçalanarak</b> etkisiz hâle getirilir ya da nöron tarafından <b>tekrar hücre içine alınır</b>. Böylece komşu hücrenin sürekli uyarılması engellenir. <span class="sayfa-no">(s. 51–52)</span></span></div>
+      </div>
+      <div class="iki genis-sol" style="margin-top:12px">
+        <div>
+          <div class="tablo-kap" style="margin-top:0">
+            <table class="ozet" style="min-width:0">
+              <thead><tr><th></th><th>Kimyasal sinaps</th></tr></thead>
+              <tbody>
+                <tr><th>Uyartı nasıl geçer?</th><td>Sinaps boşluğuna dökülen nörotransmitter maddelerle geçer.</td></tr>
+                <tr><th>Hücreler temas eder mi?</th><td>Hayır; aralarında sinaps boşluğu vardır.</td></tr>
+                <tr><th>Nerede?</th><td>Omurgalılarda daha yaygındır.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ince" style="margin:4px 0 0">(s. 51)</p>
+        </div>
+        <details class="acilir">
+          <summary>⚡ Sinapsın bir de elektriksel türü var</summary>
+          <div class="ic">
+            <p>Sinapslar <b>elektriksel</b> ve <b>kimyasal</b> olmak üzere iki çeşittir. <b>Elektriksel sinapslarda</b> uyartı <b>doğrudan nörondan nörona</b> geçer ve <b>hızlı</b> tepkilere yol açar. Bu sinapslar daha çok <b>omurgasızlarda</b> bulunur; omurgalıların da bazı organlarında <b>ritmik kas kasılmalarını</b> gerçekleştirir. <span class="sayfa-no">(s. 51)</span></p>
+            <div class="ekkutu-ic">📘 <b>Ek bilgi (ders kitabında yer almaz):</b> Elektriksel sinaps insanda da vardır ama azdır: kalp kasında kas hücreleri arasında ve beynin bazı bölgelerinde bulunur. İki hücre birbirine dokunacak kadar yakındır; aralarındaki kanallardan (<b>oluklu bağlantı</b>) iyonlar doğrudan geçer. Bu yüzden uyartı neredeyse beklemeden ve iki yönde de iletilebilir. Kalbin tüm kas hücrelerinin birlikte, ritmik kasılması böyle sağlanır.</div>
+          </div>
+        </details>
+      </div>
+      <details class="ekacil">
+        <summary>📘 Ek bilgi (ders kitabında yer almaz): Nörotransmitter örnekleri</summary>
+        <div class="ic">
+          <p>Sinir-kas bağlantısında salgılanan nörotransmitter <b>asetilkolin</b>dir. Asetilkolini sinaps boşluğunda parçalayan enzim <b>asetilkolinesteraz</b>dır. Dopamin, serotonin ve GABA beyinde görev yapan diğer nörotransmitterlere örnektir; GABA durdurucu sinapslarda iş görür.</p>
+          <p>Uyartı akson ucuna ulaştığında zardan hücre içine <b>kalsiyum iyonları (Ca²⁺)</b> girer; bu, sinaptik keseciklerin zarla kaynaşıp nörotransmitteri boşluğa dökmesini başlatır.</p>
+        </div>
+      </details>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonuç →</button></div>
+  </section>
+
+  <!-- 7. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li>Nöron <b>hücre gövdesi, dendrit ve akson</b>tan oluşur. Dendritler uyarıları alır; akson uyartıyı akson ucuna taşır. Uyartı <b>dendritten aksona</b> doğru ilerler.</li>
+        <li>Schwann hücrelerinin oluşturduğu lipoprotein yapılı <b>miyelin kılıf</b> aksonu yalıtır; kılıfın kesintiye uğradığı yerler <b>Ranvier boğumlarıdır</b>.</li>
+        <li>Tek bir nöron <b>ya hep ya hiç</b> yasasına göre çalışır: eşik değerin altında uyartı oluşmaz, üstünde tepki hep maksimumdur. Sinir demetinde <b>merdiven etkisi</b> görülür. Beyin uyaranın şiddetini uyartıların <b>sıklığından ve sayısından</b> anlar.</li>
+        <li>Dinlenmede zarın içi <b>−</b>, dışı <b>+</b> yüklüdür (<b>polarizasyon</b>). Uyarılınca pozitif iyonlar içeri girer (<b>depolarizasyon</b>), sonra dışarı çıkar (<b>repolarizasyon</b>). Bu değişimlere <b>aksiyon potansiyeli</b> denir.</li>
+        <li>Miyelinli aksonlarda uyartı Ranvier boğumlarından atlayarak (<b>atlamalı iletim</b>) daha hızlı ilerler. Kalın aksonlarda iletim daha hızlıdır.</li>
+        <li>Kimyasal sinapsta uyartı, sinaptik keseciklerden boşluğa dökülen <b>nörotransmitter</b> maddelerle komşu hücrenin reseptörlerine aktarılır. Nörotransmitter sonra enzimlerle parçalanır ya da geri alınır.</li>
+      </ul>
+      <div class="yonlendir"><span>👁️ <b>Sırada (duyu organları):</b> <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a></span><span>🌱 Bitkilerde tepki: <a href="../koleoptil/">Koleoptil Yönelme Deneyi</a></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 8. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.5.2 Nöronların Yapısı, 1.5.2.a Nöronlarda Sinyal İletimi ve Sinaps (s. 49–52); nöron çeşitleri 1.7.1 (s. 76–77). Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Nöron görseli yapay zekâ (Google Gemini) ile üretilmiştir; diğer şemalar kodla özgün olarak çizilmiştir. Hızlar, süreler ve boyutlar temsilîdir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + (o.b || 16) + '" text-anchor="' + (o.a || 'middle') + '" fill="' + (o.r || '#26302B') + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : '') + (o.k ? ' stroke="' + o.k + '" stroke-width="' + (o.kw || 6) + '" paint-order="stroke" stroke-linejoin="round"' : '') + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '>' + t + '</text>';
+}
+function daire(x, y, r, dolgu, kenar, k, ek) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function cizgi(x1, y1, x2, y2, renk, k, ek) { return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + renk + '" stroke-width="' + (k || 2) + '" stroke-linecap="round"' + (ek || '') + '/>'; }
+function dikd(x, y, w, h, dolgu, kenar, k, rx, ek) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(Math.max(0, w)) + '" height="' + f(Math.max(0, h)) + '" rx="' + (rx || 0) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function dugmeGrubu(sec, ozellik, fn) {
+  document.querySelectorAll(sec).forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll(sec).forEach(function (x) { x.classList.toggle('on', x === b); });
+      fn(b.dataset[ozellik]);
+    });
+  });
+}
+var ARTI = '#C0392B', EKSI = '#1E5AA8';
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function hashYaz() {
+  var h = '#bolum=' + aktifBolum;
+  if (aktifBolum === 'yapi' && YS.sec) h += '&parca=' + YS.sec;
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  hashYaz();
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  if (b.dataset.parca) parcaSec(b.dataset.parca);
+  adimaGit(b.dataset.git);
+});
+
+/* =====================================================================
+   2. NÖRONUN YAPISI (Gemini görseli üzerinde, 1200 x 1600 koordinat)
+   ===================================================================== */
+var PARCA = {
+  dendrit: { ad: 'Dendritler', m: ['Hücre gövdesinden çıkan çok sayıdaki <b>kısa ve dallanmış</b> uzantılardır.', 'Diğer nöron ve reseptörlerden gelen uyarıları alır; uyarıların elektrik sinyalleri hâlinde <b>hücre gövdesine</b> iletilmesini sağlar.'], s: 50 },
+  govde: { ad: 'Hücre gövdesi', m: ['Nöronun <b>çekirdek, organeller ve sitoplazmayı</b> bulunduran kısmıdır.', 'Sitoplazmasında <b>nörofibril</b> adlı ince telcikler bulunur. Bunlar hücre gövdesinden dendrit ve aksona doğru boylu boyunca uzanır; hem nörona şekil verir hem de hücre içinde madde taşınmasını sağlar.'], s: 49 },
+  cekirdek: { ad: 'Çekirdek', m: ['Hücre gövdesinde bulunur; hücrenin kalıtım maddesini taşır ve hücrenin yaşamsal faaliyetlerini yönetir.'], s: 49,
+    ek: 'Olgun nöronların çoğu bölünmez. Bu yüzden zarar gören nöronların yerine yenisi genellikle oluşmaz.' },
+  mitokondri: { ad: 'Mitokondri', m: ['Nöronlarda enerji ihtiyacı fazladır. Bu nedenle nöronlar <b>çok sayıda mitokondri</b> organeline sahiptir.', 'Uyartı iletimi ATP harcanmasını gerektirir (bkz. <a href="#" data-git="zar">Zar potansiyeli</a>).'], s: 49 },
+  akson: { ad: 'Akson', m: ['Hücre gövdesinden çıkan, dendrite göre <b>daha kalın ve uzun</b> bir uzantıdır.', 'Boyu nöronun türüne göre milimetre ile metre arasında değişir. Omurilikten ayaktaki bir kasa ulaşan motor nöronun (siyatik sinir) uzunluğu bir metreden fazladır.', 'Akson çapı ne kadar kalınsa uyartının iletimi o kadar hızlıdır.'], s: 50 },
+  schwann: { ad: 'Schwann (Şıvan) hücresi', m: ['Birçok nöronun aksonu etrafında bulunan, nöronu <b>destekleyen</b> hücrelerdir. Schwann hücresi ile miyelin kılıf aynı şey değildir: Schwann bir <b>hücredir</b>, miyelin kılıf bu hücrenin oluşturduğu <b>örtüdür</b>.', 'Akson etrafında <b>lipoprotein yapılı bir örtü</b> oluşturur: miyelin kılıf.', 'Çekirdekli bir hücredir. Görseldeki son iki parçada hücrenin <b>çekirdeği</b> kabarıklık olarak görülüyor; işaretli olan son parçadır. Miyelin kılıfın her parçası bir Schwann hücresinin oluşturduğu bölümdür; diğerlerinin çekirdeği bu açıdan görünmüyor.'], s: 50,
+    ek: 'Schwann hücreleri <b>çevresel sinir sisteminde</b> bulunan destek hücreleridir (glia hücresi). <b>Beyin ve omurilikte</b> miyelin kılıfı Schwann hücreleri değil, <b>oligodendrosit</b> adlı destek hücreleri oluşturur.' },
+  miyelin: { ad: 'Miyelin kılıf', m: ['Schwann hücrelerinin akson etrafında oluşturduğu <b>lipoprotein yapılı</b> (yağ bakımından zengin) örtüdür; kendisi bir hücre değil, <b>yalıtım tabakasıdır</b>.', 'Aksonun <b>elektriksel yalıtımını</b> sağlayarak uyartı iletimini <b>hızlandırır</b> (bkz. <a href="#" data-git="miyelin">Miyelinin etkisi</a>).', 'Beyin ve omurilikten iskelet kaslarına giden sinirler genellikle miyelinlidir; iç organlara ve düz kaslara gidenlerde genellikle miyelin bulunmaz.'], s: 50,
+    ek: 'Beyin ve omurilikteki aksonların miyelin kılıfını <b>oligodendrosit</b> adlı destek hücreleri oluşturur; çevresel sinir sisteminde bu görevi Schwann hücreleri yapar.' },
+  ranvier: { ad: 'Ranvier boğumu', m: ['Miyelin kılıfın <b>kesintiye uğradığı</b> yerdir.', 'Miyelinli sinirlerde aksiyon potansiyeli yalnızca Ranvier boğumlarında oluşur; uyartı boğumdan boğuma <b>atlayarak</b> ilerler.'], s: 50 },
+  aksonucu: { ad: 'Akson ucu', m: ['Aksonun sonlandığı ve <b>dallanarak genişlediği</b> bölgedir.', 'Akson ucundan salgılanan kimyasal maddelerle uyartı diğer nörona veya hedef hücreye iletilir.', 'Dallanmanın çok olması nöronun etki alanını genişletir.'], s: 50 },
+  sinaptik: { ad: 'Sinaptik uç (sinaptik yumru)', m: ['Akson ucundaki her dal, uyarıları alıcı bir hücreye aktaran bir <b>sinaptik uç</b> ile sonlanır.', 'Sinaptik yumruda içinde nörotransmitter madde bulunan <b>sinaptik kesecikler</b> vardır (bkz. <a href="#" data-git="sinaps">Sinaps</a>).'], s: 50 }
+};
+var PARCA_SIRA = ['dendrit', 'govde', 'cekirdek', 'mitokondri', 'akson', 'schwann', 'miyelin', 'ranvier', 'aksonucu', 'sinaptik'];
+// miyelin kılıf parçaları; son parçada Schwann hücresinin çekirdeği görünüyor
+var KILIF = [[602, 857, 32], [686, 914, 32], [778, 961, 32]];
+var SCHWANN = [[858, 1078, 40]], SCHWANN_CEK = [877, 1073];
+// akson parantezi: aksonun gövdeden çıktığı yerden dallanmaya kadar
+var AKS_A = [535, 775], AKS_B = [905, 1235];
+var HS = {
+  dendrit: [[376, 239, 40], [145, 571, 40], [628, 300, 36], [335, 1060, 36]],
+  govde: [[441, 673, 95]],
+  cekirdek: [[445, 663, 44]],
+  mitokondri: [[396, 725, 17], [499, 731, 17]],
+  akson: [[553, 796, 26], [886, 1180, 24]],
+  schwann: SCHWANN, miyelin: KILIF,
+  ranvier: [[646, 895, 14], [733, 939, 14], [817, 1002, 14]],
+  aksonucu: [[905, 1252, 38]],
+  sinaptik: [[1069, 1121, 20], [1117, 1206, 20], [825, 1443, 20], [973, 1447, 20], [745, 1385, 20], [1031, 1392, 20]]
+};
+// etiket: [yazı x, y, hiza, çizgi ucu x, y]
+var LBL = {
+  dendrit: [376, 150, 'middle', 376, 205], govde: [190, 470, 'middle', 385, 600], cekirdek: [250, 590, 'end', 405, 650],
+  mitokondri: [690, 650, 'start', 510, 726], akson: [420, 850, 'end', 538, 806], schwann: [955, 1090, 'start', SCHWANN_CEK[0] + 8, SCHWANN_CEK[1] + 6],
+  miyelin: [760, 820, 'start', 690, 893], ranvier: [880, 935, 'start', 745, 940], aksonucu: [970, 1290, 'start', 925, 1262],
+  sinaptik: [900, 1545, 'middle', 960, 1462]
+};
+// tıklamada öncelik: küçük yapılar önce
+var VURUS_SIRA = ['ranvier', 'mitokondri', 'cekirdek', 'sinaptik', 'akson', 'aksonucu', 'schwann', 'miyelin', 'dendrit', 'govde'];
+var YOLP = [[380, 150], [378, 330], [405, 520], [441, 673], [553, 796], [602, 857], [686, 914], [778, 961], [858, 1078], [886, 1180], [905, 1252], [870, 1340], [825, 1443]];
+var YS = { sec: 'dendrit', ad: false, yolT: -1, bul: null };
+
+var konYapi = $('#kon-yapi');
+(function () {
+  var d = document.createElement('div'); d.className = 'satir';
+  PARCA_SIRA.forEach(function (id) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.dataset.p = id; b.textContent = PARCA[id].ad.replace(/ \(.*\)/, '');
+    b.addEventListener('click', function () { parcaSec(id); });
+    d.appendChild(b);
+  });
+  var a = document.createElement('button'); a.className = 'dugme'; a.id = 'ad-goster'; a.textContent = '🏷️ Tüm adları göster';
+  a.addEventListener('click', function () { YS.ad = !YS.ad; a.classList.toggle('on', YS.ad); yapiCiz(); });
+  d.appendChild(a);
+  konYapi.appendChild(d);
+})();
+
+function parcaSec(id) {
+  if (!PARCA[id]) return;
+  YS.sec = id;
+  konYapi.querySelectorAll('[data-p]').forEach(function (b) { b.classList.toggle('on', b.dataset.p === id); });
+  var P = PARCA[id];
+  $('#parca-kart').innerHTML = '<h3>' + P.ad + '</h3><ul>' + P.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<p class="sayfa-no" style="margin:6px 0 0">(s. ' + P.s + ')</p>' +
+    (P.ek ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + P.ek + '</div>' : '');
+  yapiCiz(); hashYaz();
+}
+function aksonParantez(renk, yaziVar) {
+  var dx = AKS_B[0] - AKS_A[0], dy = AKS_B[1] - AKS_A[1], L = Math.hypot(dx, dy), aci = Math.atan2(dy, dx) * 180 / Math.PI;
+  var o = 45, h = 22, m = L / 2;
+  var d = 'M0,' + o + ' Q0,' + (o + h) + ' ' + h + ',' + (o + h) + ' L' + f(m - h) + ',' + (o + h) + ' Q' + f(m) + ',' + (o + h) + ' ' + f(m) + ',' + (o + 2 * h) +
+    ' Q' + f(m) + ',' + (o + h) + ' ' + f(m + h) + ',' + (o + h) + ' L' + f(L - h) + ',' + (o + h) + ' Q' + f(L) + ',' + (o + h) + ' ' + f(L) + ',' + o;
+  var s = '<g transform="translate(' + AKS_A[0] + ',' + AKS_A[1] + ') rotate(' + f(aci) + ')"><path d="' + d + '" fill="none" stroke="#0B1220" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="' + d + '" fill="none" stroke="' + renk + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  if (yaziVar) { var r = aci * Math.PI / 180, v = o + 2 * h + 34; s += yazi(AKS_A[0] + m * Math.cos(r) - v * Math.sin(r), AKS_A[1] + m * Math.sin(r) + v * Math.cos(r) + 12, 'Akson', { b: 38, a: 'end', r: '#fff', w: 700, k: '#0B1220', kw: 9 }); }
+  return s;
+}
+function etiketCiz(id, renk) {
+  if (id === 'akson') return aksonParantez(renk === '#FFD54A' ? '#FFD54A' : 'rgba(255,255,255,.9)', true);
+  var L = LBL[id], s = '';
+  var uclar = id === 'sinaptik' ? [[960, 1462], [835, 1458]] : [[L[3], L[4]]];
+  uclar.forEach(function (u) { s += cizgi(L[0] + (L[2] === 'end' ? 6 : L[2] === 'start' ? -6 : 0), L[1] - 10, u[0], u[1], renk, 4); });
+  var ad = PARCA[id].ad.replace(/ \(.*\)/, '').split(id === 'schwann' ? ' ' : '|');
+  ad.forEach(function (p, i) { s += yazi(L[0], L[1] + i * 40, p, { b: 38, a: L[2], r: '#fff', w: 700, k: '#0B1220', kw: 9 }); });
+  return s;
+}
+function yapiCiz() {
+  var s = '';
+  var vurgu = YS.bul ? null : YS.sec;
+  if (vurgu && vurgu !== 'akson') HS[vurgu].forEach(function (h) {
+    s += daire(h[0], h[1], h[2] + 6, 'rgba(255,213,74,.20)', '#FFD54A', 5, ' class="nabiz"');
+  });
+  if (vurgu === 'schwann') s += daire(SCHWANN_CEK[0], SCHWANN_CEK[1], 9, 'none', '#FFD54A', 4);
+  if (YS.ad && !YS.bul) PARCA_SIRA.forEach(function (id) { if (id !== 'schwann' || true) s += etiketCiz(id, 'rgba(255,255,255,.85)'); });
+  else if (vurgu) s += etiketCiz(vurgu, '#FFD54A');
+  if (YS.bul && YS.bul.isaret) { var m = YS.bul.isaret; s += daire(m[0], m[1], 30, 'none', m[2], 6); }
+  // uyartı yolu animasyonu
+  if (YS.yolT >= 0) {
+    var top = 0, L = [0];
+    for (var i = 1; i < YOLP.length; i++) { top += Math.hypot(YOLP[i][0] - YOLP[i - 1][0], YOLP[i][1] - YOLP[i - 1][1]); L.push(top); }
+    for (var k = 0; k < 14; k++) {
+      var u = cl(YS.yolT / 4 - k * 0.012, 0, 1) * top, j = 1;
+      while (j < L.length - 1 && L[j] < u) j++;
+      var t = (u - L[j - 1]) / (L[j] - L[j - 1] || 1);
+      var x = lerp(YOLP[j - 1][0], YOLP[j][0], t), y = lerp(YOLP[j - 1][1], YOLP[j][1], t);
+      s += daire(x, y, k === 0 ? 22 : 16 - k, k === 0 ? '#FFF59D' : 'rgba(255,235,59,' + f(0.6 - k * 0.04) + ')', k === 0 ? '#FFB300' : null, 4);
+    }
+    var bolge = YS.yolT < 4 * L[3] / top ? 'Dendrit → hücre gövdesi' : YS.yolT < 4 * L[10] / top ? 'Akson boyunca' : 'Akson ucuna';
+    s += yazi(600, 60, '⚡ ' + bolge, { b: 44, r: '#FFF59D', w: 700, k: '#0B1220', kw: 10 });
+  }
+  $('#svg-yapi').innerHTML = s;
+}
+function vurusBul(x, y) {
+  for (var i = 0; i < VURUS_SIRA.length; i++) {
+    var id = VURUS_SIRA[i];
+    for (var j = 0; j < HS[id].length; j++) { var h = HS[id][j]; if (Math.hypot(x - h[0], y - h[1]) <= Math.max(h[2], 26)) return id; }
+  }
+  return null;
+}
+$('#svg-yapi').addEventListener('pointerdown', function (e) {
+  var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1200, y = (e.clientY - r.top) / r.height * 1600;
+  var id = vurusBul(x, y);
+  if (YS.bul) { bulCevap(id, x, y); return; }
+  if (!id) return;
+  parcaSec(id);
+});
+$('#yol-goster').addEventListener('click', function () { YS.yolT = 0; });
+
+// Yapıyı bul oyunu
+var GOREV = [
+  { t: 'Diğer nöronlardan ve reseptörlerden gelen uyarıları alır.', p: 'dendrit' },
+  { t: 'Çekirdek, organeller ve sitoplazmayı bulundurur.', p: 'govde' },
+  { t: 'Nöronun fazla olan enerji ihtiyacını karşılayan organel.', p: 'mitokondri' },
+  { t: 'Hücre gövdesinden çıkan, dendrite göre daha kalın ve uzun uzantı.', p: 'akson' },
+  { t: 'Akson etrafında lipoprotein yapılı bir örtü oluşturan hücre.', p: 'schwann' },
+  { t: 'Aksonu elektriksel olarak yalıtıp uyartı iletimini hızlandıran örtü.', p: 'miyelin' },
+  { t: 'Miyelin kılıfın kesintiye uğradığı yer; aksiyon potansiyeli yalnızca burada oluşur.', p: 'ranvier' },
+  { t: 'Aksonun sonlandığı ve dallanarak genişlediği bölge.', p: 'aksonucu' },
+  { t: 'İçinde nörotransmitter dolu kesecikler bulunan, dalların sonundaki yumru.', p: 'sinaptik' },
+  { t: 'Hücrenin kalıtım maddesini taşıyan, hücre gövdesindeki yapı.', p: 'cekirdek' }
+];
+function bulYeni() {
+  var B = YS.bul;
+  if (B.i >= B.liste.length) {
+    $('#bul-gorev').textContent = '🎉 Oyun bitti!';
+    $('#bul-geri').innerHTML = '<div class="geri iyi">' + B.liste.length + ' görevden <b>' + B.dogru + '</b> tanesini ilk denemede buldun.</div>';
+    $('#bul-gec').disabled = true; $('#bul-basla').textContent = 'Yeniden oyna';
+    YS.bul = null; yapiCiz(); return;
+  }
+  B.deneme = 0; B.isaret = null;
+  $('#bul-gorev').textContent = (B.i + 1) + '/' + B.liste.length + ' · ' + B.liste[B.i].t;
+  $('#bul-geri').innerHTML = '';
+  $('#bul-puan').textContent = 'Puan: ' + B.dogru;
+  yapiCiz();
+}
+function bulCevap(id, x, y) {
+  var B = YS.bul, g = B.liste[B.i];
+  // her miyelin parçası bir Schwann hücresidir: bu iki görevde parçalardan hangisi seçilirse doğru
+  var kilif = function (x) { return x === 'schwann' || x === 'miyelin'; };
+  var dogru = id === g.p || (kilif(id) && kilif(g.p));
+  if (dogru) {
+    if (B.deneme === 0) B.dogru++;
+    $('#bul-geri').innerHTML = '<div class="geri iyi"><b>Doğru: ' + PARCA[g.p].ad + '.</b>' + (g.p === 'schwann' ? ' Miyelin kılıfın her parçası bir Schwann hücresidir.' : '') + '</div>';
+    B.isaret = [x, y, '#4CAF50']; yapiCiz();
+    B.i++; setTimeout(bulYeni, 1100);
+  } else {
+    B.deneme++;
+    B.isaret = [x, y, '#F44336'];
+    $('#bul-geri').innerHTML = '<div class="geri kotu">' + (id ? 'Burası <b>' + PARCA[id].ad + '</b>. ' : 'Orada aradığımız bir yapı yok. ') + 'Tekrar dene.</div>';
+    yapiCiz();
+  }
+}
+$('#bul-basla').addEventListener('click', function () {
+  YS.bul = { liste: GOREV.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 8), i: 0, dogru: 0 };
+  $('#bul-gec').disabled = false; $('#bul-basla').textContent = 'Baştan başla';
+  YS.ad = false; $('#ad-goster').classList.remove('on');
+  bulYeni();
+  $('#foto').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+$('#bul-gec').addEventListener('click', function () { if (YS.bul) { YS.bul.i++; bulYeni(); } });
+
+/* =====================================================================
+   3. EŞİK DEĞER
+   ===================================================================== */
+var ES = { mod: 'tek', s: 0, T: 0, isi: 20, nokta: { tek: {}, demet: {} }, tam: { tek: false, demet: false } };
+var ESIK_TEK = 4, ESIK_DEMET = [2, 3.5, 5, 6.5, 8];
+function tepki(mod, s) {
+  if (mod === 'tek') return s >= ESIK_TEK ? 10 : 0;
+  return ESIK_DEMET.filter(function (e) { return s >= e; }).length * 2;
+}
+function siklik(s, esik) { return s >= esik ? 1.2 + (s - esik) * 0.75 : 0; } // uyartı/saniye (temsilî)
+dugmeGrubu('#esik-mod [data-mod]', 'mod', function (m) { ES.mod = m; esikYazi(); grafikCiz(); });
+$('#esik-s').addEventListener('input', function () {
+  ES.s = +this.value; $('#esik-o').textContent = String(ES.s).replace('.', ',');
+  ES.nokta[ES.mod][ES.s] = tepki(ES.mod, ES.s);
+  esikYazi(); grafikCiz();
+});
+$('#grafik-tamamla').addEventListener('click', function () { ES.tam[ES.mod] = true; grafikCiz(); });
+$('#grafik-sil').addEventListener('click', function () { ES.nokta[ES.mod] = {}; ES.tam[ES.mod] = false; grafikCiz(); });
+
+function esikYazi() {
+  var s = ES.s, t;
+  if (ES.mod === 'tek') {
+    if (s < ESIK_TEK) t = 'Uyaran şiddeti <b>eşik değerin altında</b>: nöronda uyartı oluşmaz, tepki yok. (Bu nöronun eşik değeri: 4)';
+    else if (s === ESIK_TEK) t = '<b>Eşik değere ulaşıldı</b>: nöron <b>maksimum</b> şiddette tepki verdi. Şimdi uyaranı daha da artır; tepki şiddeti değişecek mi?';
+    else t = 'Uyaran eşik değerin üzerinde ama tepki şiddeti <b>yine aynı</b> (ya hep ya hiç). Değişen tek şey <b>birim zamanda oluşan uyartı sayısı</b>: kayıttaki uyartılar sıklaştı. Uyartıların boyu ve hızı değişmedi.';
+  } else {
+    var n = ESIK_DEMET.filter(function (e) { return s >= e; }).length;
+    if (n === 0) t = 'Hiçbir aksonun eşik değerine ulaşılmadı: tepki yok.';
+    else if (n < 5) t = '<b>' + n + ' akson</b> uyarıldı. Aksonların eşik değerleri farklı olduğundan uyaran arttıkça <b>uyarılan akson sayısı</b> ve tepki şiddeti <b>kademeli</b> artar.';
+    else t = '<b>Tüm aksonlar</b> uyarıldı. Uyaran artsa da tepki şiddeti artık değişmez: <b>merdiven etkisi</b>.';
+  }
+  $('#esik-yazi').innerHTML = t;
+}
+function esikCiz() {
+  var s = '', T = ES.T, demet = ES.mod === 'demet';
+  // uyaran elektrodu
+  var g = ES.s / 10;
+  s += dikd(18, 95, 44, 110, '#FFF8E1', '#F0D58A', 2, 10);
+  s += '<path d="M44,110 L32,152 L44,152 L36,190 L56,140 L44,140 L52,110 Z" fill="' + (g > 0 ? '#FFB300' : '#ddd') + '" opacity="' + f(0.35 + g * 0.65) + '"/>';
+  s += yazi(40, 225, 'Uyaran', { b: 14, w: 700, r: '#5A4300' });
+  s += dikd(20, 232, 40, 8, '#eee', null, 0, 4) + dikd(20, 232, 40 * g, 8, '#FFB300', null, 0, 4);
+  var aksonlar = demet ? ESIK_DEMET.map(function (e, i) { return { y: 82 + i * 30, e: e, k: 9 }; }) : [{ y: 150, e: ESIK_TEK, k: 16 }];
+  if (demet) {
+    s += dikd(76, 62, 446, 176, '#F6EFE6', '#C9A66B', 3, 26);
+    s += yazi(300, 56, 'Sinir demeti: eşik değerleri farklı 5 akson', { b: 14, w: 700, r: '#7A5A2A' });
+  } else s += yazi(300, 110, 'Tek nöronun aksonu (eşik değeri: 4)', { b: 14, w: 700, r: '#7A5A2A' });
+  var uyarilan = 0;
+  aksonlar.forEach(function (A, i) {
+    var aktif = ES.s >= A.e; if (aktif) uyarilan++;
+    var ax0 = demet ? 150 : 90;
+    s += cizgi(ax0, A.y, 510, A.y, aktif ? '#E9B77D' : '#DCCBB5', A.k);
+    if (demet) s += yazi(88, A.y + 4, 'eşik ' + String(A.e).replace('.', ','), { b: 11.5, a: 'start', r: '#6B5A45', w: 700, k: '#F6EFE6', kw: 4 });
+    if (aktif) {
+      var hz = siklik(ES.s, A.e), P = 1 / hz, gec = 0.9;
+      var n0 = Math.floor((T + i * 0.13) / P);
+      for (var n = n0; n > n0 - 8; n--) {
+        var yas = T + i * 0.13 - n * P; if (yas < 0 || yas > gec) continue;
+        var x = ax0 + (510 - ax0) * yas / gec;
+        s += daire(x, A.y, A.k * 0.75 + 3, '#FFEB3B', '#F57F17', 2);
+      }
+    }
+  });
+  // tepki göstergesi
+  var tp = tepki(ES.mod, ES.s);
+  s += dikd(540, 60, 46, 180, '#F3E8FB', '#C9A6E0', 2, 10);
+  s += dikd(540, 60 + 180 * (1 - tp / 10), 46, 180 * tp / 10, '#7B3FA0', null, 0, 10);
+  s += yazi(563, 258, 'Tepki', { b: 14, w: 700, r: '#4E2368' }) + yazi(563, 274, 'şiddeti', { b: 14, w: 700, r: '#4E2368' });
+  // uyartı kaydı (yalnızca tek nöron)
+  if (!demet) {
+    var y0 = 300, x0 = 90, x1 = 510;
+    s += yazi(x0, 252, 'Uyartı kaydı (son 3 saniye)', { b: 13, a: 'start', w: 700, r: '#55605A' });
+    s += cizgi(x0, y0, x1, y0, '#B0BBB5', 2);
+    if (ES.s >= ESIK_TEK) {
+      var P2 = 1 / siklik(ES.s, ESIK_TEK), m0 = Math.floor(T / P2), sayi = 0;
+      for (var m = m0; m * P2 > T - 3; m--) {
+        var xx = x1 - (T - m * P2) / 3 * (x1 - x0); sayi++;
+        s += '<polyline points="' + f(xx - 5) + ',' + y0 + ' ' + f(xx) + ',' + (y0 - 38) + ' ' + f(xx + 5) + ',' + y0 + '" fill="none" stroke="#7B3FA0" stroke-width="3" stroke-linejoin="round"/>';
+      }
+      s += yazi(x1, y0 + 22, '≈ ' + f(siklik(ES.s, ESIK_TEK)).toString().replace('.', ',') + ' uyartı/sn', { b: 13, a: 'end', w: 700, r: '#4E2368' });
+    } else s += yazi((x0 + x1) / 2, y0 - 10, 'uyartı yok', { b: 13, r: '#8A948E' });
+  } else {
+    s += yazi(300, 290, 'Uyarılan akson: ' + uyarilan + ' / 5', { b: 17, w: 700, r: uyarilan ? '#4E2368' : '#8A948E' });
+  }
+  $('#svg-esik').innerHTML = s;
+}
+function grafikCiz() {
+  var mod = ES.mod, s = '', X = function (v) { return 52 + v * 36; }, Y = function (v) { return 280 - v * 23; };
+  s += cizgi(52, 280, 420, 280, '#55605A', 2) + cizgi(52, 280, 52, 30, '#55605A', 2);
+  s += '<polygon points="420,275 430,280 420,285" fill="#55605A"/><polygon points="47,30 52,20 57,30" fill="#55605A"/>';
+  for (var i = 0; i <= 10; i += 2) s += yazi(X(i), 298, i, { b: 12, r: '#6B746F' });
+  s += yazi(236, 322, 'Uyaran şiddeti', { b: 14, w: 700, r: '#26302B' });
+  s += '<text x="18" y="155" font-size="14" font-weight="700" text-anchor="middle" fill="#26302B" transform="rotate(-90 18 155)">Tepki şiddeti</text>';
+  var esik = mod === 'tek' ? ESIK_TEK : ESIK_DEMET[0];
+  s += cizgi(X(esik), 280, X(esik), 40, '#C0392B', 2, ' stroke-dasharray="6 5"');
+  s += yazi(X(esik) + 4, 52, 'Eşik değer', { b: 13, a: 'start', w: 700, r: '#C0392B' });
+  s += yazi(236, 18, mod === 'tek' ? 'Bir nöronda ya hep ya hiç yasası' : 'Sinir demetinde merdiven etkisi', { b: 14, w: 700, r: '#4E2368' });
+  if (ES.tam[mod]) {
+    var pts = [];
+    for (var v = 0; v <= 10.001; v += 0.05) { var tv = tepki(mod, Math.round(v * 100) / 100); if (pts.length && pts[pts.length - 1][1] !== tv) pts.push([v, pts[pts.length - 1][1]]); pts.push([v, tv]); }
+    s += '<polyline points="' + pts.map(function (p) { return f(X(p[0])) + ',' + f(Y(p[1])); }).join(' ') + '" fill="none" stroke="#7B3FA0" stroke-width="4" stroke-linejoin="round"/>';
+  }
+  s += cizgi(X(ES.s), 280, X(ES.s), 30, 'rgba(255,179,0,.5)', 3);
+  Object.keys(ES.nokta[mod]).forEach(function (k) { s += daire(X(+k), Y(ES.nokta[mod][k]), 6, '#7B3FA0', '#fff', 2); });
+  $('#svg-grafik').innerHTML = s;
+}
+dugmeGrubu('#isi-sec [data-isi]', 'isi', function (v) { ES.isi = +v; isiYazi(); });
+function isiYazi() {
+  $('#isi-yazi').innerHTML = ES.isi === 20
+    ? 'Ilık bir nesneye dokunulduğunda <b>az sıklıkta ve az sayıda</b> uyartı oluşur. Her uyartının şiddeti aynıdır. <span class="sayfa-no">(s. 50)</span>'
+    : 'Sıcak bir nesneye dokunulduğunda <b>daha sık ve daha fazla sayıda</b> uyartı oluşur; bu nedenle nesne sıcak olarak algılanır. Uyartıların boyu değişmedi! Beyindeki duyu merkezleri uyarının şiddetini uyartıların <b>sıklığına ve sayısına</b> göre belirler. <span class="sayfa-no">(s. 50)</span>';
+}
+var OLAY = {
+  igne: { s: 3, ad: 'İğne ucu', m: '<b>Hafif uyaran:</b> sinir demetinde yalnızca eşik değeri en düşük akson uyarıldı. Beyne az sayıda uyartı gider; <b>hafif bir acı</b> hissedilir.' },
+  carpma: { s: 5.5, ad: 'Masaya çarpma', m: '<b>Daha güçlü uyaran:</b> eşik değeri daha yüksek aksonlar da uyarıldı. Beyne giden uyartı sayısı arttı; acı <b>daha şiddetli</b>. Uyaran arttıkça uyarılan akson sayısı basamak basamak artıyor: <b>merdiven etkisi</b>.' },
+  cekic: { s: 9, ad: 'Çekiç', m: '<b>Çok güçlü uyaran:</b> demetteki <b>tüm aksonlar</b> uyarıldı; acı en şiddetli düzeyde. Daha sert vurulsa bile uyarılacak yeni akson kalmadığı için tepki şiddeti artık artmaz: merdivenin düz kısmı.' }
+};
+ES.olay = 'igne';
+dugmeGrubu('#olay-sec [data-olay]', 'olay', function (v) { ES.olay = v; $('#olay-yazi').innerHTML = OLAY[v].m; });
+function olayCiz() {
+  var O = OLAY[ES.olay], st = O.s, s = '', T = ES.T;
+  // parmak ve uyaran (Gemini görselleri); parmak ucu temas noktası: (206,106)
+  var n = ESIK_DEMET.filter(function (e) { return st >= e; }).length;
+  s += '<path d="M285,250 C330,250 300,130 345,130" fill="none" stroke="#E9B77D" stroke-width="8"/>';
+  s += '<image href="parmak.webp" x="190" y="100" width="120" height="155"/>';
+  if (ES.olay === 'igne') {
+    s += cizgi(150, 52, 196, 96, '#90A4AE', 4) + '<polygon points="191,95 198,89 205,104" fill="#78909C"/>' + daire(150, 52, 5, 'none', '#90A4AE', 3);
+  } else if (ES.olay === 'carpma') {
+    s += dikd(40, 68, 162, 32, '#A1887F', '#6D4C41', 3, 4) + yazi(120, 90, 'masa', { b: 13, r: '#fff', w: 700 });
+  } else {
+    var sall = Math.max(0, Math.sin(T * 5)) * 14;
+    s += '<g transform="rotate(' + f(-sall) + ' 30 255)"><g transform="translate(208,52) scale(-1,1)"><image href="cekic.webp" x="0" y="0" width="190" height="220"/></g></g>';
+  }
+  for (var i = 0; i < n; i++) { var a = -1.9 + i * 0.42; s += cizgi(212 + Math.cos(a) * 24, 110 + Math.sin(a) * 24, 212 + Math.cos(a) * 38, 110 + Math.sin(a) * 38, '#E53935', 3.5); }
+  s += '<g transform="translate(150,10)">';
+  // sinir demeti
+  s += dikd(180, 50, 300, 170, '#F6EFE6', '#C9A66B', 3, 24);
+  s += yazi(330, 40, 'Sinir demeti (eşik değerleri farklı 5 akson)', { b: 13.5, w: 700, r: '#7A5A2A' });
+  ESIK_DEMET.forEach(function (e, i) {
+    var y = 75 + i * 30, aktif = st >= e;
+    s += cizgi(240, y, 468, y, aktif ? '#E9B77D' : '#DCCBB5', 9);
+    s += yazi(192, y + 4, 'eşik ' + String(e).replace('.', ','), { b: 11.5, a: 'start', r: '#6B5A45', w: 700 });
+    if (aktif) {
+      var P = 1 / siklik(st, e), g = 0.9, n0 = Math.floor((T + i * 0.13) / P);
+      for (var k = n0; k > n0 - 8; k--) { var yas = T + i * 0.13 - k * P; if (yas < 0 || yas > g) continue; s += daire(240 + 228 * yas / g, y, 9, '#FFEB3B', '#F57F17', 2); }
+    }
+  });
+  // acı hissi göstergesi
+  s += dikd(500, 50, 40, 170, '#FDECEA', '#E8A39A', 2, 10) + dikd(500, 50 + 170 * (1 - n / 5), 40, 170 * n / 5, '#E53935', null, 0, 10);
+  s += yazi(520, 238, 'Acı hissi', { b: 13, w: 700, r: '#B71C1C' });
+  // küçük merdiven grafiği
+  var X = function (v) { return 580 + v * 16; }, Y = function (v) { return 210 - v * 15; }, pts = [];
+  for (var v = 0; v <= 10.001; v += 0.05) { var tv = ESIK_DEMET.filter(function (e) { return v >= e - 1e-9; }).length * 2; if (pts.length && pts[pts.length - 1][1] !== tv) pts.push([v, pts[pts.length - 1][1]]); pts.push([v, tv]); }
+  s += cizgi(580, 210, 745, 210, '#55605A', 2) + cizgi(580, 210, 580, 45, '#55605A', 2);
+  s += '<polyline points="' + pts.map(function (p) { return f(X(p[0])) + ',' + f(Y(p[1])); }).join(' ') + '" fill="none" stroke="#C9A6E0" stroke-width="3"/>';
+  Object.keys(OLAY).forEach(function (k) { var o = OLAY[k], tv = ESIK_DEMET.filter(function (e) { return o.s >= e; }).length * 2, sec = k === ES.olay; s += daire(X(o.s), Y(tv), sec ? 8 : 5, sec ? '#E53935' : '#fff', '#B71C1C', 2); if (sec) s += yazi(X(o.s), Y(tv) - 14, o.ad, { b: 12, w: 700, r: '#B71C1C', k: '#fff', kw: 4 }); });
+  s += yazi(662, 236, 'Uyaran şiddeti', { b: 12, w: 700, r: '#26302B' });
+  s += yazi(662, 34, 'Merdiven etkisi', { b: 12.5, w: 700, r: '#4E2368' });
+  s += '</g>';
+  $('#svg-olay').innerHTML = s;
+}
+function isiCiz() {
+  var s = '', sicak = ES.isi === 45, T = ES.T;
+  // cisim sol üstte; parmak ucu (Gemini görseli) cismin sağ alt köşesine değiyor: (172,83)
+  s += dikd(20, 40, 152, 50, sicak ? '#E53935' : '#FFCC80', sicak ? '#B71C1C' : '#E0A458', 3, 10);
+  s += yazi(96, 73, ES.isi + ' °C', { b: 20, w: 700, r: sicak ? '#fff' : '#6D4100' });
+  if (sicak) for (var i = 0; i < 3; i++) { var x = 50 + i * 40, o = (T * 1.3 + i * 0.3) % 1; s += '<path d="M' + x + ',' + f(34 - o * 24) + ' q6,-6 0,-12 q-6,-6 0,-12" fill="none" stroke="#E53935" stroke-width="3" opacity="' + f(1 - o) + '"/>'; }
+  s += '<image href="parmak.webp" x="158" y="78" width="100" height="129"/>';
+  var x0 = 290, x1 = 600, y0 = 140, P = sicak ? 1 / 7 : 1 / 2;
+  s += yazi(x0, 40, 'Duyu nöronunda oluşan uyartılar (son 3 sn)', { b: 14, a: 'start', w: 700, r: '#55605A' });
+  s += cizgi(x0, y0, x1, y0, '#B0BBB5', 2);
+  var m0 = Math.floor(T / P), sayi = 0;
+  for (var m = m0; m * P > T - 3; m--) {
+    var xx = x1 - (T - m * P) / 3 * (x1 - x0); sayi++;
+    s += '<polyline points="' + f(xx - 5) + ',' + y0 + ' ' + f(xx) + ',' + (y0 - 70) + ' ' + f(xx + 5) + ',' + y0 + '" fill="none" stroke="#7B3FA0" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  s += yazi(x1, y0 + 30, (sicak ? 'saniyede ≈ 7 uyartı' : 'saniyede ≈ 2 uyartı'), { b: 15, a: 'end', w: 700, r: '#4E2368' });
+  $('#svg-isi').innerHTML = s;
+}
+
+/* =====================================================================
+   4. ZAR POTANSİYELİ
+   ===================================================================== */
+var ZS = { T: 10, dalga: [], hiz: 1, dur: false, uyariT: 0 };
+var ZX0 = 40, ZX1 = 860, ZV = 210, PROB = 470; // px/sn
+var D_DEP = 0.35, D_REP = 1.0;
+function Vtau(t) { // -1 dinlenme, +1 tepe
+  if (t < 0 || t >= D_REP) return -1;
+  if (t < D_DEP) return lerp(-1, 1, ease(t / D_DEP));
+  return lerp(1, -1, ease((t - D_DEP) / (D_REP - D_DEP)));
+}
+function fazTau(t) { return t < 0 || t >= D_REP ? 'polar' : t < D_DEP ? 'depolar' : 'repolar'; }
+function tauAt(x, T) { // en etkili dalganın τ değeri
+  var best = -99;
+  ZS.dalga.forEach(function (t0) { var t = T - t0 - (x - ZX0) / ZV; if (t >= 0 && t < D_REP + 0.6) best = t; });
+  return best;
+}
+$('#zar-uyar').addEventListener('click', function () {
+  ZS.dur = false;
+  var t = tauAt(ZX0 + 1, ZS.T);
+  if (t >= 0 && t < D_REP) {
+    var u = $('#zar-uyari'); u.hidden = false;
+    u.innerHTML = '⛔ Bu bölge henüz dinlenme hâline dönmedi. <b>Repolarizasyon olmadan o bölgeden ikinci bir uyartı geçemez.</b> <span class="sayfa-no">(s. 51)</span>';
+    ZS.uyariT = 3.5; return;
+  }
+  ZS.dalga.push(ZS.T); ZS.dalga = ZS.dalga.slice(-4);
+});
+dugmeGrubu('[data-hiz]', 'hiz', function (v) { ZS.hiz = +v; });
+document.querySelectorAll('[data-faz]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var hedef = { polar: -0.6, depolar: 0.2, repolar: 0.62 }[b.dataset.faz];
+    // kayıt noktasında istenen evre olacak şekilde tek dalga yerleştir ve dondur
+    ZS.dalga = [ZS.T - hedef - (PROB - ZX0) / ZV];
+    if (b.dataset.faz === 'polar') ZS.dalga = [];
+    ZS.dur = true; zarCiz();
+  });
+});
+var FAZ = {
+  polar: ['Polarizasyon (dinlenme potansiyeli)', '#55605A', 'Uyartı iletimi yok. Kayıt noktasında hücre içi <b>negatif (−)</b>, hücre dışı <b>pozitif (+)</b> yüklü. Zar kutuplaşmış hâlde.'],
+  depolar: ['Depolarizasyon', ARTI, 'Uyarılan bölgede <b>pozitif iyonlar hücre içine giriyor</b> (turuncu). Hücre içi pozitif, hücre dışı negatif oluyor. Bu değişim komşu bölgeyi de uyarır; böylece uyartı akson boyunca ilerler.'],
+  repolar: ['Repolarizasyon', EKSI, 'Pozitif iyonlar tekrar <b>hücre dışına çıkıyor</b> (yeşil). Hücre dışı yeniden pozitif, hücre içi negatif oluyor; zar dinlenme hâline dönüyor. Bu bölge repolarize olmadan ikinci bir uyartı geçemez.']
+};
+function zarCiz() {
+  var T = ZS.T, s = '';
+  var yU = 108, yA = 208; // zar üst, alt
+  s += dikd(0, 0, 900, 320, '#EEF5FB');
+  s += dikd(ZX0, yU, ZX1 - ZX0, yA - yU, '#FBEFE3');
+  // evre bantları
+  for (var x = ZX0; x < ZX1; x += 6) {
+    var t = tauAt(x + 3, T), fz = fazTau(t);
+    if (fz !== 'polar') {
+      var r = fz === 'depolar' ? 'rgba(192,57,43,.22)' : 'rgba(30,90,168,.18)';
+      s += dikd(x, yU - 18, 6, 36, r) + dikd(x, yA - 18, 6, 36, r);
+    }
+  }
+  s += cizgi(ZX0, yU, ZX1, yU, '#B5835A', 7) + cizgi(ZX0, yA, ZX1, yA, '#B5835A', 7);
+  s += yazi(ZX0, 30, 'Hücre dışı', { b: 15, a: 'start', w: 700, r: '#3E5C7A' });
+  s += yazi(ZX0 + 10, 162, 'Hücre içi (sitoplazma)', { b: 15, a: 'start', w: 700, r: '#8A5A2A' });
+  s += yazi(ZX1 - 30, 30, 'Nöron zarı', { b: 14, a: 'end', w: 700, r: '#8A5A2A' }) + cizgi(ZX1 - 26, 36, ZX1 - 8, yU - 6, '#8A5A2A', 2);
+  s += yazi(ZX0, 300, '← hücre gövdesi tarafı', { b: 13.5, a: 'start', r: '#55605A' });
+  s += yazi(ZX1, 300, 'akson ucu tarafı →', { b: 13.5, a: 'end', r: '#55605A' });
+  // yükler ve iyonlar
+  for (var c = ZX0 + 25, i = 0; c < ZX1; c += 37, i++) {
+    var tc = tauAt(c, T), V = Vtau(tc), icPoz = V > 0;
+    var dis = icPoz ? ['−', EKSI] : ['+', ARTI], ic = icPoz ? ['+', ARTI] : ['−', EKSI];
+    s += yazi(c, yU - 22, dis[0], { b: 24, w: 700, r: dis[1] }) + yazi(c, yU + 32, ic[0], { b: 24, w: 700, r: ic[1] });
+    s += yazi(c, yA - 14, ic[0], { b: 24, w: 700, r: ic[1] }) + yazi(c, yA + 38, dis[0], { b: 24, w: 700, r: dis[1] });
+    if (i % 2 === 0 && tc >= 0) {
+      if (tc < D_DEP + 0.25) { // giren iyon
+        var p = ease(tc / D_DEP), op = tc < D_DEP ? 1 : 1 - (tc - D_DEP) / 0.25;
+        s += daire(c + 12, lerp(yU - 40, yU + 22, p), 6, '#E67E22', '#fff', 1.5, ' opacity="' + f(op) + '"');
+        s += daire(c + 12, lerp(yA + 40, yA - 22, p), 6, '#E67E22', '#fff', 1.5, ' opacity="' + f(op) + '"');
+      }
+      if (tc > D_DEP - 0.05 && tc < D_REP + 0.25) { // çıkan iyon
+        var q = ease((tc - D_DEP) / (D_REP - D_DEP)), op2 = tc < D_REP ? 1 : 1 - (tc - D_REP) / 0.25;
+        s += daire(c - 12, lerp(yU + 22, yU - 40, q), 6, '#2E9E5B', '#fff', 1.5, ' opacity="' + f(op2) + '"');
+        s += daire(c - 12, lerp(yA - 22, yA + 40, q), 6, '#2E9E5B', '#fff', 1.5, ' opacity="' + f(op2) + '"');
+      }
+    }
+  }
+  // kayıt elektrodu
+  s += '<path d="M' + PROB + ',48 L' + PROB + ',' + (yU + 30) + '" stroke="#37474F" stroke-width="4"/>' + daire(PROB, 48, 9, '#FFD54A', '#37474F', 3);
+  s += yazi(PROB + 16, 44, 'Kayıt noktası', { b: 14, a: 'start', w: 700, r: '#37474F' });
+  // uyarı elektrodu
+  s += '<path d="M' + (ZX0 + 6) + ',80 L' + (ZX0 - 2) + ',100 L' + (ZX0 + 6) + ',100 L' + (ZX0 + 0) + ',118 L' + (ZX0 + 14) + ',94 L' + (ZX0 + 6) + ',94 L' + (ZX0 + 12) + ',80 Z" fill="#FFB300"/>';
+  // ilerleme oku
+  var aktifX = null;
+  ZS.dalga.forEach(function (t0) { var xx = ZX0 + (T - t0) * ZV; if (xx > ZX0 && xx < ZX1 + 40) aktifX = xx; });
+  if (aktifX != null && aktifX < ZX1) s += yazi(cl(aktifX, ZX0 + 40, ZX1 - 30), 262, 'uyartı →', { b: 15, w: 700, r: ARTI });
+  $('#svg-zar').innerHTML = s;
+
+  // grafik
+  var g = '', gx0 = 70, gx1 = 870, yT = 40, yD = 160, P = 4;
+  var Yv = function (v) { return lerp(yD, yT, (v + 1) / 2); };
+  g += dikd(0, 0, 900, 210, '#fff');
+  g += cizgi(gx0, 20, gx0, 180, '#55605A', 2) + cizgi(gx0, 180, gx1, 180, '#55605A', 2);
+  g += cizgi(gx0, Yv(0), gx1, Yv(0), '#CFD6D2', 1.5, ' stroke-dasharray="5 5"');
+  g += yazi(gx0 - 8, Yv(1) + 5, 'içi +', { b: 13, a: 'end', w: 700, r: ARTI });
+  g += yazi(gx0 - 8, Yv(-1) + 5, 'içi −', { b: 13, a: 'end', w: 700, r: EKSI });
+  g += yazi(gx1, 200, 'zaman →', { b: 13, a: 'end', r: '#55605A' });
+  g += yazi(gx0 + 6, 16, 'Kayıt noktasında zar potansiyeli', { b: 14, a: 'start', w: 700, r: '#37474F' });
+  var bas = ZS.dur ? T - P / 2 : T - P;
+  if (ZS.dur) { var xs = lerp(gx0, gx1, 0.5); g += cizgi(xs, 24, xs, 180, '#FFB300', 3) + yazi(xs + 6, 174, 'şu an', { b: 13, a: 'start', w: 700, r: '#B26A00' }); }
+  var onceki = null, onFz = null, parca = [];
+  function bitir() { if (parca.length > 1) g += '<polyline points="' + parca.join(' ') + '" fill="none" stroke="' + (onFz === 'polar' ? '#55605A' : onFz === 'depolar' ? ARTI : EKSI) + '" stroke-width="4" stroke-linejoin="round"/>'; }
+  for (var k = 0; k <= 200; k++) {
+    var tt = bas + P * k / 200, tau = tauAt(PROB, tt), fz2 = fazTau(tau), xg = lerp(gx0, gx1, k / 200), yg = Yv(Vtau(tau));
+    var pt = f(xg) + ',' + f(yg);
+    if (fz2 !== onFz) { bitir(); parca = onceki ? [onceki] : []; onFz = fz2; }
+    parca.push(pt); onceki = pt;
+  }
+  bitir();
+  // en son tepe noktasında "aksiyon potansiyeli" etiketi
+  ZS.dalga.forEach(function (t0) {
+    var tp = t0 + (PROB - ZX0) / ZV + D_DEP, xg = lerp(gx0, gx1, (tp - bas) / P);
+    if (xg > gx0 + 60 && xg < gx1 - 10) g += yazi(xg, yT - 8, 'Aksiyon potansiyeli', { b: 13, w: 700, r: '#4E2368', k: '#fff', kw: 4 });
+  });
+  $('#svg-ap').innerHTML = g;
+  var fzNow = fazTau(tauAt(PROB, T)), F = FAZ[fzNow];
+  $('#faz-ad').innerHTML = '<span style="color:' + F[1] + '">Kayıt noktasında: ' + F[0] + '</span>';
+  $('#faz-yazi').innerHTML = F[2] + (ZS.dur ? ' <i>(Görüntü donduruldu; devam etmek için aksonu yeniden uyar.)</i>' : '');
+}
+
+/* =====================================================================
+   5. MİYELİN YARIŞI
+   ===================================================================== */
+var MS = { t: -1, cap: 'ince', bitti: [null, null] };
+var MX0 = 60, MX1 = 840, BOG = 104, ATLAMA = 0.2;
+function v1() { return MS.cap === 'ince' ? 85 : 165; }
+dugmeGrubu('[data-cap]', 'cap', function (c) { MS.cap = c; MS.t = -1; MS.bitti = [null, null]; yarisYazi(); });
+$('#yaris-basla').addEventListener('click', function () { MS.t = 0; MS.bitti = [null, null]; yarisYazi(); });
+function yarisYazi() {
+  var b = MS.bitti, t;
+  if (MS.t < 0) t = 'Yarışı başlat: iki aksonun başına aynı anda uyaran verilecek.';
+  else if (b[1] == null) t = 'Uyartı yolda…';
+  else if (b[0] == null) t = '<b>Miyelinli akson</b> bitişe ' + f(b[1]).toString().replace('.', ',') + ' saniyede ulaştı; miyelinsiz aksondaki uyartı hâlâ yolda. Miyelinli aksonda aksiyon potansiyeli yalnızca Ranvier boğumlarında oluştu; uyartı boğumdan boğuma <b>atladı</b>.';
+  else t = 'Miyelinli: <b>' + f(b[1]).toString().replace('.', ',') + ' sn</b> · Miyelinsiz (' + (MS.cap === 'ince' ? 'ince' : 'kalın') + '): <b>' + f(b[0]).toString().replace('.', ',') + ' sn</b>. ' +
+    (MS.cap === 'ince' ? 'Miyelinsiz aksonda uyartı zarın <b>her noktasında</b> yeniden oluşarak ilerlediği için yavaştır. Şimdi miyelinsiz aksonu <b>kalın</b> yapıp tekrar dene.' : 'Kalın akson ince olandan daha hızlı iletti; ama miyelinli akson yine önde. <b>Çap da miyelin de iletimi hızlandırır.</b>') + ' <span class="ince">(Hızlar temsilîdir.)</span>';
+  $('#yaris-yazi').innerHTML = t;
+}
+function miyelinCiz() {
+  var s = '', t = MS.t, y1 = 95, y2 = 255;
+  s += dikd(0, 0, 900, 350, '#fff');
+  s += cizgi(MX1, 30, MX1, 320, '#C0392B', 3, ' stroke-dasharray="8 6"') + yazi(MX1, 22, '🏁 bitiş', { b: 14, w: 700, r: '#C0392B' });
+  // miyelinsiz
+  var h1 = MS.cap === 'ince' ? 10 : 24;
+  s += yazi(MX0, y1 - 38, 'Miyelinsiz akson (' + (MS.cap === 'ince' ? 'ince' : 'kalın') + ')', { b: 16, a: 'start', w: 700, r: '#37474F' });
+  s += dikd(MX0, y1 - h1 / 2, MX1 - MX0, h1, '#E9C9A6', '#B5835A', 2, h1 / 2);
+  if (t >= 0) {
+    var x = Math.min(MX1, MX0 + v1() * t);
+    s += '<defs><linearGradient id="iz" x1="0" x2="1"><stop offset="0" stop-color="#FFEB3B" stop-opacity="0"/><stop offset="1" stop-color="#FFC107" stop-opacity=".9"/></linearGradient></defs>';
+    s += dikd(Math.max(MX0, x - 90), y1 - h1 / 2 - 6, Math.min(90, x - MX0), h1 + 12, 'url(#iz)', null, 0, 8);
+    if (x < MX1) s += daire(x, y1, h1 / 2 + 8, '#FFEB3B', '#F57F17', 3);
+    if (x >= MX1 && MS.bitti[0] == null) { MS.bitti[0] = (MX1 - MX0) / v1(); yarisYazi(); }
+  }
+  // miyelinli
+  s += yazi(MX0, y2 - 52, 'Miyelinli akson (ince)', { b: 16, a: 'start', w: 700, r: '#37474F' });
+  s += dikd(MX0, y2 - 5, MX1 - MX0, 10, '#E9C9A6', '#B5835A', 2, 5);
+  var dugum = []; for (var n = MX0; n <= MX1; n += BOG) dugum.push(n);
+  dugum.forEach(function (n, i) { if (i < dugum.length - 1 || n + BOG <= MX1 + 20) s += dikd(n + 8, y2 - 20, BOG - 16, 40, '#F5E6C8', '#C9A66B', 2.5, 16); });
+  dugum.forEach(function (n, i) { if (i > 0) s += cizgi(n, y2 + 26, n, y2 + 40, '#7B3FA0', 2); });
+  s += yazi(dugum[1], y2 + 56, 'Ranvier boğumu', { b: 13, w: 700, r: '#4E2368' });
+  s += yazi((dugum[2] + dugum[3]) / 2, y2 + 56, 'miyelin kılıf', { b: 13, w: 700, r: '#8A6A2A' });
+  if (t >= 0) {
+    var adim = t / ATLAMA, k = Math.floor(adim), fr = adim - k, son = dugum.length - 1;
+    var hedefX = function (i) { return i <= son ? dugum[i] : MX1; };
+    var bitisZ = son * ATLAMA + (MX1 - dugum[son]) / BOG * ATLAMA;
+    for (var j = 0; j <= Math.min(k, son); j++) { var ya = t - j * ATLAMA; s += daire(dugum[j], y2, 10 + 8 * Math.max(0, 1 - ya / 0.4), 'rgba(255,193,7,' + f(Math.max(0.15, 1 - ya / 0.6)) + ')', null); }
+    if (t < bitisZ) {
+      var xa = hedefX(k), xb = hedefX(k + 1), xm = lerp(xa, xb, fr), ym = y2 - Math.sin(fr * Math.PI) * 40;
+      s += '<path d="M' + xa + ',' + y2 + ' Q' + f((xa + xb) / 2) + ',' + (y2 - 80) + ' ' + xb + ',' + y2 + '" fill="none" stroke="#FFC107" stroke-width="2.5" stroke-dasharray="5 6" opacity=".8"/>';
+      s += daire(xm, ym, 11, '#FFEB3B', '#F57F17', 3);
+    } else if (MS.bitti[1] == null) { MS.bitti[1] = bitisZ; yarisYazi(); }
+  }
+  // süre göstergeleri
+  if (t >= 0) {
+    s += yazi(MX1 + 10, y1 + 6, MS.bitti[0] != null ? f(MS.bitti[0]).toString().replace('.', ',') + ' sn' : '', { b: 15, a: 'start', w: 700, r: '#37474F' });
+    s += yazi(MX1 + 10, y2 + 6, MS.bitti[1] != null ? f(MS.bitti[1]).toString().replace('.', ',') + ' sn' : '', { b: 15, a: 'start', w: 700, r: '#37474F' });
+    s += yazi(450, 340, 'Geçen süre: ' + f(t).toString().replace('.', ',') + ' sn', { b: 14, w: 700, r: '#55605A' });
+  }
+  $('#svg-miyelin').innerHTML = s;
+}
+
+/* =====================================================================
+   6. SİNAPS
+   ===================================================================== */
+var SS = { t: -1, tur: 'kol', temiz: 'enzim', ad: true, uyariT: 0 };
+var EL = 2.0; // elektriksel iletim evresinin süresi (kimyasal evre bundan sonra başlar)
+var VEZ = [[330, 205, 0], [420, 172, 0], [510, 176, 0], [580, 210, 0], [380, 252, 1], [452, 262, 1], [522, 252, 1]]; // 1 = boşaltılacak
+var RES = [335, 395, 455, 515, 575];
+var NT_HEDEF = [];
+(function () { // her boşalan kesecikten 5 nörotransmitter; bazıları reseptöre gider
+  var k = 0;
+  VEZ.forEach(function (v, vi) {
+    if (!v[2]) return;
+    for (var i = 0; i < 5; i++, k++) {
+      var r = k % 3 === 0 || k < 5 ? RES[k % RES.length] : null;
+      NT_HEDEF.push({ v: vi, i: i, x: r != null ? r : 310 + rnd(k) * 290, y: r != null ? 358 : 318 + rnd(k + 9) * 30, res: r });
+    }
+  });
+})();
+dugmeGrubu('[data-stur]', 'stur', function (v) { SS.tur = v; SS.t = -1; sinapsCiz(); });
+dugmeGrubu('[data-temiz]', 'temiz', function (v) { SS.temiz = v; SS.t = -1; sinapsCiz(); });
+$('#sinaps-gonder').addEventListener('click', function () { SS.t = 0; $('#sinaps-uyari').hidden = true; });
+$('#sinaps-ad').addEventListener('click', function () { SS.ad = !SS.ad; this.classList.toggle('on', SS.ad); sinapsCiz(); });
+$('#sinaps-ters').addEventListener('click', function () {
+  var u = $('#sinaps-uyari'); u.hidden = false;
+  u.innerHTML = '⛔ <b>Olmaz.</b> Nörotransmitter dolu sinaptik kesecikler yalnızca <b>akson ucunda</b>, nörotransmitteri tanıyan reseptörler ise <b>komşu hücrenin zarında</b> bulunur. Bu yüzden kimyasal sinapsta iletim genellikle <b>akson ucundan dendrite</b> doğru tek yönlüdür. <span class="sayfa-no">(s. 51)</span>';
+  SS.uyariT = 6; SS.t = -1; SS.ters = 1.2;
+});
+var SFAZ = [
+  [0, '⚡→🧪 Elektrik boşluğu geçemez', 'Elektriksel uyartı <b>sinaps boşluğunu geçemez</b>; kopan kablodan elektrik geçmemesine benzer. Bu noktada iletim <b>kimyasala</b> döner: uyartıyı boşluğun karşısına <b>nörotransmitter</b> maddeler taşıyacak.'],
+  [1.0, 'Kesecikler zara ilerliyor', 'İçinde <b>nörotransmitter</b> madde bulunan <b>sinaptik kesecikler</b> akson ucunun zarına doğru hareket eder.'],
+  [1.8, 'Nörotransmitter boşluğa dökülüyor', 'Kesecikler zarla kaynaşır ve içlerindeki nörotransmitter maddeler <b>sinaps boşluğuna dökülür</b>.'],
+  [2.3, 'Nörotransmitter reseptöre bağlanıyor', 'Kimyasal haberci olan nörotransmitter maddeler boşluğu geçerek <b>komşu hücrenin zarındaki reseptörlere</b> bağlanır.'],
+  [3.6, null, null],
+  [5.2, null, null],
+  [7.2, 'Hazır', 'Ortam yeni bir uyarıya hazır. Yeniden uyartı gönderebilir ya da sinaps türünü değiştirebilirsin.']
+];
+function sinapsMetin(t) {
+  if (SS.t >= 0 && SS.t < EL) return ['⚡ Elektriksel iletim: uyartı akson ucuna geliyor', 'Uyartı akson boyunca <b>elektrokimyasal</b> olarak, zarın yük değişimiyle (içi − iken + olur) iletilir ve <b>sinaptik yumruya</b> (sinaptik uç) ulaşır.'];
+  if (t < 0) return ['Uyartı gönder', 'Akson ucundan komşu nöronun dendritine uyartı gönder. Uyartı akson boyunca <b>elektriksel</b> gelir, sinapsta <b>kimyasal</b> yolla geçer. Sinaps türünü ve nörotransmitterin sonra ne olacağını seçebilirsin.'];
+  var i = SFAZ.length - 1; while (i > 0 && t < SFAZ[i][0]) i--;
+  if (i === 4) return SS.tur === 'kol'
+    ? ['Komşu hücre uyarıldı (kolaylaştırıcı sinaps)', 'Nörotransmitter komşu hücrenin zarında <b>depolarizasyona</b> neden oldu: zarın içi pozitif oldu. Kimyasal sinyal yeniden <b>elektriksel uyartıya</b> dönüştü ve dendrit boyunca <b>iletildi</b>. Uyartı böyle hücreden hücreye aktarılarak efektör organa (tepki organı) ulaşır.']
+    : ['İletim engellendi (durdurucu sinaps)', 'Nörotransmitter komşu hücrenin zarında <b>yüksek polarizasyona (hiperpolarizasyon)</b> yol açtı: zarın içi daha da negatif oldu, uyartı <b>iletilmedi</b>. Böylece gereksiz tepkiler verilmez.'];
+  if (i === 5) {
+    if (SS.temiz === 'enzim') return ['Nörotransmitter parçalanıyor', 'Görevini tamamlayan nörotransmitter, sinaps boşluğundaki <b>enzimler</b> tarafından parçalanarak etkisiz hâle getirilir.'];
+    if (SS.temiz === 'geri') return ['Nörotransmitter geri alınıyor', 'Görevini tamamlayan nörotransmitter, nöron tarafından <b>tekrar hücre içine alınır</b>.'];
+    return ['Temizlenmeseydi…', 'Nörotransmitter reseptörlere bağlı kalırsa komşu hücre <b>sürekli uyarılır</b> (ya da sürekli baskılanır). Parçalanma ve geri alma bu yüzden gereklidir: ortam yeni bir uyarıya hazır hâle gelir.'];
+  }
+  return [SFAZ[i][1], SFAZ[i][2]];
+}
+function simsek(x, y, b, op) { // elektriği simgeleyen yıldırım
+  var k = b / 28;
+  return '<path transform="translate(' + f(x) + ',' + f(y) + ') scale(' + f(k) + ')" d="M4,-28 L-13,3 L-2,3 L-6,28 L13,-6 L2,-6 Z" fill="#FFD600" stroke="#E65100" stroke-width="' + f(2.5 / k) + '" stroke-linejoin="round" opacity="' + f(op == null ? 1 : op) + '"/>';
+}
+function sinapsCiz() {
+  var T = SS.t, t = T < 0 ? -1 : T - EL, s = '', kol = SS.tur === 'kol', temizYok = SS.temiz === 'yok';
+  s += dikd(0, 0, 900, 700, '#FAFCFE');
+  // sinaptik yumru (akson ucu)
+  s += '<path d="M405,0 L405,80 C405,112 268,122 258,195 C250,250 266,288 304,298 L596,298 C634,288 650,250 642,195 C632,122 495,112 495,80 L495,0 Z" fill="#F6E3CF" stroke="#B5835A" stroke-width="4"/>';
+  s += '<ellipse cx="455" cy="120" rx="36" ry="15" fill="#F2B880" stroke="#C47A3A" stroke-width="2"/><path d="M425,120 q8,-8 15,0 q8,8 15,0 q8,-8 15,0" fill="none" stroke="#C47A3A" stroke-width="2"/>';
+  // dendrit (komşu nöron)
+  var postRenk = '#E9F0FA';
+  var yanit = t >= 3.6 && (t < 6.0 || temizYok), dp = !yanit ? 0 : temizYok ? ((t - 3.6) % 2.2) / 2.0 : (t - 3.6) / 2.0; dp = cl(dp, 0, 1);
+  if (yanit) postRenk = kol ? '#FDECEA' : '#E1EBF8';
+  s += '<path d="M225,372 L675,372 C708,372 730,380 730,400 C730,470 520,480 505,545 L505,700 L395,700 L395,545 C380,480 170,470 170,400 C170,380 192,372 225,372 Z" fill="' + postRenk + '" stroke="#5B7DB1" stroke-width="4"/>';
+  // reseptörler
+  var bagli = t >= 3.3 && (t < 5.4 || temizYok || (SS.temiz !== 'yok' && t < 5.4));
+  RES.forEach(function (x) {
+    s += '<path d="M' + (x - 13) + ',372 L' + (x - 13) + ',357 L' + (x - 6) + ',357 L' + (x - 6) + ',366 L' + (x + 6) + ',366 L' + (x + 6) + ',357 L' + (x + 13) + ',357 L' + (x + 13) + ',372 Z" fill="' + (bagli ? '#7B3FA0' : '#B79AD0') + '" stroke="#4E2368" stroke-width="1.5"/>';
+  });
+  // gelen uyartı: ELEKTRİKSEL evre — zar boyunca yayılan yük değişimi
+  var YOL_SOL = 'M405,0 L405,80 C405,112 268,122 258,195 C250,250 266,288 304,298 L450,298';
+  var YOL_SAG = 'M495,0 L495,80 C495,112 632,122 642,195 C650,250 634,288 596,298 L450,298';
+  var ep = T >= 0 && T < EL ? ease(T / (EL * 0.9)) : (T >= EL && t < 1.0 ? 1 : -1);
+  if (ep >= 0) {
+    var eo = t >= 0 ? 1 - t / 1.0 : 1;
+    [YOL_SOL, YOL_SAG].forEach(function (d) {
+      s += '<path d="' + d + '" pathLength="1" fill="none" stroke="#FFC107" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + f(ep) + ' 2" opacity="' + f(0.75 * eo) + '"/>';
+      if (t < 0) s += '<path d="' + d + '" pathLength="1" fill="none" stroke="#FFF59D" stroke-width="18" stroke-linecap="round" stroke-dasharray="0.04 2" stroke-dashoffset="' + f(-(ep - 0.04)) + '"/>';
+    });
+  }
+  if (T >= 0 && T < EL) { var sy = lerp(-20, 72, cl(T / (EL * 0.55), 0, 1)); s += simsek(450, sy, 30, T < EL * 0.55 ? 1 : 1 - (T - EL * 0.55) / (EL * 0.3)); }
+  // akson zarının iç yükleri (dalga geçerken − → +)
+  if (T >= 0 && t < 1.0) [12, 40, 68].forEach(function (y) {
+    var gecti = t >= 0 || lerp(-20, 72, cl(T / (EL * 0.55), 0, 1)) > y - 8;
+    [421, 479].forEach(function (x) { s += yazi(x, y + 7, gecti ? '+' : '−', { b: 20, w: 700, r: gecti ? ARTI : EKSI }); });
+  });
+  // akson ucunda kıvılcım sönüyor: elektrik boşluğu geçemez
+  if (t >= 0 && t < 1.0) {
+    var ko = 1 - t / 1.0;
+    [330, 390, 450, 510, 570].forEach(function (x, i) {
+      var dy = 8 + t * 22 + (i % 2) * 6;
+      s += '<path d="M' + x + ',' + f(300 + dy * 0.3) + ' l6,' + f(dy * 0.45) + ' l-8,3 l6,' + f(dy * 0.5) + '" fill="none" stroke="#F9A825" stroke-width="3" stroke-linecap="round" opacity="' + f(ko) + '"/>';
+    });
+    s += yazi(450, 338, '⚡ ✕ elektrik boşluğu geçemez', { b: 16, w: 700, r: '#B26A00', k: '#FAFCFE', kw: 5, op: ko });
+  }
+  // evre şeridi: hangi tür iletim?
+  if (T >= 0) {
+    var ev = t < 0 ? ['⚡ Akson boyunca elektriksel iletim', '#FFF3C4', '#B26A00']
+      : (t >= 3.6 && kol && (t < 6.0 || temizYok)) ? ['⚡ Dendrit boyunca yeniden elektriksel iletim', '#FFF3C4', '#B26A00']
+      : ['🧪 Sinapsta kimyasal iletim', '#FDE7D3', '#A04A00'];
+    s += dikd(10, 12, ev[0].length * 7.7 + 24, 38, ev[1], ev[2], 2.5, 19) + yazi(22, 37, ev[0], { b: 14, a: 'start', w: 800, r: ev[2] });
+  }
+  // kesecikler
+  VEZ.forEach(function (v, vi) {
+    var x = v[0], y = v[1], r = 20, op = 1;
+    if (v[2] && t >= 0) {
+      if (t >= 1.0) y = lerp(v[1], 280, ease((t - 1.0) / 0.8));
+      if (t >= 1.8) r = lerp(20, 0, ease((t - 1.8) / 0.5));
+      if (t >= 6.4 && !temizYok) { y = v[1]; r = 20; op = ease((t - 6.4) / 0.8); }
+      else if (t >= 2.3) r = 0;
+    }
+    if (r > 0.5) {
+      s += '<g opacity="' + f(op) + '">' + daire(x, y, r, '#FFFFFF', '#C47A3A', 2.5);
+      for (var i = 0; i < 5; i++) { var a = i * 1.2566; s += daire(x + Math.cos(a) * r * 0.45, y + Math.sin(a) * r * 0.45, r * 0.18, '#E67E22'); }
+      s += '</g>';
+    }
+  });
+  // nörotransmitterler
+  if (t >= 1.8) NT_HEDEF.forEach(function (n, k) {
+    var v = VEZ[n.v], a = n.i * 1.2566, x0 = v[0] + Math.cos(a) * 9, y0 = 280 + Math.sin(a) * 9, x, y, op = 1, parcali = false;
+    if (t < 2.3) { x = x0; y = lerp(y0, 302, ease((t - 1.8) / 0.5)); }
+    else { var p = ease((t - 2.3) / 1.1); x = lerp(x0, n.x, p) + Math.sin(t * 6 + k) * (1 - p) * 4; y = lerp(302, n.y, p); }
+    if (t >= 5.2 && !temizYok) {
+      var q = ease((t - 5.2) / 1.2);
+      if (SS.temiz === 'enzim') { parcali = q > 0.35; op = 1 - ease((t - 5.9) / 0.6); }
+      else { x = lerp(n.x, 585, q); y = lerp(n.y, 290, q); op = q < 0.85 ? 1 : 1 - (q - 0.85) / 0.15; }
+    }
+    if (op <= 0.02) return;
+    if (parcali) s += daire(x - 4, y, 3.5, '#E67E22', null, 0, ' opacity="' + f(op) + '"') + daire(x + 5, y + 2, 3, '#E67E22', null, 0, ' opacity="' + f(op) + '"');
+    else s += daire(x, y, 5.5, '#E67E22', '#9A4A10', 1.2, ' opacity="' + f(op) + '"');
+  });
+  // enzimler
+  if (SS.temiz === 'enzim' && t >= 4.8 && t < 6.6) {
+    var eo = t < 5.2 ? (t - 4.8) / 0.4 : t > 6.2 ? 1 - (t - 6.2) / 0.4 : 1;
+    [[340, 338], [430, 330], [520, 340], [600, 332]].forEach(function (e, i) {
+      var ex = e[0] + Math.sin(t * 3 + i) * 6;
+      s += '<path d="M' + f(ex) + ',' + e[1] + ' m-11,0 a11,11 0 1,0 22,0 l-11,-4 z" fill="#43A047" opacity="' + f(eo) + '"/>';
+    });
+  }
+  // geri alım kanalı
+  if (SS.temiz === 'geri') s += dikd(576, 286, 18, 20, '#9E9E9E', '#616161', 1.5, 4);
+  // komşu hücrede yük ve uyartı
+  for (var c = 220; c <= 680; c += 46) {
+    var ici = '−', icR = EKSI, ici2 = '';
+    if (yanit) { if (kol) { if (dp * 0.5 * 760 > Math.abs(c - 450) * 0.6) { ici = '+'; icR = ARTI; } } else { ici2 = '−'; } }
+    s += yazi(c, 398, ici, { b: 22, w: 700, r: icR }) + (ici2 ? yazi(c + 14, 398, ici2, { b: 22, w: 700, r: EKSI }) : '');
+  }
+  [565, 610, 655].forEach(function (y) { // dendrit uzantısındaki iç yükler
+    var art = yanit && kol && dp > 0.4 && lerp(560, 680, ease((dp - 0.4) / 0.6)) > y - 8, ek = yanit && !kol;
+    [411, 489].forEach(function (x) { s += yazi(x, y + 7, art ? '+' : (ek ? '−−' : '−'), { b: 20, w: 700, r: art ? ARTI : EKSI }); });
+  });
+  if (yanit && kol) {
+    // kimyasal sinyal → elektriksel uyartı: zar boyunca yayılan dalga dendrit içinde ilerler
+    s += '<path d="M450,372 L225,372 C192,372 170,380 170,400 C170,470 380,480 395,545 L395,700 M450,372 L675,372 C708,372 730,380 730,400 C730,470 520,480 505,545 L505,700" pathLength="1" fill="none" stroke="#FFC107" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + f(dp * 0.5) + ' 2" opacity=".75"/>';
+    if (dp < 1) s += '<path d="M450,372 L225,372 C192,372 170,380 170,400 C170,470 380,480 395,545 L395,700 M450,372 L675,372 C708,372 730,380 730,400 C730,470 520,480 505,545 L505,700" pathLength="1" fill="none" stroke="#FFF59D" stroke-width="17" stroke-linecap="round" stroke-dasharray="0.03 2" stroke-dashoffset="' + f(-(dp * 0.5 - 0.03)) + '"/>';
+    if (dp > 0.4) s += simsek(450, lerp(560, 680, ease((dp - 0.4) / 0.6)), 30, 1);
+    if (dp > 0.4) s += yazi(520, 610, '⚡ uyartı dendrit boyunca', { b: 15, a: 'start', w: 700, r: ARTI }) + yazi(520, 630, 'elektriksel iletiliyor ↓', { b: 15, a: 'start', w: 700, r: ARTI });
+    if (dp < 0.45) s += yazi(450, 470, '🧪 → ⚡ kimyasal sinyal elektriğe dönüştü', { b: 16, w: 800, r: '#8A4B00', k: '#FDECEA', kw: 6, op: cl((0.45 - dp) / 0.15, 0, 1) });
+  }
+  if (yanit && !kol) s += yazi(450, 600, '✕ uyartı iletilmedi', { b: 17, w: 700, r: EKSI });
+  if (SS.ters > 0) s += yazi(450, 470, '✕', { b: 70, w: 700, r: '#C0392B', op: Math.min(1, SS.ters) });
+  // etiketler
+  if (SS.ad) {
+    var E = function (x, y, tx, ty, metin, a) { return cizgi(tx + (a === 'end' ? 4 : -4), ty - 5, x, y, '#55605A', 1.6) + yazi(tx, ty, metin, { b: 15, a: a, w: 700, r: '#26302B', k: '#FAFCFE', kw: 5 }); };
+    s += E(495, 40, 560, 40, 'Akson ucu (sinaptik yumru)', 'start');
+    s += E(588, 214, 700, 190, 'Sinaptik kesecik', 'start');
+    s += E(325, 207, 160, 150, 'Nörotransmitter', 'end');
+    s += E(600, 330, 745, 335, 'Sinaps boşluğu', 'start');
+    s += E(575, 362, 745, 372, 'Reseptör', 'start');
+    s += E(250, 460, 150, 520, 'Dendrit', 'end') + yazi(150, 538, '(komşu nöron)', { b: 12.5, a: 'end', r: '#55605A' });
+    s += E(475, 120, 560, 120, 'Mitokondri', 'start');
+  }
+  $('#svg-sinaps').innerHTML = s;
+  var M = sinapsMetin(T < 0 ? -1 : t);
+  $('#sinaps-baslik').textContent = M[0];
+  $('#sinaps-yazi').innerHTML = M[1];
+}
+
+/* ---- Sinapsa yakından bak (Gemini görseli, 1200 x 1600) ---- */
+var SP = {
+  akson: { ad: 'Akson', et: [800, 125, 'start'], uc: [[655, 150]], hs: [[600, 150, 60]],
+    m: ['Uyartıyı getiren nöronun aksonudur. Uyartı akson boyunca <b>elektrokimyasal</b> olarak iletilerek akson ucuna ulaşır.'] },
+  yumru: { ad: 'Sinaptik yumru|(akson ucu)', et: [30, 455, 'start'], uc: [[232, 590]], hs: [[239, 600, 40], [905, 590, 40]],
+    m: ['Aksonların sinaps boşluğunda sonlanan ucuna <b>sinaptik yumru</b> (sinaptik uç) denir.', 'Sinaptik yumruya elektrokimyasal iletimle ulaşan uyartı sinaps boşluğunu bu şekilde geçemez; kopan kablodan elektrik geçmemesine benzer.'] },
+  kesecik: { ad: 'Sinaptik kesecik', et: [1190, 735, 'end'], uc: [[800, 650]], hs: [[625, 655, 44], [755, 640, 44], [555, 570, 42], [380, 710, 42], [540, 750, 42], [845, 700, 42]],
+    m: ['Sinaptik yumruda içinde <b>nörotransmitter</b> madde bulunan sinaptik kesecikler vardır.', 'Görselde keseciklerin içindeki küçük boncuklar nörotransmitter maddeleri temsil eder.'] },
+  mitokondri: { ad: 'Mitokondri', et: [870, 395, 'start'], uc: [[770, 465]], hs: [[434, 506, 40], [735, 490, 40]],
+    m: ['Nöronlarda enerji ihtiyacı fazladır; akson ucunda da çok sayıda mitokondri bulunur.', 'Uyartı iletimi ATP harcanmasını gerektirir.'] },
+  bosalan: { ad: 'Boşalan kesecik', et: [30, 855, 'start'], uc: [[398, 815]], hs: [[434, 803, 40], [785, 800, 40]],
+    m: ['Zarla kaynaşan kesecik, içindeki nörotransmitter maddeleri <b>sinaps boşluğuna döker</b>.'],
+    ek: 'Keseciğin zarla kaynaşarak içeriğini hücre dışına boşaltmasına <b>ekzositoz</b> denir.' },
+  nt: { ad: 'Nörotransmitter', et: [1190, 860, 'end'], uc: [[790, 898]], hs: [[765, 900, 30], [430, 890, 26], [530, 935, 26], [870, 880, 26]],
+    m: ['Uyartının sinaps boşluğundan geçmesini sağlayan <b>kimyasal habercilerdir</b>.', 'Boşluğa dökülerek komşu hücrenin zarındaki reseptörlere bağlanır; böylece komşu hücreye uyartı aktarılır.', 'Görevini tamamlayınca enzimlerle parçalanır ya da nöron tarafından tekrar hücre içine alınır.'] },
+  bosluk: { ad: 'Sinaps boşluğu', et: [30, 945, 'start'], uc: [[560, 932]], hs: [[600, 925, 34], [660, 905, 30]],
+    m: ['Kimyasal sinapslarda bir nöron ile komşu hücre birbirine çok yaklaşır ancak <b>fiziksel olarak temas etmez</b>. Aralarındaki bu boşluğa sinaps boşluğu denir.'] },
+  reseptor: { ad: 'Reseptör', et: [1190, 1010, 'end'], uc: [[885, 972]], hs: [[615, 995, 30], [738, 980, 30], [450, 980, 30], [870, 962, 30]],
+    m: ['Komşu hücrenin zarında bulunan, nörotransmitter maddelerin bağlandığı yapılardır.', 'Kolaylaştırıcı sinapslarda bağlanan nörotransmitter <b>depolarizasyona</b>, durdurucu sinapslarda <b>hiperpolarizasyona</b> neden olur.'] },
+  zar: { ad: 'Komşu hücrenin zarı', et: [30, 1185, 'start'], uc: [[300, 1085]], hs: [[300, 1080, 34], [940, 1080, 34]],
+    m: ['Komşu hücrenin hücre zarıdır. Kesitte zarın yapısı ve zara gömülü reseptörler görülüyor.', 'Nörotransmitter bağlanınca bu zarda yük değişimi olur.'] },
+  komsu: { ad: 'Komşu nöron|(dendrit)', et: [1185, 1215, 'end'], uc: [[945, 1300]], hs: [[615, 1330, 0, 340, 250]],
+    m: ['Uyartıyı alan hücredir. Alıcı hücre bir nöronun dendriti, bir <b>kas hücresi</b> ya da <b>hormon salgılayan</b> bir hücre olabilir.', 'Uyartı böylece hücreden hücreye aktarılarak efektör organa (tepki organı) ulaşır.'] }
+};
+var SP_SIRA = ['akson', 'yumru', 'mitokondri', 'kesecik', 'bosalan', 'nt', 'bosluk', 'reseptor', 'zar', 'komsu'];
+var SP_VURUS = ['nt', 'reseptor', 'bosalan', 'mitokondri', 'kesecik', 'bosluk', 'zar', 'yumru', 'komsu', 'akson'];
+var SPS = { sec: 'kesecik', ad: false };
+(function () {
+  var d = document.createElement('div'); d.className = 'satir';
+  SP_SIRA.forEach(function (id) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.dataset.sp = id; b.textContent = SP[id].ad.split('|')[0];
+    b.addEventListener('click', function () { spSec(id); }); d.appendChild(b);
+  });
+  var a = document.createElement('button'); a.className = 'dugme'; a.textContent = '🏷️ Tüm adları göster';
+  a.addEventListener('click', function () { SPS.ad = !SPS.ad; a.classList.toggle('on', SPS.ad); spCiz(); });
+  d.appendChild(a); $('#kon-s').appendChild(d);
+})();
+function spEtiket(id, renk) {
+  var P = SP[id], e = P.et, s = '';
+  var w = Math.max.apply(null, P.ad.split('|').map(function (t) { return t.length; })) * 19.5;
+  P.uc.forEach(function (u) {
+    var sol = e[2] === 'start' ? e[0] : e[0] - w, sag = sol + w, alt = e[1] + (P.ad.split('|').length - 1) * 40 + 10, x0, y0;
+    if (u[0] > sag) { x0 = sag + 8; y0 = e[1] - 12; } else if (u[0] < sol) { x0 = sol - 8; y0 = e[1] - 12; }
+    else { x0 = cl(u[0], sol + 20, sag - 20); y0 = u[1] > e[1] ? alt : e[1] - 40; }
+    s += cizgi(x0, y0, u[0], u[1], renk, 4);
+  });
+  P.ad.split('|').forEach(function (t, i) { s += yazi(e[0], e[1] + i * 40, t, { b: 38, a: e[2], r: '#fff', w: 700, k: '#0B1220', kw: 9 }); });
+  return s;
+}
+function spCiz() {
+  var s = '';
+  if (SPS.sec) SP[SPS.sec].hs.forEach(function (h) {
+    if (h.length > 3) s += '<ellipse cx="' + h[0] + '" cy="' + h[1] + '" rx="' + h[3] + '" ry="' + h[4] + '" fill="rgba(255,213,74,.10)" stroke="#FFD54A" stroke-width="6" stroke-dasharray="22 14" class="nabiz"/>';
+    else s += daire(h[0], h[1], h[2] + 6, 'rgba(255,213,74,.20)', '#FFD54A', 5, ' class="nabiz"');
+  });
+  if (SPS.ad) SP_SIRA.forEach(function (id) { s += spEtiket(id, id === SPS.sec ? '#FFD54A' : 'rgba(255,255,255,.85)'); });
+  else if (SPS.sec) s += spEtiket(SPS.sec, '#FFD54A');
+  $('#svg-syapi').innerHTML = s;
+}
+function spSec(id) {
+  SPS.sec = id; var P = SP[id];
+  $('#kon-s').querySelectorAll('[data-sp]').forEach(function (b) { b.classList.toggle('on', b.dataset.sp === id); });
+  $('#sparca-kart').innerHTML = '<h3>' + P.ad.replace('|', ' ') + '</h3><ul>' + P.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<p class="sayfa-no" style="margin:6px 0 0">(s. 49–52)</p>' +
+    (P.ek ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + P.ek + '</div>' : '');
+  spCiz();
+}
+$('#svg-syapi').addEventListener('pointerdown', function (e) {
+  var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1200, y = (e.clientY - r.top) / r.height * 1600;
+  for (var i = 0; i < SP_VURUS.length; i++) {
+    var id = SP_VURUS[i];
+    if (SP[id].hs.some(function (h) { return h.length > 3 ? Math.pow((x - h[0]) / h[3], 2) + Math.pow((y - h[1]) / h[4], 2) <= 1 : Math.hypot(x - h[0], y - h[1]) <= Math.max(h[2], 26); })) { spSec(id); return; }
+  }
+});
+spSec('kesecik');
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+var TAHMIN = [
+  { s: 'Bir nörondaki uyartı hangi yönde ilerler?', c: ['Aksondan dendrite', 'Dendritten aksona', 'Her iki yönde de aynı sıklıkta', 'Hücre gövdesinden dendrite'], d: 1,
+    a: 'Uyartı dendrit → hücre gövdesi → akson → akson ucu yönünde ilerler.', git: 'yapi', btn: 'Uyartının yolunu gör' },
+  { s: 'Eşik değeri aşan bir uyaranın şiddetini iki katına çıkarırsan tek bir nöronun tepki şiddeti ne olur?', c: ['İki katına çıkar', 'Biraz artar', 'Değişmez', 'Azalır'], d: 2,
+    a: 'Tek nöron ya hep ya hiç yasasına göre çalışır: eşik değerin üzerindeki her uyarana aynı (maksimum) şiddette tepki verir. Değişen, birim zamanda oluşan uyartı sayısıdır.', git: 'esik', btn: 'Eşik değer deneyine git' },
+  { s: 'Dinlenme hâlindeki bir nöronun zarının iç tarafı nasıl yüklüdür?', c: ['Pozitif (+)', 'Negatif (−)', 'Yüksüz', 'Dış tarafla aynı'], d: 1,
+    a: 'Dinlenme hâlinde hücre içi negatif, hücre dışı pozitif yüklüdür (polarizasyon).', git: 'zar', btn: 'Zar potansiyelini izle' },
+  { s: 'Hangi aksonda uyartı daha hızlı ilerler?', c: ['Miyelinsiz aksonda', 'Miyelinli aksonda', 'İkisinde de aynı hızda', 'Hangisinin daha uzun olduğuna bağlı'], d: 1,
+    a: 'Miyelinli aksonda aksiyon potansiyeli yalnızca Ranvier boğumlarında oluşur ve uyartı boğumdan boğuma atlayarak daha hızlı ilerler.', git: 'miyelin', btn: 'Yarışı izle' },
+  { s: 'Uyartı iki nöron arasındaki sinaps boşluğunu nasıl geçer?', c: ['Elektrik akımı olarak doğrudan atlar', 'Nörotransmitter adlı kimyasal maddelerle', 'Akson dendrite yapışarak', 'Kan yoluyla taşınarak'], d: 1,
+    a: 'Akson ucundaki keseciklerden boşluğa dökülen nörotransmitter maddeler komşu hücrenin reseptörlerine bağlanır ve uyartı aktarılır.', git: 'sinaps', btn: 'Sinapsı izle' }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('si-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('si-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('yapi'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { s: 'Bir nöronun üç temel kısmı hangileridir?', c: ['Çekirdek, mitokondri, ribozom', 'Hücre gövdesi, dendrit, akson', 'Akson, miyelin kılıf, Ranvier boğumu', 'Dendrit, sinaps, reseptör'], d: 1,
+    a: 'Nöron hücre gövdesi, dendrit ve akson olmak üzere üç temel kısımdan oluşur (s. 49).' },
+  { s: 'Akson etrafındaki miyelin kılıfı hangi hücreler oluşturur?', c: ['Nöronlar', 'Schwann hücreleri', 'Kas hücreleri', 'Akyuvarlar'], d: 1,
+    a: 'Schwann hücreleri akson etrafında lipoprotein yapılı bir örtü, yani miyelin kılıf oluşturur.' },
+  { s: 'Nöronlarda çok sayıda mitokondri bulunmasının nedeni nedir?', c: ['Nöronların bölünmesi gerekir', 'Nöronlarda enerji ihtiyacı fazladır', 'Mitokondri uyartıyı iletir', 'Mitokondri miyelin üretir'], d: 1,
+    a: 'Nöronlarda enerji ihtiyacı fazladır; uyartı iletimi ATP harcanmasını gerektirir.' },
+  { s: 'Bir sinir teline (tek nöron) uygulanan uyaran şiddeti eşik değerin üzerinde artırılırsa ne değişir?', c: ['Uyartının hızı artar', 'Uyartının şiddeti artar', 'Birim zamanda oluşan uyartı sayısı artar', 'Hiçbir şey değişmez; uyartı da oluşmaz'], d: 2,
+    a: 'Uyartının hızı, şiddeti ve tepki şiddeti değişmez; birim zamanda oluşan uyartı sayısı artar (s. 50).' },
+  { s: 'Sinir demetinde uyaran şiddeti arttıkça tepki şiddetinin kademeli artmasının (merdiven etkisi) nedeni nedir?', c: ['Aksonların eşik değerlerinin farklı olması', 'Aksonların hızlanması', 'Uyartıların büyümesi', 'Sinapsların kapanması'], d: 0,
+    a: 'Farklı aksonlar farklı eşik değerlere sahip olduğundan uyaran arttıkça uyarılan nöron sayısı artar.' },
+  { s: 'Beyin, 45 °C\'lik bir cismin 20 °C\'lik cisimden daha sıcak olduğunu nasıl anlar?', c: ['Uyartılar daha büyük olur', 'Uyartılar daha yavaş ilerler', 'Daha sık ve daha fazla sayıda uyartı oluşur', 'Farklı bir nörotransmitter salgılanır'], d: 2,
+    a: 'Duyu merkezleri uyarının şiddetini gelen uyartıların sıklığına ve sayısına göre belirler.' },
+  { s: 'Depolarizasyon sırasında ne olur?', c: ['Pozitif iyonlar hücre dışına çıkar', 'Pozitif iyonlar hücre içine girer; hücre içi pozitif olur', 'Hücre içi daha da negatif olur', 'Zar dinlenme hâline döner'], d: 1,
+    a: 'Nöron uyarıldığında pozitif iyonlar hücre içine girer; hücre içi pozitif, hücre dışı negatif olur.' },
+  { s: 'Akson zarının bir bölgesi repolarize olmadan ne olur?', c: ['O bölgeden ikinci bir uyartı geçemez', 'Uyartı geri döner', 'İki kat hızlı uyartı geçer', 'Miyelin kılıf açılır'], d: 0,
+    a: 'Repolarizasyon olmadan o bölgeden ikinci bir uyartı geçemez (s. 51).' },
+  { s: 'Miyelinli aksonlarda aksiyon potansiyeli nerede oluşur?', c: ['Aksonun her noktasında', 'Yalnızca Ranvier boğumlarında', 'Yalnızca miyelin kılıfın altında', 'Yalnızca hücre gövdesinde'], d: 1,
+    a: 'Miyelinli sinirlerde aksiyon potansiyeli yalnızca Ranvier boğumlarında oluşur; uyartı boğumdan boğuma atlar (atlamalı iletim).' },
+  { s: 'Nöronda uyartı iletimine neden “elektrokimyasal” denir?', c: ['Hem elektrik hem kimyasal ışık üretildiği için', 'İyon değişimine dayandığı için elektriksel, ATP harcanmasını gerektirdiği için kimyasal olduğu için', 'Yalnızca sinapslarda gerçekleştiği için', 'Kan yoluyla taşındığı için'], d: 1,
+    a: 'İyon değişimine dayandığı için elektriksel, ATP harcanmasını gerektirdiği için kimyasaldır (s. 50).' },
+  { s: 'Durdurucu bir sinapsta nörotransmitter komşu hücrede ne oluşturur?', c: ['Depolarizasyon', 'Yüksek polarizasyon (hiperpolarizasyon)', 'Miyelin kılıf', 'Yeni bir sinaptik kesecik'], d: 1,
+    a: 'Durdurucu sinapslarda nörotransmitter hiperpolarizasyona yol açarak uyartı iletimini engeller.' },
+  { s: 'Görevini tamamlayan nörotransmitter sinaps boşluğunda kalsaydı ne olurdu?', c: ['Komşu hücre sürekli uyarılırdı', 'Uyartı geri dönerdi', 'Miyelin kılıf bozulurdu', 'Hiçbir şey olmazdı'], d: 0,
+    a: 'Nörotransmitter enzimlerle parçalanır ya da geri alınır; böylece komşu hücrenin sürekli uyarılması engellenir.' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z;
+  if (aktifBolum === 'yapi' && YS.yolT >= 0) { YS.yolT += dt; if (YS.yolT > 4.6) YS.yolT = -1; yapiCiz(); }
+  if (aktifBolum === 'esik') { ES.T += dt; esikCiz(); olayCiz(); isiCiz(); }
+  if (aktifBolum === 'zar') {
+    if (!ZS.dur) ZS.T += dt * ZS.hiz;
+    if (ZS.uyariT > 0) { ZS.uyariT -= dt; if (ZS.uyariT <= 0) $('#zar-uyari').hidden = true; }
+    zarCiz();
+  }
+  if (aktifBolum === 'miyelin') { if (MS.t >= 0 && (MS.bitti[0] == null || MS.bitti[1] == null)) MS.t += dt; miyelinCiz(); }
+  if (aktifBolum === 'sinaps') {
+    if (SS.t >= 0) { SS.t += dt * 0.8; if (SS.t > 7.6 + EL && SS.temiz !== 'yok') SS.t = -1; if (SS.temiz === 'yok' && SS.t > 9.5 + EL) SS.t = 3.7 + EL; }
+    if (SS.ters > 0) SS.ters -= dt;
+    if (SS.uyariT > 0) { SS.uyariT -= dt; if (SS.uyariT <= 0) $('#sinaps-uyari').hidden = true; }
+    sinapsCiz();
+  }
+  requestAnimationFrame(dongu);
+}
+// İlk çizimler ve adresten durum: #bolum=yapi&parca=ranvier
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), p = h.match(/parca=(\w+)/);
+  parcaSec(p && PARCA[p[1]] ? p[1] : 'dendrit');
+  esikYazi(); grafikCiz(); isiYazi(); $('#olay-yazi').innerHTML = OLAY.igne.m; yarisYazi(); zarCiz(); miyelinCiz(); sinapsCiz();
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1], true);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>
