@@ -85,6 +85,17 @@
 @media (max-width:560px){.ekacil .ic{grid-template-columns:1fr}}
 .ekacil figure{margin:0;background:#fff;border-radius:10px;padding:6px;text-align:center}
 .ekacil figure img{width:100%;height:auto;display:block}
+.ekacil.pencere>summary::after{content:"⤢ büyük aç"}
+dialog.ekpencere{width:min(1180px,94vw);max-height:92vh;border:0;border-radius:16px;padding:0;background:#F3EEFB;color:#3B2A63;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog.ekpencere::backdrop{background:rgba(11,18,32,.6)}
+.ekpencere .ust{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#EDE7F6;border-bottom:1px solid #D5C6EF;font-weight:700;color:#4A2C82;font-size:18px;z-index:1}
+.ekpencere .ust button{margin-left:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid #B9A6E0;background:#fff;font-weight:700;font-size:16px;color:#4A2C82;cursor:pointer}
+.ekpencere .ekacil{border:0;margin:0;background:none}
+.ekpencere .ekacil .ic{padding:14px 16px 16px;grid-template-columns:minmax(0,380px) minmax(0,1fr);font-size:16px}
+@media (max-width:760px){.ekpencere .ekacil .ic{grid-template-columns:1fr}}
+.ekacil .ic.tek,.ekpencere .ekacil .ic.tek{display:block;max-width:880px}
+.ekpencere .ic.tek{font-size:18px;line-height:1.55}
+.ekpencere table{font-size:15.5px}
 .ekacil figcaption{font-size:12px;color:#55605A;margin-top:4px}
 .ekacil table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
 .ekacil th,.ekacil td{border:1px solid #E2DAF2;padding:5px 7px;text-align:left;vertical-align:top}
@@ -224,7 +235,7 @@ table.ozet select.yanlis{border-color:#C0392B;background:#FBE9E7}
           <p class="durak-metin" id="durak-metin"></p>
           <div id="durak-ek"></div>
           <div class="salgi-kutu" id="salgi-kutu"></div>
-          <p class="zoom-baslik">🔍 Büyüteç: besinlerin şu anki hâli</p>
+          <p class="zoom-baslik" id="zoom-baslik">🔍 Büyüteç: besinlerin bu duraktaki hâli</p>
           <div class="sahne"><svg id="svg-zoom" viewBox="0 0 600 330" role="img" aria-label="Besinlerin parçalanmasının yakından görünümü"></svg></div>
           <div class="durum-liste" id="durum-liste"></div>
         </div>
@@ -406,12 +417,12 @@ var AI_NOT = yazi(342, 1528, 'Görsel yapay zekâ ile üretilmiştir', { a: 'sta
 
 // Ek bilgi: besinin görülmesi/kokusu ile salgıların başlaması (kitapta yok)
 function onikiKutusu() {
-  return '<details class="ekacil"><summary>📘 Ek bilgi: on iki parmak bağırsağı (ders kitabında yer almaz)</summary><div style="padding:0 12px 12px;font-size:14.5px">' +
+  return '<details class="ekacil pencere"><summary>📘 Ek bilgi: on iki parmak bağırsağı (ders kitabında yer almaz)</summary><div class="ic tek">' +
     '<p style="margin:0">İnce bağırsağın mideden hemen sonra gelen, <b>safra kanalı</b> ile <b>pankreas kanalının</b> açıldığı ilk bölümüne <b>on iki parmak bağırsağı</b> (duodenum) denir. Yaklaşık 25 cm uzunluğundadır. Adı eski bir uzunluk ölçüsünden gelir: <b>parmak</b>, bir parmağın eni kadardır (yaklaşık 2 cm) ve bu bölümün uzunluğu yaklaşık on iki parmaktır. Türkçe ad, Yunanca <i>dodekadaktylon</i> (“on iki parmak”) adının çevirisidir. Safra kanalı ile pankreas kanalı çoğunlukla birleşir ve ortak bir ağızla bu bölüme açılır.</p>' +
     '</div></details>';
 }
 function gormeKutusu() {
-  return '<details class="ekacil" open><summary>📘 Ek bilgi: sindirim besin ağza girmeden başlar</summary><div style="padding:0 12px 12px;font-size:14.5px">' +
+  return '<details class="ekacil pencere"><summary>📘 Ek bilgi: sindirim besin ağza girmeden başlar</summary><div class="ic tek">' +
     '<p style="margin:0 0 6px">Besini <b>görmek</b>, <b>koklamak</b>, hatta <b>düşünmek</b> ya da adını duymak beyni uyarır. Beyinden çıkan sinirler iki yeri harekete geçirir:</p>' +
     '<ul style="margin:0;padding-left:18px"><li>💧 <b>Tükürük bezleri</b> tükürük salgılamaya başlar: “ağzımız sulanır”.</li>' +
     '<li>🧪 <b>Mide</b>, besin henüz gelmeden mide öz suyu salgılamaya başlar. Bir öğündeki mide salgısının yaklaşık üçte biri bu evrede salgılanır.</li></ul>' +
@@ -423,7 +434,7 @@ function gormeKutusu() {
 
 // Ek bilgi: dil haritası (görsel: dil.webp, Gemini) — renkli bölgeler yalnızca duyarlılık farkıdır
 function dilKutusu() {
-  return '<details class="ekacil"><summary>📘 Ek bilgi: dil ve tat alma (dil haritası)</summary><div class="ic">' +
+  return '<details class="ekacil pencere"><summary>📘 Ek bilgi: dil ve tat alma (dil haritası)</summary><div class="ic">' +
     '<figure><img src="dil.webp" alt="Dil üzerinde tatlara duyarlılığın biraz daha fazla olduğu bölgeleri renklerle gösteren dil haritası" loading="lazy"><figcaption>Renkler: o tada <b>biraz daha duyarlı</b> bölgeler · Görsel yapay zekâ ile üretilmiştir</figcaption></figure>' +
     '<div><p style="margin:0 0 6px;font-size:15.5px"><b>Dilin her bölgesi her tadı alır.</b> Görseldeki renkli bölgeler tatların yalnızca orada alındığını göstermez; bazı bölgelerde bazı tatlara karşı <b>hassasiyet farkı</b> vardır, o kadar.</p>' +
     '<p style="margin:0 0 6px;font-size:15px"><b>Alınabilen temel tatlar:</b> 🍬 tatlı · 🧂 tuzlu · 🍋 ekşi · ☕ acı · 🍖 <b>umami</b></p>' +
@@ -445,7 +456,7 @@ function dilKutusu() {
 
 // Ek bilgi: insanda dişler (görsel: disler.webp, Gemini)
 function disKutusu() {
-  return '<details class="ekacil"><summary>📘 Ek bilgi: insanda dişler (yeri, sayısı, görevi)</summary><div class="ic">' +
+  return '<details class="ekacil pencere"><summary>📘 Ek bilgi: insanda dişler (yeri, sayısı, görevi)</summary><div class="ic">' +
     '<figure><div style="position:relative"><img src="disler.webp" alt="İnsanda üst ve alt çene dişleri; kesici, köpek, küçük azı ve büyük azı dişleri renklerle gösterilmiş; yirmi yaş dişleri kesikli halkayla işaretli" loading="lazy">' +
     '<svg viewBox="0 0 750 1000" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">' +
     [[165, 437], [585, 437], [176, 583], [571, 583]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="44" fill="none" stroke="#2B1B4D" stroke-width="7" stroke-dasharray="14 9"/>'; }).join('') +
@@ -462,6 +473,22 @@ function disKutusu() {
     '<p style="margin:6px 0 0">Yarım çenede sıra önden arkaya: <b>2 kesici · 1 köpek · 2 küçük azı · 3 büyük azı</b>. En arkadaki büyük azılar (<b>yirmi yaş dişleri</b>) genellikle 17–25 yaş arasında çıkar. Bazı insanlarda bu dişler hiç oluşmaz ya da çıkmaz; bu kişilerde diş sayısı <b>28</b> olur. Yalnızca bir kısmı çıkanlarda 29–31 diş bulunabilir. Çocuklarda <b>20 süt dişi</b> bulunur; süt dişlerinde küçük azı yoktur.</p>' +
     '<p style="margin:6px 0 0">Kitapta: “Yetişkin bir insanın ağzında toplam 32 diş bulunur. Ağzın her iki yanında önden arkaya doğru sırasıyla dört kesici diş (ısırmak için), iki köpek dişi (koparmak için), dört azı dişi (öğütmek için) ve altı büyük azı dişi (ezmek için) yer alır.” <span class="sayfa-no">(s. 45)</span> Diş uyumlarını karşılaştır: <a href="../hayvanlarda-sindirim/#bolum=dis&amp;konu=hepcil">Hayvanlarda Sindirim · Diş uyumları</a></p></div></div></details>';
 }
+
+// Uzun ek bilgiler (dişler, dil) dar sütunda açılmaz: ekranın ortasında büyük pencerede açılır
+(function () {
+  var dl = document.createElement('dialog');
+  dl.className = 'ekpencere';
+  document.body.appendChild(dl);
+  dl.addEventListener('click', function (e) { if (e.target === dl || e.target.closest('[data-kapat]')) dl.close(); });
+  document.addEventListener('click', function (e) {
+    var sm = e.target.closest('details.pencere > summary'); if (!sm || dl.contains(sm)) return;
+    e.preventDefault();
+    var d = sm.parentNode, ic = d.querySelector(':scope > .ic');
+    dl.innerHTML = '<div class="ust"><span>' + sm.innerHTML + '</span><button data-kapat>✕ Kapat</button></div><div class="ekacil" open>' + '<div class="' + ic.className + '">' + ic.innerHTML + '</div></div>';
+    dl.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; });
+    dl.showModal(); dl.scrollTop = 0;
+  });
+})();
 
 /* =====================================================================
    BÖLÜMLER
@@ -760,6 +787,7 @@ function yolPanel() {
   var A = ADIM[YS.k], D = DURAK[A.d];
   var EZ = etkisiz(A), LA = secAdlari();
   $('#durak-baslik').textContent = (GOR.indexOf(YS.k) + 1) + '/' + GOR.length + ' · ' + (EZ ? A.eB(LA) : A.b);
+  $('#zoom-baslik').innerHTML = '🔍 Büyüteç: besinlerin <b>' + (GOR.indexOf(YS.k) + 1) + '. duraktaki hâli</b> (' + (EZ ? A.eB(LA) : A.b) + ')';
   $('#durak-tur').innerHTML = EZ ? '<span class="etiket-tur tur-etkisiz">✕ Gönderdiğin besine kimyasal etkisi yok</span>' :
     A.tur.map(function (t) { return '<span class="etiket-tur ' + TUR_ROZ[t][0] + '">' + TUR_ROZ[t][1] + '</span>'; }).join('');
   $('#durak-metin').innerHTML = EZ ? A.eM(LA) : A.m;
