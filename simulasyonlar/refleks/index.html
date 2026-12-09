@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refleks Mekanizması</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s11-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s11)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.foto{position:relative;width:100%;background:#0b1220;border-radius:14px;overflow:hidden}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s11-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
+
+/* parça kartı */
+.parca-kart{border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;background:#fff;min-height:150px;margin-top:10px}
+.parca-kart h3{font-size:21px;color:var(--s11-yazi);margin:0 0 4px}
+.parca-kart ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;color:var(--metin-2)}
+.parca-kart li{margin-bottom:4px}
+.bul-gorev{font-size:18px;font-weight:700;margin:6px 0;min-height:1.6em}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15px}
+.zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:6px 10px;font-weight:600}
+.zincir span.n{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.zincir em{font-style:normal;color:var(--metin-3);font-weight:700}
+
+/* örnek kartları */
+.ornekler{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.ornek{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:#fff}
+.ornek b{display:block;font-size:16px;color:var(--metin)}
+.ornek span{font-size:14.5px;color:var(--metin-2)}
+.ornek .etk{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.etk.koru{background:#FDECEA;color:#9A2A1A}
+.etk.home{background:#E3F2FD;color:#1A4F8A}
+
+/* sınıflama oyunu */
+.sinif-kart{font-family:var(--yazi-baslik);font-size:24px;font-weight:700;text-align:center;padding:18px;border:2px dashed var(--cizgi-2);border-radius:14px;background:#fff;margin:8px 0}
+.sinif-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sinif-dugmeler .dugme{min-height:56px;font-size:16px}
+@media (max-width:560px){.sinif-dugmeler{grid-template-columns:1fr}}
+
+/* tepki oyunu */
+.tepki-alan{user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;min-height:190px;border-radius:16px;display:grid;place-items:center;text-align:center;font-family:var(--yazi-baslik);font-size:26px;font-weight:700;padding:16px;transition:background .1s}
+.tepki-alan small{display:block;font-family:inherit;font-size:16px;font-weight:600;margin-top:6px;opacity:.9}
+.tepki-alan.hazir{background:#E8ECEF;color:#36424A}
+.tepki-alan.bekle{background:#B71C1C;color:#fff}
+.tepki-alan.simdi{background:#2E9E4F;color:#fff}
+.tepki-alan.erken{background:#F9A825;color:#3A2A00}
+.cubuklar{display:grid;gap:8px;margin-top:10px}
+.cubuk{display:grid;grid-template-columns:180px 1fr 80px;gap:8px;align-items:center;font-size:15px}
+.cubuk .ic{height:22px;border-radius:6px;background:var(--cizgi)}
+.cubuk .ic i{display:block;height:100%;border-radius:6px}
+@media (max-width:560px){.cubuk{grid-template-columns:110px 1fr 64px;font-size:13.5px}}
+
+/* sıralama */
+.kutular{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.kutu{min-width:120px;min-height:48px;border:2px dashed var(--cizgi-2);border-radius:10px;display:grid;place-items:center;padding:4px 8px;font-weight:700;font-size:14.5px;color:var(--metin-3);background:#fff;text-align:center}
+.kutu.dolu{border-style:solid;border-color:#2E7D3A;background:#E6F4E6;color:#1B5326}
+.kutular em{font-style:normal;color:var(--metin-3);font-weight:700}
+.secmeler{display:flex;flex-wrap:wrap;gap:8px}
+
+/* adım listesi (elini çek) */
+.basamak{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.basamak li{border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px 8px 40px;position:relative;font-size:15.5px;color:var(--metin-2);background:#fff;transition:background .2s,border-color .2s}
+.basamak li::before{content:attr(data-n);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:13px;display:grid;place-items:center}
+.basamak li.akt{background:#FFF8D6;border-color:#E8B923;color:var(--metin)}
+.basamak li.bit{background:#EEF7EE;border-color:#B9DDB9}
+.sira-sonuc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sira-sonuc span{border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px;background:var(--sek-acik);color:var(--metin-3)}
+.sira-sonuc span.on{background:#E6F4E6;color:#1B5326}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+@keyframes nabiz{0%,100%{opacity:1}50%{opacity:.45}}
+.nabiz{animation:nabiz 1.2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Refleks Mekanizması</h1>
+    <p class="giris">Sıcak bir nesneye dokunduğunda daha "sıcak" demeye fırsat bulmadan elin geri çekilir. Bu karar nerede verilir? <b>Refleks yayındaki</b> yapıları incele, uyartının parmak ucundan kasa kadar izlediği yolu adım adım izle ve <b>diz kapağı refleksinde</b> bir kas kasılırken karşısındaki kasın neden gevşediğini gör.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce bunları bilmelisin:</b> <a href="../sinirsel-iletim/#bolum=yapi">Sinirsel İletim</a> (nöronun yapısı; <b>duyu, ara ve motor nöron</b>; uyartının sinapstan geçişi)</span>
+    <span>👁️ Göz bebeği refleksi için: <a href="../goz/">Göz ve Görme</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="nedir"><span class="no">2</span>Refleks nedir?</button>
+    <button data-adim="yay"><span class="no">3</span>Refleks yayı</button>
+    <button data-adim="cek"><span class="no">4</span>Elini çek!</button>
+    <button data-adim="diz"><span class="no">5</span>Diz kapağı refleksi</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="nedir">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. REFLEKS NEDİR -->
+  <section class="bolum" id="b-nedir">
+    <div class="kart">
+      <h2>Refleks nedir?</h2>
+      <div class="metin">
+        <p>İnsan vücudu belirli uyaranlara karşı <b>refleks</b> adı verilen <b>otomatik ve hızlı</b> tepkiler verir. Refleksler istemsizdir; düşünüp karar vermeden gerçekleşir. <span class="sayfa-no">(s. 77)</span></p>
+        <p>Refleksler <b>vücudu tehlikeli durumlardan korur</b> ya da <b>homeostaziyi korumaya</b> yardımcı olur. <span class="sayfa-no">(s. 85–86)</span></p>
+      </div>
+      <h3 style="margin-top:12px">Vücuttaki refleks örnekleri</h3>
+      <div class="ornekler" id="ornekler"></div>
+    </div>
+
+    <div class="kart">
+      <h2>👁️ Göz bebeği refleksi</h2>
+      <p class="metin">Çok ışıklı bir ortamda göz bebeği küçülürken karanlık bir ortamda büyür. <span class="sayfa-no">(s. 85)</span> Işığı değiştir ve göz bebeğini izle.</p>
+      <div class="iki">
+        <div class="sahne"><svg id="svg-goz" viewBox="0 0 800 380" role="img" aria-label="Işık miktarına göre göz bebeğinin büyüklüğü"></svg></div>
+        <div>
+          <div class="kaydir"><span>🌙</span><input type="range" id="isik" min="0" max="100" value="45" aria-label="Işık miktarı"><span>☀️</span></div>
+          <div class="satir" style="margin-top:6px">
+            <button class="dugme" data-isik="5">🌙 Karanlık oda</button>
+            <button class="dugme" data-isik="45">🏠 Sınıf</button>
+            <button class="dugme" data-isik="95">☀️ Güneşli bahçe</button>
+          </div>
+          <p class="metin" id="goz-yazi" style="margin-top:10px"></p>
+          <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Göz bebeğinin büyüklüğünü irisin kasları ayarlar. Bu refleks gözü güçlü ışığın zararından korur, karanlıkta ise göze daha çok ışık girmesini sağlar. Gözün yapısı: <a href="../goz/">Göz ve Görme</a>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h2>🧩 Refleks mi, tekrarla kazanılmış davranış mı?</h2>
+      <p class="metin">Bazı karmaşık davranışlar <b>sık tekrar yapılmasıyla</b> refleks hâline gelir: yüzmek, araba ya da bisiklet kullanmak bunlara örnektir. Dans etmek, örgü örmek ve enstrüman çalmak da <b>refleks benzeri</b> davranışlardır; bunları kazanabilmek için belli bir süre tekrar etmek gerekir. <span class="sayfa-no">(s. 85–86)</span></p>
+      <p class="ince" style="margin-top:0">Gelen davranışı doğru gruba yerleştir.</p>
+      <div class="sinif-kart" id="sinif-kart">—</div>
+      <div class="sinif-dugmeler">
+        <button class="dugme" data-grup="R">⚡ Refleks</button>
+        <button class="dugme" data-grup="T">🔁 Tekrarla refleks hâline gelen davranış</button>
+      </div>
+      <div id="sinif-geri"></div>
+      <div class="satir" style="margin-top:8px"><button class="dugme" id="sinif-yeniden">Yeniden başlat</button><span class="puan" id="sinif-puan"></span></div>
+    </div>
+
+    <div class="kart">
+      <h2>🏎️ Tepki süreni ölç</h2>
+      <p class="metin">Yarış arabası pilotları tepki sürelerini kısaltmak için ekranda hızla yanıp sönen ışıklardan doğru rengi yakalamaya çalışır. <span class="sayfa-no">(s. 85)</span> Sen de dene: alan <b>yeşile</b> döndüğü anda dokun.</p>
+      <div class="tepki-alan hazir" id="tepki-alan" role="button" tabindex="0" aria-live="polite">Başlamak için dokun<small>5 deneme yapacaksın</small></div>
+      <div class="cubuklar" id="tepki-cubuk"></div>
+      <div class="ekbilgi" id="tepki-ek" hidden><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Işığı görüp dokunmak <b>istemli</b> bir harekettir: uyartı gözden beyne gider, beyin karar verir, cevap omurilikten kasa iner. Bu yolda çok sayıda ara nöron ve sinaps vardır; yetişkinlerde bu süre çoğunlukla 0,2–0,3 saniyedir. Diz kapağı refleksinde ise uyartı beyne uğramaz, yalnızca omurilikten geçer; kasın tepki vermesi yaklaşık 0,02–0,03 saniye sürer. Egzersizle tepki süresi kısalabilir ama refleks kadar kısalmaz.</div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="yay">Sonraki adım: Refleks yayı →</button></div>
+  </section>
+
+  <!-- 3. REFLEKS YAYI -->
+  <section class="bolum" id="b-yay">
+    <div class="kart">
+      <h2>Refleks yayı</h2>
+      <p class="metin">Bir refleksin gerçekleşmesi sırasında uyaranın vücutta izlediği sinirsel ileti yoluna <b>refleks yayı</b> denir. Refleks yayında ilk olarak duyu nöronu uyaranı algılar ve sinyali merkezî sinir sistemine iletir. Bu bilgi ara nöronda değerlendirilir, yanıt oluşturulur. Motor nöron, ara nörondan aldığı yanıtı hedef organa (kas ya da bez) ileterek refleksin gerçekleşmesini sağlar. <span class="sayfa-no">(s. 77)</span></p>
+      <div class="foto">
+        <img src="refleks-yayi.webp" width="2040" height="1148" alt="Refleks yayı: parmak ucuna batan iğne, kol boyunca yeşil duyu nöronu, omurilik kesitinde kırmızı ara nöron ve mavi motor nöron, pazı kası; deri ve kas lifleri için iki büyütme çemberi">
+        <svg id="svg-yay" viewBox="0 0 2720 1530" role="img" aria-label="Refleks yayı görseli; yapılara dokun"></svg>
+      </div>
+      <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve vurgular kodla eklenmiştir.</p>
+      <div class="lejant"><span><i style="background:#58D36E"></i>Duyu nöronu</span><span><i style="background:#F05454"></i>Ara nöron</span><span><i style="background:#4B9BFF"></i>Motor nöron</span></div>
+      <p class="ince" style="margin:10px 0 4px">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
+      <div class="kontrol" id="kon-yay"></div>
+      <div class="parca-kart" id="parca-kart"></div>
+    </div>
+    <div class="kart">
+      <h2>🎯 Yapıyı bul</h2>
+      <p class="ince" style="margin-top:0">Görevi oku, sonra yukarıdaki görselde o yapıya dokun. Görsel ekranda değilse yukarı kaydır.</p>
+      <p class="bul-gorev" id="bul-gorev"></p>
+      <div id="bul-geri"></div>
+      <div class="satir" style="margin-top:8px">
+        <button class="dugme ana" id="bul-basla">Oyunu başlat</button>
+        <button class="dugme" id="bul-gec" disabled>Bu görevi geç</button>
+        <span class="puan" id="bul-puan"></span>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>✅ Kontrol noktası: refleks yayını sırala</h2>
+      <p class="metin">Refleks yayında görev alan yapıları uyartının geçiş sırasına göre kutulara yerleştir. Aşağıdaki seçeneklerden sırayla dokun. <span class="sayfa-no">(s. 87)</span></p>
+      <div class="kutular" id="sira-kutular"></div>
+      <div class="secmeler" id="sira-secmeler"></div>
+      <div id="sira-geri"></div>
+      <div class="satir" style="margin-top:8px"><button class="dugme" id="sira-yeniden">Yeniden başlat</button></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="cek">Sonraki adım: Elini çek! →</button></div>
+  </section>
+
+  <!-- 4. ELİNİ ÇEK -->
+  <section class="bolum" id="b-cek">
+    <div class="kart">
+      <h2>Elini çek! Uyartının yolculuğu</h2>
+      <p class="metin">Parmağına iğne battığında elin ani ve otomatik olarak çekilir. Ancak bu basit işlem birçok basamağı içerir. <span class="sayfa-no">(s. 87)</span></p>
+      <p class="ince" style="margin-top:-4px">Kitaptaki örnekte uyaran <b>sıcak bir nesnedir</b>; orada uyaranı deri yüzeyindeki <b>sıcaklık reseptörleri</b> algılar. Uyaran ve reseptör değişse de refleks yayı aynıdır.</p>
+      <div class="foto">
+        <img src="refleks-yayi.webp" width="2040" height="1148" alt="Refleks yayı görseli; uyartının yolu kodla canlandırılır">
+        <svg id="svg-cek" viewBox="0 0 2720 1530" role="img" aria-label="Uyartının refleks yayındaki yolculuğu"></svg>
+      </div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="cek-basla">📌 İğne batsın</button>
+        <span class="ince">Animasyon yavaşlatılmıştır; gerçekte el göz açıp kapayıncaya kadar, bir saniyeden çok daha kısa sürede çekilir.</span>
+      </div>
+      <div class="iki" style="margin-top:6px">
+        <ol class="basamak" id="cek-basamak">
+          <li data-n="1">İğnenin batmasıyla parmak ucu derisindeki <b>reseptörler</b> uyarılır ve bir uyartı oluşturur.</li>
+          <li data-n="2">Reseptör uyartıyı <b>duyu nöronuna</b> iletir.</li>
+          <li data-n="3">Duyu nöronunu geçen uyartı omurilikteki <b>ara nörona</b> gelir. Ara nöronda tepki oluşur.</li>
+          <li data-n="4">Bu tepki uyartısı <b>motor nörona</b> taşınır.</li>
+          <li data-n="5">Motor nöron bu uyartıyı koldaki kaslara (<b>efektör organa</b>) ilettiğinde <b>el çekilir</b>.</li>
+        </ol>
+        <div>
+          <div class="oz"><b>🧠 Peki acıyı ne zaman hissederiz?</b><span>Refleks sürecinin tamamı <b>ilgili kaslar ve omurilik</b> arasında gerçekleşir. Acı hissi, uyartının <b>beyne</b> iletilmesi sonucunda meydana gelir. Kitaptaki sıcak nesne örneğinde de böyledir: uyartı beyne ulaşınca elde sıcaklık ve acı hissi oluşur, beynin devreye girmesiyle elin soğuk suya tutulması gerektiği yönünde bir tepki oluşur. <span class="sayfa-no">(s. 87)</span></span></div>
+          <p class="ince" style="margin:10px 0 0">Olayların sırası:</p>
+          <div class="sira-sonuc" id="cek-sira"><span data-k="1">1. El çekilir</span><span data-k="2">2. Acı hissedilir</span><span data-k="3">3. Bilinçli tepki: parmağına bakarsın</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Omurilik refleksin merkezidir</h2>
+      <p class="metin">Omurilik; refleks faaliyetlerinin kontrolü, çevreden gelen uyartıların beyne iletimi ve beyinden çıkan motor cevapların ilgili efektör organlara ulaştırılması işlevlerini üstlenir. <span class="sayfa-no">(s. 81)</span></p>
+      <div class="uyari">💡 Omuriliğin beyinle bağlantısı kesilmiş olsa bile bazı basit refleksler devam edebilir; örneğin ağrı ya da acı uyaranlarından uzaklaşma. <span class="sayfa-no">(s. 81, Bilgi Kutusu)</span></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="diz">Sonraki adım: Diz kapağı refleksi →</button></div>
+  </section>
+
+  <!-- 5. DİZ KAPAĞI -->
+  <section class="bolum" id="b-diz">
+    <div class="kart">
+      <h2>Diz kapağı refleksi</h2>
+      <p class="metin">Bazı refleks yaylarında üç, bazılarında ise iki farklı nöron tipi görev alır. İki nöronlu refleks yayının en iyi örneği <b>diz kapağı refleksidir</b>. İki nöronlu refleks yayında <b>duyu nöronu ve motor nöron</b> görev yapar; ara nöron bulunmaz. <span class="sayfa-no">(s. 77, 86)</span></p>
+      <div class="foto">
+        <img src="diz-kapagi.webp" width="2040" height="1148" alt="Diz kapağı refleksi: çekiç diz kapağının altına vurur; uyluktaki yeşil duyu nöronu omurilikte doğrudan mavi motor nörona, ayrıca kırmızı ara nöron üzerinden mor motor nörona bağlanır; mavi ön uyluk kasına, mor arka uyluk kasına gider; bacak öne fırlar">
+        <svg id="svg-diz" viewBox="0 0 2720 1530" role="img" aria-label="Diz kapağı refleksinde uyartının yolu"></svg>
+      </div>
+      <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; oklar, vurgular ve halkalar kodla eklenmiştir.</p>
+      <div class="lejant"><span><i style="background:#58D36E"></i>Duyu nöronu</span><span><i style="background:#4B9BFF"></i>Motor nöron → ön uyluk kası (kasılır)</span><span><i style="background:#F05454"></i>Ara nöron</span><span><i style="background:#C97BFF"></i>Motor nöron → arka uyluk kası (gevşer)</span></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="diz-basla">🔨 Çekiçle vur</button>
+        <button class="dugme on" data-dizmod="ikisi">İki yol birlikte</button>
+        <button class="dugme" data-dizmod="kas">Yalnız kasılma yolu</button>
+        <button class="dugme" data-dizmod="gev">Yalnız gevşeme yolu</button>
+      </div>
+      <p class="metin" id="diz-yazi" style="margin-top:10px;min-height:3.2em"></p>
+      <div class="lejant"><span>◎ <b style="color:#2F7BE0">İçe daralan halkalar:</b>&nbsp;kas kasılıyor</span><span>◎ <b style="color:#9B4FD8">Dışa genişleyen dalgalar:</b>&nbsp;kas gevşiyor</span></div>
+    </div>
+    <div class="kart">
+      <h2>Bir kas kasılırken diğeri neden gevşer?</h2>
+      <div class="uc">
+        <div class="oz"><b>① Kasılma yolu (iki nöronlu)</b><span>Duyu nöronu uyartıyı omurilikte <b>ara nörona uğramadan</b> doğrudan motor nörona aktarır. Motor nöron uyartıyı <b>ön uyluk kasına</b> götürür; kas kasılır.</span></div>
+        <div class="oz"><b>② Gevşeme yolu (üç nöronlu)</b><span>Aynı duyu nöronunun diğer ucu bir <b>ara nörona</b> uğrar. Ara nöron, ayrı bir motor nöronla uyluğun <b>arka kasına</b> ulaşır ve bu kasın <b>gevşemesini</b> sağlar.</span></div>
+        <div class="oz"><b>③ Sonuç</b><span>Ön kas kasılıp arka kas gevşediği için diz açılır ve <b>bacak ileri doğru düzleşir</b>.</span></div>
+      </div>
+      <p class="metin" style="margin-top:12px">Hareket sırasında çizgili kasların çoğu <b>çift olarak ve zıt şekilde</b> çalışır: kas çiftlerinden biri kasılırken diğeri gevşer. Bu şekilde birbirine zıt çalışan kaslara <b>antagonist kaslar</b> denir. Diz kapağı refleksinde ön uyluk kası <b>açıcı kas</b>, arka uyluk kası <b>bükücü kas</b> olarak çalışır. <span class="sayfa-no">(s. 96)</span></p>
+      <p class="ince" style="margin:0">Antagonist kaslar ders kitabında 1.9 Harekete Dayalı Tepki konusunda (s. 96) ayrıntılı işlenir.</p>
+    </div>
+    <div class="kart">
+      <h2>İki nöronlu ve üç nöronlu refleks yayı</h2>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th></th><th>Diz kapağı refleksi (kasılma yolu)</th><th>Sıcak nesneden eli çekme</th></tr></thead>
+          <tbody>
+            <tr><th>Nöron sayısı</th><td>İki: duyu nöronu → motor nöron</td><td>Üç: duyu nöronu → ara nöron → motor nöron</td></tr>
+            <tr><th>Ara nöron</th><td>Yok</td><td>Var (omurilikte)</td></tr>
+            <tr><th>Reseptör</th><td>Uyluktaki kasın içinde</td><td>Derideki sıcaklık reseptörleri</td></tr>
+            <tr><th>Efektör</th><td>Ön uyluk kası kasılır, bacak öne fırlar</td><td>Koldaki kas kasılır, el çekilir</td></tr>
+            <tr><th>Merkez</th><td>Omurilik</td><td>Omurilik</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Diz kapağı refleksinde reseptör, kasın içindeki <b>kas iğciği</b> adlı özel yapıdır. Çekiç diz kapağının altındaki kirişe vurunca ön uyluk kası bir anlık gerilir; kas iğciği bu gerilmeyi algılar. Hekimler bu refleksi çekiçle deneyerek omuriliğin ve sinirlerin sağlıklı çalışıp çalışmadığını kontrol eder.</div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonuç →</button></div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li><b>Refleks</b>, belirli uyaranlara karşı verilen otomatik, hızlı ve istemsiz tepkidir. Refleksler vücudu korur ve homeostazinin sağlanmasına yardımcı olur.</li>
+        <li>Öksürme, hapşırma, yutkunma, emme, göz bebeğinin büyüyüp küçülmesi, diz kapağı refleksi ve peristaltik hareketler refleks örnekleridir. Yüzmek, bisiklet ve araba kullanmak <b>sık tekrarla</b> refleks hâline gelen davranışlardır.</li>
+        <li>Uyaranın vücutta izlediği sinirsel ileti yoluna <b>refleks yayı</b> denir: uyaran → reseptör → duyu nöronu → ara nöron → motor nöron → efektör organ → hareket.</li>
+        <li>Duyu nöronları omuriliğe <b>dorsal kökten</b> girer, motor nöronlar <b>ventral kökten</b> çıkar. Omurilikte gri madde içte, ak madde dışta bulunur.</li>
+        <li>Refleks sürecinin tamamı <b>kaslar ve omurilik</b> arasında gerçekleşir; bu yüzden el, acı hissedilmeden <b>önce</b> çekilir. Acı hissi uyartı beyne ulaşınca oluşur.</li>
+        <li><b>Diz kapağı refleksi</b> iki nöronludur: ara nöron bulunmaz. Ön uyluk kası kasılırken antagonisti olan arka uyluk kası ara nöron ve ayrı bir motor nöron aracılığıyla gevşer; bacak düzleşir.</li>
+      </ul>
+      <div class="yonlendir"><span>⚡ Nöronların yapısı ve sinaps: <a href="../sinirsel-iletim/">Sinirsel İletim</a></span><span>👁️ Duyu organları: <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a></span><span>🍽️ Peristaltik hareket: <a href="../insanda-sindirim-sistemi/">İnsanda Sindirim Sistemi</a></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 7. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.8 Refleks Mekanizması, 1.8.1 Refleksler (s. 84–87); refleks yayı, efektör organ ve omurilik 1.7.1 (s. 76–81); antagonist kaslar 1.9 (s. 96). Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Refleks yayı ve diz kapağı görselleri yapay zekâ (Google Gemini) ile üretilmiştir; göz şeması ve tüm vurgular kodla özgün olarak çizilmiştir. Animasyon süreleri temsilîdir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function f(v) { return Math.round(v * 10) / 10; }
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + (o.b || 16) + '" text-anchor="' + (o.a || 'middle') + '" fill="' + (o.r || '#26302B') + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : '') + (o.k ? ' stroke="' + o.k + '" stroke-width="' + (o.kw || 6) + '" paint-order="stroke" stroke-linejoin="round"' : '') + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '>' + t + '</text>';
+}
+function daire(x, y, r, dolgu, kenar, k, ek) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function cizgi(x1, y1, x2, y2, renk, k, ek) { return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + renk + '" stroke-width="' + (k || 2) + '" stroke-linecap="round"' + (ek || '') + '/>'; }
+function elips(e, dolgu, kenar, k, ek) { return '<ellipse cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" rx="' + f(e[2]) + '" ry="' + f(e[3]) + '" transform="rotate(' + (e[4] || 0) + ' ' + f(e[0]) + ' ' + f(e[1]) + ')" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + k + '"' : '') + (ek || '') + '/>'; }
+function noktalar(p) { return p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' '); }
+function cokgen(p, renk, k, ek) { return '<polyline points="' + noktalar(p) + '" fill="none" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round" stroke-linejoin="round"' + (ek || '') + '/>'; }
+var YESIL = '#58D36E', KIRMIZI = '#F05454', MAVI = '#4B9BFF', MOR = '#C97BFF', SARI = '#FFD54A', KOYU = '#0B1220';
+
+/* ---------- yol yardımcıları ---------- */
+function yolHazirla(p) { var L = [0]; for (var i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p: p, L: L, top: L[L.length - 1] }; }
+function yolNokta(Y, u) {
+  var d = cl(u, 0, 1) * Y.top, j = 1;
+  while (j < Y.L.length - 1 && Y.L[j] < d) j++;
+  var t = (d - Y.L[j - 1]) / (Y.L[j] - Y.L[j - 1] || 1);
+  return [lerp(Y.p[j - 1][0], Y.p[j][0], t), lerp(Y.p[j - 1][1], Y.p[j][1], t), j];
+}
+function yolParca(Y, u) { var n = yolNokta(Y, u), a = Y.p.slice(0, n[2]); a.push([n[0], n[1]]); return a; }
+// akan uyartı: geçtiği yer parlar, başta parlak bir nokta
+function akis(Y, u, renk) {
+  if (u <= 0) return '';
+  var a = yolParca(Y, u), s = '';
+  s += cokgen(a, renk, 30, ' opacity=".35"');
+  s += cokgen(a, renk, 12);
+  if (u < 1) { var n = yolNokta(Y, u); s += daire(n[0], n[1], 30, 'rgba(255,255,255,.35)'); s += daire(n[0], n[1], 17, '#fff', renk, 7); }
+  return s;
+}
+function segMesafe(x, y, a, b) {
+  var dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? cl(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, 1) : 0;
+  return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
+}
+function yolaYakin(p, x, y, r) { for (var i = 1; i < p.length; i++) if (segMesafe(x, y, p[i - 1], p[i]) <= r) return true; return false; }
+function elipsIcinde(e, x, y) { var a = -(e[4] || 0) * Math.PI / 180, dx = x - e[0], dy = y - e[1], u = dx * Math.cos(a) - dy * Math.sin(a), v = dx * Math.sin(a) + dy * Math.cos(a); return (u * u) / (e[2] * e[2]) + (v * v) / (e[3] * e[3]) <= 1; }
+// halkalar: içe daralan (kasılma) / dışa genişleyen (gevşeme)
+function halkalar(e, T, ice, renk) {
+  var s = '';
+  for (var k = 0; k < 3; k++) {
+    var ph = ((T / 1.5) + k / 3) % 1;
+    var sc = ice ? 1.25 - 1.1 * ph : 0.15 + 1.1 * ph;
+    var op = ph < 0.2 ? ph / 0.2 : ph > 0.75 ? (1 - ph) / 0.25 : 1;
+    s += elips([e[0], e[1], e[2] * sc, e[3] * sc, e[4]], 'none', renk, 10, ' opacity="' + f(op) + '"');
+  }
+  return s;
+}
+function etiketKutu(x, y, t, renk, b) {
+  b = b || 46; var w = t.length * b * 0.53 + 40;
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - b * 0.95) + '" width="' + f(w) + '" height="' + f(b * 1.35) + '" rx="16" fill="rgba(11,18,32,.85)" stroke="' + renk + '" stroke-width="4"/>' + yazi(x, y, t, { b: b, r: renk, w: 700 });
+}
+function oklu(x1, y1, x2, y2, renk, k) {
+  var a = Math.atan2(y2 - y1, x2 - x1), h = 40;
+  return cizgi(x1, y1, x2 - h * 0.6 * Math.cos(a), y2 - h * 0.6 * Math.sin(a), renk, k, ' stroke-dasharray="26 18"') +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - h * Math.cos(a) + h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) - h * 0.6 * Math.cos(a)) + ' ' + f(x2 - h * Math.cos(a) - h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) + h * 0.6 * Math.cos(a)) + '" fill="' + renk + '"/>';
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function hashYaz() {
+  var h = '#bolum=' + aktifBolum;
+  if (aktifBolum === 'yay' && YS.sec) h += '&parca=' + YS.sec;
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  hashYaz();
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  if (b.dataset.parca) parcaSec(b.dataset.parca);
+  adimaGit(b.dataset.git);
+});
+
+/* =====================================================================
+   2. REFLEKS NEDİR
+   ===================================================================== */
+var ORNEK = [
+  { ad: 'Öğürme', m: 'Tadı veya kokusu kötü bir yemek yanlışlıkla yenince vücut öğürür; zehirlenmenin önüne geçilir.', e: 'koru' },
+  { ad: 'Göz bebeği refleksi', m: 'Çok ışıklı ortamda göz bebeği küçülür, karanlıkta büyür.', e: 'koru' },
+  { ad: 'Yutkunma', m: 'Ağza alınan ya da yutağa gelen besin ya da sıvı otomatik şekilde yutulur.', e: 'home' },
+  { ad: 'Emme', m: 'Bebekler yanaklarına dokunulduğunda o tarafa dönüp ağızlarını açar.', e: 'home' },
+  { ad: 'Öksürme', m: 'Yutağa kaçan bir parçanın soluk borusuna gitmesi engellenir.', e: 'koru' },
+  { ad: 'Hapşırma', m: 'Burun; toz, polen, küf, bakteri ve yabancı maddelerden akciğerden gelen hava ile temizlenir.', e: 'koru' },
+  { ad: 'Ani sesten kaçma', m: 'Ani ve şiddetli bir ses karşısında sesin kaynağından kaçma eğilimi gösterilir.', e: 'koru' },
+  { ad: 'Diz kapağı refleksi', m: 'Diz kapağına vurulduğunda ayak ileri doğru istemsiz hareket eder.', e: 'koru', git: 'diz' },
+  { ad: 'Peristaltik hareket', m: 'Mide ve bağırsaklarda besinin ilerlemesini sağlayan hareketler de reflekstir.', e: 'home', link: '../insanda-sindirim-sistemi/' }
+];
+$('#ornekler').innerHTML = ORNEK.map(function (o) {
+  return '<div class="ornek"><b>' + o.ad + '</b><span>' + o.m + '</span>' +
+    (o.git ? ' <a href="#" data-git="' + o.git + '" style="font-size:14px;font-weight:700;color:var(--s11-yazi)">İncele →</a>' : '') +
+    (o.link ? ' <a href="' + o.link + '" style="font-size:14px;font-weight:700;color:var(--s11-yazi)">Sindirim sayfası →</a>' : '') +
+    '<br><span class="etk ' + o.e + '">' + (o.e === 'koru' ? '🛡️ Vücudu korur' : '⚖️ Homeostaziye yardım') + '</span></div>';
+}).join('') + '<p class="ince" style="grid-column:1/-1;margin:2px 0 0">Kaynak: s. 85–86. Bazı reflekslerin hem koruyucu hem düzenleyici yönü vardır; etiketler en belirgin işlevi gösterir.</p>';
+
+// Göz bebeği
+var GZ = { isik: 45, cap: 38 };
+function gozHedef() { return lerp(62, 18, GZ.isik / 100); }
+function gozCiz() {
+  var L = GZ.isik / 100, s = '';
+  var bg = 'rgb(' + Math.round(lerp(28, 250, L)) + ',' + Math.round(lerp(34, 244, L)) + ',' + Math.round(lerp(52, 214, L)) + ')';
+  s += '<rect width="800" height="380" fill="' + bg + '"/>';
+  if (L > 0.55) s += daire(720, 70, lerp(10, 46, (L - 0.55) / 0.45), '#FFE082', '#FFB300', 4);
+  s += '<path d="M120,190 Q400,-10 680,190 Q400,390 120,190 Z" fill="#FAFAF7" stroke="#8D6E63" stroke-width="5"/>';
+  s += daire(400, 190, 118, '#6D8F3F', '#3E5B22', 5);
+  for (var i = 0; i < 36; i++) { var a = i * Math.PI / 18; s += cizgi(400 + Math.cos(a) * (GZ.cap + 6), 190 + Math.sin(a) * (GZ.cap + 6), 400 + Math.cos(a) * 112, 190 + Math.sin(a) * 112, 'rgba(40,60,20,.35)', 3); }
+  s += daire(400, 190, GZ.cap, '#101010');
+  s += daire(370, 160, 14, 'rgba(255,255,255,.85)');
+  s += '<path d="M110,190 Q400,-40 690,190" fill="none" stroke="#5D4037" stroke-width="10" stroke-linecap="round"/>';
+  s += yazi(400, 362, 'Göz bebeği çapı: ' + (GZ.cap / 8).toFixed(1).replace('.', ',') + ' mm (temsilî)', { b: 24, r: L > 0.5 ? '#26302B' : '#fff', w: 700 });
+  $('#svg-goz').innerHTML = s;
+}
+function gozYazi() {
+  var L = GZ.isik;
+  $('#goz-yazi').innerHTML = L < 25 ? '🌙 <b>Karanlık:</b> göz bebeği <b>büyür</b>, göze daha çok ışık girer.' : L > 70 ? '☀️ <b>Çok ışık:</b> göz bebeği <b>küçülür</b>, göz güçlü ışıktan korunur.' : '🏠 <b>Orta ışık:</b> göz bebeği orta büyüklükte.';
+}
+$('#isik').addEventListener('input', function () { GZ.isik = +this.value; gozYazi(); });
+document.querySelectorAll('[data-isik]').forEach(function (b) { b.addEventListener('click', function () { GZ.isik = +b.dataset.isik; $('#isik').value = GZ.isik; gozYazi(); }); });
+
+// Sınıflama oyunu
+var DAVRANIS = [
+  ['Öksürme', 'R'], ['Bisiklet sürmek', 'T'], ['Göz bebeğinin küçülmesi', 'R'], ['Yüzmek', 'T'], ['Hapşırma', 'R'], ['Araba kullanmak', 'T'],
+  ['Yutkunma', 'R'], ['Örgü örmek', 'T'], ['Bebeğin emmesi', 'R'], ['Enstrüman çalmak', 'T'], ['Diz kapağı refleksi', 'R'], ['Dans etmek', 'T'], ['Mide ve bağırsakta peristaltik hareket', 'R']
+];
+var SN = { sira: [], i: 0, dogru: 0, bekle: false };
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function sinifBasla() { SN.sira = karistir(DAVRANIS); SN.i = 0; SN.dogru = 0; SN.bekle = false; $('#sinif-geri').innerHTML = ''; sinifGoster(); }
+function sinifGoster() {
+  if (SN.i >= SN.sira.length) {
+    $('#sinif-kart').textContent = '🎉 Bitti!';
+    $('#sinif-puan').textContent = SN.sira.length + ' davranıştan ' + SN.dogru + ' doğru';
+    return;
+  }
+  $('#sinif-kart').textContent = SN.sira[SN.i][0];
+  $('#sinif-puan').textContent = (SN.i + 1) + '/' + SN.sira.length + ' · Doğru: ' + SN.dogru;
+}
+document.querySelectorAll('[data-grup]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (SN.bekle || SN.i >= SN.sira.length) return;
+    var d = SN.sira[SN.i], ok = b.dataset.grup === d[1];
+    if (ok) SN.dogru++;
+    $('#sinif-geri').innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru. ' : 'Yanlış. ') + '</b>' + d[0] + (d[1] === 'R' ? ' bir reflekstir: otomatik ve istemsizdir, öğrenilmeden gerçekleşir.' : ' sık tekrar yapılarak refleks hâline gelen bir davranıştır; başlangıçta öğrenilmesi gerekir.') + '</div>';
+    SN.bekle = true; SN.i++;
+    setTimeout(function () { SN.bekle = false; sinifGoster(); }, 1300);
+    sinifGoster(); if (SN.i < SN.sira.length) $('#sinif-kart').textContent = '…';
+  });
+});
+$('#sinif-yeniden').addEventListener('click', sinifBasla);
+sinifBasla();
+
+// Tepki süresi oyunu
+var TP = { durum: 'hazir', t0: 0, zaman: null, sonuc: [] };
+var tAlan = $('#tepki-alan');
+function tepkiYaz(sinif, html) { tAlan.className = 'tepki-alan ' + sinif; tAlan.innerHTML = html; }
+function tepkiBasla() {
+  TP.durum = 'bekle';
+  tepkiYaz('bekle', 'Bekle… <small>Yeşil olunca dokun</small>');
+  TP.zaman = setTimeout(function () { TP.durum = 'simdi'; TP.t0 = performance.now(); tepkiYaz('simdi', 'ŞİMDİ DOKUN!'); }, 1500 + Math.random() * 2500);
+}
+function tepkiCubuk() {
+  var n = TP.sonuc.length; if (!n) { $('#tepki-cubuk').innerHTML = ''; return; }
+  var ort = TP.sonuc.reduce(function (a, b) { return a + b; }, 0) / n, en = Math.min.apply(null, TP.sonuc), M = Math.max(600, ort * 1.2);
+  function c(ad, v, renk) { return '<div class="cubuk"><span>' + ad + '</span><div class="ic"><i style="width:' + f(cl(v / M, 0.01, 1) * 100) + '%;background:' + renk + '"></i></div><b>' + Math.round(v) + ' ms</b></div>'; }
+  $('#tepki-cubuk').innerHTML = c('Senin ortalaman (' + n + ' deneme)', ort, '#E8A33D') + c('En hızlı denemen', en, '#F2C46B') + c('Diz kapağı refleksi*', 25, MAVI) +
+    '<p class="ince" style="margin:0">* Yaklaşık değer; ek bilgi kutusuna bak. 1 saniye = 1000 ms.</p>';
+  $('#tepki-ek').hidden = false;
+}
+function tepkiDokun() {
+  if (TP.durum === 'hazir' || TP.durum === 'bitti' || TP.durum === 'sonuc' || TP.durum === 'erken') {
+    if (TP.durum === 'bitti') TP.sonuc = [];
+    tepkiBasla(); return;
+  }
+  if (TP.durum === 'bekle') { clearTimeout(TP.zaman); TP.durum = 'erken'; tepkiYaz('erken', 'Erken dokundun! <small>Yeşili bekle. Tekrar denemek için dokun.</small>'); return; }
+  if (TP.durum === 'simdi') {
+    var ms = performance.now() - TP.t0; TP.sonuc.push(ms); tepkiCubuk();
+    if (TP.sonuc.length >= 5) { TP.durum = 'bitti'; tepkiYaz('hazir', Math.round(ms) + ' ms <small>5 deneme bitti. Yeniden başlamak için dokun.</small>'); }
+    else { TP.durum = 'sonuc'; tepkiYaz('hazir', Math.round(ms) + ' ms <small>Sonraki deneme için dokun (' + TP.sonuc.length + '/5)</small>'); }
+  }
+}
+tAlan.addEventListener('pointerdown', function (e) { e.preventDefault(); tepkiDokun(); });
+tAlan.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tepkiDokun(); } });
+
+/* =====================================================================
+   3. REFLEKS YAYI (Gemini görseli, 2720 x 1530 koordinat)
+   ===================================================================== */
+var R_DUYU = [[300,694], [313,693], [326,694], [339,695], [352,695], [365,695], [378,696], [391,698], [404,699], [417,700], [431,701], [443,706], [454,711], [465,715], [476,720], [487,725], [498,730], [509,735], [520,741], [529,749], [538,757], [548,765], [557,773], [566,781], [575,790], [584,799], [593,807], [601,816], [610,825], [619,834], [629,842], [638,850], [646,856], [652,864], [660,873], [668,883], [676,892], [685,902], [693,911], [701,920], [709,930], [718,939], [726,949], [734,958], [742,967], [751,977], [759,986], [768,995], [776,1004], [785,1015], [796,1024], [805,1031], [815,1039], [824,1048], [833,1055], [843,1063], [852,1071], [861,1079], [871,1087], [880,1095], [890,1103], [899,1111], [909,1119], [918,1126], [929,1135], [942,1143], [954,1149], [966,1155], [978,1161], [990,1167], [1002,1173], [1019,1180], [1035,1175], [1047,1170], [1059,1165], [1071,1160], [1084,1155], [1096,1150], [1108,1146], [1120,1140], [1126,1129], [1133,1117], [1139,1106], [1146,1095], [1152,1084], [1158,1072], [1165,1061], [1172,1050], [1180,1040], [1183,1027], [1186,1015], [1190,1002], [1194,990], [1198,978], [1202,965], [1205,953], [1208,940], [1211,928], [1214,915], [1217,902], [1219,889], [1220,877], [1222,864], [1223,852], [1225,839], [1226,827], [1227,814], [1229,802], [1230,789], [1231,777], [1232,764], [1233,752], [1235,739], [1236,727], [1237,714], [1238,702], [1239,690], [1241,677], [1243,664], [1244,652], [1246,639], [1248,626], [1250,613], [1252,601], [1254,588], [1255,575], [1256,566], [1261,556], [1267,544], [1273,532], [1278,520], [1283,507], [1287,498], [1296,494], [1308,488], [1321,483], [1333,477], [1345,472], [1358,467], [1370,462], [1382,458], [1393,457], [1406,457], [1419,456], [1431,455], [1444,454], [1457,454], [1470,452], [1482,451], [1495,450], [1508,450], [1520,449], [1533,449], [1546,448], [1559,449], [1572,450], [1585,451], [1597,451], [1610,452], [1623,452], [1636,452], [1649,452], [1662,452], [1676,450], [1688,448], [1701,447], [1714,445], [1726,443], [1739,440], [1751,438], [1761,435], [1771,435], [1783,434], [1795,432], [1807,431], [1819,429], [1831,428], [1844,422], [1855,420], [1866,418], [1878,418], [1889,416], [1899,415], [1910,414], [1920,414], [1930,415], [1940,416], [1950,419], [1960,422], [1970,426], [1980,430], [1989,434], [1998,439], [2006,444], [2014,450], [2022,456], [2030,462], [2038,469], [2046,476], [2055,484], [2064,494], [2072,503], [2080,513], [2088,522], [2095,532], [2101,541], [2106,550], [2109,555], [2118,570]];
+var R_ARA = [[2132, 596], [2140, 612], [2142, 618], [2145, 628], [2150, 639], [2154, 650], [2156, 660], [2159, 670], [2160, 680], [2162, 690], [2163, 700], [2164, 710], [2165, 720], [2164, 730], [2161, 740], [2160, 750], [2158, 755], [2156, 770]];
+var R_MOTOR = [[2156,794], [2150,807], [2141,815], [2132,823], [2122,831], [2113,839], [2103,847], [2094,855], [2084,863], [2074,870], [2064,878], [2054,886], [2043,893], [2033,901], [2023,908], [2012,915], [2002,922], [1992,929], [1981,936], [1972,943], [1962,950], [1951,958], [1939,961], [1927,963], [1915,966], [1903,968], [1891,970], [1881,972], [1871,963], [1859,955], [1847,948], [1836,942], [1832,931], [1828,918], [1823,905], [1817,893], [1811,880], [1810,868], [1809,856], [1808,844], [1807,832], [1806,820], [1806,808], [1805,796], [1805,784], [1805,772], [1805,760], [1806,747], [1806,735], [1805,722], [1805,709], [1805,696], [1804,684], [1802,671], [1800,658], [1799,645], [1797,633], [1795,621], [1791,610], [1787,597], [1784,585], [1781,572], [1778,559], [1776,546], [1776,539], [1770,534], [1761,524], [1753,514], [1749,509], [1745,510], [1733,508], [1721,505], [1709,502], [1697,499], [1685,496], [1674,493], [1662,489], [1650,485], [1639,481], [1627,480], [1614,478], [1602,476], [1589,475], [1576,473], [1564,472], [1551,471], [1538,471], [1525,470], [1513,470], [1500,469], [1488,469], [1476,470], [1464,470], [1452,470], [1440,471], [1428,472], [1416,473], [1404,474], [1392,475], [1380,475], [1368,479], [1354,483], [1341,487], [1328,491], [1315,495], [1305,497], [1302,506], [1297,518], [1291,529], [1285,540], [1278,552], [1272,563], [1266,574], [1260,584], [1258,594], [1255,606], [1252,618], [1250,630], [1247,642], [1244,654], [1241,666], [1238,678], [1236,690], [1233,702], [1230,715], [1227,727], [1224,740], [1222,752], [1218,765], [1215,777], [1212,789], [1208,804], [1198,815], [1190,824], [1181,834], [1173,844], [1160,850]];
+var R_DORSAL = [[1720, 470], [1790, 420], [1844, 384], [1920, 410], [1990, 450]];
+var R_VENTRAL = [[1995, 925], [1950, 955], [1880, 975], [1832, 945], [1812, 880], [1810, 760], [1810, 620], [1790, 520], [1720, 470]];
+var R_IGNE = [[300, 690], [130, 1000]];
+var E_PAZI = [1130, 840, 62, 175, -8], C_KAS = [1556, 1224, 232], C_DERI = [606, 344, 248];
+var E_GRI = [2250, 690, 270, 170, 0], E_AK = [2250, 705, 372, 302, 0];
+
+var PARCA = {
+  uyaran: { ad: 'Uyaran', m: ['Refleksi başlatan iç ya da dış etkidir.', 'Görselde parmağa batan iğne; kitaptaki örnekte sıcak bir nesne (sıcaklık uyaranı).'], s: '87' },
+  reseptor: { ad: 'Reseptör', m: ['Uyaranı algılayan yapıdır. Sıcak nesneye dokunulduğunda deri yüzeyindeki <b>sıcaklık reseptörleri</b> ısıyı algılar ve bir uyartı oluşturur.', 'Reseptör uyartıyı duyu nöronuna iletir.', 'Büyütme çemberinde parmak ucu derisi ve derideki reseptörler görülüyor.'], s: '87', ek: 'Deride sıcaklık, soğuk, dokunma, basınç ve ağrı gibi farklı uyaranları algılayan farklı reseptörler bulunur. İğne batmasını ağrı (acı) reseptörleri algılar.' },
+  duyu: { ad: 'Duyu nöronu', m: ['Uyaranları reseptörler yoluyla alıp <b>merkezî sinir sistemine</b> (burada omuriliğe) iletir.', 'Dendritleri reseptörlerle, aksonları diğer nöronlarla bağlantı kurar.', 'Görselde <b>yeşil</b> renkte.'], s: '76', ek: 'Duyu nöronlarının hücre gövdeleri omuriliğin hemen dışında, dorsal kök üzerindeki şişkinlikte (omurilik siniri düğümü, gangliyon) bulunur. Görselde yeşil nöronun gövdesi bu şişkinliğin içinde.' },
+  dorsal: { ad: 'Dorsal kök', m: ['Omuriliğin <b>sırt kısmındaki</b> sinir demetidir; <b>duyu nöronları</b> bu yoldan omuriliğe girer.', 'Duyu nöronlarının çoğu omurilikte çapraz yaparak beyne gider.'], s: '81', ek: 'Dorsal kök ile ventral kök omuriliğin hemen dışında birleşerek omurilik sinirini oluşturur; görselde iki lif aynı sinirin içinde kola gidiyor. Omurilikten 31 çift sinir demeti çıkar (s. 82).' },
+  ara: { ad: 'Ara nöron', m: ['Çoğunlukla beyin ve omurilikte bulunur; <b>duyu ve motor nöronlar arasında bağlantı</b> kurar.', 'Duyu nöronunu geçen uyartı omurilikteki ara nörona gelir; <b>ara nöronda tepki oluşur</b>.', 'Diz kapağı refleksi gibi bazı iki nöronlu reflekslerde ara nöron bulunmaz.'], s: '76–77, 87' },
+  gri: { ad: 'Gri madde', m: ['Omuriliğin <b>iç kısmında</b> bulunan, kelebek biçimli bölgedir.', 'Gri madde <b>nöron gövdelerinden</b> oluşur. Ara nöron ve motor nöronun gövdesi burada.'], s: '79, 81' },
+  ak: { ad: 'Ak madde', m: ['Omuriliğin <b>dış kısmında</b> bulunur.', 'Miyelinli nöronların <b>akson</b> kısımlarından oluşur; miyelin kılıftaki lipoprotein beyaz göründüğü için bu adı alır.', 'Beyinde tersine ak madde içte, gri madde dışta bulunur.'], s: '79, 81' },
+  omurilik: { ad: 'Omurilik', m: ['Omurlar arasından geçen sinir demetlerinden oluşur; boyundan kuyruk sokumuna kadar uzanır, yaklaşık 45 cm uzunluğundadır.', 'Refleks faaliyetlerini kontrol eder, uyartıları beyne iletir ve beyinden çıkan cevapları efektör organlara ulaştırır.', 'Refleks sürecinin tamamı ilgili kaslar ve omurilik arasında gerçekleşir.'], s: '81, 87' },
+  ventral: { ad: 'Ventral kök', m: ['Omuriliğin <b>karın kısmındaki</b> sinir demetidir; <b>motor nöronlar</b> bu yoldan omurilikten çıkar.'], s: '81' },
+  motor: { ad: 'Motor nöron', m: ['Merkezî sinir sisteminde oluşan cevabı (motor çıktı) ilgili <b>kas veya salgı bezine</b> iletir.', 'Dendritleri ara nöronlarla, aksonları tepki organlarıyla bağlantılıdır.', 'Görselde <b>mavi</b>; hücre gövdesi gri maddede, aksonu ventral kökten çıkıp kola gider.'], s: '77' },
+  efektor: { ad: 'Efektör organ (kas)', m: ['Tepkinin gözlendiği kas, salgı bezi gibi organlara <b>efektör organ (tepki organı)</b> denir.', 'Motor nöron uyartıyı eldeki kaslara ilettiğinde kas kasılır ve <b>el çekilir</b>.', 'Büyütme çemberinde motor nöron uçlarının kas liflerine ulaştığı görülüyor.'], s: '77, 87' }
+};
+var PARCA_SIRA = ['uyaran', 'reseptor', 'duyu', 'dorsal', 'ara', 'gri', 'ak', 'omurilik', 'ventral', 'motor', 'efektor'];
+// etiket: [yazı x, y, hiza, çizgi ucu x, y]
+var LBL = {
+  uyaran: [70, 1100, 'start', 160, 960], reseptor: [606, 70, 'middle', 606, 96], duyu: [1480, 380, 'middle', 1480, 436],
+  dorsal: [1880, 280, 'middle', 1844, 360], ara: [2400, 560, 'start', 2160, 640], gri: [2560, 1110, 'middle', 2400, 780],
+  ak: [2560, 340, 'middle', 2490, 520], omurilik: [2250, 1110, 'middle', 2250, 1012], ventral: [1900, 1110, 'middle', 1880, 980],
+  motor: [2400, 830, 'start', 2180, 800], efektor: [1830, 1330, 'start', 1770, 1290]
+};
+function vurguCiz(id, renk) {
+  var s = '', k = ' class="nabiz"';
+  var yolCiz = function (p, kal) { return cokgen(p, renk, kal || 26, ' opacity=".45"' + k) + cokgen(p, renk, 8, k); };
+  if (id === 'uyaran') s += yolCiz(R_IGNE, 40);
+  else if (id === 'reseptor') { s += daire(300, 694, 46, 'rgba(255,213,74,.2)', renk, 7, k); s += daire(C_DERI[0], C_DERI[1], C_DERI[2], 'none', renk, 9, k); }
+  else if (id === 'duyu') s += yolCiz(R_DUYU);
+  else if (id === 'dorsal') { s += yolCiz(R_DORSAL, 44); s += daire(1844, 384, 58, 'none', renk, 7, k); }
+  else if (id === 'ara') s += yolCiz(R_ARA);
+  else if (id === 'motor') s += yolCiz(R_MOTOR);
+  else if (id === 'ventral') s += yolCiz(R_VENTRAL, 44);
+  else if (id === 'efektor') { s += elips(E_PAZI, 'rgba(255,213,74,.15)', renk, 8, k); s += daire(C_KAS[0], C_KAS[1], C_KAS[2], 'none', renk, 9, k); }
+  else if (id === 'gri') s += elips(E_GRI, 'rgba(255,213,74,.15)', renk, 8, k);
+  else if (id === 'ak' || id === 'omurilik') s += elips(E_AK, 'rgba(255,213,74,.10)', renk, 8, k);
+  return s;
+}
+function etiketCiz(id, renk) {
+  var L = LBL[id];
+  return cizgi(L[0] + (L[2] === 'end' ? 8 : L[2] === 'start' ? -8 : 0), L[1] - 14, L[3], L[4], renk, 5) +
+    yazi(L[0], L[1] + 26, PARCA[id].ad, { b: 50, a: L[2], r: '#fff', w: 700, k: KOYU, kw: 11 });
+}
+function vurusBul(x, y) {
+  if (yolaYakin(R_ARA, x, y, 32)) return 'ara';
+  if (Math.hypot(x - 2156, y - 794) < 34) return 'motor';
+  if (yolaYakin(R_IGNE, x, y, 42)) return 'uyaran';
+  if (Math.hypot(x - 1844, y - 384) < 62 || yolaYakin(R_DORSAL.slice(0, 2), x, y, 40)) return 'dorsal';
+  if (yolaYakin(R_DUYU, x, y, 36)) return 'duyu';
+  if (yolaYakin(R_VENTRAL, x, y, 40)) return 'ventral';
+  if (yolaYakin(R_MOTOR, x, y, 36)) return 'motor';
+  if (elipsIcinde(E_PAZI, x, y) || Math.hypot(x - C_KAS[0], y - C_KAS[1]) < C_KAS[2]) return 'efektor';
+  if (Math.hypot(x - 300, y - 694) < 50 || Math.hypot(x - C_DERI[0], y - C_DERI[1]) < C_DERI[2]) return 'reseptor';
+  if (elipsIcinde(E_GRI, x, y)) return 'gri';
+  if (elipsIcinde(E_AK, x, y)) return 'ak';
+  return null;
+}
+var YS = { sec: 'duyu', ad: false, bul: null };
+var konYay = $('#kon-yay');
+(function () {
+  var d = document.createElement('div'); d.className = 'satir';
+  PARCA_SIRA.forEach(function (id) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.dataset.p = id; b.textContent = PARCA[id].ad.replace(/ \(.*\)/, '');
+    b.addEventListener('click', function () { parcaSec(id); });
+    d.appendChild(b);
+  });
+  var a = document.createElement('button'); a.className = 'dugme'; a.id = 'ad-goster'; a.textContent = '🏷️ Tüm adları göster';
+  a.addEventListener('click', function () { YS.ad = !YS.ad; a.classList.toggle('on', YS.ad); yayCiz(); });
+  d.appendChild(a);
+  konYay.appendChild(d);
+})();
+function parcaSec(id) {
+  if (!PARCA[id]) return;
+  YS.sec = id;
+  konYay.querySelectorAll('[data-p]').forEach(function (b) { b.classList.toggle('on', b.dataset.p === id); });
+  var P = PARCA[id];
+  $('#parca-kart').innerHTML = '<h3>' + P.ad + '</h3><ul>' + P.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<p class="sayfa-no" style="margin:6px 0 0">(s. ' + P.s + ')</p>' +
+    (P.ek ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + P.ek + '</div>' : '');
+  yayCiz(); hashYaz();
+}
+function yayCiz() {
+  var s = '', vurgu = YS.bul ? null : YS.sec;
+  if (vurgu) s += vurguCiz(vurgu, SARI);
+  if (YS.ad && !YS.bul) PARCA_SIRA.forEach(function (id) { s += etiketCiz(id, 'rgba(255,255,255,.85)'); });
+  else if (vurgu) s += etiketCiz(vurgu, SARI);
+  if (YS.bul && YS.bul.isaret) { var m = YS.bul.isaret; s += daire(m[0], m[1], 42, 'none', m[2], 9); }
+  $('#svg-yay').innerHTML = s;
+}
+$('#svg-yay').addEventListener('pointerdown', function (e) {
+  var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2720, y = (e.clientY - r.top) / r.height * 1530;
+  var id = vurusBul(x, y);
+  if (YS.bul) { bulCevap(id, x, y); return; }
+  if (id) parcaSec(id);
+});
+
+// Yapıyı bul
+var GOREV = [
+  { t: 'Refleksi başlatan iç ya da dış etki.', p: 'uyaran' },
+  { t: 'Uyaranı algılayıp uyartı oluşturan yapı.', p: 'reseptor' },
+  { t: 'Uyartıyı reseptörden omuriliğe taşıyan nöron.', p: 'duyu' },
+  { t: 'Duyu nöronlarının omuriliğe girdiği, sırt tarafındaki sinir demeti.', p: 'dorsal' },
+  { t: 'Omurilikte duyu ve motor nöron arasında bağlantı kuran, tepkinin oluştuğu nöron.', p: 'ara' },
+  { t: 'Omurilikte oluşan cevabı kasa ileten nöron.', p: 'motor' },
+  { t: 'Motor nöronların omurilikten çıktığı, karın tarafındaki sinir demeti.', p: 'ventral' },
+  { t: 'Tepkiyi gerçekleştiren efektör organ.', p: 'efektor' },
+  { t: 'Omuriliğin iç kısmında, nöron gövdelerinden oluşan kelebek biçimli bölge.', p: 'gri' },
+  { t: 'Omuriliğin dış kısmında, miyelinli aksonlardan oluşan bölge.', p: 'ak' }
+];
+function kabul(id, p) {
+  if (id === p) return true;
+  return (p === 'duyu' && id === 'dorsal') || (p === 'motor' && id === 'ventral');
+}
+function bulYeni() {
+  var B = YS.bul;
+  if (B.i >= B.liste.length) {
+    $('#bul-gorev').textContent = '🎉 Oyun bitti!';
+    $('#bul-geri').innerHTML = '<div class="geri iyi">' + B.liste.length + ' görevden <b>' + B.dogru + '</b> tanesini ilk denemede buldun.</div>';
+    $('#bul-gec').disabled = true; $('#bul-basla').textContent = 'Yeniden oyna';
+    YS.bul = null; yayCiz(); return;
+  }
+  B.deneme = 0; B.isaret = null;
+  $('#bul-gorev').textContent = (B.i + 1) + '/' + B.liste.length + ' · ' + B.liste[B.i].t;
+  $('#bul-geri').innerHTML = '';
+  $('#bul-puan').textContent = 'Puan: ' + B.dogru;
+  yayCiz();
+}
+function bulCevap(id, x, y) {
+  var B = YS.bul, g = B.liste[B.i];
+  if (id && kabul(id, g.p)) {
+    if (B.deneme === 0) B.dogru++;
+    $('#bul-geri').innerHTML = '<div class="geri iyi"><b>Doğru: ' + PARCA[g.p].ad + '.</b></div>';
+    B.isaret = [x, y, '#4CAF50']; yayCiz();
+    B.i++; setTimeout(bulYeni, 1100);
+  } else {
+    B.deneme++;
+    B.isaret = [x, y, '#F44336'];
+    $('#bul-geri').innerHTML = '<div class="geri kotu">' + (id ? 'Burası <b>' + PARCA[id].ad + '</b>. ' : 'Orada aradığımız bir yapı yok. ') + 'Tekrar dene.</div>';
+    yayCiz();
+  }
+}
+$('#bul-basla').addEventListener('click', function () {
+  YS.bul = { liste: karistir(GOREV), i: 0, dogru: 0, deneme: 0, isaret: null };
+  $('#bul-gec').disabled = false; this.textContent = 'Baştan başlat';
+  bulYeni();
+});
+$('#bul-gec').addEventListener('click', function () { if (!YS.bul) return; YS.bul.i++; bulYeni(); });
+
+// Kontrol noktası: sıralama
+var SIRA = ['Uyaran', 'Reseptör', 'Duyu nöronu', 'Ara nöron', 'Motor nöron', 'Efektör organ (kas)', 'Hareket'];
+var SR = { i: 0 };
+function siraKur() {
+  SR.i = 0;
+  $('#sira-kutular').innerHTML = SIRA.map(function (x, i) { return (i ? '<em>→</em>' : '') + '<span class="kutu" data-k="' + i + '">' + (i + 1) + '</span>'; }).join('');
+  var sec = $('#sira-secmeler'); sec.innerHTML = '';
+  karistir(SIRA).forEach(function (ad) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.textContent = ad;
+    b.addEventListener('click', function () {
+      if (ad === SIRA[SR.i]) {
+        var k = $('#sira-kutular [data-k="' + SR.i + '"]'); k.textContent = ad; k.classList.add('dolu');
+        b.disabled = true; SR.i++;
+        $('#sira-geri').innerHTML = SR.i === SIRA.length ? '<div class="geri iyi"><b>Tamamlandı!</b> Uyartı uyarandan harekete kadar bu sırayla ilerler. Omurilik bu yayın merkezidir; ara nöron ile motor nöron omurilikte bulunur.</div>' : '';
+      } else {
+        $('#sira-geri').innerHTML = '<div class="geri kotu"><b>' + ad + '</b> ' + (SR.i + 1) + '. sırada değil. Uyartı şu an <b>' + (SR.i ? SIRA[SR.i - 1] : 'başlangıçta') + '</b> aşamasında; sonra nereye gider?</div>';
+      }
+    });
+    sec.appendChild(b);
+  });
+  $('#sira-geri').innerHTML = '';
+}
+$('#sira-yeniden').addEventListener('click', siraKur);
+siraKur();
+
+/* =====================================================================
+   4. ELİNİ ÇEK
+   ===================================================================== */
+var Y_DUYU = yolHazirla(R_DUYU), Y_ARA = yolHazirla(R_ARA), Y_MOTOR = yolHazirla(R_MOTOR);
+var Y_BEYIN = yolHazirla([[2250, 405], [2250, 110]]);
+var CS = { t: -1 };
+var CEK_ZAMAN = { b1: [0, 0.9], b2: [0.9, 1.6], b3: [1.6, 4.0], b4: [4.0, 4.5], b5: [4.5, 6.4], el: 6.4, aci: 8.2, su: 9.4, son: 11 };
+function cekCiz() {
+  var t = CS.t, s = '', Z = CEK_ZAMAN;
+  if (t >= 0) {
+    // 1: reseptör
+    if (t < 2.2) { var p = (t % 0.6) / 0.6; s += daire(300, 694, 30 + 60 * p, 'none', '#FF7043', 8, ' opacity="' + f(1 - p) + '"'); s += daire(300, 694, 24, 'rgba(255,112,67,.6)'); }
+    if (t < 1.2) s += daire(C_DERI[0], C_DERI[1], C_DERI[2], 'none', SARI, 8, ' opacity="' + f(1 - t / 1.2) + '"');
+    s += akis(Y_DUYU, (t - 0.9) / 2.5, YESIL);
+    s += akis(Y_ARA, (t - 3.4) / 0.6, KIRMIZI);
+    s += akis(Y_MOTOR, (t - 4.0) / 2.4, MAVI);
+    if (t > 6.4) { s += halkalar(E_PAZI, t - 6.4, true, MAVI); s += etiketKutu(760, 1390, 'Kas kasılır → el çekilir', '#8CC4FF', 44); }
+    if (t > 7.0) { s += oklu(2250, 405, 2250, lerp(405, 120, cl((t - 7.0) / 1.2, 0, 1)), SARI, 12); }
+    if (t > 8.2) s += etiketKutu(2250, 90, '🧠 Beyne ulaştı: acı hissi', SARI, 44);
+    if (t > 9.4) s += etiketKutu(2250, 1200, 'Beyin: parmağına bak!', '#B3E5FC', 44);
+  }
+  $('#svg-cek').innerHTML = s;
+  var lis = document.querySelectorAll('#cek-basamak li'), sn = ['b1', 'b2', 'b3', 'b4', 'b5'];
+  lis.forEach(function (li, i) { var a = Z[sn[i]]; li.classList.toggle('akt', t >= a[0] && t < a[1]); li.classList.toggle('bit', t >= a[1]); });
+  document.querySelectorAll('#cek-sira span').forEach(function (sp) { var k = +sp.dataset.k; sp.classList.toggle('on', t >= (k === 1 ? Z.el : k === 2 ? Z.aci : Z.su)); });
+}
+$('#cek-basla').addEventListener('click', function () { CS.t = 0; this.textContent = '🔁 Yeniden oynat'; });
+
+/* =====================================================================
+   5. DİZ KAPAĞI REFLEKSİ
+   ===================================================================== */
+var D_DUYU = [[985, 612], [998, 603], [1002, 599], [1011, 590], [1020, 588], [1030, 582], [1040, 581], [1050, 578], [1060, 576], [1070, 572], [1080, 568], [1090, 562], [1100, 557], [1110, 552], [1120, 547], [1130, 542], [1140, 536], [1150, 531], [1160, 525], [1170, 520], [1180, 515], [1190, 510], [1200, 505], [1210, 500], [1220, 496], [1230, 491], [1240, 487], [1250, 483], [1260, 480], [1270, 476], [1280, 473], [1290, 470], [1300, 468], [1310, 465], [1320, 463], [1330, 460], [1340, 458], [1350, 456], [1360, 455], [1370, 453], [1380, 451], [1390, 450], [1400, 449], [1410, 448], [1420, 447], [1430, 447], [1440, 446], [1450, 446], [1460, 446], [1470, 446], [1480, 446], [1490, 446], [1500, 446], [1510, 447], [1520, 447], [1530, 447], [1540, 448], [1550, 449], [1560, 449], [1570, 450], [1580, 451], [1590, 452], [1600, 452], [1610, 453], [1620, 454], [1630, 454], [1640, 455], [1650, 455], [1660, 455], [1670, 454], [1680, 454], [1690, 453], [1700, 452], [1710, 450], [1720, 448], [1730, 446], [1740, 444], [1750, 442], [1760, 440], [1770, 438], [1780, 436], [1790, 434], [1801, 432], [1811, 430], [1822, 426], [1833, 424], [1844, 422], [1855, 420], [1866, 418], [1878, 418], [1889, 416], [1899, 415], [1910, 414], [1920, 414], [1930, 415], [1940, 417], [1950, 420], [1960, 424], [1971, 429], [1981, 435], [1991, 441], [2000, 448], [2004, 452], [2017, 462]];
+var D_DUYU_A = [[2017, 462], [2028, 483], [2032, 488], [2038, 500], [2045, 510], [2051, 520], [2057, 530], [2063, 540], [2068, 550], [2073, 560], [2078, 570], [2082, 580], [2086, 590], [2089, 600], [2092, 610], [2095, 620], [2098, 630], [2100, 640], [2102, 650], [2103, 660], [2104, 670], [2104, 680], [2104, 690], [2103, 700], [2103, 711], [2100, 723], [2100, 729], [2090, 752]];
+var D_DUYU_B = [[2017, 462], [2034, 468], [2039, 472], [2049, 480], [2060, 490], [2069, 500], [2078, 510], [2086, 520], [2093, 530], [2100, 540], [2107, 550], [2110, 560], [2113, 565], [2118, 580]];
+var D_ARA = [[2132, 596], [2138, 612], [2141, 618], [2147, 629], [2153, 640], [2155, 651], [2159, 662], [2161, 673], [2163, 684], [2164, 695], [2168, 706], [2168, 718], [2168, 729], [2165, 739], [2166, 750], [2164, 760], [2163, 765], [2158, 780]];
+var D_MAVI = [[2088, 772], [2081, 792], [2079, 798], [2074, 809], [2070, 820], [2065, 830], [2061, 840], [2056, 850], [2050, 860], [2044, 870], [2038, 879], [2031, 888], [2024, 896], [2018, 903], [2011, 910], [2004, 918], [1996, 925], [1987, 932], [1978, 939], [1969, 945], [1959, 951], [1950, 956], [1940, 960], [1930, 964], [1920, 966], [1910, 967], [1900, 968], [1890, 967], [1880, 964], [1870, 961], [1861, 957], [1853, 951], [1846, 944], [1839, 936], [1833, 928], [1827, 918], [1822, 909], [1818, 899], [1815, 890], [1813, 880], [1810, 870], [1809, 860], [1807, 850], [1806, 840], [1806, 830], [1805, 820], [1805, 810], [1804, 800], [1804, 790], [1804, 780], [1805, 770], [1805, 760], [1805, 750], [1805, 740], [1806, 730], [1806, 720], [1805, 710], [1805, 700], [1805, 690], [1804, 680], [1803, 670], [1801, 660], [1800, 650], [1798, 640], [1795, 630], [1792, 620], [1789, 610], [1785, 600], [1780, 590], [1775, 580], [1770, 570], [1763, 560], [1756, 551], [1748, 542], [1739, 533], [1730, 524], [1720, 517], [1710, 510], [1700, 504], [1690, 499], [1680, 495], [1670, 491], [1660, 488], [1650, 485], [1640, 482], [1630, 480], [1620, 479], [1610, 477], [1600, 476], [1590, 475], [1580, 474], [1570, 473], [1560, 472], [1550, 471], [1540, 471], [1530, 470], [1520, 470], [1510, 470], [1500, 470], [1490, 470], [1480, 470], [1470, 470], [1460, 470], [1450, 470], [1440, 471], [1430, 471], [1420, 472], [1410, 473], [1400, 474], [1390, 475], [1380, 477], [1370, 479], [1360, 481], [1350, 483], [1340, 486], [1330, 489], [1320, 493], [1310, 497], [1300, 502], [1290, 508], [1280, 514], [1272, 521], [1263, 528], [1255, 534], [1248, 542], [1240, 548], [1232, 556], [1225, 563], [1217, 570], [1208, 577], [1200, 584], [1190, 591], [1180, 597], [1170, 602], [1160, 606], [1150, 610], [1140, 612], [1130, 614], [1120, 615], [1110, 618], [1101, 621], [1092, 624], [1082, 629], [1078, 633], [1065, 640]];
+var D_MOR = [[2160, 796], [2149, 809], [2144, 814], [2135, 822], [2126, 831], [2118, 840], [2110, 848], [2103, 856], [2096, 864], [2088, 872], [2083, 878], [2076, 885], [2070, 891], [2064, 897], [2057, 904], [2048, 912], [2040, 920], [2031, 927], [2022, 934], [2012, 941], [2003, 948], [1993, 954], [1983, 960], [1973, 965], [1962, 970], [1951, 974], [1941, 978], [1930, 981], [1920, 983], [1910, 984], [1900, 984], [1890, 983], [1880, 981], [1871, 979], [1862, 975], [1854, 971], [1845, 965], [1837, 958], [1830, 950], [1823, 941], [1816, 931], [1810, 920], [1805, 910], [1801, 900], [1798, 890], [1796, 880], [1794, 870], [1792, 860], [1791, 850], [1790, 840], [1789, 830], [1788, 820], [1788, 810], [1788, 800], [1788, 790], [1788, 780], [1788, 770], [1788, 760], [1788, 750], [1789, 740], [1789, 730], [1789, 720], [1788, 710], [1788, 700], [1788, 690], [1787, 680], [1786, 670], [1784, 660], [1783, 650], [1780, 640], [1778, 630], [1774, 620], [1771, 610], [1766, 600], [1761, 590], [1755, 580], [1749, 570], [1742, 561], [1734, 552], [1726, 544], [1718, 537], [1709, 530], [1699, 524], [1690, 519], [1680, 514], [1670, 510], [1660, 506], [1650, 503], [1640, 501], [1630, 498], [1620, 496], [1610, 495], [1600, 493], [1590, 492], [1580, 491], [1570, 490], [1560, 490], [1550, 489], [1540, 489], [1530, 489], [1520, 490], [1510, 491], [1500, 491], [1490, 494], [1480, 498], [1470, 503], [1460, 508], [1450, 516], [1440, 521], [1431, 526], [1422, 530], [1412, 536], [1402, 542], [1392, 548], [1381, 555], [1370, 562], [1360, 569], [1350, 577], [1340, 584], [1330, 592], [1320, 601], [1310, 609], [1301, 618], [1292, 627], [1284, 636], [1277, 644], [1270, 653], [1263, 662], [1256, 672], [1250, 680], [1243, 689], [1236, 698], [1226, 706], [1214, 714], [1205, 722], [1196, 731], [1191, 735], [1185, 748]];
+var E_ON = [990, 632, 175, 62, -27], E_ARKA = [1085, 800, 175, 55, -27];
+var YD = { duyu: yolHazirla(D_DUYU), a: yolHazirla(D_DUYU_A), b: yolHazirla(D_DUYU_B), ara: yolHazirla(D_ARA), mavi: yolHazirla(D_MAVI), mor: yolHazirla(D_MOR) };
+var DS = { t: -1, mod: 'ikisi' };
+function dizCiz() {
+  var t = DS.t, s = '', A = DS.mod !== 'gev', B = DS.mod !== 'kas', yz = '';
+  if (t >= 0) {
+    if (t < 1.0) { var p = (t % 0.5) / 0.5; s += daire(636, 1050, 30 + 70 * p, 'none', SARI, 9, ' opacity="' + f(1 - p) + '"'); }
+    if (t > 0.3 && t < 1.6) s += daire(C_DERI[0], C_DERI[1], C_DERI[2], 'none', YESIL, 9, ' opacity="' + f(1 - Math.abs(t - 0.95) / 0.65) + '"');
+    s += akis(YD.duyu, (t - 0.6) / 2.0, YESIL);
+    if (A) { s += akis(YD.a, (t - 2.6) / 0.6, YESIL); s += akis(YD.mavi, (t - 3.2) / 2.0, MAVI); }
+    if (B) { s += akis(YD.b, (t - 2.6) / 0.6, YESIL); s += akis(YD.ara, (t - 3.2) / 0.6, KIRMIZI); s += akis(YD.mor, (t - 3.8) / 2.0, MOR); }
+    if (A && t > 5.2) { s += halkalar(E_ON, t - 5.2, true, MAVI); s += etiketKutu(1060, 440, 'Kasılır (açıcı kas)', '#8CC4FF', 46); }
+    if (B && t > 5.8) { s += halkalar(E_ARKA, t - 5.8, false, MOR); s += etiketKutu(1000, 960, 'Gevşer (bükücü kas)', '#DCB0FF', 46); }
+    if (t > 6.2 && A && B) { var q = (t % 1.2) / 1.2; s += daire(560, 1390, 70 + 40 * q, 'none', SARI, 8, ' opacity="' + f(1 - q) + '"'); s += etiketKutu(300, 1488, 'Bacak öne düzleşir', SARI, 44); }
+    if (A && t > 2.9 && t < 4.6) s += etiketKutu(2250, 1130, 'Ara nöron yok: doğrudan motor nörona', '#8CC4FF', 40);
+    if (t < 0.6) yz = '🔨 Çekiç diz kapağının altındaki kirişe vurur; uyluğun ön kası bir anlık gerilir ve kastaki reseptör uyarılır.';
+    else if (t < 2.6) yz = '🟢 Uyartı <b>duyu nöronu</b> ile dorsal kökten omuriliğe gider.';
+    else if (t < 5.2) yz = (A && B) ? 'Omurilikte duyu nöronu ikiye ayrılır: bir kolu <b>doğrudan mavi motor nörona</b> bağlanır (ara nöron yok); diğer kolu <b>ara nörona</b> uğrar ve <b>mor motor nörona</b> geçer.' : A ? 'Duyu nöronu uyartıyı <b>ara nörona uğramadan doğrudan</b> mavi motor nörona aktarır: <b>iki nöronlu</b> refleks yayı.' : 'Duyu nöronunun diğer kolu <b>ara nörona</b> uğrar; ara nöron <b>mor motor nöronla</b> arka kasa ulaşır: üç nöron.';
+    else yz = (A && B) ? '🔵 Ön uyluk kası <b>kasılır</b> (içe daralan halkalar), 🟣 arka uyluk kası <b>gevşer</b> (dışa genişleyen dalgalar). Antagonist kaslar zıt çalışır ve <b>bacak öne düzleşir</b>.' : A ? '🔵 Ön uyluk kası <b>kasılır</b>: bacağı öne fırlatan kas budur.' : '🟣 Arka uyluk kası <b>gevşer</b>: ön kasın kasılmasına karşı koymaz.';
+  } else yz = 'Çekiçle vur ve uyartının yolunu izle. İki yolu ayrı ayrı da görebilirsin.';
+  $('#svg-diz').innerHTML = s;
+  if ($('#diz-yazi').innerHTML !== yz) $('#diz-yazi').innerHTML = yz;
+}
+$('#diz-basla').addEventListener('click', function () { DS.t = 0; this.textContent = '🔨 Yeniden vur'; });
+document.querySelectorAll('[data-dizmod]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    DS.mod = b.dataset.dizmod;
+    document.querySelectorAll('[data-dizmod]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    DS.t = 0; $('#diz-basla').textContent = '🔨 Yeniden vur';
+  });
+});
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+var TAHMIN = [
+  { s: 'Parmağına iğne battığında ya da sıcak bir nesneye dokunduğunda hangisi önce olur?', c: ['Önce acı hissedilir, sonra el çekilir', 'Önce el çekilir, sonra acı hissedilir', 'İkisi tam aynı anda olur', 'Beyin karar verince el çekilir'], d: 1,
+    a: 'Refleks kaslar ile omurilik arasında tamamlanır; el çekilir. Sıcaklık ve acı hissi uyartı beyne ulaşınca oluşur.', git: 'cek', btn: 'Uyartının yolculuğunu izle' },
+  { s: 'Elini sıcaktan çekme refleksinde tepkiyi oluşturan merkez neresidir?', c: ['Beyin', 'Omurilik', 'Koldaki kas', 'Deri'], d: 1,
+    a: 'Duyu nöronunu geçen uyartı omurilikteki ara nörona gelir ve tepki burada oluşur.', git: 'yay', btn: 'Refleks yayını incele' },
+  { s: 'Diz kapağına vurulunca bacağı öne fırlatan kasa giden yolda kaç nöron görev alır?', c: ['Bir', 'İki', 'Üç', 'Dört'], d: 1,
+    a: 'Diz kapağı refleksi iki nöronludur: duyu nöronu ara nörona uğramadan doğrudan motor nörona bağlanır.', git: 'diz', btn: 'Diz kapağı refleksini izle' },
+  { s: 'Diz kapağına vurulduğunda uyluğun arka kası ne yapar?', c: ['Kasılır', 'Gevşer', 'Hiç değişmez', 'Önce kasılır sonra gevşer'], d: 1,
+    a: 'Ön uyluk kası kasılırken antagonisti olan arka uyluk kası gevşer; böylece bacak öne düzleşir.', git: 'diz', btn: 'Kasları izle' }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('rf-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('rf-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('nedir'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { s: 'Reflekslerin vücuttaki işlevi nedir?', c: ['Yalnızca kasları güçlendirmek', 'Vücudu tehlikeli durumlardan korumak ve homeostaziyi korumaya yardımcı olmak', 'Bilgiyi uzun süre depolamak', 'Yalnızca öğrenmeyi sağlamak'], d: 1,
+    a: 'Refleksler vücudu tehlikeli durumlardan korur ya da homeostaziyi korumaya yardımcı olur (s. 85).' },
+  { s: 'Aşağıdakilerden hangisi sık tekrarla refleks hâline gelen bir davranıştır?', c: ['Öksürme', 'Hapşırma', 'Bisiklet sürmek', 'Göz bebeğinin küçülmesi'], d: 2,
+    a: 'Yüzmek, bisiklet ve araba kullanmak sık tekrar yapılmasıyla refleks hâline gelen karmaşık davranışlardır (s. 86).' },
+  { s: 'Çok ışıklı bir ortama çıkıldığında göz bebeği ne olur?', c: ['Büyür', 'Küçülür', 'Değişmez', 'Kapanır'], d: 1,
+    a: 'Çok ışıklı ortamda göz bebeği küçülür, karanlıkta büyür (s. 85).' },
+  { s: 'Öksürme refleksinin işlevi nedir?', c: ['Burnu polenden temizlemek', 'Yutağa kaçan bir parçanın soluk borusuna gitmesini engellemek', 'Besinin mideye ilerlemesini sağlamak', 'Göze giren ışığı azaltmak'], d: 1,
+    a: 'Öksürme refleksi sayesinde yutağa kaçan bir parçanın soluk borusuna gitmesi engellenir (s. 85).' },
+  { s: 'Elini sıcak bir nesneden çekme refleksinde uyartının izlediği doğru sıra hangisidir?', c: ['Reseptör → motor nöron → ara nöron → duyu nöronu → kas', 'Reseptör → duyu nöronu → ara nöron → motor nöron → kas', 'Kas → motor nöron → ara nöron → duyu nöronu → reseptör', 'Reseptör → ara nöron → duyu nöronu → motor nöron → kas'], d: 1,
+    a: 'Reseptör uyartıyı duyu nöronuna, duyu nöronu omurilikteki ara nörona, ara nöron motor nörona, motor nöron kasa iletir (s. 87).' },
+  { s: 'Refleks sürecinin tamamı nerede gerçekleşir?', c: ['Beyin kabuğunda', 'İlgili kaslar ve omurilik arasında', 'Yalnızca deride', 'Beyincikte'], d: 1,
+    a: 'Refleks sürecinin tamamı ilgili kaslar ve omurilik arasında gerçekleşir (s. 87).' },
+  { s: 'Elde sıcaklık ve acı hissi nasıl oluşur?', c: ['Reseptörün kendisinde', 'Motor nöronda', 'Uyartının beyne iletilmesi sonucunda', 'Kasın kasılmasıyla'], d: 2,
+    a: 'Uyartının beyne iletilmesi sonucunda elde sıcaklık ve acı hissi meydana gelir (s. 87).' },
+  { s: 'İki nöronlu refleks yayının en iyi örneği hangisidir?', c: ['Elini sıcaktan çekme', 'Diz kapağı refleksi', 'Öğürme', 'Bisiklet sürme'], d: 1,
+    a: 'İki nöronlu refleks yayının en iyi örneği diz kapağı refleksidir; duyu nöronu ve motor nöron görev yapar (s. 86).' },
+  { s: 'Tepkinin gözlendiği kas veya salgı bezine ne ad verilir?', c: ['Reseptör', 'Efektör organ (tepki organı)', 'Ara nöron', 'Gri madde'], d: 1,
+    a: 'Beyin ve omurilikte oluşan tepkinin gözlendiği salgı bezi, kas gibi organlara efektör organ denir (s. 77).' },
+  { s: 'Omuriliğin enine kesitiyle ilgili hangisi doğrudur?', c: ['Gri madde dışta, ak madde içtedir', 'Gri madde içte, ak madde dıştadır; duyu nöronları dorsal kökten girer', 'Motor nöronlar dorsal kökten çıkar', 'Omurilikte gri madde bulunmaz'], d: 1,
+    a: 'Omurilikte gri madde içte, ak madde dıştadır. Dorsal kökte duyu, ventral kökte motor nöronlar bulunur (s. 81).' },
+  { s: 'Diz kapağına vurulduğunda ön uyluk kası kasılırken arka uyluk kası gevşer. Bu kaslara ne ad verilir?', c: ['Antagonist kaslar', 'Düz kaslar', 'Kalp kasları', 'Reseptör kaslar'], d: 0,
+    a: 'Birbirine zıt çalışan, biri kasılırken diğeri gevşeyen kaslara antagonist kaslar denir (s. 96).' },
+  { s: 'Diz kapağı refleksinde arka uyluk kasına giden yolda hangi nöron bulunur ama ön uyluk kasına giden yolda bulunmaz?', c: ['Duyu nöronu', 'Motor nöron', 'Ara nöron', 'Hiçbiri; iki yol aynıdır'], d: 2,
+    a: 'Ön kasa giden yol iki nöronludur (duyu → motor). Arka kasa giden yolda duyu nöronu bir ara nörona uğrar, ayrı bir motor nöronla kası gevşetir.' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? cl((z - once) / 1000, 0, 0.05) : 0; once = z;
+  if (aktifBolum === 'nedir') { var h = gozHedef(); if (Math.abs(GZ.cap - h) > 0.05) { GZ.cap += (h - GZ.cap) * Math.min(1, dt * 4); gozCiz(); } }
+  if (aktifBolum === 'yay') yayCiz();
+  if (aktifBolum === 'cek') { if (CS.t >= 0) { CS.t += dt; if (CS.t > CEK_ZAMAN.son + 3) CS.t = CEK_ZAMAN.son + 3; } cekCiz(); }
+  if (aktifBolum === 'diz') { if (DS.t >= 0) DS.t += dt; dizCiz(); }
+  requestAnimationFrame(dongu);
+}
+// İlk çizimler ve adresten durum: #bolum=yay&parca=ara
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), p = h.match(/parca=(\w+)/);
+  parcaSec(p && PARCA[p[1]] ? p[1] : 'duyu');
+  gozYazi(); gozCiz(); cekCiz(); dizCiz();
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1], true);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>
