@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnsanda Emilim ve Taşınma</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s10-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s10-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s10-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.adimlar button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s10)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s10-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.iki.genis{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:860px){.iki,.iki.genis{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s10);background:var(--s10-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme.on{background:var(--s10-acik);border-color:var(--s10);color:var(--s10-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.foto{position:relative;width:100%;background:#0b1220;border-radius:14px;overflow:hidden}
+.foto svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s10-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+details.ekbilgi summary{cursor:pointer;font-weight:700;color:#4A2C82;font-size:14px;min-height:32px;display:flex;align-items:center}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0;align-items:center}
+.lejant svg{vertical-align:-5px;margin-right:4px}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s10-yazi)}
+
+/* organ kartları */
+.organlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:700px){.organlar{grid-template-columns:1fr 1fr}}
+.organlar .dugme{min-height:64px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.organlar .dugme small{font-weight:500;font-size:12.5px;color:var(--metin-3)}
+.organlar .dugme.on small{color:var(--s10-yazi)}
+.organ-kart{border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;background:#fff;margin-top:10px;min-height:150px}
+.organ-kart h3{font-size:20px;color:var(--s10-yazi);margin:0 0 4px}
+.organ-kart ul{margin:6px 0 0;padding-left:20px;font-size:16px;color:var(--metin-2)}
+.organ-kart li{margin-bottom:4px}
+.pay{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--metin-3);margin-top:6px}
+.pay .ic{flex:1;max-width:260px;height:12px;border-radius:6px;background:var(--cizgi)}
+.pay .ic i{display:block;height:100%;border-radius:6px;background:var(--s10)}
+
+/* sınıflama oyunu */
+.sinif-kart{font-family:var(--yazi-baslik);font-size:24px;font-weight:700;text-align:center;padding:18px;border:2px dashed var(--cizgi-2);border-radius:14px;background:#fff;margin:8px 0}
+.sinif-kart small{display:block;font-family:var(--yazi);font-size:14px;font-weight:500;color:var(--metin-3);margin-top:2px}
+.sinif-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sinif-dugmeler .dugme{min-height:56px;font-size:16px}
+@media (max-width:560px){.sinif-dugmeler{grid-template-columns:1fr}}
+
+/* yüzey alanı */
+.seviyeler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.seviyeler.bes{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:700px){.seviyeler,.seviyeler.bes{grid-template-columns:1fr 1fr}}
+.seviyeler .dugme{min-height:54px}
+.alanlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:700px){.alanlar{grid-template-columns:1fr 1fr}}
+.alan{border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff;opacity:.45;transition:opacity .2s,background .2s,border-color .2s}
+.alan.on{opacity:1;background:#EEF7EE;border-color:#B9DDB9}
+.alan b{display:block;font-family:var(--yazi-baslik);font-size:22px;color:var(--s10-yazi)}
+.alan span{font-size:13.5px;color:var(--metin-2)}
+.olcum{font-weight:700;color:var(--s10-yazi);font-size:16px;margin:8px 0 0}
+
+/* adım listesi */
+.basamak{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.basamak li{border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px 8px 40px;position:relative;font-size:15.5px;color:var(--metin-2);background:#fff;transition:background .2s,border-color .2s}
+.basamak li::before{content:attr(data-n);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:13px;display:grid;place-items:center}
+.basamak li.akt{background:#FFF8D6;border-color:#E8B923;color:var(--metin)}
+.basamak li.bit{background:#EEF7EE;border-color:#B9DDB9}
+.besinler{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.besinler .dugme{display:inline-flex;align-items:center;gap:6px}
+
+/* sıralama */
+.kutular{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.kutu{min-width:110px;min-height:48px;border:2px dashed var(--cizgi-2);border-radius:10px;display:grid;place-items:center;padding:4px 8px;font-weight:700;font-size:14px;color:var(--metin-3);background:#fff;text-align:center}
+.kutu.dolu{border-style:solid;border-color:#2E7D3A;background:#E6F4E6;color:#1B5326}
+.kutular em{font-style:normal;color:var(--metin-3);font-weight:700}
+.secmeler{display:flex;flex-wrap:wrap;gap:8px}
+
+/* bulmaca */
+.ipucu{font-size:18px;font-weight:600;background:#fff;border:2px dashed var(--cizgi-2);border-radius:14px;padding:14px 16px;margin:8px 0;min-height:3em}
+.ipucu small{display:block;font-size:13px;color:var(--metin-3);font-weight:600;margin-bottom:2px}
+.kelimeler{display:flex;flex-wrap:wrap;gap:8px}
+.kelimeler .dugme.bitti{background:#E6F4E6;border-color:#9BCB9B;color:#1B5326;opacity:.7}
+
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s10-acik);color:var(--s10-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">10. sınıf · Enerji</span>
+    <h1>İnsanda Emilim ve Taşınma</h1>
+    <p class="giris">Sindirim bitti; besinler artık glikoz, amino asit, yağ asidi ve gliserol gibi küçük yapı birimlerine ayrıldı. Peki bu moleküller bağırsaktan <b>kana nasıl geçer</b>, hangileri <b>lenf yoluyla</b> taşınır ve vücuttaki hücrelere nasıl ulaşır? Villusun içine gir, besinlerin yolculuğunu izle.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce bunları bilmelisin:</b> <a href="../insanda-sindirim-sistemi/#bolum=yolculuk">İnsanda Sindirim Sistemi</a> (besinler nerede, hangi yapı birimlerine sindirilir)</span>
+    <span><a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler</a> (monosakkarit, amino asit, yağ asidi ve gliserol)</span>
+    <span>Madde geçişi (difüzyon, osmoz, aktif taşıma) <span class="yakinda">hazırlanıyor</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="emilim"><span class="no">2</span>Emilim nedir?</button>
+    <button data-adim="yuzey"><span class="no">3</span>Yüzey alanı</button>
+    <button data-adim="villus"><span class="no">4</span>Villusta emilim</button>
+    <button data-adim="kalin"><span class="no">5</span>Kalın bağırsak</button>
+    <button data-adim="tasinma"><span class="no">6</span>Taşınma</button>
+    <button data-adim="enerji"><span class="no">7</span>Enerji eldesi</button>
+    <button data-adim="sonuc"><span class="no">8</span>Sonuç</button>
+    <button data-adim="test"><span class="no">9</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="emilim">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EMİLİM NEDİR -->
+  <section class="bolum" id="b-emilim">
+    <div class="kart">
+      <h2>Emilim nedir?</h2>
+      <div class="metin">
+        <p>Sindirilmiş besinlerin sindirim kanalından kana geçişine <b>emilim</b> denir. Sindirilmiş besinler, su, mineraller ve iyonlar; sindirim kanalının <b>ağız, mide, ince bağırsak ve kalın bağırsak</b> bölümlerinden emilebilir. Bu emilimin <b>büyük bir bölümü ince bağırsağın orta ve son kısmında</b> gerçekleşir. <span class="sayfa-no">(s. 53)</span></p>
+      </div>
+      <h3 style="margin-top:6px">Nerede ne emilir?</h3>
+      <div class="organlar" id="organlar">
+        <button class="dugme" data-organ="agiz">👄 Ağız<small>az</small></button>
+        <button class="dugme" data-organ="mide">🧪 Mide<small>az</small></button>
+        <button class="dugme on" data-organ="ince">🌀 İnce bağırsak<small>büyük bölümü</small></button>
+        <button class="dugme" data-organ="kalin">💧 Kalın bağırsak<small>su ve mineraller</small></button>
+      </div>
+      <div class="organ-kart" id="organ-kart"></div>
+    </div>
+    <div class="kart">
+      <h2>🧩 Doğrudan emilebilir mi?</h2>
+      <p class="metin">Hücre zarından geçebilecek kadar küçük moleküller emilebilir. Büyük moleküller önce <b>sindirilip</b> yapı birimlerine ayrılmalıdır. Karttaki madde için doğru düğmeye dokun.</p>
+      <div class="sinif-kart" id="sinif-kart"></div>
+      <div class="sinif-dugmeler">
+        <button class="dugme" data-emil="1">✅ Doğrudan emilebilir</button>
+        <button class="dugme" data-emil="0">✂️ Önce sindirilmeli</button>
+      </div>
+      <div id="sinif-geri"></div>
+      <div class="satir" style="margin-top:8px"><span class="puan" id="sinif-puan"></span><button class="dugme" id="sinif-yeniden">🔄 Yeniden başla</button></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="yuzey">Sonraki adım: Yüzey alanı →</button></div>
+  </section>
+
+  <!-- 3. YÜZEY ALANI -->
+  <section class="bolum" id="b-yuzey">
+    <div class="kart">
+      <h2>🔍 İnce bağırsağın içine gir</h2>
+      <div class="metin">
+        <p>İnce bağırsağın iç yüzeyinde parmak şeklinde çıkıntılar hâlinde bulunan <b>villusların</b> iç kısmında <b>kılcal kan damarları</b> ile <b>lenf kılcalları</b> bulunur. Villusları oluşturan her bir hücrenin bağırsak boşluğuna bakan kısmında bulunan fırça şeklindeki sitoplazmik uzantılara <b>mikrovillus</b> denir. <span class="sayfa-no">(s. 53, Görsel 1.21)</span></p>
+      </div>
+      <p class="ince" style="margin:0">Daireye ya da numaralı düğmeye dokunarak adım adım büyüt.</p>
+      <div class="seviyeler bes" id="zincir-dugme"></div>
+      <div class="foto" style="margin-top:10px"><svg id="svg-zincir" viewBox="0 0 2720 1530" role="img" aria-label="Sindirim sisteminden epitel hücresine büyüteç zinciri"><image href="buyutec.webp" x="0" y="0" width="2720" height="1530"/><g id="z-ust"></g></svg></div>
+      <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; numaralar ve etiketler kodla eklenmiştir.</p>
+      <div class="organ-kart" id="zincir-kart" style="min-height:110px"></div>
+    </div>
+    <div class="kart">
+      <h2>Kıvrım, villus, mikrovillus: yüzeyi büyütmek</h2>
+      <p class="ince" style="margin:0">Düğmelere sırayla dokun; ince bağırsağın iç yüzeyi adım adım nasıl değişiyor, izle.</p>
+      <div class="seviyeler" id="seviyeler">
+        <button class="dugme on" data-sev="0">1. Düz boru olsaydı</button>
+        <button class="dugme" data-sev="1">2. + Kıvrımlar</button>
+        <button class="dugme" data-sev="2">3. + Villuslar</button>
+        <button class="dugme" data-sev="3">4. + Mikrovilluslar</button>
+      </div>
+      <div class="sahne" style="margin-top:10px"><svg id="svg-yuzey" viewBox="0 0 1000 420" role="img" aria-label="İnce bağırsak iç yüzeyinin kesiti"></svg></div>
+      <p class="olcum" id="yuzey-olcum"></p>
+      <div class="alanlar" id="alanlar">
+        <div class="alan on"><b>≈ 0,5 m²</b><span>Düz boru: bir masa yüzeyi kadar</span></div>
+        <div class="alan"><b>≈ 1,5 m²</b><span>Kıvrımlarla: bir kapı kadar</span></div>
+        <div class="alan"><b>≈ 15 m²</b><span>Villuslarla: küçük bir oda kadar</span></div>
+        <div class="alan"><b>200–300 m²</b><span>Mikrovilluslarla: bir tenis kortu kadar</span></div>
+      </div>
+      <p class="metin" style="margin-top:12px">Bağırsak iç yüzeyinin bağırsak boşluğuna doğru oluşturduğu <b>kıvrımlar</b>, <b>villus</b> ve <b>mikrovilluslar</b> gibi yapılar bağırsak yüzey alanını büyük ölçüde artırır. İnce bağırsağın yüzey alanı bu kıvrımlar sayesinde yaklaşık <b>200–300 m²</b>'ye ulaşır. Yüzey alanının bu kadar büyük olması, besinlerin emilimini daha verimli hâle getiren yapısal bir özelliktir. <span class="sayfa-no">(s. 53)</span></p>
+      <details class="ekbilgi"><summary>📘 Ek bilgi (ders kitabında yer almaz): Bu sayılar nereden geliyor?</summary>
+        Yetişkinde ince bağırsak yaklaşık 6 m uzunluğunda ve 2,5 cm çapındadır. Düz bir boru olsaydı iç yüzeyi yaklaşık <b>0,5 m²</b> olurdu. Kıvrımlar yüzeyi yaklaşık 3 kat, villuslar yaklaşık 10 kat, mikrovilluslar yaklaşık 20 kat daha artırır: 0,5 × 3 × 10 × 20 ≈ 300 m². Ara basamaklardaki değerler yaklaşıktır; kaynaklara göre değişir. Bir tenis kortu yaklaşık 260 m²'dir.
+      </details>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="villus">Sonraki adım: Villusta emilim →</button></div>
+  </section>
+
+  <!-- 4. VİLLUSTA EMİLİM -->
+  <section class="bolum" id="b-villus">
+    <div class="kart">
+      <h2>Villusta emilim</h2>
+      <p class="metin">İnce bağırsaktan emilim, yoğunluk farkına bağlı olarak <b>pasif veya aktif taşımayla</b> gerçekleşir. Bir besin seç ve bağırsak boşluğundan villusun içine yolculuğunu izle. <span class="sayfa-no">(s. 53–54)</span></p>
+      <div class="besinler" id="besinler">
+        <button class="dugme" data-besin="glikoz"></button>
+        <button class="dugme" data-besin="amino"></button>
+        <button class="dugme" data-besin="su"></button>
+        <button class="dugme" data-besin="vitb"></button>
+        <button class="dugme" data-besin="yag"></button>
+        <button class="dugme" data-besin="adek"></button>
+        <button class="dugme ana" data-besin="hepsi">▶ Hepsi birlikte</button>
+      </div>
+      <div class="iki genis" style="margin-top:10px">
+        <div>
+          <div class="foto"><svg id="svg-villus" viewBox="1000 470 1100 1060" role="img" aria-label="İnce bağırsakta villuslar; besinlerin epitel hücresinden kan ve lenf kılcallarına geçişi"><image href="villuslar.webp" x="0" y="0" width="2720" height="1530"/><g id="v-ust"></g></svg></div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; moleküller, etiketler ve yollar kodla eklenmiştir. Animasyon yavaşlatılmıştır.</p>
+          <div class="satir"><button class="dugme on" id="v-etiket">🏷️ Etiketler açık</button></div>
+        </div>
+        <div>
+          <h3 id="v-baslik">Bir besin seç</h3>
+          <ol class="basamak" id="v-basamak"></ol>
+          <div class="lejant" id="v-lejant"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>İki yol: kan ve lenf</h2>
+      <div class="iki">
+        <div class="oz"><b>🩸 Kılcal kan damarlarıyla</b><span><b>Glikoz, amino asitler, vitaminler</b> (özellikle B ve C vitaminleri), <b>su ve mineraller</b> öncelikle bağırsak boşluğundan epitel hücrelerine geçer. Daha sonra villusların iç kısmında bulunan <b>kılcal damarlarla</b> emilir. <span class="sayfa-no">(s. 53)</span></span></div>
+        <div class="oz"><b>🟢 Lenf kılcallarıyla</b><span>Yağ asidi ve gliserol, epitel hücrelerine geçtikten sonra tekrar <b>trigliseritler</b> hâline getirilir. Protein ve kolesterolle kaplanan trigliseritler <b>şilomikron</b> adı verilen yapıyı oluşturur. Şilomikronlar önce villusun iç kısmındaki <b>lenf kılcallarına</b>, daha sonra da kan dolaşımına katılır. Yağda çözünen <b>A, D, E ve K vitaminleri</b> de lenf yoluyla taşınır. <span class="sayfa-no">(s. 54)</span></span></div>
+      </div>
+      <h3 style="margin-top:14px">🟡 Şilomikron nedir?</h3>
+      <div class="iki">
+        <div class="sahne"><svg id="svg-silo" viewBox="0 0 560 300" role="img" aria-label="Şilomikronun yapısı: ortada trigliserit, dışta protein ve kolesterol kılıf, içinde A, D, E, K vitaminleri"></svg></div>
+        <div>
+          <p class="metin" style="margin:0 0 8px">İnce bağırsak epitel hücrelerinde <b>protein ve kolesterolle kaplanan trigliseritlerin</b> oluşturduğu yapıya <b>şilomikron</b> denir. Şilomikronlar önce lenf kılcallarına, daha sonra kan dolaşımına katılır. <span class="sayfa-no">(s. 54–55)</span></p>
+          <ul class="metin" style="margin:0;padding-left:20px">
+            <li><b>İçte:</b> yeniden yapılan trigliseritler (1 gliserol + 3 yağ asidi)</li>
+            <li><b>Dışta:</b> protein ve kolesterolden oluşan kılıf</li>
+            <li><b>Yolcular:</b> yağda çözünen A, D, E, K vitaminleri</li>
+          </ul>
+          <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Yağlar suda çözünmez; kanın sıvı kısmında topaklanırlar. Protein ve kolesterol kılıf, yağın sulu ortamda taşınabilmesini sağlar. Şilomikronlar kan kılcallarının duvarından geçemeyecek kadar büyüktür; bu yüzden geçirgenliği daha fazla olan <b>lenf kılcallarına</b> girer.</div>
+        </div>
+      </div>
+      <div class="ekbilgi"><span class="eb">📗 Kitaptaki ek bilgi</span>Lenf dolaşımı, vücutta sıvı dengesi ve bağışıklığın korunmasında önemli rol oynayan bir sistemdir. Bu sistem, dokularda biriken fazla sıvıyı toplar ve yeniden kana kazandırır. Aynı zamanda bağışıklık hücrelerinin taşınmasında görev alarak enfeksiyonlara karşı koruma sağlar. <span class="sayfa-no">(s. 54)</span></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="kalin">Sonraki adım: Kalın bağırsak →</button></div>
+  </section>
+
+  <!-- 5. KALIN BAĞIRSAK -->
+  <section class="bolum" id="b-kalin">
+    <div class="kart">
+      <h2>Kalın bağırsakta emilim</h2>
+      <p class="metin">İnce bağırsakta emilmeyen su, mineraller ve sindirilemeyen atıklar kalın bağırsağa geçer. Kalın bağırsakta <b>minerallerin (elektrolitlerin) ve suyun</b> emilimi gerçekleşir; burada yaşayan <b>bakterilerin</b> ürettiği <b>K ve B vitaminleri</b> de buradan emilir. İçeriğin kalın bağırsak boyunca ilerlerken nasıl koyulaştığını izle. <span class="sayfa-no">(s. 54)</span></p>
+      <div class="satir">
+        <button class="dugme ana" id="k-dur">⏸ Durdur</button>
+        <button class="dugme on" data-kgos="su">💧 Su</button>
+        <button class="dugme on" data-kgos="mineral">🟣 Mineraller</button>
+        <button class="dugme on" data-kgos="bakteri">🦠 Bakteriler ve vitaminler</button>
+      </div>
+      <div class="iki genis" style="margin-top:10px">
+        <div>
+          <div class="foto"><svg id="svg-kalin" viewBox="540 110 1700 1380" role="img" aria-label="Kalın bağırsak: içerik kör bağırsaktan anüse ilerlerken su, mineral ve vitaminlerin emilimi"><image href="kalin-bagirsak.webp" x="0" y="0" width="2720" height="1530"/><g id="k-ust"></g></svg></div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; içerik, moleküller ve etiketler kodla eklenmiştir. Animasyon temsilidir.</p>
+          <div class="satir"><button class="dugme on" id="k-etiket">🏷️ Etiketler açık</button></div>
+        </div>
+        <div>
+          <h3>Kalın bağırsakta neler olur?</h3>
+          <ol class="basamak" id="k-basamak">
+            <li data-n="1">İnce bağırsakta emilmeyen <b>su, mineraller</b> ve sindirilemeyen atıklar kalın bağırsağa geçer.</li>
+            <li data-n="2" data-k="su">💧 <b>Su</b>, kalın bağırsak duvarından <b>osmozla</b> emilir.</li>
+            <li data-n="3" data-k="mineral">🟣 <b>Mineraller (elektrolitler)</b> <b>pasif veya aktif taşımayla</b> emilir.</li>
+            <li data-n="4" data-k="bakteri">🦠 Kalın bağırsakta yaşayan <b>bakteriler K ve B vitaminlerini</b> üretir; bu vitaminler de buradan emilir.</li>
+            <li data-n="5">🩸 Emilen su, mineraller ve vitaminler duvardaki <b>kılcal kan damarlarına</b> geçer; kan yoluyla <b>öncelikle karaciğere</b>, sonra kalbe ve tüm vücuda gider (<a href="#bolum=tasinma" data-git="tasinma">Taşınma</a>).</li>
+            <li data-n="6">Su emildikçe içerik katılaşır; sindirilmeyen katı atıklar <b>dışkı</b> olarak anüsten dışarı atılır.</li>
+          </ol>
+          <div class="lejant" id="k-lejant"></div>
+          <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Kalın bağırsakta <b>villus yoktur</b>; bu yüzden besin emilimi değil, su ve mineral emilimi ön plandadır. Kalın bağırsağa günde yaklaşık 1,5 litre sıvı ulaşır; bunun ancak 0,1 litre kadarı dışkıyla atılır. Kör bağırsak, kolon bölümleri, rektum ve apandis adları da kitapta yer almaz.</div>
+        </div>
+      </div>
+      <h3 style="margin-top:16px">💧 Su emilimi az ya da fazla olursa?</h3>
+      <div class="satir">
+        <button class="dugme" data-ksu="az">Az → ishal</button>
+        <button class="dugme on" data-ksu="normal">Normal</button>
+        <button class="dugme" data-ksu="fazla">Fazla → kabızlık</button>
+      </div>
+      <div class="ekbilgi" id="k-su-sonuc"></div>
+    </div>
+    <div class="kart">
+      <h2>🔍 İnce bağırsak kalın bağırsağa nerede açılır?</h2>
+      <div class="iki genis">
+        <div>
+          <div class="foto"><svg id="svg-birlesim" viewBox="560 120 1640 1360" role="img" aria-label="İnce bağırsağın kör bağırsağa açıldığı birleşim yerinin kesiti"><image href="birlesim.webp" x="0" y="0" width="2720" height="1530"/><g id="bi-ust"></g></svg></div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; ön duvar kesilerek iç kısım gösterilmiştir. Etiketler ve akış kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <p class="metin" style="margin:0 0 8px">İnce bağırsağın son kısmı, kalın bağırsağın ilk bölümüne <b>yandan</b> açılır. Açıklığın altında kalan kese biçimli bölüme <b>kör bağırsak</b> denir; içerik buradan <b>yukarı doğru</b> kolona ilerler.</p>
+          <ul class="metin" style="margin:0;padding-left:20px">
+            <li>İnce bağırsakta emilmeyen maddeler bu açıklıktan kalın bağırsağa geçer.</li>
+            <li>İçerik bu noktadan sonra su ve mineral kaybederek ilerler.</li>
+          </ul>
+          <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Birleşim yerindeki <b>ileoçekal kapak</b>, içeriğin kalın bağırsaktan ince bağırsağa geri kaçmasını önler; geçiş tek yönlüdür. Kör bağırsağın ucundaki ince, parmak biçimli uzantı <b>apandis</b>tir. Apandisin iltihaplanmasına <b>apandisit</b> denir.</div>
+        </div>
+      </div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="tasinma">Sonraki adım: Taşınma →</button></div>
+  </section>
+
+  <!-- 6. TAŞINMA -->
+  <section class="bolum" id="b-tasinma">
+    <div class="kart">
+      <h2>Emilen besinler nereye gider?</h2>
+      <p class="metin">Doğrudan bağırsak kılcallarına emilen besinler, kan yoluyla <b>öncelikle karaciğere</b> gider. Besin açısından zengin kan, karaciğerden sonra <b>kalbe</b> gider ve oradan tüm vücuda dağıtılır. <span class="sayfa-no">(s. 54)</span></p>
+      <div class="satir">
+        <button class="dugme ana" id="r-basla">▶ Yolculuğu başlat</button>
+        <button class="dugme on" data-rmod="kan">🩸 Kan yolu (glikoz, amino asit…)</button>
+        <button class="dugme" data-rmod="lenf">🟢 Lenf yolu (şilomikron)</button>
+      </div>
+      <div class="iki genis" style="margin-top:10px">
+        <div>
+          <div class="foto"><svg id="svg-rota" viewBox="250 160 1970 1370" role="img" aria-label="İnsan vücudunda emilen besinlerin bağırsaktan karaciğere, kalbe ve vücuda taşınması"><image href="emilim-yolu.webp" x="0" y="0" width="2720" height="1530"/><g id="r-ust"></g></svg></div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; yollar ve etiketler kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <h3 id="r-baslik"></h3>
+          <ol class="basamak" id="r-basamak"></ol>
+          <div class="ekbilgi" id="r-ek"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Karaciğerin görevi ve ilaçların emilimi</h2>
+      <div class="iki">
+        <div class="oz"><b>🫀 Önce karaciğer</b><span>Karaciğere giden besin maddeleri vücutta dağılmadan önce birtakım değişikliklere uğratılır. Ayrıca besinlerle alınmış bazı <b>zehirli maddelerin</b> tüm vücuda dağılmadan karaciğerde dönüştürülmesi sağlanır. Böylece besin maddeleri enerji üretiminde veya yapı malzemesi olarak kullanılmak üzere hücrelere ulaştırılmış olur. <span class="sayfa-no">(s. 54)</span></span></div>
+        <div class="oz"><b>💊 İlaçlar da emilir</b><span>İlaçlar sindirim sisteminin farklı bölümlerinden (ağız, mide, bağırsak vb.) emilebilir. İlaç emiliminin doğru gerçekleşebilmesi için bazı ilaçların aç karnına veya farklı besin gruplarıyla alınması gerekebilir. Bu nedenle ilaçları <b>doktorun önerdiği şekilde</b> kullanmak önemlidir. <span class="sayfa-no">(s. 54–55)</span></span></div>
+      </div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="enerji">Sonraki adım: Enerji eldesi →</button></div>
+  </section>
+
+  <!-- 6. ENERJİ ELDESİ -->
+  <section class="bolum" id="b-enerji">
+    <div class="kart">
+      <h2>Besinlerden enerji elde etme yolları</h2>
+      <p class="metin">Karbohidrat, yağ, protein gibi moleküllerin sindirimi, emilimi ve taşınması vücudun sağlıklı bir şekilde çalışabilmesi için önemlidir. Çünkü hücrelerdeki metabolik faaliyetler için gereken enerji, organik besinlerden elde edilir. Beslenme yoluyla vücuda alınan besinler, sindirim sisteminde daha küçük bileşenlere ayrılarak dolaşım sistemi aracılığıyla hücrelere taşınır. Hücrelerde bu besin maddeleri farklı biyokimyasal süreçlerde kullanılır. Bu süreçlerden biri de <b>hücresel solunum ile ATP üretimidir</b>. Üretilen ATP, hücrelerde gerçekleşen metabolik olaylarda kullanılır. <span class="sayfa-no">(s. 55)</span></p>
+      <h3>🔗 Bir lokmadan ATP'ye: sırala</h3>
+      <p class="ince" style="margin:0">Aşağıdaki düğmelere doğru sırayla dokun.</p>
+      <div class="kutular" id="sira-kutular"></div>
+      <div class="secmeler" id="sira-secmeler"></div>
+      <div id="sira-geri"></div>
+      <button class="dugme" id="sira-yeniden" style="margin-top:8px">🔄 Yeniden</button>
+      <div class="yonlendir"><span>⚡ Hücresel solunum ve ATP: Hücresel Solunum <span class="yakinda">hazırlanıyor</span></span></div>
+    </div>
+    <div class="kart">
+      <h2>✅ Kontrol noktası: kavram bulmacası</h2>
+      <p class="metin">Kitaptaki bulmacanın ipuçları (s. 55). İpucunu oku, doğru kavrama dokun. Sindirim konusundan da sorular var.</p>
+      <div class="ipucu" id="bul-ipucu"></div>
+      <div class="kelimeler" id="bul-kelimeler"></div>
+      <div id="bul-geri"></div>
+      <div class="satir" style="margin-top:8px"><span class="puan" id="bul-puan"></span><button class="dugme" id="bul-yeniden">🔄 Yeniden başla</button></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonuç →</button></div>
+  </section>
+
+  <!-- 7. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li>Sindirilmiş besinlerin sindirim kanalından kana geçişine <b>emilim</b> denir. Emilimin büyük bölümü <b>ince bağırsağın orta ve son kısmında</b> gerçekleşir.</li>
+        <li>Kıvrımlar, <b>villuslar</b> ve <b>mikrovilluslar</b> ince bağırsağın yüzey alanını yaklaşık 200–300 m²'ye çıkarır; bu da emilimi verimli hâle getirir.</li>
+        <li>Emilim yoğunluk farkına bağlı olarak <b>pasif veya aktif taşımayla</b> gerçekleşir.</li>
+        <li>Glikoz, amino asitler, B ve C vitaminleri, su ve mineraller epitel hücrelerinden villustaki <b>kılcal kan damarlarına</b> geçer.</li>
+        <li>Yağ asidi ve gliserol epitel hücresinde yeniden trigliserit olur; protein ve kolesterolle kaplanarak <b>şilomikron</b> oluşturur. Şilomikronlar ve A, D, E, K vitaminleri <b>lenf yoluyla</b> taşınır, sonra kana katılır.</li>
+        <li>Kalın bağırsakta <b>su (osmozla)</b> ve mineraller emilir; bakterilerin ürettiği <b>K ve B vitaminleri</b> de buradan emilir.</li>
+        <li>Kan yoluyla emilen besinler önce <b>karaciğere</b>, sonra <b>kalbe</b> gider ve tüm vücuda dağıtılır. Hücrelerde hücresel solunumla <b>ATP</b> üretilir.</li>
+      </ul>
+      <div class="yonlendir"><span>🍽️ Önceki konu: <a href="../insanda-sindirim-sistemi/">İnsanda Sindirim Sistemi</a></span><span>🧪 Yapı birimleri: <a href="../organik-bilesikler/">Organik Bileşikler</a></span><span>⚙️ Enzimler: <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 8. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · İnsanda Emilim ve Taşınma, Besinlerden Enerji Elde Etme Yolları (s. 53–55). Kavramlar ve sayfa numaraları MEB 10. sınıf Biyoloji ders kitabına göredir. Villus, insan vücudu ve kalın bağırsak görselleri yapay zekâ (Google Gemini) ile üretilmiştir; yüzey alanı şeması, moleküller ve tüm vurgular kodla özgün olarak çizilmiştir. Animasyon süreleri temsilîdir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function yum(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + (o.b || 16) + '" text-anchor="' + (o.a || 'middle') + '" fill="' + (o.r || '#26302B') + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : '') + (o.k ? ' stroke="' + o.k + '" stroke-width="' + (o.kw || 6) + '" paint-order="stroke" stroke-linejoin="round"' : '') + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '>' + t + '</text>';
+}
+function daire(x, y, r, dolgu, kenar, k, ek) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function cizgi(x1, y1, x2, y2, renk, k, ek) { return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + renk + '" stroke-width="' + (k || 2) + '" stroke-linecap="round"' + (ek || '') + '/>'; }
+function noktalar(p) { return p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' '); }
+function cokgen(p, renk, k, ek) { return '<polyline points="' + noktalar(p) + '" fill="none" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round" stroke-linejoin="round"' + (ek || '') + '/>'; }
+var YESIL = '#58D36E', KIRMIZI = '#F05454', MAVI = '#4B9BFF', SARI = '#FFD54A';
+
+/* ---------- yol yardımcıları ---------- */
+function yolHazirla(p) { var L = [0]; for (var i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p: p, L: L, top: L[L.length - 1] }; }
+function yolNokta(Y, u) {
+  var d = cl(u, 0, 1) * Y.top, j = 1;
+  while (j < Y.L.length - 1 && Y.L[j] < d) j++;
+  var t = (d - Y.L[j - 1]) / (Y.L[j] - Y.L[j - 1] || 1);
+  return [lerp(Y.p[j - 1][0], Y.p[j][0], t), lerp(Y.p[j - 1][1], Y.p[j][1], t), j];
+}
+function yolParca(Y, u) { var n = yolNokta(Y, u), a = Y.p.slice(0, n[2]); a.push([n[0], n[1]]); return a; }
+function akis(Y, u, renk, k) {
+  if (u <= 0) return '';
+  k = k || 1;
+  var a = yolParca(Y, u), s = '';
+  s += cokgen(a, renk, 26 * k, ' opacity=".35"');
+  s += cokgen(a, renk, 10 * k);
+  if (u < 1) { var n = yolNokta(Y, u); s += daire(n[0], n[1], 26 * k, 'rgba(255,255,255,.35)'); s += daire(n[0], n[1], 14 * k, '#fff', renk, 6 * k); }
+  return s;
+}
+function etiketKutu(x, y, t, renk, b) {
+  b = b || 40; var w = t.length * b * 0.53 + 30;
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - b * 0.95) + '" width="' + f(w) + '" height="' + f(b * 1.35) + '" rx="12" fill="rgba(11,18,32,.82)" stroke="' + renk + '" stroke-width="3"/>' + yazi(x, y, t, { b: b, r: renk, w: 700 });
+}
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- yollar (görseldeki damarlardan piksel izlemeyle çıkarıldı) ---------- */
+var VYOL = {
+  A_KAN: [[1005,960], [1008,975], [1009,980], [1011,990], [1012,1000], [1012,1010], [1013,1020], [1013,1030], [1012,1040], [1012,1050], [1010,1060], [1009,1070], [1008,1080], [1006,1090], [1004,1100], [1004,1110], [1003,1120], [1002,1130], [1002,1140], [1002,1150], [1002,1160], [1002,1170], [1002,1180], [1004,1190], [1005,1200], [1008,1210], [1010,1220], [1013,1230], [1016,1240], [1019,1250], [1022,1260], [1024,1270], [1026,1280], [1026,1290], [1026,1300], [1026,1310], [1026,1320], [1026,1330], [1028,1340], [1029,1350], [1030,1360], [1032,1370], [1034,1380], [1038,1390], [1039,1395], [1048,1410]],
+  A_LENF: [[950,940], [958,955], [957,960], [955,970], [953,980], [951,990], [950,1000], [950,1010], [950,1020], [950,1030], [953,1040], [955,1050], [956,1060], [957,1070], [957,1080], [957,1090], [955,1100], [953,1110], [954,1120], [957,1130], [954,1140], [954,1150], [954,1160], [954,1170], [953,1180], [956,1190], [957,1200], [958,1210], [956,1220], [956,1230], [955,1240], [954,1250], [952,1260], [953,1270], [954,1280], [954,1290], [957,1300], [960,1310], [960,1320], [960,1330], [960,1340], [957,1350], [956,1360], [956,1370], [955,1380], [953,1390], [955,1400], [953,1410], [951,1420], [949,1430], [949,1439], [951,1449], [955,1457], [962,1464], [970,1469], [980,1472], [990,1474], [1000,1475], [1010,1476], [1020,1478], [1030,1480], [1040,1482], [1050,1483], [1060,1484], [1070,1483], [1080,1484], [1090,1485], [1100,1486], [1110,1487], [1120,1489], [1130,1489], [1135,1490], [1150,1478]],
+  V_KAN: [[1400,932], [1403,950], [1403,956], [1404,968], [1404,979], [1404,990], [1403,1000], [1402,1010], [1401,1020], [1400,1030], [1398,1040], [1395,1050], [1393,1061], [1390,1071], [1388,1082], [1387,1093], [1386,1104], [1385,1115], [1384,1126], [1383,1137], [1383,1148], [1382,1159], [1383,1170], [1385,1181], [1387,1192], [1388,1204], [1391,1215], [1394,1226], [1396,1238], [1397,1248], [1399,1259], [1399,1270], [1400,1280], [1401,1290], [1402,1300], [1402,1310], [1402,1320], [1403,1330], [1404,1340], [1405,1349], [1408,1358], [1412,1368], [1418,1379], [1427,1389], [1437,1398], [1448,1406], [1460,1412], [1470,1414], [1480,1415], [1490,1416], [1500,1418], [1510,1420], [1520,1421], [1530,1422], [1540,1423], [1550,1423], [1560,1425], [1570,1426], [1580,1428], [1590,1431], [1600,1434], [1605,1435], [1620,1428]],
+  V_LENF: [[1352,905], [1354,922], [1355,927], [1357,938], [1359,949], [1360,959], [1360,970], [1362,980], [1362,990], [1360,1000], [1359,1010], [1358,1020], [1355,1030], [1353,1040], [1351,1050], [1349,1060], [1349,1070], [1349,1080], [1347,1090], [1345,1100], [1345,1110], [1344,1120], [1344,1130], [1344,1140], [1345,1150], [1346,1160], [1347,1170], [1348,1180], [1350,1190], [1350,1200], [1350,1210], [1351,1220], [1351,1230], [1350,1240], [1352,1250], [1350,1260], [1349,1270], [1349,1280], [1349,1290], [1347,1300], [1347,1310], [1347,1320], [1345,1330], [1344,1340], [1344,1350], [1344,1360], [1345,1370], [1346,1380], [1348,1390], [1351,1400], [1354,1410], [1357,1420], [1360,1429], [1366,1437], [1373,1445], [1381,1452], [1390,1456], [1400,1460], [1410,1462], [1420,1464], [1430,1464], [1440,1465], [1450,1466], [1460,1466], [1470,1466], [1480,1466], [1490,1467], [1500,1468], [1510,1469], [1520,1471], [1530,1473], [1540,1474], [1550,1476], [1560,1476], [1570,1478], [1580,1479], [1590,1478], [1600,1476], [1610,1475], [1620,1473], [1630,1474], [1640,1476], [1650,1480], [1660,1484], [1670,1487], [1680,1488], [1690,1489], [1700,1489], [1710,1489], [1720,1489], [1730,1489], [1740,1488], [1750,1488], [1760,1488], [1770,1487], [1780,1485], [1790,1484], [1800,1483], [1810,1481], [1820,1480], [1830,1479], [1840,1478], [1850,1476], [1860,1475], [1870,1473], [1880,1472], [1885,1472], [1900,1478]],
+  C_KAN: [[1700,940], [1700,955], [1701,960], [1702,970], [1703,980], [1702,990], [1701,1001], [1700,1012], [1698,1023], [1696,1035], [1694,1046], [1690,1057], [1686,1068], [1681,1079], [1676,1089], [1671,1099], [1666,1110], [1661,1120], [1656,1130], [1651,1140], [1647,1150], [1643,1160], [1639,1170], [1634,1180], [1631,1190], [1627,1200], [1623,1210], [1620,1220], [1617,1230], [1614,1240], [1612,1250], [1610,1260], [1608,1270], [1606,1280], [1605,1290], [1603,1300], [1603,1310], [1603,1320], [1603,1331], [1602,1342], [1601,1352], [1598,1363], [1594,1374], [1589,1384], [1582,1394], [1578,1401], [1578,1410], [1581,1418], [1588,1424], [1599,1429], [1605,1434], [1622,1428]],
+  C_LENF: [[1666,945], [1672,960], [1673,966], [1672,976], [1670,986], [1671,997], [1671,1007], [1670,1017], [1671,1028], [1672,1038], [1669,1048], [1670,1059], [1668,1069], [1667,1079], [1665,1090], [1665,1100], [1662,1110], [1663,1120], [1662,1130], [1661,1140], [1660,1150], [1660,1160], [1658,1170], [1657,1180], [1657,1190], [1656,1200], [1656,1210], [1655,1220], [1655,1230], [1656,1240], [1656,1250], [1656,1260], [1658,1270], [1658,1280], [1656,1290], [1654,1300], [1655,1310], [1655,1320], [1654,1330], [1654,1340], [1655,1350], [1652,1360], [1652,1370], [1651,1380], [1650,1390], [1649,1400], [1648,1410], [1647,1420], [1646,1430], [1650,1440], [1656,1454], [1664,1465], [1674,1475], [1686,1482], [1696,1487], [1707,1487], [1718,1487], [1728,1487], [1739,1487], [1749,1487], [1760,1487], [1770,1486], [1780,1484], [1790,1483], [1800,1482], [1810,1481], [1820,1480], [1830,1479], [1835,1479], [1850,1478]],
+  D_KAN: [[2020,960], [2025,975], [2026,980], [2026,990], [2027,1000], [2027,1010], [2027,1020], [2026,1030], [2025,1040], [2024,1050], [2022,1060], [2021,1070], [2019,1080], [2018,1090], [2017,1100], [2015,1110], [2014,1120], [2013,1130], [2012,1140], [2012,1150], [2011,1160], [2011,1170], [2012,1180], [2012,1190], [2014,1200], [2014,1210], [2016,1220], [2019,1230], [2022,1240], [2025,1250], [2028,1260], [2031,1270], [2032,1280], [2032,1290], [2032,1300], [2032,1310], [2032,1320], [2032,1331], [2034,1341], [2035,1352], [2036,1363], [2038,1375], [2041,1386], [2042,1391], [2040,1408]],
+  D_LENF: [[1960,935], [1968,950], [1968,956], [1965,966], [1963,976], [1962,987], [1963,997], [1962,1007], [1962,1018], [1963,1028], [1965,1038], [1966,1048], [1967,1059], [1967,1069], [1970,1079], [1970,1090], [1968,1100], [1968,1110], [1971,1120], [1970,1130], [1969,1140], [1969,1150], [1967,1160], [1966,1170], [1966,1180], [1967,1190], [1967,1200], [1968,1210], [1967,1220], [1966,1230], [1965,1240], [1964,1250], [1963,1260], [1963,1270], [1963,1280], [1963,1290], [1965,1300], [1967,1310], [1967,1320], [1967,1330], [1968,1340], [1967,1350], [1966,1360], [1966,1370], [1964,1380], [1962,1390], [1962,1400], [1960,1410], [1957,1420], [1956,1430], [1957,1441], [1960,1451], [1967,1459], [1976,1465], [1986,1469], [1996,1471], [2007,1472], [2018,1474], [2029,1475], [2039,1477], [2050,1478], [2061,1478], [2072,1479], [2078,1480], [2095,1468]]
+};
+var YOLB = {
+  B_KAPI: [[1360,1185], [1349,1168], [1345,1162], [1337,1152], [1332,1141], [1329,1130], [1328,1120], [1328,1110], [1328,1100], [1329,1090], [1331,1080], [1333,1070], [1334,1060], [1335,1050], [1336,1040], [1334,1030], [1332,1020], [1330,1010], [1328,1000], [1325,990], [1323,980], [1322,970], [1322,959], [1322,948], [1323,942], [1318,925]],
+  B_KALP: [[1318,925], [1316,908], [1314,903], [1310,892], [1308,881], [1307,871], [1307,860], [1307,850], [1308,840], [1310,830], [1311,820], [1312,810], [1314,800], [1315,790], [1318,780], [1320,770], [1322,760], [1323,750], [1324,740], [1324,730], [1324,720], [1322,710], [1323,700], [1326,690], [1328,680], [1333,670], [1338,665], [1345,650]],
+  B_LENF: [[1500,1170], [1515,1159], [1520,1155], [1530,1148], [1540,1142], [1550,1141], [1560,1140], [1570,1140], [1582,1139], [1592,1137], [1600,1131], [1605,1123], [1608,1113], [1608,1102], [1608,1091], [1608,1081], [1609,1070], [1610,1060], [1611,1050], [1611,1040], [1612,1030], [1612,1020], [1612,1010], [1614,1000], [1615,990], [1617,980], [1619,970], [1622,960], [1624,950], [1626,940], [1627,930], [1628,920], [1629,910], [1629,900], [1628,890], [1627,880], [1626,870], [1625,860], [1624,850], [1624,840], [1624,830], [1628,820], [1632,810], [1633,800], [1633,790], [1634,780], [1631,770], [1630,760], [1631,750], [1632,740], [1634,730], [1636,720], [1638,710], [1640,700], [1642,690], [1643,680], [1645,670], [1646,660], [1647,650], [1647,640], [1648,630], [1648,620], [1648,610], [1647,600], [1646,590], [1645,580], [1643,570], [1642,560], [1640,550], [1640,540], [1640,530], [1641,520], [1636,510], [1632,500], [1626,490], [1619,480], [1611,470], [1610,460], [1610,450], [1607,440], [1603,432], [1598,426], [1596,422], [1580,410]],
+  B_LENF_KAN: [[1580,410], [1565,415], [1560,413], [1550,409], [1540,406], [1530,403], [1520,400], [1510,398], [1500,397], [1490,397], [1480,397], [1470,398], [1460,399], [1450,400], [1440,401], [1430,402], [1420,405], [1410,408], [1400,412], [1390,417], [1380,422], [1370,423], [1360,423], [1351,425], [1342,428], [1336,432], [1332,440], [1328,450], [1326,460], [1328,470], [1328,480], [1327,490], [1328,500], [1329,510], [1328,520], [1329,530], [1331,540], [1333,550], [1335,560], [1336,565], [1340,580]],
+  B_AORT: [[1385,560], [1375,545], [1374,540], [1372,530], [1375,520], [1377,510], [1382,500], [1384,490], [1386,480], [1389,470], [1391,460], [1395,450], [1399,440], [1404,430], [1405,420], [1405,410], [1402,400], [1402,390], [1400,380], [1402,370], [1404,360], [1405,350], [1407,340], [1409,330], [1410,320], [1411,315], [1425,300]],
+  B_KOL_SAG: [[1410,410], [1425,400], [1430,396], [1440,392], [1450,385], [1460,379], [1470,376], [1480,374], [1490,371], [1500,371], [1510,373], [1520,375], [1530,378], [1540,382], [1550,386], [1560,391], [1570,396], [1580,397], [1590,398], [1600,400], [1610,401], [1620,402], [1630,407], [1640,412], [1650,417], [1660,422], [1669,428], [1676,435], [1681,443], [1686,451], [1689,461], [1691,471], [1694,481], [1697,490], [1699,500], [1702,510], [1704,520], [1706,530], [1705,540], [1705,550], [1705,560], [1706,570], [1708,580], [1712,590], [1716,600], [1720,610], [1723,620], [1726,630], [1729,640], [1732,650], [1735,660], [1737,670], [1740,680], [1742,690], [1744,700], [1746,710], [1749,720], [1750,730], [1752,740], [1753,750], [1755,760], [1756,770], [1758,780], [1761,790], [1763,800], [1766,810], [1767,820], [1770,830], [1772,840], [1774,850], [1776,860], [1779,870], [1781,880], [1783,890], [1786,900], [1788,910], [1790,920], [1793,930], [1795,940], [1798,950], [1800,960], [1802,970], [1805,980], [1807,990], [1809,1000], [1812,1010], [1815,1020], [1820,1030], [1825,1040], [1830,1050], [1837,1060], [1843,1070], [1850,1080], [1856,1090], [1861,1100], [1862,1110], [1862,1120], [1862,1130], [1861,1140], [1860,1150], [1862,1160], [1864,1170], [1866,1180], [1868,1190], [1870,1200], [1872,1210], [1874,1220], [1876,1230], [1878,1240], [1879,1250], [1881,1260], [1882,1270], [1882,1280], [1883,1290], [1884,1300], [1885,1310], [1885,1320], [1886,1330], [1884,1340], [1882,1350], [1880,1360], [1879,1365], [1890,1380]],
+  B_KOL_SOL: [[1390,450], [1377,439], [1373,437], [1364,430], [1356,424], [1347,415], [1338,409], [1329,402], [1320,397], [1310,392], [1300,391], [1290,385], [1280,383], [1270,380], [1260,376], [1250,373], [1240,373], [1230,372], [1220,373], [1210,375], [1200,378], [1190,381], [1180,386], [1170,390], [1160,394], [1151,399], [1142,403], [1133,410], [1125,417], [1117,425], [1108,432], [1100,440], [1092,447], [1083,453], [1075,462], [1069,469], [1063,477], [1058,485], [1053,493], [1049,500], [1041,510], [1034,520], [1030,530], [1027,540], [1023,550], [1021,560], [1018,570], [1014,580], [1009,590], [1005,600], [1001,610], [997,620], [994,630], [991,640], [988,650], [985,660], [982,670], [980,680], [978,685], [975,700]],
+  B_ASAGI: [[1385,560], [1389,575], [1389,580], [1392,590], [1396,600], [1396,610], [1394,620], [1394,630], [1390,640], [1388,650], [1388,660], [1389,670], [1390,680], [1393,690], [1393,700], [1393,710], [1392,720], [1391,730], [1391,740], [1391,750], [1391,760], [1392,770], [1392,780], [1392,790], [1392,800], [1392,810], [1392,820], [1391,830], [1391,840], [1391,850], [1391,860], [1391,870], [1390,880], [1390,890], [1390,900], [1390,910], [1389,920], [1389,930], [1388,940], [1387,950], [1386,960], [1385,970], [1384,980], [1384,990], [1384,1000], [1383,1010], [1383,1020], [1381,1030], [1381,1040], [1381,1050], [1381,1060], [1380,1070], [1381,1080], [1380,1090], [1380,1100], [1379,1110], [1379,1120], [1378,1130], [1377,1140], [1377,1150], [1376,1160], [1375,1170], [1375,1180], [1374,1190], [1373,1200], [1373,1210], [1372,1220], [1371,1230], [1370,1240], [1369,1250], [1367,1260], [1364,1270], [1362,1280], [1359,1290], [1356,1300], [1353,1310], [1351,1320], [1348,1330], [1345,1340], [1341,1350], [1338,1360], [1334,1370], [1331,1380], [1328,1390], [1324,1400], [1320,1410], [1317,1420], [1314,1430], [1311,1440], [1308,1451], [1306,1461], [1303,1472], [1301,1482], [1299,1493], [1296,1504], [1295,1509], [1292,1525]]
+};
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function hashYaz() {
+  var h = '#bolum=' + aktifBolum;
+  if (aktifBolum === 'villus' && VS.secim) h += '&besin=' + VS.secim;
+  if (aktifBolum === 'tasinma') h += '&yol=' + RS.mod;
+  if (aktifBolum === 'kalin' && KS.su !== 'normal') h += '&su=' + KS.su;
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  hashYaz();
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  adimaGit(b.dataset.git);
+});
+
+/* =====================================================================
+   2. EMİLİM NEDİR
+   ===================================================================== */
+var ORGAN = {
+  agiz: { ad: '👄 Ağız', pay: 0.05, li: ['Kitaba göre emilim ağızda da gerçekleşebilir; ancak besinler ağızda kısa süre kalır, emilen miktar azdır. <span class="sayfa-no">(s. 53)</span>', 'İlaçlar sindirim sisteminin farklı bölümlerinden, örneğin ağızdan da emilebilir. <span class="sayfa-no">(s. 54)</span>'],
+    ek: 'Dil altına konan bazı ilaçlar, ağızdaki ince zardan doğrudan kana geçer; bu yüzden çok hızlı etki eder.' },
+  mide: { ad: '🧪 Mide', pay: 0.08, li: ['Midede de bir miktar emilim olur; ancak besinlerin sindirimi burada henüz tamamlanmamıştır. <span class="sayfa-no">(s. 53)</span>', 'Bazı ilaçlar mideden emilebilir. <span class="sayfa-no">(s. 54)</span>'],
+    ek: 'Su, alkol ve bazı ilaçlar (örneğin aspirin) mideden emilebilir.' },
+  ince: { ad: '🌀 İnce bağırsak', pay: 0.9, li: ['Emilimin <b>büyük bir bölümü</b> ince bağırsağın <b>orta ve son kısmında</b> gerçekleşir. <span class="sayfa-no">(s. 53)</span>', '<b>Glikoz, amino asitler, vitaminler, su ve mineraller</b> kılcal kan damarlarına; <b>yağ asidi ve gliserol</b> (şilomikron olarak) ve <b>A, D, E, K vitaminleri</b> lenf kılcallarına geçer.', 'Emilimi kolaylaştıran yapılar: <b>kıvrımlar, villuslar ve mikrovilluslar</b> → <a href="#bolum=yuzey" data-git="yuzey">Yüzey alanı</a>'] },
+  kalin: { ad: '💧 Kalın bağırsak', pay: 0.3, li: ['Kalın bağırsakta <b>minerallerin (elektrolitlerin) ve suyun</b> emilimi gerçekleşir. <span class="sayfa-no">(s. 54)</span>', 'Kalın bağırsakta yaşayan <b>bakteriler</b> tarafından üretilen <b>K ve B vitaminleri</b> de buradan emilir.', 'Suyun emilimi <b>osmozla</b>, minerallerin emilimi ise <b>pasif veya aktif taşımayla</b> gerçekleşir.', 'Suyun emilimi gerçekleştikten sonra sindirilmeyen katı atıklar <b>dışkı</b> olarak anüsten dışarı atılır.', '<a href="#bolum=kalin" data-git="kalin">5. adımda kalın bağırsağı yakından incele →</a>'] }
+};
+function organGoster(id) {
+  var o = ORGAN[id];
+  document.querySelectorAll('[data-organ]').forEach(function (b) { b.classList.toggle('on', b.dataset.organ === id); });
+  $('#organ-kart').innerHTML = '<h3>' + o.ad + '</h3><div class="pay">Emilime katkısı<div class="ic"><i style="width:' + Math.round(o.pay * 100) + '%"></i></div></div><ul>' + o.li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    (o.ek ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + o.ek + '</div>' : '');
+}
+document.querySelectorAll('[data-organ]').forEach(function (b) { b.addEventListener('click', function () { organGoster(b.dataset.organ); }); });
+organGoster('ince');
+
+var EMILIR = [
+  { ad: 'Glikoz', alt: 'monosakkarit', e: 1, a: 'Glikoz bir monosakkarittir; sindirilmeden emilir.' },
+  { ad: 'Nişasta', alt: 'polisakkarit', e: 0, a: 'Nişasta çok büyük bir moleküldür; önce glikoza kadar sindirilmelidir.' },
+  { ad: 'Amino asit', alt: 'proteinin yapı birimi', e: 1, a: 'Amino asitler proteinlerin yapı birimidir; doğrudan emilir.' },
+  { ad: 'Protein', alt: 'polimer', e: 0, a: 'Proteinler önce amino asitlere kadar sindirilmelidir.' },
+  { ad: 'Yağ asidi', alt: 'yağın yapı birimi', e: 1, a: 'Yağ asidi epitel hücresine geçer, orada yeniden trigliserit olur.' },
+  { ad: 'Gliserol', alt: 'yağın yapı birimi', e: 1, a: 'Gliserol, yağ asidiyle birlikte epitel hücresine geçer.' },
+  { ad: 'Yağ (trigliserit)', alt: 'besindeki hâliyle', e: 0, a: 'Besindeki yağlar önce yağ asidi ve gliserole sindirilir; emildikten sonra hücrede yeniden trigliserit yapılır.' },
+  { ad: 'Maltoz', alt: 'disakkarit', e: 0, a: 'Maltoz bir disakkarittir; önce iki glikoza ayrılmalıdır.' },
+  { ad: 'Çay şekeri (sakkaroz)', alt: 'disakkarit', e: 0, a: 'Sakkaroz bir disakkarittir; önce glikoz ve fruktoza ayrılmalıdır.' },
+  { ad: 'Su', alt: 'inorganik', e: 1, a: 'Su sindirilmeden emilir; kalın bağırsakta osmozla emilir.' },
+  { ad: 'Mineraller', alt: 'inorganik', e: 1, a: 'Mineraller sindirilmeden emilir.' },
+  { ad: 'Vitaminler', alt: 'organik ama küçük', e: 1, a: 'Vitaminler sindirime uğramadan emilir: B ve C kana, A, D, E ve K lenfe geçer.' }
+];
+var SN = { sira: [], i: 0, dogru: 0, bekle: false };
+function sinifBasla() { SN.sira = karistir(EMILIR); SN.i = 0; SN.dogru = 0; SN.bekle = false; $('#sinif-geri').innerHTML = ''; sinifGoster(); }
+function sinifGoster() {
+  if (SN.i >= SN.sira.length) {
+    $('#sinif-kart').innerHTML = '🎉 Bitti!';
+    $('#sinif-puan').textContent = SN.dogru + ' / ' + SN.sira.length + ' doğru';
+    document.querySelectorAll('[data-emil]').forEach(function (b) { b.disabled = true; });
+    return;
+  }
+  var q = SN.sira[SN.i];
+  $('#sinif-kart').innerHTML = q.ad + '<small>' + q.alt + '</small>';
+  $('#sinif-puan').textContent = (SN.i + 1) + '. madde · ' + SN.dogru + ' doğru';
+  document.querySelectorAll('[data-emil]').forEach(function (b) { b.disabled = false; });
+}
+document.querySelectorAll('[data-emil]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (SN.bekle || SN.i >= SN.sira.length) return;
+    var q = SN.sira[SN.i], dm = +b.dataset.emil === q.e;
+    if (dm) SN.dogru++;
+    $('#sinif-geri').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+    SN.bekle = true; SN.i++;
+    setTimeout(function () { SN.bekle = false; sinifGoster(); }, 1300);
+  });
+});
+$('#sinif-yeniden').addEventListener('click', sinifBasla);
+sinifBasla();
+
+/* =====================================================================
+   3. YÜZEY ALANI
+   ===================================================================== */
+var YZ = { sev: 0 };
+function yuzeyProfil(sev) {
+  var x0 = 30, x1 = 970, taban = 330, temel = [];
+  for (var x = x0; x <= x1; x += 1) {
+    var k = sev >= 1 ? 80 * (1 - Math.cos(2 * Math.PI * (x - x0) / 235)) / 2 : 0;
+    temel.push([x, taban - k]);
+  }
+  if (sev < 2) return temel;
+  // villuslar: eğri boyunca normal yönde parmak çıkıntılar
+  var out = [], s = 0, ara = 24, gen = 15, boy = 46;
+  for (var i = 0; i < temel.length; i++) {
+    if (i) s += Math.hypot(temel[i][0] - temel[i - 1][0], temel[i][1] - temel[i - 1][1]);
+    var a = temel[Math.max(0, i - 1)], b = temel[Math.min(temel.length - 1, i + 1)];
+    var tx = b[0] - a[0], ty = b[1] - a[1], L = Math.hypot(tx, ty) || 1, nx = ty / L, ny = -tx / L;
+    var u = (s % ara) / gen, h = u < 1 ? boy * Math.pow(Math.sin(Math.PI * u), 0.3) : 0;
+    out.push([temel[i][0] + nx * h, temel[i][1] + ny * h]);
+  }
+  return out;
+}
+function uzunluk(p) { var L = 0; for (var i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; }
+function yuzeyCiz() {
+  var sev = YZ.sev, p = yuzeyProfil(sev), s = '';
+  s += '<rect x="0" y="0" width="1000" height="420" fill="#16263a"/>';
+  s += yazi(500, 44, 'Bağırsak boşluğu', { b: 22, r: '#9fb6cc', w: 600 });
+  var dolgu = p.concat([[970, 420], [30, 420]]);
+  s += '<polygon points="' + noktalar(dolgu) + '" fill="#F4C7BA"/>';
+  s += '<rect x="0" y="380" width="1000" height="40" fill="#E8A99A"/>';
+  s += cokgen(p, '#C2185B', 4);
+  s += yazi(500, 408, 'Bağırsak duvarı', { b: 18, r: '#7A2E22', w: 600 });
+  if (sev === 1) { s += cizgi(147, 250, 147, 140, '#FFD54A', 3, ' stroke-dasharray="8 6"'); s += yazi(147, 128, 'Kıvrım', { b: 22, r: '#FFD54A', w: 700 }); }
+  if (sev >= 2) { s += cizgi(392, 300, 392, 150, '#FFD54A', 3, ' stroke-dasharray="8 6"'); s += yazi(392, 138, 'Villus', { b: 22, r: '#FFD54A', w: 700 }); }
+  if (sev >= 3) {
+    // mikrovillus büyütmesi
+    var cx = 790, cy = 140, r = 112, hx = 700, hy = 244;
+    s += cizgi(hx, hy, cx - r * 0.7, cy + r * 0.7, '#fff', 2, ' stroke-dasharray="6 5"');
+    s += daire(hx, hy, 14, 'none', '#fff', 3);
+    s += '<clipPath id="kirp"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><g clip-path="url(#kirp)">';
+    s += '<rect x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="#16263a"/>';
+    for (var c = 0; c < 3; c++) {
+      var x = cx - 96 + c * 64, y = cy - 40;
+      s += '<rect x="' + x + '" y="' + y + '" width="62" height="160" rx="6" fill="#F7D2C6" stroke="#B85C4C" stroke-width="2"/>';
+      for (var m = 0; m < 9; m++) s += cizgi(x + 5 + m * 6.5, y, x + 5 + m * 6.5, y - 22, '#C2185B', 3);
+      s += '<ellipse cx="' + (x + 31) + '" cy="' + (y + 80) + '" rx="15" ry="19" fill="#9C6ADE" stroke="#5E35B1" stroke-width="2"/>';
+      s += '<ellipse cx="' + (x + 18) + '" cy="' + (y + 40) + '" rx="9" ry="5" fill="#FF8A65"/>';
+    }
+    s += '</g>' + daire(cx, cy, r, 'none', '#fff', 4);
+    s += yazi(cx, cy - r - 12, 'Mikrovillus', { b: 22, r: '#FFD54A', w: 700 });
+    s += yazi(cx, cy + r - 16, 'Epitel hücreleri', { b: 18, r: '#fff', w: 700, k: '#16263a', kw: 5 });
+  }
+  $('#svg-yuzey').innerHTML = s;
+  var kat = uzunluk(p) / 940;
+  var yazilar = ['Düz bir boru olsaydı iç yüzey bu çizgi kadar olurdu.', 'Bu kesitte yüzey çizgisi düz hâlinin yaklaşık ' + kat.toFixed(1).replace('.', ',') + ' katı.', 'Bu kesitte yüzey çizgisi düz hâlinin yaklaşık ' + kat.toFixed(1).replace('.', ',') + ' katı.', 'Her epitel hücresinin üstündeki fırça şeklindeki mikrovilluslar yüzeyi bir kez daha çok büyük ölçüde artırır.'];
+  $('#yuzey-olcum').textContent = yazilar[sev];
+  document.querySelectorAll('#alanlar .alan').forEach(function (d, i) { d.classList.toggle('on', i <= sev); });
+  document.querySelectorAll('[data-sev]').forEach(function (b) { b.classList.toggle('on', +b.dataset.sev === sev); });
+}
+document.querySelectorAll('[data-sev]').forEach(function (b) { b.addEventListener('click', function () { YZ.sev = +b.dataset.sev; yuzeyCiz(); }); });
+
+// büyüteç zinciri (kitaptaki Görsel 1.21 sırası)
+var ZINCIR = [
+  { c: [424, 457, 317], ad: 'Sindirim sistemi', yazi: 'Sindirilmiş besinlerin emiliminin büyük bir bölümü <b>ince bağırsakta</b>, özellikle orta ve son kısmında gerçekleşir.' },
+  { c: [880, 1108, 318], ad: 'İnce bağırsak kesiti', yazi: 'İnce bağırsağı enine kestiğimizde iç yüzeyin düz olmadığını görürüz: bağırsak boşluğuna doğru uzanan <b>kıvrımlar</b> vardır.' },
+  { c: [1358, 457, 317], ad: 'Bağırsak içi kıvrım', yazi: 'Kıvrımların yüzeyi, parmak şeklindeki çok sayıda <b>villusla</b> kaplıdır.' },
+  { c: [1838, 1108, 325], ad: 'Villus', yazi: 'Villusun dışını tek sıra <b>epitel hücreleri</b> örter. İçinde <b>kılcal kan damarları</b> (kırmızı: atardamar kılcalı, mavi: toplardamar kılcalı) ve ortada <b>lenf kılcalı</b> (yeşil) bulunur.' },
+  { c: [2296, 457, 325], ad: 'Epitel hücresi ve mikrovilluslar', yazi: 'Epitel hücresinin bağırsak boşluğuna bakan yüzünde fırça şeklindeki sitoplazmik uzantılar, yani <b>mikrovilluslar</b> bulunur. Besinler önce bu hücrelere geçer.' }
+];
+var ZS = { i: 0 };
+function zincirCiz() {
+  var s = '';
+  ZINCIR.forEach(function (z, i) {
+    var c = z.c;
+    if (i !== ZS.i) s += daire(c[0], c[1], c[2] + 4, '#0b1220', null, 0, ' fill-opacity=".55"');
+    else s += daire(c[0], c[1], c[2] + 10, 'none', SARI, 14);
+    s += daire(c[0] - c[2] * 0.72, c[1] - c[2] * 0.72, 46, i === ZS.i ? SARI : '#fff', '#0b1220', 5) + yazi(c[0] - c[2] * 0.72, c[1] - c[2] * 0.72 + 18, String(i + 1), { b: 52, r: '#0b1220', w: 800 });
+    s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="transparent" data-z="' + i + '" style="cursor:pointer"/>';
+  });
+  var a = ZINCIR[ZS.i];
+  s += etiketKutu(Math.min(a.c[0], 2280), a.c[1] < 765 ? a.c[1] - a.c[2] - 30 : a.c[1] + a.c[2] + 62, a.ad, SARI, 48);
+  /* iç yapı etiketleri */
+  var IC = { 3: [[[1652, 1040], [1350, 1040], 'Epitel hücreleri']], 4: [[[2205, 285], [1810, 330], 'Mikrovilluslar'], [[2165, 560], [1810, 600], 'Epitel hücresi']] }[ZS.i] || [];
+  IC.forEach(function (e) {
+    s += cizgi(e[0][0], e[0][1], e[1][0], e[1][1], '#fff', 5, ' opacity=".9"') + daire(e[0][0], e[0][1], 10, '#fff', '#0b1220', 3) + etiketKutu(e[1][0], e[1][1] + 14, e[2], '#fff', 40);
+  });
+  $('#z-ust').innerHTML = s;
+  $('#zincir-kart').innerHTML = '<h3>' + (ZS.i + 1) + '. ' + a.ad + '</h3><p class="metin" style="margin:0">' + a.yazi + '</p>';
+  document.querySelectorAll('#zincir-dugme .dugme').forEach(function (b, i) { b.classList.toggle('on', i === ZS.i); });
+}
+$('#zincir-dugme').innerHTML = ZINCIR.map(function (z, i) { return '<button class="dugme">' + (i + 1) + '. ' + z.ad + '</button>'; }).join('');
+document.querySelectorAll('#zincir-dugme .dugme').forEach(function (b, i) { b.addEventListener('click', function () { ZS.i = i; zincirCiz(); }); });
+$('#svg-zincir').addEventListener('click', function (e) { var z = e.target.closest('[data-z]'); if (z) { ZS.i = +z.dataset.z; zincirCiz(); } });
+zincirCiz();
+
+/* =====================================================================
+   4. VİLLUSTA EMİLİM
+   ===================================================================== */
+// görünen dört villus: kubbe merkezi ve yarıçapı, kan ve lenf yolları
+var VIL = [
+  { c: [962, 957, 120], kan: yolHazirla(VYOL.A_KAN), lenf: yolHazirla(VYOL.A_LENF) },
+  { c: [1350, 905, 110], kan: yolHazirla(VYOL.V_KAN), lenf: yolHazirla(VYOL.V_LENF) },
+  { c: [1660, 960, 105], kan: yolHazirla(VYOL.C_KAN), lenf: yolHazirla(VYOL.C_LENF) },
+  { c: [1975, 950, 123], kan: yolHazirla(VYOL.D_KAN), lenf: yolHazirla(VYOL.D_LENF) }
+];
+// kubbe üzerinde nokta: aci derece (0 = tepe, + sağ, - sol), ic = yüzeyden içeri uzaklık
+function kubbe(v, aci, ic) { var c = VIL[v].c, a = aci * Math.PI / 180, R = c[2] - (ic || 0); return [c[0] + R * Math.sin(a), c[1] - R * Math.cos(a)]; }
+var KAN_ACI = [20, 35, 50, 65], YAG_ACI = [-15, -30, -45, -22];
+// hizasındaki ya da önündeki ilk villus (villuslar soldan sağa sıralı); yoksa -1
+function hizaVil(x) { for (var k = 0; k < VIL.length; k++) if (VIL[k].c[0] >= x - 60) return k; return -1; }
+// molekül çizimleri
+var BESIN = {
+  glikoz: { ad: 'Glikoz', ikon: 'glikoz', yol: 'kan' },
+  amino: { ad: 'Amino asit', ikon: 'amino', yol: 'kan' },
+  su: { ad: 'Su ve mineraller', ikon: 'su', yol: 'kan' },
+  vitb: { ad: 'B ve C vitaminleri', ikon: 'vitb', yol: 'kan' },
+  yag: { ad: 'Yağ asidi + gliserol', ikon: 'yagasidi', yol: 'lenf' },
+  adek: { ad: 'A, D, E, K vitaminleri', ikon: 'adek', yol: 'lenf' }
+};
+function molekul(tip, x, y, s, op) {
+  s = s || 1; var o = op != null ? ' opacity="' + f(op) + '"' : '';
+  if (tip === 'glikoz') { var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3; p.push([x + 15 * s * Math.cos(a), y + 15 * s * Math.sin(a)]); } return '<polygon points="' + noktalar(p) + '" fill="#FFF3B0" stroke="#8A6D00" stroke-width="' + f(4 * s) + '"' + o + '/>'; }
+  if (tip === 'amino') return '<rect x="' + f(x - 12 * s) + '" y="' + f(y - 12 * s) + '" width="' + f(24 * s) + '" height="' + f(24 * s) + '" rx="3" fill="#FFB74D" stroke="#7A4100" stroke-width="' + f(4 * s) + '"' + o + '/>';
+  if (tip === 'su') return daire(x, y, 10 * s, '#8FD3FF', '#1E6FA8', 4 * s, o);
+  if (tip === 'mineral') return '<g' + o + '>' + daire(x, y, 11 * s, '#D1C4E9', '#4527A0', 4 * s) + cizgi(x - 5 * s, y, x + 5 * s, y, '#4527A0', 3 * s) + cizgi(x, y - 5 * s, x, y + 5 * s, '#4527A0', 3 * s) + '</g>';
+  if (tip === 'vitb') return daire(x, y, 11 * s, '#F48FB1', '#880E4F', 4 * s, o);
+  if (tip === 'yagasidi') return cokgen([[x - 18 * s, y + 6 * s], [x - 9 * s, y - 6 * s], [x, y + 6 * s], [x + 9 * s, y - 6 * s], [x + 18 * s, y + 6 * s]], '#FF8F00', 7 * s, o) + cokgen([[x - 18 * s, y + 6 * s], [x - 9 * s, y - 6 * s], [x, y + 6 * s], [x + 9 * s, y - 6 * s], [x + 18 * s, y + 6 * s]], '#FFE0B2', 2.5 * s, o);
+  if (tip === 'gliserol') return '<rect x="' + f(x - 6 * s) + '" y="' + f(y - 16 * s) + '" width="' + f(12 * s) + '" height="' + f(32 * s) + '" rx="4" fill="#AED581" stroke="#33691E" stroke-width="' + f(4 * s) + '"' + o + '/>';
+  if (tip === 'adek') return daire(x, y, 9 * s, '#FFEB3B', '#E65100', 4 * s, o);
+  if (tip === 'trigliserit') return '<g' + o + '>' + '<rect x="' + f(x - 22 * s) + '" y="' + f(y - 18 * s) + '" width="' + f(9 * s) + '" height="' + f(36 * s) + '" rx="3" fill="#AED581" stroke="#33691E" stroke-width="' + f(3 * s) + '"/>' +
+      [-12, 0, 12].map(function (d) { return cokgen([[x - 13 * s, y + d * s], [x - 5 * s, y + (d - 5) * s], [x + 3 * s, y + d * s], [x + 11 * s, y + (d - 5) * s], [x + 19 * s, y + d * s]], '#FF8F00', 5 * s); }).join('') + '</g>';
+  return '';
+}
+function silomikron(x, y, r, op, vit) {
+  var s = '<g opacity="' + f(op) + '">' + daire(x, y, r, 'rgba(255,224,130,.95)', '#6D4C41', 5, ' stroke-dasharray="7 5"');
+  s += molekul('trigliserit', x - 2, y - 2, r / 40);
+  if (vit) s += daire(x + r * 0.45, y + r * 0.45, r * 0.18, '#FFEB3B', '#E65100', 3) + daire(x - r * 0.5, y + r * 0.35, r * 0.16, '#FFEB3B', '#E65100', 3);
+  return s + '</g>';
+}
+function lejantIkon(tip) { return '<svg width="26" height="26" viewBox="-15 -15 30 30">' + molekul(tip, 0, 0, tip === 'yagasidi' ? 0.7 : 0.8) + '</svg>'; }
+
+// bağırsak boşluğundaki moleküller (yerleri sabit, hafifçe salınır)
+var LUMEN = [];
+(function () {
+  var dag = [['glikoz', 8], ['amino', 8], ['su', 6], ['mineral', 4], ['vitb', 4], ['yagasidi', 9], ['gliserol', 3], ['adek', 4]], tohum = 7;
+  function rnd() { tohum = (tohum * 9301 + 49297) % 233280; return tohum / 233280; }
+  dag.forEach(function (d) { for (var i = 0; i < d[1]; i++) LUMEN.push({ tip: d[0], x: 1010 + rnd() * 1080, y: 545 + rnd() * 190, ph: rnd() * 6.28, mesgul: false }); });
+})();
+// giriş noktaları: villusun sağ üstü (kana gidenler), sol üstü (yağlar)
+var VS = { gruplar: [], secim: null, etiket: true, T: 0 }, MS = 1.7;
+// boşluktaki moleküller bağırsak içeriğiyle birlikte çok yavaş soldan sağa akar
+var AKIS_HIZ = 22, AKIS_X0 = 1010, AKIS_W = 1080;
+function lumenKonum(m, T) { var x = AKIS_X0 + (((m.x - AKIS_X0 + AKIS_HIZ * T) % AKIS_W) + AKIS_W) % AKIS_W; return [x, m.y + 6 * Math.cos(T * 0.9 + m.ph)]; }
+function kenarSoluk(x) { return cl(Math.min((x - AKIS_X0) / 70, (AKIS_X0 + AKIS_W - x) / 70), 0, 1); }
+function grupKur(tip) {
+  var b = BESIN[tip], g = { tip: tip, t: 0, parca: [] };
+  var istenen = tip === 'yag' ? ['yagasidi', 'gliserol'] : tip === 'adek' ? ['yagasidi', 'gliserol', 'adek'] : tip === 'su' ? ['su', 'mineral'] : [b.ikon];
+  LUMEN.forEach(function (m) { if (!m.mesgul && istenen.indexOf(m.tip) >= 0) { m.mesgul = true; g.parca.push(m); } });
+  // Her molekül ayrıldığı anda hizasındaki ya da akış yönünde önündeki villusa girer; asla geriye gitmez.
+  // Hizasında ya da önünde uygun villus yoksa emilmez, akışla yoluna devam eder.
+  g.parca.forEach(function (m, i) { m.gec = i * (b.yol === 'kan' ? 0.28 : 0.15); m.bas = lumenKonum(m, VS.T + m.gec); m.vi = hizaVil(m.bas[0]); });
+  if (b.yol === 'lenf') {
+    // trigliserit için gliserol şart: yağ asidi ve A, D, E, K, önündeki gliserollü villusa gider
+    var gl = {};
+    g.parca.forEach(function (m) { if (m.tip === 'gliserol' && m.vi >= 0) gl[m.vi] = true; });
+    g.parca.forEach(function (m) {
+      if (m.tip === 'gliserol' || m.vi < 0) return;
+      var k = m.vi; while (k < VIL.length && !gl[k]) k++;
+      m.vi = k < VIL.length ? k : -1;
+    });
+  }
+  g.parca = g.parca.filter(function (m) { if (m.vi < 0) { m.mesgul = false; return false; } return true; });
+  var sy = {};
+  g.parca.forEach(function (m) { var a = m.vi + (b.yol === 'lenf' ? m.tip : ''); sy[a] = (sy[a] || 0) + 1; m.zi = (sy[a] - 1) % 4; });
+  var sonGec = g.parca.reduce(function (x, m) { return Math.max(x, m.gec); }, 0);
+  if (b.yol === 'lenf') g.birles = sonGec + 1.9;
+  g.son = b.yol === 'kan' ? sonGec + 6.6 : g.birles + 7.6;
+  return g;
+}
+function grupBitir(g) { g.parca.forEach(function (m) { m.mesgul = false; }); }
+function besinSec(tip) {
+  VS.gruplar.forEach(grupBitir); VS.gruplar = [];
+  VS.secim = tip;
+  if (tip === 'hepsi') ['glikoz', 'amino', 'su', 'vitb', 'adek'].forEach(function (k) { VS.gruplar.push(grupKur(k)); });
+  else VS.gruplar.push(grupKur(tip));
+  document.querySelectorAll('[data-besin]').forEach(function (b) { b.classList.toggle('on', b.dataset.besin === tip && tip !== 'hepsi'); });
+  basamakKur(); hashYaz();
+}
+var BASAMAK = {
+  kan: ['Bağırsak boşluğundan <b>epitel hücresine</b> geçer (pasif veya aktif taşıma).', 'Epitel hücresinden villusun içindeki <b>kılcal kan damarına</b> geçer.', 'Kanla <b>toplardamar</b> yoluyla önce <b>karaciğere</b> taşınır.'],
+  yag: ['<b>Yağ asidi ve gliserol</b> bağırsak boşluğundan epitel hücresine geçer.', 'Epitel hücresinde tekrar <b>trigliserit</b> hâline getirilir.', 'Trigliseritler <b>protein ve kolesterolle</b> kaplanır: <b>şilomikron</b> oluşur.', 'Şilomikron önce villustaki <b>lenf kılcalına</b>, sonra lenf damarıyla <b>kan dolaşımına</b> katılır.'],
+  adek: ['Yağda çözünen <b>A, D, E ve K vitaminleri</b> yağ asidi ve gliserolle birlikte epitel hücresine geçer.', 'Yağ asidi ve gliserol tekrar <b>trigliserit</b> hâline getirilir.', 'Trigliseritler protein ve kolesterolle kaplanır; vitaminler <b>şilomikronun</b> içinde taşınır.', 'Şilomikron <b>lenf kılcalına</b> geçer: A, D, E, K vitaminleri <b>lenf yoluyla</b> taşınır.'],
+  hepsi: ['Glikoz, amino asit, su, mineraller, B ve C vitaminleri epitel hücresinden <b>kılcal kan damarına</b> geçer.', 'Yağ asidi ve gliserol hücrede trigliserit olur, <b>şilomikron</b> oluşur.', 'Şilomikron ve A, D, E, K vitaminleri <b>lenf kılcalına</b> geçer.']
+};
+function basamakKur() {
+  var tip = VS.secim, b = BESIN[tip], ad = tip === 'hepsi' ? 'Hepsi birlikte' : b.ad;
+  var liste = tip === 'hepsi' ? BASAMAK.hepsi : b.yol === 'kan' ? BASAMAK.kan : BASAMAK[tip];
+  $('#v-baslik').textContent = ad + (tip === 'hepsi' ? '' : b.yol === 'kan' ? ' → kana' : ' → lenfe');
+  $('#v-basamak').innerHTML = liste.map(function (x, i) { return '<li data-n="' + (i + 1) + '">' + x + '</li>'; }).join('');
+}
+function basamakIsaretle() {
+  var g = VS.gruplar[0], lis = document.querySelectorAll('#v-basamak li'); if (!g) return;
+  var t = g.t, a;
+  if (VS.secim === 'hepsi') { var gl = VS.gruplar[VS.gruplar.length - 1]; a = [[0, 2.9], [gl.birles, gl.birles + 1.8], [gl.birles + 1.8, gl.son]]; t = gl.t; var t0 = VS.gruplar[0].t; lis.forEach(function (li, i) { var tt = i === 0 ? t0 : t, aa = a[i]; li.classList.toggle('akt', tt >= aa[0] && tt < aa[1]); li.classList.toggle('bit', tt >= aa[1]); }); return; }
+  if (BESIN[g.tip].yol === 'kan') a = [[0, 1.9], [1.9, 3.0], [3.0, g.son]];
+  else a = [[0, g.birles], [g.birles, g.birles + 1.0], [g.birles + 1.0, g.birles + 1.8], [g.birles + 1.8, g.son]];
+  lis.forEach(function (li, i) { li.classList.toggle('akt', t >= a[i][0] && t < a[i][1]); li.classList.toggle('bit', t >= a[i][1]); });
+}
+// tek molekülün konumu (kan yolu)
+function kanKonum(m, tau) {
+  var Y = VIL[m.vi].kan, Z = kubbe(m.vi, KAN_ACI[m.zi], 0), H = kubbe(m.vi, KAN_ACI[m.zi], 32), P = Y.p[0];
+  if (tau < 1.4) { var u = yum(tau / 1.4); return [lerp(m.bas[0], Z[0], u), lerp(m.bas[1], Z[1], u)]; }
+  if (tau < 1.9) { var u2 = yum((tau - 1.4) / 0.5); return [lerp(Z[0], H[0], u2), lerp(Z[1], H[1], u2)]; }
+  if (tau < 2.5) return [H[0] + 2 * Math.sin(tau * 20), H[1]];
+  if (tau < 3.0) { var u3 = yum((tau - 2.5) / 0.5); return [lerp(H[0], P[0], u3), lerp(H[1], P[1], u3)]; }
+  var n = yolNokta(Y, (tau - 3.0) / 3.4); return [n[0], n[1]];
+}
+function villusCiz() {
+  var s = '', T = VS.T;
+  // boşluktaki moleküller
+  LUMEN.forEach(function (m) { if (!m.mesgul) { var q = lumenKonum(m, T); s += molekul(m.tip, q[0], q[1], MS, kenarSoluk(q[0])); } });
+  var kanSonu = false, lenfSonu = false;
+  VS.gruplar.forEach(function (g) {
+    var b = BESIN[g.tip];
+    if (b.yol === 'kan') {
+      g.parca.forEach(function (m) {
+        var tau = g.t - m.gec, p;
+        if (tau < 0) { var q = lumenKonum(m, T); s += molekul(m.tip, q[0], q[1], MS, kenarSoluk(q[0])); return; }
+        if (tau > 6.4) return;
+        p = kanKonum(m, tau);
+        var op = tau > 6.0 ? (6.4 - tau) / 0.4 : 1;
+        if (tau > 3.0) s += daire(p[0], p[1], 32, 'rgba(255,255,255,.3)');
+        s += molekul(m.tip, p[0], p[1], MS, op);
+        if (tau > 5.2) kanSonu = true;
+      });
+    } else {
+      var B = g.birles, t = g.t, vit = g.tip === 'adek';
+      g.parca.forEach(function (m) {
+        var tau = t - m.gec, p, M = kubbe(m.vi, -25, 50);
+        if (tau < 0) { var q = lumenKonum(m, T); s += molekul(m.tip, q[0], q[1], MS, kenarSoluk(q[0])); return; }
+        if (t > B + 1.0) return;
+        var Z = kubbe(m.vi, YAG_ACI[m.zi], 0), H = [M[0] + (m.zi % 2 ? 14 : -14), M[1] + (m.zi < 2 ? -10 : 12)];
+        if (tau < 1.4) { var u = yum(tau / 1.4); p = [lerp(m.bas[0], Z[0], u), lerp(m.bas[1], Z[1], u)]; }
+        else if (tau < 1.9) { var u2 = yum((tau - 1.4) / 0.5); p = [lerp(Z[0], H[0], u2), lerp(Z[1], H[1], u2)]; }
+        else p = H;
+        var op = 1, sc = MS;
+        if (t > B) { var k = yum((t - B) / 1.0); p = [lerp(p[0], M[0], k), lerp(p[1], M[1], k)]; op = 1 - k; sc = MS * (1 - 0.4 * k); }
+        s += molekul(m.tip, p[0], p[1], sc, op);
+      });
+      [0, 1, 2, 3].forEach(function (vi) {
+        if (!g.parca.some(function (m) { return m.vi === vi; })) return;
+        var M = kubbe(vi, -25, 50), YL = VIL[vi].lenf;
+        if (t > B + 0.5 && t < B + 1.8) {
+          var k2 = yum((t - B - 0.5) / 0.5);
+          s += molekul('trigliserit', M[0], M[1], 1.5, k2 * (t < B + 1.0 ? 1 : 1 - yum((t - B - 1.0) / 0.8)));
+        }
+        if (t > B + 1.0 && t < g.son) {
+          var r = lerp(16, 40, yum((t - B - 1.0) / 0.8)), pos;
+          if (t < B + 1.8) pos = M;
+          else if (t < B + 2.4) { var u4 = yum((t - B - 1.8) / 0.6); pos = [lerp(M[0], YL.p[0][0], u4), lerp(M[1], YL.p[0][1], u4)]; }
+          else { var n = yolNokta(YL, (t - B - 2.4) / 4.8); pos = [n[0], n[1]]; if (t > B + 6.0) lenfSonu = true; }
+          var op2 = t > g.son - 0.4 ? cl((g.son - t) / 0.4, 0, 1) : 1;
+          s += daire(pos[0], pos[1], r + 16, 'rgba(255,255,255,.3)'); s += silomikron(pos[0], pos[1], r, op2, vit);
+        }
+      });
+      if (t > B + 1.0 && t < B + 2.6) s += etiketKutu(1480, 625, 'Şilomikron oluşuyor', SARI, 30);
+    }
+  });
+  if (VS.etiket) {
+    s += etiket(1300, 800, 1150, 700, 'Mikrovillus');
+    s += etiket(1452, 900, 1625, 780, 'Epitel hücresi');
+    s += etiket(1398, 1160, 1640, 1050, 'Kılcal kan damarı');
+    s += etiket(1344, 1220, 1120, 1300, 'Lenf kılcalı');
+    s += etiket(1560, 1418, 1690, 1360, 'Toplardamar');
+    s += etiket(1880, 1478, 1960, 1410, 'Lenf damarı');
+    s += yazi(1950, 520, 'Bağırsak boşluğu', { b: 30, r: '#cfe3f5', w: 700, k: 'rgba(11,18,32,.8)', kw: 8 });
+  }
+  if (kanSonu) s += etiketKutu(1560, 1500, 'Toplardamarla karaciğere →', '#8CC4FF', 30);
+  if (lenfSonu) s += etiketKutu(1830, 1525 - 40, 'Lenf yoluyla kana →', '#9BE7A8', 30);
+  $('#v-ust').innerHTML = s;
+  basamakIsaretle();
+}
+function etiket(px, py, lx, ly, t) {
+  return cizgi(px, py, lx, ly, '#fff', 3, ' opacity=".9"') + daire(px, py, 7, '#fff') + etiketKutu(lx, ly + 10, t, '#fff', 26);
+}
+(function () {
+  document.querySelectorAll('[data-besin]').forEach(function (b) {
+    var k = b.dataset.besin;
+    if (BESIN[k]) b.innerHTML = lejantIkon(BESIN[k].ikon) + BESIN[k].ad;
+    b.addEventListener('click', function () { besinSec(k); });
+  });
+  $('#v-lejant').innerHTML = [['glikoz', 'Glikoz'], ['amino', 'Amino asit'], ['su', 'Su'], ['mineral', 'Mineral'], ['vitb', 'B, C vitamini'], ['yagasidi', 'Yağ asidi'], ['gliserol', 'Gliserol'], ['adek', 'A, D, E, K vitamini']].map(function (x) { return '<span>' + lejantIkon(x[0]) + x[1] + '</span>'; }).join('') +
+    '<span><svg width="30" height="30" viewBox="-17 -17 34 34">' + silomikron(0, 0, 15, 1, false) + '</svg>Şilomikron</span>';
+  // şilomikron yapı çizimi
+  (function () {
+    var x = 160, y = 150, r = 112, s = '<rect width="560" height="300" fill="#16263a"/>';
+    s += silomikron(x, y, r, 1, true);
+    function ok(px, py, lx, ly, t) { return cizgi(px, py, lx - 6, ly - 6, '#fff', 2) + daire(px, py, 4, '#fff') + yazi(lx, ly, t, { b: 17, a: 'start', r: '#fff', w: 700 }); }
+    s += ok(x + r * 0.72, y - r * 0.72, 330, 52, 'Protein ve kolesterol kılıf');
+    s += ok(x + 30, y - 6, 330, 140, 'Trigliserit');
+    s += yazi(330, 162, '(gliserol + 3 yağ asidi)', { b: 15, a: 'start', r: '#cfe3f5' });
+    s += ok(x + r * 0.45 + 8, y + r * 0.45, 330, 236, 'A, D, E, K vitaminleri');
+    $('#svg-silo').innerHTML = s;
+  })();
+  $('#v-etiket').addEventListener('click', function () { VS.etiket = !VS.etiket; this.classList.toggle('on', VS.etiket); this.textContent = VS.etiket ? '🏷️ Etiketler açık' : '🏷️ Etiketler kapalı'; });
+})();
+
+/* =====================================================================
+   5. TAŞINMA
+   ===================================================================== */
+var RY = {};
+['B_KAPI', 'B_KALP', 'B_LENF', 'B_LENF_KAN', 'B_AORT', 'B_KOL_SAG', 'B_KOL_SOL', 'B_ASAGI'].forEach(function (k) { RY[k] = yolHazirla(YOLB[k]); });
+var RS = { t: -1, mod: 'kan' };
+var RZ = {
+  kan: { kapi: [0, 1.6], karaciger: [1.6, 3.6], kalp: [3.6, 4.8], kalpte: [4.8, 5.8], vucut: [5.8, 8.6], son: 9.5 },
+  lenf: { lenf: [0, 3.0], kan: [3.0, 4.3], kalpte: [4.3, 5.3], vucut: [5.3, 8.1], son: 9.0 }
+};
+var RB = {
+  kan: { baslik: '🩸 Kan yolu', li: ['Glikoz, amino asitler, su, mineraller, B ve C vitaminleri villustaki kılcallardan <b>toplardamara</b> geçer.', 'Toplardamar bu kanı önce <b>karaciğere</b> getirir. Besinler burada vücuda dağılmadan önce birtakım değişikliklere uğratılır; zehirli maddeler dönüştürülür.', 'Besin açısından zengin kan karaciğerden sonra <b>kalbe</b> gider.', 'Kalp bu kanı atardamarlarla <b>tüm vücuda</b> dağıtır; besinler hücrelere ulaşır.'],
+    ek: '<span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Bağırsaktan karaciğere besin taşıyan toplardamara <b>kapı toplardamarı</b> denir. Karaciğer, kandaki fazla glikozu glikojen olarak depolar.' },
+  lenf: { baslik: '🟢 Lenf yolu', li: ['Şilomikronlar ve A, D, E, K vitaminleri villustaki <b>lenf kılcallarından</b> lenf damarlarına geçer.', 'Lenf damarları göğüs boşluğunda yukarı çıkar ve lenf, kalbe yakın büyük bir toplardamarda <b>kana katılır</b>.', 'Kan <b>kalbe</b> gelir.', 'Kalp kanı <b>tüm vücuda</b> dağıtır.'],
+    ek: '<span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Lenf yoluyla taşınan yağlar kana karaciğere uğramadan katılır; karaciğere daha sonra kan dolaşımıyla ulaşır. Lenf, köprücük kemiğinin altındaki büyük toplardamarda kana karışır.' }
+};
+function rotaKur() {
+  var b = RB[RS.mod];
+  $('#r-baslik').textContent = b.baslik;
+  $('#r-basamak').innerHTML = b.li.map(function (x, i) { return '<li data-n="' + (i + 1) + '">' + x + '</li>'; }).join('');
+  $('#r-ek').innerHTML = b.ek;
+  document.querySelectorAll('[data-rmod]').forEach(function (x) { x.classList.toggle('on', x.dataset.rmod === RS.mod); });
+}
+function parilti(e, t, renk) {
+  var p = (t % 1.2) / 1.2;
+  return '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + f(e[2] * (1 + 0.15 * p)) + '" ry="' + f(e[3] * (1 + 0.15 * p)) + '" fill="none" stroke="' + renk + '" stroke-width="10" opacity="' + f(1 - p) + '"/>' +
+    '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '" fill="' + renk + '" opacity=".14"/>';
+}
+var E_KARACIGER = [1310, 880, 215, 120], E_KALP = [1395, 600, 100, 112], E_BAGIRSAK = [1430, 1200, 230, 150];
+function rotaCiz() {
+  var t = RS.t, s = '', Z = RZ[RS.mod], ar = [];
+  if (t >= 0) {
+    if (t < 1.4) s += parilti(E_BAGIRSAK, t, SARI);
+    if (RS.mod === 'kan') {
+      s += akis(RY.B_KAPI, t / 1.6, MAVI, 0.8);
+      if (t > Z.karaciger[0]) {
+        if (t < Z.karaciger[1] + 0.6) s += parilti(E_KARACIGER, t, SARI);
+        s += etiketKutu(870, 760, 'Karaciğer', SARI, 44);
+      }
+      s += akis(RY.B_KALP, (t - Z.kalp[0]) / 1.2, MAVI, 0.8);
+      ar = [Z.vucut[0], Z.kalpte[0]];
+    } else {
+      s += akis(RY.B_LENF, t / 3.0, YESIL, 0.8);
+      if (t > 0.6) s += etiketKutu(1900, 960, 'Lenf damarı', '#9BE7A8', 44);
+      s += akis(RY.B_LENF_KAN, (t - Z.kan[0]) / 1.3, MAVI, 0.8);
+      if (t > Z.kan[0]) s += etiketKutu(1640, 330, 'Kana katılır', '#8CC4FF', 44);
+      ar = [Z.vucut[0], Z.kalpte[0]];
+    }
+    if (t > ar[1]) { if (t < ar[0] + 1) s += parilti(E_KALP, t, '#FF8A80'); s += etiketKutu(1110, 560, 'Kalp', '#FF8A80', 44); }
+    if (t > ar[0]) {
+      var v = t - ar[0];
+      s += akis(RY.B_AORT, v / 1.0, KIRMIZI, 0.8);
+      s += akis(RY.B_ASAGI, v / 2.4, KIRMIZI, 0.8);
+      s += akis(RY.B_KOL_SAG, (v - 0.5) / 2.2, KIRMIZI, 0.8);
+      s += akis(RY.B_KOL_SOL, (v - 0.6) / 1.6, KIRMIZI, 0.8);
+      if (v > 2.2) s += etiketKutu(1900, 1480, 'Tüm vücut hücrelerine', '#FF8A80', 44);
+    }
+  }
+  $('#r-ust').innerHTML = s;
+  var lis = document.querySelectorAll('#r-basamak li');
+  var a = RS.mod === 'kan' ? [Z.kapi, Z.karaciger, [Z.kalp[0], Z.kalpte[1]], [Z.vucut[0], Z.son]] : [Z.lenf, Z.kan, Z.kalpte, [Z.vucut[0], Z.son]];
+  lis.forEach(function (li, i) { li.classList.toggle('akt', t >= a[i][0] && t < a[i][1]); li.classList.toggle('bit', t >= a[i][1]); });
+}
+document.querySelectorAll('[data-rmod]').forEach(function (b) { b.addEventListener('click', function () { RS.mod = b.dataset.rmod; RS.t = 0; $('#r-basla').textContent = '🔁 Yeniden oynat'; rotaKur(); hashYaz(); }); });
+$('#r-basla').addEventListener('click', function () { RS.t = 0; this.textContent = '🔁 Yeniden oynat'; });
+rotaKur();
+
+/* =====================================================================
+   6. ENERJİ ELDESİ
+   ===================================================================== */
+var SIRA = ['Besin alınır', 'Sindirim', 'Emilim', 'Taşınma', 'Hücreye ulaşır', 'Hücresel solunum', 'ATP üretilir'];
+var SR = { i: 0 };
+function siraKur() {
+  SR.i = 0;
+  $('#sira-kutular').innerHTML = SIRA.map(function (x, i) { return (i ? '<em>→</em>' : '') + '<span class="kutu" data-k="' + i + '">' + (i + 1) + '</span>'; }).join('');
+  var sec = $('#sira-secmeler'); sec.innerHTML = '';
+  karistir(SIRA).forEach(function (ad) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.textContent = ad;
+    b.addEventListener('click', function () {
+      if (ad === SIRA[SR.i]) {
+        var k = $('#sira-kutular [data-k="' + SR.i + '"]'); k.textContent = ad; k.classList.add('dolu');
+        b.disabled = true; SR.i++;
+        $('#sira-geri').innerHTML = SR.i === SIRA.length ? '<div class="geri iyi"><b>Tamamlandı!</b> Besinler sindirimle küçük bileşenlere ayrılır, emilir, dolaşım sistemiyle hücrelere taşınır. Hücrelerde hücresel solunumla üretilen ATP metabolik olaylarda kullanılır.</div>' : '';
+      } else {
+        $('#sira-geri').innerHTML = '<div class="geri kotu"><b>' + ad + '</b> ' + (SR.i + 1) + '. sırada değil. Son adım: <b>' + (SR.i ? SIRA[SR.i - 1] : 'başlangıç') + '</b>. Sonra ne olur?</div>';
+      }
+    });
+    sec.appendChild(b);
+  });
+  $('#sira-geri').innerHTML = '';
+}
+$('#sira-yeniden').addEventListener('click', siraKur);
+siraKur();
+
+var BULMACA = [
+  { s: 'İnsan vücudunda yağların sindiriminin başlayıp tamamlandığı yer.', c: 'İnce bağırsak' },
+  { s: 'Yağlar ve yağda eriyen vitaminlerin sindirimden sonra, kan dolaşımına katılmadan önce taşınma yolu.', c: 'Lenf' },
+  { s: 'Mide öz suyu içinde bulunan, ortamın pH değerini düşürdüğü için proteinlerin denatürasyonuna sebep olan kuvvetli asit.', c: 'Hidroklorik asit (HCl)' },
+  { s: 'Sindirilen besinlerin ince bağırsaktan dolaşım sistemine geçmesi.', c: 'Emilim' },
+  { s: 'İnce bağırsağın iç duvarlarında bulunan ve yüzey alanını artıran küçük çıkıntılar.', c: 'Villus' },
+  { s: 'İnsan vücudunda karbohidratların sindirime uğradığı ilk yer.', c: 'Ağız' },
+  { s: 'Besinlerdeki büyük moleküllerin enzimler yardımıyla yapı taşlarına ayrılmasını sağlayan sindirim çeşidi.', c: 'Kimyasal sindirim' },
+  { s: 'B ve K vitaminlerinin üretilip emiliminin gerçekleştiği yer.', c: 'Kalın bağırsak' },
+  { s: 'Emilmiş besin maddelerinin vücuda dağılmadan önce birtakım değişikliklere uğratıldığı organ.', c: 'Karaciğer' },
+  { s: 'Besinlerin fiziksel olarak küçük parçalara ayrılması.', c: 'Mekanik sindirim' },
+  { s: 'Villusları oluşturan epitel hücrelerde bulunan sitoplazmik uzantılar.', c: 'Mikrovillus' },
+  { s: 'İnsan vücudunda proteinlerin sindiriminin başladığı yer.', c: 'Mide' },
+  { s: 'İnce bağırsak epitel hücrelerinde protein ve kolesterolle kaplanan trigliseritlerin oluşturduğu yapı.', c: 'Şilomikron' },
+  { s: 'Karaciğer tarafından üretilen ve yağların daha küçük yağ damlacıklarına dönüşmesini sağlayan sıvı.', c: 'Safra' },
+  { s: 'Midenin iç yüzeyini örten epitel hücrelerinin salgıladığı ve kendilerinin sindirilmesini engellediği salgı.', c: 'Mukus' }
+];
+var BZ = { sira: [], i: 0, dogru: 0, ilk: true };
+function bulmacaKur() {
+  BZ.sira = karistir(BULMACA); BZ.i = 0; BZ.dogru = 0; BZ.ilk = true;
+  var k = $('#bul-kelimeler'); k.innerHTML = '';
+  karistir(BULMACA).forEach(function (q) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.textContent = q.c; b.dataset.c = q.c;
+    b.addEventListener('click', function () {
+      if (BZ.i >= BZ.sira.length || b.disabled) return;
+      var h = BZ.sira[BZ.i];
+      if (q.c === h.c) {
+        if (BZ.ilk) BZ.dogru++;
+        b.disabled = true; b.classList.add('bitti');
+        $('#bul-geri').innerHTML = '<div class="geri iyi"><b>Doğru: ' + h.c + '.</b></div>';
+        BZ.i++; BZ.ilk = true; bulmacaGoster();
+      } else {
+        BZ.ilk = false;
+        $('#bul-geri').innerHTML = '<div class="geri kotu"><b>' + q.c + '</b> bu ipucuna uymuyor. Tekrar dene.</div>';
+      }
+    });
+    k.appendChild(b);
+  });
+  $('#bul-geri').innerHTML = '';
+  bulmacaGoster();
+}
+function bulmacaGoster() {
+  if (BZ.i >= BZ.sira.length) { $('#bul-ipucu').innerHTML = '🎉 Bulmaca tamamlandı!'; $('#bul-puan').textContent = 'İlk denemede doğru: ' + BZ.dogru + ' / ' + BZ.sira.length; return; }
+  $('#bul-ipucu').innerHTML = '<small>İpucu ' + (BZ.i + 1) + ' / ' + BZ.sira.length + '</small>' + BZ.sira[BZ.i].s;
+  $('#bul-puan').textContent = 'İlk denemede doğru: ' + BZ.dogru;
+}
+$('#bul-yeniden').addEventListener('click', bulmacaKur);
+bulmacaKur();
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+var TAHMIN = [
+  { s: 'Sindirilmiş besinlerin büyük bölümü sindirim kanalının hangi kısmında emilir?', c: ['Mide', 'İnce bağırsak', 'Kalın bağırsak', 'Ağız'], d: 1,
+    a: 'Emilimin büyük bir bölümü ince bağırsağın orta ve son kısmında gerçekleşir.', git: 'emilim', btn: 'Nerede ne emilir?' },
+  { s: 'İnce bağırsağın iç yüzeyi açılıp düz bir yere serilseydi yaklaşık ne kadar yer kaplardı?', c: ['Bir defter sayfası kadar', 'Bir masa yüzeyi kadar', 'Bir sınıf kadar', 'Bir tenis kortu kadar'], d: 3,
+    a: 'Kıvrımlar, villuslar ve mikrovilluslar sayesinde yüzey alanı yaklaşık 200–300 m²\'ye ulaşır; bu bir tenis kortu kadardır.', git: 'yuzey', btn: 'Yüzey alanını incele' },
+  { s: 'Yağların sindirimiyle oluşan maddeler emildikten sonra ilk olarak hangi yolla taşınır?', c: ['Kılcal kan damarlarıyla doğrudan karaciğere', 'Lenf kılcallarıyla', 'Kalın bağırsağa geri döner', 'Hiç emilmez, dışkıyla atılır'], d: 1,
+    a: 'Epitel hücresinde şilomikron oluşur; şilomikronlar önce lenf kılcallarına, sonra kan dolaşımına katılır.', git: 'villus', btn: 'Villusta izle' },
+  { s: 'Bağırsaktan kana geçen glikoz vücuda dağılmadan önce hangi organa uğrar?', c: ['Kalp', 'Karaciğer', 'Böbrek', 'Akciğer'], d: 1,
+    a: 'Bağırsak kılcallarına emilen besinler kan yoluyla öncelikle karaciğere gider, sonra kalbe.', git: 'tasinma', btn: 'Yolculuğu izle' }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('em-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('em-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('emilim'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { s: 'Emilim nedir?', c: ['Besinlerin ağızda çiğnenmesi', 'Sindirilmiş besinlerin sindirim kanalından kana geçişi', 'Büyük moleküllerin enzimlerle parçalanması', 'Atıkların dışkı olarak atılması'], d: 1,
+    a: 'Sindirilmiş besinlerin sindirim kanalından kana geçişine emilim denir (s. 53).' },
+  { s: 'Villusları oluşturan hücrelerin bağırsak boşluğuna bakan kısmındaki fırça şeklindeki sitoplazmik uzantılara ne ad verilir?', c: ['Villus', 'Mikrovillus', 'Kıvrım', 'Lenf kılcalı'], d: 1,
+    a: 'Fırça şeklindeki sitoplazmik uzantılara mikrovillus denir (s. 53).' },
+  { s: 'İnce bağırsakta kıvrım, villus ve mikrovillusların bulunmasının en önemli yararı nedir?', c: ['Besinlerin daha hızlı ilerlemesi', 'Yüzey alanını artırarak emilimi daha verimli hâle getirmesi', 'Safra üretmesi', 'Bakterileri barındırması'], d: 1,
+    a: 'Bu yapılar yüzey alanını yaklaşık 200–300 m²\'ye çıkarır ve emilimi verimli hâle getirir (s. 53).' },
+  { s: 'İnce bağırsaktan emilim hangi yolla gerçekleşir?', c: ['Yalnızca difüzyonla', 'Yalnızca aktif taşımayla', 'Yoğunluk farkına bağlı olarak pasif veya aktif taşımayla', 'Yalnızca osmozla'], d: 2,
+    a: 'İnce bağırsaktan emilim, yoğunluk farkına bağlı olarak pasif veya aktif taşımayla gerçekleşir (s. 53).' },
+  { s: 'Aşağıdakilerden hangisi emildikten sonra villustaki kılcal kan damarlarına geçer?', c: ['Şilomikron', 'A vitamini', 'Glikoz', 'K vitamini'], d: 2,
+    a: 'Glikoz, amino asitler, B ve C vitaminleri, su ve mineraller kılcal damarlarla emilir. Şilomikron ve A, D, E, K lenf yoluyla taşınır (s. 53–54).' },
+  { s: 'Yağ asidi ve gliserol epitel hücresine geçtikten sonra ne olur?', c: ['Doğrudan kana geçer', 'Tekrar trigliserit hâline getirilir ve şilomikron oluşur', 'Glikoza dönüşür', 'Bağırsak boşluğuna geri döner'], d: 1,
+    a: 'Yağ asidi ve gliserol hücrede tekrar trigliserit olur; protein ve kolesterolle kaplanarak şilomikron oluşturur (s. 54).' },
+  { s: 'Yağda çözünen vitaminler hangileridir ve nasıl taşınır?', c: ['B ve C; kan yoluyla', 'A, D, E ve K; lenf yoluyla', 'A ve C; lenf yoluyla', 'B ve K; kan yoluyla'], d: 1,
+    a: 'Yağda çözünen A, D, E ve K vitaminleri ince bağırsaktan emilerek lenf yoluyla taşınır (s. 54).' },
+  { s: 'Kalın bağırsakta suyun emilimi hangi yolla gerçekleşir?', c: ['Osmoz', 'Aktif taşıma', 'Endositoz', 'Fagositoz'], d: 0,
+    a: 'Suyun emilimi osmozla, minerallerin emilimi ise pasif veya aktif taşıma ile gerçekleşir (s. 54).' },
+  { s: 'Kalın bağırsakta yaşayan bakteriler hangi vitaminleri üretir?', c: ['A ve D', 'C ve E', 'K ve B', 'A ve K'], d: 2,
+    a: 'Kalın bağırsakta yaşayan bakteriler tarafından üretilen K ve B vitaminleri de kalın bağırsaktan emilir (s. 54).' },
+  { s: 'Bağırsak kılcallarına emilen besinlerin vücuda dağılmadan önce karaciğere gitmesinin önemi nedir?', c: ['Besinler karaciğerde sindirilmeye başlar', 'Besinler değişikliklere uğratılır, bazı zehirli maddeler dönüştürülür', 'Karaciğer besinleri dışkıyla atar', 'Karaciğer besinleri lenfe aktarır'], d: 1,
+    a: 'Karaciğerde besinler vücuda dağılmadan önce birtakım değişikliklere uğratılır; zehirli maddeler dönüştürülür (s. 54).' },
+  { s: 'Besin açısından zengin kan karaciğerden sonra nereye gider?', c: ['Doğrudan böbreklere', 'Kalbe; oradan tüm vücuda', 'Kalın bağırsağa', 'Lenf damarlarına'], d: 1,
+    a: 'Besin açısından zengin kan, karaciğerden sonra kalbe gider ve oradan tüm vücuda dağıtılır (s. 54).' },
+  { s: 'Hücrelerde besinlerden enerji elde edilmesiyle ilgili hangisi doğrudur?', c: ['Besinler sindirilmeden hücrelere girer', 'Hücresel solunumla ATP üretilir ve ATP metabolik olaylarda kullanılır', 'ATP yalnızca bağırsakta üretilir', 'Enerji yalnızca vitaminlerden elde edilir'], d: 1,
+    a: 'Besinler hücrelerde farklı biyokimyasal süreçlerde kullanılır; bunlardan biri hücresel solunum ile ATP üretimidir (s. 55).' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+
+/* =====================================================================
+   5. KALIN BAĞIRSAK
+   ===================================================================== */
+var KYOL = [[1360,875],[1260,850],[1135,850],[1000,900],[985,1000],[941,850],[941,662],[941,475],[947,350],[1010,287],[1110,337],[1260,425],[1385,431],[1510,387],[1635,312],[1760,212],[1810,275],[1779,475],[1779,662],[1779,850],[1760,1037],[1685,1137],[1560,1150],[1460,1087],[1360,1062],[1310,1137],[1347,1250],[1366,1350],[1366,1425]];
+var KY = yolHazirla(KYOL);
+function kNokta(Y, u) { var n = yolNokta(Y, u), j = n[2], a = Y.p[j - 1], b = Y.p[j], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return { x: n[0], y: n[1], nx: -dy / l, ny: dx / l, tx: dx / l, ty: dy / l }; }
+var KSU = {
+  az: { hiz: 2.0, kuru: 0.35, su: 1.0, min: 0.7, y: '<b>Su emilimi az olursa:</b> İçerik kalın bağırsaktan hızlı geçer; suyun ve minerallerin çoğu emilemez, içerikte kalır. Dışkı sulu olur (<b>ishal</b>). Emilemeyen su ve mineraller dışkıyla atıldığı için vücut <b>su ve mineral kaybeder</b>; özellikle çocuklarda ishal sırasında sıvı kaybını karşılamak önemlidir.' },
+  normal: { hiz: 1.0, kuru: 0.85, su: 3.0, min: 1.5, y: '<b>Normal durumda:</b> Suyun ve minerallerin büyük kısmı emilir; içerik ilerledikçe koyulaşır ve dışkı kıvamlı olarak atılır.' },
+  fazla: { hiz: 0.5, kuru: 1.0, su: 4.0, min: 1.8, y: '<b>Su emilimi fazla olursa:</b> İçerik kalın bağırsakta uzun süre kalır, suyun çok fazlası emilir. Dışkı sertleşir ve zor atılır (<b>kabızlık</b>). Yeterli su içmek ve lifli besinler tüketmek bağırsak hareketlerini kolaylaştırır.' }
+};
+var KS = { faz: 0, dur: false, su: 'normal', gos: { su: true, mineral: true, bakteri: true }, etiket: true, parc: [], bt: 0 };
+var KN = 22;
+var BAKT = [0.04, 0.1, 0.17, 0.25, 0.33, 0.42, 0.5, 0.58, 0.66, 0.74, 0.82].map(function (u, i) { return { u: u, s: i % 2 ? 1 : -1, ph: i * 1.7 }; });
+var KET = [
+  [[1300, 860], [1540, 760], 'İnce bağırsak'],
+  [[960, 1010], [700, 1060], 'Kör bağırsak'],
+  [[1145, 1150], [1010, 1290], 'Apandis'],
+  [[930, 560], [700, 560], 'Çıkan kolon'],
+  [[1385, 420], [1330, 200], 'Enine kolon'],
+  [[1790, 640], [2060, 640], 'İnen kolon'],
+  [[1600, 1150], [1740, 1290], 'Sigmoid kolon'],
+  [[1400, 1300], [1640, 1390], 'Rektum'],
+  [[1366, 1440], [1170, 1440], 'Anüs']
+];
+function karisim(a, b, t) {
+  var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+  var r = Math.round(lerp(x >> 16, y >> 16, t)), g = Math.round(lerp((x >> 8) & 255, (y >> 8) & 255, t)), bb = Math.round(lerp(x & 255, y & 255, t));
+  return 'rgb(' + r + ',' + g + ',' + bb + ')';
+}
+function kBlob(i) { var u = (i / KN + KS.faz) % 1; return u; }
+function kalinGuncelle(dt) {
+  if (KS.dur) return;
+  var m = KSU[KS.su];
+  KS.faz = (KS.faz + dt * 0.012 * m.hiz) % 1;
+  KS.parc.forEach(function (p) { p.t += dt; });
+  KS.parc = KS.parc.filter(function (p) { return p.t < p.life; });
+  function cik(tip, oran) {
+    if (Math.random() > oran * dt || KS.parc.length > 70) return;
+    var i = Math.floor(Math.random() * KN), u = kBlob(i);
+    if (u < 0.03 || u > 0.93) return;
+    var n = kNokta(KY, u), s = Math.random() < 0.5 ? 1 : -1;
+    KS.parc.push({ tip: tip, x: n.x, y: n.y, nx: n.nx * s, ny: n.ny * s, t: 0, life: 2.0 });
+  }
+  if (KS.gos.su) cik('su', m.su);
+  if (KS.gos.mineral) cik('mineral', m.min);
+  if (KS.gos.bakteri) {
+    KS.bt -= dt;
+    if (KS.bt <= 0) {
+      KS.bt = 0.55 + Math.random() * 0.5;
+      var b = BAKT[Math.floor(Math.random() * BAKT.length)], n = kNokta(KY, b.u);
+      KS.parc.push({ tip: Math.random() < 0.5 ? 'B' : 'K', x: n.x + n.nx * b.s * 48, y: n.y + n.ny * b.s * 48, nx: n.nx * b.s, ny: n.ny * b.s, t: 0, life: 1.8 });
+    }
+  }
+}
+function damla(x, y, c, op) {
+  return '<path d="M' + f(x) + ' ' + f(y - 30 * c) + ' C' + f(x + 20 * c) + ' ' + f(y - 6 * c) + ' ' + f(x + 18 * c) + ' ' + f(y + 16 * c) + ' ' + f(x) + ' ' + f(y + 16 * c) + ' C' + f(x - 18 * c) + ' ' + f(y + 16 * c) + ' ' + f(x - 20 * c) + ' ' + f(y - 6 * c) + ' ' + f(x) + ' ' + f(y - 30 * c) + 'Z" fill="' + MAVI + '" stroke="#fff" stroke-width="' + f(3 * c) + '" opacity="' + f(op) + '"/>';
+}
+var ISHAL_OF = [[0.9, -0.2, 'su'], [-0.85, 0.55, 'su'], [0.25, 1.0, 'mineral'], [-0.4, -1.0, 'su'], [1.05, 0.7, 'mineral'], [-1.1, -0.45, 'su'], [0.55, -1.05, 'mineral'], [-0.2, 1.15, 'su'], [1.2, -0.9, 'su'], [-0.95, 1.1, 'mineral']];
+function bakteriCiz(x, y, aci, op) {
+  return '<g transform="translate(' + f(x) + ',' + f(y) + ') rotate(' + f(aci) + ') scale(1.4)" opacity="' + f(op) + '"><rect x="-22" y="-8" width="44" height="16" rx="8" fill="#5DBB63" stroke="#1E5E26" stroke-width="3"/><circle cx="-8" cy="0" r="2.5" fill="#1E5E26"/><circle cx="7" cy="1" r="2.5" fill="#1E5E26"/></g>';
+}
+function kalinCiz() {
+  var m = KSU[KS.su], s = '';
+  if (KS.etiket) KET.forEach(function (e) {
+    s += cizgi(e[0][0], e[0][1], e[1][0], e[1][1], '#fff', 4, ' opacity=".85"') + daire(e[0][0], e[0][1], 9, '#fff', '#0b1220', 3);
+  });
+  /* içerik */
+  var bl = [];
+  for (var i = 0; i < KN; i++) bl.push(kBlob(i));
+  bl.sort(function (a, b) { return a - b; });
+  /* sona doğru içerik tek parça hâline gelir (ishalde gelmez) */
+  if (KS.su !== 'az') {
+    var U0 = 0.55, U1 = 0.75, seritA = '', seritB = '';
+    for (var q = 0; q < bl.length - 1; q++) {
+      var u1 = bl[q], u2 = bl[q + 1];
+      if (u2 < U0 || u2 - u1 > 1.6 / KN) continue;
+      var bas = Math.max(u1, U0), b1 = yum((bas - U0) / (U1 - U0)), r1 = lerp(36, 22, yum(bas)) * 1.15;
+      var pts = [], st = Math.max(0.003, (u2 - bas) / 30);
+      for (var w = bas; w < u2; w += st) { var nn = kNokta(KY, w); pts.push([nn.x, nn.y]); }
+      var ns = kNokta(KY, u2); pts.push([ns.x, ns.y]);
+      var gen = 2 * r1 * b1, op2 = cl((1 - u2) / 0.04, 0, 1);
+      if (gen < 2) continue;
+      var kk = cl(u2 * KSU[KS.su].kuru + 0.1, 0, 1);
+      seritA += cokgen(pts, '#2E1B0B', gen + 7, ' opacity="' + f(op2) + '"');
+      seritB += cokgen(pts, karisim('#E2C27A', '#4A2E15', kk), gen, ' opacity="' + f(op2) + '"');
+    }
+    s += seritA + seritB;
+  }
+  bl.forEach(function (u) {
+    var n = kNokta(KY, u), k = cl(u * m.kuru, 0, 1), op = cl(u / 0.03, 0, 1) * cl((1 - u) / 0.04, 0, 1);
+    var r = lerp(36, KS.su === 'az' ? 32 : 22, yum(u)), bir = KS.su === 'az' ? 0 : yum((u - 0.55) / 0.2);
+    if (bir > 0.95) return;
+    s += daire(n.x, n.y, r, karisim('#E2C27A', '#4A2E15', k), 'rgba(75,155,255,' + f((1 - k) * 0.9 * (1 - bir)) + ')', 6, ' opacity="' + f(op * (1 - bir * 0.6)) + '"');
+    if (KS.su === 'az' && u > 0.3) {
+      var adet = Math.min(ISHAL_OF.length, Math.floor((u - 0.3) / 0.6 * ISHAL_OF.length + 1));
+      for (var e = 0; e < adet; e++) {
+        var o = ISHAL_OF[e], ex = n.x + (n.tx * o[0] + n.nx * o[1]) * r * 1.25, ey = n.y + (n.ty * o[0] + n.ny * o[1]) * r * 1.25;
+        s += o[2] === 'su' ? damla(ex, ey, 0.62, op) : daire(ex, ey, 11, '#B07CFF', '#fff', 2.5, ' opacity="' + f(op) + '"');
+      }
+    }
+    s += daire(n.x - r * 0.3, n.y - r * 0.3, r * 0.28, 'rgba(255,255,255,' + f(0.45 * (1 - k) * (1 - bir)) + ')', '', 0, ' opacity="' + f(op) + '"');
+  });
+  /* bakteriler */
+  if (KS.gos.bakteri) BAKT.forEach(function (b) {
+    var n = kNokta(KY, b.u), w = Math.sin(performance.now() / 600 + b.ph) * 6;
+    s += bakteriCiz(n.x + n.nx * b.s * 48 + n.tx * w, n.y + n.ny * b.s * 48 + n.ty * w, Math.atan2(n.ty, n.tx) * 180 / Math.PI + w * 3, 1);
+  });
+  /* emilen parçacıklar */
+  KS.parc.forEach(function (p) {
+    var a = p.t / p.life, d0 = p.tip === 'B' || p.tip === 'K' ? 0 : 20, d = d0 + 52 * yum(a / 0.7), x = p.x + p.nx * d, y = p.y + p.ny * d, op = cl((1 - a) / 0.3, 0, 1), kan = yum((a - 0.6) / 0.3);
+    if (kan > 0) s += daire(x, y, 22 + 16 * kan, 'none', KIRMIZI, 6, ' opacity="' + f(kan * op) + '"');
+    if (p.tip === 'su') s += damla(x, y, 1, op);
+    else if (p.tip === 'mineral') s += daire(x, y, 17, '#B07CFF', '#fff', 3, ' opacity="' + f(op) + '"');
+    else s += daire(x, y, 25, p.tip === 'B' ? '#FF7AB6' : SARI, '#fff', 4, ' opacity="' + f(op) + '"') + yazi(x, y + 11, p.tip, { b: 30, w: 800, r: '#3A2300', op: op });
+  });
+  if (KS.etiket) KET.forEach(function (e) { s += etiketKutu(e[1][0], e[1][1], e[2], '#FFE9A8', 42); });
+  var DUR = { az: ['İSHAL', 'Su ve mineraller emilemiyor', MAVI], normal: ['NORMAL', 'Su ve mineraller emiliyor', '#9BE29B'], fazla: ['KABIZLIK', 'Çok su emiliyor, dışkı sertleşiyor', '#E0A866'] }[KS.su];
+  s += '<rect x="1095" y="545" width="570" height="140" rx="18" fill="rgba(11,18,32,.88)" stroke="' + DUR[2] + '" stroke-width="5"/>' +
+    yazi(1380, 605, DUR[0], { b: 50, r: DUR[2], w: 800 }) + yazi(1380, 660, DUR[1], { b: 32, r: '#fff', w: 600 });
+  $('#k-ust').innerHTML = s;
+}
+/* birleşim yeri */
+var BIYOL = yolHazirla([[1990,745],[1700,745],[1450,748],[1300,775],[1210,880],[1110,1000],[1010,960],[985,830],[1030,690],[1080,570]]);
+var BIET = [
+  [[1640, 745], [1800, 990], 'İnce bağırsak'],
+  [[1295, 772], [1800, 1110], 'İleoçekal kapak'],
+  [[1120, 1060], [800, 1290], 'Kör bağırsak'],
+  [[1500, 1320], [1790, 1330], 'Apandis'],
+  [[1080, 470], [770, 330], 'Çıkan kolon']
+];
+var BIfaz = 0;
+function birlesimCiz(dt) {
+  BIfaz = (BIfaz + dt * 0.06) % 1;
+  var s = '';
+  BIET.forEach(function (e) { s += cizgi(e[0][0], e[0][1], e[1][0], e[1][1], '#fff', 4, ' opacity=".85"') + daire(e[0][0], e[0][1], 9, '#fff', '#0b1220', 3); });
+  for (var i = 0; i < 9; i++) {
+    var u = (i / 9 + BIfaz) % 1, n = kNokta(BIYOL, u), op = cl(u / 0.06, 0, 1) * cl((1 - u) / 0.1, 0, 1);
+    s += daire(n.x, n.y, 24, karisim('#E2C27A', '#B98A45', u), 'rgba(75,155,255,.8)', 5, ' opacity="' + f(op) + '"');
+  }
+  BIET.forEach(function (e) { s += etiketKutu(e[1][0], e[1][1], e[2], e[2] === 'İleoçekal kapak' || e[2] === 'Apandis' ? '#D9C6FF' : '#FFE9A8', 42); });
+  $('#bi-ust').innerHTML = s;
+}
+function kSuGoster() {
+  document.querySelectorAll('[data-ksu]').forEach(function (b) { b.classList.toggle('on', b.dataset.ksu === KS.su); });
+  $('#k-su-sonuc').innerHTML = '<span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + KSU[KS.su].y;
+}
+document.querySelectorAll('[data-ksu]').forEach(function (b) { b.addEventListener('click', function () { KS.su = b.dataset.ksu; kSuGoster(); hashYaz(); }); });
+document.querySelectorAll('[data-kgos]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var k = b.dataset.kgos; KS.gos[k] = !KS.gos[k]; b.classList.toggle('on', KS.gos[k]);
+    var li = document.querySelector('#k-basamak [data-k="' + k + '"]'); if (li) li.classList.toggle('bit', KS.gos[k]);
+  });
+});
+document.querySelectorAll('#k-basamak [data-k]').forEach(function (li) { li.classList.add('bit'); });
+$('#k-dur').addEventListener('click', function () { KS.dur = !KS.dur; this.textContent = KS.dur ? '▶ Devam et' : '⏸ Durdur'; });
+$('#k-etiket').addEventListener('click', function () { KS.etiket = !KS.etiket; this.classList.toggle('on', KS.etiket); this.textContent = KS.etiket ? '🏷️ Etiketler açık' : '🏷️ Etiketler kapalı'; });
+(function () {
+  function ik(ic) { return '<svg width="22" height="22" viewBox="-12 -12 24 24">' + ic + '</svg>'; }
+  $('#k-lejant').innerHTML =
+    '<span>' + ik('<circle r="9" fill="#E2C27A" stroke="#4B9BFF" stroke-width="2.5"/>') + 'sulu içerik</span>' +
+    '<span>' + ik('<circle r="8" fill="#4A2E15"/>') + 'koyulaşmış içerik (dışkı)</span>' +
+    '<span>' + ik('<path d="M0 -9 C6 -2 6 5 0 5 C-6 5 -6 -2 0 -9Z" fill="#4B9BFF"/>') + 'su</span>' +
+    '<span>' + ik('<circle r="6" fill="#B07CFF"/>') + 'mineral</span>' +
+    '<span>' + ik('<rect x="-10" y="-4" width="20" height="8" rx="4" fill="#5DBB63" stroke="#1E5E26" stroke-width="1.5"/>') + 'bakteri</span>' +
+    '<span>' + ik('<circle r="8" fill="#FF7AB6"/>') + 'B vitamini</span>' +
+    '<span>' + ik('<circle r="8" fill="#FFD54A"/>') + 'K vitamini</span>' +
+    '<span>' + ik('<circle r="8" fill="none" stroke="#F05454" stroke-width="2.5"/>') + 'kana geçiş (duvardaki kılcallar)</span>';
+})();
+kSuGoster();
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? cl((z - once) / 1000, 0, 0.05) : 0; once = z;
+  if (aktifBolum === 'villus') {
+    VS.T += dt;
+    VS.gruplar.forEach(function (g) { g.t += dt; });
+    if (VS.gruplar.length && VS.gruplar.every(function (g) { return g.t > g.son + 0.8; })) { VS.gruplar.forEach(grupBitir); VS.gruplar = []; }
+    villusCiz();
+  }
+  if (aktifBolum === 'kalin') { kalinGuncelle(dt); kalinCiz(); birlesimCiz(KS.dur ? 0 : dt); }
+  if (aktifBolum === 'tasinma') { if (RS.t >= 0) { RS.t += dt; if (RS.t > RZ[RS.mod].son + 2) RS.t = RZ[RS.mod].son + 2; } rotaCiz(); }
+  requestAnimationFrame(dongu);
+}
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), bs = h.match(/besin=(\w+)/), y = h.match(/yol=(\w+)/), su = h.match(/su=(\w+)/);
+  if (su && KSU[su[1]]) { KS.su = su[1]; kSuGoster(); }
+  if (y && RB[y[1]]) { RS.mod = y[1]; rotaKur(); }
+  VS.secim = bs && (BESIN[bs[1]] || bs[1] === 'hepsi') ? bs[1] : 'glikoz';
+  basamakKur(); document.querySelectorAll('[data-besin]').forEach(function (x) { x.classList.toggle('on', x.dataset.besin === VS.secim && VS.secim !== 'hepsi'); });
+  yuzeyCiz(); villusCiz(); rotaCiz();
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1], true);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>

@@ -152,7 +152,7 @@ table.ozet select.yanlis{border-color:#C0392B;background:#FBE9E7}
     <span>📘 <b>Önce bunları bilmelisin:</b> <a href="../hayvanlarda-sindirim/#bolum=sindirim">Hayvanlarda Sindirim Yapıları</a> (mekanik ve kimyasal sindirim, hidroliz)</span>
     <span><a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler</a> (monomer, polimer, dehidrasyon ve hidroliz)</span>
     <span><a href="../enzim-aktivitesi/#bolum=ph">Enzim Aktivitesi</a> (pH ve enzim)</span>
-    <span>🍽️ <b>Sonraki konu:</b> İnsanda Emilim ve Taşınma <span class="yakinda">hazırlanıyor</span></span>
+    <span>🍽️ <b>Sonraki konu:</b> <a href="../emilim-ve-tasinma/">İnsanda Emilim ve Taşınma</a></span>
   </div>
 
   <nav class="adimlar" aria-label="Bölümler">
@@ -229,7 +229,7 @@ table.ozet select.yanlis{border-color:#C0392B;background:#FBE9E7}
           <div class="durum-liste" id="durum-liste"></div>
         </div>
       </div>
-      <div class="yonlendir"><span>💧 Kimyasal sindirim = hidroliz (su ile bağların kopması): <a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler · Monomer ve polimer</a> · karbohidrat: <a href="../organik-bilesikler/#bolum=karbo&konu=di">Disakkaritler</a> · protein: <a href="../organik-bilesikler/#bolum=protein&konu=peptit">Peptit bağı</a> · yağ: <a href="../organik-bilesikler/#bolum=lipit&konu=trigliserit">Trigliseritler</a></span><span>🧪 Hangi besin hangi enzimle, hangi ara ürünlere parçalanır (Tablo 1.3): <a href="#" data-git="tablo">Nerede ne olur? tablosu</a></span><span>🌿 Villus, mikrovillus ve şilomikron: İnsanda Emilim ve Taşınma <span class="yakinda">hazırlanıyor</span></span><span>⚙️ Midenin asidik ortamı ve enzim: <a href="../enzim-aktivitesi/#bolum=ph">Enzim Aktivitesi · pH</a></span></div>
+      <div class="yonlendir"><span>💧 Kimyasal sindirim = hidroliz (su ile bağların kopması): <a href="../organik-bilesikler/#bolum=tanim">Organik Bileşikler · Monomer ve polimer</a> · karbohidrat: <a href="../organik-bilesikler/#bolum=karbo&konu=di">Disakkaritler</a> · protein: <a href="../organik-bilesikler/#bolum=protein&konu=peptit">Peptit bağı</a> · yağ: <a href="../organik-bilesikler/#bolum=lipit&konu=trigliserit">Trigliseritler</a></span><span>🧪 Hangi besin hangi enzimle, hangi ara ürünlere parçalanır (Tablo 1.3): <a href="#" data-git="tablo">Nerede ne olur? tablosu</a></span><span>🌿 Villus, mikrovillus ve şilomikron: <a href="../emilim-ve-tasinma/#bolum=villus">İnsanda Emilim ve Taşınma</a></span><span>⚙️ Midenin asidik ortamı ve enzim: <a href="../enzim-aktivitesi/#bolum=ph">Enzim Aktivitesi · pH</a></span></div>
     </div>
     <div class="kart"><button class="btn btn-ana" data-git="tablo">Nerede ne olur? Tabloyu doldur →</button></div>
   </section>
@@ -286,7 +286,7 @@ table.ozet select.yanlis{border-color:#C0392B;background:#FBE9E7}
         <li>İnce bağırsak epitel hücrelerinin enzimleriyle karbohidrat ve protein sindirimi <b>ince bağırsakta tamamlanır</b>. Yapı birimleri ince bağırsakta villuslar aracılığıyla kana ve lenfe geçer.</li>
         <li><b>Kalın bağırsakta</b> sindirim olmaz: suyun büyük kısmı ve mineraller geri emilir, bakterilerin sentezlediği B ve K vitaminleri emilir, artıklar dışkı olarak atılır.</li>
       </ul>
-      <div class="yonlendir"><span>🍽️ <b>Sırada:</b> İnsanda Emilim ve Taşınma <span class="yakinda">hazırlanıyor</span></span><span>🐄 Geri dön: <a href="../hayvanlarda-sindirim/">Hayvanlarda Sindirim Yapıları</a></span></div>
+      <div class="yonlendir"><span>🍽️ <b>Sırada:</b> <a href="../emilim-ve-tasinma/">İnsanda Emilim ve Taşınma</a></span><span>🐄 Geri dön: <a href="../hayvanlarda-sindirim/">Hayvanlarda Sindirim Yapıları</a></span></div>
       <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
     </div>
   </section>
@@ -768,7 +768,7 @@ function yolPanel() {
   var S = A.salgi && SALGI[A.salgi], sk = $('#salgi-kutu');
   if (S && EZ) { sk.hidden = false; sk.innerHTML = '<span>🧪 <b>Salgı:</b> ' + S.ad + '</span><span><b>Salgılayan:</b> ' + S.kaynak + '</span><span style="color:#B71C1C;font-weight:700">✕ ' + LA.dat.charAt(0).toLocaleUpperCase('tr') + LA.dat.slice(1) + ' kimyasal etki etmez</span>'; }
   else if (S) { sk.hidden = false; sk.innerHTML = '<span>🧪 <b>Salgı:</b> ' + S.ad + '</span><span><b>Salgılayan:</b> ' + S.kaynak + '</span><span><b>Döküldüğü yer:</b> ' + S.yer + '</span><span><b>Enzim:</b> ' + S.enzim + '</span>' + (S.ek ? '<div class="ekbilgi" style="flex-basis:100%"><span class="eb">📘 Ek bilgi: ' + (S.ekBaslik || 'enzim adları') + ' (ders kitabında yer almaz)</span>' + S.ek + '</div>' : ''); }
-  else if (A.salgi === 'emilim') { sk.hidden = false; sk.innerHTML = '<span><b style="color:#C62828">→ Kan:</b> glikoz, amino asitler</span><span><b style="color:#7CB342">→ Lenf:</b> yağların sindirim ürünleri</span><span class="ince">Ayrıntı: İnsanda Emilim ve Taşınma <span class="yakinda">hazırlanıyor</span></span>'; }
+  else if (A.salgi === 'emilim') { sk.hidden = false; sk.innerHTML = '<span><b style="color:#C62828">→ Kan:</b> glikoz, amino asitler</span><span><b style="color:#7CB342">→ Lenf:</b> yağların sindirim ürünleri</span><span class="ince">Ayrıntı: <a href="../emilim-ve-tasinma/">İnsanda Emilim ve Taşınma</a></span>'; }
   else if (A.salgi === 'kalin') { sk.hidden = false; sk.innerHTML = '<span><b style="color:#1E88E5">💧 Su ve mineraller</b> geri emilir</span><span><b style="color:#8E24AA">🦠 Bakteriler:</b> B ve K vitamini sentezi</span><span><b>Enzim salgısı:</b> yok</span>'; }
   else sk.hidden = true;
   // hâl listesi
