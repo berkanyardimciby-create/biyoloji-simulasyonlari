@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burun ve Koku Alma</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s11-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s11)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:none}
+.foto{position:relative;width:100%;background:#FBF6EC;border-radius:14px;overflow:hidden;border:1px solid var(--cizgi)}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s11-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.ekbilgi ul{margin:2px 0 0;padding-left:18px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.alt-yazi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;text-align:center;font-weight:700;font-size:15px}
+.alt-yazi span{border-radius:10px;padding:6px 8px}
+.alt-yazi .s1{background:#FFF4C2;color:#6B4E00}
+.alt-yazi .s2{background:#FCE4E4;color:#7A2E2E}
+
+/* parça kartı */
+.parca-kart{border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;background:#fff;min-height:150px;margin-top:10px}
+.parca-kart h3{font-size:21px;color:var(--s11-yazi);margin:0 0 4px}
+.parca-kart ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;color:var(--metin-2)}
+.parca-kart li{margin-bottom:4px}
+.bul-gorev{font-size:18px;font-weight:700;margin:6px 0;min-height:1.6em}
+/* Yapıyı bul: görev kutusu görselin üstünde; oyunda kutu ve görsel birlikte ekrana sığar */
+.bul-panel{background:var(--kart);border:2px solid var(--vurgu);border-radius:14px;padding:8px 12px;margin:0 0 8px}
+.bul-panel .bul-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 4px}
+.bul-panel .bul-bas b{font-size:18px}
+.modul.oyunda .bul-panel{position:sticky;top:0;z-index:5}
+.modul:not(.oyunda) .bul-panel .oyun-ici{display:none}
+.bul-panel .bul-gorev{margin:0 0 4px;font-size:19px;line-height:1.35}
+.bul-panel .geri{margin-top:0;padding:6px 12px;font-size:15px}
+.bul-panel .bul-geri{min-height:36px}
+.bul-panel .satir{margin-top:6px}
+.modul.oyunda .foto{width:min(100%, calc((100vh - 260px) * var(--oran)));width:min(100%, calc((100dvh - 260px) * var(--oran)));margin:0 auto}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15px}
+.zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:6px 10px;font-weight:600}
+.zincir span.n{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.zincir em{font-style:normal;color:var(--metin-3);font-weight:700}
+
+/* çubuklar */
+.cubuklar{display:grid;gap:10px;margin-top:10px}
+.cubuk{display:grid;grid-template-columns:150px 1fr 170px;gap:10px;align-items:center;font-size:15.5px}
+.cubuk .ic{height:26px;border-radius:6px;background:var(--cizgi)}
+.cubuk .ic i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.cubuk b{font-size:15.5px}
+@media (max-width:560px){.cubuk{grid-template-columns:96px 1fr 110px;font-size:13.5px}}
+
+/* sıralama */
+.kutular{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.kutu{min-width:120px;min-height:48px;border:2px dashed var(--cizgi-2);border-radius:10px;display:grid;place-items:center;padding:4px 8px;font-weight:700;font-size:14.5px;color:var(--metin-3);background:#fff;text-align:center}
+.kutu.dolu{border-style:solid;border-color:#2E7D3A;background:#E6F4E6;color:#1B5326}
+.kutular em{font-style:normal;color:var(--metin-3);font-weight:700}
+.secmeler{display:flex;flex-wrap:wrap;gap:8px}
+
+/* adım listesi */
+.basamak{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.basamak li{border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px 8px 40px;position:relative;font-size:15.5px;color:var(--metin-2);background:#fff;transition:background .2s,border-color .2s}
+.basamak li::before{content:attr(data-n);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:13px;display:grid;place-items:center}
+.basamak li.akt{background:#FFF8D6;border-color:#E8B923;color:var(--metin)}
+.basamak li.bit{background:#EEF7EE;border-color:#B9DDB9}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+@keyframes nabiz{0%,100%{opacity:1}50%{opacity:.45}}
+.nabiz{animation:nabiz 1.2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Burun ve Koku Alma</h1>
+    <p class="giris">Mutfaktan gelen yemek kokusunu odandan nasıl fark edersin? <b>Burnun yapısını</b> ve koku reseptörlerinin bulunduğu <b>sarı bölgeyi</b> incele, koku moleküllerinin burundan beyne uzanan yolculuğunu izle; kokunun yönünü nasıl bulduğumuzu ve aynı kokuyu bir süre sonra neden fark etmediğimizi deneyerek gör.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce bunları bilmelisin:</b> <a href="../sinirsel-iletim/#bolum=yapi">Sinirsel İletim</a> (nöronun yapısı: <b>dendrit, hücre gövdesi, akson</b>; reseptör ve duyu nöronu)</span>
+    <span>👁️ Diğer duyu organları: <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a> · Dil ve Tat Alma <span class="yakinda">yakında</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="yapi"><span class="no">2</span>Burnun yapısı</button>
+    <button data-adim="yakin"><span class="no">3</span>Sarı bölgeye yakından</button>
+    <button data-adim="yol"><span class="no">4</span>Koku nasıl algılanır?</button>
+    <button data-adim="deney"><span class="no">5</span>Koku deneyleri</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="yapi">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BURNUN YAPISI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart modul" id="m-kesit" style="--oran:1.3333">
+      <h2>Burnun yapısı</h2>
+      <div class="metin">
+        <p>Koku duyusunun alınmasını ve soluk alıp vermeyi sağlayan duyu organı <b>burundur</b>. Koku duyusu, <b>uçucu ve mukusta çözünebilen</b> kimyasalları algılar. <span class="sayfa-no">(s. 58)</span></p>
+        <p>Burnun üst kısmının sağ ve sol tarafında koku reseptörlerinin yer aldığı <b>sarı bölge (koku alanı)</b> bulunur. <span class="sayfa-no">(s. 58, Görsel 1.5.18)</span></p>
+      </div>
+      <div class="bul-panel"></div>
+      <div class="foto">
+        <img src="burun-kesit.webp" width="2040" height="1530" alt="Burnun yandan kesiti: burun deliği, burun boşluğu ve kıvrımları, burun boşluğunun tavanında dallanan sarı koku sinir lifleri, delikli kemik ve üzerinde sarı koku soğancığı; sağda sarı bölgenin ve koku almayan bölgenin yakından görünüşü için iki büyüteç">
+        <svg id="svg-kesit" viewBox="0 0 2040 1530" role="img" aria-label="Burun kesiti; yapılara dokun"></svg>
+      </div>
+      <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve vurgular kodla eklenmiştir.</p>
+      <p class="ince" style="margin:10px 0 4px">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
+      <div class="kontrol"></div>
+      <div class="parca-kart"></div>
+    </div>
+    <div class="kart">
+      <h2>Koku reseptörleri kaç tane?</h2>
+      <p class="metin">İnsanda ortalama <b>25 milyon</b>, köpekte <b>220 milyon</b>, boz ayıda ise <b>1 milyarın üzerinde</b> koku reseptörü bulunur. Bu sebeple köpeklerin ve boz ayıların koku alma duyusu çok gelişmiştir. <span class="sayfa-no">(s. 58)</span></p>
+      <div class="cubuklar" id="sayilar">
+        <div class="cubuk"><b>🧑 İnsan</b><div class="ic"><i style="width:0;background:#5C8DD6" data-w="2.5"></i></div><span>25 milyon</span></div>
+        <div class="cubuk"><b>🐕 Köpek</b><div class="ic"><i style="width:0;background:#C9873A" data-w="22"></i></div><span>220 milyon</span></div>
+        <div class="cubuk"><b>🐻 Boz ayı</b><div class="ic"><i style="width:0;background:#7A4E2D" data-w="100"></i></div><span>1 milyardan fazla</span></div>
+      </div>
+      <p class="ince" style="margin:8px 0 0">Çubuk uzunlukları reseptör sayılarıyla orantılıdır.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="yakin">Sonraki adım: Sarı bölgeye yakından →</button></div>
+  </section>
+
+  <!-- 3. SARI BÖLGEYE YAKINDAN -->
+  <section class="bolum" id="b-yakin">
+    <div class="kart modul" id="m-epitel" style="--oran:1.7770">
+      <h2>Sarı bölgeye yakından bakış</h2>
+      <p class="metin">Kemoreseptör görevi yapan koku reseptörleri <b>özelleşmiş sinir hücreleridir</b>. Koku reseptörlerinin uç kısmında <b>siller</b> bulunur. Koku reseptörlerinin <b>dendritleri</b> burnun sarı bölgesinde, <b>akson uçları</b> ise beyindeki koku soğancığında bulunur. Bu nedenle uyartılar doğrudan beyindeki koku soğancığına gönderilir. <span class="sayfa-no">(s. 58)</span></p>
+      <div class="bul-panel"></div>
+      <div class="foto">
+        <img src="burun-epitel.webp" width="2040" height="1148" alt="Solda sarı bölgenin dokusu: üstte delikli kemik ve kemikten geçen sarı aksonlar, ortada sarı koku reseptörleri ve aralarında pembe epitel hücreleri, altta mukusa uzanan siller. Sağda burnun koku almayan bölgesi: üstte mukus ve siller, kadeh biçimli mukus salgılayan hücreler, altta kan damarları">
+        <svg id="svg-epitel" viewBox="0 0 2040 1148" role="img" aria-label="Sarı bölge ve koku almayan bölgenin dokusu; yapılara dokun"></svg>
+      </div>
+      <div class="alt-yazi"><span class="s1">Sarı bölge (koku alanı)</span><span class="s2">Burnun koku almayan bölgesi</span></div>
+      <p class="ince" style="margin:6px 0 0">İki blokta da <b>mukus tabakası burun boşluğuna bakar</b>: soldaki blokta altta, sağdakinde üstte. Soldaki bloğun üstündeki kemik burun boşluğunun tavanıdır.</p>
+      <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler, vurgular ve molekül animasyonu kodla eklenmiştir.</p>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="ep-gonder">💨 Koku molekülü gönder</button>
+        <span class="ince" id="ep-yazi">Moleküller iki bölgeye de ulaşır. Hangisinde uyartı oluşur?</span>
+      </div>
+      <p class="ince" style="margin:10px 0 4px">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
+      <div class="kontrol"></div>
+      <div class="parca-kart"></div>
+    </div>
+    <div class="kart">
+      <h2>Burnun her yeri koku alır mı?</h2>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th></th><th>Sarı bölge (koku alanı)</th><th>Burnun koku almayan bölgesi</th></tr></thead>
+          <tbody>
+            <tr><th>Yeri</th><td>Burnun üst kısmının sağ ve sol tarafı</td><td>Burun boşluğunun geri kalanı</td></tr>
+            <tr><th>Koku reseptörü</th><td>Var: uç kısmında siller bulunan özelleşmiş sinir hücreleri</td><td>Yok</td></tr>
+            <tr><th>Beyne giden sinir lifi</th><td>Var: aksonlar kemikten geçip koku soğancığına gider</td><td>Yok</td></tr>
+            <tr><th>Koku molekülü gelince</th><td>Reseptörler uyarılır, uyartı oluşur</td><td>Uyartı oluşmaz</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Burnun koku almayan bölgesindeki silli epitel ve mukus, soluk havasındaki tozları tutar; sillerin hareketi mukusu yutağa doğru süpürür. Altındaki kan damarları soluk havasını ısıtır ve nemlendirir. Koku reseptörlerinin silleri ise süpürme yapmaz; koku moleküllerini algılamaya yarar.</div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="yol">Sonraki adım: Koku nasıl algılanır? →</button></div>
+  </section>
+
+  <!-- 4. KOKU NASIL ALGILANIR -->
+  <section class="bolum" id="b-yol">
+    <div class="kart">
+      <h2>Koku nasıl algılanır?</h2>
+      <p class="metin">Koku alma olayının gerçekleşmesi sırasında koku molekülleri ve uyartının izlediği yolu izle. <span class="sayfa-no">(s. 58, Şema 1.5.3)</span></p>
+      <div class="foto">
+        <img src="burun-kesit.webp" width="2040" height="1530" alt="Burnun yandan kesiti; koku moleküllerinin ve uyartının yolu kodla canlandırılır">
+        <svg id="svg-yol" viewBox="0 0 2040 1530" role="img" aria-label="Koku moleküllerinin burun deliğinden sarı bölgeye, uyartının koku soğancığından koku merkezine yolculuğu"></svg>
+      </div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="yol-basla">☕ Kahve kokusu gelsin</button>
+        <span class="ince">Animasyon yavaşlatılmıştır.</span>
+      </div>
+      <div class="iki" style="margin-top:6px">
+        <ol class="basamak" id="yol-basamak">
+          <li data-n="1">Uçucu <b>koku molekülleri</b> soluk havasıyla burun deliklerinden girer.</li>
+          <li data-n="2">Moleküller <b>burun boşluğundan</b> geçerek burnun üst kısmındaki <b>sarı bölgeye</b> ulaşır ve mukusta çözünür.</li>
+          <li data-n="3">Kemoreseptör olan <b>koku reseptörleri</b> uyarılır; uyartı oluşur.</li>
+          <li data-n="4">Uyartılar reseptörlerin aksonlarıyla <b>doğrudan koku soğancığına</b> gönderilir.</li>
+          <li data-n="5">Koku soğancığındaki sinir hücreleri uyartıları <b>beyin kabuğundaki koku merkezine</b> taşır ve <b>koku algılanır</b>.</li>
+        </ol>
+        <div>
+          <div class="oz"><b>⚡ Kokunun farkı: talamusa uğramaz</b><span>Koku alma olayında, diğer duyuların algılanmasından farklı olarak reseptörlerden gelen uyartılar <b>talamusa uğramadan</b> beyne gider. <span class="sayfa-no">(s. 58)</span></span></div>
+          <div class="tablo-kap">
+            <table class="ozet" style="min-width:0">
+              <thead><tr><th>Duyu</th><th>Uyartının yolu</th></tr></thead>
+              <tbody>
+                <tr><th>Koku</th><td>Reseptör → koku soğancığı → beyin kabuğu</td></tr>
+                <tr><th>Tat</th><td>Kemoreseptör → <b>talamus</b> → beyin kabuğu <span class="sayfa-no">(s. 59)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>✅ Kontrol noktası: Şema 1.5.3</h2>
+      <p class="metin">Koku alma olayının gerçekleşme sırasını kutulara yerleştir. Aşağıdaki seçeneklerden sırayla dokun. <span class="sayfa-no">(s. 58)</span></p>
+      <div class="kutular" id="sira-kutular"></div>
+      <div class="secmeler" id="sira-secmeler"></div>
+      <div id="sira-geri"></div>
+      <button class="dugme" id="sira-yeniden" style="margin-top:8px">Yeniden başlat</button>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="deney">Sonraki adım: Koku deneyleri →</button></div>
+  </section>
+
+  <!-- 5. KOKU DENEYLERİ -->
+  <section class="bolum" id="b-deney">
+    <div class="kart">
+      <h2>🧭 Koku hangi yönden geliyor?</h2>
+      <p class="metin">Koku veren madde moleküllerinin burun deliklerine geliş zamanları arasındaki fark, koku kaynağının hangi yönde bulunduğunu tahmin etmeyi sağlar. <span class="sayfa-no">(s. 58)</span></p>
+      <div class="iki">
+        <div class="sahne"><svg id="svg-yon" viewBox="0 0 900 560" role="img" aria-label="Başı üstten gördüğümüz çizim; koku kaynağını sürükle"></svg></div>
+        <div>
+          <p class="ince" style="margin-top:0">Başı üstten görüyorsun; yüz yukarıya bakıyor. Çiçeği sürükle ya da kaydırıcıyı kullan, sonra kokuyu sal.</p>
+          <div class="kaydir"><span>⬅️ Sol</span><input type="range" id="yon-aci" min="-75" max="75" value="45" aria-label="Koku kaynağının yönü"><span>Sağ ➡️</span></div>
+          <div class="satir" style="margin-top:6px">
+            <button class="dugme ana" id="yon-sal">🌸 Kokuyu sal</button>
+            <button class="dugme" data-yon="-55">Solda</button>
+            <button class="dugme" data-yon="0">Tam önde</button>
+            <button class="dugme" data-yon="55">Sağda</button>
+          </div>
+          <p class="metin" id="yon-yazi" style="margin-top:10px;min-height:3.2em"></p>
+          <p class="ince" style="margin:0">Çizimde burun deliklerinin arası ve moleküllerin hızı abartılmıştır.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h2>☕ Aynı kokuyu neden bir süre sonra fark etmeyiz?</h2>
+      <p class="metin">Uzun süre aynı kokunun alınması durumunda koku reseptörlerinde <b>duyu adaptasyonu</b> gerçekleştiği için bu koku alınmaz. Bu durumdaki koku reseptörleri ancak ortamdaki <b>farklı bir kokuyu</b> algılayabilir. <span class="sayfa-no">(s. 58)</span></p>
+      <div class="sahne"><svg id="svg-adap" viewBox="0 0 900 380" role="img" aria-label="Zamanla ortamdaki koku ve algılanan koku şiddeti grafiği"></svg></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="adap-yay">☕ Odaya kahve kokusu yay</button>
+        <button class="dugme" id="adap-yeni" disabled>🍋 Farklı bir koku getir</button>
+        <button class="dugme" id="adap-sifir">Sıfırla</button>
+      </div>
+      <p class="metin" id="adap-yazi" style="margin-top:10px;min-height:3.2em"></p>
+      <p class="ince" style="margin:0">Kesikli çizgi: odadaki koku miktarı · Düz çizgi: algılanan koku şiddeti. Süreler temsilîdir.</p>
+    </div>
+
+    <div class="kart">
+      <h2>🤧 Burnu tıkalıyken yemeğin tadı</h2>
+      <p class="metin">Kokusu alınamayan besinlerin tadı da tam olarak algılanamaz. Bu durum beyindeki koku merkezinin tat merkezine yakın olmasıyla da ilişkilidir. Koku alma duyusu nezle, grip, soğuk algınlığı gibi nedenlerle etkilenirse tat alma duyusu azalır. <span class="sayfa-no">(s. 59)</span></p>
+      <div class="satir">
+        <button class="dugme on" data-nezle="0">🙂 Sağlıklı burun</button>
+        <button class="dugme" data-nezle="1">🤧 Nezle: burun tıkalı</button>
+      </div>
+      <div class="cubuklar">
+        <div class="cubuk"><b>👃 Koku alma</b><div class="ic"><i id="nz-koku" style="width:100%;background:#5C8DD6"></i></div><span id="nz-koku-y">Güçlü</span></div>
+        <div class="cubuk"><b>👅 Tat alma</b><div class="ic"><i id="nz-tat" style="width:100%;background:#D6745C"></i></div><span id="nz-tat-y">Tam</span></div>
+      </div>
+      <p class="ince" style="margin:8px 0 0">Çubuklar karşılaştırma içindir, ölçüm değildir. Dil ve tat alma ayrı bir sayfada işlenecek.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonuç →</button></div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li><b>Burun</b>, koku duyusunun alınmasını ve soluk alıp vermeyi sağlayan duyu organıdır. Koku duyusu <b>uçucu ve mukusta çözünebilen</b> kimyasalları algılar.</li>
+        <li>Koku reseptörleri burnun üst kısmının sağ ve sol tarafındaki <b>sarı bölgede (koku alanı)</b> bulunur. Burnun diğer bölgelerinde koku reseptörü yoktur.</li>
+        <li>Koku reseptörleri <b>kemoreseptör</b> görevi yapan, <b>özelleşmiş sinir hücreleridir</b>. Uç kısımlarında <b>siller</b> bulunur; dendritleri sarı bölgede, akson uçları <b>koku soğancığındadır</b>.</li>
+        <li>Koku alma sırası: koku molekülleri → burun boşluğu → sarı bölge → koku soğancığı → beyin kabuğu. Uyartılar <b>talamusa uğramadan</b> beyne gider.</li>
+        <li>Moleküllerin iki burun deliğine <b>geliş zamanları arasındaki fark</b>, koku kaynağının yönünü tahmin etmeyi sağlar.</li>
+        <li>Uzun süre aynı koku alınırsa reseptörlerde <b>duyu adaptasyonu</b> olur; bu koku alınmaz, ancak farklı bir koku algılanabilir.</li>
+        <li>İnsanda ortalama 25 milyon, köpekte 220 milyon, boz ayıda 1 milyarın üzerinde koku reseptörü bulunur. Koku alınamayınca yemeklerin tadı da tam algılanamaz.</li>
+      </ul>
+      <div class="yonlendir"><span>⚡ Nöronun yapısı: <a href="../sinirsel-iletim/">Sinirsel İletim</a></span><span>👁️ Diğer duyu organları: <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a> · Dil ve Tat Alma <span class="yakinda">yakında</span></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 7. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.5.3 Duyu Organları: Burun (s. 58), koku ile tat ilişkisi (s. 59). Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Burun kesiti ve doku görselleri yapay zekâ (Google Gemini) ile üretilmiştir; yön ve adaptasyon çizimleri, tüm vurgular ve animasyonlar kodla özgün olarak çizilmiştir. Animasyon süreleri temsilîdir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function f(v) { return Math.round(v * 10) / 10; }
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + (o.b || 16) + '" text-anchor="' + (o.a || 'middle') + '" fill="' + (o.r || '#26302B') + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : '') + (o.k ? ' stroke="' + o.k + '" stroke-width="' + (o.kw || 6) + '" paint-order="stroke" stroke-linejoin="round"' : '') + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '>' + t + '</text>';
+}
+function daire(x, y, r, dolgu, kenar, k, ek) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function cizgi(x1, y1, x2, y2, renk, k, ek) { return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + renk + '" stroke-width="' + (k || 2) + '" stroke-linecap="round"' + (ek || '') + '/>'; }
+function elips(e, dolgu, kenar, k, ek) { return '<ellipse cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" rx="' + f(e[2]) + '" ry="' + f(e[3]) + '" transform="rotate(' + (e[4] || 0) + ' ' + f(e[0]) + ' ' + f(e[1]) + ')" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + k + '"' : '') + (ek || '') + '/>'; }
+function noktalar(p) { return p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' '); }
+function cokgen(p, renk, k, ek) { return '<polyline points="' + noktalar(p) + '" fill="none" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round" stroke-linejoin="round"' + (ek || '') + '/>'; }
+function alan(p, dolgu, kenar, k, ek) { return '<polygon points="' + noktalar(p) + '" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="' + k + '" stroke-linejoin="round"' + (ek || '') + '/>'; }
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var VURGU = '#1565C0', VURGU_DOLGU = 'rgba(21,101,192,.16)', YAZI_R = '#0E2A47', SINYAL = '#E53935';
+var MOL_RENK = ['#8E24AA', '#00897B', '#F4511E', '#3949AB'];
+
+/* ---------- yol yardımcıları ---------- */
+function yolHazirla(p) { var L = [0]; for (var i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p: p, L: L, top: L[L.length - 1] }; }
+function yolNokta(Y, u) {
+  var d = cl(u, 0, 1) * Y.top, j = 1;
+  while (j < Y.L.length - 1 && Y.L[j] < d) j++;
+  var t = (d - Y.L[j - 1]) / (Y.L[j] - Y.L[j - 1] || 1);
+  return [lerp(Y.p[j - 1][0], Y.p[j][0], t), lerp(Y.p[j - 1][1], Y.p[j][1], t), j];
+}
+function yolParca(Y, u) { var n = yolNokta(Y, u), a = Y.p.slice(0, n[2]); a.push([n[0], n[1]]); return a; }
+// akan uyartı: geçtiği yer parlar, başta parlak bir nokta
+function akis(Y, u, renk, kal) {
+  if (u <= 0) return '';
+  kal = kal || 1;
+  var a = yolParca(Y, u), s = '';
+  s += cokgen(a, renk, 30 * kal, ' opacity=".35"');
+  s += cokgen(a, renk, 11 * kal);
+  if (u < 1) { var n = yolNokta(Y, u); s += daire(n[0], n[1], 28 * kal, 'rgba(255,255,255,.55)'); s += daire(n[0], n[1], 15 * kal, '#fff', renk, 7 * kal); }
+  return s;
+}
+function segMesafe(x, y, a, b) {
+  var dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? cl(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, 1) : 0;
+  return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
+}
+function yolaYakin(p, x, y, r) { for (var i = 1; i < p.length; i++) if (segMesafe(x, y, p[i - 1], p[i]) <= r) return true; return false; }
+function cokgenIcinde(p, x, y) { var ic = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { var a = p[i], b = p[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) ic = !ic; } return ic; }
+function elipsIcinde(e, x, y, k) { k = k || 1; var a = -(e[4] || 0) * Math.PI / 180, dx = x - e[0], dy = y - e[1], u = dx * Math.cos(a) - dy * Math.sin(a), v = dx * Math.sin(a) + dy * Math.cos(a); return (u * u) / (e[2] * e[2] * k * k) + (v * v) / (e[3] * e[3] * k * k) <= 1; }
+function etiketKutu(x, y, t, renk, b) {
+  b = b || 46; var w = t.length * b * 0.53 + 40;
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - b * 0.95) + '" width="' + f(w) + '" height="' + f(b * 1.35) + '" rx="16" fill="rgba(14,42,71,.88)" stroke="' + renk + '" stroke-width="4"/>' + yazi(x, y, t, { b: b, r: '#fff', w: 700 });
+}
+function okBasi(x1, y1, x2, y2, renk, k) {
+  var a = Math.atan2(y2 - y1, x2 - x1), h = 34;
+  return cizgi(x1, y1, x2 - h * 0.6 * Math.cos(a), y2 - h * 0.6 * Math.sin(a), renk, k) +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - h * Math.cos(a) + h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) - h * 0.6 * Math.cos(a)) + ' ' + f(x2 - h * Math.cos(a) - h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) + h * 0.6 * Math.cos(a)) + '" fill="' + renk + '"/>';
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+var MODUL = {};
+function hashYaz() {
+  var h = '#bolum=' + aktifBolum;
+  if (aktifBolum === 'yapi' && MODUL.kesit && MODUL.kesit.sec) h += '&parca=' + MODUL.kesit.sec;
+  if (aktifBolum === 'yakin' && MODUL.epitel && MODUL.epitel.sec) h += '&parca=' + MODUL.epitel.sec;
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (ad === 'yapi') setTimeout(function () { document.querySelectorAll('#sayilar i').forEach(function (i) { i.style.width = i.dataset.w + '%'; }); }, 200);
+  hashYaz();
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  var hedef = b.dataset.git;
+  if (b.dataset.parca) { var m = hedef === 'yapi' ? MODUL.kesit : hedef === 'yakin' ? MODUL.epitel : null; if (m) m.secim(b.dataset.parca); }
+  adimaGit(hedef);
+});
+
+/* =====================================================================
+   GÖRSEL MODÜLÜ: yapıya dokun, kartı oku, Yapıyı bul oyunu
+   o: { kap, svg, W, H, parca, sira, vurusSira, bolgede(id,x,y,k), vurgu(id), lbl, yb, gorev, kabul, ekCiz, ilk }
+   ===================================================================== */
+function Modul(o) {
+  var kap = $(o.kap), svg = $(o.svg), M = { sec: o.ilk, ad: false, bul: null };
+  var q = function (s) { return kap.querySelector(s); };
+  q('.bul-panel').innerHTML = '<div class="bul-bas"><b>🎯 Yapıyı bul</b><span class="ince">Görevi oku, görselde o yapıya dokun.</span></div>' +
+    '<p class="bul-gorev oyun-ici"></p><div class="bul-geri oyun-ici"></div>' +
+    '<div class="satir"><button class="dugme ana b-basla">Oyunu başlat</button><button class="dugme oyun-ici b-gec" disabled>Bu görevi geç</button>' +
+    '<button class="dugme oyun-ici b-kapat">Oyunu kapat</button><span class="puan oyun-ici b-puan"></span></div>';
+  var d = document.createElement('div'); d.className = 'satir';
+  o.sira.forEach(function (id) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.dataset.p = id; b.textContent = o.parca[id].dugme || o.parca[id].ad;
+    b.addEventListener('click', function () { M.secim(id); });
+    d.appendChild(b);
+  });
+  var a = document.createElement('button'); a.className = 'dugme'; a.textContent = '🏷️ Tüm adları göster';
+  a.addEventListener('click', function () { M.ad = !M.ad; a.classList.toggle('on', M.ad); M.ciz(); });
+  d.appendChild(a);
+  q('.kontrol').appendChild(d);
+
+  M.vurus = function (x, y) {
+    for (var i = 0; i < o.vurusSira.length; i++) if (o.bolgede(o.vurusSira[i], x, y, 1)) return o.vurusSira[i];
+    return null;
+  };
+  M.secim = function (id) {
+    if (!o.parca[id]) return;
+    M.sec = id;
+    kap.querySelectorAll('[data-p]').forEach(function (b) { b.classList.toggle('on', b.dataset.p === id); });
+    var P = o.parca[id], liste = '<ul>' + P.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    q('.parca-kart').innerHTML = '<h3>' + P.ad + '</h3>' +
+      (P.ekKart ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + liste + '</div>' : liste) +
+      (P.s ? '<p class="sayfa-no" style="margin:6px 0 0">(s. ' + P.s + ')</p>' : '') +
+      (P.ek ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + P.ek + '</div>' : '') +
+      (P.git ? '<button class="btn btn-ikincil" style="margin-top:10px" data-git="' + P.git[0] + '"' + (P.git[2] ? ' data-parca="' + P.git[2] + '"' : '') + '>' + P.git[1] + ' →</button>' : '');
+    M.ciz(); hashYaz();
+  };
+  function etiket(id, renk) {
+    var L = o.lbl[id], s = '', ad = o.parca[id].kisa || o.parca[id].ad;
+    if (L[3] != null) s += cizgi(L[0] + (L[2] === 'end' ? 10 : L[2] === 'start' ? -10 : 0), L[1] - o.yb * 0.35, L[3], L[4], renk, 6);
+    if (L[3] != null) s += daire(L[3], L[4], 9, renk);
+    return s + yazi(L[0], L[1], ad, { b: o.yb, a: L[2], r: renk === VURGU ? VURGU : YAZI_R, w: 700, k: '#fff', kw: 12 });
+  }
+  M.ciz = function () {
+    var s = '', v = M.bul ? null : M.sec;
+    if (v) s += o.vurgu(v);
+    if (M.ad && !M.bul) o.sira.forEach(function (id) { s += etiket(id, YAZI_R); });
+    else if (v) s += etiket(v, VURGU);
+    if (M.bul && M.bul.isaret) { var m = M.bul.isaret; s += daire(m[0], m[1], 40, 'none', m[2], 9); }
+    if (o.ekCiz) s += o.ekCiz();
+    svg.innerHTML = s;
+  };
+  svg.addEventListener('pointerdown', function (e) {
+    var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * o.W, y = (e.clientY - r.top) / r.height * o.H;
+    var id = M.vurus(x, y);
+    if (M.bul) {
+      var h = M.bul.liste[M.bul.i];
+      if (h && o.bolgede(h.p, x, y, 1.6)) id = h.p;
+      bulCevap(id, x, y); return;
+    }
+    if (id) M.secim(id);
+  });
+  function kabul(id, p) { return id === p || (o.kabul && o.kabul(id, p)); }
+  function bulYeni() {
+    var B = M.bul;
+    if (B.i >= B.liste.length) {
+      q('.bul-gorev').textContent = '🎉 Oyun bitti!';
+      q('.bul-geri').innerHTML = '<div class="geri iyi">' + B.liste.length + ' görevden <b>' + B.dogru + '</b> tanesini ilk denemede buldun.</div>';
+      q('.b-gec').disabled = true; q('.b-basla').textContent = 'Yeniden oyna';
+      M.bul = null; M.ciz(); return;
+    }
+    B.deneme = 0; B.isaret = null;
+    q('.bul-gorev').textContent = (B.i + 1) + '/' + B.liste.length + ' · ' + B.liste[B.i].t;
+    q('.bul-geri').innerHTML = '';
+    q('.b-puan').textContent = 'Puan: ' + B.dogru;
+    M.ciz();
+  }
+  function bulCevap(id, x, y) {
+    var B = M.bul, g = B.liste[B.i];
+    if (id && kabul(id, g.p)) {
+      if (B.deneme === 0) B.dogru++;
+      q('.bul-geri').innerHTML = '<div class="geri iyi"><b>Doğru: ' + o.parca[g.p].ad + '.</b></div>';
+      B.isaret = [x, y, '#2E7D3A']; M.ciz();
+      B.i++; setTimeout(bulYeni, 1100);
+    } else {
+      B.deneme++;
+      B.isaret = [x, y, '#C62828'];
+      q('.bul-geri').innerHTML = '<div class="geri kotu">' + (id ? 'Burası <b>' + o.parca[id].ad + '</b>. ' : 'Orada aradığımız bir yapı yok. ') + 'Tekrar dene.</div>';
+      M.ciz();
+    }
+  }
+  q('.b-basla').addEventListener('click', function () {
+    M.bul = { liste: karistir(o.gorev), i: 0, dogru: 0, deneme: 0, isaret: null };
+    q('.b-gec').disabled = false; this.textContent = 'Baştan başlat';
+    kap.classList.add('oyunda');
+    bulYeni();
+    q('.bul-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  q('.b-gec').addEventListener('click', function () { if (!M.bul) return; M.bul.i++; bulYeni(); });
+  q('.b-kapat').addEventListener('click', function () {
+    M.bul = null; kap.classList.remove('oyunda');
+    q('.b-basla').textContent = 'Oyunu başlat'; q('.b-gec').disabled = true;
+    q('.bul-gorev').textContent = ''; q('.bul-geri').innerHTML = ''; M.ciz();
+  });
+  return M;
+}
+
+/* =====================================================================
+   2. BURNUN YAPISI (kesit görseli, 2040 × 1530)
+   ===================================================================== */
+var E_SARI = [815, 600, 212, 98, 0];
+var P_BOSLUK = [[430, 560], [520, 505], [600, 485], [1000, 505], [1040, 560], [1100, 640], [1180, 760], [1255, 880], [1250, 1040], [1000, 1062], [700, 1062], [470, 1050], [432, 900], [412, 700]];
+var P_KEMIK = [[700, 440], [1000, 446], [1000, 508], [700, 502]];
+var E_SOG = [850, 408, 112, 36, 3];
+var R_YOL = [[945, 420], [1060, 426], [1178, 432]];
+var E_DELIK = [282, 1022, 88, 48, 0];
+var C_UST = [1620, 405, 330], C_ALT = [1620, 1135, 330];
+// sarı bölgeden kemiğin deliklerinden koku soğancığına çıkan lifler
+var LIFLER = [
+  [[795, 600], [795, 500], [810, 425]],
+  [[855, 600], [855, 500], [855, 420]],
+  [[912, 600], [910, 500], [890, 425]]
+];
+var KESIT_PARCA = {
+  delik: { ad: 'Burun deliği', m: ['Soluk havası ve havadaki koku molekülleri burna <b>burun deliklerinden</b> girer.', 'Burunda sağ ve sol olmak üzere iki burun deliği vardır. Koku veren madde moleküllerinin iki burun deliğine geliş zamanları arasındaki fark, koku kaynağının hangi yönde bulunduğunu tahmin etmeyi sağlar.'], s: '58' },
+  bosluk: { ad: 'Burun boşluğu', m: ['Burun, koku duyusunun alınmasını ve <b>soluk alıp vermeyi</b> sağlar; soluk havası burun boşluğundan geçer.', 'Koku molekülleri burun boşluğundan geçerek burnun üst kısmındaki sarı bölgeye ulaşır (Şema 1.5.3).'], s: '58', ek: 'Burun boşluğundaki kıvrımlar soluk havasını ısıtır ve nemlendirir. Burnun koku almayan bölgelerindeki silli epitel ve mukus tozları tutar; bu bölgenin yapısı sağ alttaki büyüteçte.' },
+  sari: { ad: 'Sarı bölge (koku alanı)', dugme: 'Sarı bölge', m: ['Burnun üst kısmının <b>sağ ve sol tarafında</b> bulunur; <b>koku reseptörleri</b> burada yer alır.', 'Koku reseptörlerinin <b>dendritleri</b> sarı bölgede bulunur.', 'Görselde burun boşluğunun tavanında dallanan sarı lifler bu bölgededir.'], s: '58', git: ['yakin', 'Sarı bölgeye yakından bak', 'reseptor'] },
+  kemik: { ad: 'Delikli kemik', ekKart: true, m: ['Burun boşluğunun tavanını beyinden ayıran ince kemiktir. Üzerindeki çok sayıda küçük delik nedeniyle <b>kalbur kemiği</b> denir.', 'Koku reseptörlerinin aksonları bu deliklerden geçerek koku soğancığına ulaşır.'] },
+  sogancik: { ad: 'Koku soğancığı', m: ['Beyinde bulunur. Koku reseptörlerinin <b>akson uçları</b> koku soğancığındadır; bu nedenle uyartılar <b>doğrudan</b> koku soğancığına gönderilir.', 'Koku soğancığındaki sinir hücreleri uyartıları beyindeki <b>koku merkezine</b> taşır.'], s: '58' },
+  yol: { ad: 'Koku merkezine giden yol', kisa: 'Koku merkezine →', dugme: 'Koku merkezine giden yol', m: ['Koku soğancığındaki sinir hücreleri uyartıları <b>beyin kabuğundaki koku merkezine</b> taşır ve koku algılanır.', 'Diğer duyuların algılanmasından farklı olarak koku reseptörlerinden gelen uyartılar <b>talamusa uğramadan</b> beyne gider.'], s: '58', git: ['yol', 'Uyartının yolculuğunu izle'] },
+  ust: { ad: 'Büyüteç: sarı bölgenin dokusu', kisa: 'Sarı bölgenin dokusu', dugme: 'Üst büyüteç', m: ['Sarı bölgenin yakından görünüşü: <b>koku reseptörleri</b>, uçlarındaki <b>siller</b>, aralarındaki <b>epitel hücreleri</b> ve <b>mukus</b>.', 'Reseptörlerin aksonları üstteki kemikten geçerek koku soğancığına gider.'], s: '58', git: ['yakin', 'Yakından incele', 'reseptor'] },
+  alt: { ad: 'Büyüteç: koku almayan bölgenin dokusu', kisa: 'Koku almayan bölgenin dokusu', dugme: 'Alt büyüteç', m: ['Burun boşluğunun alt kısmındaki dokunun yakından görünüşü.', 'Burada <b>koku reseptörü ve beyne giden sinir lifi yoktur</b>; bu bölge koku almaz.'], git: ['yakin', 'Sarı bölgeyle karşılaştır', 'silli'] }
+};
+var KESIT_LBL = {
+  delik: [150, 1205, 'middle', 262, 1052], bosluk: [830, 885, 'middle', null], sari: [560, 470, 'end', 660, 580],
+  kemik: [1080, 600, 'start', 990, 492], sogancik: [700, 305, 'middle', 815, 388], yol: [1150, 372, 'middle', 1120, 426],
+  ust: [1620, 58, 'middle', null], alt: [1620, 1515, 'middle', null]
+};
+var KESIT_GOREV = [
+  { t: 'Soluk havasının ve koku moleküllerinin burna girdiği yer.', p: 'delik' },
+  { t: 'Soluk havasının geçtiği; koku moleküllerinin sarı bölgeye giderken içinden geçtiği boşluk.', p: 'bosluk' },
+  { t: 'Koku reseptörlerinin bulunduğu, burnun üst kısmındaki bölge.', p: 'sari' },
+  { t: 'Koku reseptörlerinin akson uçlarının bulunduğu, beyindeki yapı.', p: 'sogancik' },
+  { t: 'Uyartıların talamusa uğramadan beyin kabuğundaki koku merkezine gittiği yol.', p: 'yol' },
+  { t: 'Sarı bölgenin dokusunu yakından gösteren büyüteç.', p: 'ust' },
+  { t: 'Koku reseptörü bulunmayan bölgenin dokusunu yakından gösteren büyüteç.', p: 'alt' }
+];
+function kesitBolgede(id, x, y, k) {
+  k = k || 1;
+  switch (id) {
+    case 'sogancik': return elipsIcinde(E_SOG, x, y, k);
+    case 'yol': return yolaYakin(R_YOL, x, y, 34 * k);
+    case 'kemik': return cokgenIcinde(P_KEMIK, x, y);
+    case 'sari': return elipsIcinde(E_SARI, x, y, k);
+    case 'delik': return elipsIcinde(E_DELIK, x, y, k);
+    case 'ust': return Math.hypot(x - C_UST[0], y - C_UST[1]) < C_UST[2];
+    case 'alt': return Math.hypot(x - C_ALT[0], y - C_ALT[1]) < C_ALT[2];
+    case 'bosluk': return cokgenIcinde(P_BOSLUK, x, y);
+  }
+  return false;
+}
+function kesitVurgu(id) {
+  var r = VURGU, d = VURGU_DOLGU, k = ' class="nabiz"';
+  if (id === 'sogancik') return elips(E_SOG, d, r, 9, k);
+  if (id === 'yol') return cokgen(R_YOL, r, 34, ' opacity=".35"' + k) + okBasi(R_YOL[0][0], R_YOL[0][1], 1240, 436, r, 12);
+  if (id === 'kemik') return alan(P_KEMIK, d, r, 8, k);
+  if (id === 'sari') return elips(E_SARI, 'rgba(255,214,0,.30)', r, 9, k);
+  if (id === 'delik') return elips(E_DELIK, d, r, 9, k);
+  if (id === 'ust') return daire(C_UST[0], C_UST[1], C_UST[2], 'none', r, 14, k) + elips(E_SARI, 'rgba(255,214,0,.25)', r, 6);
+  if (id === 'alt') return daire(C_ALT[0], C_ALT[1], C_ALT[2], 'none', r, 14, k);
+  if (id === 'bosluk') return alan(P_BOSLUK, d, r, 8, k);
+  return '';
+}
+MODUL.kesit = Modul({
+  kap: '#m-kesit', svg: '#svg-kesit', W: 2040, H: 1530, parca: KESIT_PARCA, ilk: 'sari', yb: 46,
+  sira: ['delik', 'bosluk', 'sari', 'kemik', 'sogancik', 'yol', 'ust', 'alt'],
+  vurusSira: ['sogancik', 'yol', 'kemik', 'sari', 'delik', 'ust', 'alt', 'bosluk'],
+  bolgede: kesitBolgede, vurgu: kesitVurgu, lbl: KESIT_LBL, gorev: KESIT_GOREV,
+  kabul: function (id, p) { return (p === 'sari' && id === 'ust'); }
+});
+
+/* =====================================================================
+   3. SARI BÖLGEYE YAKINDAN (doku görseli, 2040 × 1148)
+   ===================================================================== */
+var EP_GOVDE = [[268, 632], [360, 645], [436, 660], [540, 690], [700, 660], [822, 592]];
+var EP_DENDRIT = [[[268, 662], [265, 762]], [[360, 675], [355, 780]], [[437, 690], [440, 800]], [[540, 720], [537, 822]], [[700, 690], [698, 800]], [[825, 620], [830, 740]]];
+var EP_SIL = [[262, 795], [352, 808], [440, 842], [535, 862], [692, 833], [830, 768]];
+var EP_AKSON = [
+  [[268, 602], [275, 520], [300, 470], [350, 430], [390, 330]],
+  [[362, 615], [370, 520], [400, 440], [420, 370]],
+  [[437, 628], [450, 520], [470, 400], [490, 300], [505, 150]],
+  [[540, 656], [530, 560], [505, 470], [485, 380], [495, 260], [515, 140]],
+  [[700, 630], [695, 540], [690, 460], [680, 380], [670, 260]],
+  [[822, 562], [810, 470], [790, 420], [760, 380]]
+];
+var P_EP_KEMIK = [[185, 330], [320, 255], [870, 300], [875, 395], [615, 495], [460, 470], [185, 405]];
+var P_EP_MUKUS1 = [[190, 742], [420, 790], [612, 802], [872, 735], [872, 805], [612, 945], [190, 838]];
+var P_EP_MUKUS2 = [[1165, 395], [1300, 300], [1600, 280], [1855, 345], [1600, 445], [1165, 412]];
+var P_EP_DESTEK = [[188, 500], [615, 560], [872, 480], [872, 740], [612, 800], [188, 745]];
+var P_EP_SILLI = [[1165, 405], [1595, 450], [1855, 350], [1855, 690], [1600, 800], [1165, 700]];
+var P_EP_SILBANT = [[1165, 405], [1595, 450], [1855, 350], [1855, 470], [1600, 560], [1165, 490]];
+var EP_KADEH = [[1365, 575, 42, 85, 0], [1757, 540, 38, 75, 0]];
+var EP_DAMAR = [[1272, 792, 42, 28, 20], [1450, 852, 56, 24, -10], [1812, 728, 22, 32, 0]];
+var EPITEL_PARCA = {
+  reseptor: { ad: 'Koku reseptörü', m: ['Kemoreseptör görevi yapan koku reseptörleri <b>özelleşmiş sinir hücreleridir</b>.', 'Dendritleri burnun sarı bölgesinde, akson uçları beyindeki koku soğancığında bulunur.', 'Görselde sarı renkli, ortası şişkin (hücre gövdesi) hücreler.'], s: '58' },
+  sil: { ad: 'Siller', m: ['Koku reseptörlerinin <b>uç kısmında</b> siller bulunur.', 'Siller mukusun içine uzanır. Koku duyusu, uçucu ve <b>mukusta çözünebilen</b> kimyasalları algılar.'], s: '58' },
+  akson: { ad: 'Reseptörlerin aksonları', dugme: 'Aksonlar', m: ['Koku reseptörlerinin aksonları kemikten geçerek beyindeki <b>koku soğancığına</b> uzanır.', 'Bu nedenle uyartılar doğrudan koku soğancığına gönderilir.'], s: '58' },
+  mukus: { ad: 'Mukus', m: ['Burnun iç yüzeyini örten, burun boşluğuna bakan sıvı tabakadır.', 'Koku duyusu, uçucu ve <b>mukusta çözünebilen</b> kimyasalları algılar.'], s: '58', ek: 'Mukus soluk havasındaki tozları tutar ve burnun iç yüzeyini nemli tutar.' },
+  destek: { ad: 'Epitel hücresi', m: ['Koku reseptörlerinin arasında <b>epitel hücreleri</b> bulunur (Görsel 1.5.18).'], s: '58', ek: 'Bu hücreler koku reseptörlerini destekler; bu yüzden <b>destek hücresi</b> de denir.' },
+  kemik: { ad: 'Delikli kemik', ekKart: true, m: ['Burun boşluğunun tavanını beyinden ayıran <b>kalbur kemiği</b>dir.', 'Koku reseptörlerinin aksonları bu kemiğin deliklerinden geçer.'] },
+  silli: { ad: 'Silli epitel (koku almayan bölge)', dugme: 'Silli epitel', m: ['Burun boşluğunun koku almayan bölgesini örten dokudur.', 'Burada <b>koku reseptörü ve beyne giden sinir lifi yoktur</b>; koku molekülü gelse de uyartı oluşmaz.'], ek: 'Bu hücrelerin silleri sürekli hareket ederek mukusu ve tuttuğu tozları yutağa doğru süpürür.' },
+  kadeh: { ad: 'Mukus salgılayan hücre', ekKart: true, m: ['Kadeh biçimli bu hücreler <b>mukus</b> salgılar.', 'Mukus soluk havasındaki tozları tutar ve burnun iç yüzeyini nemli tutar.'] },
+  damar: { ad: 'Kan damarı', ekKart: true, m: ['Burnun iç yüzeyinin altındaki kan damarları soluk havasını ısıtmaya yardım eder.'] }
+};
+var EPITEL_LBL = {
+  reseptor: [290, 1012, 'middle', 360, 700], sil: [610, 1012, 'middle', 540, 885], akson: [640, 100, 'start', 520, 150],
+  mukus: [890, 905, 'start', 820, 800], destek: [895, 560, 'start', 855, 610], kemik: [260, 215, 'middle', 300, 290],
+  silli: [1500, 215, 'middle', 1500, 430], kadeh: [1235, 1012, 'middle', 1365, 650], damar: [1720, 1012, 'middle', 1460, 860]
+};
+var EPITEL_GOREV = [
+  { t: 'Kemoreseptör görevi yapan, özelleşmiş sinir hücresi.', p: 'reseptor' },
+  { t: 'Koku reseptörlerinin uç kısmında bulunan, mukusa uzanan yapılar.', p: 'sil' },
+  { t: 'Koku reseptörlerinden koku soğancığına uzanan, kemikten geçen uzantılar.', p: 'akson' },
+  { t: 'Koku moleküllerinin çözündüğü, burun boşluğuna bakan sıvı tabaka.', p: 'mukus' },
+  { t: 'Koku reseptörlerinin arasında bulunan epitel hücresi.', p: 'destek' },
+  { t: 'Koku reseptörü bulunmayan, burnun koku almayan bölgesini örten doku.', p: 'silli' }
+];
+function epBolgede(id, x, y, k) {
+  k = k || 1; var i;
+  switch (id) {
+    case 'sil': for (i = 0; i < EP_SIL.length; i++) if (Math.hypot(x - EP_SIL[i][0], y - EP_SIL[i][1]) < 44 * k) return true; return false;
+    case 'reseptor':
+      for (i = 0; i < EP_GOVDE.length; i++) if (Math.hypot(x - EP_GOVDE[i][0], y - EP_GOVDE[i][1]) < 40 * k) return true;
+      for (i = 0; i < EP_DENDRIT.length; i++) if (yolaYakin(EP_DENDRIT[i], x, y, 20 * k)) return true;
+      return false;
+    case 'akson': for (i = 0; i < EP_AKSON.length; i++) if (yolaYakin(EP_AKSON[i], x, y, 22 * k)) return true; return false;
+    case 'kadeh': for (i = 0; i < EP_KADEH.length; i++) if (elipsIcinde(EP_KADEH[i], x, y, k)) return true; return false;
+    case 'damar': for (i = 0; i < EP_DAMAR.length; i++) if (elipsIcinde(EP_DAMAR[i], x, y, k)) return true; return false;
+    case 'mukus': return cokgenIcinde(P_EP_MUKUS1, x, y) || cokgenIcinde(P_EP_MUKUS2, x, y);
+    case 'kemik': return cokgenIcinde(P_EP_KEMIK, x, y);
+    case 'silli': return cokgenIcinde(P_EP_SILLI, x, y);
+    case 'destek': return cokgenIcinde(P_EP_DESTEK, x, y);
+  }
+  return false;
+}
+function epVurgu(id) {
+  var r = VURGU, d = VURGU_DOLGU, k = ' class="nabiz"', s = '';
+  if (id === 'reseptor') {
+    EP_GOVDE.forEach(function (g) { s += daire(g[0], g[1], 36, d, r, 7, k); });
+    EP_DENDRIT.forEach(function (p) { s += cokgen(p, r, 8, k); });
+  } else if (id === 'sil') EP_SIL.forEach(function (g) { s += daire(g[0], g[1], 42, d, r, 7, k); });
+  else if (id === 'akson') EP_AKSON.forEach(function (p) { s += cokgen(p, r, 9, ' opacity=".8"' + k); });
+  else if (id === 'mukus') s += alan(P_EP_MUKUS1, d, r, 7, k) + alan(P_EP_MUKUS2, d, r, 7, k);
+  else if (id === 'destek') s += alan(P_EP_DESTEK, 'rgba(21,101,192,.10)', r, 7, k);
+  else if (id === 'kemik') s += alan(P_EP_KEMIK, d, r, 7, k);
+  else if (id === 'silli') s += alan(P_EP_SILLI, 'rgba(21,101,192,.10)', r, 7, k);
+  else if (id === 'kadeh') EP_KADEH.forEach(function (e) { s += elips(e, d, r, 7, k); });
+  else if (id === 'damar') EP_DAMAR.forEach(function (e) { s += elips(e, d, r, 7, k); });
+  return s;
+}
+// molekül animasyonu: soldaki bloğa alttan, sağdakine üstten gelir
+var EP = { t: -1, mol: [] };
+var EP_R4 = yolHazirla([[535, 862], [537, 780], [540, 690], [530, 560], [505, 470], [485, 380], [495, 260], [515, 140]]);
+var EP_R3 = yolHazirla([[440, 842], [440, 760], [437, 660], [450, 520], [470, 400], [490, 300], [505, 150]]);
+function epMolKur() {
+  EP.mol = [];
+  var hedefSol = [[535, 868], [440, 848], [600, 880], [350, 820], [480, 900]], i;
+  for (i = 0; i < 5; i++) EP.mol.push({ a: [380 + i * 70, 1110], b: hedefSol[i], g: i * 0.18, r: MOL_RENK[i % 4] });
+  for (i = 0; i < 5; i++) EP.mol.push({ a: [1300 + i * 110, 120], b: [1290 + i * 115, 360 + (i % 2) * 30], g: i * 0.18, r: MOL_RENK[(i + 1) % 4] });
+}
+function epEkCiz() {
+  if (EP.t < 0) return '';
+  var s = '', t = EP.t;
+  EP.mol.forEach(function (m) {
+    var u = cl((t - m.g) / 1.6, 0, 1), e = u * u * (3 - 2 * u);
+    var x = lerp(m.a[0], m.b[0], e), y = lerp(m.a[1], m.b[1], e) + (u < 1 ? Math.sin(t * 6 + m.g * 9) * 10 : 0);
+    var cozun = t > m.g + 1.6 ? cl((t - m.g - 1.6) / 0.8, 0, 1) : 0;
+    s += daire(x, y, 15 - 5 * cozun, m.r, '#fff', 5, ' opacity="' + f(1 - 0.45 * cozun) + '"');
+  });
+  if (t > 2.2) { s += akis(EP_R4, (t - 2.2) / 1.8, SINYAL); s += akis(EP_R3, (t - 2.4) / 1.8, SINYAL); }
+  if (t > 2.0 && t < 3.0) { s += daire(535, 862, 50 + 30 * ((t * 2) % 1), 'none', SINYAL, 6); s += daire(440, 842, 50 + 30 * ((t * 2 + 0.5) % 1), 'none', SINYAL, 6); }
+  if (t > 4.2) s += etiketKutu(560, 75, 'Uyartı koku soğancığına ↑', '#FFCDD2', 38);
+  if (t > 2.6) s += etiketKutu(1510, 1080, 'Reseptör yok: uyartı oluşmaz', '#FFE0B2', 36);
+  if (t > 2.0 && t < 4.4) s += etiketKutu(560, 1080, 'Siller uyarıldı!', '#FFCDD2', 36);
+  return s;
+}
+MODUL.epitel = Modul({
+  kap: '#m-epitel', svg: '#svg-epitel', W: 2040, H: 1148, parca: EPITEL_PARCA, ilk: 'reseptor', yb: 40,
+  sira: ['reseptor', 'sil', 'akson', 'mukus', 'destek', 'kemik', 'silli', 'kadeh', 'damar'],
+  vurusSira: ['sil', 'reseptor', 'akson', 'kadeh', 'damar', 'mukus', 'kemik', 'silli', 'destek'],
+  bolgede: epBolgede, vurgu: epVurgu, lbl: EPITEL_LBL, gorev: EPITEL_GOREV, ekCiz: epEkCiz,
+  kabul: function (id, p) { return p === 'silli' && (id === 'kadeh' || id === 'damar'); }
+});
+$('#ep-gonder').addEventListener('click', function () {
+  epMolKur(); EP.t = 0; this.textContent = '💨 Yeniden gönder';
+  $('#ep-yazi').textContent = 'Moleküller iki bölgeye de ulaşır. Hangisinde uyartı oluşur?';
+});
+
+/* =====================================================================
+   4. KOKU NASIL ALGILANIR (kesit görseli üzerinde animasyon)
+   ===================================================================== */
+var YL = { t: -1, mol: [] };
+var YOL_GIRIS = [[40, 1160], [170, 1085], [292, 1036]];
+// kullanıcının çizdiği iki ok: burun deliğinden kuzeydoğuya dik yükseliş
+var YOL_OK = [[[385, 900], [533, 706]], [[449, 900], [618, 776]]];
+var YOL_GERI = [[860, 840], [1030, 890], [1160, 960], [1210, 1120]];
+var YOL_HEDEF = [[690, 625], [770, 610], [850, 600], [930, 615], [960, 640]];
+var YOL_LIF = LIFLER.map(yolHazirla);
+var YOL_SOG = yolHazirla([[760, 405], [860, 410], [945, 420], [1060, 426], [1178, 432], [1240, 436]]);
+var YOL_ZAMAN = [0, 1.6, 3.0, 3.6, 5.4, 7.4];
+function yolMolKur() {
+  YL.mol = [];
+  for (var i = 0; i < 22; i++) {
+    var yukari = i % 5 !== 1 && i % 5 !== 3, p = YOL_GIRIS.concat(YOL_OK[i % 2]);
+    if (yukari) { var h = YOL_HEDEF[i % YOL_HEDEF.length]; p = p.concat([[h[0], h[1] + (i % 3) * 8]]); }
+    else p = p.concat(YOL_GERI);
+    YL.mol.push({ Y: yolHazirla(p), g: i * 0.07, sure: yukari ? 2.6 : 2.8, r: MOL_RENK[i % 4], yukari: yukari });
+  }
+}
+function yolCiz() {
+  var s = '', t = YL.t, adim = 0;
+  if (t >= 0) {
+    YL.mol.forEach(function (m) {
+      var u = cl((t - m.g) / m.sure, 0, 1);
+      if (!m.yukari && u >= 1) return;
+      var n = yolNokta(m.Y, u), cozun = m.yukari && u >= 1 ? cl((t - m.g - m.sure) / 0.8, 0, 1) : 0;
+      s += daire(n[0], n[1], 13 - 5 * cozun, m.r, '#fff', 5, ' opacity="' + f(1 - 0.5 * cozun) + '"');
+    });
+    if (t > YOL_ZAMAN[2]) s += elips(E_SARI, 'rgba(229,57,53,' + f(0.12 + 0.1 * Math.sin(t * 6)) + ')', SINYAL, 6);
+    if (t > YOL_ZAMAN[3]) YOL_LIF.forEach(function (Y, i) { s += akis(Y, (t - YOL_ZAMAN[3] - i * 0.1) / 1.4, SINYAL, 0.6); });
+    if (t > YOL_ZAMAN[4] - 0.4) s += elips(E_SOG, 'rgba(229,57,53,.22)', SINYAL, 7);
+    if (t > YOL_ZAMAN[4]) s += akis(YOL_SOG, (t - YOL_ZAMAN[4]) / 1.6, SINYAL, 0.9);
+    if (t > 1.0 && t < 3.4) s += etiketKutu(560, 1290, 'Koku molekülleri soluk havasıyla girer', '#E1BEE7', 40);
+    if (t > YOL_ZAMAN[2] && t < YOL_ZAMAN[4]) s += etiketKutu(520, 450, 'Sarı bölge: reseptörler uyarıldı', '#FFCDD2', 40);
+    if (t > YOL_ZAMAN[4] && t < YOL_ZAMAN[5]) s += etiketKutu(760, 300, 'Koku soğancığı', '#FFCDD2', 40);
+    if (t > YOL_ZAMAN[5] - 0.4) s += etiketKutu(1150, 300, '🧠 Koku merkezi: kahve kokusu!', '#FFF59D', 42);
+    for (var i = 0; i < YOL_ZAMAN.length - 1; i++) if (t >= YOL_ZAMAN[i]) adim = i + 1;
+  }
+  $('#svg-yol').innerHTML = s;
+  document.querySelectorAll('#yol-basamak li').forEach(function (li, i) {
+    li.classList.toggle('akt', t >= 0 && adim === i + 1 && t < YOL_ZAMAN[5] + 0.5);
+    li.classList.toggle('bit', t >= 0 && (adim > i + 1 || (t >= YOL_ZAMAN[5] + 0.5 && adim >= i + 1)));
+  });
+}
+$('#yol-basla').addEventListener('click', function () { yolMolKur(); YL.t = 0; this.textContent = '☕ Yeniden başlat'; });
+
+// Kontrol noktası: Şema 1.5.3 sıralaması
+var SIRA = ['Koku molekülleri', 'Burun boşluğu', 'Sarı bölge', 'Koku soğancığı', 'Beyin kabuğu'];
+var SR = { i: 0 };
+function siraKur() {
+  SR.i = 0;
+  $('#sira-kutular').innerHTML = SIRA.map(function (x, i) { return (i ? '<em>→</em>' : '') + '<span class="kutu" data-k="' + i + '">' + (i + 1) + '</span>'; }).join('');
+  var sec = $('#sira-secmeler'); sec.innerHTML = '';
+  karistir(SIRA).forEach(function (ad) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.textContent = ad;
+    b.addEventListener('click', function () {
+      if (ad === SIRA[SR.i]) {
+        var k = $('#sira-kutular [data-k="' + SR.i + '"]'); k.textContent = ad; k.classList.add('dolu');
+        b.disabled = true; SR.i++;
+        $('#sira-geri').innerHTML = SR.i === SIRA.length ? '<div class="geri iyi"><b>Tamamlandı!</b> Koku alma olayı bu sırayla gerçekleşir. Uyartılar koku soğancığından beyin kabuğuna giderken <b>talamusa uğramaz</b>.</div>' : '';
+      } else {
+        $('#sira-geri').innerHTML = '<div class="geri kotu"><b>' + ad + '</b> ' + (SR.i + 1) + '. sırada değil. ' + (SR.i ? 'Şu an <b>' + SIRA[SR.i - 1] + '</b> aşamasındayız; sonra nereye gidilir?' : 'Koku alma olayı neyle başlar?') + '</div>';
+      }
+    });
+    sec.appendChild(b);
+  });
+  $('#sira-geri').innerHTML = '';
+}
+$('#sira-yeniden').addEventListener('click', siraKur);
+siraKur();
+
+/* =====================================================================
+   5. KOKU DENEYLERİ
+   ===================================================================== */
+// --- Yön bulma (üstten görünüş, 900 × 560) ---
+var YN = { aci: 45, t: -1, mol: [] }, YN_SOL = [405, 300], YN_SAG = [495, 300], YN_MERKEZ = [450, 300], YN_R = 240, YN_HIZ = 150;
+function ynKaynak() { var a = YN.aci * Math.PI / 180; return [YN_MERKEZ[0] + YN_R * Math.sin(a), YN_MERKEZ[1] - YN_R * Math.cos(a)]; }
+function ynCiz() {
+  var s = '', S = ynKaynak(), t = YN.t;
+  s += '<rect width="900" height="560" fill="#FAFBFD"/>';
+  s += '<path d="M ' + f(YN_MERKEZ[0] - YN_R) + ' ' + YN_MERKEZ[1] + ' A ' + YN_R + ' ' + YN_R + ' 0 0 1 ' + f(YN_MERKEZ[0] + YN_R) + ' ' + YN_MERKEZ[1] + '" fill="none" stroke="#D6DEE8" stroke-width="3" stroke-dasharray="10 10"/>';
+  // baş (üstten)
+  s += elips([450, 418, 132, 128, 0], '#F2D2B6', '#B58763', 4);
+  s += elips([450, 412, 112, 104, 0], '#5B4636', 'none', 0, ' opacity=".85"');
+  s += elips([450, 312, 58, 40, 0], '#EBC3A2', '#B58763', 4);
+  s += elips([318, 425, 16, 32, 0], '#EBC3A2', '#B58763', 3) + elips([582, 425, 16, 32, 0], '#EBC3A2', '#B58763', 3);
+  var dL = Math.hypot(S[0] - YN_SOL[0], S[1] - YN_SOL[1]), dR = Math.hypot(S[0] - YN_SAG[0], S[1] - YN_SAG[1]);
+  var tL = dL / YN_HIZ, tR = dR / YN_HIZ;
+  var parlaL = t >= tL, parlaR = t >= tR;
+  s += daire(YN_SOL[0], YN_SOL[1], 15, parlaL ? SINYAL : '#3E2C22', parlaL ? '#fff' : 'none', 4);
+  s += daire(YN_SAG[0], YN_SAG[1], 15, parlaR ? SINYAL : '#3E2C22', parlaR ? '#fff' : 'none', 4);
+  s += yazi(YN_SOL[0] - 30, 270, 'Sol', { b: 20, w: 700, a: 'end', r: '#5A4636' }) + yazi(YN_SAG[0] + 30, 270, 'Sağ', { b: 20, w: 700, a: 'start', r: '#5A4636' });
+  if (t >= 0) {
+    var r = YN_HIZ * t;
+    for (var k = 0; k < 3; k++) { var rr = r - k * 45; if (rr > 0) s += daire(S[0], S[1], rr, 'none', '#AB47BC', 4, ' opacity="' + f(cl(0.6 - k * 0.18 - rr / 900, 0, 1)) + '"'); }
+    YN.mol.forEach(function (m) {
+      var rm = Math.min(r * m.h, 420);
+      s += daire(S[0] + rm * Math.cos(m.a), S[1] + rm * Math.sin(m.a), 6, m.r, '#fff', 2, ' opacity="' + f(cl(1 - rm / 460, 0, 1)) + '"');
+    });
+    if (parlaL) s += yazi(YN_SOL[0] - 30, 330, (tL <= tR ? '1.' : '2.'), { b: 26, w: 700, a: 'end', r: SINYAL, k: '#fff', kw: 6 });
+    if (parlaR) s += yazi(YN_SAG[0] + 30, 330, (tR < tL ? '1.' : '2.'), { b: 26, w: 700, a: 'start', r: SINYAL, k: '#fff', kw: 6 });
+  }
+  s += '<g style="cursor:grab">' + daire(S[0], S[1], 38, '#FCE4EC', '#C2185B', 4) + yazi(S[0], S[1] + 14, '🌸', { b: 40 }) + '</g>';
+  s += yazi(S[0], S[1] - 50, 'Koku kaynağı', { b: 18, w: 700, r: '#8A1546', k: '#fff', kw: 6 });
+  $('#svg-yon').innerHTML = s;
+  var yz;
+  if (t < 0) yz = 'Çiçeği bir yöne koy ve <b>🌸 Kokuyu sal</b> düğmesine bas.';
+  else if (t < Math.max(tL, tR) + 0.2) yz = 'Moleküller yayılıyor…';
+  else if (Math.abs(dL - dR) < 6) yz = 'Moleküller iki burun deliğine <b>aynı anda</b> ulaştı: koku kaynağı <b>tam önde</b>.';
+  else yz = 'Moleküller önce <b>' + (dR < dL ? 'sağ' : 'sol') + '</b> burun deliğine ulaştı. Bu geliş zamanı farkı sayesinde beyin, koku kaynağının <b>' + (dR < dL ? 'sağda' : 'solda') + '</b> olduğunu tahmin eder.';
+  if ($('#yon-yazi').innerHTML !== yz) $('#yon-yazi').innerHTML = yz;
+}
+function ynAci(a) { YN.aci = cl(Math.round(a), -75, 75); $('#yon-aci').value = YN.aci; YN.t = -1; ynCiz(); }
+$('#yon-aci').addEventListener('input', function () { ynAci(+this.value); });
+document.querySelectorAll('[data-yon]').forEach(function (b) { b.addEventListener('click', function () { ynAci(+b.dataset.yon); }); });
+$('#yon-sal').addEventListener('click', function () {
+  YN.mol = []; for (var i = 0; i < 70; i++) YN.mol.push({ a: Math.random() * Math.PI * 2, h: 0.55 + Math.random() * 0.45, r: MOL_RENK[i % 4] });
+  YN.t = 0;
+});
+(function () {
+  var svg = $('#svg-yon'), surukle = false;
+  function konum(e) {
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 900, y = (e.clientY - r.top) / r.height * 560;
+    ynAci(Math.atan2(x - YN_MERKEZ[0], YN_MERKEZ[1] - y) * 180 / Math.PI);
+  }
+  svg.addEventListener('pointerdown', function (e) { surukle = true; svg.setPointerCapture(e.pointerId); konum(e); });
+  svg.addEventListener('pointermove', function (e) { if (surukle) konum(e); });
+  svg.addEventListener('pointerup', function () { surukle = false; });
+  svg.addEventListener('pointercancel', function () { surukle = false; });
+})();
+
+// --- Duyu adaptasyonu grafiği (900 × 380) ---
+var KOKULAR = [{ ad: 'Kahve', e: '☕', r: '#6D4C41' }, { ad: 'Limon', e: '🍋', r: '#EF6C00' }];
+var AD = { t: 0, liste: [], calis: false }, AD_SON = 60, AD_TAU = 9;
+function adAlgi(k, t) { var g = t - k.t0; return g < 0 ? 0 : 100 * Math.exp(-g / AD_TAU); }
+function adX(t) { return 80 + t / AD_SON * 790; }
+function adY(v) { return 320 - v / 100 * 260; }
+function adCiz() {
+  var s = '<rect width="900" height="380" fill="#FAFBFD"/>';
+  for (var v = 0; v <= 100; v += 25) s += cizgi(80, adY(v), 870, adY(v), '#E3E8EF', 2);
+  s += cizgi(80, 320, 870, 320, '#8A96A3', 3) + cizgi(80, 40, 80, 320, '#8A96A3', 3);
+  s += yazi(30, 190, 'Şiddet', { b: 18, w: 700, r: '#5D6B78' }).replace('<text', '<text transform="rotate(-90 30 190)"');
+  s += yazi(475, 362, 'Geçen süre (temsilî) →', { b: 18, w: 700, r: '#5D6B78' });
+  s += yazi(72, adY(100) + 6, 'Güçlü', { b: 14, a: 'end', r: '#5D6B78' }) + yazi(72, adY(0) + 6, 'Yok', { b: 14, a: 'end', r: '#5D6B78' });
+  AD.liste.forEach(function (k, i) {
+    if (AD.t < k.t0) return;
+    var yO = adY(92 - i * 6);
+    s += cizgi(adX(k.t0), yO, adX(AD.t), yO, k.r, 4, ' stroke-dasharray="12 9" opacity=".75"');
+    var p = [];
+    for (var tt = k.t0; tt <= AD.t + 0.001; tt += 0.4) p.push([adX(tt), adY(adAlgi(k, tt))]);
+    p.unshift([adX(k.t0), adY(0)]);
+    s += cokgen(p, k.r, 6);
+    var son = p[p.length - 1];
+    s += daire(son[0], son[1], 9, k.r, '#fff', 3);
+    s += yazi(adX(k.t0) + 10, adY(100) - 10 - i * 22, k.e + ' ' + k.ad, { b: 18, w: 700, a: 'start', r: k.r });
+  });
+  $('#svg-adap').innerHTML = s;
+  var yz, n = AD.liste.length;
+  if (!n) yz = 'Odaya bir koku yay ve algılanan koku şiddetini izle.';
+  else {
+    var k0 = AD.liste[0], a0 = adAlgi(k0, AD.t);
+    if (n === 1) yz = a0 > 60 ? '☕ Kahve kokusunu hemen fark ettin: koku reseptörleri güçlü uyartı oluşturuyor.' : a0 > 15 ? 'Kahve kokusu odada aynı miktarda duruyor (kesikli çizgi) ama algılanan şiddet <b>azalıyor</b>.' : 'Kahve kokusu hâlâ odada ama artık neredeyse hiç algılanmıyor: koku reseptörlerinde <b>duyu adaptasyonu</b> gerçekleşti. Şimdi farklı bir koku getir.';
+    else yz = '🍋 Yeni gelen limon kokusunu <b>hemen</b> algıladın, kahve kokusunu ise hâlâ algılamıyorsun. Adaptasyona uğrayan reseptörler ancak ortamdaki <b>farklı bir kokuyu</b> algılayabilir.';
+  }
+  if ($('#adap-yazi').innerHTML !== yz) $('#adap-yazi').innerHTML = yz;
+  $('#adap-yeni').disabled = !(n === 1 && AD.t - k0t() > 6) || AD.t > AD_SON - 4;
+  $('#adap-yay').disabled = n > 0;
+}
+function k0t() { return AD.liste.length ? AD.liste[0].t0 : 0; }
+$('#adap-yay').addEventListener('click', function () { AD.liste = [{ ad: KOKULAR[0].ad, e: KOKULAR[0].e, r: KOKULAR[0].r, t0: AD.t }]; AD.calis = true; adCiz(); });
+$('#adap-yeni').addEventListener('click', function () { if (AD.liste.length === 1) AD.liste.push({ ad: KOKULAR[1].ad, e: KOKULAR[1].e, r: KOKULAR[1].r, t0: AD.t }); adCiz(); });
+$('#adap-sifir').addEventListener('click', function () { AD.t = 0; AD.liste = []; AD.calis = false; adCiz(); });
+
+// --- Nezle ---
+document.querySelectorAll('[data-nezle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var n = b.dataset.nezle === '1';
+    document.querySelectorAll('[data-nezle]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    $('#nz-koku').style.width = n ? '12%' : '100%'; $('#nz-koku-y').textContent = n ? 'Çok zayıf' : 'Güçlü';
+    $('#nz-tat').style.width = n ? '40%' : '100%'; $('#nz-tat-y').textContent = n ? 'Azalmış' : 'Tam';
+  });
+});
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+var TAHMIN = [
+  { s: 'Koku reseptörleri burnun neresinde bulunur?', c: ['Burun deliklerinin hemen içinde', 'Burnun üst kısmındaki sarı bölgede', 'Burnun bütün iç yüzeyinde', 'Yutakta'], d: 1,
+    a: 'Koku reseptörleri burnun üst kısmının sağ ve sol tarafındaki sarı bölgede (koku alanı) bulunur.', git: 'yapi', btn: 'Burnun yapısını incele' },
+  { s: 'Koku reseptörlerinden gelen uyartılar beyne giderken talamusa uğrar mı?', c: ['Evet, bütün duyular gibi önce talamusa gider', 'Hayır, talamusa uğramadan beyne gider', 'Yalnızca kötü kokular talamusa uğrar', 'Uyartılar önce omuriliğe gider'], d: 1,
+    a: 'Diğer duyulardan farklı olarak koku reseptörlerinden gelen uyartılar talamusa uğramadan, koku soğancığı üzerinden beyne gider.', git: 'yol', btn: 'Uyartının yolunu izle' },
+  { s: 'Parfümlü bir odada bir süre kalınca kokuyu neden fark etmeyiz?', c: ['Koku molekülleri tükenir', 'Koku reseptörlerinde duyu adaptasyonu olur', 'Burun tıkanır', 'Koku soğancığı hasar görür'], d: 1,
+    a: 'Uzun süre aynı koku alınınca koku reseptörlerinde duyu adaptasyonu gerçekleşir; koku odada olsa da alınmaz.', git: 'deney', btn: 'Adaptasyonu dene' }
+];
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('bk-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('bk-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('yapi'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { s: 'Koku duyusu hangi kimyasalları algılar?', c: ['Yalnızca suda çözünmeyen katıları', 'Uçucu ve mukusta çözünebilen kimyasalları', 'Yalnızca tükürükte çözünen maddeleri', 'Yalnızca ışık yayan maddeleri'], d: 1,
+    a: 'Koku duyusu, uçucu ve mukusta çözünebilen kimyasalları algılar (s. 58).' },
+  { s: 'Koku reseptörleri burnun neresinde bulunur?', c: ['Burun deliklerinde', 'Burnun üst kısmının sağ ve sol tarafındaki sarı bölgede', 'Burun boşluğunun tabanında', 'Yutakta'], d: 1,
+    a: 'Burnun üst kısmının sağ ve sol tarafında koku reseptörlerinin yer aldığı sarı bölge (koku alanı) bulunur (s. 58).' },
+  { s: 'Koku reseptörleri hangi reseptör grubundandır?', c: ['Mekanoreseptör', 'Termoreseptör', 'Kemoreseptör', 'Fotoreseptör'], d: 2,
+    a: 'Koku reseptörleri kimyasalları algılar; kemoreseptör görevi yapar (s. 58).' },
+  { s: 'Koku reseptörleriyle ilgili hangisi yanlıştır?', c: ['Özelleşmiş sinir hücreleridir', 'Uç kısımlarında siller bulunur', 'Dendritleri sarı bölgede bulunur', 'Akson uçları talamustadır'], d: 3,
+    a: 'Koku reseptörlerinin akson uçları talamusta değil, beyindeki koku soğancığında bulunur (s. 58).' },
+  { s: 'Koku alma olayının gerçekleşme sırası hangisidir?', c: ['Koku molekülleri → sarı bölge → burun boşluğu → beyin kabuğu → koku soğancığı', 'Koku molekülleri → burun boşluğu → sarı bölge → koku soğancığı → beyin kabuğu', 'Koku molekülleri → burun boşluğu → talamus → sarı bölge → beyin kabuğu', 'Koku molekülleri → koku soğancığı → sarı bölge → burun boşluğu → beyin kabuğu'], d: 1,
+    a: 'Şema 1.5.3: koku molekülleri → burun boşluğu → sarı bölge → koku soğancığı → beyin kabuğu (s. 58).' },
+  { s: 'Koku duyusunu diğer duyulardan ayıran özellik hangisidir?', c: ['Reseptörlerinin bulunmaması', 'Uyartıların talamusa uğramadan beyne gitmesi', 'Uyartıların omurilikten geçmesi', 'Yalnızca gündüz çalışması'], d: 1,
+    a: 'Koku alma olayında diğer duyulardan farklı olarak reseptörlerden gelen uyartılar talamusa uğramadan beyne gider (s. 58).' },
+  { s: 'Koku kaynağının hangi yönde olduğunu tahmin etmemizi ne sağlar?', c: ['Koku moleküllerinin renkleri', 'Moleküllerin iki burun deliğine geliş zamanları arasındaki fark', 'Kokunun tadı', 'Koku soğancığının büyüklüğü'], d: 1,
+    a: 'Koku veren madde moleküllerinin burun deliklerine geliş zamanları arasındaki fark, kaynağın yönünü tahmin etmeyi sağlar (s. 58).' },
+  { s: 'Bütün gün parfüm dükkânında çalışan biri parfüm kokusunu artık fark etmiyor. İçeri kahve getirilince ne olur?', c: ['Kahve kokusunu da fark edemez', 'Kahve kokusunu fark eder; adaptasyona uğrayan reseptörler farklı bir kokuyu algılayabilir', 'Parfüm kokusunu yeniden güçlü hisseder', 'Hiçbir koku alamaz'], d: 1,
+    a: 'Uzun süre aynı koku alınınca duyu adaptasyonu olur; bu durumdaki reseptörler ancak ortamdaki farklı bir kokuyu algılayabilir (s. 58).' },
+  { s: 'Köpeklerin ve boz ayıların koku alma duyusunun çok gelişmiş olmasının nedeni nedir?', c: ['Burun deliklerinin daha büyük olması', 'Çok daha fazla koku reseptörüne sahip olmaları', 'Uyartılarının talamusa uğraması', 'Koku soğancıklarının olmaması'], d: 1,
+    a: 'İnsanda ortalama 25 milyon, köpekte 220 milyon, boz ayıda 1 milyarın üzerinde koku reseptörü bulunur (s. 58).' },
+  { s: 'Nezle olan biri yemeklerin tadını neden tam alamaz?', c: ['Dildeki tat tomurcukları yok olur', 'Koku alma duyusu etkilenince tat alma duyusu da azalır', 'Tükürük salgılanmaz', 'Talamus çalışmaz'], d: 1,
+    a: 'Kokusu alınamayan besinlerin tadı da tam algılanamaz; koku merkezi tat merkezine yakındır. Nezle, grip gibi durumlarda tat alma duyusu azalır (s. 59).' }
+];
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? cl((z - once) / 1000, 0, 0.05) : 0; once = z;
+  if (aktifBolum === 'yapi') MODUL.kesit.ciz();
+  if (aktifBolum === 'yakin') { if (EP.t >= 0) { EP.t += dt; if (EP.t > 7) EP.t = 7; } MODUL.epitel.ciz(); }
+  if (aktifBolum === 'yol') { if (YL.t >= 0) { YL.t += dt; if (YL.t > YOL_ZAMAN[5] + 4) YL.t = YOL_ZAMAN[5] + 4; } yolCiz(); }
+  if (aktifBolum === 'deney') {
+    if (YN.t >= 0) { YN.t += dt; if (YN.t > 4) YN.t = 4; ynCiz(); }
+    if (AD.calis) { AD.t += dt * 2; if (AD.t >= AD_SON) { AD.t = AD_SON; AD.calis = false; } adCiz(); }
+  }
+  requestAnimationFrame(dongu);
+}
+// İlk çizimler ve adresten durum: #bolum=yapi&parca=sari
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), p = h.match(/parca=(\w+)/);
+  MODUL.kesit.secim(b && b[1] === 'yapi' && p && KESIT_PARCA[p[1]] ? p[1] : 'sari');
+  MODUL.epitel.secim(b && b[1] === 'yakin' && p && EPITEL_PARCA[p[1]] ? p[1] : 'reseptor');
+  yolCiz(); ynCiz(); adCiz();
+  adimaGit(b && document.getElementById('b-' + b[1]) ? b[1] : 'tahmin', true);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>
