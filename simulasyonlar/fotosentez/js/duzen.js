@@ -56,6 +56,33 @@
     }, 300);
 
     /* ---------- 1. Tahmin ---------- */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
     const TAHMIN = [
         { s: 'Fotosentezde açığa çıkan oksijen (O₂) hangi maddeden gelir?',
           c: ['Karbondioksitten (CO₂)', 'Sudan (H₂O)', 'Glikozdan', 'Topraktaki minerallerden'], d: 1,
@@ -73,7 +100,7 @@
           c: ['Hiç etkilenmez, aynı hızla sürer', 'Işık tepkimelerinden gelen ATP ve NADPH tükenince durur', 'Daha hızlı çalışır', 'Ters yönde çalışıp CO₂ üretir'], d: 1,
           a: 'Calvin döngüsü ışığı doğrudan kullanmaz ama ATP ve NADPH’ye muhtaçtır. Bunları ışık tepkimeleri üretir; ışık kesilince kısa sürede tükenir ve döngü durur. Saati geceye alıp Calvin döngüsünü izle.',
           git: ['calvin'] }
-    ];
+    ]; sikKaristir(TAHMIN);
     const tahmin = TAHMIN.map(() => null);
     TAHMIN.forEach((q, i) => {
         const d = document.createElement('div'); d.className = 'soru';
@@ -128,7 +155,7 @@
         { s: 'Calvin döngüsünde oluşan PGAL’den aşağıdakilerden hangisi yapılmaz?',
           c: ['Glikoz ve nişasta', 'Selüloz', 'Yağ', 'Su ve oksijen'], d: 3,
           a: 'PGAL’den glikoz, nişasta, sükroz, selüloz, yağ ve kökten gelen azotla amino asit (protein) yapılır. O₂ ise ışık tepkimelerinde sudan oluşur.' }
-    ];
+    ]; sikKaristir(TEST);
     const testCevap = TEST.map(() => null);
     TEST.forEach((q, i) => {
         const d = document.createElement('div'); d.className = 'soru';

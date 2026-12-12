@@ -1763,6 +1763,33 @@ segBagla('#beyin-seg', function (v) {
 /* =====================================================================
    9. TAHMİN, SONUÇ, TEST
    ===================================================================== */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 var TAHMIN = [
   { s: 'Göze gelen ışık en çok hangi yapıda kırılır?',
     c: ['Göz merceği', 'Kornea', 'Camsı cisim', 'Göz bebeği'], d: 1,
@@ -1773,7 +1800,7 @@ var TAHMIN = [
   { s: 'Miyop bir gözde uzaktaki cismin görüntüsü nerede oluşur?',
     c: ['Ağ tabakanın önünde', 'Ağ tabakanın arkasında', 'Tam sarı benekte', 'Kör noktada'], d: 0,
     a: 'Miyop gözde göz küresi uzun (ya da kornea fazla bombeli) olduğu için ışınlar ağ tabakaya ulaşmadan buluşur; uzaktaki cisim bulanık görülür. Kalın kenarlı mercek odağı geriye taşır.', git: 'kusur', kusur: 'miyopi' }
-];
+]; sikKaristir(TAHMIN);
 var tahmin = TAHMIN.map(function () { return null; });
 TAHMIN.forEach(function (q, i) {
     var d = document.createElement('div'); d.className = 'soru';
@@ -1839,7 +1866,7 @@ var TEST = [
   { s: 'Renk körlüğü olan birinin ağ tabakasında hangi hücrelerde sorun vardır?',
     c: ['Çubuk hücrelerinde', 'Koni hücrelerinde', 'Görme sinirinde', 'Damar tabakada'], d: 1,
     a: 'Renkli görmeyi koni hücreleri sağlar. Bir tür koninin eksik ya da kusurlu olması renk körlüğüne neden olur; çoğunlukla X kromozomuna bağlı kalıtsaldır.' }
-];
+]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
     var d = document.createElement('div'); d.className = 'soru';

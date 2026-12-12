@@ -1096,6 +1096,33 @@ window.addEventListener('resize', () => {
 });
 
 /* ---------- tahmin ---------- */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 const TAHMIN = [
   { s: '2n = 4 kromozomlu bir hücre mayozla bölünüyor. Sonuçta kaç hücre oluşur, her birinde kaç kromozom vardır?',
     c: ['2 hücre, 4\'er kromozom (2n)', '4 hücre, 2\'şer kromozom (n)', '4 hücre, 4\'er kromozom (2n)'], d: 1,
@@ -1106,7 +1133,7 @@ const TAHMIN = [
   { s: 'Aynı hücreden mayozla oluşan dört hücrenin kalıtsal yapısı için ne söylenebilir?',
     c: ['Dördü de birbirinin aynısıdır', 'Birbirinden farklıdır; krossing over ve bağımsız dağılım çeşitlilik sağlar', 'Ana hücrenin aynısıdır'], d: 1,
     a: 'Krossing over kromatitler arasında parça değişimi yapar, bağımsız dağılım homologları rastgele dağıtır. Krossing over\'ı kapatıp dene: aynı Mayoz II hücresinden gelen ikişer hücre özdeş olur.', T: 100, kros: true }
-];
+]; sikKaristir(TAHMIN);
 const tahmin = TAHMIN.map(() => null);
 const tahminKap = $('#tahminler');
 TAHMIN.forEach((q, i) => {
@@ -1675,7 +1702,7 @@ const TEST = [
   { s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Profaz I\'de bu hücrede kaç tetrat bulunur? Metafaz II\'deki bir hücrede kaç homolog çift bulunur?',
     c: ['23 tetrat · 23 homolog çift', '23 tetrat · 0 homolog çift', '46 tetrat · 23 homolog çift', '0 tetrat · 23 homolog çift'], d: 1,
     a: 'Profaz I\'de her homolog çift yan yana gelerek bir tetrat oluşturur: 23 tetrat. Homologlar Anafaz I\'de ayrıldığı için Mayoz II\'deki hücrelerde homolog çift kalmaz: 0. (Mitozda ise 23 homolog çift vardır ama tetrat oluşmaz.)' }
-];
+]; sikKaristir(TEST);
 const testCevap = TEST.map(() => null);
 const testKap = $('#test');
 TEST.forEach((q, i) => {

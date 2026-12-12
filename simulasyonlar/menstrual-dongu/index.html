@@ -1567,6 +1567,33 @@ document.querySelectorAll("[data-git]").forEach(b => b.addEventListener("click",
 window.addEventListener("resize", () => { ANA.kirli = SENV.kirli = org.kirli = true; if ($("#b-geri").classList.contains("on")) geriCiz(); });
 
 /* ---------- tahmin ---------- */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 const TAHMIN = [
   { s: "Yumurtalıkta ovulasyonu (yumurtlamayı) doğrudan başlatan hormon hangisidir?",
     c: ["FSH", "LH", "Progesteron", "Östrojen"], d: 1,
@@ -1577,7 +1604,7 @@ const TAHMIN = [
   { s: "Döllenme olmazsa menstruasyonu (âdet kanamasını) başlatan olay hangisidir?",
     c: ["FSH'nin artması", "Korpus luteumun bozulup progesteronun düşmesi", "LH dalgası", "Östrojenin en yüksek düzeye çıkması"], d: 1,
     a: "Korpus luteum bozulunca progesteron düşer; rahim duvarındaki damarlar büzülür, hücreler ölür ve duvar dökülür.", T: 27.3 }
-];
+]; sikKaristir(TAHMIN);
 const tahmin = TAHMIN.map(() => null);
 const tahminKap = $("#tahminler");
 TAHMIN.forEach((q, i) => {
@@ -1637,7 +1664,7 @@ const TEST = [
   { s: "Hipofizden yeterli FSH salgılanmazsa aşağıdakilerden hangisi beklenir?",
     c: ["Folikül büyümez, östrojen düşük kalır ve rahim duvarı kalınlaşmaz", "Ovulasyon daha erken olur", "Progesteron çok yükselir", "Korpus luteum hiç bozulmaz"], d: 0,
     a: "FSH folikülü büyütür; folikül olmadan östrojen salgılanmaz. Östrojen olmadan rahim duvarı kalınlaşmaz ve LH dalgası da oluşmaz." }
-];
+]; sikKaristir(TEST);
 const testCevap = TEST.map(() => null);
 const testKap = $("#test");
 TEST.forEach((q, i) => {

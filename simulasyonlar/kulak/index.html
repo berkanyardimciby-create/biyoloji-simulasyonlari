@@ -1126,6 +1126,33 @@ function dokuCiz() {
 /* =====================================================================
    8. TAHMİN, SONUÇ, TEST
    ===================================================================== */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 var TAHMIN = [
   { s: 'Kulak zarının titreşimi iç kulağa nasıl ulaşır?',
     c: ['Hava yoluyla doğrudan salyangoza geçer', 'Çekiç, örs ve üzengi kemikçikleriyle oval pencereye iletilir', 'Östaki borusuyla iç kulağa taşınır', 'İşitme siniriyle iç kulağa iletilir'], d: 1,
@@ -1136,7 +1163,7 @@ var TAHMIN = [
   { s: 'Başımızı sağa-sola çevirdiğimizi kulağımızın hangi bölümü algılar?',
     c: ['Salyangoz', 'Yarım daire kanalları', 'Kulak zarı', 'Östaki borusu'], d: 1,
     a: 'Baş döndüğünde yarım daire kanallarındaki endolenf akar, kupulayı büker ve tüy hücreleri uyarılır. Sağa-sola dönüşü yatay kanal algılar.', git: ['denge'] }
-];
+]; sikKaristir(TAHMIN);
 var tahmin = TAHMIN.map(function () { return null; });
 TAHMIN.forEach(function (q, i) {
     var d = document.createElement('div'); d.className = 'soru';
@@ -1196,7 +1223,7 @@ var TEST = [
   { s: 'Baş döndüğünde yarım daire kanallarında tüy hücrelerini uyaran olay hangisidir?',
     c: ['Kulak zarının titreşmesi', 'Endolenfin akıp kupulayı bükmesi', 'Östaki borusunun açılması', 'Oval pencerenin itilmesi'], d: 1,
     a: 'Baş dönünce kanaldaki endolenf eylemsizlik nedeniyle geride kalır ve akar; bu akım kupulayı büker, kupuladaki tüy hücreleri uyarılır.' }
-];
+]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
     var d = document.createElement('div'); d.className = 'soru';

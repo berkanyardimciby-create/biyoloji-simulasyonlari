@@ -1609,6 +1609,33 @@ VIT.forEach(function (v, i) {
 /* =====================================================================
    TAHMİN, SONUÇ, TEST
    ===================================================================== */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 var TAHMIN = [
   { s: 'Ekmeği ağızda uzun süre çiğneyince tadı tatlanır. Sence neden?',
     c: ['Tükürük ekmeğe şeker ekler', 'Ekmekteki nişasta daha küçük şekerlere parçalanır', 'Ekmek ağızda ısınınca tatlanır', 'Ekmekteki proteinler şekere dönüşür'], d: 1,
@@ -1622,7 +1649,7 @@ var TAHMIN = [
   { s: 'İnek otla (selüloz) beslenip enerji elde eder ama insan selülozdan enerji elde edemez. Sence neden?',
     c: ['Selüloz yalnızca ineklerde glikozdan oluşur', 'İnsan selülozu hiç yiyemez', 'İneğin sindirim sisteminde selülozu sindiren mikroorganizmalar yaşar', 'Selüloz insan vücudunda yağa dönüşür'], d: 2,
     a: 'İnsanda selülozdaki glikozlar arası bağı koparacak enzim yoktur. Geviş getirenlerin sindirim sistemindeki mikroorganizmalar selülozu sindirir.', git: 'karbo', konu: 'poli' }
-];
+]; sikKaristir(TAHMIN);
 var tahmin = TAHMIN.map(function () { return null; });
 TAHMIN.forEach(function (q, i) {
   var d = document.createElement('div'); d.className = 'soru';
@@ -1689,7 +1716,7 @@ var TEST = [
     a: 'Vitaminler enerji vermez; koenzim olarak tepkimelerin düzenlenmesinde görev alır. Glikojen, nişasta ve yağ enerji kaynağıdır.' },
   { s: 'Bir besine Lugol çözeltisi damlatıldığında mavi-mor renk oluşuyorsa besinde hangi molekül vardır?', c: ['Glikoz', 'Nişasta', 'Protein', 'Yağ'], d: 1,
     a: 'Lugol (iyot çözeltisi) nişastayla mavi-mor renk verir. Glikoz Benedict ile, protein biüret ile, yağ Sudan III ile belirlenir.' }
-];
+]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
   var d = document.createElement('div'); d.className = 'soru';

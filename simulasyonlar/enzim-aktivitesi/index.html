@@ -1518,6 +1518,33 @@ katalazKur('dn-kat-yuz', {
 /* =====================================================================
    TAHMİN, SONUÇ, TEST
    ===================================================================== */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 var TAHMIN = [
   { s: 'Ekmek hamuru soğuk bir mutfakta bekletilince kabarmıyor. Sence neden?', c: ['Soğukta mayadaki enzimler bozulur, bir daha çalışmaz', 'Soğukta maya enzimleri yavaşlar; ısınınca yeniden hızlanır', 'Soğukta hamurdaki nişasta yok olur', 'Hamurun kabarması sıcaklıkla ilgili değildir'], d: 1,
     a: 'Düşük sıcaklıkta moleküllerin kinetik enerjisi azalır; enzim ve substrat seyrek karşılaşır. Enzimin yapısı bozulmaz, yalnızca yavaşlar.', git: 'sicaklik' },
@@ -1529,7 +1556,7 @@ var TAHMIN = [
     a: 'Substrat arttıkça hız artar; tüm aktif bölgeler substratla dolunca (doygunluk) hız en yüksek değerde sabitlenir.', git: 'miktar', konu: 'mikB' },
   { s: 'Rendelenmiş elma bütün elmaya göre neden daha çabuk sindirilir?', c: ['Rendelenince elmanın kimyasal yapısı değişir', 'Sindirim enzimlerinin temas ettiği yüzey artar', 'Rendelenmiş elmada enzim yoktur', 'Rendelenmiş elma daha az besin içerir'], d: 1,
     a: 'Yüzey alanı arttıkça enzimlerin substratla temas edebileceği bölge artar; tepkime hızlanır.', git: 'diger', konu: 'yuzey' }
-];
+]; sikKaristir(TAHMIN);
 var tahmin = TAHMIN.map(function () { return null; });
 TAHMIN.forEach(function (q, i) {
   var d = document.createElement('div'); d.className = 'soru';
@@ -1590,7 +1617,7 @@ var TEST = [
     a: 'Etkinliği artıran moleküle aktivatör, azaltan moleküle inhibitör denir.' },
   { s: 'Aynı kütledeki patatesin tek parça yerine rendelenmiş hâlde H₂O₂’ye konması kabarcık sayısını neden artırır?', c: ['Rendelenince katalaz denatüre olur', 'Temas yüzeyi artar, daha çok katalaz H₂O₂ ile karşılaşır', 'Rendelenmiş patates H₂O₂’yi soğutur', 'Rendelenmiş patates daha az su içerir'], d: 1,
     a: 'Parçalanma temas yüzeyini artırır; daha çok enzim substratla karşılaşır ve tepkime hızlanır.' }
-];
+]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
   $('#test').appendChild(soruBlok(q, i + 1, function (dm) {

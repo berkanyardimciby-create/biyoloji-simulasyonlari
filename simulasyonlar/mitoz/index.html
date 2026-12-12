@@ -796,6 +796,33 @@ window.addEventListener('resize', () => {
 });
 
 /* ---------- tahmin ---------- */
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 const TAHMIN = [
   { s: '2n = 4 kromozomlu bir hücre mitozla bölünüyor. Oluşan her yavru hücrede kaç kromozom olur?',
     c: ['2 (n): yarıya iner', '4 (2n): aynı kalır', '8 (4n): iki katına çıkar'], d: 1,
@@ -806,7 +833,7 @@ const TAHMIN = [
   { s: 'Hücreye iğ ipliklerinin oluşmasını engelleyen kolşisin uygulanırsa ne olur?',
     c: ['Hücre yine ikiye bölünür', 'Kromatitler ayrılır ama kutuplara gidemez; hücre bölünmez, kromozom sayısı iki katına çıkar', 'Kromozom sayısı yarıya iner'], d: 1,
     a: 'İğ iplikleri olmadan kromatitler kutuplara çekilemez; tek çekirdekte toplanır ve sitokinez olmaz. Hücre 4n (poliploid) olur.', T: 100, kol: true }
-];
+]; sikKaristir(TAHMIN);
 const tahmin = [null, null, null];
 const tahminKap = $('#tahminler');
 TAHMIN.forEach((q, i) => {
@@ -906,7 +933,7 @@ const TEST = [
   { s: 'Mitoz geçiren bir hücreye kolşisin uygulanırsa ne olur?',
     c: ['Kromozom sayısı yarıya iner', 'İğ iplikleri oluşmaz; hücre bölünmez ve kromozom sayısı iki katına çıkar', 'DNA eşlenmesi durur, hücre G1 evresinde kalır', 'Yavru hücreler normal oluşur'], d: 1,
     a: 'Kolşisin iğ ipliklerinin oluşmasını engeller; kromatitler ayrılır ama kutuplara gidemez, sitokinez olmaz. Sonuç: 4n (poliploid) hücre.' }
-];
+]; sikKaristir(TEST);
 const testCevap = TEST.map(() => null);
 const testKap = $('#test');
 TEST.forEach((q, i) => {

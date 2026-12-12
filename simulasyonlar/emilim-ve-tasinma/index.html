@@ -1070,6 +1070,33 @@ function soruBlok(q, no, sonucFn) {
   });
   return d;
 }
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
 var TAHMIN = [
   { s: 'Sindirilmiş besinlerin büyük bölümü sindirim kanalının hangi kısmında emilir?', c: ['Mide', 'İnce bağırsak', 'Kalın bağırsak', 'Ağız'], d: 1,
     a: 'Emilimin büyük bir bölümü ince bağırsağın orta ve son kısmında gerçekleşir.', git: 'emilim', btn: 'Nerede ne emilir?' },
@@ -1079,7 +1106,7 @@ var TAHMIN = [
     a: 'Epitel hücresinde şilomikron oluşur; şilomikronlar önce lenf kılcallarına, sonra kan dolaşımına katılır.', git: 'villus', btn: 'Villusta izle' },
   { s: 'Bağırsaktan kana geçen glikoz vücuda dağılmadan önce hangi organa uğrar?', c: ['Kalp', 'Karaciğer', 'Böbrek', 'Akciğer'], d: 1,
     a: 'Bağırsak kılcallarına emilen besinler kan yoluyla öncelikle karaciğere gider, sonra kalbe.', git: 'tasinma', btn: 'Yolculuğu izle' }
-];
+]; sikKaristir(TAHMIN);
 var tahmin = TAHMIN.map(function () { return null; });
 TAHMIN.forEach(function (q, i) {
   var d = document.createElement('div'); d.className = 'soru';
@@ -1139,7 +1166,7 @@ var TEST = [
     a: 'Besin açısından zengin kan, karaciğerden sonra kalbe gider ve oradan tüm vücuda dağıtılır (s. 54).' },
   { s: 'Hücrelerde besinlerden enerji elde edilmesiyle ilgili hangisi doğrudur?', c: ['Besinler sindirilmeden hücrelere girer', 'Hücresel solunumla ATP üretilir ve ATP metabolik olaylarda kullanılır', 'ATP yalnızca bağırsakta üretilir', 'Enerji yalnızca vitaminlerden elde edilir'], d: 1,
     a: 'Besinler hücrelerde farklı biyokimyasal süreçlerde kullanılır; bunlardan biri hücresel solunum ile ATP üretimidir (s. 55).' }
-];
+]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
   $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
