@@ -283,7 +283,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
   <section class="bolum" id="b-deney">
     <div class="kart">
       <h2>👅 Dilin hangi bölgesi hangi tadı algılar?</h2>
-      <p class="metin">Bir tat seç, sonra dilin istediğin bir bölgesine dokunarak damlat. Farklı bölgeleri dene ve tadın algılanıp algılanmadığına bak.</p>
+      <p class="metin">Bir tat seç (ya da <b>Bütün tatlar</b>), sonra dilin istediğin bir bölgesine dokunarak damlat. Farklı bölgeleri dene ve tadın algılanıp algılanmadığına bak.</p>
       <div class="satir" id="tat-secim"></div>
       <div class="iki" style="margin-top:10px">
         <div class="sahne"><svg id="svg-tat" viewBox="0 0 900 650" role="img" aria-label="Dilin üstten çizimi; seçtiğin tadı dilin bir bölgesine damlatmak için dokun"></svg></div>
@@ -904,7 +904,17 @@ function hrCiz() {
   HR_PAP.forEach(function (p) { s += daire(p[0], p[1], p[2], '#F2B5AE'); });
   HR_V.forEach(function (p) { s += daire(p[0], p[1], 13, '#F4C0B8', '#C47A72', 3) + daire(p[0], p[1], 5, '#E39A92'); });
   HR.damla.forEach(function (d) {
-    var T = TATLAR[d.k], g = HR.t - d.t0;
+    var g = HR.t - d.t0;
+    if (d.k < 0) {
+      // bütün tatlar: beş küçük damla bir arada
+      if (g < 1.2) s += daire(d.x, d.y, 40 + g * 60, 'none', '#7E57C2', 4, ' opacity="' + f(1 - g / 1.2) + '"');
+      TATLAR.forEach(function (T, i) {
+        var a = -Math.PI / 2 + i * 2 * Math.PI / 5, x = d.x + 22 * Math.cos(a), y = d.y + 22 * Math.sin(a);
+        s += daire(x, y, 15, T.r, '#fff', 2.5, ' opacity=".85"') + yazi(x, y + 6, T.e, { b: 16 });
+      });
+      return;
+    }
+    var T = TATLAR[d.k];
     if (g < 1.2) s += daire(d.x, d.y, 24 + g * 60, 'none', T.r, 4, ' opacity="' + f(1 - g / 1.2) + '"');
     s += daire(d.x, d.y, 22, T.r, '#fff', 3, ' opacity=".8"') + yazi(d.x, d.y + 9, T.e, { b: 24 });
   });
@@ -917,13 +927,18 @@ function hrTablo() {
     h += '<tr><th style="text-align:left">' + T.e + ' ' + T.ad + '</th>' + BOLGELER.map(function (b) { return '<td>' + (HR.kayit[T.id + b.id] ? '<b style="color:#2E7D3A">✓</b>' : '') + '</td>'; }).join('') + '</tr>';
   });
   $('#tat-tablo').innerHTML = h + '</tbody>';
-  var n = Object.keys(HR.kayit).length;
-  $('#tat-sonuc').innerHTML = n >= 6 ? '<div class="geri iyi"><b>Sonuç:</b> Hangi bölgeye damlatırsan damlat tat algılandı. <b>Dilin her bölgesi</b> acı, ekşi, tatlı ve tuzlu olmak üzere dört temel tadı algılayabilir. <span class="sayfa-no">(s. 59)</span></div>' : n ? '<p class="ince">Farklı tatları farklı bölgelerde dene (' + n + '/6).</p>' : '';
+  var n = BOLGELER.filter(function (b) { return TATLAR.some(function (T) { return HR.kayit[T.id + b.id]; }); }).length;
+  $('#tat-sonuc').innerHTML = n >= 3 ? '<div class="geri iyi"><b>Sonuç:</b> Hangi bölgeye damlatırsan damlat tat algılandı. <b>Dilin her bölgesi</b> acı, ekşi, tatlı ve tuzlu olmak üzere dört temel tadı algılayabilir. <span class="sayfa-no">(s. 59)</span></div>' : n ? '<p class="ince">Dilin farklı bölgelerini dene (' + n + '/3 bölge).</p>' : '';
 }
 function hrSecim(k) {
   HR.sec = k;
-  document.querySelectorAll('#tat-secim button').forEach(function (b, i) { b.classList.toggle('on', i === k); });
+  document.querySelectorAll('#tat-secim button').forEach(function (b, i) { b.classList.toggle('on', i - 1 === k); });
 }
+(function () {
+  var b = document.createElement('button'); b.className = 'dugme'; b.textContent = '🍽️ Bütün tatlar';
+  b.addEventListener('click', function () { hrSecim(-1); });
+  $('#tat-secim').appendChild(b);
+})();
 TATLAR.forEach(function (T, k) {
   var b = document.createElement('button'); b.className = 'dugme'; b.textContent = T.e + ' ' + T.ad;
   b.addEventListener('click', function () { hrSecim(k); });
@@ -932,9 +947,15 @@ TATLAR.forEach(function (T, k) {
 $('#svg-tat').addEventListener('pointerdown', function (e) {
   var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 900, y = (e.clientY - r.top) / r.height * 650;
   if (!hrIcinde(x, y)) { $('#tat-yazi').innerHTML = 'Dilin üzerine dokun.'; return; }
-  var T = TATLAR[HR.sec], b = hrBolge(x, y), B = BOLGELER.filter(function (z) { return z.id === b; })[0];
+  var b = hrBolge(x, y), B = BOLGELER.filter(function (z) { return z.id === b; })[0];
   HR.damla.push({ x: x, y: y, k: HR.sec, t0: HR.t });
   if (HR.damla.length > 30) HR.damla.shift();
+  if (HR.sec < 0) {
+    TATLAR.forEach(function (T) { HR.kayit[T.id + b] = true; });
+    $('#tat-yazi').innerHTML = '🍽️ Beş tadın hepsi dilin <b>' + B.yer + '</b> damlatıldı: buradaki tat tomurcukları <b>beş tadın hepsini</b> (tatlı, tuzlu, ekşi, acı, umami) algıladı.';
+    hrTablo(); hrCiz(); return;
+  }
+  var T = TATLAR[HR.sec];
   HR.kayit[T.id + b] = true;
   $('#tat-yazi').innerHTML = T.e + ' ' + T.o.charAt(0).toUpperCase() + T.o.slice(1) + ' dilin <b>' + B.yer + '</b> damlatıldı: buradaki tat tomurcukları <b>' + T.ad.toLowerCase() + '</b> tadı algıladı.' +
     (T.id === 'umami' ? ' <span class="ince">Umami (Japoncada “lezzetli tat”), glutamatın (glutamik asit) algılanmasıyla oluşur. (s. 59)</span>' : '');
@@ -1098,7 +1119,7 @@ function dongu(z) {
   var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), p = h.match(/parca=(\w+)/);
   MODUL.yapi.secim(b && b[1] === 'yapi' && p && YAPI_PARCA[p[1]] ? p[1] : 'papilla');
   MODUL.tomurcuk.secim(b && b[1] === 'yakin' && p && TOM_PARCA[p[1]] ? p[1] : 'kemo');
-  tmYazi(); yolCiz(); hrSecim(0); hrCiz(); hrTablo(); yasGuncelle();
+  tmYazi(); yolCiz(); hrSecim(-1); hrCiz(); hrTablo(); yasGuncelle();
   $('#tat-yazi').innerHTML = 'Bir tat seç ve dilin bir bölgesine dokun.';
   adimaGit(b && document.getElementById('b-' + b[1]) ? b[1] : 'tahmin', true);
 })();
