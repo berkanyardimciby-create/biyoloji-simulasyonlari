@@ -87,6 +87,17 @@
 .parca-kart ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;color:var(--metin-2)}
 .parca-kart li{margin-bottom:4px}
 .bul-gorev{font-size:18px;font-weight:700;margin:6px 0;min-height:1.6em}
+/* Yapıyı bul oynanırken: görev şeridi görselin üstünde, ikisi birlikte ekrana sığar */
+.bul-panel{background:var(--kart);border:2px solid var(--vurgu);border-radius:14px;padding:8px 12px;margin:0 0 8px}
+.bul-panel .bul-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 4px}
+.bul-panel .bul-bas b{font-size:18px}
+#b-yay.oyunda .bul-panel{position:sticky;top:0;z-index:5}
+#b-yay:not(.oyunda) .bul-panel .oyun-ici{display:none}
+.bul-panel .bul-gorev{margin:0 0 4px;font-size:19px;line-height:1.35}
+.bul-panel .geri{margin-top:0;padding:6px 12px;font-size:15px}
+.bul-panel #bul-geri{min-height:36px}
+.bul-panel .satir{margin-top:6px}
+#b-yay.oyunda .foto{width:min(100%, calc((100vh - 260px) * 1.7778));width:min(100%, calc((100dvh - 260px) * 1.7778));margin:0 auto}
 .puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
 .zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15px}
 .zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:6px 10px;font-weight:600}
@@ -248,6 +259,17 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
     <div class="kart">
       <h2>Refleks yayı</h2>
       <p class="metin">Bir refleksin gerçekleşmesi sırasında uyaranın vücutta izlediği sinirsel ileti yoluna <b>refleks yayı</b> denir. Refleks yayında ilk olarak duyu nöronu uyaranı algılar ve sinyali merkezî sinir sistemine iletir. Bu bilgi ara nöronda değerlendirilir, yanıt oluşturulur. Motor nöron, ara nörondan aldığı yanıtı hedef organa (kas ya da bez) ileterek refleksin gerçekleşmesini sağlar. <span class="sayfa-no">(s. 77)</span></p>
+      <div class="bul-panel" id="bul-panel">
+        <div class="bul-bas"><b>🎯 Yapıyı bul</b><span class="ince">Görevi oku, görselde o yapıya dokun.</span></div>
+        <p class="bul-gorev oyun-ici" id="bul-gorev"></p>
+        <div id="bul-geri" class="oyun-ici"></div>
+        <div class="satir">
+          <button class="dugme ana" id="bul-basla">Oyunu başlat</button>
+          <button class="dugme oyun-ici" id="bul-gec" disabled>Bu görevi geç</button>
+          <button class="dugme oyun-ici" id="bul-kapat">Oyunu kapat</button>
+          <span class="puan oyun-ici" id="bul-puan"></span>
+        </div>
+      </div>
       <div class="foto">
         <img src="refleks-yayi.webp" width="2040" height="1148" alt="Refleks yayı: parmak ucuna batan iğne, kol boyunca yeşil duyu nöronu, omurilik kesitinde kırmızı ara nöron ve mavi motor nöron, pazı kası; deri ve kas lifleri için iki büyütme çemberi">
         <svg id="svg-yay" viewBox="0 0 2720 1530" role="img" aria-label="Refleks yayı görseli; yapılara dokun"></svg>
@@ -257,17 +279,6 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
       <p class="ince" style="margin:10px 0 4px">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
       <div class="kontrol" id="kon-yay"></div>
       <div class="parca-kart" id="parca-kart"></div>
-    </div>
-    <div class="kart">
-      <h2>🎯 Yapıyı bul</h2>
-      <p class="ince" style="margin-top:0">Görevi oku, sonra yukarıdaki görselde o yapıya dokun. Görsel ekranda değilse yukarı kaydır.</p>
-      <p class="bul-gorev" id="bul-gorev"></p>
-      <div id="bul-geri"></div>
-      <div class="satir" style="margin-top:8px">
-        <button class="dugme ana" id="bul-basla">Oyunu başlat</button>
-        <button class="dugme" id="bul-gec" disabled>Bu görevi geç</button>
-        <span class="puan" id="bul-puan"></span>
-      </div>
     </div>
     <div class="kart">
       <h2>✅ Kontrol noktası: refleks yayını sırala</h2>
@@ -438,6 +449,7 @@ function segMesafe(x, y, a, b) {
   return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
 }
 function yolaYakin(p, x, y, r) { for (var i = 1; i < p.length; i++) if (segMesafe(x, y, p[i - 1], p[i]) <= r) return true; return false; }
+function cokgenIcinde(p, x, y) { var ic = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { var a = p[i], b = p[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) ic = !ic; } return ic; }
 function elipsIcinde(e, x, y) { var a = -(e[4] || 0) * Math.PI / 180, dx = x - e[0], dy = y - e[1], u = dx * Math.cos(a) - dy * Math.sin(a), v = dx * Math.sin(a) + dy * Math.cos(a); return (u * u) / (e[2] * e[2]) + (v * v) / (e[3] * e[3]) <= 1; }
 // halkalar: içe daralan (kasılma) / dışa genişleyen (gevşeme)
 function halkalar(e, T, ice, renk) {
@@ -599,7 +611,9 @@ tAlan.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 
 var R_DUYU = [[300,694], [313,693], [326,694], [339,695], [352,695], [365,695], [378,696], [391,698], [404,699], [417,700], [431,701], [443,706], [454,711], [465,715], [476,720], [487,725], [498,730], [509,735], [520,741], [529,749], [538,757], [548,765], [557,773], [566,781], [575,790], [584,799], [593,807], [601,816], [610,825], [619,834], [629,842], [638,850], [646,856], [652,864], [660,873], [668,883], [676,892], [685,902], [693,911], [701,920], [709,930], [718,939], [726,949], [734,958], [742,967], [751,977], [759,986], [768,995], [776,1004], [785,1015], [796,1024], [805,1031], [815,1039], [824,1048], [833,1055], [843,1063], [852,1071], [861,1079], [871,1087], [880,1095], [890,1103], [899,1111], [909,1119], [918,1126], [929,1135], [942,1143], [954,1149], [966,1155], [978,1161], [990,1167], [1002,1173], [1019,1180], [1035,1175], [1047,1170], [1059,1165], [1071,1160], [1084,1155], [1096,1150], [1108,1146], [1120,1140], [1126,1129], [1133,1117], [1139,1106], [1146,1095], [1152,1084], [1158,1072], [1165,1061], [1172,1050], [1180,1040], [1183,1027], [1186,1015], [1190,1002], [1194,990], [1198,978], [1202,965], [1205,953], [1208,940], [1211,928], [1214,915], [1217,902], [1219,889], [1220,877], [1222,864], [1223,852], [1225,839], [1226,827], [1227,814], [1229,802], [1230,789], [1231,777], [1232,764], [1233,752], [1235,739], [1236,727], [1237,714], [1238,702], [1239,690], [1241,677], [1243,664], [1244,652], [1246,639], [1248,626], [1250,613], [1252,601], [1254,588], [1255,575], [1256,566], [1261,556], [1267,544], [1273,532], [1278,520], [1283,507], [1287,498], [1296,494], [1308,488], [1321,483], [1333,477], [1345,472], [1358,467], [1370,462], [1382,458], [1393,457], [1406,457], [1419,456], [1431,455], [1444,454], [1457,454], [1470,452], [1482,451], [1495,450], [1508,450], [1520,449], [1533,449], [1546,448], [1559,449], [1572,450], [1585,451], [1597,451], [1610,452], [1623,452], [1636,452], [1649,452], [1662,452], [1676,450], [1688,448], [1701,447], [1714,445], [1726,443], [1739,440], [1751,438], [1761,435], [1771,435], [1783,434], [1795,432], [1807,431], [1819,429], [1831,428], [1844,422], [1855,420], [1866,418], [1878,418], [1889,416], [1899,415], [1910,414], [1920,414], [1930,415], [1940,416], [1950,419], [1960,422], [1970,426], [1980,430], [1989,434], [1998,439], [2006,444], [2014,450], [2022,456], [2030,462], [2038,469], [2046,476], [2055,484], [2064,494], [2072,503], [2080,513], [2088,522], [2095,532], [2101,541], [2106,550], [2109,555], [2118,570]];
 var R_ARA = [[2132, 596], [2140, 612], [2142, 618], [2145, 628], [2150, 639], [2154, 650], [2156, 660], [2159, 670], [2160, 680], [2162, 690], [2163, 700], [2164, 710], [2165, 720], [2164, 730], [2161, 740], [2160, 750], [2158, 755], [2156, 770]];
 var R_MOTOR = [[2156,794], [2150,807], [2141,815], [2132,823], [2122,831], [2113,839], [2103,847], [2094,855], [2084,863], [2074,870], [2064,878], [2054,886], [2043,893], [2033,901], [2023,908], [2012,915], [2002,922], [1992,929], [1981,936], [1972,943], [1962,950], [1951,958], [1939,961], [1927,963], [1915,966], [1903,968], [1891,970], [1881,972], [1871,963], [1859,955], [1847,948], [1836,942], [1832,931], [1828,918], [1823,905], [1817,893], [1811,880], [1810,868], [1809,856], [1808,844], [1807,832], [1806,820], [1806,808], [1805,796], [1805,784], [1805,772], [1805,760], [1806,747], [1806,735], [1805,722], [1805,709], [1805,696], [1804,684], [1802,671], [1800,658], [1799,645], [1797,633], [1795,621], [1791,610], [1787,597], [1784,585], [1781,572], [1778,559], [1776,546], [1776,539], [1770,534], [1761,524], [1753,514], [1749,509], [1745,510], [1733,508], [1721,505], [1709,502], [1697,499], [1685,496], [1674,493], [1662,489], [1650,485], [1639,481], [1627,480], [1614,478], [1602,476], [1589,475], [1576,473], [1564,472], [1551,471], [1538,471], [1525,470], [1513,470], [1500,469], [1488,469], [1476,470], [1464,470], [1452,470], [1440,471], [1428,472], [1416,473], [1404,474], [1392,475], [1380,475], [1368,479], [1354,483], [1341,487], [1328,491], [1315,495], [1305,497], [1302,506], [1297,518], [1291,529], [1285,540], [1278,552], [1272,563], [1266,574], [1260,584], [1258,594], [1255,606], [1252,618], [1250,630], [1247,642], [1244,654], [1241,666], [1238,678], [1236,690], [1233,702], [1230,715], [1227,727], [1224,740], [1222,752], [1218,765], [1215,777], [1212,789], [1208,804], [1198,815], [1190,824], [1181,834], [1173,844], [1160,850]];
-var R_DORSAL = [[1720, 470], [1790, 420], [1844, 384], [1920, 410], [1990, 450]];
+var R_DORSAL = [[1720, 470], [1790, 420], [1844, 384], [1920, 410], [1990, 450], [2025, 495]];
+// gri madde: kelebek biçimli bölge (görselden izlendi)
+var P_GRI = [[2032, 512], [2090, 498], [2150, 540], [2200, 590], [2250, 635], [2300, 590], [2360, 540], [2420, 500], [2472, 515], [2460, 590], [2440, 635], [2450, 710], [2520, 745], [2528, 820], [2500, 880], [2430, 890], [2360, 860], [2310, 810], [2270, 780], [2230, 780], [2190, 810], [2140, 860], [2070, 890], [2000, 870], [1975, 810], [1980, 755], [2055, 710], [2070, 640], [2040, 590]];
 var R_VENTRAL = [[1995, 925], [1950, 955], [1880, 975], [1832, 945], [1812, 880], [1810, 760], [1810, 620], [1790, 520], [1720, 470]];
 var R_IGNE = [[300, 690], [130, 1000]];
 var E_PAZI = [1130, 840, 62, 175, -8], C_KAS = [1556, 1224, 232], C_DERI = [606, 344, 248];
@@ -632,12 +646,12 @@ function vurguCiz(id, renk) {
   if (id === 'uyaran') s += yolCiz(R_IGNE, 40);
   else if (id === 'reseptor') { s += daire(300, 694, 46, 'rgba(255,213,74,.2)', renk, 7, k); s += daire(C_DERI[0], C_DERI[1], C_DERI[2], 'none', renk, 9, k); }
   else if (id === 'duyu') s += yolCiz(R_DUYU);
-  else if (id === 'dorsal') { s += yolCiz(R_DORSAL, 44); s += daire(1844, 384, 58, 'none', renk, 7, k); }
+  else if (id === 'dorsal') { s += yolCiz(R_DORSAL, 44); s += daire(1844, 384, 62, 'none', renk, 7, k); }
   else if (id === 'ara') s += yolCiz(R_ARA);
   else if (id === 'motor') s += yolCiz(R_MOTOR);
   else if (id === 'ventral') s += yolCiz(R_VENTRAL, 44);
   else if (id === 'efektor') { s += elips(E_PAZI, 'rgba(255,213,74,.15)', renk, 8, k); s += daire(C_KAS[0], C_KAS[1], C_KAS[2], 'none', renk, 9, k); }
-  else if (id === 'gri') s += elips(E_GRI, 'rgba(255,213,74,.15)', renk, 8, k);
+  else if (id === 'gri') s += '<polygon points="' + noktalar(P_GRI) + '" fill="rgba(255,213,74,.18)" stroke="' + renk + '" stroke-width="8" stroke-linejoin="round"' + k + '/>';
   else if (id === 'ak' || id === 'omurilik') s += elips(E_AK, 'rgba(255,213,74,.10)', renk, 8, k);
   return s;
 }
@@ -646,18 +660,29 @@ function etiketCiz(id, renk) {
   return cizgi(L[0] + (L[2] === 'end' ? 8 : L[2] === 'start' ? -8 : 0), L[1] - 14, L[3], L[4], renk, 5) +
     yazi(L[0], L[1] + 26, PARCA[id].ad, { b: 50, a: L[2], r: '#fff', w: 700, k: KOYU, kw: 11 });
 }
+// Dokunma bölgeleri. k: ince yapıların (sinir lifleri) dokunma payını büyütür.
+// Akıllı tahta ve telefonda parmakla seçilebilsin diye paylar geniş tutuldu.
+function bolgede(id, x, y, k) {
+  k = k || 1;
+  switch (id) {
+    case 'ara': return yolaYakin(R_ARA, x, y, 44 * k);
+    case 'uyaran': return yolaYakin(R_IGNE, x, y, 56 * k);
+    case 'dorsal': return Math.hypot(x - 1844, y - 384) < 80 * k || yolaYakin(R_DORSAL, x, y, 52 * k);
+    case 'duyu': return yolaYakin(R_DUYU, x, y, 50 * k);
+    case 'ventral': return yolaYakin(R_VENTRAL, x, y, 54 * k);
+    case 'motor': return Math.hypot(x - 2156, y - 794) < 46 * k || yolaYakin(R_MOTOR, x, y, 50 * k);
+    case 'efektor': return elipsIcinde(E_PAZI, x, y) || Math.hypot(x - C_KAS[0], y - C_KAS[1]) < C_KAS[2];
+    case 'reseptor': return Math.hypot(x - 300, y - 694) < 60 * k || Math.hypot(x - C_DERI[0], y - C_DERI[1]) < C_DERI[2];
+    case 'gri': return cokgenIcinde(P_GRI, x, y);
+    case 'ak': return elipsIcinde(E_AK, x, y) && !cokgenIcinde(P_GRI, x, y);
+    case 'omurilik': return elipsIcinde(E_AK, x, y);
+  }
+  return false;
+}
+// Çakışmada öncelik: ince yapılar önce, geniş alanlar sonra
+var VURUS_SIRA = ['ara', 'uyaran', 'dorsal', 'duyu', 'ventral', 'motor', 'efektor', 'reseptor', 'gri', 'ak'];
 function vurusBul(x, y) {
-  if (yolaYakin(R_ARA, x, y, 32)) return 'ara';
-  if (Math.hypot(x - 2156, y - 794) < 34) return 'motor';
-  if (yolaYakin(R_IGNE, x, y, 42)) return 'uyaran';
-  if (Math.hypot(x - 1844, y - 384) < 62 || yolaYakin(R_DORSAL.slice(0, 2), x, y, 40)) return 'dorsal';
-  if (yolaYakin(R_DUYU, x, y, 36)) return 'duyu';
-  if (yolaYakin(R_VENTRAL, x, y, 40)) return 'ventral';
-  if (yolaYakin(R_MOTOR, x, y, 36)) return 'motor';
-  if (elipsIcinde(E_PAZI, x, y) || Math.hypot(x - C_KAS[0], y - C_KAS[1]) < C_KAS[2]) return 'efektor';
-  if (Math.hypot(x - 300, y - 694) < 50 || Math.hypot(x - C_DERI[0], y - C_DERI[1]) < C_DERI[2]) return 'reseptor';
-  if (elipsIcinde(E_GRI, x, y)) return 'gri';
-  if (elipsIcinde(E_AK, x, y)) return 'ak';
+  for (var i = 0; i < VURUS_SIRA.length; i++) if (bolgede(VURUS_SIRA[i], x, y)) return VURUS_SIRA[i];
   return null;
 }
 var YS = { sec: 'duyu', ad: false, bul: null };
@@ -695,7 +720,7 @@ function yayCiz() {
 $('#svg-yay').addEventListener('pointerdown', function (e) {
   var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2720, y = (e.clientY - r.top) / r.height * 1530;
   var id = vurusBul(x, y);
-  if (YS.bul) { bulCevap(id, x, y); return; }
+  if (YS.bul) { var h = YS.bul.liste[YS.bul.i]; if (h && bolgede(h.p, x, y, 1.6)) id = h.p; bulCevap(id, x, y); return; }
   if (id) parcaSec(id);
 });
 
@@ -710,7 +735,8 @@ var GOREV = [
   { t: 'Motor nöronların omurilikten çıktığı, karın tarafındaki sinir demeti.', p: 'ventral' },
   { t: 'Tepkiyi gerçekleştiren efektör organ.', p: 'efektor' },
   { t: 'Omuriliğin iç kısmında, nöron gövdelerinden oluşan kelebek biçimli bölge.', p: 'gri' },
-  { t: 'Omuriliğin dış kısmında, miyelinli aksonlardan oluşan bölge.', p: 'ak' }
+  { t: 'Omuriliğin dış kısmında, miyelinli aksonlardan oluşan bölge.', p: 'ak' },
+  { t: 'Refleks yayının merkezi; omurlar içinde uzanan, refleks faaliyetlerini kontrol eden yapı.', p: 'omurilik' }
 ];
 function kabul(id, p) {
   if (id === p) return true;
@@ -747,7 +773,14 @@ function bulCevap(id, x, y) {
 $('#bul-basla').addEventListener('click', function () {
   YS.bul = { liste: karistir(GOREV), i: 0, dogru: 0, deneme: 0, isaret: null };
   $('#bul-gec').disabled = false; this.textContent = 'Baştan başlat';
+  $('#b-yay').classList.add('oyunda');
   bulYeni();
+  $('#bul-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#bul-kapat').addEventListener('click', function () {
+  YS.bul = null; $('#b-yay').classList.remove('oyunda');
+  $('#bul-basla').textContent = 'Oyunu başlat'; $('#bul-gec').disabled = true;
+  $('#bul-gorev').textContent = ''; $('#bul-geri').innerHTML = ''; yayCiz();
 });
 $('#bul-gec').addEventListener('click', function () { if (!YS.bul) return; YS.bul.i++; bulYeni(); });
 
