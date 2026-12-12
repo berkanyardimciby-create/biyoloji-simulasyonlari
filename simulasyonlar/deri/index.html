@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deri ve Dokunma</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s11-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s11)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:none}
+.foto{position:relative;width:100%;background:#F9F9F7;border-radius:14px;overflow:hidden;border:1px solid var(--cizgi)}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s11-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.ekbilgi ul{margin:2px 0 0;padding-left:18px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.alt-yazi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;text-align:center;font-weight:700;font-size:15px}
+.alt-yazi span{border-radius:10px;padding:6px 8px}
+.alt-yazi .s1{background:#FFF4C2;color:#6B4E00}
+.alt-yazi .s2{background:#FCE4E4;color:#7A2E2E}
+
+/* parça kartı */
+.parca-kart{border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;background:#fff;min-height:150px;margin-top:10px}
+.parca-kart h3{font-size:21px;color:var(--s11-yazi);margin:0 0 4px}
+.parca-kart ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;color:var(--metin-2)}
+.parca-kart li{margin-bottom:4px}
+.bul-gorev{font-size:18px;font-weight:700;margin:6px 0;min-height:1.6em}
+/* Yapıyı bul: görev kutusu görselin üstünde; oyunda kutu ve görsel birlikte ekrana sığar */
+.bul-panel{background:var(--kart);border:2px solid var(--vurgu);border-radius:14px;padding:8px 12px;margin:0 0 8px}
+.bul-panel .bul-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 4px}
+.bul-panel .bul-bas b{font-size:18px}
+.modul.oyunda .bul-panel{position:sticky;top:0;z-index:5}
+.modul:not(.oyunda) .bul-panel .oyun-ici{display:none}
+.bul-panel .bul-gorev{margin:0 0 4px;font-size:19px;line-height:1.35}
+.bul-panel .geri{margin-top:0;padding:6px 12px;font-size:15px}
+.bul-panel .bul-geri{min-height:36px}
+.bul-panel .satir{margin-top:6px}
+.modul.oyunda .foto{width:min(100%, calc((100vh - 260px) * var(--oran)));width:min(100%, calc((100dvh - 260px) * var(--oran)));margin:0 auto}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15px}
+.zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:6px 10px;font-weight:600}
+.zincir span.n{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.zincir em{font-style:normal;color:var(--metin-3);font-weight:700}
+
+/* çubuklar */
+.cubuklar{display:grid;gap:10px;margin-top:10px}
+.cubuk{display:grid;grid-template-columns:150px 1fr 170px;gap:10px;align-items:center;font-size:15.5px}
+.cubuk .ic{height:26px;border-radius:6px;background:var(--cizgi)}
+.cubuk .ic i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.cubuk b{font-size:15.5px}
+@media (max-width:560px){.cubuk{grid-template-columns:96px 1fr 110px;font-size:13.5px}}
+
+/* sıralama */
+.kutular{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.kutu{min-width:120px;min-height:48px;border:2px dashed var(--cizgi-2);border-radius:10px;display:grid;place-items:center;padding:4px 8px;font-weight:700;font-size:14.5px;color:var(--metin-3);background:#fff;text-align:center}
+.kutu.dolu{border-style:solid;border-color:#2E7D3A;background:#E6F4E6;color:#1B5326}
+.kutular em{font-style:normal;color:var(--metin-3);font-weight:700}
+.secmeler{display:flex;flex-wrap:wrap;gap:8px}
+
+/* adım listesi */
+.basamak{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.basamak li{border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px 8px 40px;position:relative;font-size:15.5px;color:var(--metin-2);background:#fff;transition:background .2s,border-color .2s}
+.basamak li::before{content:attr(data-n);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:13px;display:grid;place-items:center}
+.basamak li.akt{background:#FFF8D6;border-color:#E8B923;color:var(--metin)}
+.basamak li.bit{background:#EEF7EE;border-color:#B9DDB9}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+@keyframes nabiz{0%,100%{opacity:1}50%{opacity:.45}}
+.nabiz{animation:nabiz 1.2s ease-in-out infinite}
+/* deri sayfasına özel */
+.iki.genis{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:860px){.iki.genis{grid-template-columns:1fr}}
+.buyutec{float:right;width:132px;height:132px;border-radius:50%;border:4px solid #5D6B78;margin:0 0 8px 12px;object-fit:cover;background:#F6E3DF}
+@media (max-width:520px){.buyutec{width:96px;height:96px}}
+.parca-kart::after{content:"";display:block;clear:both}
+.uyaranlar{display:flex;flex-wrap:wrap;gap:8px}
+.alan-sec{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.dort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.dort{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.dort{grid-template-columns:1fr}}
+.rs-galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.rs-galeri button{background:#fff;border:2px solid var(--cizgi);border-radius:14px;padding:8px;cursor:pointer;display:grid;justify-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--metin-2);min-height:44px}
+.rs-galeri button.on{border-color:var(--s11);background:var(--s11-acik);color:var(--s11-yazi)}
+.ekkart{background:#F3EEFB;border-color:#D5C6EF}
+.ekkart>.eb{display:inline-block;font-weight:700;color:#4A2C82;font-size:14px;background:#fff;border:1px solid #D5C6EF;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ekkart h2{color:#4A2C82}
+.rs-galeri img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #5D6B78}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Deri ve Dokunma</h1>
+    <p class="giris">Sıcak bir çaydanlığa dokunduğunu, tüyüne bir sineğin konduğunu nasıl anlarsın? <b>Derinin tabakalarını</b> ve dokunma, basınç, sıcaklık, ağrı gibi duyuları alan <b>reseptörleri</b> incele; alt derideki lifleri çekiştir, vücudun farklı bölgelerinin dokunmaya duyarlılığını deneyerek karşılaştır.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce bunları bilmelisin:</b> <a href="../sinirsel-iletim/#bolum=yapi">Sinirsel İletim</a> (reseptör, duyu nöronu) · <a href="../refleks/">Refleks Mekanizması</a> (sıcağa dokunan elin çekilmesi)</span>
+    <span>👁️ Diğer duyu organları: <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a> · <a href="../burun/">Burun ve Koku Alma</a> · <a href="../dil/">Dil ve Tat Alma</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="yapi"><span class="no">2</span>Derinin yapısı</button>
+    <button data-adim="yakin"><span class="no">3</span>Deri reseptörleri</button>
+    <button data-adim="lif"><span class="no">4</span>Alt derideki lifler</button>
+    <button data-adim="deney"><span class="no">5</span>Deri deneyleri</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="yapi">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DERİNİN YAPISI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart modul" id="m-yapi" style="--oran:1.0214">
+      <h2>Derinin yapısı</h2>
+      <div class="metin">
+        <p>Tüm vücudu saran deri; <b>dokunma, basınç, sıcaklık, ağrı</b> gibi duyuların algılandığı organdır. Deri, <b>üst deri (epidermis)</b> ve <b>alt deri (dermis)</b> olmak üzere iki tabakadan oluşur. <span class="sayfa-no">(s. 59-60, Görsel 1.5.21)</span></p>
+      </div>
+      <div class="bul-panel"></div>
+      <div class="iki genis">
+        <div>
+          <div class="foto" style="background:#FBF6EE">
+            <img src="deri-kesit.webp" width="1430" height="1400" alt="Derinin üç boyutlu kesiti: yüzeyden çıkan kıllar; üstte açık renkli korun tabakası ve mor hücreli Malpighi tabakası; altta pembe alt deride kıl kökü ve çevresindeki sinir ağı, kıl köküne bağlı yağ bezleri, kılı dikleştiren kas, kıvrımlı ter bezi ve yüzeye açılan kanalı, kırmızı ve mavi kan damarları, sarı sinirler ve reseptörler; en altta sarı yağ doku">
+            <svg id="svg-yapi" viewBox="0 0 1430 1400" role="img" aria-label="Derinin yapısı; yapılara dokun"></svg>
+          </div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve vurgular kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <p class="ince" style="margin:0 0 4px">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
+          <div class="kontrol"></div>
+          <div class="parca-kart"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>🛡️ Derinin görevleri</h2>
+      <div class="dort">
+        <div class="oz"><b>🖐️ Duyu</b><span>Dokunma, basınç, sıcaklık, ağrı gibi duyuları algılar. Vücudun tüm yüzeyini kapladığı için beyne pek çok bilgi aktarır.</span></div>
+        <div class="oz"><b>☀️ Koruma</b><span>Canlıyı <b>morötesi ışınlarına</b>, kimyasal maddelere ve fiziksel etkilere karşı korur.</span></div>
+        <div class="oz"><b>🦠 Savunma</b><span><b>Mikroorganizmaların</b> vücuda girmesini engelleyerek vücut savunmasında görev alır.</span></div>
+        <div class="oz"><b>🌡️ Sıcaklık ayarı</b><span>Ter bezleri salgıladığı terle vücut sıcaklığını ayarlar; yağ doku ısı kaybını önler.</span></div>
+        <div class="oz"><b>💧 Boşaltım</b><span>Ter bezleri <b>atık maddeleri</b> vücuttan uzaklaştırır.</span></div>
+        <div class="oz"><b>🫁 Solunum</b><span>Deri <b>solunuma</b> da yardımcı olur.</span></div>
+      </div>
+      <div class="oz" style="margin-top:12px;background:#FFF8E6;border-color:#F0D58A"><b>👶 Biliyor musun?</b><span>Deri vücudun tüm yüzeyini kapladığı için yeni doğan bir bebek dış ortamı özellikle <b>dokunarak</b> tanımaya çalışır. <span class="sayfa-no">(s. 59)</span></span></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="yakin">Sonraki adım: Deri reseptörleri →</button></div>
+  </section>
+
+  <!-- 3. DERİ RESEPTÖRLERİ -->
+  <section class="bolum" id="b-yakin">
+    <div class="kart modul" id="m-res" style="--oran:1.0214">
+      <h2>Deri reseptörleri</h2>
+      <p class="metin">Derinin dermis tabakasında dokunma, basınç, sıcaklık, ağrı gibi duyuları alan çeşitli reseptörler bulunur. Bu reseptörler bütün vücuda <b>homojen olmayan</b> bir şekilde dağılmıştır. Dokunma ve basınç <b>mekanoreseptörler</b>, ağrı <b>nosiseptörler</b>, soğuk ve sıcak <b>termoreseptörler</b> tarafından algılanır. <span class="sayfa-no">(s. 60)</span></p>
+      <div class="bul-panel"></div>
+      <div class="iki genis">
+        <div>
+          <div class="foto" style="background:#FBF6EE">
+            <img src="deri-kesit.webp" width="1430" height="1400" alt="Derinin kesiti; reseptörler: üst deriye uzanan dallanmış serbest sinir uçları, deri yüzeyine yakın oval Meissner cisimciği, üst derinin tabanına dokunan çanak biçimli Merkel diski, daha derinde oval Krause cisimciği, iğ biçimli Ruffini cisimciği, soğan zarı gibi katmanlı Pacini cisimciği ve kıl kökünü saran sinir ağı">
+            <svg id="svg-res" viewBox="0 0 1430 1400" role="img" aria-label="Deri reseptörleri; reseptörlere dokun"></svg>
+          </div>
+          <p class="gorsel-not">Görsel ve büyüteçler yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve vurgular kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">🖐️ Deriye bir uyaran ver</h3>
+          <div class="uyaranlar" id="uyaranlar"></div>
+          <p class="metin" id="uy-yazi" style="margin-top:10px;min-height:3.2em"></p>
+          <p class="ince" style="margin:10px 0 4px">Görselde bir reseptöre dokun ya da aşağıdan seç.</p>
+          <div class="kontrol"></div>
+          <div class="parca-kart"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Deri reseptörlerinin özeti</h2>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Reseptör</th><th>Algıladığı duyu</th><th>Reseptör türü</th></tr></thead>
+          <tbody>
+            <tr><th>Serbest sinir uçları</th><td>Ağrı ve sıcaklık; aşırı sıcak, basınç, kimyasal, doku hasarı ve iltihaplanma</td><td>Nosiseptör (ağrı reseptörü)</td></tr>
+            <tr><th>Meissner cisimciği</th><td>Dokunma</td><td>Mekanoreseptör</td></tr>
+            <tr><th>Merkel diskleri</th><td>Dokunma</td><td>Mekanoreseptör</td></tr>
+            <tr><th>Pacini cisimciği</th><td>Basınç (ve titreşim)</td><td>Mekanoreseptör</td></tr>
+            <tr><th>Kıl kökü reseptörü</th><td>Kılın hafif hareketi (dokunma)</td><td>Mekanoreseptör</td></tr>
+            <tr><th>Ruffini cisimciği</th><td>Sıcak</td><td>Termoreseptör</td></tr>
+            <tr><th>Krause cisimciği</th><td>Soğuk</td><td>Termoreseptör</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ince" style="margin:4px 0 0">Kaynak: ders kitabı s. 60, Görsel 1.5.21. Dokunma duyusunu algılayan reseptörler en fazla <b>parmak uçlarında ve dudakta</b>; basınç ve titreşim duyusunu algılayanlar <b>el ve ayağın altında</b> daha yoğundur.</p>
+      <div class="uyari">⚠️ Deri sıcaklığı ve ağrıyı <b>algılar</b>, ama bunları <b>değerlendiren merkez deri değildir</b>. Reseptörlerde oluşan uyartılar duyu nöronlarıyla merkezi sinir sistemine iletilir; duyu beyinde oluşur. Derinin ışık alan fotoreseptörleri de yoktur.</div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="lif">Sonraki adım: Alt derideki lifler →</button></div>
+  </section>
+
+  <!-- 4. ALT DERİDEKİ LİFLER -->
+  <section class="bolum" id="b-lif">
+    <div class="kart">
+      <h2>Alt derideki lifler</h2>
+      <p class="metin">Alt deri (dermis), <b>temel bağ dokudan</b> yapılmıştır. Alt deride <b>kolajen, elastik ve ağsı lifler</b> bulunur. Lifleri aynı kuvvetle çekiştir, sonra bırak: hangisi uzuyor, hangisi geri dönüyor? <span class="sayfa-no">(s. 59-60, Görsel 1.5.20)</span></p>
+      <div class="sahne" style="max-width:880px;margin:0 auto"><svg id="svg-lif" viewBox="0 0 1000 420" role="img" aria-label="Kolajen, elastik ve ağsı liflerin çekme deneyi"></svg></div>
+      <div class="kaydir" style="margin-top:10px"><span>Çekme kuvveti: <b id="lif-deger">0</b></span><input type="range" id="lif-kuvvet" min="0" max="100" value="0" aria-label="Çekme kuvveti"></div>
+      <div class="satir"><button class="dugme ana" id="lif-cek">💪 Çek</button><button class="dugme" id="lif-birak">✋ Bırak</button><span class="ince">Kuvveti kaydırıcıyla artır ya da “Çek”e bas; sonra “Bırak”.</span></div>
+      <p class="metin" id="lif-yazi" style="margin-top:10px;min-height:3.2em"></p>
+      <div class="uc" style="margin-top:6px">
+        <div class="oz"><b>🟨 Kolajen lifler</b><span>Demetler hâlinde bulunur; <b>kolajen</b> proteininden oluşur. Mekanik etkilere karşı dirençlidir. Esneme özelliği olmayan, <b>gerilmeye dayanıklı</b> liflerdir.</span></div>
+        <div class="oz"><b>🟦 Elastik lifler</b><span><b>Elastin</b> proteininden oluşur. Esneme özelliği yüksektir; deriye <b>esneklik</b> kazandırır.</span></div>
+        <div class="oz"><b>🟫 Ağsı lifler</b><span>İnce ve <b>dallanmış</b> yapıdadır; organlara desteklik sağlar.</span></div>
+      </div>
+      <p class="ince" style="margin:8px 0 0">Temel bağ doku, doku ve organların arasını doldurur, onlara destek sağlar; bulundurduğu kan damarları aracılığıyla derinin beslenmesinde rol oynar. <span class="sayfa-no">(s. 59)</span> Çekme deneyi temsilîdir.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="deney">Sonraki adım: Deri deneyleri →</button></div>
+  </section>
+
+  <!-- 5. DERİ DENEYLERİ -->
+  <section class="bolum" id="b-deney">
+    <div class="kart">
+      <h2>💧 Terleme nasıl olur?</h2>
+      <p class="metin">Ter bezleri, salgıladığı ter ile <b>vücut sıcaklığını ayarlar</b> ve <b>atık maddeleri</b> vücuttan uzaklaştırır. Terlemenin basamaklarını sırayla izle. <span class="sayfa-no">(s. 60)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto" style="background:#EEF3F7">
+            <img src="terleme.webp" width="1314" height="1452" alt="Terleme: güneş altında koşan kişi ve yükselen termometre; beyin ve sinirle vücuda giden uyarı; deri kesitinde kıvrımlı ter bezi, yüzeye açılan kanalı ve çevresindeki kan damarları; büyüteçte ter bezinin kandan su ve tuz alması; sağda deri yüzeyinde buharlaşan ter damlaları ve düşmüş termometre">
+            <svg id="svg-ter" viewBox="0 0 1752 1936" role="img" aria-label="Terleme basamakları"></svg>
+          </div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; numaralar, oklar ve animasyon kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <div class="satir"><button class="dugme ana" id="ter-basla">▶️ Terlemeyi başlat</button><span class="ince">Bir basamağa dokunarak da gidebilirsin.</span></div>
+          <ol class="basamak" id="ter-basamak">
+            <li data-n="1">Sıcak ortamda ya da egzersiz yaparken <b>vücut ısınır</b>; vücut sıcaklığı yükselir.</li>
+            <li data-n="2">Beyin sıcaklık artışını algılar ve sinirlerle <b>ter bezlerine uyarı</b> gönderir. <span class="ince">(ek bilgi)</span></li>
+            <li data-n="3">Ter bezi, çevresindeki <b>kan damarlarından su ve tuzları</b> alarak ter oluşturur (büyüteç).</li>
+            <li data-n="4">Ter, ter bezinin kanalından yükselir ve deri yüzeyindeki küçük delikten (<b>por</b>) dışarı çıkar.</li>
+            <li data-n="5">Ter deri yüzeyinde <b>buharlaşırken vücuttan ısı alır</b>; vücut sıcaklığı düşer ve dengelenir.</li>
+          </ol>
+          <div class="oz" style="margin-top:12px"><b>🧪 Terin içinde neler var?</b><span>Ter büyük ölçüde <b>sudan</b> oluşur; içinde <b>tuz</b> (sodyum klorür) ve az miktarda <b>üre</b> gibi atık maddeler bulunur. Ter bezlerinin atık maddeleri vücuttan uzaklaştırması bu yüzdendir.</span></div>
+          <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Vücut sıcaklığını beyindeki <b>hipotalamus</b> denetler. Sıcaklık yükselince hipotalamus sinirler aracılığıyla ter bezlerini uyarır. Terin bileşimi de kitapta yer almaz.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h2>🌡️ Sıcak ve soğuk ortamda deri</h2>
+      <p class="metin">Ter bezleri, salgıladığı ter ile <b>vücut sıcaklığını ayarlar</b> ve atık maddeleri vücuttan uzaklaştırır. Alt derinin en alt kısmındaki <b>yağ doku ısı kaybını önler</b> ve vücudu dış etkilere karşı korur. <span class="sayfa-no">(s. 60)</span></p>
+      <div class="satir" id="ort-secim">
+        <button class="dugme" data-ortam="soguk">🥶 Soğuk ortam</button>
+        <button class="dugme on" data-ortam="normal">🙂 Ilık ortam</button>
+        <button class="dugme" data-ortam="sicak">🥵 Sıcak ortam</button>
+      </div>
+      <div class="foto" style="margin-top:10px">
+        <img src="ortam.webp" width="2040" height="1148" alt="Üç derinin kesiti yan yana: solda karlı soğuk ortamda ince kan damarları ve ter salgılamayan ter bezi; ortada ılık ortamda ter kanalında birkaç damla; sağda sıcak güneş altında genişlemiş kan damarları, terle dolu ter bezi, yüzeyde ter damlaları ve yükselen buhar">
+        <svg id="svg-ortam" viewBox="0 0 2720 1530" role="img" aria-label="Soğuk, ılık ve sıcak ortamda deri; seçilen ortam vurgulanır"></svg>
+      </div>
+      <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve ter animasyonu kodla eklenmiştir.</p>
+      <div class="iki" style="margin-top:6px">
+        <p class="metin" id="ort-yazi" style="margin-top:0"></p>
+        <div class="ekbilgi" id="ort-ek" style="margin-top:0"></div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h2>🐾 Dokunma duyusu çok gelişmiş canlılar</h2>
+      <div class="oz" style="background:#FFF8E6;border-color:#F0D58A"><b>🌊 Bilgi kutusu</b><span>Bazı hayvanların dokunma duyuları oldukça gelişmiştir. Batı Hint denizayısının [<i>Trichechus manatus</i> (trikekus manatus)] henüz vücutlarına dokunmamış nesneleri bile anında tespit etmesi bu duruma örnektir. <span class="sayfa-no">(s. 59)</span></span></div>
+    </div>
+    <div class="kart ekkart">
+      <span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>
+      <h2>📍 İki nokta mı, tek nokta mı?</h2>
+      <p class="metin">Gözü kapalı bir arkadaşının derisine iki ucu olan bir pergelle dokunduğunu düşün. Bir vücut bölgesi seç, iki uç arasındaki mesafeyi ayarla ve dokun. Arkadaşın <b>iki nokta</b> mı hisseder, <b>tek nokta</b> mı?</p>
+      <div class="alan-sec" id="nk-alan"></div>
+      <div class="iki" style="margin-top:6px">
+        <div>
+          <div class="sahne"><svg id="svg-nokta" viewBox="0 0 900 420" role="img" aria-label="Deri yüzeyi, dokunma reseptörleri ve pergelin iki ucu"></svg></div>
+          <div class="kaydir" style="margin-top:8px"><span>Uçlar arası: <b id="nk-mm">20</b> mm</span><input type="range" id="nk-mesafe" min="1" max="60" value="20" aria-label="Pergel uçları arasındaki mesafe"></div>
+          <div class="satir"><button class="dugme ana" id="nk-dokun">📍 Dokun</button></div>
+        </div>
+        <div>
+          <p class="metin" id="nk-yazi" style="margin-top:0;min-height:4.8em"></p>
+          <div class="tablo-kap">
+            <table class="ozet" id="nk-tablo" style="min-width:0"></table>
+          </div>
+          <div id="nk-sonuc"></div>
+        </div>
+      </div>
+      <p class="metin" style="margin-top:12px">Bu deneye <b>iki nokta ayırt etme testi</b> denir. İki uç ayrı ayrı dokunma reseptörlerini uyarırsa ve aralarında uyarılmayan reseptörler kalırsa beyin iki nokta algılar. Reseptörlerin sık olduğu yerde iki ucu çok yakın tutsan da ayırt edersin. Mesafeler temsilîdir; kişiden kişiye değişir. Deney, kitaptaki “reseptörler bütün vücuda homojen olmayan bir şekilde dağılmıştır; dokunma duyusunu algılayanlar en fazla parmak uçlarında ve dudakta bulunur” bilgisini gösterir. <span class="sayfa-no">(s. 60)</span></p>
+    </div>
+
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonuç →</button></div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li>Deri; dokunma, basınç, sıcaklık, ağrı gibi duyuların algılandığı organdır. Canlıyı morötesi ışınlarına, kimyasal maddelere, fiziksel etkilere ve mikroorganizmalara karşı korur; solunuma, boşaltıma ve vücut sıcaklığının ayarlanmasına yardımcı olur.</li>
+        <li><b>Üst deri (epidermis)</b> çok katlı epitel hücrelerinden oluşur; <b>kan damarı yoktur</b>. Üstteki ölü, keratinli hücreler <b>korun tabakasını</b>; altındaki canlı hücreler <b>Malpighi tabakasını</b> oluşturur. Malpighi tabakası korun tabakasını yeniler, morötesi ışınları süzer; melanositler <b>melanin</b> sentezler.</li>
+        <li><b>Alt deri (dermis)</b> temel bağ dokudan yapılmıştır; kan damarları, sinir uçları, ter ve yağ bezleri, reseptörler, kıl kökleri, düz kaslar, kolajen, elastik ve ağsı lifler bulunur. En altta <b>yağ doku</b> vardır.</li>
+        <li><b>Kolajen lifler</b> gerilmeye dayanıklıdır, esnemez; <b>elastik lifler</b> deriye esneklik kazandırır; <b>ağsı lifler</b> ince, dallanmıştır ve desteklik sağlar.</li>
+        <li>Dokunma ve basınç <b>mekanoreseptörler</b> (Meissner, Merkel, Pacini, kıl kökü reseptörü), ağrı <b>nosiseptörler</b> (serbest sinir uçları), soğuk ve sıcak <b>termoreseptörler</b> (Krause, Ruffini) tarafından algılanır.</li>
+        <li>Reseptörler vücuda homojen dağılmamıştır: dokunma reseptörleri en fazla <b>parmak uçlarında ve dudakta</b>, basınç ve titreşim reseptörleri <b>el ve ayağın altında</b> yoğundur.</li>
+      </ul>
+      <div class="yonlendir"><span>⚡ Reseptör ve duyu nöronu: <a href="../sinirsel-iletim/">Sinirsel İletim</a> · <a href="../refleks/">Refleks Mekanizması</a></span><span>👁️ Diğer duyu organları: <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a> · <a href="../burun/">Burun ve Koku Alma</a> · <a href="../dil/">Dil ve Tat Alma</a></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 7. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.5.3 Duyu Organları: Deri (s. 59-60). Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Deri kesiti ve reseptör büyüteçleri yapay zekâ (Google Gemini) ile üretilmiştir; lif deneyi, iki nokta deneyi ve sıcak/soğuk ortam çizimleri, tüm vurgular ve animasyonlar kodla özgün olarak çizilmiştir. Deney değerleri ve animasyon süreleri temsilîdir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function f(v) { return Math.round(v * 10) / 10; }
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + (o.b || 16) + '" text-anchor="' + (o.a || 'middle') + '" fill="' + (o.r || '#26302B') + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : '') + (o.k ? ' stroke="' + o.k + '" stroke-width="' + (o.kw || 6) + '" paint-order="stroke" stroke-linejoin="round"' : '') + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '>' + t + '</text>';
+}
+function daire(x, y, r, dolgu, kenar, k, ek) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function cizgi(x1, y1, x2, y2, renk, k, ek) { return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + renk + '" stroke-width="' + (k || 2) + '" stroke-linecap="round"' + (ek || '') + '/>'; }
+function elips(e, dolgu, kenar, k, ek) { return '<ellipse cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" rx="' + f(e[2]) + '" ry="' + f(e[3]) + '" transform="rotate(' + (e[4] || 0) + ' ' + f(e[0]) + ' ' + f(e[1]) + ')" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + k + '"' : '') + (ek || '') + '/>'; }
+function noktalar(p) { return p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' '); }
+function cokgen(p, renk, k, ek) { return '<polyline points="' + noktalar(p) + '" fill="none" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round" stroke-linejoin="round"' + (ek || '') + '/>'; }
+function alan(p, dolgu, kenar, k, ek) { return '<polygon points="' + noktalar(p) + '" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="' + k + '" stroke-linejoin="round"' + (ek || '') + '/>'; }
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var VURGU = '#1565C0', VURGU_DOLGU = 'rgba(21,101,192,.16)', YAZI_R = '#0E2A47', SINYAL = '#E53935';
+var MOL_RENK = ['#8E24AA', '#00897B', '#F4511E', '#3949AB'];
+
+/* ---------- yol yardımcıları ---------- */
+function yolHazirla(p) { var L = [0]; for (var i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p: p, L: L, top: L[L.length - 1] }; }
+function yolNokta(Y, u) {
+  var d = cl(u, 0, 1) * Y.top, j = 1;
+  while (j < Y.L.length - 1 && Y.L[j] < d) j++;
+  var t = (d - Y.L[j - 1]) / (Y.L[j] - Y.L[j - 1] || 1);
+  return [lerp(Y.p[j - 1][0], Y.p[j][0], t), lerp(Y.p[j - 1][1], Y.p[j][1], t), j];
+}
+function yolParca(Y, u) { var n = yolNokta(Y, u), a = Y.p.slice(0, n[2]); a.push([n[0], n[1]]); return a; }
+// akan uyartı: geçtiği yer parlar, başta parlak bir nokta
+function akis(Y, u, renk, kal) {
+  if (u <= 0) return '';
+  kal = kal || 1;
+  var a = yolParca(Y, u), s = '';
+  s += cokgen(a, renk, 30 * kal, ' opacity=".35"');
+  s += cokgen(a, renk, 11 * kal);
+  if (u < 1) { var n = yolNokta(Y, u); s += daire(n[0], n[1], 28 * kal, 'rgba(255,255,255,.55)'); s += daire(n[0], n[1], 15 * kal, '#fff', renk, 7 * kal); }
+  return s;
+}
+function segMesafe(x, y, a, b) {
+  var dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? cl(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, 1) : 0;
+  return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
+}
+function yolaYakin(p, x, y, r) { for (var i = 1; i < p.length; i++) if (segMesafe(x, y, p[i - 1], p[i]) <= r) return true; return false; }
+function cokgenIcinde(p, x, y) { var ic = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { var a = p[i], b = p[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) ic = !ic; } return ic; }
+function elipsIcinde(e, x, y, k) { k = k || 1; var a = -(e[4] || 0) * Math.PI / 180, dx = x - e[0], dy = y - e[1], u = dx * Math.cos(a) - dy * Math.sin(a), v = dx * Math.sin(a) + dy * Math.cos(a); return (u * u) / (e[2] * e[2] * k * k) + (v * v) / (e[3] * e[3] * k * k) <= 1; }
+function etiketKutu(x, y, t, renk, b) {
+  b = b || 46; var w = t.length * b * 0.53 + 40;
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - b * 0.95) + '" width="' + f(w) + '" height="' + f(b * 1.35) + '" rx="16" fill="rgba(14,42,71,.88)" stroke="' + renk + '" stroke-width="4"/>' + yazi(x, y, t, { b: b, r: '#fff', w: 700 });
+}
+function okBasi(x1, y1, x2, y2, renk, k) {
+  var a = Math.atan2(y2 - y1, x2 - x1), h = 34;
+  return cizgi(x1, y1, x2 - h * 0.6 * Math.cos(a), y2 - h * 0.6 * Math.sin(a), renk, k) +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - h * Math.cos(a) + h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) - h * 0.6 * Math.cos(a)) + ' ' + f(x2 - h * Math.cos(a) - h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) + h * 0.6 * Math.cos(a)) + '" fill="' + renk + '"/>';
+}
+
+/* =====================================================================
+   GÖRSEL MODÜLÜ: yapıya dokun, kartı oku, Yapıyı bul oyunu
+   o: { kap, svg, W, H, parca, sira, vurusSira, bolgede(id,x,y,k), vurgu(id), lbl, yb, gorev, kabul, ekCiz, ilk }
+   ===================================================================== */
+function Modul(o) {
+  var kap = $(o.kap), svg = $(o.svg), M = { sec: o.ilk, ad: false, bul: null };
+  var q = function (s) { return kap.querySelector(s); };
+  q('.bul-panel').innerHTML = '<div class="bul-bas"><b>🎯 Yapıyı bul</b><span class="ince">Görevi oku, görselde o yapıya dokun.</span></div>' +
+    '<p class="bul-gorev oyun-ici"></p><div class="bul-geri oyun-ici"></div>' +
+    '<div class="satir"><button class="dugme ana b-basla">Oyunu başlat</button><button class="dugme oyun-ici b-gec" disabled>Bu görevi geç</button>' +
+    '<button class="dugme oyun-ici b-kapat">Oyunu kapat</button><span class="puan oyun-ici b-puan"></span></div>';
+  var d = document.createElement('div'); d.className = 'satir';
+  o.sira.forEach(function (id) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.dataset.p = id; b.textContent = o.parca[id].dugme || o.parca[id].ad;
+    b.addEventListener('click', function () { M.secim(id); });
+    d.appendChild(b);
+  });
+  var a = document.createElement('button'); a.className = 'dugme'; a.textContent = '🏷️ Tüm adları göster';
+  a.addEventListener('click', function () { M.ad = !M.ad; a.classList.toggle('on', M.ad); M.ciz(); });
+  d.appendChild(a);
+  q('.kontrol').appendChild(d);
+
+  M.vurus = function (x, y) {
+    for (var i = 0; i < o.vurusSira.length; i++) if (o.bolgede(o.vurusSira[i], x, y, 1)) return o.vurusSira[i];
+    return null;
+  };
+  M.secim = function (id) {
+    if (!o.parca[id]) return;
+    M.sec = id;
+    kap.querySelectorAll('[data-p]').forEach(function (b) { b.classList.toggle('on', b.dataset.p === id); });
+    var P = o.parca[id], liste = '<ul>' + P.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    q('.parca-kart').innerHTML = (P.img ? '<img class="buyutec" src="' + P.img + '" alt="' + P.ad + ' büyüteçte">' : '') + '<h3>' + P.ad + '</h3>' +
+      (P.ekKart ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + liste + '</div>' : liste) +
+      (P.s ? '<p class="sayfa-no" style="margin:6px 0 0">(s. ' + P.s + ')</p>' : '') +
+      (P.ek ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + P.ek + '</div>' : '') +
+      (P.git ? '<button class="btn btn-ikincil" style="margin-top:10px" data-git="' + P.git[0] + '"' + (P.git[2] ? ' data-parca="' + P.git[2] + '"' : '') + '>' + P.git[1] + ' →</button>' : '');
+    M.ciz(); hashYaz();
+  };
+  function etiket(id, renk) {
+    var L = o.lbl[id], s = '', ad = o.parca[id].kisa || o.parca[id].ad;
+    if (L[3] != null) s += cizgi(L[0] + (L[2] === 'end' ? 10 : L[2] === 'start' ? -10 : 0), L[1] - o.yb * 0.35, L[3], L[4], renk, 6);
+    if (L[3] != null) s += daire(L[3], L[4], 9, renk);
+    return s + yazi(L[0], L[1], ad, { b: o.yb, a: L[2], r: renk === VURGU ? VURGU : YAZI_R, w: 700, k: '#fff', kw: 12 });
+  }
+  M.ciz = function () {
+    var s = '', v = M.bul ? null : M.sec;
+    if (v) s += o.vurgu(v);
+    if (M.ad && !M.bul) o.sira.forEach(function (id) { s += etiket(id, YAZI_R); });
+    else if (v) s += etiket(v, VURGU);
+    if (M.bul && M.bul.isaret) { var m = M.bul.isaret; s += daire(m[0], m[1], 40, 'none', m[2], 9); }
+    if (o.ekCiz) s += o.ekCiz();
+    svg.innerHTML = s;
+  };
+  svg.addEventListener('pointerdown', function (e) {
+    var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * o.W, y = (e.clientY - r.top) / r.height * o.H;
+    var id = M.vurus(x, y);
+    if (M.bul) {
+      var h = M.bul.liste[M.bul.i];
+      if (h && o.bolgede(h.p, x, y, 1.6)) id = h.p;
+      bulCevap(id, x, y); return;
+    }
+    if (id) M.secim(id);
+  });
+  function kabul(id, p) { return id === p || (o.kabul && o.kabul(id, p)); }
+  function bulYeni() {
+    var B = M.bul;
+    if (B.i >= B.liste.length) {
+      q('.bul-gorev').textContent = '🎉 Oyun bitti!';
+      q('.bul-geri').innerHTML = '<div class="geri iyi">' + B.liste.length + ' görevden <b>' + B.dogru + '</b> tanesini ilk denemede buldun.</div>';
+      q('.b-gec').disabled = true; q('.b-basla').textContent = 'Yeniden oyna';
+      M.bul = null; M.ciz(); return;
+    }
+    B.deneme = 0; B.isaret = null;
+    q('.bul-gorev').textContent = (B.i + 1) + '/' + B.liste.length + ' · ' + B.liste[B.i].t;
+    q('.bul-geri').innerHTML = '';
+    q('.b-puan').textContent = 'Puan: ' + B.dogru;
+    M.ciz();
+  }
+  function bulCevap(id, x, y) {
+    var B = M.bul, g = B.liste[B.i];
+    if (id && kabul(id, g.p)) {
+      if (B.deneme === 0) B.dogru++;
+      q('.bul-geri').innerHTML = '<div class="geri iyi"><b>Doğru: ' + o.parca[g.p].ad + '.</b></div>';
+      B.isaret = [x, y, '#2E7D3A']; M.ciz();
+      B.i++; setTimeout(bulYeni, 1100);
+    } else {
+      B.deneme++;
+      B.isaret = [x, y, '#C62828'];
+      q('.bul-geri').innerHTML = '<div class="geri kotu">' + (id ? 'Burası <b>' + o.parca[id].ad + '</b>. ' : 'Orada aradığımız bir yapı yok. ') + 'Tekrar dene.</div>';
+      M.ciz();
+    }
+  }
+  q('.b-basla').addEventListener('click', function () {
+    M.bul = { liste: karistir(o.gorev), i: 0, dogru: 0, deneme: 0, isaret: null };
+    q('.b-gec').disabled = false; this.textContent = 'Baştan başlat';
+    kap.classList.add('oyunda');
+    bulYeni();
+    q('.bul-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  q('.b-gec').addEventListener('click', function () { if (!M.bul) return; M.bul.i++; bulYeni(); });
+  q('.b-kapat').addEventListener('click', function () {
+    M.bul = null; kap.classList.remove('oyunda');
+    q('.b-basla').textContent = 'Oyunu başlat'; q('.b-gec').disabled = true;
+    q('.bul-gorev').textContent = ''; q('.bul-geri').innerHTML = ''; M.ciz();
+  });
+  return M;
+}
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+var MODUL = {};
+function hashYaz() {
+  var h = '#bolum=' + aktifBolum;
+  if (aktifBolum === 'yapi' && MODUL.yapi && MODUL.yapi.sec) h += '&parca=' + MODUL.yapi.sec;
+  if (aktifBolum === 'yakin' && MODUL.res && MODUL.res.sec) h += '&parca=' + MODUL.res.sec;
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  hashYaz();
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  var hedef = b.dataset.git;
+  if (b.dataset.parca) { var m = hedef === 'yapi' ? MODUL.yapi : hedef === 'yakin' ? MODUL.res : null; if (m) m.secim(b.dataset.parca); }
+  adimaGit(hedef);
+});
+
+/* =====================================================================
+   2. DERİNİN YAPISI (görsel 1430 × 1400)
+   ===================================================================== */
+// yüzün üst kenarı (ön yüz iki parça, sağ yüz bir parça); tabakalar bu kenardan aşağı doğru
+var UST_ON1 = [[38, 334], [120, 352], [200, 368], [300, 373], [398, 378]];
+var UST_ON2 = [[455, 422], [560, 436], [680, 452], [790, 470], [880, 490]];
+var UST_SAG = [[884, 490], [1000, 443], [1100, 404], [1200, 365], [1300, 326], [1388, 292]];
+function bant(ust, d1, d2) {
+  var a = ust.map(function (p) { return [p[0], p[1] + d1]; }), b = ust.map(function (p) { return [p[0], p[1] + d2]; }).reverse();
+  return a.concat(b);
+}
+var P_KORUN = [bant(UST_ON1, 0, 48), bant(UST_ON2, 0, 50), bant(UST_SAG, 0, 46)];
+var P_MALP = [bant(UST_ON1, 50, 130), bant(UST_ON2, 52, 140), bant(UST_SAG, 48, 145)];
+var P_BLOK = [[38, 334], [398, 378], [455, 422], [880, 490], [1388, 292], [1390, 1090], [1200, 1210], [1050, 1300], [880, 1398], [600, 1290], [300, 1172], [48, 1062]];
+var P_YAG = [[40, 790], [110, 800], [150, 880], [170, 1000], [250, 1040], [330, 1062], [420, 1042], [520, 1090], [640, 1110], [760, 1120], [880, 1148], [1000, 1102], [1100, 1062], [1200, 1012], [1300, 952], [1390, 860], [1390, 1090], [1200, 1210], [1050, 1300], [880, 1398], [600, 1290], [300, 1172], [48, 1062]];
+// alt deri: Malpighi tabakasının altından yağ dokunun üstüne kadar
+var P_DERMIS = bant(UST_ON1, 130, 130).slice(0, UST_ON1.length)
+  .concat(bant(UST_ON2, 140, 140).slice(0, UST_ON2.length))
+  .concat(bant(UST_SAG, 145, 145).slice(0, UST_SAG.length))
+  .concat(P_YAG.slice(0, 16).reverse());
+var KILLAR = [
+  [[265, 325], [300, 250], [350, 150], [405, 80]],
+  [[435, 268], [470, 180], [515, 118]],
+  [[685, 35], [600, 130], [530, 230], [470, 330], [430, 430], [400, 520], [380, 620], [362, 720], [345, 820]],
+  [[670, 255], [710, 170], [750, 112]],
+  [[785, 300], [820, 200], [870, 100], [945, 30]],
+  [[850, 405], [900, 300], [960, 190], [1050, 80]],
+  [[1130, 320], [1170, 240], [1210, 170], [1260, 95]]
+];
+var E_KILKOKU = [326, 905, 62, 108, 8];
+var YAGBEZI = [[265, 700, 50], [474, 708, 48]];
+var E_KAS = [540, 795, 150, 34, -38];
+var TER_KANAL = [[1076, 406], [1098, 440], [1108, 520], [1108, 640], [1104, 760], [1104, 810]];
+var TER_YUMAK = [1110, 862, 60];
+var DAMARLAR = [
+  [[30, 530], [150, 548], [330, 582]], [[30, 552], [150, 572], [330, 604]],
+  [[470, 632], [600, 662], [760, 702]], [[470, 652], [620, 690], [760, 728]],
+  [[38, 1025], [130, 1040], [200, 1075], [300, 1100], [450, 1160], [560, 1180], [650, 1225], [825, 1238]],
+  [[38, 1075], [130, 1090], [250, 1130], [380, 1165], [500, 1192], [600, 1240], [700, 1270], [830, 1290]],
+  [[935, 1215], [1050, 1168], [1200, 1080], [1300, 1020], [1390, 960]],
+  [[930, 1270], [1100, 1170], [1250, 1060], [1320, 990], [1390, 912]],
+  [[1388, 492], [1300, 540], [1200, 585], [1100, 625], [1000, 660], [935, 690]],
+  [[1388, 512], [1300, 562], [1200, 610], [1100, 648], [1000, 685], [935, 712]]
+];
+
+var YAPI_PARCA = {
+  ustderi: { ad: 'Üst deri (epidermis)', kisa: 'Üst deri', m: ['<b>Çok katlı epitel</b> hücrelerinden meydana gelmiştir.', 'Üst deride <b>kan damarı yoktur</b>; beslenme alt derideki kan damarlarıyla olur.', 'İki tabakası vardır: üstte <b>korun tabakası</b>, altta <b>Malpighi tabakası</b>.'], s: '59' },
+  korun: { ad: 'Korun tabakası', m: ['Epidermisin üst kısmındaki hücreler <b>ölüdür</b> ve bir protein çeşidi olan <b>keratin</b> içerir.', 'Deriyi <b>mikroorganizmalara</b> ve dış etkenlere karşı korur.', 'Bu tabakadan <b>saç, tırnak</b> gibi yapılar meydana gelir.'], s: '59' },
+  malpighi: { ad: 'Malpighi tabakası', m: ['Korun tabakasının altındaki <b>canlı hücrelerden</b> oluşur.', 'Hücrelerini bölerek zamanla dökülen <b>korun tabakasını yeniler</b>.', '<b>Morötesi ışınları süzerek</b> ışınların zararlarını azaltır.', 'Buradaki <b>melanosit</b> hücreleri deriye rengini veren <b>melanin</b> pigmentini sentezler.'], s: '59' },
+  altderi: { ad: 'Alt deri (dermis)', kisa: 'Alt deri', m: ['<b>Temel bağ dokudan</b> yapılmıştır; bulundurduğu kan damarları aracılığıyla derinin beslenmesinde rol oynar.', 'Kan damarları, sinir uçları, ter ve yağ bezleri, reseptörler, kıl kökleri, düz kaslar, kolajen, elastik ve ağsı lifler bulunur.', 'Dokunma, basınç, sıcaklık, ağrı gibi duyuları alan reseptörler bu tabakadadır.'], s: '59-60', git: ['lif', 'Alt derideki liflere bak'] },
+  kil: { ad: 'Kıl', m: ['Kıllar <b>epidermis hücrelerinin farklılaşması</b> ile oluşmuştur.', 'Kıl kökleriyle birlikte <b>harekete karşı duyarlıdır</b>.'], s: '60' },
+  kilkoku: { ad: 'Kıl kökü', m: ['Kılın alt derideki kısmıdır; yağ bezleri kıl kökleriyle bağlantılıdır.', 'Her bir kıl tabanında, kılın hafif bir hareketinde uyarılan <b>kıl kökü reseptörü</b> bulunur.', 'Görselde kıl kökünü saran sarı sinir ağı kıl kökü reseptörüdür.'], s: '59-60', git: ['yakin', 'Kıl kökü reseptörüne bak', 'kilres'] },
+  yagbezi: { ad: 'Yağ bezleri', m: ['<b>Kıl kökleriyle bağlantılıdır</b>.', 'Salgılarıyla derinin <b>yumuşak kalmasını</b> sağlar.'], s: '59' },
+  terbezi: { ad: 'Ter bezi', m: ['Salgıladığı <b>ter</b> ile vücut sıcaklığını ayarlar.', '<b>Atık maddeleri</b> vücuttan uzaklaştırır.', 'Görselde alt derideki kıvrımlı yumak ter bezi; yüzeye uzanan kanalı deride küçük bir delikle açılır.'], s: '60', git: ['deney', 'Sıcak ortamda ter bezlerini izle'] },
+  kas: { ad: 'Düz kas', m: ['Alt deride <b>düz kaslar</b> bulunur.'], s: '59', ek: 'Görseldeki kas, kıl köküne bağlanan <b>kılı dikleştiren kastır</b>. Üşüdüğümüzde ya da korktuğumuzda kasılır, kıllar dikleşir ve deride “tüylerin diken diken olması” görülür. İstemsiz çalışır.' },
+  damar: { ad: 'Kan damarları', m: ['<b>Alt deride</b> bulunur; üst deride kan damarı yoktur.', 'Alt deri, kan damarları aracılığıyla derinin beslenmesinde rol oynar.', 'Görselde kırmızı ve mavi borular kan damarlarıdır.'], s: '59' },
+  yagdoku: { ad: 'Yağ doku', m: ['Alt derinin <b>en alt kısmında</b> bulunur.', '<b>Isı kaybını önler</b> ve vücudu dış etkilere karşı korur.'], s: '60' }
+};
+var YAPI_LBL = {
+  ustderi: [30, 200, 'start', 100, 400], korun: [1420, 165, 'end', 1180, 392], malpighi: [1420, 238, 'end', 1330, 410],
+  altderi: [30, 1335, 'start', 150, 680], kil: [180, 110, 'middle', 330, 178], kilkoku: [250, 1245, 'middle', 322, 990],
+  yagbezi: [268, 625, 'middle', null], terbezi: [1110, 965, 'middle', null], kas: [600, 905, 'start', null],
+  damar: [1160, 1335, 'middle', 1160, 1112], yagdoku: [590, 1372, 'middle', 590, 1262]
+};
+var YAPI_GOREV = [
+  { t: 'Kan damarı bulunmayan, çok katlı epitelden oluşan tabaka.', p: 'ustderi' },
+  { t: 'Ölü, keratinli hücrelerden oluşan; saç ve tırnağın meydana geldiği tabaka.', p: 'korun' },
+  { t: 'Melanin pigmentini sentezleyen melanositlerin bulunduğu canlı hücre tabakası.', p: 'malpighi' },
+  { t: 'Temel bağ dokudan yapılmış, reseptörleri ve kan damarlarını taşıyan tabaka.', p: 'altderi' },
+  { t: 'Salgıladığı terle vücut sıcaklığını ayarlayan yapı.', p: 'terbezi' },
+  { t: 'Kıl kökleriyle bağlantılı, derinin yumuşak kalmasını sağlayan bezler.', p: 'yagbezi' },
+  { t: 'Alt derinin en altında, ısı kaybını önleyen doku.', p: 'yagdoku' },
+  { t: 'Epidermis hücrelerinin farklılaşmasıyla oluşan, harekete duyarlı yapı.', p: 'kil' },
+  { t: 'Derinin beslenmesini sağlayan kırmızı ve mavi borular.', p: 'damar' }
+];
+function yapiBolgede(id, x, y, k) {
+  k = k || 1;
+  var i;
+  switch (id) {
+    case 'korun': return P_KORUN.some(function (p) { return cokgenIcinde(p, x, y); });
+    case 'malpighi': return P_MALP.some(function (p) { return cokgenIcinde(p, x, y); });
+    case 'ustderi': return yapiBolgede('korun', x, y) || yapiBolgede('malpighi', x, y);
+    case 'kil': for (i = 0; i < KILLAR.length; i++) if (yolaYakin(KILLAR[i], x, y, 16 * k)) return true; return false;
+    case 'kilkoku': return elipsIcinde(E_KILKOKU, x, y, k);
+    case 'yagbezi': return YAGBEZI.some(function (c) { return Math.hypot(x - c[0], y - c[1]) < c[2] * k; });
+    case 'kas': return elipsIcinde(E_KAS, x, y, k);
+    case 'terbezi': return yolaYakin(TER_KANAL, x, y, 16 * k) || Math.hypot(x - TER_YUMAK[0], y - TER_YUMAK[1]) < TER_YUMAK[2] * k;
+    case 'damar': for (i = 0; i < DAMARLAR.length; i++) if (yolaYakin(DAMARLAR[i], x, y, 14 * k)) return true; return false;
+    case 'yagdoku': return cokgenIcinde(P_YAG, x, y);
+    case 'altderi': return cokgenIcinde(P_DERMIS, x, y) && !yapiBolgede('ustderi', x, y);
+  }
+  return false;
+}
+function yapiVurgu(id) {
+  var r = VURGU, d = VURGU_DOLGU, k = ' class="nabiz"', s = '';
+  if (id === 'korun') { P_KORUN.forEach(function (p) { s += alan(p, 'rgba(255,214,0,.30)', r, 5); }); return '<g' + k + '>' + s + '</g>'; }
+  if (id === 'malpighi') { P_MALP.forEach(function (p) { s += alan(p, 'rgba(171,71,188,.25)', r, 5); }); return '<g' + k + '>' + s + '</g>'; }
+  if (id === 'ustderi') { P_KORUN.concat(P_MALP).forEach(function (p) { s += alan(p, d, r, 4); }); return '<g' + k + '>' + s + '</g>'; }
+  if (id === 'altderi') {
+    return alan(P_DERMIS, d, r, 7, k);
+  }
+  if (id === 'kil') { KILLAR.forEach(function (p) { s += cokgen(p, '#FFEB3B', 26, ' opacity=".55"') + cokgen(p, r, 6); }); return '<g' + k + '>' + s + '</g>'; }
+  if (id === 'kilkoku') return elips(E_KILKOKU, 'rgba(255,214,0,.22)', r, 7, k);
+  if (id === 'yagbezi') { YAGBEZI.forEach(function (c) { s += daire(c[0], c[1], c[2], 'rgba(255,214,0,.25)', r, 6); }); return '<g' + k + '>' + s + '</g>'; }
+  if (id === 'kas') return elips(E_KAS, 'rgba(229,57,53,.18)', r, 7, k);
+  if (id === 'terbezi') return '<g' + k + '>' + cokgen(TER_KANAL, '#FFEB3B', 28, ' opacity=".5"') + cokgen(TER_KANAL, r, 6) + daire(TER_YUMAK[0], TER_YUMAK[1], TER_YUMAK[2], 'rgba(255,214,0,.25)', r, 7) + '</g>';
+  if (id === 'damar') { DAMARLAR.forEach(function (p) { s += cokgen(p, '#FFEB3B', 26, ' opacity=".5"') + cokgen(p, r, 5); }); return '<g' + k + '>' + s + '</g>'; }
+  if (id === 'yagdoku') return alan(P_YAG, 'rgba(255,214,0,.22)', r, 7, k);
+  return '';
+}
+MODUL.yapi = Modul({
+  kap: '#m-yapi', svg: '#svg-yapi', W: 1430, H: 1400, parca: YAPI_PARCA, ilk: 'ustderi', yb: 40,
+  sira: ['ustderi', 'korun', 'malpighi', 'altderi', 'kil', 'kilkoku', 'yagbezi', 'terbezi', 'kas', 'damar', 'yagdoku'],
+  vurusSira: ['kil', 'kilkoku', 'yagbezi', 'terbezi', 'kas', 'damar', 'korun', 'malpighi', 'yagdoku', 'altderi'],
+  bolgede: yapiBolgede, vurgu: yapiVurgu, lbl: YAPI_LBL, gorev: YAPI_GOREV,
+  kabul: function (id, p) { return p === 'ustderi' && (id === 'korun' || id === 'malpighi'); }
+});
+
+/* =====================================================================
+   3. DERİ RESEPTÖRLERİ (aynı görsel; büyüteçler ayrı kırpıntılar)
+   ===================================================================== */
+var R_SINIR = [[180, 470, 150, 95, 0], [705, 525, 62, 62, 0]];
+var R_MERKEL = [1288, 424, 34];
+var R_MEISSNER = [1195, 533, 27, 50, 8];
+var R_KRAUSE = [1272, 744, 30, 52, 14];
+var R_RUFFINI = [1078, 1030, 84, 28, -18];
+var R_PACINI = [688, 1008, 86, 102, -15];
+var R_KILRES = [326, 880, 66, 84, 6];
+var RES_PARCA = {
+  sinir: { ad: 'Serbest sinir uçları', img: 'r-sinir.webp', m: ['Deride bulunan serbest sinir uçları <b>ağrı reseptörü (nosiseptör)</b> olarak görev yapar.', 'Aşırı sıcağa, basınca, kimyasala, doku hasarına ve iltihaplanmaya karşı da duyarlıdır.', 'Ders kitabındaki görselde <b>sıcaklık ve ağrı reseptörü</b> olarak gösterilir.', 'Büyüteçte dallanarak üst deriye uzanan sinir uçları görülüyor.'], s: '60' },
+  meissner: { ad: 'Meissner cisimciği', img: 'r-meissner.webp', m: ['<b>Dokunma reseptörüdür</b> (mekanoreseptör).', 'Dokunma duyusunu algılayan reseptörler en fazla <b>parmak uçlarında ve dudakta</b> bulunur.', 'Büyüteçte üst derinin hemen altındaki çıkıntıya yerleşmiş, içinde kıvrılmış sinir ucu taşıyan oval yapı görülüyor.'], s: '60' },
+  merkel: { ad: 'Merkel diskleri', img: 'r-merkel.webp', m: ['<b>Dokunma reseptörüdür</b> (mekanoreseptör).', 'Büyüteçte sinir ucunun çanak gibi genişleyerek <b>üst derinin tabanındaki</b> bir hücreye dokunduğu görülüyor.'], s: '60' },
+  pacini: { ad: 'Pacini cisimciği', img: 'r-pacini.webp', m: ['<b>Basınç reseptörüdür</b> (mekanoreseptör).', 'Basınç ve titreşim duyusunu algılayan reseptörler <b>el ve ayağın altında</b> daha yoğundur.', 'Büyüteçte alt derinin derinlerinde, soğan zarı gibi iç içe katmanlarla sarılmış sinir ucu görülüyor.'], s: '60' },
+  kilres: { ad: 'Kıl kökü reseptörü', img: 'r-kilkoku.webp', m: ['Her bir kıl tabanında bulunur.', 'Kılın hafif bir hareketinde uyarılıp <b>dokunma duyusunu</b> algılayan <b>mekanoreseptörlerdir</b>.', 'Büyüteçte kıl kökünü ağ gibi saran sarı sinir uçları görülüyor.'], s: '60' },
+  ruffini: { ad: 'Ruffini cisimciği', img: 'r-ruffini.webp', m: ['<b>Sıcağa duyarlı reseptördür</b> (termoreseptör).', 'Deride soğuk ve sıcağı algılayanlar termoreseptörlerdir.', 'Büyüteçte alt deride iğ biçimli, içinde dallanan sinir uçları taşıyan yapı görülüyor.'], s: '60' },
+  krause: { ad: 'Krause cisimciği', img: 'r-krause.webp', m: ['<b>Soğuğa duyarlı reseptördür</b> (termoreseptör).', 'Deride soğuk ve sıcağı algılayanlar termoreseptörlerdir.', 'Görselde alt derinin daha derinindeki, içinde kıvrılmış sinir ucu taşıyan oval yapı.'], s: '60' }
+};
+var RES_LBL = {
+  sinir: [30, 200, 'start', 150, 420], meissner: [1420, 165, 'end', 1195, 488], merkel: [1420, 238, 'end', 1288, 400],
+  krause: [1250, 855, 'middle', null], ruffini: [1100, 1335, 'middle', 1078, 1056], pacini: [560, 1372, 'middle', 668, 1106],
+  kilres: [250, 1245, 'middle', 322, 965]
+};
+var RES_GOREV = [
+  { t: 'Ağrı reseptörü (nosiseptör) olarak görev yapan sinir uçları.', p: 'sinir' },
+  { t: 'Basınç reseptörü; soğan zarı gibi katmanlı yapı.', p: 'pacini' },
+  { t: 'Sıcağa duyarlı termoreseptör.', p: 'ruffini' },
+  { t: 'Soğuğa duyarlı termoreseptör.', p: 'krause' },
+  { t: 'Üst derinin hemen altındaki oval dokunma reseptörü.', p: 'meissner' },
+  { t: 'Üst derinin tabanına çanak gibi dokunan dokunma reseptörü.', p: 'merkel' },
+  { t: 'Kılın hafif bir hareketinde uyarılan mekanoreseptör.', p: 'kilres' }
+];
+function resBolgede(id, x, y, k) {
+  k = k || 1;
+  switch (id) {
+    case 'sinir': return elipsIcinde(R_SINIR[0], x, y, k) || elipsIcinde(R_SINIR[1], x, y, k);
+    case 'merkel': return Math.hypot(x - R_MERKEL[0], y - R_MERKEL[1]) < R_MERKEL[2] * k * 1.3;
+    case 'meissner': return elipsIcinde(R_MEISSNER, x, y, k * 1.2);
+    case 'krause': return elipsIcinde(R_KRAUSE, x, y, k * 1.2);
+    case 'ruffini': return elipsIcinde(R_RUFFINI, x, y, k * 1.15);
+    case 'pacini': return elipsIcinde(R_PACINI, x, y, k);
+    case 'kilres': return elipsIcinde(R_KILRES, x, y, k);
+  }
+  return false;
+}
+function resSekil(id, dolgu, renk, k, ek) {
+  if (id === 'sinir') return elips(R_SINIR[0], dolgu, renk, k, ek) + elips(R_SINIR[1], dolgu, renk, k, ek);
+  if (id === 'merkel') return daire(R_MERKEL[0], R_MERKEL[1], R_MERKEL[2], dolgu, renk, k, ek);
+  var e = { meissner: R_MEISSNER, krause: R_KRAUSE, ruffini: R_RUFFINI, pacini: R_PACINI, kilres: R_KILRES }[id];
+  return e ? elips(e, dolgu, renk, k, ek) : '';
+}
+function resVurgu(id) { return '<g class="nabiz">' + resSekil(id, 'rgba(255,214,0,.25)', VURGU, 7) + '</g>'; }
+
+// uyaranlar
+var UYARAN = [
+  { id: 'dokunus', ad: '🪶 Hafif dokunuş', r: ['meissner', 'merkel'], y: 'Deriye hafifçe dokunuldu: <b>Meissner cisimciği</b> ve <b>Merkel diskleri</b> uyarıldı. Bunlar dokunma duyusunu algılayan <b>mekanoreseptörlerdir</b>.' },
+  { id: 'kil', ad: '💨 Kıla üfle', r: ['kilres'], y: 'Kıl hafifçe hareket etti: kıl tabanındaki <b>kıl kökü reseptörü</b> uyarıldı. Kılın hafif bir hareketinde uyarılıp dokunma duyusunu algılayan <b>mekanoreseptördür</b>.' },
+  { id: 'basinc', ad: '✊ Güçlü basınç', r: ['pacini'], y: 'Deriye güçlü basınç uygulandı: <b>Pacini cisimciği</b> uyarıldı. Basınç ve titreşim duyusunu algılayan bu <b>mekanoreseptörler</b> el ve ayağın altında daha yoğundur.' },
+  { id: 'sicak', ad: '♨️ Ilık su', r: ['ruffini'], y: 'Deriye ılık su değdi: sıcağa duyarlı <b>Ruffini cisimciği</b> uyarıldı. Soğuk ve sıcağı algılayanlar <b>termoreseptörlerdir</b>.' },
+  { id: 'soguk', ad: '🧊 Buz', r: ['krause'], y: 'Deriye buz değdi: soğuğa duyarlı <b>Krause cisimciği</b> uyarıldı. Soğuk ve sıcağı algılayanlar <b>termoreseptörlerdir</b>.' },
+  { id: 'agri', ad: '🔥 Çok sıcak çaydanlık', r: ['sinir', 'ruffini'], y: 'Çok sıcak bir yüzeye dokunuldu: <b>serbest sinir uçları</b> uyarıldı. Serbest sinir uçları ağrı reseptörüdür (<b>nosiseptör</b>) ve aşırı sıcağa karşı da duyarlıdır. Sıcağı algılayan Ruffini cisimciği de uyarıldı.' },
+  { id: 'igne', ad: '📌 İğne batması', r: ['sinir'], y: 'İğne battı: <b>serbest sinir uçları</b> uyarıldı. Ağrı <b>nosiseptörler</b> tarafından algılanır; serbest sinir uçları doku hasarına ve iltihaplanmaya karşı da duyarlıdır.' }
+];
+var UY = { sec: null, t: 0 };
+function resEkCiz() {
+  if (!UY.sec) return '';
+  var U = UYARAN.filter(function (u) { return u.id === UY.sec; })[0], s = '', a = 0.2 + 0.18 * (1 + Math.sin(UY.t * 6));
+  U.r.forEach(function (id) { s += resSekil(id, 'rgba(229,57,53,' + f(a) + ')', SINYAL, 6); });
+  return s + etiketKutu(715, 52, '⚡ ' + U.ad.replace(/^\S+\s/, '') + ': ' + U.r.map(function (id) { return RES_PARCA[id].ad; }).join(', '), '#FFCDD2', 30);
+}
+MODUL.res = Modul({
+  kap: '#m-res', svg: '#svg-res', W: 1430, H: 1400, parca: RES_PARCA, ilk: 'sinir', yb: 40,
+  sira: ['sinir', 'meissner', 'merkel', 'pacini', 'kilres', 'ruffini', 'krause'],
+  vurusSira: ['merkel', 'meissner', 'krause', 'ruffini', 'pacini', 'kilres', 'sinir'],
+  bolgede: resBolgede, vurgu: resVurgu, lbl: RES_LBL, gorev: RES_GOREV, ekCiz: resEkCiz
+});
+// reseptör elle seçilince açık uyaran kapanır (kırmızı vurgu kalmasın)
+var resSecimAsil = MODUL.res.secim;
+function uyaranKapat() {
+  if (!UY.sec) return;
+  UY.sec = null;
+  document.querySelectorAll('[data-uy]').forEach(function (x) { x.classList.remove('on'); });
+  $('#uy-yazi').innerHTML = 'Bir uyaran seç: hangi reseptörlerin uyarıldığını görselde izle.';
+}
+MODUL.res.secim = function (id) { uyaranKapat(); resSecimAsil(id); };
+UYARAN.forEach(function (U) {
+  var b = document.createElement('button'); b.className = 'dugme'; b.textContent = U.ad; b.dataset.uy = U.id;
+  b.addEventListener('click', function () {
+    UY.sec = UY.sec === U.id ? null : U.id; UY.t = 0;
+    document.querySelectorAll('[data-uy]').forEach(function (x) { x.classList.toggle('on', x.dataset.uy === UY.sec); });
+    $('#uy-yazi').innerHTML = UY.sec ? U.y + ' <span class="ince">Uyartılar duyu nöronlarıyla merkezi sinir sistemine iletilir.</span>' : 'Bir uyaran seç: hangi reseptörlerin uyarıldığını görselde izle.';
+    if (UY.sec) resSecimAsil(U.r[0]);
+  });
+  $('#uyaranlar').appendChild(b);
+});
+
+/* =====================================================================
+   4. ALT DERİDEKİ LİFLER (1000 × 470)
+   ===================================================================== */
+var LF = { F: 0, hedef: null };
+var LF_X0 = 170, LF_L = 430;
+function lifCiz() {
+  var F = LF.F / 100, s = '<rect width="1000" height="420" fill="#FBF3EF"/>';
+  var sat = [{ ad: 'Kolajen lif', y: 88, uz: 14 * F }, { ad: 'Elastik lif', y: 218, uz: 300 * F }, { ad: 'Ağsı lifler', y: 348, uz: 70 * F }];
+  sat.forEach(function (S, i) {
+    var x1 = LF_X0 + LF_L + S.uz, j;
+    s += '<rect x="' + (LF_X0 - 42) + '" y="' + (S.y - 46) + '" width="34" height="92" rx="6" fill="#90A4AE"/>';
+    s += yazi(20, S.y - 54, S.ad, { b: 22, w: 700, a: 'start', r: ['#8A6400', '#283593', '#5D4037'][i] });
+    if (i === 0) {
+      // demet hâlinde kalın, hafif dalgalı lifler: neredeyse uzamaz
+      for (j = 0; j < 4; j++) {
+        var yy = S.y - 27 + j * 18, p = [], n;
+        for (n = 0; n <= 40; n++) { var u = n / 40; p.push([lerp(LF_X0 - 8, x1, u), yy + Math.sin(u * 18 + j) * 5 * (1 - F)]); }
+        s += cokgen(p, '#C9952B', 13) + cokgen(p, '#F2C75C', 8);
+      }
+    } else if (i === 1) {
+      var p2 = [], m2 = 90, gen = 22 * Math.max(0.08, 1 - F * 0.9);
+      for (j = 0; j <= m2; j++) { var v = j / m2; p2.push([lerp(LF_X0 - 8, x1, v), S.y + Math.sin(v * Math.PI * 16) * gen]); }
+      s += cokgen(p2, '#3949AB', 6);
+    } else {
+      var X = function (u) { return lerp(LF_X0 - 8, x1, u); }, ag = [[0, 0], [0.18, -22], [0.35, 18], [0.52, -18], [0.7, 20], [0.86, -14], [1, 0]];
+      var yol = ag.map(function (q) { return [X(q[0]), S.y + q[1] * (1 - F * 0.5)]; });
+      s += cokgen(yol, '#795548', 4);
+      ag.forEach(function (q, k) { if (k && k < ag.length - 1) { var xx = X(q[0]), yy2 = S.y + q[1] * (1 - F * 0.5); s += cizgi(xx, yy2, xx + 30, yy2 + (q[1] < 0 ? -30 : 30), '#795548', 3) + cizgi(xx, yy2, xx - 26, yy2 + (q[1] < 0 ? -28 : 28), '#795548', 3); } });
+    }
+    s += '<rect x="' + f(x1 + 4) + '" y="' + (S.y - 46) + '" width="34" height="92" rx="6" fill="#546E7A"/>';
+    if (F > 0) s += okBasi(x1 + 44, S.y, x1 + 44 + 30 + 40 * F, S.y, '#C62828', 6);
+    s += yazi(x1 + 46, S.y + 62, S.uz < 1 ? 'uzama yok' : '+' + Math.round(S.uz / LF_L * 100) + '% uzadı', { b: 18, a: 'start', w: 700, r: '#5D6B78' });
+  });
+  $('#svg-lif').innerHTML = s;
+  $('#lif-deger').textContent = Math.round(LF.F);
+  $('#lif-kuvvet').value = Math.round(LF.F);
+  var y;
+  if (LF.F < 2) y = LF.hedef === 0 && LF.cekildi ? '✋ Kuvvet kalktı: <b>elastik lif</b> esneme özelliği sayesinde eski boyuna <b>geri döndü</b>. Kolajen lif zaten uzamamıştı.' : 'Lifler gevşek. Kuvveti artır ve liflerin nasıl davrandığını karşılaştır.';
+  else if (LF.F < 60) y = 'Kuvvet arttıkça <b>elastik lif</b> belirgin biçimde uzuyor; <b>kolajen lif</b> neredeyse hiç uzamıyor.';
+  else y = 'Güçlü çekmede bile <b>kolajen lif</b> uzamadı: esneme özelliği olmayan, <b>gerilmeye dayanıklı</b> liflerdir. <b>Elastik lifin</b> esneme özelliği yüksektir; deriye esneklik kazandırır.';
+  if ($('#lif-yazi').innerHTML !== y) $('#lif-yazi').innerHTML = y;
+}
+$('#lif-kuvvet').addEventListener('input', function () { LF.hedef = null; LF.F = +this.value; if (LF.F > 30) LF.cekildi = true; lifCiz(); });
+$('#lif-cek').addEventListener('click', function () { LF.hedef = 100; LF.cekildi = true; });
+$('#lif-birak').addEventListener('click', function () { LF.hedef = 0; });
+
+/* =====================================================================
+   5. DENEYLER
+   ===================================================================== */
+// --- İki nokta ayırt etme (900 × 420; 1 mm = 6 px) ---
+var NK_ALAN = [
+  { id: 'parmak', ad: '☝️ Parmak ucu', esik: 3 },
+  { id: 'dudak', ad: '👄 Dudak', esik: 4 },
+  { id: 'avuc', ad: '✋ Avuç içi', esik: 11 },
+  { id: 'kol', ad: '💪 Ön kol', esik: 38 },
+  { id: 'sirt', ad: '🧍 Sırt', esik: 45 }
+];
+var NK = { sec: 0, mm: 20, t: -1, kayit: {} };
+var NK_PX = 6, NK_CX = 450, NK_Y = 250;
+function nkCiz() {
+  var A = NK_ALAN[NK.sec], ar = A.esik / 2 * NK_PX, s = '<rect width="900" height="420" fill="#FAFBFD"/>';
+  s += '<rect x="20" y="170" width="860" height="230" rx="18" fill="#F6D9CF" stroke="#D9A595" stroke-width="3"/>';
+  s += '<rect x="20" y="170" width="860" height="26" rx="12" fill="#F0C8B8"/>';
+  var d = NK.mm * NK_PX, x1 = NK_CX - d / 2, x2 = NK_CX + d / 2, uyar = NK.t >= 0 && NK.t < 99;
+  // reseptörler: aralık = eşik / 2, uçlardan biri reseptörün üstüne gelecek biçimde
+  var bas = x1 - Math.floor((x1 - 30) / ar) * ar, uyarilan = [];
+  for (var x = bas, i = 0; x < 870; x += ar, i++) {
+    var y = NK_Y + 10;
+    var u = uyar && (Math.abs(x - x1) < ar * 0.5 || Math.abs(x - x2) < ar * 0.5);
+    if (u) uyarilan.push(x);
+    if (ar > 14) s += daire(x, y, ar * 0.5, 'rgba(21,101,192,.06)', 'rgba(21,101,192,.25)', 2);
+    s += daire(x, y, Math.min(8, ar * 0.42), '#E0B04A', '#9C7420', ar > 10 ? 2.5 : 1.2);
+  }
+  // uyarılan reseptörler öne, büyük ve kırmızı; aradaki uyarılmayanlar sayılır
+  uyarilan.forEach(function (x) { s += cizgi(x, 200, x, NK_Y - 4, 'rgba(229,57,53,.6)', 3) + daire(x, NK_Y + 10, 11, SINYAL, '#fff', 3); });
+  if (uyarilan.length >= 2) {
+    var arada = Math.max(0, Math.round((uyarilan[uyarilan.length - 1] - uyarilan[0]) / ar) - 1);
+    s += yazi(NK_CX, NK_Y + 58, 'Aradaki uyarılmayan reseptör: ' + arada, { b: 19, w: 700, r: arada ? '#1B5326' : '#8A2A1A', k: '#F6D9CF', kw: 6 });
+  } else if (uyarilan.length === 1) s += yazi(NK_CX, NK_Y + 58, 'İki uç aynı reseptörü uyardı', { b: 19, w: 700, r: '#8A2A1A', k: '#F6D9CF', kw: 6 });
+  // pergel
+  var tepe = 60, k = NK.t >= 0 ? cl(NK.t / 0.4, 0, 1) : 0, ucY = lerp(150, 196, k);
+  s += cizgi(NK_CX, tepe, x1, ucY, '#455A64', 7) + cizgi(NK_CX, tepe, x2, ucY, '#455A64', 7) + daire(NK_CX, tepe, 13, '#607D8B', '#fff', 3);
+  s += '<polygon points="' + f(x1 - 6) + ',' + f(ucY - 12) + ' ' + f(x1 + 6) + ',' + f(ucY - 12) + ' ' + f(x1) + ',' + f(ucY + 4) + '" fill="#263238"/>';
+  s += '<polygon points="' + f(x2 - 6) + ',' + f(ucY - 12) + ' ' + f(x2 + 6) + ',' + f(ucY - 12) + ' ' + f(x2) + ',' + f(ucY + 4) + '" fill="#263238"/>';
+  s += yazi(NK_CX, 30, NK.mm + ' mm', { b: 22, w: 700, r: '#455A64' });
+  s += yazi(30, 360, A.ad.replace(/^\S+\s/, '') + ': sarı nokta = dokunma reseptörü', { b: 18, a: 'start', r: '#7A4A3A', w: 700 });
+  s += yazi(30, 388, 'kırmızı nokta = pergel ucunun uyardığı reseptör', { b: 18, a: 'start', r: '#C62828', w: 700 });
+  if (NK.t >= 0.4) {
+    var iki = NK.mm >= A.esik;
+    s += etiketKutu(NK_CX, 140, iki ? 'Hissedilen: İKİ nokta' : 'Hissedilen: TEK nokta', iki ? '#C8E6C9' : '#FFE0B2', 24);
+  }
+  $('#svg-nokta').innerHTML = s;
+}
+function nkTablo() {
+  var h = '<thead><tr><th>Bölge</th><th>İki nokta hissedilen en kısa mesafe</th></tr></thead><tbody>';
+  NK_ALAN.forEach(function (A) { var v = NK.kayit[A.id]; h += '<tr><th>' + A.ad + '</th><td>' + (v ? v.iki ? v.iki + ' mm' : '<span class="ince">' + v.tek + ' mm’de tek nokta</span>' : '') + '</td></tr>'; });
+  $('#nk-tablo').innerHTML = h + '</tbody>';
+  var n = NK_ALAN.filter(function (A) { return NK.kayit[A.id] && NK.kayit[A.id].iki; }).length;
+  $('#nk-sonuc').innerHTML = n >= 3 ? '<div class="geri iyi"><b>Sonuç:</b> İki noktayı ayırt etmek için gereken mesafe bölgeden bölgeye değişiyor. Reseptörler bütün vücuda <b>homojen olmayan</b> bir şekilde dağılmıştır; dokunma reseptörleri en fazla <b>parmak uçlarında ve dudakta</b> bulunur. <span class="sayfa-no">(s. 60)</span></div>' : '<p class="ince">Her bölgede iki noktanın hissedildiği en kısa mesafeyi bulmaya çalış (' + n + '/3 bölge).</p>';
+}
+function nkSec(i) {
+  NK.sec = i; NK.t = -1;
+  document.querySelectorAll('#nk-alan button').forEach(function (b, j) { b.classList.toggle('on', j === i); });
+  $('#nk-yazi').innerHTML = NK_ALAN[i].ad + ' seçildi. Mesafeyi ayarla ve <b>Dokun</b>’a bas.';
+  nkCiz();
+}
+NK_ALAN.forEach(function (A, i) {
+  var b = document.createElement('button'); b.className = 'dugme'; b.textContent = A.ad;
+  b.addEventListener('click', function () { nkSec(i); });
+  $('#nk-alan').appendChild(b);
+});
+$('#nk-mesafe').addEventListener('input', function () { NK.mm = +this.value; NK.t = -1; $('#nk-mm').textContent = NK.mm; nkCiz(); });
+$('#nk-dokun').addEventListener('click', function () {
+  var A = NK_ALAN[NK.sec], iki = NK.mm >= A.esik, K = NK.kayit[A.id] || {};
+  NK.t = 0;
+  if (iki) K.iki = K.iki ? Math.min(K.iki, NK.mm) : NK.mm; else K.tek = Math.max(K.tek || 0, NK.mm);
+  NK.kayit[A.id] = K;
+  $('#nk-yazi').innerHTML = iki ? '✌️ Uçlar <b>' + NK.mm + ' mm</b> arayla dokundu: iki uç ayrı reseptörleri uyardı ve aralarında uyarılmayan reseptörler kaldı. Arkadaşın <b>iki nokta</b> hissetti. Mesafeyi azaltarak sınırı bul.'
+    : '☝️ Uçlar <b>' + NK.mm + ' mm</b> arayla dokundu ama arkadaşın <b>tek nokta</b> hissetti: bu bölgede reseptörler seyrek olduğu için iki uç aynı ya da komşu reseptörleri uyardı. Mesafeyi artır.';
+  nkTablo();
+});
+
+// --- Terleme basamakları (görsel 1752 × 1936) ---
+var TR = { t: -1, zaman: 0 }, TR_SURE = 2.6;
+var TR_KANAL = [[440, 1330], [455, 1290], [478, 1230], [488, 1160], [492, 1080], [497, 1010], [500, 955]];
+var TR_KANAL_Y = yolHazirla(TR_KANAL);
+var TR_BOLGE = [
+  function (k) { return '<rect x="80" y="30" width="400" height="380" rx="30" fill="none" stroke="' + VURGU + '" stroke-width="9" stroke-dasharray="26 14"' + k + '/>'; },
+  function (k) { return '<rect x="495" y="30" width="1160" height="380" rx="30" fill="none" stroke="' + VURGU + '" stroke-width="9" stroke-dasharray="26 14"' + k + '/>'; },
+  function (k) { return daire(465, 1415, 120, 'rgba(255,214,0,.18)', VURGU, 9, k) + daire(932, 1382, 196, 'none', VURGU, 10, k); },
+  function (k) { return cokgen(TR_KANAL, '#FFEB3B', 34, ' opacity=".45"') + cokgen(TR_KANAL, VURGU, 7, k) + daire(500, 955, 26, 'none', VURGU, 7, k); },
+  function (k) { return '<rect x="1235" y="935" width="420" height="580" rx="30" fill="none" stroke="' + VURGU + '" stroke-width="9" stroke-dasharray="26 14"' + k + '/>'; }
+];
+var TR_NO = [[90, 40], [505, 40], [610, 1300], [560, 940], [1245, 945]];
+// buharlaşma: deri yüzeyinden kutunun üst sınırına yavaşça uzayan dalgalı oklar; her ok kendi hızında ve zamanında
+var BUHAR = [[1290, 4.2, 0.0], [1362, 5.1, 0.55], [1440, 3.7, 0.25], [1515, 4.6, 0.8], [1592, 5.4, 0.4]];
+var BUHAR_ALT = 1335, BUHAR_UST = 1248;
+function buharOklari(z) {
+  var s = '';
+  BUHAR.forEach(function (b, i) {
+    var p = ((z / b[1]) + b[2]) % 1, boy = (BUHAR_ALT - BUHAR_UST) * p, n = 24, nok = [];
+    if (boy < 6) return;
+    for (var k = 0; k <= n; k++) {
+      var v = k / n, y = BUHAR_ALT - boy * v;
+      nok.push([b[0] + 8 * Math.sin((BUHAR_ALT - y) * 0.11 + i) * (1 - v * 0.6), y]);
+    }
+    var op = p > 0.85 ? (1 - p) / 0.15 : 1, u = nok[n], ac = -Math.PI / 2, h = 20;
+    s += '<g opacity="' + f(op * 0.9) + '">' + cokgen(nok, '#1E88E5', 6) +
+      '<polygon points="' + f(u[0] + 6 * Math.cos(ac)) + ',' + f(u[1] + 6 * Math.sin(ac)) + ' ' + f(u[0] - h * Math.cos(ac) + h * 0.6 * Math.sin(ac)) + ',' + f(u[1] - h * Math.sin(ac) - h * 0.6 * Math.cos(ac)) + ' ' + f(u[0] - h * Math.cos(ac) - h * 0.6 * Math.sin(ac)) + ',' + f(u[1] - h * Math.sin(ac) + h * 0.6 * Math.cos(ac)) + '" fill="#1E88E5"/></g>';
+  });
+  return s;
+}
+function terOk(x, y1, y2, renk) { return okBasi(x, y1, x, y2, renk, 12); }
+function terCiz() {
+  var t = TR.t, adim = t < 0 ? 0 : Math.min(5, Math.floor(t / TR_SURE) + 1), u = t < 0 ? 0 : (t % TR_SURE) / TR_SURE, s = '';
+  if (t >= TR_SURE * 5) { adim = 5; u = 1; }
+  // termometre okları: üstteki yükseldi, alttaki düştü
+  s += terOk(492, 330, 200, '#E53935') + yazi(492, 368, 'yükseldi', { b: 30, w: 700, r: '#C62828', k: '#fff', kw: 8 });
+  s += terOk(1362, 1700, 1830, '#1E88E5') + yazi(1362, 1880, 'düştü', { b: 30, w: 700, r: '#1565C0', k: '#fff', kw: 8 });
+  if (adim) s += TR_BOLGE[adim - 1](' class="nabiz"');
+  // numaralar
+  TR_NO.forEach(function (n, i) {
+    var on = adim === i + 1, bit = adim > i + 1;
+    s += daire(n[0] + 34, n[1] + 34, 34, on ? VURGU : bit ? '#2E7D3A' : '#fff', on || bit ? '#fff' : VURGU, 5) + yazi(n[0] + 34, n[1] + 46, String(i + 1), { b: 36, w: 700, r: on || bit ? '#fff' : VURGU });
+  });
+  // basamağa göre animasyon
+  if (adim === 4 || adim === 5) {
+    for (var i = 0; i < 5; i++) {
+      var v = adim === 4 ? (u * 1.6 - i * 0.15) : 1.2;
+      if (v > 0 && v < 1) { var n = yolNokta(TR_KANAL_Y, v); s += daire(n[0], n[1], 13, '#42A5F5', '#fff', 3); }
+    }
+    if (adim === 4 && u > 0.6) s += daire(500, 948, 10 + (u - 0.6) * 40, 'rgba(66,165,245,.8)', '#fff', 3);
+  }
+  if (adim === 5) s += buharOklari(TR.zaman);
+  if (adim === 3) s += daire(945, 1345, 12 + 6 * Math.sin(u * 12), 'rgba(66,165,245,.85)', '#fff', 3);
+  $('#svg-ter').innerHTML = s;
+  document.querySelectorAll('#ter-basamak li').forEach(function (li, j) {
+    li.classList.toggle('akt', adim === j + 1);
+    li.classList.toggle('bit', adim > j + 1 || (t >= TR_SURE * 5 && j === 4));
+  });
+}
+$('#ter-basla').addEventListener('click', function () { TR.t = 0; this.textContent = '▶️ Yeniden başlat'; });
+document.querySelectorAll('#ter-basamak li').forEach(function (li, j) {
+  li.style.cursor = 'pointer';
+  li.addEventListener('click', function () { TR.t = j * TR_SURE; $('#ter-basla').textContent = '▶️ Yeniden başlat'; });
+});
+
+// --- Sıcak ve soğuk ortam (800 × 460) ---
+var ORT = { sec: 'normal', t: 0 };
+var ORT_BILGI = {
+  soguk: { y: '🥶 Soğuk ortamda ter bezleri <b>ter salgılamaz</b>; böylece buharlaşmayla ısı kaybedilmez. Alt derinin en altındaki <b>yağ doku ısı kaybını önler</b>. Soğuğu deride <b>Krause cisimcikleri</b> algılar.',
+    e: 'Soğukta deri damarları <b>daralır</b>; deriye daha az kan gelir ve ısı kaybı azalır (deri solgunlaşır). Kılı dikleştiren kaslar kasılır, kıllar dikleşir: “tüylerin diken diken olması”.' },
+  normal: { y: '🙂 Ilık ortamda ter bezleri az miktarda ter salgılar; deri damarları normal genişliktedir.', e: 'Vücut sıcaklığı dengedeyken deri damarlarının genişliği ve ter miktarı değişmez.' },
+  sicak: { y: '🥵 Sıcak ortamda ter bezleri <b>bol ter salgılar</b>. Ter deri yüzeyinde buharlaşırken vücuttan ısı alır; böylece ter bezleri <b>vücut sıcaklığını ayarlar</b>. Ter aynı zamanda <b>atık maddeleri</b> vücuttan uzaklaştırır. Sıcağı deride <b>Ruffini cisimcikleri</b> algılar.',
+    e: 'Sıcakta deri damarları <b>genişler</b>; deriye daha çok kan gelir ve ısı dışarı verilir (deri kızarır). Kılı dikleştiren kaslar gevşektir.' }
+};
+var ORT_PANEL = { soguk: [0, 898], normal: [912, 1807], sicak: [1821, 2720] };
+var ORT_KANAL = {
+  soguk: [[250, 960], [245, 880], [250, 800], [255, 700], [262, 600], [275, 525]],
+  normal: [[1170, 960], [1170, 880], [1168, 800], [1160, 700], [1170, 600], [1172, 525]],
+  sicak: [[2055, 960], [2032, 890], [2045, 800], [2040, 700], [2030, 600], [2040, 505]]
+};
+var ORT_YOL = {}; Object.keys(ORT_KANAL).forEach(function (k) { ORT_YOL[k] = yolHazirla(ORT_KANAL[k]); });
+var ORT_BUHAR = [[1935, 4.4, 0], [2120, 5.2, 0.5], [2300, 3.8, 0.22], [2470, 4.8, 0.75], [2640, 5.6, 0.4]];
+function ortEtiket(x, y, m, renk) { return yazi(x, y, m, { b: 44, w: 700, r: renk || '#26302B', k: '#fff', kw: 12 }); }
+// soğuk panelde kılların dikleşme yönünü gösteren kavisli oklar (kök merkezli, kılın açısından dik konuma)
+var ORT_KILLAR = [[[127, 447], [187, 307]], [[333, 447], [400, 304]], [[560, 440], [633, 280]], [[807, 440], [867, 300]]];
+function dikOklari() {
+  var s = '';
+  ORT_KILLAR.forEach(function (k) {
+    var b = k[0], dx = k[1][0] - b[0], dy = b[1] - k[1][1], th = Math.atan2(dx, dy), r = Math.hypot(dx, dy) * 0.72, n = 18, nok = [];
+    var a0 = th + 0.14, a1 = 0.0;
+    for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; nok.push([b[0] + r * Math.sin(a), b[1] - r * Math.cos(a)]); }
+    var u = nok[n], dir = [-Math.cos(a1), -Math.sin(a1)], h = 26, nx = -dir[1], ny = dir[0];
+    s += cokgen(nok, '#fff', 16) + cokgen(nok, '#1565C0', 8) +
+      '<polygon points="' + f(u[0] + dir[0] * h) + ',' + f(u[1] + dir[1] * h) + ' ' + f(u[0] + nx * h * 0.7) + ',' + f(u[1] + ny * h * 0.7) + ' ' + f(u[0] - nx * h * 0.7) + ',' + f(u[1] - ny * h * 0.7) + '" fill="#1565C0" stroke="#fff" stroke-width="4"/>';
+  });
+  return '<g class="nabiz">' + s + '</g>' + yazi(450, 200, 'kıllar dikleşir', { b: 44, w: 700, r: '#1565C0', k: '#fff', kw: 12 });
+}
+function ortamCiz() {
+  var o = ORT.sec, t = ORT.t, s = '', P = ORT_PANEL[o], k;
+  Object.keys(ORT_PANEL).forEach(function (ad) {
+    var Q = ORT_PANEL[ad];
+    if (ad !== o) s += '<rect x="' + Q[0] + '" y="0" width="' + (Q[1] - Q[0]) + '" height="1530" fill="#fff" opacity=".55"/>';
+  });
+  s += '<rect x="' + (P[0] + 8) + '" y="8" width="' + (P[1] - P[0] - 16) + '" height="1514" rx="24" fill="none" stroke="' + VURGU + '" stroke-width="14"/>';
+  s += ortEtiket(250 + 200, 1500, '🥶 Soğuk', o === 'soguk' ? '#1565C0' : '#78909C') + ortEtiket(1360, 1500, '🙂 Ilık', o === 'normal' ? '#2E7D3A' : '#78909C') + ortEtiket(2270, 1500, '🥵 Sıcak', o === 'sicak' ? '#C62828' : '#78909C');
+  // ter damlaları kanalda yukarı akar
+  var n = o === 'sicak' ? 8 : o === 'normal' ? 2 : 0, sure = o === 'sicak' ? 2.4 : 4.5, Y = ORT_YOL[o];
+  for (k = 0; k < n; k++) {
+    var u = ((t / sure) + k / n) % 1, q = yolNokta(Y, u);
+    s += daire(q[0], q[1], 15, 'rgba(66,165,245,.9)', '#fff', 4);
+  }
+  var kx = (P[0] + P[1]) / 2;
+  if (o === 'sicak') {
+    ORT_BUHAR.forEach(function (b, i) {
+      var p = ((t / b[1]) + b[2]) % 1, boy = 240 * p, nok = [];
+      if (boy < 8) return;
+      for (var j = 0; j <= 24; j++) { var v = j / 24, y = 415 - boy * v; nok.push([b[0] + 14 * Math.sin((415 - y) * 0.05 + i) * (1 - v * 0.5), y]); }
+      var u2 = nok[24], h = 32, op = p > 0.85 ? (1 - p) / 0.15 : 1;
+      s += '<g opacity="' + f(op * 0.9) + '">' + cokgen(nok, '#1E88E5', 10) + '<polygon points="' + f(u2[0]) + ',' + f(u2[1] - 10) + ' ' + f(u2[0] - h * 0.6) + ',' + f(u2[1] + h) + ' ' + f(u2[0] + h * 0.6) + ',' + f(u2[1] + h) + '" fill="#1E88E5"/></g>';
+    });
+    s += ortEtiket(2330, 1120, 'damarlar genişledi', '#B71C1C') + ortEtiket(2210, 700, 'bol ter', '#1565C0');
+  } else if (o === 'soguk') {
+    s += ortEtiket(450, 1120, 'damarlar daraldı', '#B71C1C');
+    s += dikOklari();
+    s += ortEtiket(420, 880, 'ter yok', '#1565C0') + ortEtiket(450, 1290, 'yağ doku ısı kaybını önler', '#6B4E00');
+  } else {
+    s += ortEtiket(1360, 1120, 'damarlar normal', '#B71C1C') + ortEtiket(1320, 760, 'az ter', '#1565C0');
+  }
+  $('#svg-ortam').innerHTML = s;
+}
+document.querySelectorAll('[data-ortam]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    ORT.sec = b.dataset.ortam;
+    document.querySelectorAll('[data-ortam]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    ortamYazi(); ortamCiz();
+  });
+});
+function ortamYazi() {
+  var B = ORT_BILGI[ORT.sec];
+  $('#ort-yazi').innerHTML = B.y + ' <span class="sayfa-no">(s. 60)</span>';
+  $('#ort-ek').innerHTML = '<span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + B.e;
+}
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+var TAHMIN = [
+  { s: 'Vücudumuzun hangi bölgesi dokunmaya en duyarlıdır?', c: ['Sırt', 'Parmak uçları ve dudak', 'Ön kol', 'Bütün vücut eşit duyarlıdır'], d: 1,
+    a: 'Reseptörler vücuda homojen dağılmamıştır; dokunma duyusunu algılayan reseptörler en fazla parmak uçlarında ve dudakta bulunur.', git: 'deney', btn: 'İki nokta deneyini yap' },
+  { s: 'Derinin en üstteki tabakası olan üst deride (epidermis) kan damarı bulunur mu?', c: ['Evet, en çok kan damarı üst deridedir', 'Yalnızca korun tabakasında bulunur', 'Hayır, üst deride kan damarı yoktur', 'Yalnızca kılların çevresinde bulunur'], d: 2,
+    a: 'Üst deride kan damarı yoktur. Kan damarları alt deridedir; alt deri bu damarlarla derinin beslenmesinde rol oynar.', git: 'yapi', btn: 'Derinin yapısına bak' },
+  { s: 'Elini çok sıcak bir çaydanlığa değdirdiğinde ağrıyı deride hangi reseptörler algılar?', c: ['Pacini cisimcikleri', 'Merkel diskleri', 'Meissner cisimcikleri', 'Serbest sinir uçları'], d: 3,
+    a: 'Deride bulunan serbest sinir uçları ağrı reseptörü (nosiseptör) olarak görev yapar; aşırı sıcağa da duyarlıdır.', git: 'yakin', btn: 'Reseptörleri uyar' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('dr-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('dr-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('yapi'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { s: 'Korun tabakası için hangisi doğrudur?', c: ['Canlı hücrelerden oluşur ve melanin sentezler', 'Ölü hücrelerden oluşur ve keratin içerir', 'Temel bağ dokudan yapılmıştır', 'Kan damarları bakımından zengindir'], d: 1,
+    a: 'Epidermisin üst kısmındaki hücreler ölü olup bir protein çeşidi olan keratin içerir; bu tabaka korun tabakasıdır (s. 59).' },
+  { s: 'Deriye rengini veren melanin pigmenti nerede sentezlenir?', c: ['Korun tabakasındaki ölü hücrelerde', 'Malpighi tabakasındaki melanosit hücrelerinde', 'Ter bezlerinde', 'Yağ dokuda'], d: 1,
+    a: 'Malpighi tabakasındaki melanosit hücreleri deriye rengini veren melanin pigmentini sentezler (s. 59).' },
+  { s: 'Dökülen korun tabakasını yenileyen ve morötesi ışınları süzen tabaka hangisidir?', c: ['Yağ doku', 'Alt deri', 'Malpighi tabakası', 'Korun tabakası'], d: 2,
+    a: 'Malpighi tabakası hücrelerini bölerek zamanla dökülen korun tabakasını yeniler ve morötesi ışınları süzerek zararlarını azaltır (s. 59).' },
+  { s: 'Alt deri (dermis) hangi dokudan yapılmıştır?', c: ['Çok katlı epitel', 'Temel bağ doku', 'Çizgili kas', 'Sinir doku'], d: 1,
+    a: 'Alt deri temel bağ dokudan yapılmıştır; kan damarları aracılığıyla derinin beslenmesinde rol oynar (s. 59). Yağ doku, kıkırdak, kemik ve kan da bağ doku grubundandır; alt deriyi oluşturan ise temel bağ dokudur.' },
+  { s: 'Deride basınç reseptörü olarak bilinen yapı hangisidir?', c: ['Krause cisimciği', 'Pacini cisimciği', 'Ruffini cisimciği', 'Merkel diskleri'], d: 1,
+    a: 'Görsel 1.5.21: basınç reseptörü Pacini cisimciğidir. Krause soğuğa, Ruffini sıcağa duyarlıdır; Merkel diskleri dokunma reseptörüdür (s. 60).' },
+  { s: 'Deride dokunma ve basıncı algılayan reseptörler hangi gruptadır?', c: ['Termoreseptör', 'Nosiseptör', 'Mekanoreseptör', 'Kemoreseptör'], d: 2,
+    a: 'Dokunma ve basınç mekanoreseptörler, ağrı nosiseptörler tarafından algılanır; soğuk ve sıcağı algılayanlar termoreseptörlerdir (s. 60). Kemoreseptörler burun ve dildedir.' },
+  { s: 'Deride ağrı reseptörü (nosiseptör) olarak görev yapan yapı hangisidir?', c: ['Meissner cisimciği', 'Kıl kökü reseptörü', 'Serbest sinir uçları', 'Pacini cisimciği'], d: 2,
+    a: 'Deride bulunan serbest sinir uçları ağrı reseptörü (nosiseptör) olarak görev yapar; aşırı sıcağa, basınca, kimyasala, doku hasarına ve iltihaplanmaya karşı da duyarlıdır (s. 60).' },
+  { s: 'Kolajen liflerle ilgili hangisi doğrudur?', c: ['Esneme özelliği yüksektir', 'Elastin proteininden oluşur', 'Esneme özelliği olmayan, gerilmeye dayanıklı liflerdir', 'İnce ve dallanmış yapıdadır'], d: 2,
+    a: 'Kolajen lifler kolajen proteininden oluşur, mekanik etkilere dirençlidir; esneme özelliği olmayan, gerilmeye dayanıklı liflerdir. Esneyen elastik lif, dallanmış olan ağsı liftir (s. 60).' },
+  { s: 'Dokunma duyusunu algılayan reseptörler en çok nerede bulunur?', c: ['Sırtta', 'Parmak uçlarında ve dudakta', 'Ön kolda', 'Bütün vücutta eşit sayıda'], d: 1,
+    a: 'Reseptörler vücuda homojen olmayan şekilde dağılmıştır; dokunma reseptörleri en fazla parmak uçlarında ve dudakta bulunur (s. 60).' },
+  { s: '“Deri, vücut sıcaklığının algılandığı ve değerlendirildiği merkezdir.” ifadesi için ne söylenebilir?', c: ['Doğrudur', 'Yanlıştır; deri sıcaklığı termoreseptörlerle algılar ama değerlendirme beyinde yapılır', 'Yanlıştır; deride sıcaklığı algılayan reseptör yoktur', 'Yalnızca soğuk için doğrudur'], d: 1,
+    a: 'Deride soğuk ve sıcağı algılayan termoreseptörler vardır; oluşan uyartılar duyu nöronlarıyla merkezi sinir sistemine iletilir ve değerlendirme orada yapılır (s. 60-61, Kontrol Noktası).' },
+  { s: 'Aşağıdakilerden hangisi derinin görevlerinden biri değildir?', c: ['Vücudu morötesi ışınlarına karşı korumak', 'Ter ile atık maddeleri uzaklaştırmak', 'Fotoreseptörlerle ışığı algılamak', 'Vücut sıcaklığının ayarlanmasına yardımcı olmak'], d: 2,
+    a: 'Derinin ışık alan fotoreseptörleri yoktur. Deri canlıyı morötesi ışınlarına karşı korur; solunuma, boşaltıma ve vücut sıcaklığının ayarlanmasına yardımcı olur (s. 59, 61).' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? cl((z - once) / 1000, 0, 0.05) : 0; once = z;
+  if (aktifBolum === 'yapi') MODUL.yapi.ciz();
+  if (aktifBolum === 'yakin') { UY.t += dt; MODUL.res.ciz(); }
+  if (aktifBolum === 'lif' && LF.hedef != null) {
+    var fark = LF.hedef - LF.F;
+    LF.F += Math.sign(fark) * Math.min(Math.abs(fark), dt * (LF.hedef ? 90 : 160));
+    if (Math.abs(LF.hedef - LF.F) < 0.5) { LF.F = LF.hedef; if (LF.hedef === 100) LF.hedef = null; }
+    lifCiz();
+  }
+  if (aktifBolum === 'deney') {
+    if (NK.t >= 0 && NK.t < 1) { NK.t += dt; nkCiz(); }
+    ORT.t += dt; ortamCiz();
+    TR.zaman += dt;
+    if (TR.t >= 0) { TR.t += dt; if (TR.t > TR_SURE * 5 + 4) TR.t = TR_SURE * 5 + 4; } terCiz();
+  }
+  requestAnimationFrame(dongu);
+}
+// İlk çizimler ve adresten durum: #bolum=yapi&parca=korun
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), p = h.match(/parca=(\w+)/);
+  MODUL.yapi.secim(b && b[1] === 'yapi' && p && YAPI_PARCA[p[1]] ? p[1] : 'ustderi');
+  MODUL.res.secim(b && b[1] === 'yakin' && p && RES_PARCA[p[1]] ? p[1] : 'sinir');
+  $('#uy-yazi').innerHTML = 'Bir uyaran seç: hangi reseptörlerin uyarıldığını görselde izle.';
+  lifCiz(); terCiz(); nkSec(0); nkTablo(); ortamYazi(); ortamCiz();
+  adimaGit(b && document.getElementById('b-' + b[1]) ? b[1] : 'tahmin', true);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>
