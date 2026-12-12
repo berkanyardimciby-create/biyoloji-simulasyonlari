@@ -103,6 +103,12 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | `burun-kesit.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini burun yandan kesit.png`, 2336x1752, 2026-12-12; birkaç kez yeniden üretildi, büyüteç çizgisi düzeltilmiş sürüm kullanıldı): burnun yandan kesiti, burun deliği, burun boşluğu ve kıvrımları, tavanda dallanan koku lifleri, delikli kemik, koku soğancığı; sarı bölge ve koku almayan bölge için iki büyüteç; yazısız, krem suluboya. 2040x1530 webp. Dokunma bölgeleri, etiketler ve molekül/uyartı animasyonu kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Görselin altında "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
 | `burun-epitel.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini burun epitel karşılaştırma.png`, 2720x1530, 2026-12-12): solda koku epiteli (delikli kemik, kemikten geçen aksonlar, koku reseptörleri, epitel hücreleri, mukusa uzanan siller), sağda koku almayan silli epitel (mukus, siller, kadeh hücreleri, kan damarları); yazısız. 2040x1148 webp | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Görselin altında "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
 
+## dil
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `dil-yapi.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görseli (`Masaüstü/KULAK GEMİNİ/Gemini DİL.jpeg`, 2408x1696, 2026-12-12; ikinci üretim): dilin üstten görünüşü, V biçiminde dizili iri papillalar, yüzeydeki papillalar, kasların görüldüğü pencere; üstte papilla kesiti, altta tat tomurcuğu büyüteci; yazısız. Eski düz büyüteç halkası silinip üst büyüteç çizgisi kesikli halkaya uzatıldı (görüntü işleme). 2408x1696 webp. Dokunma bölgeleri, etiketler ve vurgular kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Görselin altında "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
+| `dil-tomurcuk.webp` | Aynı görselin alt büyütecinden kırpıldı (810x781, daire dışı arka plan rengiyle dolduruldu): tat tomurcuğu, por, kemoreseptörler, destek hücreleri, epitel doku, duyu nöronları. Molekül/uyartı animasyonu kodla çiziliyor | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Görselin altında "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |
+
 ## emilim-ve-tasinma
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|

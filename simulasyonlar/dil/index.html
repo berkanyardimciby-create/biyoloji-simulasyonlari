@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dil ve Tat Alma</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s11-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s11)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:none}
+.foto{position:relative;width:100%;background:#F9F9F7;border-radius:14px;overflow:hidden;border:1px solid var(--cizgi)}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s11-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.ekbilgi ul{margin:2px 0 0;padding-left:18px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.alt-yazi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;text-align:center;font-weight:700;font-size:15px}
+.alt-yazi span{border-radius:10px;padding:6px 8px}
+.alt-yazi .s1{background:#FFF4C2;color:#6B4E00}
+.alt-yazi .s2{background:#FCE4E4;color:#7A2E2E}
+
+/* parça kartı */
+.parca-kart{border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;background:#fff;min-height:150px;margin-top:10px}
+.parca-kart h3{font-size:21px;color:var(--s11-yazi);margin:0 0 4px}
+.parca-kart ul{margin:6px 0 0;padding-left:20px;font-size:16.5px;color:var(--metin-2)}
+.parca-kart li{margin-bottom:4px}
+.bul-gorev{font-size:18px;font-weight:700;margin:6px 0;min-height:1.6em}
+/* Yapıyı bul: görev kutusu görselin üstünde; oyunda kutu ve görsel birlikte ekrana sığar */
+.bul-panel{background:var(--kart);border:2px solid var(--vurgu);border-radius:14px;padding:8px 12px;margin:0 0 8px}
+.bul-panel .bul-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 4px}
+.bul-panel .bul-bas b{font-size:18px}
+.modul.oyunda .bul-panel{position:sticky;top:0;z-index:5}
+.modul:not(.oyunda) .bul-panel .oyun-ici{display:none}
+.bul-panel .bul-gorev{margin:0 0 4px;font-size:19px;line-height:1.35}
+.bul-panel .geri{margin-top:0;padding:6px 12px;font-size:15px}
+.bul-panel .bul-geri{min-height:36px}
+.bul-panel .satir{margin-top:6px}
+.modul.oyunda .foto{width:min(100%, calc((100vh - 260px) * var(--oran)));width:min(100%, calc((100dvh - 260px) * var(--oran)));margin:0 auto}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15px}
+.zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:6px 10px;font-weight:600}
+.zincir span.n{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.zincir em{font-style:normal;color:var(--metin-3);font-weight:700}
+
+/* çubuklar */
+.cubuklar{display:grid;gap:10px;margin-top:10px}
+.cubuk{display:grid;grid-template-columns:150px 1fr 170px;gap:10px;align-items:center;font-size:15.5px}
+.cubuk .ic{height:26px;border-radius:6px;background:var(--cizgi)}
+.cubuk .ic i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.cubuk b{font-size:15.5px}
+@media (max-width:560px){.cubuk{grid-template-columns:96px 1fr 110px;font-size:13.5px}}
+
+/* sıralama */
+.kutular{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.kutu{min-width:120px;min-height:48px;border:2px dashed var(--cizgi-2);border-radius:10px;display:grid;place-items:center;padding:4px 8px;font-weight:700;font-size:14.5px;color:var(--metin-3);background:#fff;text-align:center}
+.kutu.dolu{border-style:solid;border-color:#2E7D3A;background:#E6F4E6;color:#1B5326}
+.kutular em{font-style:normal;color:var(--metin-3);font-weight:700}
+.secmeler{display:flex;flex-wrap:wrap;gap:8px}
+
+/* adım listesi */
+.basamak{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.basamak li{border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px 8px 40px;position:relative;font-size:15.5px;color:var(--metin-2);background:#fff;transition:background .2s,border-color .2s}
+.basamak li::before{content:attr(data-n);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:13px;display:grid;place-items:center}
+.basamak li.akt{background:#FFF8D6;border-color:#E8B923;color:var(--metin)}
+.basamak li.bit{background:#EEF7EE;border-color:#B9DDB9}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+@keyframes nabiz{0%,100%{opacity:1}50%{opacity:.45}}
+.nabiz{animation:nabiz 1.2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Dil ve Tat Alma</h1>
+    <p class="giris">Limonun ekşi, şekerin tatlı olduğunu nasıl anlarız? <b>Dilin yapısını</b> ve tadı algılayan <b>tat tomurcuklarını</b> incele, tat moleküllerinin kemoreseptörleri nasıl uyardığını ve uyartının beyne yolculuğunu izle; dilin hangi bölgesinin hangi tadı algıladığını deneyerek gör.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce bunları bilmelisin:</b> <a href="../sinirsel-iletim/#bolum=yapi">Sinirsel İletim</a> (reseptör, duyu nöronu) · <a href="../burun/">Burun ve Koku Alma</a> (kemoreseptör, koku ile tat ilişkisi)</span>
+    <span>👁️ Diğer duyu organları: <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a> · <a href="../burun/">Burun ve Koku Alma</a> · Deri <span class="yakinda">yakında</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="yapi"><span class="no">2</span>Dilin yapısı</button>
+    <button data-adim="yakin"><span class="no">3</span>Tat tomurcuğuna yakından</button>
+    <button data-adim="yol"><span class="no">4</span>Tat nasıl algılanır?</button>
+    <button data-adim="deney"><span class="no">5</span>Tat deneyleri</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="yapi">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DİLİN YAPISI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart modul" id="m-yapi" style="--oran:1.4198">
+      <h2>Dilin yapısı</h2>
+      <div class="metin">
+        <p>Tat alma organı olan dil; <b>konuşma, beslenme ve yutmaya</b> yardımcı olur. Üzeri <b>epitel doku</b> ile örtülüdür. <span class="sayfa-no">(s. 58)</span></p>
+        <p>Dil üzerinde ve ağız boşluğunda <b>papilla</b> denilen çıkıntılarda tadın algılanmasını sağlayan <b>tat tomurcukları</b> yer alır. <span class="sayfa-no">(s. 58, Görsel 1.5.19)</span></p>
+      </div>
+      <div class="bul-panel"></div>
+      <div class="foto">
+        <img src="dil-yapi.webp" width="2408" height="1696" alt="Dilin üstten görünüşü: dilin arka kısmında V biçiminde dizilmiş iri, halka biçimli papillalar, yüzeyde küçük papillalar ve sağ yanda kasların görüldüğü bir pencere; sağda iki büyüteç: üstte bir papillanın kesiti ve duvarlarındaki tat tomurcukları, altta tek bir tat tomurcuğunun yakından görünüşü">
+        <svg id="svg-yapi" viewBox="0 0 2408 1696" role="img" aria-label="Dilin yapısı; yapılara dokun"></svg>
+      </div>
+      <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler ve vurgular kodla eklenmiştir.</p>
+      <p class="ince" style="margin:10px 0 4px">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
+      <div class="kontrol"></div>
+      <div class="parca-kart"></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="yakin">Sonraki adım: Tat tomurcuğuna yakından →</button></div>
+  </section>
+
+  <!-- 3. TAT TOMURCUĞUNA YAKINDAN -->
+  <section class="bolum" id="b-yakin">
+    <div class="kart modul" id="m-tomurcuk" style="--oran:1.0371">
+      <h2>Tat tomurcuğuna yakından bakış</h2>
+      <p class="metin">Tat tomurcukları <b>kemoreseptör</b> ve <b>destek hücrelerden</b> oluşur. Kemoreseptörler, tat alma sinirleri ile bağlantılıdır. Bu reseptörler yalnızca <b>sıvı içinde çözünmüş</b> tat moleküllerini algılayabilir. Çiğneme sırasında <b>tükürükte çözünen</b> maddeler kemoreseptörleri uyarır ve uyartıyı başlatır. <span class="sayfa-no">(s. 59)</span></p>
+      <div class="bul-panel"></div>
+      <div class="iki">
+        <div>
+          <div class="foto" style="background:#FBFCF7">
+            <img src="dil-tomurcuk.webp" width="810" height="781" alt="Tek bir tat tomurcuğunun kesiti: üstte dil yüzeyine açılan por ve pordan uzanan ince uçlar, ortada uzun kemoreseptör hücreleri, kenarlarda destek hücreleri, çevrede epitel doku hücreleri, altta tat tomurcuğundan çıkan sarı duyu nöronları">
+            <svg id="svg-tomurcuk" viewBox="0 0 810 781" role="img" aria-label="Tat tomurcuğu; yapılara dokun"></svg>
+          </div>
+          <p class="gorsel-not">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; etiketler, vurgular ve molekül animasyonu kodla eklenmiştir.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">🍬 Şekeri dilinin üstüne koy</h3>
+          <div class="satir">
+            <button class="dugme on" data-tukuruk="1">💧 Tükürük var</button>
+            <button class="dugme" data-tukuruk="0">🚫 Dil kurutulmuş</button>
+          </div>
+          <div class="satir" style="margin-top:8px">
+            <button class="dugme ana" id="tm-gonder">🍬 Şeker molekülleri gelsin</button>
+          </div>
+          <p class="metin" id="tm-yazi" style="margin-top:10px;min-height:4.8em"></p>
+          <p class="ince" style="margin:10px 0 4px">Görselde bir yapıya dokun ya da aşağıdan seç.</p>
+          <div class="kontrol"></div>
+          <div class="parca-kart"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Koku reseptörü ile tat reseptörü</h2>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th></th><th>👃 Koku reseptörleri</th><th>👅 Tat reseptörleri</th></tr></thead>
+          <tbody>
+            <tr><th>Reseptör türü</th><td>Kemoreseptör</td><td>Kemoreseptör</td></tr>
+            <tr><th>Bulunduğu yer</th><td>Burnun üst kısmındaki sarı bölge</td><td>Papillalardaki tat tomurcukları</td></tr>
+            <tr><th>Algıladığı maddeler</th><td>Uçucu ve <b>mukusta</b> çözünebilen kimyasallar</td><td>Sıvı içinde (<b>tükürükte</b>) çözünmüş tat molekülleri</td></tr>
+            <tr><th>Uyartının yolu</th><td>Koku soğancığı → beyin kabuğu (<b>talamusa uğramaz</b>)</td><td>Duyu sinirleri → <b>talamus</b> → beyin kabuğu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ince" style="margin:4px 0 0">Kaynak: ders kitabı s. 58-59.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="yol">Sonraki adım: Tat nasıl algılanır? →</button></div>
+  </section>
+
+  <!-- 4. TAT NASIL ALGILANIR -->
+  <section class="bolum" id="b-yol">
+    <div class="kart">
+      <h2>Tat nasıl algılanır?</h2>
+      <p class="metin">Oluşan uyartılar duyu sinirleriyle <b>önce talamusa</b> ardından da <b>beyin kabuğundaki tat alma merkezine</b> ulaşır. Böylece maddenin tadı algılanır. <span class="sayfa-no">(s. 59, Şema 1.5.4)</span></p>
+      <div class="sahne"><svg id="svg-yol" viewBox="0 0 1000 440" role="img" aria-label="Tat ve koku uyartılarının beyne giden yollarının karşılaştırması"></svg></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="yol-basla">▶️ Limonu tat, kokusunu al</button>
+        <span class="ince">İki uyartının yolunu yan yana izle. Süreler temsilîdir.</span>
+      </div>
+      <ol class="basamak" id="yol-basamak">
+        <li data-n="1">Çiğneme sırasında besindeki maddeler <b>tükürükte çözünür</b>.</li>
+        <li data-n="2">Çözünen <b>tat molekülleri</b>, dildeki <b>papillalarda</b> bulunan <b>tat tomurcuklarına</b> ulaşır.</li>
+        <li data-n="3">Tat molekülleri <b>kemoreseptörleri</b> uyarır ve uyartı başlar.</li>
+        <li data-n="4">Uyartılar duyu sinirleriyle <b>önce talamusa</b> ulaşır.</li>
+        <li data-n="5">Uyartılar talamustan <b>beyin kabuğundaki tat alma merkezine</b> ulaşır; tat algılanır.</li>
+      </ol>
+    </div>
+    <div class="kart">
+      <h2>✅ Kontrol noktası: Şema 1.5.4</h2>
+      <p class="metin">Tat alma olayının gerçekleşme sırasını kutulara yerleştir. Aşağıdaki seçeneklerden sırayla dokun. <span class="sayfa-no">(s. 59)</span></p>
+      <div class="kutular" id="sira-kutular"></div>
+      <div class="secmeler" id="sira-secmeler"></div>
+      <div id="sira-geri"></div>
+      <button class="dugme" id="sira-yeniden" style="margin-top:8px">Yeniden başlat</button>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="deney">Sonraki adım: Tat deneyleri →</button></div>
+  </section>
+
+  <!-- 5. TAT DENEYLERİ -->
+  <section class="bolum" id="b-deney">
+    <div class="kart">
+      <h2>👅 Dilin hangi bölgesi hangi tadı algılar?</h2>
+      <p class="metin">Bir tat seç, sonra dilin istediğin bir bölgesine dokunarak damlat. Farklı bölgeleri dene ve tadın algılanıp algılanmadığına bak.</p>
+      <div class="satir" id="tat-secim"></div>
+      <div class="iki" style="margin-top:10px">
+        <div class="sahne"><svg id="svg-tat" viewBox="0 0 900 650" role="img" aria-label="Dilin üstten çizimi; seçtiğin tadı dilin bir bölgesine damlatmak için dokun"></svg></div>
+        <div>
+          <p class="metin" id="tat-yazi" style="margin-top:0;min-height:3.2em"></p>
+          <div class="tablo-kap">
+            <table class="ozet" id="tat-tablo" style="min-width:0;text-align:center"></table>
+          </div>
+          <div id="tat-sonuc"></div>
+          <button class="dugme" id="tat-sifir" style="margin-top:8px">Dili temizle</button>
+        </div>
+      </div>
+      <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Eski kaynaklarda dilin ucunun yalnızca tatlıyı, kenarlarının yalnızca ekşi ve tuzluyu, arkasının yalnızca acıyı algıladığını gösteren bir “tat haritası” yer alırdı. Bu harita 1900'lerin başındaki bir araştırmanın yanlış yorumlanmasından doğmuştur ve doğru değildir: her tat tomurcuğunda farklı tatları algılayan kemoreseptörler bulunur.</div>
+    </div>
+
+    <div class="kart">
+      <h2>🍽️ Tadı başka neler etkiler?</h2>
+      <p class="metin">Besinin <b>görünüşü, kokusu, soğuk ya da sıcak olması</b> tadın alınmasında etkilidir. Örneğin kokusu alınamayan besinlerin tadı da tam olarak algılanamaz. Bu durum beyindeki koku merkezinin tat merkezine yakın olmasıyla da ilişkilidir. <span class="sayfa-no">(s. 59)</span></p>
+      <div class="iki">
+        <div>
+          <h3>🤧 Burun tıkalıyken</h3>
+          <div class="satir">
+            <button class="dugme on" data-nezle="0">🙂 Sağlıklı burun</button>
+            <button class="dugme" data-nezle="1">🤧 Nezle: burun tıkalı</button>
+          </div>
+          <div class="cubuklar">
+            <div class="cubuk"><b>👃 Koku alma</b><div class="ic"><i id="nz-koku" style="width:100%;background:#5C8DD6"></i></div><span id="nz-koku-y">Güçlü</span></div>
+            <div class="cubuk"><b>👅 Tat alma</b><div class="ic"><i id="nz-tat" style="width:100%;background:#D6745C"></i></div><span id="nz-tat-y">Tam</span></div>
+          </div>
+          <p class="ince" style="margin:8px 0 0">Koku alma duyusu nezle, grip, soğuk algınlığı gibi nedenlerle etkilenirse tat alma duyusu azalır. <span class="sayfa-no">(s. 59)</span></p>
+        </div>
+        <div>
+          <h3>👵 Yaş ilerledikçe</h3>
+          <div class="kaydir"><span>Yaş: <b id="yas-deger">15</b></span><input type="range" id="yas" min="10" max="85" value="15" aria-label="Yaş"></div>
+          <div class="cubuklar">
+            <div class="cubuk"><b>Tat tomurcuğu sayısı</b><div class="ic"><i id="yas-tom" style="width:100%;background:#C9873A"></i></div><span id="yas-tom-y">Çok</span></div>
+            <div class="cubuk"><b>👅 Tat duyusu</b><div class="ic"><i id="yas-tat" style="width:100%;background:#D6745C"></i></div><span id="yas-tat-y">Güçlü</span></div>
+          </div>
+          <p class="ince" style="margin:8px 0 0">Yaşlanmaya bağlı olarak dildeki tat tomurcuğu sayısı azaldığı için tat duyusu zayıflar. <span class="sayfa-no">(s. 59)</span> Çubuklar temsilîdir, ölçüm değildir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h2>🌡️ Dil yalnızca tadı mı algılar?</h2>
+      <p class="metin">Dilde yiyeceklerin sıcaklık farkı, sertlik oranı gibi durumlarını algılayan <b>termoreseptör</b> ve <b>mekanoreseptörler</b> de bulunur. <span class="sayfa-no">(s. 59)</span></p>
+      <div class="uc">
+        <div class="oz"><b>🧪 Kemoreseptör</b><span>Tükürükte çözünmüş <b>tat moleküllerini</b> algılar: acı, ekşi, tatlı, tuzlu ve umami.</span></div>
+        <div class="oz"><b>🌡️ Termoreseptör</b><span>Yiyeceklerin <b>sıcaklık farkını</b> algılar: sıcak çorba, soğuk dondurma.</span></div>
+        <div class="oz"><b>🥜 Mekanoreseptör</b><span>Yiyeceklerin <b>sertlik oranını</b> algılar: çıtır fındık, yumuşak muhallebi.</span></div>
+      </div>
+      <div class="oz" style="margin-top:12px;background:#FFF8E6;border-color:#F0D58A"><b>🐭 Bilgi kutusu</b><span>Farenin dili insan dilinden çok daha fazla tat alma reseptörü taşır ve insanın alamadığı tatları alır. <b>Kalsiyum ve karbonatın</b> tadını dahi alabilir. <span class="sayfa-no">(s. 59)</span></span></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonuç →</button></div>
+  </section>
+
+  <!-- 6. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li>Tat alma organı olan <b>dil</b>; konuşma, beslenme ve yutmaya yardımcı olur. Üzeri <b>epitel doku</b> ile örtülüdür.</li>
+        <li>Dil üzerinde ve ağız boşluğunda <b>papilla</b> denilen çıkıntılarda tadın algılanmasını sağlayan <b>tat tomurcukları</b> yer alır.</li>
+        <li>Tat tomurcukları <b>kemoreseptör ve destek hücrelerden</b> oluşur. Kemoreseptörler tat alma sinirleri ile bağlantılıdır.</li>
+        <li>Kemoreseptörler yalnızca <b>sıvı içinde çözünmüş</b> tat moleküllerini algılar; çiğneme sırasında tükürükte çözünen maddeler uyartıyı başlatır.</li>
+        <li>Tat alma sırası: tat molekülleri → dil → papilla → tat tomurcuğu → kemoreseptör → <b>talamus</b> → beyin kabuğu. Koku uyartılarından farklı olarak tat uyartıları talamusa uğrar.</li>
+        <li>Dilin her bölgesi <b>acı, ekşi, tatlı ve tuzlu</b> olmak üzere dört temel tadı algılayabilir. <b>Umami</b>, glutamatın (glutamik asit) algılanmasıyla oluşan tattır.</li>
+        <li>Besinin görünüşü, kokusu ve sıcaklığı tadı etkiler. Nezlede ve yaşlanmayla tat duyusu azalır. Dilde <b>termoreseptör ve mekanoreseptörler</b> de bulunur.</li>
+      </ul>
+      <div class="yonlendir"><span>⚡ Reseptör ve duyu nöronu: <a href="../sinirsel-iletim/">Sinirsel İletim</a></span><span>👁️ Diğer duyu organları: <a href="../goz/">Göz ve Görme</a> · <a href="../kulak/">Kulak ve İşitme</a> · <a href="../burun/">Burun ve Koku Alma</a> · Deri <span class="yakinda">yakında</span></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 7. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.5.3 Duyu Organları: Dil (s. 58-59). Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Dil ve tat tomurcuğu görselleri yapay zekâ (Google Gemini) ile üretilmiştir; tat yolu ve dil deneyi çizimleri, tüm vurgular ve animasyonlar kodla özgün olarak çizilmiştir. Animasyon süreleri temsilîdir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function f(v) { return Math.round(v * 10) / 10; }
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" font-size="' + (o.b || 16) + '" text-anchor="' + (o.a || 'middle') + '" fill="' + (o.r || '#26302B') + '"' +
+    (o.w ? ' font-weight="' + o.w + '"' : '') + (o.k ? ' stroke="' + o.k + '" stroke-width="' + (o.kw || 6) + '" paint-order="stroke" stroke-linejoin="round"' : '') + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '>' + t + '</text>';
+}
+function daire(x, y, r, dolgu, kenar, k, ek) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (ek || '') + '/>'; }
+function cizgi(x1, y1, x2, y2, renk, k, ek) { return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + renk + '" stroke-width="' + (k || 2) + '" stroke-linecap="round"' + (ek || '') + '/>'; }
+function elips(e, dolgu, kenar, k, ek) { return '<ellipse cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" rx="' + f(e[2]) + '" ry="' + f(e[3]) + '" transform="rotate(' + (e[4] || 0) + ' ' + f(e[0]) + ' ' + f(e[1]) + ')" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + k + '"' : '') + (ek || '') + '/>'; }
+function noktalar(p) { return p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' '); }
+function cokgen(p, renk, k, ek) { return '<polyline points="' + noktalar(p) + '" fill="none" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round" stroke-linejoin="round"' + (ek || '') + '/>'; }
+function alan(p, dolgu, kenar, k, ek) { return '<polygon points="' + noktalar(p) + '" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="' + k + '" stroke-linejoin="round"' + (ek || '') + '/>'; }
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var VURGU = '#1565C0', VURGU_DOLGU = 'rgba(21,101,192,.16)', YAZI_R = '#0E2A47', SINYAL = '#E53935';
+var MOL_RENK = ['#8E24AA', '#00897B', '#F4511E', '#3949AB'];
+
+/* ---------- yol yardımcıları ---------- */
+function yolHazirla(p) { var L = [0]; for (var i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p: p, L: L, top: L[L.length - 1] }; }
+function yolNokta(Y, u) {
+  var d = cl(u, 0, 1) * Y.top, j = 1;
+  while (j < Y.L.length - 1 && Y.L[j] < d) j++;
+  var t = (d - Y.L[j - 1]) / (Y.L[j] - Y.L[j - 1] || 1);
+  return [lerp(Y.p[j - 1][0], Y.p[j][0], t), lerp(Y.p[j - 1][1], Y.p[j][1], t), j];
+}
+function yolParca(Y, u) { var n = yolNokta(Y, u), a = Y.p.slice(0, n[2]); a.push([n[0], n[1]]); return a; }
+// akan uyartı: geçtiği yer parlar, başta parlak bir nokta
+function akis(Y, u, renk, kal) {
+  if (u <= 0) return '';
+  kal = kal || 1;
+  var a = yolParca(Y, u), s = '';
+  s += cokgen(a, renk, 30 * kal, ' opacity=".35"');
+  s += cokgen(a, renk, 11 * kal);
+  if (u < 1) { var n = yolNokta(Y, u); s += daire(n[0], n[1], 28 * kal, 'rgba(255,255,255,.55)'); s += daire(n[0], n[1], 15 * kal, '#fff', renk, 7 * kal); }
+  return s;
+}
+function segMesafe(x, y, a, b) {
+  var dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? cl(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, 1) : 0;
+  return Math.hypot(x - (a[0] + t * dx), y - (a[1] + t * dy));
+}
+function yolaYakin(p, x, y, r) { for (var i = 1; i < p.length; i++) if (segMesafe(x, y, p[i - 1], p[i]) <= r) return true; return false; }
+function cokgenIcinde(p, x, y) { var ic = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { var a = p[i], b = p[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) ic = !ic; } return ic; }
+function elipsIcinde(e, x, y, k) { k = k || 1; var a = -(e[4] || 0) * Math.PI / 180, dx = x - e[0], dy = y - e[1], u = dx * Math.cos(a) - dy * Math.sin(a), v = dx * Math.sin(a) + dy * Math.cos(a); return (u * u) / (e[2] * e[2] * k * k) + (v * v) / (e[3] * e[3] * k * k) <= 1; }
+function etiketKutu(x, y, t, renk, b) {
+  b = b || 46; var w = t.length * b * 0.53 + 40;
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - b * 0.95) + '" width="' + f(w) + '" height="' + f(b * 1.35) + '" rx="16" fill="rgba(14,42,71,.88)" stroke="' + renk + '" stroke-width="4"/>' + yazi(x, y, t, { b: b, r: '#fff', w: 700 });
+}
+function okBasi(x1, y1, x2, y2, renk, k) {
+  var a = Math.atan2(y2 - y1, x2 - x1), h = 34;
+  return cizgi(x1, y1, x2 - h * 0.6 * Math.cos(a), y2 - h * 0.6 * Math.sin(a), renk, k) +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - h * Math.cos(a) + h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) - h * 0.6 * Math.cos(a)) + ' ' + f(x2 - h * Math.cos(a) - h * 0.6 * Math.sin(a)) + ',' + f(y2 - h * Math.sin(a) + h * 0.6 * Math.cos(a)) + '" fill="' + renk + '"/>';
+}
+
+/* =====================================================================
+   GÖRSEL MODÜLÜ: yapıya dokun, kartı oku, Yapıyı bul oyunu
+   o: { kap, svg, W, H, parca, sira, vurusSira, bolgede(id,x,y,k), vurgu(id), lbl, yb, gorev, kabul, ekCiz, ilk }
+   ===================================================================== */
+function Modul(o) {
+  var kap = $(o.kap), svg = $(o.svg), M = { sec: o.ilk, ad: false, bul: null };
+  var q = function (s) { return kap.querySelector(s); };
+  q('.bul-panel').innerHTML = '<div class="bul-bas"><b>🎯 Yapıyı bul</b><span class="ince">Görevi oku, görselde o yapıya dokun.</span></div>' +
+    '<p class="bul-gorev oyun-ici"></p><div class="bul-geri oyun-ici"></div>' +
+    '<div class="satir"><button class="dugme ana b-basla">Oyunu başlat</button><button class="dugme oyun-ici b-gec" disabled>Bu görevi geç</button>' +
+    '<button class="dugme oyun-ici b-kapat">Oyunu kapat</button><span class="puan oyun-ici b-puan"></span></div>';
+  var d = document.createElement('div'); d.className = 'satir';
+  o.sira.forEach(function (id) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.dataset.p = id; b.textContent = o.parca[id].dugme || o.parca[id].ad;
+    b.addEventListener('click', function () { M.secim(id); });
+    d.appendChild(b);
+  });
+  var a = document.createElement('button'); a.className = 'dugme'; a.textContent = '🏷️ Tüm adları göster';
+  a.addEventListener('click', function () { M.ad = !M.ad; a.classList.toggle('on', M.ad); M.ciz(); });
+  d.appendChild(a);
+  q('.kontrol').appendChild(d);
+
+  M.vurus = function (x, y) {
+    for (var i = 0; i < o.vurusSira.length; i++) if (o.bolgede(o.vurusSira[i], x, y, 1)) return o.vurusSira[i];
+    return null;
+  };
+  M.secim = function (id) {
+    if (!o.parca[id]) return;
+    M.sec = id;
+    kap.querySelectorAll('[data-p]').forEach(function (b) { b.classList.toggle('on', b.dataset.p === id); });
+    var P = o.parca[id], liste = '<ul>' + P.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    q('.parca-kart').innerHTML = '<h3>' + P.ad + '</h3>' +
+      (P.ekKart ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + liste + '</div>' : liste) +
+      (P.s ? '<p class="sayfa-no" style="margin:6px 0 0">(s. ' + P.s + ')</p>' : '') +
+      (P.ek ? '<div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>' + P.ek + '</div>' : '') +
+      (P.git ? '<button class="btn btn-ikincil" style="margin-top:10px" data-git="' + P.git[0] + '"' + (P.git[2] ? ' data-parca="' + P.git[2] + '"' : '') + '>' + P.git[1] + ' →</button>' : '');
+    M.ciz(); hashYaz();
+  };
+  function etiket(id, renk) {
+    var L = o.lbl[id], s = '', ad = o.parca[id].kisa || o.parca[id].ad;
+    if (L[3] != null) s += cizgi(L[0] + (L[2] === 'end' ? 10 : L[2] === 'start' ? -10 : 0), L[1] - o.yb * 0.35, L[3], L[4], renk, 6);
+    if (L[3] != null) s += daire(L[3], L[4], 9, renk);
+    return s + yazi(L[0], L[1], ad, { b: o.yb, a: L[2], r: renk === VURGU ? VURGU : YAZI_R, w: 700, k: '#fff', kw: 12 });
+  }
+  M.ciz = function () {
+    var s = '', v = M.bul ? null : M.sec;
+    if (v) s += o.vurgu(v);
+    if (M.ad && !M.bul) o.sira.forEach(function (id) { s += etiket(id, YAZI_R); });
+    else if (v) s += etiket(v, VURGU);
+    if (M.bul && M.bul.isaret) { var m = M.bul.isaret; s += daire(m[0], m[1], 40, 'none', m[2], 9); }
+    if (o.ekCiz) s += o.ekCiz();
+    svg.innerHTML = s;
+  };
+  svg.addEventListener('pointerdown', function (e) {
+    var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * o.W, y = (e.clientY - r.top) / r.height * o.H;
+    var id = M.vurus(x, y);
+    if (M.bul) {
+      var h = M.bul.liste[M.bul.i];
+      if (h && o.bolgede(h.p, x, y, 1.6)) id = h.p;
+      bulCevap(id, x, y); return;
+    }
+    if (id) M.secim(id);
+  });
+  function kabul(id, p) { return id === p || (o.kabul && o.kabul(id, p)); }
+  function bulYeni() {
+    var B = M.bul;
+    if (B.i >= B.liste.length) {
+      q('.bul-gorev').textContent = '🎉 Oyun bitti!';
+      q('.bul-geri').innerHTML = '<div class="geri iyi">' + B.liste.length + ' görevden <b>' + B.dogru + '</b> tanesini ilk denemede buldun.</div>';
+      q('.b-gec').disabled = true; q('.b-basla').textContent = 'Yeniden oyna';
+      M.bul = null; M.ciz(); return;
+    }
+    B.deneme = 0; B.isaret = null;
+    q('.bul-gorev').textContent = (B.i + 1) + '/' + B.liste.length + ' · ' + B.liste[B.i].t;
+    q('.bul-geri').innerHTML = '';
+    q('.b-puan').textContent = 'Puan: ' + B.dogru;
+    M.ciz();
+  }
+  function bulCevap(id, x, y) {
+    var B = M.bul, g = B.liste[B.i];
+    if (id && kabul(id, g.p)) {
+      if (B.deneme === 0) B.dogru++;
+      q('.bul-geri').innerHTML = '<div class="geri iyi"><b>Doğru: ' + o.parca[g.p].ad + '.</b></div>';
+      B.isaret = [x, y, '#2E7D3A']; M.ciz();
+      B.i++; setTimeout(bulYeni, 1100);
+    } else {
+      B.deneme++;
+      B.isaret = [x, y, '#C62828'];
+      q('.bul-geri').innerHTML = '<div class="geri kotu">' + (id ? 'Burası <b>' + o.parca[id].ad + '</b>. ' : 'Orada aradığımız bir yapı yok. ') + 'Tekrar dene.</div>';
+      M.ciz();
+    }
+  }
+  q('.b-basla').addEventListener('click', function () {
+    M.bul = { liste: karistir(o.gorev), i: 0, dogru: 0, deneme: 0, isaret: null };
+    q('.b-gec').disabled = false; this.textContent = 'Baştan başlat';
+    kap.classList.add('oyunda');
+    bulYeni();
+    q('.bul-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  q('.b-gec').addEventListener('click', function () { if (!M.bul) return; M.bul.i++; bulYeni(); });
+  q('.b-kapat').addEventListener('click', function () {
+    M.bul = null; kap.classList.remove('oyunda');
+    q('.b-basla').textContent = 'Oyunu başlat'; q('.b-gec').disabled = true;
+    q('.bul-gorev').textContent = ''; q('.bul-geri').innerHTML = ''; M.ciz();
+  });
+  return M;
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+var MODUL = {};
+function hashYaz() {
+  var h = '#bolum=' + aktifBolum;
+  if (aktifBolum === 'yapi' && MODUL.yapi && MODUL.yapi.sec) h += '&parca=' + MODUL.yapi.sec;
+  if (aktifBolum === 'yakin' && MODUL.tomurcuk && MODUL.tomurcuk.sec) h += '&parca=' + MODUL.tomurcuk.sec;
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  hashYaz();
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  var hedef = b.dataset.git;
+  if (b.dataset.parca) { var m = hedef === 'yapi' ? MODUL.yapi : hedef === 'yakin' ? MODUL.tomurcuk : null; if (m) m.secim(b.dataset.parca); }
+  adimaGit(hedef);
+});
+
+/* =====================================================================
+   2. DİLİN YAPISI (görsel 2408 × 1696)
+   ===================================================================== */
+var C_UST = [1827, 445, 388], C_ALT = [1825, 1320, 395];
+var OFS = [1420, 915]; // tat tomurcuğu kırpıntısının büyük görseldeki yeri
+var P_DIL = [[300, 700], [480, 650], [700, 640], [940, 650], [1110, 700], [1115, 900], [1100, 1200], [1080, 1400], [1020, 1540], [930, 1650], [800, 1696], [600, 1696], [500, 1640], [390, 1500], [330, 1300], [270, 1100], [268, 900]];
+var P_KAS = [[690, 910], [900, 940], [1080, 1060], [1080, 1390], [975, 1530], [860, 1670], [700, 1650], [690, 1200]];
+var PAP_V = [[444, 834], [490, 810], [540, 766], [600, 736], [664, 706], [744, 708], [818, 748], [880, 786], [932, 832]];
+var PAP_HALKA = [[818, 748, 60], [566, 1200, 60]];
+var UST_TOM = [[1705, 495, 42, 78, 0], [1905, 495, 42, 78, 0]];
+var UST_NORON = [
+  [[1715, 565], [1722, 640], [1690, 700], [1640, 760]], [[1765, 545], [1758, 625], [1725, 690]],
+  [[1890, 565], [1880, 640], [1915, 700], [1965, 760]], [[1850, 545], [1855, 625], [1890, 700]]
+];
+// tat tomurcuğu kırpıntısındaki yapılar (kırpıntı koordinatı, 810 × 781)
+var T_TOM = [402, 415, 175, 225, 0];
+var T_POR = [402, 160, 72, 40, 0];
+var T_KEMO = [405, 385, 95, 190, 0];
+var T_DESTEK = [[268, 430, 40, 170, 0], [542, 430, 40, 170, 0]];
+var T_DAIRE = [405, 405, 395];
+var T_NORON = [
+  [[300, 775], [350, 685], [370, 625], [340, 555], [325, 485]],
+  [[370, 625], [420, 585], [460, 535], [495, 485], [510, 425]],
+  [[380, 745], [480, 705], [580, 695], [640, 675]]
+];
+function kaydir(p, o) { return p.map(function (q) { return [q[0] + o[0], q[1] + o[1]]; }); }
+function elKaydir(e, o) { return [e[0] + o[0], e[1] + o[1], e[2], e[3], e[4]]; }
+var ALT_TOM = elKaydir(T_TOM, OFS), ALT_NORON = T_NORON.map(function (p) { return kaydir(p, OFS); });
+
+var YAPI_PARCA = {
+  dil: { ad: 'Dil', m: ['Tat alma organıdır; <b>konuşma, beslenme ve yutmaya</b> yardımcı olur.', 'Üzeri <b>epitel doku</b> ile örtülüdür.', 'Dilde tat tomurcuklarının yanında yiyeceklerin sıcaklık farkını ve sertlik oranını algılayan <b>termoreseptör ve mekanoreseptörler</b> de bulunur.'], s: '58-59' },
+  papilla: { ad: 'Papilla', m: ['Dil üzerinde ve ağız boşluğunda bulunan <b>çıkıntılardır</b>.', 'Tadın algılanmasını sağlayan <b>tat tomurcukları</b> papillalarda yer alır.', 'Görselde dilin arka kısmında V biçiminde dizilmiş iri, halka biçimli çıkıntılar ve dilin yüzeyindeki küçük kabarıklıklar papilladır.'], s: '58',
+    ek: 'Papillaların biçimi ve büyüklüğü farklıdır. Dilin arkasında V biçiminde dizilen iri papillalar çok sayıda tat tomurcuğu taşır. Dile pürüzlü görünüşünü veren ince, sivri papillalarda ise tat tomurcuğu bulunmaz; bunlar üst büyüteçte papillanın çevresinde görülür.', git: ['yapi', 'Papillanın kesitine bak', 'ust'] },
+  tomurcuk: { ad: 'Tat tomurcuğu', m: ['Tadın algılanmasını sağlayan yapılardır; <b>papillalarda</b> yer alır.', '<b>Kemoreseptör</b> ve <b>destek hücrelerinden</b> oluşur.', 'Üst büyüteçte papillanın duvarlarındaki tat tomurcukları, alt büyüteçte tek bir tat tomurcuğunun yakından görünüşü var.'], s: '58-59', git: ['yakin', 'Tat tomurcuğuna yakından bak', 'kemo'] },
+  sinir: { ad: 'Duyu nöronu', m: ['Kemoreseptörler <b>tat alma sinirleri</b> ile bağlantılıdır.', 'Oluşan uyartılar duyu sinirleriyle önce <b>talamusa</b>, ardından beyin kabuğundaki <b>tat alma merkezine</b> ulaşır.', 'Görselde tat tomurcuklarından aşağı uzanan sarı lifler.'], s: '59', git: ['yol', 'Uyartının yolunu izle'] },
+  kas: { ad: 'Dil kasları', ekKart: true, m: ['Dilin içi büyük ölçüde <b>çizgili kas</b> demetlerinden oluşur. Bu kaslar dili her yöne hareket ettirir; konuşma, çiğneme ve yutma sırasında dilin hareketi bu kaslarla sağlanır.', 'Görselde açılan pencerede kas demetlerinin arasında sinirler (sarı) ve kan damarları (kırmızı, mavi) görülüyor.'] },
+  ust: { ad: 'Büyüteç: papillanın kesiti', kisa: 'Büyüteç: papillanın kesiti', dugme: 'Üst büyüteç', m: ['Dilin arkasındaki iri bir papillanın kesiti.', 'Papillanın yan duvarlarında <b>tat tomurcukları</b> yer alır; tat tomurcuklarından aşağı doğru <b>duyu nöronları</b> (sarı) uzanır.'], s: '58' },
+  alt: { ad: 'Büyüteç: tat tomurcuğu', kisa: 'Büyüteç: tat tomurcuğu', dugme: 'Alt büyüteç', m: ['Dilin yüzeyindeki bir papilladaki <b>tat tomurcuğunun</b> yakından görünüşü.', 'Tat tomurcuğu <b>epitel doku</b> içinde yer alır; üst kısmındaki <b>por</b> dil yüzeyine açılır.'], s: '58', git: ['yakin', 'Yakından incele', 'por'] }
+};
+var YAPI_LBL = {
+  dil: [440, 1040, 'middle', null], papilla: [230, 1330, 'middle', 540, 1225], tomurcuk: [1290, 1130, 'middle', 1650, 1280],
+  sinir: [1290, 640, 'middle', 1716, 605], kas: [1200, 1610, 'start', 1000, 1460], ust: [1827, 900, 'middle', null], alt: [1827, 1680, 'middle', null]
+};
+var YAPI_GOREV = [
+  { t: 'Tat alma organı; konuşma, beslenme ve yutmaya yardımcı olur.', p: 'dil' },
+  { t: 'Dil üzerindeki, tat tomurcuklarını taşıyan çıkıntılar.', p: 'papilla' },
+  { t: 'Kemoreseptör ve destek hücrelerinden oluşan, tadı algılayan yapı.', p: 'tomurcuk' },
+  { t: 'Tat tomurcuklarından uyartıyı götüren sarı lifler.', p: 'sinir' },
+  { t: 'Bir papillanın kesitini yakından gösteren büyüteç.', p: 'ust' },
+  { t: 'Tek bir tat tomurcuğunu yakından gösteren büyüteç.', p: 'alt' }
+];
+function yapiBolgede(id, x, y, k) {
+  k = k || 1;
+  var i;
+  switch (id) {
+    case 'sinir':
+      for (i = 0; i < UST_NORON.length; i++) if (yolaYakin(UST_NORON[i], x, y, 22 * k)) return true;
+      for (i = 0; i < ALT_NORON.length; i++) if (yolaYakin(ALT_NORON[i], x, y, 22 * k)) return true;
+      return false;
+    case 'tomurcuk': return elipsIcinde(UST_TOM[0], x, y, k) || elipsIcinde(UST_TOM[1], x, y, k) || elipsIcinde(ALT_TOM, x, y, k);
+    case 'papilla':
+      if (yolaYakin(PAP_V, x, y, 36 * k)) return true;
+      for (i = 0; i < PAP_HALKA.length; i++) if (Math.hypot(x - PAP_HALKA[i][0], y - PAP_HALKA[i][1]) < PAP_HALKA[i][2] * k) return true;
+      return false;
+    case 'kas': return cokgenIcinde(P_KAS, x, y);
+    case 'ust': return Math.hypot(x - C_UST[0], y - C_UST[1]) < C_UST[2];
+    case 'alt': return Math.hypot(x - C_ALT[0], y - C_ALT[1]) < C_ALT[2];
+    case 'dil': return cokgenIcinde(P_DIL, x, y);
+  }
+  return false;
+}
+function yapiVurgu(id) {
+  var r = VURGU, d = VURGU_DOLGU, k = ' class="nabiz"', s = '';
+  if (id === 'dil') return alan(P_DIL, d, r, 9, k);
+  if (id === 'kas') return alan(P_KAS, 'rgba(255,214,0,.22)', r, 9, k);
+  if (id === 'papilla') {
+    PAP_V.forEach(function (p) { s += daire(p[0], p[1], 30, d, r, 7); });
+    PAP_HALKA.forEach(function (p) { s += daire(p[0], p[1], p[2] + 6, 'none', r, 9); });
+    return '<g' + k + '>' + s + '</g>';
+  }
+  if (id === 'tomurcuk') return '<g' + k + '>' + elips(UST_TOM[0], 'rgba(255,214,0,.3)', r, 8) + elips(UST_TOM[1], 'rgba(255,214,0,.3)', r, 8) + elips(ALT_TOM, 'rgba(255,214,0,.18)', r, 10) + '</g>';
+  if (id === 'sinir') {
+    UST_NORON.concat(ALT_NORON).forEach(function (p) { s += cokgen(p, '#FFEB3B', 30, ' opacity=".55"') + cokgen(p, r, 8); });
+    return '<g' + k + '>' + s + '</g>';
+  }
+  if (id === 'ust') return daire(C_UST[0], C_UST[1], C_UST[2], 'none', r, 14, k);
+  if (id === 'alt') return daire(C_ALT[0], C_ALT[1], C_ALT[2], 'none', r, 14, k);
+  return '';
+}
+MODUL.yapi = Modul({
+  kap: '#m-yapi', svg: '#svg-yapi', W: 2408, H: 1696, parca: YAPI_PARCA, ilk: 'papilla', yb: 54,
+  sira: ['dil', 'papilla', 'tomurcuk', 'sinir', 'kas', 'ust', 'alt'],
+  vurusSira: ['sinir', 'tomurcuk', 'papilla', 'kas', 'ust', 'alt', 'dil'],
+  bolgede: yapiBolgede, vurgu: yapiVurgu, lbl: YAPI_LBL, gorev: YAPI_GOREV,
+  kabul: function (id, p) { return p === 'papilla' && id === 'ust'; }
+});
+
+/* =====================================================================
+   3. TAT TOMURCUĞUNA YAKINDAN (kırpıntı 810 × 781)
+   ===================================================================== */
+var TOM_PARCA = {
+  tomurcuk: { ad: 'Tat tomurcuğu', m: ['Tadın algılanmasını sağlayan yapıdır; papillalarda yer alır.', '<b>Kemoreseptör</b> ve <b>destek hücrelerden</b> oluşur.', 'Epitel doku içinde bulunur; üstteki por ile dil yüzeyine açılır.'], s: '58-59' },
+  por: { ad: 'Por', m: ['Tat tomurcuğunun dil yüzeyine açılan <b>deliğidir</b> (Görsel 1.5.19).', 'Tükürükte çözünen tat molekülleri pordan girerek kemoreseptörlerin pora uzanan uçlarına ulaşır.'], s: '58' },
+  kemo: { ad: 'Kemoreseptörler', m: ['Tat tomurcuğundaki <b>tat alma reseptörleridir</b>; kimyasal maddeleri algılar.', 'Yalnızca <b>sıvı içinde çözünmüş</b> tat moleküllerini algılayabilir. Çiğneme sırasında tükürükte çözünen maddeler kemoreseptörleri uyarır ve uyartıyı başlatır.', '<b>Tat alma sinirleri</b> ile bağlantılıdır.'], s: '59',
+    ek: 'Koku reseptörleri özelleşmiş sinir hücreleridir ve aksonları doğrudan beyne uzanır. Tat kemoreseptörleri ise sinir hücresi değildir; oluşan uyartıyı kendilerine bağlanan duyu nöronlarına aktarır.' },
+  destek: { ad: 'Destek hücresi', m: ['Tat tomurcuğunda kemoreseptörlerin yanında bulunur.', 'Tat tomurcukları kemoreseptör ve <b>destek hücrelerden</b> oluşur.'], s: '59', ek: 'Destek hücreleri tadı algılamaz; kemoreseptörleri destekler.' },
+  noron: { ad: 'Duyu nöronu', m: ['Kemoreseptörler <b>tat alma sinirleri</b> ile bağlantılıdır.', 'Oluşan uyartılar duyu sinirleriyle önce <b>talamusa</b>, ardından beyin kabuğundaki <b>tat alma merkezine</b> ulaşır.'], s: '59', git: ['yol', 'Uyartının yolunu izle'] },
+  epitel: { ad: 'Epitel doku', m: ['Dilin üzerini <b>epitel doku</b> örter.', 'Tat tomurcukları bu epitel dokunun içinde yer alır.'], s: '58' }
+};
+var TOM_LBL = {
+  tomurcuk: [130, 45, 'middle', 255, 330], por: [405, 36, 'middle', 402, 150], destek: [690, 45, 'middle', 548, 430],
+  epitel: [110, 405, 'middle', null], kemo: [130, 748, 'middle', 385, 470], noron: [690, 752, 'middle', 565, 694]
+};
+var TOM_GOREV = [
+  { t: 'Tükürükte çözünen moleküllerin tat tomurcuğuna girdiği açıklık.', p: 'por' },
+  { t: 'Sıvı içinde çözünmüş tat moleküllerini algılayan hücreler.', p: 'kemo' },
+  { t: 'Tat tomurcuğunda kemoreseptörlerin yanında bulunan hücreler.', p: 'destek' },
+  { t: 'Uyartıyı tat tomurcuğundan talamusa doğru götüren nöron.', p: 'noron' },
+  { t: 'Tat tomurcuğunu çevreleyen, dilin üzerini örten doku.', p: 'epitel' },
+  { t: 'Kemoreseptör ve destek hücrelerinden oluşan yapının tamamı.', p: 'tomurcuk' }
+];
+function tomBolgede(id, x, y, k) {
+  k = k || 1;
+  var i;
+  switch (id) {
+    case 'por': return elipsIcinde(T_POR, x, y, k);
+    case 'noron':
+      for (i = 0; i < T_NORON.length; i++) if (yolaYakin(T_NORON[i], x, y, 16 * k)) return true;
+      return false;
+    case 'kemo': return elipsIcinde(T_KEMO, x, y, k);
+    case 'destek': return elipsIcinde(T_DESTEK[0], x, y, k) || elipsIcinde(T_DESTEK[1], x, y, k);
+    case 'tomurcuk': return elipsIcinde(T_TOM, x, y, k);
+    case 'epitel': return Math.hypot(x - T_DAIRE[0], y - T_DAIRE[1]) < T_DAIRE[2] && y > 60 && y < 615 && !elipsIcinde(T_TOM, x, y, 1.04);
+  }
+  return false;
+}
+function tomVurgu(id) {
+  var r = VURGU, d = VURGU_DOLGU, k = ' class="nabiz"', s = '';
+  if (id === 'por') return elips(T_POR, d, r, 5, k);
+  if (id === 'kemo') return elips(T_KEMO, 'rgba(255,214,0,.25)', r, 5, k);
+  if (id === 'destek') return '<g' + k + '>' + elips(T_DESTEK[0], d, r, 5) + elips(T_DESTEK[1], d, r, 5) + '</g>';
+  if (id === 'tomurcuk') return elips(T_TOM, 'rgba(255,214,0,.16)', r, 6, k);
+  if (id === 'noron') { T_NORON.forEach(function (p) { s += cokgen(p, '#FFEB3B', 18, ' opacity=".55"') + cokgen(p, r, 5); }); return '<g' + k + '>' + s + '</g>'; }
+  if (id === 'epitel') {
+    var c = T_DAIRE, e = T_TOM;
+    var yol = 'M ' + (c[0] - c[2]) + ' ' + c[1] + ' a ' + c[2] + ' ' + c[2] + ' 0 1 0 ' + (2 * c[2]) + ' 0 a ' + c[2] + ' ' + c[2] + ' 0 1 0 ' + (-2 * c[2]) + ' 0 Z ' +
+      'M ' + (e[0] - e[2]) + ' ' + e[1] + ' a ' + e[2] + ' ' + e[3] + ' 0 1 0 ' + (2 * e[2]) + ' 0 a ' + e[2] + ' ' + e[3] + ' 0 1 0 ' + (-2 * e[2]) + ' 0 Z';
+    return '<defs><clipPath id="ep-kirp"><rect x="0" y="60" width="810" height="555"/></clipPath></defs><path d="' + yol + '" fill-rule="evenodd" fill="' + d + '" stroke="' + r + '" stroke-width="5" clip-path="url(#ep-kirp)"' + k + '/>';
+  }
+  return '';
+}
+
+// molekül animasyonu: tükürük var / dil kurutulmuş
+var TM = { t: -1, islak: true, mol: [] };
+var TM_R = [yolHazirla(T_NORON[0].slice().reverse()), yolHazirla(T_NORON[1].slice().reverse().concat([[350, 685], [300, 775]]))];
+var TM_RENK = ['#D81B60', '#8E24AA', '#3949AB', '#00897B', '#F4511E'];
+function tmKur() {
+  TM.mol = [];
+  for (var i = 0; i < 10; i++) {
+    var sx = 255 + i * 33, sy = -30 - (i % 3) * 28, p;
+    if (TM.islak) p = [[sx, sy], [lerp(sx, 405, 0.5), 66], [400 + ((i % 5) - 2) * 10, 150], [404 + ((i % 5) - 2) * 16, 172 + (i % 3) * 22]];
+    else p = [[sx, sy], [sx, 84 + (i % 3) * 5]];
+    TM.mol.push({ Y: yolHazirla(p), g: i * 0.08, r: TM_RENK[i % 5] });
+  }
+}
+function tmEkCiz() {
+  var s = '', t = TM.t;
+  if (TM.islak) {
+    s += '<defs><clipPath id="tm-kirp"><circle cx="405" cy="405" r="392"/></clipPath></defs>';
+    s += alan([[120, 96], [260, 72], [405, 64], [550, 72], [690, 96], [690, 118], [550, 100], [450, 98], [405, 116], [360, 98], [260, 100], [120, 118]], 'rgba(66,165,245,.30)', 'rgba(30,136,229,.6)', 3, ' clip-path="url(#tm-kirp)"');
+    s += yazi(560, 62, 'Tükürük', { b: 22, w: 700, r: '#1565C0', k: '#fff', kw: 6 });
+  }
+  if (t < 0) return s;
+  TM.mol.forEach(function (m) {
+    var u = cl((t - m.g) / (TM.islak ? 1.8 : 1.2), 0, 1), n = yolNokta(m.Y, u * u * (3 - 2 * u));
+    if (TM.islak) s += daire(n[0], n[1], 15, 'rgba(144,202,249,.55)') + daire(n[0], n[1], 8, m.r, '#fff', 2.5);
+    else s += '<rect x="' + f(n[0] - 9) + '" y="' + f(n[1] - 9) + '" width="18" height="18" rx="2" fill="' + m.r + '" stroke="#fff" stroke-width="2.5" transform="rotate(' + ((m.g * 300) % 90) + ' ' + f(n[0]) + ' ' + f(n[1]) + ')"/>';
+  });
+  if (TM.islak) {
+    if (t > 2.2) s += elips(T_KEMO, 'rgba(229,57,53,' + f(0.14 + 0.1 * Math.sin(t * 6)) + ')', SINYAL, 4);
+    if (t > 2.6) { s += akis(TM_R[0], (t - 2.6) / 1.4, SINYAL, 0.6); s += akis(TM_R[1], (t - 2.75) / 1.4, SINYAL, 0.6); }
+    if (t > 2.2 && t < 3.8) s += etiketKutu(405, 40, 'Kemoreseptörler uyarıldı!', '#FFCDD2', 24);
+    if (t > 3.8) s += etiketKutu(405, 742, 'Uyartı talamusa ↓', '#FFCDD2', 24);
+  } else if (t > 1.5) s += etiketKutu(405, 40, 'Çözünmedi: uyartı oluşmadı', '#FFE0B2', 24);
+  return s;
+}
+function tmYazi() {
+  var t = TM.t, y;
+  if (t < 0) y = TM.islak ? 'Dilin yüzeyi tükürükle ıslak. Şeker moleküllerini gönder ve ne olduğunu izle.' : 'Dilin yüzeyi kurutulmuş: tükürük yok. Şeker moleküllerini gönder ve ne olduğunu izle.';
+  else if (TM.islak) y = t < 2.2 ? 'Şeker <b>tükürükte çözündü</b>; çözünen moleküller pordan tat tomurcuğuna giriyor…' : t < 3.8 ? 'Çözünmüş moleküller <b>kemoreseptörleri uyardı</b>: uyartı başladı ve duyu nöronlarına geçiyor.' : 'Uyartı duyu nöronlarıyla önce <b>talamusa</b>, sonra beyin kabuğundaki <b>tat alma merkezine</b> gider: <b>tatlı</b> tadı algılanır.';
+  else y = t < 1.5 ? 'Şeker kristalleri kuru dilin yüzeyine düşüyor…' : 'Tükürük olmadığı için şeker <b>çözünmedi</b>; moleküller pordan giremedi, kemoreseptörler uyarılmadı: <b>tat alınamaz</b>. Kemoreseptörler yalnızca sıvı içinde çözünmüş tat moleküllerini algılayabilir.';
+  if ($('#tm-yazi').innerHTML !== y) $('#tm-yazi').innerHTML = y;
+}
+MODUL.tomurcuk = Modul({
+  kap: '#m-tomurcuk', svg: '#svg-tomurcuk', W: 810, H: 781, parca: TOM_PARCA, ilk: 'kemo', yb: 30,
+  sira: ['tomurcuk', 'por', 'kemo', 'destek', 'noron', 'epitel'],
+  vurusSira: ['por', 'noron', 'kemo', 'destek', 'tomurcuk', 'epitel'],
+  bolgede: tomBolgede, vurgu: tomVurgu, lbl: TOM_LBL, gorev: TOM_GOREV, ekCiz: tmEkCiz,
+  kabul: function (id, p) { return p === 'tomurcuk' && (id === 'kemo' || id === 'destek' || id === 'por'); }
+});
+document.querySelectorAll('[data-tukuruk]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    TM.islak = b.dataset.tukuruk === '1'; TM.t = -1;
+    document.querySelectorAll('[data-tukuruk]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    $('#tm-gonder').textContent = '🍬 Şeker molekülleri gelsin';
+    tmYazi(); MODUL.tomurcuk.ciz();
+  });
+});
+$('#tm-gonder').addEventListener('click', function () { tmKur(); TM.t = 0; this.textContent = '🍬 Yeniden gönder'; });
+
+/* =====================================================================
+   4. TAT NASIL ALGILANIR (tat ve koku yollarının karşılaştırması, 1000 × 440)
+   ===================================================================== */
+var YL = { t: -1 };
+var YL_X = [120, 370, 630, 880], YL_TAT = 130, YL_KOKU = 330;
+var YL_TAT_KUTU = [['Kemoreseptör', 'tat tomurcuğu'], ['Duyu siniri', ''], ['Talamus', ''], ['Beyin kabuğu', 'tat alma merkezi']];
+var YL_KOKU_KUTU = [['Koku reseptörü', 'sarı bölge'], ['Koku soğancığı', ''], ['Talamus', 'uğramaz'], ['Beyin kabuğu', 'koku merkezi']];
+var YL_TAT_Y = yolHazirla(YL_X.map(function (x) { return [x, YL_TAT]; }));
+var YL_KOKU_Y = (function () {
+  var p = [[120, YL_KOKU], [370, YL_KOKU], [420, 292]], a = [420, 292], b = [500, 205], c = [760, 205], d = [840, 292];
+  for (var i = 1; i <= 20; i++) {
+    var u = i / 20, v = 1 - u;
+    p.push([v * v * v * a[0] + 3 * v * v * u * b[0] + 3 * v * u * u * c[0] + u * u * u * d[0], v * v * v * a[1] + 3 * v * v * u * b[1] + 3 * v * u * u * c[1] + u * u * u * d[1]]);
+  }
+  p.push([880, YL_KOKU]);
+  return yolHazirla(p);
+})();
+var YL_BAS = 1.8, YL_SURE = 2.8, YL_TALAMUS = 510 / 760;
+function ylKutu(x, y, m, durum) {
+  var dolgu = '#fff', kenar = '#9AA8B6', yz = '#26302B', ek = '';
+  if (durum === 'aktif') { dolgu = '#FFEBEE'; kenar = SINYAL; }
+  if (durum === 'bitti') { dolgu = '#FFF8D6'; kenar = '#E8B923'; }
+  if (durum === 'atla') { dolgu = '#F4F5F7'; kenar = '#C3CBD4'; yz = '#9AA3AD'; ek = ' stroke-dasharray="10 8"'; }
+  var s = '<rect x="' + (x - 100) + '" y="' + (y - 38) + '" width="200" height="76" rx="14" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="4"' + ek + '/>';
+  s += yazi(x, y + (m[1] ? -4 : 7), m[0], { b: 20, w: 700, r: yz });
+  if (m[1]) s += yazi(x, y + 22, m[1], { b: 15, r: durum === 'atla' ? '#B23A3A' : '#5D6B78', w: durum === 'atla' ? 700 : 400 });
+  return s;
+}
+function yolCiz() {
+  var s = '<rect width="1000" height="440" fill="#FAFBFD"/>', t = YL.t, u = t < 0 ? -1 : (t - YL_BAS) / YL_SURE, i;
+  s += yazi(20, 66, '👅 Tat', { b: 22, w: 700, a: 'start', r: '#8A2A1A' }) + yazi(20, 266, '👃 Koku', { b: 22, w: 700, a: 'start', r: '#1F4E8C' });
+  for (i = 0; i < 3; i++) s += okBasi(YL_X[i] + 102, YL_TAT, YL_X[i + 1] - 104, YL_TAT, '#9AA8B6', 4);
+  s += okBasi(222, YL_KOKU, 266, YL_KOKU, '#9AA8B6', 4);
+  s += '<path d="M 420 292 C 500 205 760 205 840 292" fill="none" stroke="#9AA8B6" stroke-width="4"/>' + okBasi(826, 278, 840, 292, '#9AA8B6', 4);
+  s += yazi(630, 226, 'talamusa uğramadan', { b: 16, w: 700, r: '#1F4E8C', k: '#FAFBFD', kw: 6 });
+  if (u > 0) { s += akis(YL_TAT_Y, u, SINYAL, 0.42); s += akis(YL_KOKU_Y, u, '#1E88E5', 0.42); }
+  YL_TAT_KUTU.forEach(function (m, j) {
+    var konum = j / 3, d = '';
+    if (u >= 0 && u >= konum - 0.02) d = (u < konum + 0.08 && u < 1) ? 'aktif' : 'bitti';
+    if (j === 0 && t >= 1.2 && t < YL_BAS) d = 'aktif';
+    s += ylKutu(YL_X[j], YL_TAT, m, d);
+  });
+  YL_KOKU_KUTU.forEach(function (m, j) {
+    var d = j === 2 ? 'atla' : '', konum = j === 0 ? 0 : j === 1 ? 250 / YL_KOKU_Y.top : 1;
+    if (j !== 2 && u >= 0 && u >= konum - 0.02) d = (u < konum + 0.08 && u < 1) ? 'aktif' : 'bitti';
+    if (j === 0 && t >= 1.2 && t < YL_BAS) d = 'aktif';
+    s += ylKutu(YL_X[j], YL_KOKU, m, d);
+  });
+  if (t >= 0) {
+    for (i = 0; i < 6; i++) {
+      var g = i * 0.12, v = cl((t - g) / 1.0, 0, 1), x = 70 + i * 20;
+      if (v < 1) {
+        s += daire(x, lerp(20, YL_TAT - 40, v), 7, MOL_RENK[i % 4], '#fff', 2);
+        s += daire(x, lerp(220, YL_KOKU - 40, v), 7, MOL_RENK[(i + 2) % 4], '#fff', 2);
+      }
+    }
+    if (u >= 1) {
+      s += yazi(880, 196, '🍋 Ekşi tat algılandı!', { b: 18, w: 700, r: '#8A2A1A' });
+      s += yazi(880, 398, '🍋 Limon kokusu algılandı!', { b: 18, w: 700, r: '#1F4E8C' });
+    }
+  }
+  $('#svg-yol').innerHTML = s;
+  var adim = 0;
+  if (t >= 0) adim = t < 0.6 ? 1 : t < 1.2 ? 2 : t < YL_BAS ? 3 : u < YL_TALAMUS ? 4 : 5;
+  document.querySelectorAll('#yol-basamak li').forEach(function (li, j) {
+    li.classList.toggle('akt', adim === j + 1 && u < 1);
+    li.classList.toggle('bit', adim > j + 1 || (u >= 1 && adim >= j + 1));
+  });
+}
+$('#yol-basla').addEventListener('click', function () { YL.t = 0; this.textContent = '▶️ Yeniden başlat'; });
+
+// Kontrol noktası: Şema 1.5.4 sıralaması
+var SIRA = ['Tat molekülleri', 'Dil', 'Papilla', 'Tat tomurcuğu', 'Kemoreseptör', 'Talamus', 'Beyin kabuğu'];
+var SR = { i: 0 };
+function siraKur() {
+  SR.i = 0;
+  $('#sira-kutular').innerHTML = SIRA.map(function (x, i) { return (i ? '<em>→</em>' : '') + '<span class="kutu" data-k="' + i + '">' + (i + 1) + '</span>'; }).join('');
+  var sec = $('#sira-secmeler'); sec.innerHTML = '';
+  karistir(SIRA).forEach(function (ad) {
+    var b = document.createElement('button'); b.className = 'dugme'; b.textContent = ad;
+    b.addEventListener('click', function () {
+      if (ad === SIRA[SR.i]) {
+        var k = $('#sira-kutular [data-k="' + SR.i + '"]'); k.textContent = ad; k.classList.add('dolu');
+        b.disabled = true; SR.i++;
+        $('#sira-geri').innerHTML = SR.i === SIRA.length ? '<div class="geri iyi"><b>Tamamlandı!</b> Tat alma olayı bu sırayla gerçekleşir. Koku uyartılarından farklı olarak tat uyartıları beyin kabuğuna gitmeden önce <b>talamusa</b> uğrar.</div>' : '';
+      } else {
+        $('#sira-geri').innerHTML = '<div class="geri kotu"><b>' + ad + '</b> ' + (SR.i + 1) + '. sırada değil. ' + (SR.i ? 'Şu an <b>' + SIRA[SR.i - 1] + '</b> aşamasındayız; sonra nereye gidilir?' : 'Tat alma olayı neyle başlar?') + '</div>';
+      }
+    });
+    sec.appendChild(b);
+  });
+  $('#sira-geri').innerHTML = '';
+}
+$('#sira-yeniden').addEventListener('click', siraKur);
+siraKur();
+
+/* =====================================================================
+   5. TAT DENEYLERİ
+   ===================================================================== */
+// --- Dilin her bölgesi (çizim 900 × 620) ---
+var TATLAR = [
+  { id: 'tatli', ad: 'Tatlı', e: '🍬', o: 'şeker', r: '#D81B60' },
+  { id: 'tuzlu', ad: 'Tuzlu', e: '🧂', o: 'tuz', r: '#546E7A' },
+  { id: 'eksi', ad: 'Ekşi', e: '🍋', o: 'limon suyu', r: '#F9A825' },
+  { id: 'aci', ad: 'Acı', e: '☕', o: 'sade kahve', r: '#6D4C41' },
+  { id: 'umami', ad: 'Umami', e: '🍅', o: 'olgun domates', r: '#C62828' }
+];
+var BOLGELER = [{ id: 'uc', ad: 'Uç', yer: 'ucuna' }, { id: 'sol', ad: 'Sol kenar', yer: 'sol kenarına' }, { id: 'orta', ad: 'Orta', yer: 'ortasına' }, { id: 'sag', ad: 'Sağ kenar', yer: 'sağ kenarına' }, { id: 'arka', ad: 'Arka', yer: 'arka kısmına' }];
+var HR = { sec: 0, damla: [], kayit: {}, t: 0 };
+var DIL_YOL = 'M 300 60 C 380 30 520 30 600 60 C 690 95 705 210 695 340 C 685 490 590 600 450 600 C 310 600 215 490 205 340 C 195 210 210 95 300 60 Z';
+var HR_PAP = (function () {
+  var a = [], s = 7;
+  function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+  while (a.length < 150) {
+    var x = 230 + r() * 440, y = 80 + r() * 500;
+    if (((x - 450) * (x - 450)) / (215 * 215) + ((y - 335) * (y - 335)) / (245 * 245) < 1 && Math.abs(x - 450) > 8) a.push([x, y, 3 + r() * 3]);
+  }
+  return a;
+})();
+var HR_V = [[318, 118], [360, 146], [405, 166], [450, 178], [495, 166], [540, 146], [582, 118]];
+function hrIcinde(x, y) { return ((x - 450) * (x - 450)) / (245 * 245) + ((y - 330) * (y - 330)) / (270 * 270) <= 1; }
+function hrBolge(x, y) { return y < 190 ? 'arka' : y > 470 ? 'uc' : x < 360 ? 'sol' : x > 540 ? 'sag' : 'orta'; }
+function hrCiz() {
+  var s = '<rect width="900" height="650" fill="#FAFBFD"/>';
+  s += '<path d="' + DIL_YOL + '" fill="#E8968F" stroke="#B5564F" stroke-width="5"/>';
+  s += '<path d="M 450 70 Q 444 300 450 520" fill="none" stroke="#C97069" stroke-width="5" stroke-linecap="round" opacity=".7"/>';
+  HR_PAP.forEach(function (p) { s += daire(p[0], p[1], p[2], '#F2B5AE'); });
+  HR_V.forEach(function (p) { s += daire(p[0], p[1], 13, '#F4C0B8', '#C47A72', 3) + daire(p[0], p[1], 5, '#E39A92'); });
+  HR.damla.forEach(function (d) {
+    var T = TATLAR[d.k], g = HR.t - d.t0;
+    if (g < 1.2) s += daire(d.x, d.y, 24 + g * 60, 'none', T.r, 4, ' opacity="' + f(1 - g / 1.2) + '"');
+    s += daire(d.x, d.y, 22, T.r, '#fff', 3, ' opacity=".8"') + yazi(d.x, d.y + 9, T.e, { b: 24 });
+  });
+  s += yazi(450, 632, 'Dilin ucu', { b: 18, w: 700, r: '#5D6B78' }) + yazi(450, 24, 'Dilin arkası (yutağa doğru)', { b: 18, w: 700, r: '#5D6B78' });
+  $('#svg-tat').innerHTML = s;
+}
+function hrTablo() {
+  var h = '<thead><tr><th></th>' + BOLGELER.map(function (b) { return '<th>' + b.ad + '</th>'; }).join('') + '</tr></thead><tbody>';
+  TATLAR.forEach(function (T) {
+    h += '<tr><th style="text-align:left">' + T.e + ' ' + T.ad + '</th>' + BOLGELER.map(function (b) { return '<td>' + (HR.kayit[T.id + b.id] ? '<b style="color:#2E7D3A">✓</b>' : '') + '</td>'; }).join('') + '</tr>';
+  });
+  $('#tat-tablo').innerHTML = h + '</tbody>';
+  var n = Object.keys(HR.kayit).length;
+  $('#tat-sonuc').innerHTML = n >= 6 ? '<div class="geri iyi"><b>Sonuç:</b> Hangi bölgeye damlatırsan damlat tat algılandı. <b>Dilin her bölgesi</b> acı, ekşi, tatlı ve tuzlu olmak üzere dört temel tadı algılayabilir. <span class="sayfa-no">(s. 59)</span></div>' : n ? '<p class="ince">Farklı tatları farklı bölgelerde dene (' + n + '/6).</p>' : '';
+}
+function hrSecim(k) {
+  HR.sec = k;
+  document.querySelectorAll('#tat-secim button').forEach(function (b, i) { b.classList.toggle('on', i === k); });
+}
+TATLAR.forEach(function (T, k) {
+  var b = document.createElement('button'); b.className = 'dugme'; b.textContent = T.e + ' ' + T.ad;
+  b.addEventListener('click', function () { hrSecim(k); });
+  $('#tat-secim').appendChild(b);
+});
+$('#svg-tat').addEventListener('pointerdown', function (e) {
+  var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 900, y = (e.clientY - r.top) / r.height * 650;
+  if (!hrIcinde(x, y)) { $('#tat-yazi').innerHTML = 'Dilin üzerine dokun.'; return; }
+  var T = TATLAR[HR.sec], b = hrBolge(x, y), B = BOLGELER.filter(function (z) { return z.id === b; })[0];
+  HR.damla.push({ x: x, y: y, k: HR.sec, t0: HR.t });
+  if (HR.damla.length > 30) HR.damla.shift();
+  HR.kayit[T.id + b] = true;
+  $('#tat-yazi').innerHTML = T.e + ' ' + T.o.charAt(0).toUpperCase() + T.o.slice(1) + ' dilin <b>' + B.yer + '</b> damlatıldı: buradaki tat tomurcukları <b>' + T.ad.toLowerCase() + '</b> tadı algıladı.' +
+    (T.id === 'umami' ? ' <span class="ince">Umami (Japoncada “lezzetli tat”), glutamatın (glutamik asit) algılanmasıyla oluşur. (s. 59)</span>' : '');
+  hrTablo(); hrCiz();
+});
+$('#tat-sifir').addEventListener('click', function () { HR.damla = []; HR.kayit = {}; $('#tat-yazi').innerHTML = 'Bir tat seç ve dilin bir bölgesine dokun.'; hrTablo(); hrCiz(); });
+
+// --- Nezle ---
+document.querySelectorAll('[data-nezle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var n = b.dataset.nezle === '1';
+    document.querySelectorAll('[data-nezle]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    $('#nz-koku').style.width = n ? '12%' : '100%'; $('#nz-koku-y').textContent = n ? 'Çok zayıf' : 'Güçlü';
+    $('#nz-tat').style.width = n ? '40%' : '100%'; $('#nz-tat-y').textContent = n ? 'Azalmış' : 'Tam';
+  });
+});
+// --- Yaş ---
+function yasGuncelle() {
+  var y = +$('#yas').value, tom = cl(100 - Math.max(0, y - 40) * 1.3, 40, 100);
+  $('#yas-deger').textContent = y;
+  $('#yas-tom').style.width = tom + '%'; $('#yas-tat').style.width = tom + '%';
+  $('#yas-tom-y').textContent = tom > 90 ? 'Çok' : tom > 65 ? 'Azalıyor' : 'Az';
+  $('#yas-tat-y').textContent = tom > 90 ? 'Güçlü' : tom > 65 ? 'Zayıflıyor' : 'Zayıf';
+}
+$('#yas').addEventListener('input', yasGuncelle);
+
+/* =====================================================================
+   TAHMİN, SONUÇ, TEST
+   ===================================================================== */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+var TAHMIN = [
+  { s: 'Dilin hangi bölgesi tatlı tadı algılar?', c: ['Yalnızca dilin ucu', 'Yalnızca dilin kenarları', 'Dilin her bölgesi', 'Yalnızca dilin arka kısmı'], d: 2,
+    a: 'Dilin her bölgesi acı, ekşi, tatlı ve tuzlu olmak üzere dört temel tadı algılayabilir.', git: 'deney', btn: 'Dil deneyini yap' },
+  { s: 'Dilin üstü kâğıt havluyla iyice kurutulup üzerine şeker konursa ne olur?', c: ['Tat daha güçlü alınır', 'Tat hemen alınır, hiçbir fark olmaz', 'Şeker çözünmediği için tat alınmaz', 'Şeker tuzlu algılanır'], d: 2,
+    a: 'Kemoreseptörler yalnızca sıvı içinde çözünmüş tat moleküllerini algılayabilir; tükürükte çözünmeyen şekerin tadı alınmaz.', git: 'yakin', btn: 'Kuru dili dene' },
+  { s: 'Tat uyartıları beyin kabuğuna giderken talamusa uğrar mı?', c: ['Evet, önce talamusa sonra beyin kabuğuna gider', 'Hayır, koku gibi talamusa uğramadan gider', 'Yalnızca acı tat talamusa uğrar', 'Uyartılar önce omuriliğe gider'], d: 0,
+    a: 'Tat uyartıları duyu sinirleriyle önce talamusa, ardından beyin kabuğundaki tat alma merkezine ulaşır. Talamusa uğramayan duyu kokudur.', git: 'yol', btn: 'Uyartının yolunu izle' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('dl-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('dl-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('yapi'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { s: 'Tat tomurcukları hangi hücrelerden oluşur?', c: ['Koku reseptörleri ve siller', 'Kemoreseptör ve destek hücreleri', 'Termoreseptör ve mekanoreseptörler', 'Kas ve sinir hücreleri'], d: 1,
+    a: 'Tat tomurcukları kemoreseptör ve destek hücrelerden oluşur (s. 59).' },
+  { s: 'Tat tomurcukları nerede bulunur?', c: ['Yalnızca dilin ucunda', 'Dil üzerinde ve ağız boşluğunda, papilla denilen çıkıntılarda', 'Burnun sarı bölgesinde', 'Dilin kaslarının arasında'], d: 1,
+    a: 'Dil üzerinde ve ağız boşluğunda papilla denilen çıkıntılarda tadın algılanmasını sağlayan tat tomurcukları yer alır (s. 58).' },
+  { s: 'Kemoreseptörler hangi tat moleküllerini algılayabilir?', c: ['Yalnızca katı hâldeki molekülleri', 'Yalnızca sıvı içinde çözünmüş tat moleküllerini', 'Yalnızca uçucu molekülleri', 'Her türlü molekülü, çözünmüş olmasa da'], d: 1,
+    a: 'Kemoreseptörler yalnızca sıvı içinde çözünmüş tat moleküllerini algılayabilir; çiğneme sırasında tükürükte çözünen maddeler uyartıyı başlatır (s. 59).' },
+  { s: 'Tat alma olayının gerçekleşme sırası hangisidir?', c: ['Tat molekülleri → dil → papilla → tat tomurcuğu → kemoreseptör → talamus → beyin kabuğu', 'Tat molekülleri → kemoreseptör → papilla → dil → beyin kabuğu → talamus', 'Tat molekülleri → dil → tat tomurcuğu → papilla → beyin kabuğu', 'Tat molekülleri → papilla → talamus → kemoreseptör → beyin kabuğu'], d: 0,
+    a: 'Şema 1.5.4: tat molekülleri → dil → papilla → tat tomurcuğu → kemoreseptör → talamus → beyin kabuğu (s. 59).' },
+  { s: 'Tat ve koku uyartılarının beyne gidişiyle ilgili hangisi doğrudur?', c: ['İkisi de talamusa uğramaz', 'İkisi de önce talamusa gider', 'Tat uyartıları talamusa uğrar, koku uyartıları uğramaz', 'Koku uyartıları talamusa uğrar, tat uyartıları uğramaz'], d: 2,
+    a: 'Tat uyartıları önce talamusa, sonra beyin kabuğuna gider; koku uyartıları ise talamusa uğramadan beyne gider (s. 58-59).' },
+  { s: 'Umami tadı hangi maddenin algılanmasıyla oluşur?', c: ['Glikoz', 'Sodyum klorür', 'Glutamat (glutamik asit)', 'Kafein'], d: 2,
+    a: 'Japoncada “lezzetli tat” anlamına gelen umami, glutamatın (glutamik asit) algılanmasıyla oluşur (s. 59).' },
+  { s: '“Dilin ucu yalnızca tatlıyı, arkası yalnızca acıyı algılar.” ifadesi için ne söylenebilir?', c: ['Doğrudur', 'Yanlıştır; dilin her bölgesi dört temel tadı algılayabilir', 'Yalnızca çocuklarda doğrudur', 'Yalnızca umami için doğrudur'], d: 1,
+    a: 'Dilin her bölgesi acı, ekşi, tatlı ve tuzlu olmak üzere dört temel tadı algılayabilir (s. 59).' },
+  { s: 'Yaşlı bireylerde tat duyusunun zayıflamasının nedeni nedir?', c: ['Tükürüğün artması', 'Dildeki tat tomurcuğu sayısının azalması', 'Talamusun büyümesi', 'Papillaların sayısının artması'], d: 1,
+    a: 'Yaşlanmaya bağlı olarak dildeki tat tomurcuğu sayısı azaldığı için tat duyusu zayıflar (s. 59).' },
+  { s: 'Sıcak çorbanın sıcaklığını ve fındığın sertliğini dilde hangi reseptörler algılar?', c: ['Kemoreseptör ve fotoreseptör', 'Termoreseptör ve mekanoreseptör', 'Yalnızca kemoreseptör', 'Koku reseptörleri'], d: 1,
+    a: 'Dilde yiyeceklerin sıcaklık farkı, sertlik oranı gibi durumlarını algılayan termoreseptör ve mekanoreseptörler de bulunur (s. 59).' },
+  { s: 'Nezle olan biri yemeklerin tadını neden tam alamaz?', c: ['Dildeki tat tomurcukları yok olur', 'Koku alma duyusu etkilenince tat alma duyusu da azalır', 'Kemoreseptörler çözünmüş molekülleri algılayamaz', 'Talamus çalışmaz'], d: 1,
+    a: 'Kokusu alınamayan besinlerin tadı da tam algılanamaz; koku merkezi tat merkezine yakındır. Nezle, grip gibi durumlarda tat alma duyusu azalır (s. 59).' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function dongu(z) {
+  var dt = once ? cl((z - once) / 1000, 0, 0.05) : 0; once = z;
+  if (aktifBolum === 'yapi') MODUL.yapi.ciz();
+  if (aktifBolum === 'yakin') { if (TM.t >= 0) { TM.t += dt; if (TM.t > 7) TM.t = 7; tmYazi(); } MODUL.tomurcuk.ciz(); }
+  if (aktifBolum === 'yol' && YL.t >= 0) { YL.t += dt; if (YL.t > YL_BAS + YL_SURE + 3) YL.t = YL_BAS + YL_SURE + 3; yolCiz(); }
+  if (aktifBolum === 'deney') { HR.t += dt; if (HR.damla.length && HR.t - HR.damla[HR.damla.length - 1].t0 < 1.3) hrCiz(); }
+  requestAnimationFrame(dongu);
+}
+// İlk çizimler ve adresten durum: #bolum=yapi&parca=papilla
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/), p = h.match(/parca=(\w+)/);
+  MODUL.yapi.secim(b && b[1] === 'yapi' && p && YAPI_PARCA[p[1]] ? p[1] : 'papilla');
+  MODUL.tomurcuk.secim(b && b[1] === 'yakin' && p && TOM_PARCA[p[1]] ? p[1] : 'kemo');
+  tmYazi(); yolCiz(); hrSecim(0); hrCiz(); hrTablo(); yasGuncelle();
+  $('#tat-yazi').innerHTML = 'Bir tat seç ve dilin bir bölgesine dokun.';
+  adimaGit(b && document.getElementById('b-' + b[1]) ? b[1] : 'tahmin', true);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>
