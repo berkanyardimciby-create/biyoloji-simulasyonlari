@@ -299,6 +299,8 @@ button { font: inherit; }
     gen:          { ad: "Gen",          zemin: "#F8D5E3", yazi: "#7A1A43" },
     ek:           { ad: "Meraklısına",  zemin: "#ECEEF0", yazi: "#3D4650" }
   };
+  // Her temanın ait olduğu sınıf (sınıf seçilince temalar bu sınıfın rengini alır)
+  var TEMA_SINIF = { yasam: "9", organizasyon: "9", enerji: "10", ekoloji: "10", tepki: "11", homeostazi: "11", ureme: "12", gen: "12", ek: "ek" };
   var DURUMLAR = {
     yayinda:      { ad: "Yayında",      zemin: "#DDF3E4", yazi: "#14532D", acik: true },
     hazir:        { ad: "Hazır",        zemin: "#DDF3E4", yazi: "#14532D", acik: true },
@@ -354,7 +356,14 @@ button { font: inherit; }
         b.style.borderColor = s.acik;
         b.style.color = s.yazi;
       }
-      b.addEventListener("click", function () { durum[anahtar] = s.deger; ciz(); });
+      if (s.soluk) b.style.opacity = "0.45";
+      b.addEventListener("click", function () {
+        durum[anahtar] = s.deger;
+        // sınıf değişince o sınıfa ait olmayan tema seçimi kalkar; başka sınıfın teması seçilince sınıf da ona geçer
+        if (anahtar === "sinif" && durum.tema !== "all" && s.deger !== "all" && TEMA_SINIF[durum.tema] !== s.deger) durum.tema = "all";
+        if (anahtar === "tema" && s.deger !== "all" && durum.sinif !== "all" && TEMA_SINIF[s.deger] !== durum.sinif) durum.sinif = TEMA_SINIF[s.deger];
+        ciz();
+      });
       kap.appendChild(b);
     });
   }
@@ -395,7 +404,12 @@ button { font: inherit; }
       return { deger: s, ad: c.kisa || c.ad, acik: c.acik, yazi: c.yazi, dolu: c.dolu };
     })));
     cipler("f-tema", "tema", [{ deger: "all", ad: "Tümü" }].concat(Object.keys(TEMALAR).map(function (k) {
-      return { deger: k, ad: TEMALAR[k].ad };
+      var o = { deger: k, ad: TEMALAR[k].ad };
+      if (durum.sinif !== "all") {
+        if (TEMA_SINIF[k] === durum.sinif) { var c = SINIFLAR[durum.sinif]; o.acik = c.acik; o.yazi = c.yazi; o.dolu = c.dolu; }
+        else o.soluk = true;
+      }
+      return o;
     })));
     var durumSecenek = [{ deger: "all", ad: "Tümü" }];
     Object.keys(DURUMLAR).forEach(function (k) {
