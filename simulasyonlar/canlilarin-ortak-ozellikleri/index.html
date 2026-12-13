@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlıların Ortak Özellikleri</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s9-acik);color:var(--s9-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s9-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s9-yazi)}
+.onbilgi a,.yonlendir a,.metin a{color:var(--s9-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{background:var(--s9-acik);border-left:4px solid var(--s9);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-size:14px}
+.adimlar button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s9)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s9-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s9);background:var(--s9-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.ana{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.on{background:var(--s9-acik);border-color:var(--s9);color:var(--s9-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kaydirici{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;font-weight:600;color:var(--metin-2)}
+.kaydirici input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s9)}
+.kaydirici output{min-width:86px;font-family:var(--yazi-baslik);font-size:18px;color:var(--s9-yazi)}
+.secim{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--metin-2);cursor:pointer}
+.secim input{width:22px;height:22px;accent-color:var(--s9)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);touch-action:manipulation}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+
+/* özellik çipleri */
+.ozcipler{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.ozcipler button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--s9);background:var(--s9-acik);color:var(--s9-yazi);font-weight:700;font-size:15px;cursor:pointer}
+.ozcipler button.ek{border-style:dashed;background:#fff}
+
+/* özellik kartları */
+.ozellikler{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz>b{display:block;color:var(--s9-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{color:var(--metin)}
+
+/* canlı mı cansız mı */
+.ornekler{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.ornek{min-height:84px;border-radius:12px;border:2px solid var(--cizgi);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;font-weight:700;color:var(--metin-2);font-size:15px}
+.ornek .ik{font-size:30px;line-height:1.1}
+.ornek.sec{border-color:var(--s9);background:var(--s9-acik)}
+.ornek.dogru{box-shadow:inset 0 -5px 0 #2E7D3A}
+.ornek.yanlis{box-shadow:inset 0 -5px 0 #C0392B}
+.ornek-detay{border:1px solid var(--cizgi);border-radius:14px;padding:14px;background:var(--kart-acik)}
+.ornek-detay h3{display:flex;align-items:center;gap:10px;font-size:21px;color:var(--s9-yazi)}
+.olcutler{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.olc{border:1px solid var(--cizgi);border-left:6px solid var(--cizgi-2);border-radius:10px;padding:8px 10px;background:#fff;font-size:15px;color:var(--metin-2)}
+.olc b{display:flex;justify-content:space-between;gap:6px;color:var(--metin);margin-bottom:2px}
+.olc i{font-style:normal;font-size:13px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.olc.var{border-left-color:#2E7D3A}.olc.var i{background:#E6F4E6;color:#1B5326}
+.olc.yok{border-left-color:#C0392B}.olc.yok i{background:#FBE9E7;color:#7A1F14}
+.olc.benzer{border-left-color:#C9A227}.olc.benzer i{background:#FBF1CF;color:#5A4500}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--metin-3);margin-top:8px}
+.lejant span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--r)}
+
+/* sınıflandırma */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px}
+.madde .sec2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:0 4px}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+.foto{margin:12px 0 0}
+.foto img{display:block;max-width:100%;width:auto;height:auto;max-height:260px;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14.5px;color:var(--metin-2);margin-top:6px;max-width:640px}
+.ana-foto img{max-height:none;width:100%}
+.iki .sahne + div,.iki .sahne + p,.iki > div > div + div:not(.sahne){margin-top:12px}
+.ureme-ikili{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--cizgi);line-height:0}
+.ureme-ikili img{display:block;width:100%;height:auto}
+.ureme-ikili .perde{position:absolute;top:0;bottom:0;width:50%;background:rgba(20,30,35,.62);transition:opacity .35s}
+.ureme-ikili .perde.sol{left:0}.ureme-ikili .perde.sag{right:0}
+.ureme-ikili[data-k="eseysiz"] .perde.sol,.ureme-ikili[data-k="eseyli"] .perde.sag{opacity:0}
+.foto-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.foto-iki .foto{margin:0}
+@media (max-width:760px){.foto-iki{grid-template-columns:1fr}}
+.sahne img.tam{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);object-fit:contain;background:#16303a}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s9-yazi)}
+
+/* organizasyon basamakları */
+.basamaklar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 10px}
+.basamaklar button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14.5px;color:var(--metin-2);cursor:pointer}
+.basamaklar button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.basamaklar button.gecti{background:var(--s9-acik);border-color:var(--s9);color:var(--s9-yazi)}
+.basamaklar .ok{color:var(--metin-3);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:8px 0 16px}
+table.ozet{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s9-acik);color:var(--s9-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:20%}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">9. sınıf · Yaşam</span>
+    <h1>Canlıların Ortak Özellikleri</h1>
+    <p class="giris">Bir bakteri, bir menekşe, bir şapkalı mantar ve bir tavşan birbirine hiç benzemez. Yine de hepsini <b>canlı</b> yapan ortak özellikler vardır. Bu özellikleri tek tek incele; cansız varlıklarla ve virüslerle karşılaştır.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi gerekmez:</b> bu konu, sonraki konuların temelidir.</span>
+    <span>➡️ <b>Sonraki konu:</b> <a href="../inorganik-bilesikler/">İnorganik Bileşikler</a></span>
+    <span>🔗 <b>Ayrıntısı:</b> <a href="../siniflandirma/">Canlıların Sınıflandırılması</a> · <a href="../organik-bilesikler/">Organik Bileşikler</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="canli"><span class="no">2</span>Canlı mı, cansız mı?</button>
+    <button data-adim="hucre"><span class="no">3</span>Hücre ve organizasyon</button>
+    <button data-adim="beslenme"><span class="no">4</span>Beslenme</button>
+    <button data-adim="metabolizma"><span class="no">5</span>Metabolizma ve enerji</button>
+    <button data-adim="bosaltim"><span class="no">6</span>Boşaltım</button>
+    <button data-adim="buyume"><span class="no">7</span>Büyüme ve gelişme</button>
+    <button data-adim="ureme"><span class="no">8</span>Üreme</button>
+    <button data-adim="tepki"><span class="no">9</span>Tepki ve homeostazi</button>
+    <button data-adim="varyasyon"><span class="no">10</span>Varyasyon ve adaptasyon</button>
+    <button data-adim="virus"><span class="no">11</span>Virüsler</button>
+    <button data-adim="sonuc"><span class="no">12</span>Sonuç</button>
+    <button data-adim="test"><span class="no">13</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="canli">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CANLI MI CANSIZ MI -->
+  <section class="bolum" id="b-canli">
+    <div class="kart">
+      <h2>Canlıyı cansızdan ne ayırır?</h2>
+      <p class="metin">Organizmaların yaşam süreçlerine sahip olma durumuna <b>canlılık</b> denir. Bütün canlılarda ortak olan özellikler şunlardır: <b>hücresel yapı, organizasyon, beslenme, enerji üretimi ve tüketimi, metabolizma, boşaltım, büyüme ve gelişme, üreme, uyarılara tepki ve homeostazi</b>. Bir organizmanın canlı kabul edilmesi için bu özelliklere sahip olması gerekir. <span class="sayfa-no">(s. 34)</span></p>
+      <p class="metin">Canlıların ayrıca çevre koşullarına uyum sağlamalarında işlevi olan <b>kalıtsal varyasyon</b> (tür içi çeşitlilik) ve <b>adaptasyon</b> (uyum) gibi karakteristik özellikleri de vardır.</p>
+      <div class="ozcipler" aria-label="Özelliklere git">
+        <button data-git="hucre">Hücresel yapı</button><button data-git="hucre">Organizasyon</button><button data-git="beslenme">Beslenme</button><button data-git="metabolizma">Enerji üretimi ve tüketimi</button><button data-git="metabolizma">Metabolizma</button><button data-git="bosaltim">Boşaltım</button><button data-git="buyume">Büyüme ve gelişme</button><button data-git="ureme">Üreme</button><button data-git="tepki">Uyarılara tepki</button><button data-git="tepki">Homeostazi</button><button class="ek" data-git="varyasyon">Varyasyon</button><button class="ek" data-git="varyasyon">Adaptasyon</button>
+      </div>
+      <p class="ince" style="margin:4px 0 0">Bir özelliğe dokunursan o özelliğin anlatıldığı adıma gidersin. Kesik çizgili olanlar canlıların karakteristik özellikleridir.</p>
+    </div>
+    <div class="kart">
+      <h3>Canlı mı, cansız mı?</h3>
+      <p class="ince" style="margin:0">Bir örnek seç. Önce kendi kararını ver, sonra canlılık özelliklerine tek tek bak. Bazı cansızlar da büyüyor ya da hareket ediyor gibi görünür; canlı sayılmak için özelliklerin <b>hepsi</b> gerekir.</p>
+      <div class="ornekler" id="ornekler"></div>
+      <div class="ornek-detay" id="ornek-detay"><p class="ince" style="margin:0">Yukarıdan bir örnek seç.</p></div>
+      <p class="puan" id="ornek-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="hucre">Hücresel yapıya geç →</button></div>
+  </section>
+
+  <!-- 3. HÜCRE VE ORGANİZASYON -->
+  <section class="bolum" id="b-hucre">
+    <div class="kart">
+      <h2>Hücresel yapı</h2>
+      <div class="iki">
+        <div>
+          <div class="serit" id="hucre-serit">
+            <button data-k="pro" class="on">Prokaryot hücre</button>
+            <button data-k="oka">Ökaryot hücre</button>
+            <button data-k="yan">Yan yana</button>
+            <button data-k="mik">Mikroskopta</button>
+          </div>
+          <div class="sahne"><svg id="svg-hucre" viewBox="0 0 680 380" role="img" aria-label="Hücre çizimi"></svg><img id="hucre-img" class="tam" hidden alt=""></div>
+          <p class="altyazi" id="hucre-altyazi"></p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0"><b>Hücre</b>, bir canlının temel yapı birimidir. Tüm organizmalar bir veya daha fazla hücreden oluşur. Hücreler farklı büyüklük ve şekillerde olabilir; yapısal olarak <b>prokaryot</b> ve <b>ökaryot</b> olmak üzere iki gruba ayrılır. <span class="sayfa-no">(s. 34)</span></p>
+          <div class="ozellikler" style="grid-template-columns:1fr">
+            <div class="oz"><b>Prokaryot hücre</b><span>Belirgin bir çekirdeği ve zarla çevrili organelleri yoktur; nispeten küçüktür. <b>Bakteri ve arkeler</b> prokaryottur.</span></div>
+            <div class="oz"><b>Ökaryot hücre</b><span>Çekirdeği ve zarlı organelleri vardır. <b>Amip, öglena, paramesyum, alg, mantar, bitki ve hayvanlar</b> ökaryottur.</span></div>
+          </div>
+          <p class="yonlendir">🔗 Canlı gruplarının ayrıntısı: <a href="../siniflandirma/">Canlıların Sınıflandırılması</a></p>
+        </div>
+      </div>
+      <h3 style="margin-top:16px">Hangisi prokaryot, hangisi ökaryot?</h3>
+      <div class="siniflar" id="sinif-hucre"></div>
+      <p class="puan" id="sinif-hucre-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart">
+      <h2>Organizasyon</h2>
+      <p class="metin">Bir canlının çeşitli bileşenlerinin bir araya gelmesi ve iç yapısının düzenlenmesine <b>organizasyon</b> denir. Atomlar birleşerek molekülleri, moleküller hücresel yapıları ve organelleri, hücresel yapılar da hücreyi oluşturur. Çok hücreli canlılarda benzer yapı ve işleve sahip hücreler <b>dokuları</b>, dokular <b>organları</b>, organlar <b>sistemleri</b> oluşturur. <span class="sayfa-no">(s. 34-35)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="organizasyon.webp" width="1100" height="666" loading="lazy" alt="Ormanda bir geyik; gövdesinin bir bölümü açılarak kasları ve damarları gösterilmiş; yanında kalbin kesiti ve büyüteç içinde hücreler; arkada otlayan başka geyikler"><figcaption>Hücreler (büyüteçte) → kalp (organ) → geyik (organizma). Kalp, dolaşım sisteminin bir organıdır.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="org-tur">
+            <button data-k="cok" class="on">Çok hücreli canlı (insan)</button>
+            <button data-k="tek">Tek hücreli ökaryot (paramesyum)</button>
+          </div>
+          <div class="basamaklar" id="basamaklar"></div>
+            <div class="sahne"><svg id="svg-org" viewBox="0 0 680 360" role="img" aria-label="Organizasyon basamağı"></svg></div>
+            <div>
+              <p class="metin" id="org-metin" style="margin-top:0"></p>
+              <div class="satir"><button class="dugme" id="org-geri">← Önceki basamak</button><button class="dugme ana" id="org-ileri">Sonraki basamak →</button></div>
+              <p class="ince">Hücresel organizasyonu bir saatin dişlilerine benzetebiliriz: saatin çalışması için dişlilerin düzenli biçimde görevini yapması gerekir. Hücrenin yapıları da düzenli çalışarak canlılığın devamını sağlar. <span class="sayfa-no">(s. 35)</span></p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="beslenme">Beslenmeye geç →</button></div>
+  </section>
+
+  <!-- 4. BESLENME -->
+  <section class="bolum" id="b-beslenme">
+    <div class="kart">
+      <h2>Beslenme</h2>
+      <p class="metin">Canlılar yapısal bileşenlerini oluşturmak ve enerjilerini sağlamak için beslenmek zorundadır. Beslenme canlılık için vazgeçilmezdir; farklı canlılar farklı şekillerde beslenir. <span class="sayfa-no">(s. 35)</span></p>
+      <div class="ozellikler">
+        <div class="oz"><b>Ototrof (üretici)</b><span>İhtiyaç duyduğu besini dışarıdan almadan kendisi sentezler. Örnek: <b>bitkiler</b>.</span></div>
+        <div class="oz"><b>Heterotrof (tüketici)</b><span>Besinini dışarıdan hazır alır. Örnek: <b>hayvanlar ve mantarlar</b>.</span></div>
+        <div class="oz"><b>Hem ototrof hem heterotrof</b><span>Bazı tek hücreliler iki yolla da beslenebilir. Örnek: <b>öglena</b>.</span></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Öglena: ışığı aç, kapat</h3>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="beslenme.webp" width="1100" height="825" loading="lazy" alt="Orman kenarında otlayan bir geyik"><figcaption>Heterotrof beslenme: geyik besinini bitkilerden hazır alır.</figcaption></figure>
+        </div>
+        <div>
+            <div>
+              <div class="sahne"><svg id="svg-oglena" viewBox="0 0 680 340" role="img" aria-label="Öglena beslenmesi"></svg></div>
+              <div class="satir" style="margin-top:10px">
+                <button class="dugme ana" id="isik-dugme" aria-pressed="true">💡 Işığı kapat</button>
+              </div>
+            </div>
+            <div>
+              <p class="metin" id="oglena-metin" style="margin-top:0"></p>
+              <p class="yonlendir">🔗 Ototrofların besin üretmesi: <a href="../fotosentez/">Fotosentez</a> (10. sınıf) · Heterotrofların besini sindirmesi: <a href="../hayvanlarda-sindirim/">Hayvanlarda Sindirim Yapıları</a> (10. sınıf)</p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Nasıl beslenir?</h3>
+      <p class="ince" style="margin:0">Her canlı için beslenme şeklini seç.</p>
+      <div class="siniflar" id="sinif-beslenme"></div>
+      <p class="puan" id="sinif-beslenme-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="metabolizma">Metabolizma ve enerjiye geç →</button></div>
+  </section>
+
+  <!-- 5. METABOLİZMA VE ENERJİ -->
+  <section class="bolum" id="b-metabolizma">
+    <div class="kart">
+      <h2>Metabolizma</h2>
+      <p class="metin"><b>Metabolizma</b>, organizmalarda yaşamın devamı için gerçekleşen kimyasal tepkimelerin bütünüdür. Besinlerdeki organik moleküllerin yapı taşlarına ayrılması ve yıkılarak enerji elde edilmesi, metabolik atıkların uzaklaştırılması ve gerekli yapısal moleküllerin sentezi metabolik faaliyetlerdir. Metabolizma <b>anabolizma</b> ve <b>katabolizma</b> olmak üzere ikiye ayrılır. <span class="sayfa-no">(s. 36)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="metabolizma.webp" width="1100" height="825" loading="lazy" alt="İki panel: solda serbest küçük moleküllerin birleşerek zincir oluşturması; sağda büyük bir molekül kümesinin parçalanması"><figcaption>Solda anabolizma: küçük moleküller birleşip büyük molekül oluşturuyor. Sağda katabolizma: büyük molekül parçalanıyor.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="met-ornek">
+            <button data-k="aa" class="on">Amino asit ⇄ protein</button>
+            <button data-k="gl">Glikoz ⇄ polisakkarit</button>
+          </div>
+            <div>
+              <div class="sahne"><svg id="svg-met" viewBox="0 0 680 270" role="img" aria-label="Anabolizma ve katabolizma"></svg></div>
+              <div class="satir" style="margin-top:10px">
+                <button class="dugme ana" id="btn-ana">🔨 Anabolizma (yapım)</button>
+                <button class="dugme ana" id="btn-kata">✂️ Katabolizma (yıkım)</button>
+              </div>
+            </div>
+            <div>
+              <div class="ozellikler" style="grid-template-columns:1fr;margin-top:0">
+                <div class="oz"><b>Anabolizma (yapım)</b><span>Basit yapılı küçük moleküllerden daha büyük ve karmaşık moleküller oluşur. Örnek: amino asitlerin proteinlere, glikozun polisakkaritlere dönüşmesi.</span></div>
+                <div class="oz"><b>Katabolizma (yıkım)</b><span>Büyük moleküller daha küçük bileşenlerine ayrışır. Örnek: proteinlerin sindirimiyle amino asitlerin oluşması, glikozun enerji üretimi için parçalanması.</span></div>
+              </div>
+              <p class="altyazi" id="met-altyazi"></p>
+              <p class="yonlendir">🔗 Monomer, polimer ve bağların ayrıntısı: <a href="../organik-bilesikler/">Organik Bileşikler</a> · Tepkimeleri hızlandıran enzimler: <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Enerji üretimi ve tüketimi</h2>
+      <p class="metin">Canlılar hareket etme, büyüme, gelişme, üreme gibi yaşamsal faaliyetleri için enerjiye ihtiyaç duyar. Besinlerin hücresel yıkımı sırasında serbest kalan enerjinin bir kısmı <b>ATP</b> molekülünde tutulur ve hücresel işlevlerde kullanılır. Protein sentezi, kas kasılması, sinirsel iletim, hücre bölünmesi gibi pek çok süreç ATP olmadan gerçekleşemez. Bu nedenle canlı hücrelerde enerji üretimi ve tüketimi <b>kesintisiz</b> devam eder. <span class="sayfa-no">(s. 36)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="enerji.webp" width="1100" height="825" loading="lazy" alt="Savanada ceylanı kovalayan çita"><figcaption>Çita ve ceylanın koşması için gereken enerji, kas hücrelerinde ATP'den sağlanır.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="atp-is">
+            <button data-k="kas" class="on">💪 Kas kasılması</button>
+            <button data-k="protein">🧬 Protein sentezi</button>
+            <button data-k="sinir">⚡ Sinirsel iletim</button>
+            <button data-k="bolunme">🔬 Hücre bölünmesi</button>
+            <button data-k="buyume">🌱 Büyüme ve gelişme</button>
+          </div>
+            <div class="sahne"><svg id="svg-atp" viewBox="0 0 680 240" role="img" aria-label="ATP üretimi ve kullanımı"></svg></div>
+            <div>
+              <p class="metin" id="atp-altyazi" style="margin-top:0"></p>
+              <p class="metin">Metabolizma, organizmanın iç ortamını dengeleyen <b>homeostazinin</b> korunmasında da kritik rol oynar. <span class="sayfa-no">(s. 37)</span></p>
+              <p class="yonlendir">🔗 Besinlerden ATP üretimi: Hücresel Solunum <span class="yakinda">hazırlanıyor</span> (10. sınıf)</p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="bosaltim">Boşaltıma geç →</button></div>
+  </section>
+
+  <!-- 6. BOŞALTIM -->
+  <section class="bolum" id="b-bosaltim">
+    <div class="kart">
+      <h2>Boşaltım</h2>
+      <p class="metin"><b>Boşaltım</b>, yaşamsal faaliyetler sonucu oluşan atıkların organizmadan uzaklaştırılmasıdır. Metabolizma sonucu oluşan zararlı maddeler, fazla su ve diğer atıklar uzaklaştırılarak organizmanın iç dengesi (homeostazi) korunur. Boşaltım canlı türlerine göre çeşitlilik gösterir. <span class="sayfa-no">(s. 37)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="bosaltim.webp" width="1100" height="619" loading="lazy" alt="İki panel: solda sonbaharda yaprak döken ağaçlar; sağda kenarlarında su damlaları biriken çilek yaprakları"><figcaption>Bitkilerde boşaltım. Solda yaprak dökülmesi, sağda yaprak kenarlarında biriken su damlaları (damlama).</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="bos-serit">
+            <button data-k="tek" class="on">🦠 Tek hücreli canlı</button>
+            <button data-k="bitki">🌿 Bitki</button>
+            <button data-k="insan">🧍 İnsan</button>
+          </div>
+            <div class="sahne"><svg id="svg-bos" viewBox="0 0 680 340" role="img" aria-label="Boşaltım"></svg></div>
+            <div>
+              <p class="metin" id="bos-metin" style="margin-top:0"></p>
+              <p class="yonlendir" id="bos-bag"></p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="buyume">Büyüme ve gelişmeye geç →</button></div>
+  </section>
+
+  <!-- 7. BÜYÜME VE GELİŞME -->
+  <section class="bolum" id="b-buyume">
+    <div class="kart">
+      <h2>Büyüme ve gelişme</h2>
+      <div class="ozellikler" style="margin-top:0">
+        <div class="oz"><b>Büyüme</b><span>Tek hücrelilerde sitoplazma hacminin ve kütlesinin artışı; çok hücrelilerde <b>hacim, kütle ve hücre sayısının</b> artışıdır. Büyüme hücre bölünmesiyle sağlanır. <span class="sayfa-no">(s. 37)</span></span></div>
+        <div class="oz"><b>Gelişme</b><span>Canlının yapılarının zamanla belirli bir görevi yapacak olgunluğa erişmesidir. Hücrelerin farklılaşması, özel görevli doku ve organların oluşması gelişmedir.</span></div>
+        <div class="oz"><b>Etkileyen etmenler</b><span>Çevre koşulları, beslenme alışkanlıkları ve genetik yapı.</span></div>
+      </div>
+      <div class="foto-iki">
+        <figure class="foto ana-foto"><img src="buyume.webp" width="1100" height="825" loading="lazy" alt="Toprakta yan yana üç fide: yeni çimlenen tohum, iki yapraklı fide ve daha büyük, çok yapraklı fide"><figcaption><b>Büyüme:</b> tohumdan çıkan fide zamanla boyu uzayarak ve yeni yapraklar oluşturarak büyür.</figcaption></figure>
+        <figure class="foto ana-foto"><img src="gelisme.webp" width="1100" height="825" loading="lazy" alt="Bahçede çimenlerin üzerinde emekleyen bir bebek ve yürümeye başlamış bir bebek; arkada gülümseyen bir kadın"><figcaption><b>Gelişme:</b> emeklemek ve yürümeye başlamak, yapıların yeni bir görevi yapacak olgunluğa erişmesidir.</figcaption></figure>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hayvanda sınırlı, bitkide yaşam boyu</h3>
+      <p class="ince" style="margin:0">Zamanı ilerlet. Hayvanlarda büyüme sınırlıdır; bitkiler yaşamları boyunca büyümeye devam eder. <span class="sayfa-no">(s. 37)</span></p>
+      <div class="sahne" style="margin-top:10px"><svg id="svg-buyume" viewBox="0 0 680 360" role="img" aria-label="Hayvan ve bitkide büyüme"></svg></div>
+      <div class="kaydirici">
+        <label for="zaman">Zaman</label>
+        <input type="range" id="zaman" min="0" max="100" value="0" step="0.5">
+        <output id="zaman-out">başlangıç</output>
+        <button class="dugme ana" id="zaman-oynat">▶ Oynat</button>
+      </div>
+      <p class="altyazi" id="buyume-altyazi"></p>
+    </div>
+    <div class="kart">
+      <h3>Tek hücreli canlıda büyüme</h3>
+      <div class="sahne"><svg id="svg-tekbuyume" viewBox="0 0 680 170" role="img" aria-label="Tek hücreli canlıda büyüme ve bölünme"></svg></div>
+      <p class="altyazi">Hücre, sitoplazma hacmi ve kütlesi artarak büyür; belirli bir büyüklüğe ulaşınca bölünerek çoğalır.</p>
+      <p class="yonlendir">🔗 Hücre bölünmesinin ayrıntısı: <a href="../mitoz/">Mitoz Bölünme</a></p>
+    </div>
+    <div class="kart">
+      <h3>Büyüme mü, gelişme mi?</h3>
+      <div class="siniflar" id="sinif-buyume"></div>
+      <p class="puan" id="sinif-buyume-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="ureme">Üremeye geç →</button></div>
+  </section>
+
+  <!-- 8. ÜREME -->
+  <section class="bolum" id="b-ureme">
+    <div class="kart">
+      <h2>Üreme</h2>
+      <p class="metin"><b>Üreme</b>, canlı neslinin devamı için yeni bireylerin oluşmasıdır ve türlerin sürmesini sağlar. Neslin devamı için zorunludur; ancak canlının <b>kendi yaşamını sürdürmesi için zorunlu değildir</b>. Üreme <b>eşeysiz</b> ve <b>eşeyli</b> olmak üzere iki yolla gerçekleşir. <span class="sayfa-no">(s. 37-38)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="ureme.webp" width="1100" height="825" loading="lazy" alt="Ağaç dalındaki yuvada yumurtadan yeni çıkmış, ağızlarını açmış yavru kuşlar ve onları besleyen ana kuş"><figcaption>Yumurtadan çıkan yavru kuşlar: üreme ile yeni bireyler oluşur ve neslin devamı sağlanır.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="ureme-serit">
+            <button data-k="eseysiz" class="on">Eşeysiz üreme</button>
+            <button data-k="eseyli">Eşeyli üreme</button>
+          </div>
+          <div class="ureme-ikili" id="ureme-ikili" data-k="eseysiz"><img src="ureme-eseyli-eseysiz.webp" width="1100" height="619" loading="lazy" alt="İki panel: solda toprak üstü gövdelerinin uçlarında yeni bitkiler oluşturan çilek; sağda yuvadaki yumurtaların başında bir çift kuş"><span class="perde sol"></span><span class="perde sag"></span></div>
+          <p class="metin" id="ureme-metin"></p>
+          <p class="yonlendir">🔗 Üreme şekillerinin ayrıntısı: Canlılarda Üreme Çeşitleri <span class="yakinda">hazırlanıyor</span> · Üreme hücrelerinin oluşumu: <a href="../mayoz/">Mayoz Bölünme</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hangisi zorunlu değil?</h3>
+      <div id="ureme-soru"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="tepki">Uyarılara tepki ve homeostaziye geç →</button></div>
+  </section>
+
+  <!-- 9. TEPKİ VE HOMEOSTAZİ -->
+  <section class="bolum" id="b-tepki">
+    <div class="kart">
+      <h2>Uyarılara tepki</h2>
+      <p class="metin"><b>Tepki</b>, bir organizmanın çevresinde meydana gelen değişikliklere yanıt vermesi ve uyum sağlamasıdır. Canlılar dış ortamdan gelen fiziksel ve kimyasal uyaranlara ve içsel uyarılara tepki verir. Tepki, hayatta kalmak için kritik öneme sahiptir. <span class="sayfa-no">(s. 38)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="tepki-kustumotu.webp" width="1100" height="825" loading="lazy" alt="Küstüm otu yapraklarına dokunan bir parmak; dokunulan yaprakçıklar kapanmaya başlamış"><figcaption>Küstüm otu: yaprağına dokunulunca yaprakçıklar kapanır. Bu, dokunma uyarısına verilen bir tepkidir.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="tepki-serit">
+            <button data-k="bakteri" class="on">🦠 Bakteri</button>
+            <button data-k="aycicegi">🌻 Ayçiçeği</button>
+            <button data-k="geyik">🦌 Geyik</button>
+          </div>
+          <div class="sahne"><svg id="svg-tepki" viewBox="0 0 680 300" role="img" aria-label="Uyarılara tepki örnekleri"></svg></div>
+          <p class="metin" id="tepki-metin"></p>
+          <div class="satir" id="tepki-ek"></div>
+          <p class="yonlendir" id="tepki-bag"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Homeostazi (iç denge)</h2>
+      <p class="metin"><b>Homeostazi</b>, değişen çevre koşullarına karşı organizmanın iç ortamını sabit tutan kontrol mekanizmalarının bütünüdür. Hücrelerde su miktarının korunması, atıkların uzaklaştırılması, vücut sıvılarında asit-baz dengesinin korunması ve <b>terleme ile vücut sıcaklığının normal seviyede tutulması</b> homeostazi için yapılan faaliyetlerdendir. <span class="sayfa-no">(s. 38-39)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="homeostazi.webp" width="1100" height="825" loading="lazy" alt="Çit yanında kalın yünü dökülmekte olan bir koyun; çite ve yere takılmış yün parçaları"><figcaption>Sıcak mevsimde koyun kalın kışlık yününü döker, daha ince yünle yazı geçirir. Böylece vücut sıcaklığını sabit tutar: bu bir <b>termoregülasyon</b> (sıcaklık düzenleme) örneğidir.</figcaption></figure>
+        </div>
+        <div>
+            <div>
+              <div class="sahne"><svg id="svg-homeo" viewBox="0 0 680 340" role="img" aria-label="Vücut sıcaklığının dengelenmesi"></svg></div>
+              <div class="kaydirici">
+                <label for="dis-sicaklik">Dış ortam</label>
+                <input type="range" id="dis-sicaklik" min="-10" max="45" value="22" step="1">
+                <output id="dis-out">22 °C</output>
+              </div>
+              <label class="secim"><input type="checkbox" id="denge-kapat"> Dengeleme kapalı olsaydı? (düşünce deneyi)</label>
+            </div>
+            <div>
+              <p class="metin" id="homeo-metin" style="margin-top:0"></p>
+              <p class="yonlendir">🔗 Terleme ve sıcak/soğuk ortamda deri: <a href="../deri/">Deri ve Dokunma</a> (11. sınıf) · Sıcaklığın enzimlere etkisi: <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="varyasyon">Varyasyon ve adaptasyona geç →</button></div>
+  </section>
+
+  <!-- 10. VARYASYON VE ADAPTASYON -->
+  <section class="bolum" id="b-varyasyon">
+    <div class="kart">
+      <h2>Varyasyon</h2>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="varyasyon-kediler.webp" width="1100" height="619" loading="lazy" alt="Bir bahçede farklı tüy renk ve desenlerinde on kedi: sarman, siyah-beyaz, tekir, beyaz, siyam, üç renkli"><figcaption>Hepsi aynı türden (kedi); tüy rengi ve desenindeki farklılıklar varyasyondur.</figcaption></figure>
+        </div>
+        <div>
+            <div>
+              <div class="sahne"><svg id="svg-kelebek" viewBox="0 0 680 300" role="img" aria-label="Aynı türden kelebeklerin kanat desenleri"></svg></div>
+              <div class="satir" style="margin-top:10px"><button class="dugme ana" id="kelebek-btn">🦋 Yeni bireyler</button></div>
+            </div>
+            <div>
+              <p class="metin" style="margin-top:14px">Genetiğin ve çevrenin etkisiyle <b>aynı türün bireyleri arasında görülen farklılıklara</b> <b>varyasyon</b> denir. Aynı türden kelebeklerin kanat desenlerindeki farklılıklar ve insanlardaki göz rengi farklılıkları varyasyondur. <span class="sayfa-no">(s. 39)</span></p>
+              <p class="metin">Genetik varyasyonların kaynağı <b>mutasyonlar</b> ve <b>eşeyli üremedir</b>. Genetik varyasyonlar genellikle kalıtsaldır ve nesilden nesile aktarılır.</p>
+              <p class="ince">Çizimdeki kelebeklerin hepsi aynı türdendir (diken kelebeği). Kanat rengi, uçlardaki siyah alan ve beyaz beneklerin sayısı bireyden bireye değişir.</p>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Adaptasyon</h2>
+      <p class="metin"><b>Adaptasyon</b>, canlıların yaşadığı çevrede hayatta kalmasını ve üremesini sağlayan, türe özgü kalıtsal özelliklerin tümüdür. <span class="sayfa-no">(s. 39)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="adaptasyon-ahtapot.webp" width="1100" height="825" loading="lazy" alt="Mercan resifinde, rengi ve deseni çevresindeki kayalara ve mercanlara benzeyen bir ahtapot"><figcaption>Ahtapot da bukalemun gibi bulunduğu zemine göre renk ve desenini değiştirerek gizlenir.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="adap-serit">
+            <button data-k="bukalemun" class="on">🦎 Bukalemun</button>
+            <button data-k="ordek">🦆 Ördek</button>
+            <button data-k="yaprak">🌿 Nemli bölge bitkisi</button>
+          </div>
+            <div class="sahne"><svg id="svg-adap" viewBox="0 0 680 290" role="img" aria-label="Adaptasyon örnekleri"></svg></div>
+            <div>
+              <p class="metin" id="adap-metin" style="margin-top:0"></p>
+              <div class="satir" id="adap-ek"></div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Varyasyon mu, adaptasyon mu?</h3>
+      <div class="siniflar" id="sinif-varyasyon"></div>
+      <p class="puan" id="sinif-varyasyon-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="virus">Virüslere geç →</button></div>
+  </section>
+
+  <!-- 11. VİRÜSLER -->
+  <section class="bolum" id="b-virus">
+    <div class="kart">
+      <h2>Virüsler canlı mı?</h2>
+      <p class="metin">Latince “zehir” anlamına gelen virüslerin canlı mı cansız mı olduğu tartışma konusudur. Virüsler canlı hücre tanımına tam olarak uymaz; <b>cansız ile canlı arasında kalan</b> bir yapıdadır. Prokaryot ve ökaryot hücrelere göre çok daha küçük ve daha basit yapılıdır. <span class="sayfa-no">(s. 41)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="virusler.webp" width="1100" height="619" loading="lazy" alt="Farklı biçimlerde beş virüs: bacaklı bakteriyofaj, yüzeyi çıkıntılı küre biçimli virüs, uzantılı çokyüzlü virüs, çubuk biçimli virüs ve ip biçimli virüs"><figcaption>Virüsler farklı biçimlerde olabilir: soldan bakteriyofaj (bakterilere giren virüs), küre biçimli, çokyüzlü, çubuk ve ip biçimli virüsler. Hepsinde kalıtsal madde onu saran bir kılıfın içindedir.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="virus-serit">
+            <button data-k="yapi" class="on">Yapısı</button>
+            <button data-k="boyut">Bakteriyle karşılaştır</button>
+            <button data-k="disari">Hücre dışında</button>
+            <button data-k="iceri">Canlı hücre içinde</button>
+          </div>
+          <div class="sahne"><svg id="svg-virus" viewBox="0 0 680 330" role="img" aria-label="Virüs"></svg></div>
+          <p class="metin" id="virus-metin"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Virüsü canlılık özelliklerinden geçir</h3>
+      <p class="ince" style="margin:0">2. adımdaki örneklere yaptığın gibi virüs için de karar ver.</p>
+      <div class="ornek-detay" id="virus-detay" style="margin-top:10px"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 12. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Canlıların ortak özellikleri</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Özellik</th><th>Ne demek?</th><th>Örnek</th></tr></thead>
+          <tbody>
+            <tr><th>Hücresel yapı</th><td>Tüm canlılar bir ya da daha fazla hücreden oluşur. Hücre prokaryot ya da ökaryottur.</td><td>Bakteri prokaryot; amip, mantar, bitki ve hayvan ökaryot.</td></tr>
+            <tr><th>Organizasyon</th><td>Atom → molekül → hücresel yapı ve organel → hücre → doku → organ → sistem → organizma.</td><td>Kas dokusu → mide → sindirim sistemi → insan.</td></tr>
+            <tr><th>Beslenme</th><td>Yapı ve enerji için besin alınır ya da üretilir.</td><td>Bitki ototrof; hayvan ve mantar heterotrof; öglena ikisi de.</td></tr>
+            <tr><th>Enerji üretimi ve tüketimi</th><td>Besinlerin yıkımıyla açığa çıkan enerjinin bir kısmı ATP'de tutulur ve kullanılır.</td><td>Kas kasılması, protein sentezi, sinirsel iletim.</td></tr>
+            <tr><th>Metabolizma</th><td>Yaşam için gerçekleşen kimyasal tepkimelerin bütünü: anabolizma (yapım) ve katabolizma (yıkım).</td><td>Amino asitlerden protein (anabolizma); glikozun parçalanması (katabolizma).</td></tr>
+            <tr><th>Boşaltım</th><td>Metabolik atıkların ve fazla suyun uzaklaştırılması.</td><td>Tek hücrelide hücre zarından; bitkide terleme, damlama, yaprak dökülmesi; insanda idrar, CO₂, ter.</td></tr>
+            <tr><th>Büyüme ve gelişme</th><td>Büyüme: hacim, kütle, hücre sayısı artışı. Gelişme: yapıların görev yapacak olgunluğa erişmesi.</td><td>Bebeğin kilo alması büyüme; emeklemeye başlaması gelişme.</td></tr>
+            <tr><th>Üreme</th><td>Neslin devamı için yeni bireylerin oluşması; birey için zorunlu değil.</td><td>Eşeysiz: tek atadan aynı yavrular. Eşeyli: döllenme, farklı yavrular.</td></tr>
+            <tr><th>Uyarılara tepki</th><td>Çevredeki değişikliklere yanıt verme.</td><td>Bakterinin kimyasala yönelmesi, ayçiçeğinin Güneş'e yönelmesi, geyiğin kaçması.</td></tr>
+            <tr><th>Homeostazi</th><td>İç ortamın sabit tutulması (iç denge).</td><td>Terleme ile vücut sıcaklığının korunması; su ve asit-baz dengesi.</td></tr>
+            <tr><th>Varyasyon</th><td>Aynı türün bireyleri arasındaki farklılıklar.</td><td>Kelebeklerin kanat desenleri, insanlarda göz rengi.</td></tr>
+            <tr><th>Adaptasyon</th><td>Hayatta kalmayı ve üremeyi sağlayan türe özgü kalıtsal özellikler.</td><td>Bukalemunun renk değiştirmesi, ördeğin perdeli ayakları.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>Bir varlığın canlı sayılması için ortak özelliklerin <b>hepsine</b> sahip olması gerekir. Ateş, kristal, bulut gibi cansızlar bazı özelliklere benziyor gibi görünse de hücresel yapıları, metabolizmaları ve homeostazileri yoktur.</li>
+        <li>Üreme neslin devamı için zorunludur; canlının kendi yaşamını sürdürmesi için zorunlu değildir.</li>
+        <li>Varyasyon aynı türün bireyleri arasındaki farktır; adaptasyon türün çevresine uyumunu sağlayan kalıtsal özelliklerdir.</li>
+        <li>Virüsler hücre yapısında değildir; canlı ile cansız arasında kalan yapılardır.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 13. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">9. Sınıf Biyoloji · 1. Tema: Yaşam · 1.4 Canlıların Ortak Özellikleri. Kavramlar ve sayfa numaraları MEB 9. sınıf Biyoloji ders kitabına göredir; çizimler ve canlandırmalar kodla özgün olarak hazırlanmıştır. Fotoğraf görünümlü görseller ve hücre illüstrasyonu yapay zekâ ile üretilmiştir.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+
+/* ---------- ortak çizim parçaları ---------- */
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function etiket(x, y, t, o) {
+  o = o || {};
+  var b = o.b || 16, w = t.length * b * 0.56 + 18;
+  return '<g' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '><rect x="' + f(x - w / 2) + '" y="' + f(y - b * 0.95) + '" width="' + f(w) + '" height="' + f(b * 1.65) + '" rx="8" fill="' + (o.z || '#fff') + '" stroke="' + (o.c || '#C9CFC9') + '" stroke-width="1.5"/>' + yazi(x, y + b * 0.05, t, { b: b, k: o.k, r: o.r }) + '</g>';
+}
+function ok(x1, y1, x2, y2, renk, k) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(12, k * 3.6), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"/>';
+}
+function cizgi(x1, y1, x2, y2, renk, k, kesik) {
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" stroke="' + renk + '" stroke-width="' + (k || 2) + '" stroke-linecap="round"' + (kesik ? ' stroke-dasharray="' + kesik + '"' : '') + '/>';
+}
+function daire(x, y, r, dolgu, kenar, k, op) {
+  return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function elips(x, y, rx, ry, dolgu, kenar, k, aci, op) {
+  return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (aci ? ' transform="rotate(' + f(aci) + ' ' + f(x) + ' ' + f(y) + ')"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+// Etiket + gösterge çizgisi
+function gosterge(x1, y1, x2, y2, t, o) {
+  o = o || {};
+  var b = o.b || 15, w = t.length * b * 0.56 + 18, ex = cl(x2 + (o.sol ? -1 : 1) * (w / 2 - 9), w / 2 + 4, 676 - w / 2);
+  return cizgi(x1, y1, x2, y2, '#55605A', 1.5) + daire(x1, y1, 3.5, '#55605A') + etiket(ex, y2 + 5, t, { b: b, k: 1, r: o.r || '#16211C', c: o.c });
+}
+// İnsan silueti (merkez x=340, boy 42→332)
+var INSAN = 'M322,96 L358,96 L400,110 Q412,114 414,128 L424,210 Q426,222 416,224 Q406,224 404,212 L394,140 L392,200 L396,322 Q396,332 384,332 L370,332 Q362,332 361,322 L348,214 L332,214 L319,322 Q318,332 310,332 L296,332 Q284,332 284,322 L288,200 L286,140 L276,212 Q274,224 264,224 Q254,222 256,210 L266,128 Q268,114 280,110 Z';
+function insanCiz(dolgu, kenar, op, tr) {
+  return '<g' + (tr ? ' transform="' + tr + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '>' + daire(340, 68, 26, dolgu, kenar, 2.5) + '<path d="' + INSAN + '" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="2.5" stroke-linejoin="round"/></g>';
+}
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+/* ---------- şerit (sekme) düğmeleri ---------- */
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+function seritSec(sel, k) { document.querySelectorAll(sel + ' button').forEach(function (x) { x.classList.toggle('on', x.dataset.k === k); }); }
+
+/* ---------- sınıflandırma kutuları ---------- */
+// maddeler: [ad, doğru anahtar, açıklama]; secenekler: [[anahtar, etiket], ...]
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+/* ---------- tek soru (anında geri bildirim) ---------- */
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Ateş büyür, yayılır, oksijen kullanır ve duman çıkarır. Ateş canlı mıdır?',
+    c: ['Evet; büyüyüp oksijen kullandığı için canlıdır', 'Hayır; hücresel yapısı, metabolizması ve iç dengesi yoktur', 'Yalnızca yanarken canlıdır', 'Evet; çünkü hareket eder'], d: 1,
+    a: 'Canlı sayılmak için ortak özelliklerin hepsi gerekir. Ateş bazı özelliklere benziyor gibi görünür; ama hücrelerden oluşmaz, metabolizması ve homeostazisi yoktur.', git: 'canli' },
+  { s: 'Bir canlının kendi yaşamını sürdürmesi için hangisi zorunlu değildir?',
+    c: ['Beslenme', 'Boşaltım', 'Enerji üretimi', 'Üreme'], d: 3,
+    a: 'Üreme neslin devamı için zorunludur ama canlının kendi yaşamını sürdürmesi için zorunlu değildir.', git: 'ureme' },
+  { s: 'Bir çam ağacı ile bir kedi yaşamları boyunca nasıl büyür?',
+    c: ['İkisi de ömür boyu büyür', 'İkisi de belli bir süre sonra büyümeyi durdurur', 'Kedi belli bir süre sonra büyümeyi durdurur, çam ağacı yaşamı boyunca büyür', 'Çam ağacı belli bir süre sonra durur, kedi ömür boyu büyür'], d: 2,
+    a: 'Hayvanlarda büyüme sınırlıdır; bitkiler yaşamları boyunca büyümeye devam eder.', git: 'buyume' },
+  { s: 'Virüsler için hangisi doğrudur?',
+    c: ['Bakterilerden daha büyük hücrelerdir', 'Canlılığın bütün özelliklerini taşırlar', 'Ökaryot hücre yapısındadırlar', 'Canlı ile cansız arasında kalan yapılardır'], d: 3,
+    a: 'Virüsler canlı hücre tanımına tam uymaz; cansız ile canlı arasında kalan, hücrelerden çok daha küçük ve basit yapılardır.', git: 'virus' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('canli'); });
+
+/* =====================================================================
+   2. CANLI MI CANSIZ MI?
+   ===================================================================== */
+var OLCUTLER = ['Hücresel yapı', 'Beslenme', 'Metabolizma ve enerji', 'Boşaltım', 'Büyüme ve gelişme', 'Üreme', 'Uyarılara tepki', 'Homeostazi'];
+// v: 1 var, 0 yok, 2 benzer görünür ama aynı şey değil
+var ORNEKLER = [
+  { k: 'ates', ad: 'Ateş', ik: '🔥', canli: false, gor: 'Büyür, yayılır, oksijen kullanır; duman ve kül bırakır.',
+    v: [0, 2, 2, 2, 2, 2, 2, 0],
+    n: ['Hücrelerden oluşmaz.', 'Yakıt tüketir ama besinden kendi yapısını oluşturmaz.', 'Oksijen kullanıp karbondioksit açığa çıkarır; ama bu, hücre içinde düzenli yürüyen yapım-yıkım tepkimeleri değildir.', 'Duman ve kül bırakır; ama bunlar bir canlının iç dengesini korumak için uzaklaştırdığı atıklar değildir.', 'Yayılarak büyür gibi görünür; hücre sayısı artmaz, gelişme olmaz.', 'Bir kıvılcım yeni bir ateş başlatabilir; ama kalıtsal bilgi aktarılmaz.', 'Rüzgârla yön değiştirir; uyaranı algılayıp yanıt vermez.', 'İç ortamını sabit tutamaz; yakıt ya da oksijen bitince söner.'],
+    son: 'Ateş <b>cansızdır</b>. Benzer görünen özellikler, canlılardaki süreçlerle aynı şey değildir.' },
+  { k: 'kristal', ad: 'Tuz kristali', ik: '🧂', canli: false, gor: 'Doymuş tuzlu suda bırakılınca günler içinde büyür.',
+    v: [0, 0, 0, 0, 2, 0, 0, 0],
+    n: ['Hücrelerden oluşmaz; tuz iyonlarının düzenli dizilişidir.', 'Beslenmez.', 'Kimyasal tepkimelerle yapım-yıkım yapmaz.', 'Atık oluşturmaz.', 'Büyür; ama bu, dış yüzeyine aynı maddeden yeni katmanların eklenmesidir. Hücre bölünmesi ve gelişme yoktur.', 'Yeni birey oluşturmaz.', 'Uyaranlara yanıt vermez.', 'İç dengesi yoktur.'],
+    son: 'Tuz kristali <b>cansızdır</b>. Büyümesi canlılardaki büyümeye benzemez.' },
+  { k: 'robot', ad: 'Robot süpürge', ik: '🤖', canli: false, gor: 'Hareket eder, enerji harcar, engele çarpınca yön değiştirir, şarj olur.',
+    v: [0, 2, 2, 0, 0, 0, 2, 0],
+    n: ['Hücrelerden değil, metal ve plastik parçalardan oluşur.', 'Şarj olur; ama besin almaz, kendi yapısını onarmaz.', 'Elektrik enerjisi harcar; ama kimyasal tepkimelerle yapım-yıkım yapmaz.', 'Atık uzaklaştırmaz (topladığı toz kendi atığı değildir).', 'Büyümez, gelişmez.', 'Kendine benzer yeni robot oluşturamaz.', 'Engele çarpınca döner; ama bunu insanların yazdığı program yapar.', 'İç ortamını kendisi dengeleyemez.'],
+    son: 'Robot süpürge <b>cansızdır</b>. Hareket etmek ve enerji harcamak tek başına canlılık değildir.' },
+  { k: 'tohum', ad: 'Fasulye tohumu', ik: '🫘', canli: true, gor: 'Kavanozda aylarca hiçbir şey yapmadan durur.',
+    v: [1, 1, 1, 1, 1, 1, 1, 1],
+    n: ['Hücrelerden oluşur; içinde bitki embriyosu vardır.', 'Çimlenirken içinde depolanmış besini kullanır.', 'Metabolizması çok yavaş da olsa sürer; su alınca hızlanır.', 'Solunumla oluşan atıklarını uzaklaştırır.', 'Uygun koşulda çimlenir, büyür ve gelişir.', 'Büyüyen bitki çiçek açıp yeni tohumlar oluşturur.', 'Çimlenen tohumun kökü aşağı, gövdesi ışığa doğru büyür.', 'Su ve madde dengesini korur.'],
+    son: 'Fasulye tohumu <b>canlıdır</b>. Hiçbir şey yapmıyor gibi görünse de bütün canlılık özelliklerini taşır.' },
+  { k: 'maya', ad: 'Ekmek mayası', ik: '🍞', canli: true, gor: 'Toz hâlinde bir pakette satılır; hamura katılınca hamuru kabartır.',
+    v: [1, 1, 1, 1, 1, 1, 1, 1],
+    n: ['Tek hücreli bir mantardır (ökaryot).', 'Heterotroftur; hamurdaki şekeri besin olarak kullanır.', 'Şekeri parçalayarak enerji elde eder; açığa çıkan karbondioksit hamuru kabartır.', 'Atıklarını hücre zarından dışarı verir.', 'Hücreleri büyür.', 'Uygun ortamda hızla çoğalır.', 'Ortamdaki değişikliklere hücresel düzeyde tepki verir.', 'Hücre içi dengesini korur.'],
+    son: 'Ekmek mayası <b>canlıdır</b>. Paketteki kuru maya etkinliğini yitirmiş durumdadır; su ve şekerle canlanır.' },
+  { k: 'bulut', ad: 'Bulut', ik: '☁️', canli: false, gor: 'Büyür, hareket eder, bölünür, yağmur yağdırır.',
+    v: [0, 0, 0, 2, 2, 2, 2, 0],
+    n: ['Su damlacıklarından ve buz kristallerinden oluşur; hücre yoktur.', 'Beslenmez.', 'Metabolizması yoktur.', 'Yağmur yağdırır; ama bu bir atığın uzaklaştırılması değildir.', 'Su buharı yoğuştukça büyür; gelişme yoktur.', 'Bölünüp iki bulut olabilir; ama kalıtsal bilgi aktaran yeni birey oluşmaz.', 'Rüzgârla sürüklenir; algılayıp yanıt vermez.', 'İç dengesi yoktur.'],
+    son: 'Bulut <b>cansızdır</b>.' }
+];
+var VIRUS = { k: 'virus', ad: 'Virüs', ik: '🦠', canli: null, gor: 'Canlı bir hücrenin içine girince çoğalır; bazıları hastalığa yol açar.',
+  v: [0, 0, 0, 0, 0, 2, 0, 0],
+  n: ['Hücre yapısında değildir; kalıtsal madde ve onu saran bir kılıftan oluşur.', 'Beslenmez.', 'Kendi metabolizması yoktur; enerji üretmez.', 'Atık oluşturmaz.', 'Büyümez, gelişmez.', 'Kendi başına çoğalamaz; yalnızca canlı bir hücrenin içinde çoğalabilir.', 'Uyaranlara tepki vermez.', 'İç dengesi yoktur.'],
+  son: 'Virüs canlı hücre tanımına tam uymaz: <b>canlı ile cansız arasında kalan</b> bir yapıdır. Canlı hücre içinde çoğalması ve kalıtsal madde taşıması onu cansızlardan ayırır.' };
+var ETIKET = { 1: ['var', 'Var'], 0: ['yok', 'Yok'], 2: ['benzer', 'Benzer görünür'] };
+function olcutTablo(o) {
+  return '<div class="olcutler">' + OLCUTLER.map(function (ad, i) {
+    var e = ETIKET[o.v[i]];
+    return '<div class="olc ' + e[0] + '"><b>' + ad + ' <i>' + e[1] + '</i></b>' + o.n[i] + '</div>';
+  }).join('') + '</div><div class="lejant"><span style="--r:#2E7D3A">Var</span><span style="--r:#C9A227">Benzer görünür ama aynı şey değil</span><span style="--r:#C0392B">Yok</span></div>';
+}
+var ornekCevap = {};
+function ornekGoster(o, kapSel, ucluMu) {
+  var kap = $(kapSel), cev = ornekCevap[o.k];
+  var h = '<h3><span style="font-size:34px">' + o.ik + '</span>' + o.ad + '</h3><p style="margin:0 0 10px">' + o.gor + '</p>';
+  if (cev == null) {
+    h += '<p style="font-weight:600;margin:0 0 8px">Sence ' + o.ad.toLowerCase() + ' canlı mı?</p><div class="satir">' +
+      '<button class="dugme ana" data-c="canli">Canlıdır</button><button class="dugme ana" data-c="cansiz">Cansızdır</button>' +
+      (ucluMu ? '<button class="dugme ana" data-c="arada">Canlı ile cansız arasında</button>' : '') + '</div>';
+  } else {
+    var dogru = o.canli === true ? 'canli' : o.canli === false ? 'cansiz' : 'arada';
+    var dm = cev === dogru;
+    h += '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '" style="margin:0"><b>' + (dm ? 'Doğru karar.' : 'Kararın farklıydı.') + '</b> ' + o.son + '</div>' + olcutTablo(o);
+  }
+  kap.innerHTML = h;
+  kap.querySelectorAll('[data-c]').forEach(function (b) {
+    b.addEventListener('click', function () { ornekCevap[o.k] = b.dataset.c; ornekGoster(o, kapSel, ucluMu); if (o.k !== 'virus') ornekPuan(); });
+  });
+}
+function ornekPuan() {
+  var n = 0, dg = 0;
+  ORNEKLER.forEach(function (o) {
+    var b = document.querySelector('.ornek[data-k="' + o.k + '"]'), c = ornekCevap[o.k];
+    if (c == null) return;
+    n++; var dm = c === (o.canli ? 'canli' : 'cansiz'); if (dm) dg++;
+    b.classList.toggle('dogru', dm); b.classList.toggle('yanlis', !dm);
+  });
+  $('#ornek-puan').textContent = n ? n + ' örnekten ' + dg + ' tanesinde doğru karar verdin' + (n < ORNEKLER.length ? ' (' + (ORNEKLER.length - n) + ' örnek kaldı)' : '.') : '';
+}
+ORNEKLER.forEach(function (o) {
+  var b = document.createElement('button'); b.className = 'ornek'; b.dataset.k = o.k;
+  b.innerHTML = '<span class="ik">' + o.ik + '</span>' + o.ad;
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.ornek').forEach(function (x) { x.classList.toggle('sec', x === b); });
+    ornekGoster(o, '#ornek-detay');
+  });
+  $('#ornekler').appendChild(b);
+});
+
+/* =====================================================================
+   3. HÜCRESEL YAPI
+   ===================================================================== */
+var RIBO_P = [[-80, -18], [-62, 22], [-40, -30], [-20, 30], [5, -34], [30, 28], [52, -22], [75, 16], [88, -8], [-95, 4], [62, 34], [-55, -2]];
+function prokaryotCiz(cx, cy, s, t, etk) {
+  var g = '';
+  // kamçı
+  var p = 'M' + f(cx + 118 * s) + ',' + f(cy);
+  for (var i = 1; i <= 24; i++) { var x = cx + (118 + i * 6) * s, y = cy + Math.sin(i * 0.7 - t * 6) * 9 * s * Math.min(1, i / 5); p += ' L' + f(x) + ',' + f(y); }
+  g += '<path d="' + p + '" fill="none" stroke="#8A6D3B" stroke-width="' + f(3 * s) + '" stroke-linecap="round"/>';
+  g += '<rect x="' + f(cx - 125 * s) + '" y="' + f(cy - 62 * s) + '" width="' + f(250 * s) + '" height="' + f(124 * s) + '" rx="' + f(62 * s) + '" fill="#E8D6AE" stroke="#A7865A" stroke-width="' + f(3 * s) + '"/>';
+  g += '<rect x="' + f(cx - 115 * s) + '" y="' + f(cy - 52 * s) + '" width="' + f(230 * s) + '" height="' + f(104 * s) + '" rx="' + f(52 * s) + '" fill="#FFF8E8" stroke="#C9A15B" stroke-width="' + f(2.5 * s) + '"/>';
+  // kalıtsal madde (çekirdek zarı yok)
+  var d = '';
+  for (var a = 0; a <= 64; a++) { var th = a / 64 * Math.PI * 2, r = (30 + 6 * Math.sin(th * 7)) * s; d += (a ? ' L' : 'M') + f(cx + Math.cos(th) * r * 1.7) + ',' + f(cy + Math.sin(th) * r * 0.8); }
+  g += '<path d="' + d + 'Z" fill="none" stroke="#7B3FA0" stroke-width="' + f(3 * s) + '" stroke-linejoin="round"/>';
+  RIBO_P.forEach(function (q) { g += daire(cx + q[0] * s, cy + q[1] * s, 3.4 * s, '#4E4A8A'); });
+  if (etk) {
+    g += gosterge(cx - 118 * s, cy - 28 * s, cx - 150 * s, cy - 110 * s, 'Hücre duvarı', { sol: true });
+    g += gosterge(cx - 60 * s, cy - 49 * s, cx - 40 * s, cy - 125 * s, 'Hücre zarı');
+    g += gosterge(cx + 40 * s, cy + 14 * s, cx + 60 * s, cy + 120 * s, 'Kalıtsal madde (çekirdek zarı yok)');
+    g += gosterge(cx - 62 * s, cy + 22 * s, cx - 140 * s, cy + 120 * s, 'Ribozom', { sol: true });
+    g += gosterge(cx + 170 * s, cy + Math.sin(8 * 0.7 - t * 6) * 9 * s, cx + 150 * s, cy - 110 * s, 'Kamçı');
+  }
+  return g;
+}
+function okaryotCiz(cx, cy, s, t, etk) {
+  var g = '';
+  g += elips(cx, cy, 160 * s, 125 * s, '#EAF3FC', '#4A7FB5', 3.5 * s);
+  // endoplazmik retikulum (çizgiler)
+  for (var i = 0; i < 3; i++) g += '<path d="M' + f(cx - 95 * s - i * 10 * s) + ',' + f(cy - 55 * s) + ' Q' + f(cx - 120 * s - i * 10 * s) + ',' + f(cy) + ' ' + f(cx - 95 * s - i * 10 * s) + ',' + f(cy + 55 * s) + '" fill="none" stroke="#7FB3E0" stroke-width="' + f(3 * s) + '"/>';
+  // çekirdek
+  g += daire(cx - 35 * s, cy, 50 * s, '#DCCDF2', '#6A4C9C', 3 * s) + daire(cx - 35 * s, cy, 45 * s, 'none', '#9A82C4', 1.5 * s);
+  g += daire(cx - 28 * s, cy + 6 * s, 14 * s, '#8C6BC0');
+  g += '<path d="M' + f(cx - 62 * s) + ',' + f(cy - 18 * s) + ' q' + f(10 * s) + ',' + f(-10 * s) + ' ' + f(20 * s) + ',0 t' + f(20 * s) + ',0" fill="none" stroke="#6A4C9C" stroke-width="' + f(2 * s) + '"/>';
+  // mitokondriler
+  [[75, -55, -20], [95, 40, 25]].forEach(function (m) {
+    var mx = cx + m[0] * s, my = cy + m[1] * s;
+    g += elips(mx, my, 34 * s, 15 * s, '#F7C9AA', '#C0603A', 2.5 * s, m[2]);
+    g += '<path d="M' + f(mx - 24 * s) + ',' + f(my) + ' l' + f(8 * s) + ',' + f(-9 * s) + ' l' + f(8 * s) + ',' + f(18 * s) + ' l' + f(8 * s) + ',' + f(-18 * s) + ' l' + f(8 * s) + ',' + f(18 * s) + ' l' + f(8 * s) + ',' + f(-18 * s) + '" fill="none" stroke="#C0603A" stroke-width="' + f(1.6 * s) + '" transform="rotate(' + m[2] + ' ' + f(mx) + ' ' + f(my) + ')"/>';
+  });
+  // golgi
+  for (var k = 0; k < 3; k++) g += '<path d="M' + f(cx + 20 * s) + ',' + f(cy + (62 + k * 9) * s) + ' q' + f(30 * s) + ',' + f(-14 * s) + ' ' + f(60 * s) + ',0" fill="none" stroke="#E0A33A" stroke-width="' + f(4 * s) + '" stroke-linecap="round"/>';
+  [[20, -80], [40, -40], [120, -10], [60, 10], [-110, -70], [-100, 75], [10, 95], [130, -60], [-70, 95]].forEach(function (q) { g += daire(cx + q[0] * s, cy + q[1] * s, 3.4 * s, '#4E4A8A'); });
+  if (etk) {
+    g += gosterge(cx - 35 * s, cy - 20 * s, cx - 150 * s, cy - 150 * s, 'Çekirdek', { sol: true });
+    g += gosterge(cx + 85 * s, cy - 58 * s, cx + 150 * s, cy - 150 * s, 'Mitokondri (zarlı organel)');
+    g += gosterge(cx + 158 * s, cy + 10 * s, cx + 180 * s, cy + 60 * s, 'Hücre zarı');
+    g += gosterge(cx + 10 * s, cy + 95 * s, cx + 60 * s, cy + 150 * s, 'Ribozom');
+    g += gosterge(cx - 110 * s, cy + 40 * s, cx - 160 * s, cy + 150 * s, 'Sitoplazma', { sol: true });
+  }
+  return g;
+}
+var hucreMod = 'pro';
+var HUCRE_YAZI = {
+  pro: 'Prokaryot hücre (bakteri): kalıtsal madde sitoplazmada serbesttir; çekirdek zarı ve zarlı organel yoktur.',
+  oka: 'Ökaryot hücre (hayvan hücresi): kalıtsal madde çekirdek zarıyla çevrilidir; mitokondri gibi zarlı organeller vardır.',
+  yan: 'Solda prokaryot hücre (bakteri): kalıtsal madde sitoplazmada serbesttir; dışta hücre duvarı ve kamçı vardır. Sağda ökaryot hücre: kalıtsal madde çekirdektedir, çevresinde mitokondri gibi zarlı organeller bulunur. Prokaryot hücreler nispeten küçüktür; görselde boyutlar temsilîdir.',
+  mik: 'Işık mikroskobunda bitki hücreleri: her hücrenin çevresinde hücre duvarı, içinde çekirdek ve yeşil kloroplastlar görülür. Bu hücreler ökaryottur.'
+};
+function hucreCiz(t) {
+  var g = '', img = $('#hucre-img'), resim = hucreMod === 'yan' ? 'hucre-pro-oka.webp' : hucreMod === 'mik' ? 'hucre-mikroskop.webp' : null;
+  $('#svg-hucre').style.display = resim ? 'none' : '';
+  img.hidden = !resim;
+  if (resim) {
+    if (img.getAttribute('src') !== resim) { img.src = resim; img.alt = hucreMod === 'yan' ? 'Solda kesiti açılmış çubuk biçimli bir bakteri: hücre duvarı, sitoplazmada serbest kalıtsal madde, kıl benzeri uzantılar ve kamçı. Sağda kesiti açılmış bir ökaryot hücre: ortada çekirdek ve çekirdekçik, çevresinde mitokondriler ve zar sistemleri' : 'Işık mikroskobunda bitki hücreleri: çokgen biçimli hücre duvarları, her hücrede çekirdek ve yeşil kloroplastlar'; }
+    return;
+  }
+  if (hucreMod === 'pro') g = prokaryotCiz(300, 195, 1.25, t, true);
+  else if (hucreMod === 'oka') g = okaryotCiz(330, 195, 1.05, t, true);
+  else {
+    g = prokaryotCiz(130, 200, 0.55, t) + okaryotCiz(460, 190, 1.0, t);
+    g += yazi(130, 290, 'Prokaryot', { b: 20, k: 1, r: '#6B5200' }) + yazi(460, 352, 'Ökaryot', { b: 20, k: 1, r: '#123F66' });
+  }
+  $('#svg-hucre').innerHTML = g;
+}
+seritBagla('#hucre-serit', function (k) { hucreMod = k; $('#hucre-altyazi').textContent = HUCRE_YAZI[k]; });
+$('#hucre-altyazi').textContent = HUCRE_YAZI.pro;
+siniflayici('#sinif-hucre', '#sinif-hucre-puan', [
+  ['Bakteri', 'p', 'Bakteriler prokaryottur; belirgin çekirdekleri yoktur.'],
+  ['Amip', 'o', 'Amip tek hücreli bir ökaryottur; çekirdeği vardır.'],
+  ['Şapkalı mantar', 'o', 'Mantarlar ökaryot hücreli canlılardır.'],
+  ['Arke', 'p', 'Arkeler de bakteriler gibi prokaryot hücre yapısındadır.'],
+  ['Paramesyum', 'o', 'Paramesyum tek hücreli bir ökaryottur.'],
+  ['Menekşe', 'o', 'Bitkiler ökaryot hücreli canlılardır.']
+], [['p', 'Prokaryot'], ['o', 'Ökaryot']]);
+
+/* ---------- Organizasyon ---------- */
+var ORG = {
+  cok: [
+    ['atom', 'Atom', 'Maddenin en küçük yapı birimidir. Canlıların yapısında en çok karbon, hidrojen, oksijen ve azot atomları bulunur.'],
+    ['molekul', 'Molekül', 'Atomlar birleşerek molekülleri oluşturur. Su, glikoz ve proteinler molekül örnekleridir.'],
+    ['organel', 'Hücresel yapı ve organel', 'Moleküller birleşerek hücresel yapıları ve organelleri oluşturur. Mitokondri bir organeldir.'],
+    ['hucre', 'Hücre', 'Hücresel yapılar bir araya gelerek hücreyi oluşturur. Hücre, canlının temel yapı birimidir.'],
+    ['doku', 'Doku', 'Benzer yapı ve işleve sahip hücreler bir araya gelerek dokuyu oluşturur. Örnek: mide duvarındaki kas dokusu.'],
+    ['organ', 'Organ', 'Dokular bir araya gelerek organları oluşturur. Örnek: mide; kas, örtü ve sinir dokularından oluşur.'],
+    ['sistem', 'Sistem', 'Organlar bir araya gelerek sistemleri oluşturur. Örnek: ağız, yemek borusu, mide ve bağırsaklardan oluşan sindirim sistemi.'],
+    ['insan', 'Organizma', 'Sistemler birlikte çalışarak organizmayı oluşturur. Canlıların yapısal ve işlevsel düzeni yaşamlarını sürdürmeleri için çok önemlidir.']
+  ],
+  tek: [
+    ['atom', 'Atom', 'Maddenin en küçük yapı birimidir.'],
+    ['molekul', 'Molekül', 'Atomlar birleşerek molekülleri oluşturur.'],
+    ['organel', 'Hücresel yapı ve organel', 'Moleküller birleşerek hücresel yapıları ve organelleri oluşturur.'],
+    ['paramesyum', 'Hücre = organizma', 'Tek hücreli ökaryot canlılarda organizasyon hücre düzeyinde tamamlanır: tek bir hücre, canlının kendisidir. Doku, organ ve sistem yoktur.']
+  ]
+};
+var orgTur = 'cok', orgNo = 0;
+function basamakYap() {
+  var L = ORG[orgTur], kap = $('#basamaklar'); kap.innerHTML = '';
+  L.forEach(function (b, i) {
+    if (i) { var o = document.createElement('span'); o.className = 'ok'; o.textContent = '→'; kap.appendChild(o); }
+    var d = document.createElement('button'); d.textContent = b[1];
+    d.className = i === orgNo ? 'on' : i < orgNo ? 'gecti' : '';
+    d.addEventListener('click', function () { orgNo = i; basamakYap(); });
+    kap.appendChild(d);
+  });
+  $('#org-metin').innerHTML = '<b>' + (orgNo + 1) + '. ' + L[orgNo][1] + ':</b> ' + L[orgNo][2];
+  $('#org-geri').disabled = orgNo === 0; $('#org-ileri').disabled = orgNo === L.length - 1;
+}
+$('#org-geri').addEventListener('click', function () { if (orgNo > 0) { orgNo--; basamakYap(); } });
+$('#org-ileri').addEventListener('click', function () { if (orgNo < ORG[orgTur].length - 1) { orgNo++; basamakYap(); } });
+seritBagla('#org-tur', function (k) { orgTur = k; orgNo = Math.min(orgNo, ORG[k].length - 1); basamakYap(); });
+function paramesyumCiz(cx, cy, s, t) {
+  var g = '', n = 70, yol = '', kirpik = '';
+  for (var i = 0; i <= n; i++) {
+    var th = i / n * Math.PI * 2, rx = 170 * s, ry = 70 * s;
+    var x = cx + Math.cos(th) * rx, y = cy + Math.sin(th) * ry * (1 + 0.18 * Math.cos(th)) - (Math.sin(th) > 0 ? Math.max(0, Math.sin(th * 1)) * 0 : 0);
+    if (Math.sin(th) < 0 && Math.cos(th) > -0.2 && Math.cos(th) < 0.5) y += 18 * s * Math.sin(th) * -0.6 * Math.sin((Math.cos(th) + 0.2) / 0.7 * Math.PI); // ağız çukuru girintisi
+    yol += (i ? ' L' : 'M') + f(x) + ',' + f(y);
+    if (i < n) {
+      var nx = Math.cos(th) / rx, ny = Math.sin(th) / ry, ln = Math.hypot(nx, ny), sal = Math.sin(t * 8 - i * 0.6) * 0.5;
+      nx /= ln; ny /= ln;
+      var ca = Math.cos(sal), sa = Math.sin(sal), ux = nx * ca - ny * sa, uy = nx * sa + ny * ca;
+      kirpik += cizgi(x, y, x + ux * 13 * s, y + uy * 13 * s, '#6E8BA8', 1.6 * s);
+    }
+  }
+  g += kirpik + '<path d="' + yol + 'Z" fill="#E7F1E4" stroke="#4E7F57" stroke-width="' + f(3 * s) + '"/>';
+  g += elips(cx + 10 * s, cy + 5 * s, 34 * s, 22 * s, '#DCCDF2', '#6A4C9C', 2.5 * s);
+  g += daire(cx + 48 * s, cy - 8 * s, 9 * s, '#BFA8E6', '#6A4C9C', 1.5 * s);
+  g += daire(cx - 110 * s, cy, 15 * s, '#D4ECFA', '#4A90C2', 2 * s) + daire(cx + 120 * s, cy - 4 * s, 15 * s, '#D4ECFA', '#4A90C2', 2 * s);
+  [[-60, -25], [-40, 30], [75, 30], [-85, 35]].forEach(function (q) { g += daire(cx + q[0] * s, cy + q[1] * s, 8 * s, '#F2D7A6', '#C0903A', 1.5 * s); });
+  return g;
+}
+function orgCiz(t) {
+  var L = ORG[orgTur], k = L[orgNo][0], g = '', cx = 340, cy = 175;
+  if (k === 'atom') {
+    [[-8, -6, '#E2483D'], [8, -6, '#9AA5B1'], [0, 8, '#E2483D'], [-10, 8, '#9AA5B1'], [10, 8, '#E2483D'], [0, -14, '#9AA5B1']].forEach(function (q) { g += daire(cx + q[0], cy + q[1], 10, q[2], '#555', 1.2); });
+    [-30, 30, 90].forEach(function (a, i) {
+      g += elips(cx, cy, 130, 44, 'none', '#7B8794', 2, a);
+      var th = t * (1.6 + i * 0.4) + i * 2, ex = Math.cos(th) * 130, ey = Math.sin(th) * 44, r = a * Math.PI / 180;
+      g += daire(cx + ex * Math.cos(r) - ey * Math.sin(r), cy + ex * Math.sin(r) + ey * Math.cos(r), 8, '#1D5FA8');
+    });
+    g += yazi(cx, 335, 'Atom: çekirdek ve çevresinde dönen elektronlar', { b: 17, r: '#3A4540' });
+  } else if (k === 'molekul') {
+    var a1 = -0.9 + Math.sin(t) * 0.05, a2 = Math.PI + 0.9 + Math.sin(t) * 0.05;
+    g += daire(cx + Math.cos(a1) * 95, cy - 20 + Math.sin(a1) * -95 * -1, 42, '#F4F6F8', '#9AA5B1', 3);
+    g += daire(cx + Math.cos(a2) * 95, cy - 20 + Math.sin(a2) * -95 * -1, 42, '#F4F6F8', '#9AA5B1', 3);
+    g += daire(cx, cy - 20, 66, '#E2483D', '#A8322A', 3);
+    g += yazi(cx, cy - 6, 'O', { b: 46, k: 1, r: '#fff' });
+    g += yazi(cx + Math.cos(a1) * 95, cy - 20 + Math.sin(a1) * 95 + 12, 'H', { b: 32, k: 1, r: '#3A4540' });
+    g += yazi(cx + Math.cos(a2) * 95, cy - 20 + Math.sin(a2) * 95 + 12, 'H', { b: 32, k: 1, r: '#3A4540' });
+    g += yazi(cx, 335, 'Su molekülü (H₂O): bir oksijen ve iki hidrojen atomu', { b: 17, r: '#3A4540' });
+  } else if (k === 'organel') {
+    g += elips(cx, cy, 190, 88, '#F7C9AA', '#C0603A', 5);
+    var p = 'M' + (cx - 160) + ',' + cy;
+    for (var i = 0; i < 9; i++) p += ' L' + (cx - 145 + i * 36) + ',' + (cy + (i % 2 ? 58 : -58)) + ' L' + (cx - 127 + i * 36) + ',' + cy;
+    g += '<path d="' + p + '" fill="none" stroke="#C0603A" stroke-width="4" stroke-linejoin="round"/>';
+    g += yazi(cx, 335, 'Mitokondri: hücrede enerji üretiminde görevli bir organel', { b: 17, r: '#3A4540' });
+  } else if (k === 'hucre') {
+    g += okaryotCiz(cx, cy, 1.05, t);
+    g += yazi(cx, 345, 'Hücre: canlının temel yapı birimi', { b: 17, r: '#3A4540' });
+  } else if (k === 'paramesyum') {
+    g += paramesyumCiz(cx, cy, 1.25, t);
+    g += yazi(cx, 330, 'Paramesyum: tek hücreli bir ökaryot canlı', { b: 17, r: '#3A4540' });
+  } else if (k === 'doku') {
+    for (var r = 0; r < 5; r++) for (var c = 0; c < 4; c++) {
+      var x = 165 + c * 118 + (r % 2) * 59, y = 70 + r * 52;
+      g += '<path d="M' + (x - 70) + ',' + y + ' Q' + x + ',' + (y - 24) + ' ' + (x + 70) + ',' + y + ' Q' + x + ',' + (y + 24) + ' ' + (x - 70) + ',' + y + ' Z" fill="#F4BDB8" stroke="#B5544E" stroke-width="2"/>';
+      g += elips(x, y, 13, 5, '#8E3A5E');
+    }
+    g += yazi(cx, 345, 'Doku: benzer yapı ve işlevdeki hücreler (düz kas dokusu)', { b: 17, r: '#3A4540' });
+  } else if (k === 'organ') {
+    g += '<path d="M318,40 L318,92 C318,120 280,140 272,190 C262,260 330,312 410,296 C470,284 500,236 488,190 C478,150 440,138 418,160 C400,178 384,170 372,140 C362,116 352,100 352,40 Z" fill="#F4A9A0" stroke="#B5544E" stroke-width="5" stroke-linejoin="round"/>';
+    g += '<path d="M488,200 C520,205 540,225 548,260" fill="none" stroke="#B5544E" stroke-width="22" stroke-linecap="round"/><path d="M488,200 C520,205 540,225 548,260" fill="none" stroke="#F4A9A0" stroke-width="13" stroke-linecap="round"/>';
+    g += '<path d="M300,200 C330,240 380,262 440,240" fill="none" stroke="#D07A70" stroke-width="3" stroke-dasharray="8 6"/><path d="M296,170 C330,214 390,236 452,214" fill="none" stroke="#D07A70" stroke-width="3" stroke-dasharray="8 6"/>';
+    g += gosterge(330, 60, 230, 60, 'Yemek borusundan', { sol: true }) + gosterge(545, 252, 560, 310, 'İnce bağırsağa');
+    g += yazi(cx, 345, 'Organ: farklı dokulardan oluşan mide', { b: 17, r: '#3A4540' });
+  } else if (k === 'sistem') {
+    g += insanCiz('#F3EEE6', '#C9B9A0');
+    g += '<path d="M340,84 L340,104 L343,150" fill="none" stroke="#D9534F" stroke-width="7" stroke-linecap="round"/>';
+    g += '<path d="M343,148 C344,158 336,166 336,174 C336,186 356,188 364,178 C372,168 366,154 356,154 C350,154 346,152 343,148 Z" fill="#E57373" stroke="#B5544E" stroke-width="2"/>';
+    g += '<path d="M316,182 L316,214 L366,214 L366,182" fill="none" stroke="#C78B4A" stroke-width="7" stroke-linejoin="round"/>';
+    g += '<path d="M324,192 q8,-8 16,0 t16,0 M326,202 q8,-8 16,0 t16,0" fill="none" stroke="#E0A86A" stroke-width="5" stroke-linecap="round"/>';
+    g += gosterge(340, 92, 240, 80, 'Ağız', { sol: true }) + gosterge(341, 125, 450, 110, 'Yemek borusu') + gosterge(358, 168, 460, 160, 'Mide') + gosterge(352, 198, 450, 210, 'Bağırsaklar');
+    g += yazi(cx, 352, 'Sistem: organların birlikte çalışması (sindirim sistemi)', { b: 17, r: '#3A4540' });
+  } else if (k === 'insan') {
+    g += insanCiz('#DCEAF7', '#1D5FA8');
+    g += yazi(cx, 352, 'Organizma: sistemlerin birlikte çalıştığı canlı birey', { b: 17, r: '#3A4540' });
+  }
+  $('#svg-org').innerHTML = g;
+}
+basamakYap();
+
+/* =====================================================================
+   4. BESLENME — Öglena
+   ===================================================================== */
+var isikAcik = true;
+var OG_PARC = [];
+for (var _i = 0; _i < 9; _i++) OG_PARC.push({ a: Math.random() * Math.PI * 2, r: 200 + Math.random() * 120, h: 0.5 + Math.random() * 0.5 });
+var OG_KLOR = [[300, 172, -10], [330, 205, 15], [372, 168, 5], [405, 205, -15], [430, 180, 10], [280, 205, 20], [355, 222, -5]];
+function oglenaMetin() {
+  $('#oglena-metin').innerHTML = isikAcik
+    ? '<b>Işık var:</b> Öglena kloroplastlarıyla <b>fotosentez</b> yaparak kendi besinini üretir. Bu durumda <b>ototrof</b> beslenir. <span class="sayfa-no">(s. 35)</span>'
+    : '<b>Işık yok:</b> Fotosentez yapamayan öglena besinini dış ortamdan <b>hazır olarak</b> alır. Bu durumda <b>heterotrof</b> beslenir. <span class="sayfa-no">(s. 35)</span>';
+}
+$('#isik-dugme').addEventListener('click', function () {
+  isikAcik = !isikAcik;
+  this.textContent = isikAcik ? '💡 Işığı kapat' : '💡 Işığı aç';
+  this.setAttribute('aria-pressed', isikAcik);
+  oglenaMetin();
+});
+oglenaMetin();
+function oglenaCiz(t, dt) {
+  var g = '', dy = Math.sin(t * 1.4) * 6;
+  g += '<rect width="680" height="340" fill="' + (isikAcik ? '#EAF6FB' : '#1F2B3A') + '"/>';
+  if (isikAcik) {
+    g += daire(70, 55, 34, '#FFD54A', '#F2A900', 3);
+    for (var i = 0; i < 10; i++) { var a = i / 10 * Math.PI * 2 + t * 0.3; g += cizgi(70 + Math.cos(a) * 42, 55 + Math.sin(a) * 42, 70 + Math.cos(a) * 54, 55 + Math.sin(a) * 54, '#F2A900', 3); }
+    [[300, 160], [360, 150], [420, 170]].forEach(function (q, j) {
+      var p = (t * 0.6 + j * 0.33) % 1;
+      g += cizgi(lerp(110, q[0], 0), lerp(80, q[1], 0), q[0], q[1] + dy, 'rgba(242,169,0,.35)', 3, '10 8');
+      g += daire(lerp(110, q[0], p), lerp(80, q[1] + dy, p), 5, '#FFC21A');
+    });
+  } else {
+    OG_PARC.forEach(function (o) {
+      o.r -= dt * 38 * o.h; if (o.r < 40) { o.r = 230 + Math.random() * 100; o.a = Math.random() * Math.PI * 2; }
+      var x = 360 + Math.cos(o.a) * o.r * 1.4, y = 190 + dy + Math.sin(o.a) * o.r * 0.55;
+      g += daire(x, y, 7, '#A0703C', '#6E4A22', 1.5, cl((o.r - 40) / 40, 0, 1));
+    });
+  }
+  g += '<g transform="translate(0,' + f(dy) + ')">';
+  var kp = 'M222,186';
+  for (var k = 1; k <= 22; k++) kp += ' L' + (222 - k * 6) + ',' + f(186 + Math.sin(k * 0.6 - t * 7) * 10 * Math.min(1, k / 4));
+  g += '<path d="' + kp + '" fill="none" stroke="#5C8A4A" stroke-width="3" stroke-linecap="round"/>';
+  g += '<path d="M228,190 C228,150 300,140 360,150 C420,158 470,175 482,190 C470,205 420,222 360,232 C300,242 228,232 228,190 Z" fill="' + (isikAcik ? '#DDF1D3' : '#B9CBB2') + '" stroke="#4E7F57" stroke-width="3"/>';
+  OG_KLOR.forEach(function (c) {
+    g += elips(c[0], c[1], 17, 8, isikAcik ? '#3FA34D' : '#56705A', '#2A6B33', 1.5, c[2]);
+    if (isikAcik) g += elips(c[0], c[1], 22, 12, 'none', '#9BE07A', 2, c[2], 0.4 + 0.3 * Math.sin(t * 3 + c[0]));
+  });
+  g += daire(355, 192, 17, '#DCCDF2', '#6A4C9C', 2);
+  g += daire(246, 178, 7, '#E53935', '#9A1F1C', 1.5);
+  if (isikAcik) for (var m = 0; m < 3; m++) { var p2 = (t * 0.5 + m / 3) % 1; g += '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (z) { var aa = z / 6 * Math.PI * 2; return f(390 + m * 22 - 30 + Math.cos(aa) * 6) + ',' + f(198 + Math.sin(aa) * 6); }).join(' ') + '" fill="#F5B83D" stroke="#B57E10" opacity="' + f(Math.sin(p2 * Math.PI)) + '"/>'; }
+  g += '</g>';
+  var yz = isikAcik ? '#16211C' : '#F4F6F8';
+  g += yazi(450, 300, isikAcik ? 'OTOTROF: fotosentezle besin üretir' : 'HETEROTROF: besini ortamdan hazır alır', { b: 20, k: 1, r: isikAcik ? '#1B5326' : '#FFD9A8' });
+  g += yazi(246, 150 + dy, 'göz lekesi', { b: 13, r: yz }) + yazi(160, 222 + dy, 'kamçı', { b: 13, r: yz }) + yazi(460, 150 + dy, 'kloroplast', { b: 13, r: yz });
+  $('#svg-oglena').innerHTML = g;
+}
+siniflayici('#sinif-beslenme', '#sinif-beslenme-puan', [
+  ['Menekşe', 'o', 'Bitkiler fotosentezle kendi besinini üretir: ototrof.'],
+  ['Tavşan', 'h', 'Hayvanlar besinini dışarıdan hazır alır: heterotrof.'],
+  ['Şapkalı mantar', 'h', 'Mantarlar besinini dışarıdan hazır alır: heterotrof.'],
+  ['Öglena', 'i', 'Öglena ışıkta ototrof, karanlıkta heterotrof beslenir.'],
+  ['Ekmek mayası', 'h', 'Maya bir mantardır; hamurdaki şekeri hazır alır: heterotrof.'],
+  ['Ayçiçeği', 'o', 'Ayçiçeği bir bitkidir: ototrof.']
+], [['o', 'Ototrof'], ['h', 'Heterotrof'], ['i', 'İkisi de']]);
+
+/* =====================================================================
+   5. METABOLİZMA — anabolizma / katabolizma
+   ===================================================================== */
+var MET = { ornek: 'aa', mod: null, p: 0, hedef: 0 };
+var AA_RENK = ['#E2483D', '#1D5FA8', '#2E9D57', '#E0A33A', '#7B3FA0'];
+var MET_AD = { aa: ['Amino asitler', 'Protein'], gl: ['Glikoz molekülleri', 'Polisakkarit (ör. nişasta, glikojen)'] };
+function metYazi() {
+  var a = MET_AD[MET.ornek];
+  var s = MET.mod === 'ana' ? '<b>Anabolizma:</b> ' + a[0].toLowerCase() + ' birleşerek ' + a[1].split(' (')[0].toLowerCase() + ' oluşturdu. Her bağ kurulurken bir su molekülü açığa çıktı.'
+    : MET.mod === 'kata' ? '<b>Katabolizma:</b> ' + a[1].split(' (')[0].toLowerCase() + ' su kullanılarak yapı taşlarına (' + a[0].toLowerCase() + ') ayrıştı.'
+    : 'Bir düğmeye dokun: küçük moleküllerden büyük molekül yap ya da büyük molekülü parçala.';
+  $('#met-altyazi').innerHTML = s;
+}
+function monomer(x, y, i, o) {
+  if (MET.ornek === 'aa') return daire(x, y, 21, AA_RENK[i], '#333', 2, o) + yazi(x, y + 6, 'aa', { b: 15, k: 1, r: '#fff', op: o });
+  return '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (z) { var aa = z / 6 * Math.PI * 2 + Math.PI / 6; return f(x + Math.cos(aa) * 23) + ',' + f(y + Math.sin(aa) * 23); }).join(' ') + '" fill="#8BC34A" stroke="#4E7F2A" stroke-width="2"' + (o != null ? ' opacity="' + f(o) + '"' : '') + '/>' + yazi(x, y + 5, 'G', { b: 16, k: 1, r: '#fff', op: o });
+}
+function suDamla(x, y, o) {
+  return '<g opacity="' + f(o) + '"><path d="M' + f(x) + ',' + f(y - 16) + ' C' + f(x + 12) + ',' + f(y - 2) + ' ' + f(x + 12) + ',' + f(y + 10) + ' ' + f(x) + ',' + f(y + 10) + ' C' + f(x - 12) + ',' + f(y + 10) + ' ' + f(x - 12) + ',' + f(y - 2) + ' ' + f(x) + ',' + f(y - 16) + ' Z" fill="#4DA3E0" stroke="#1D5FA8" stroke-width="1.5"/>' + yazi(x + 30, y + 5, 'H₂O', { b: 14, k: 1, r: '#1D5FA8' }) + '</g>';
+}
+function metCiz(dt) {
+  if (MET.p !== MET.hedef) { var hz = dt / 2.6; MET.p = MET.hedef > MET.p ? Math.min(MET.hedef, MET.p + hz) : Math.max(MET.hedef, MET.p - hz); }
+  var g = '', p = MET.p, ana = MET.mod !== 'kata';
+  var ayri = [100, 220, 340, 460, 580], zin = [256, 298, 340, 382, 424], yA = 175, yZ = 150, dmono = MET.ornek === 'aa' ? 42 : 42;
+  var pos = ana ? ease(cl(p / 0.7, 0, 1)) : ease(cl(p / 0.6, 0, 1));
+  var bag = ana ? p >= 0.7 : p >= 0.6;
+  var xs = ayri.map(function (x, i) { return lerp(x, zin[i], pos); }), y = lerp(yA, yZ, pos);
+  g += yazi(110, 40, 'Küçük moleküller', { b: 16, k: 1, r: '#55605A' }) + yazi(570, 40, 'Büyük molekül', { b: 16, k: 1, r: '#55605A' });
+  g += ok(230, 34, 450, 34, '#2E7D3A', 3) + yazi(340, 26, 'anabolizma (yapım)', { b: 13, k: 1, r: '#2E7D3A' });
+  g += ok(450, 56, 230, 56, '#C0392B', 3) + yazi(340, 74, 'katabolizma (yıkım)', { b: 13, k: 1, r: '#C0392B' });
+  if (bag) for (var i = 0; i < 4; i++) g += cizgi(xs[i] + 18, y, xs[i + 1] - 18, y, '#333', 5);
+  for (var j = 0; j < 5; j++) g += monomer(xs[j], y, j);
+  // su molekülleri
+  for (var w = 0; w < 4; w++) {
+    var bx = (zin[w] + zin[w + 1]) / 2, sy = null, so = 1;
+    if (ana && MET.mod && p >= 0.7) { var q = (p - 0.7) / 0.3; sy = lerp(yZ, 105, ease(q)); }
+    if (!ana && p >= 0.6) { var q2 = (1 - p) / 0.4; sy = lerp(105, yZ, ease(q2)); so = 1 - ease(cl((q2 - 0.85) / 0.15, 0, 1)); }
+    if (sy != null) g += suDamla(bx - 50 + w * 33 + (sy < yZ - 10 ? 0 : 0), sy - (w % 2) * 8, so);
+  }
+  var a = MET_AD[MET.ornek];
+  g += yazi(340, 240, pos > 0.95 ? a[1] : pos < 0.05 ? a[0] : '', { b: 19, k: 1, r: '#123F66' });
+  $('#svg-met').innerHTML = g;
+}
+seritBagla('#met-ornek', function (k) { MET.ornek = k; metYazi(); });
+$('#btn-ana').addEventListener('click', function () { if (MET.p >= 1) MET.p = 0; MET.mod = 'ana'; MET.hedef = 1; metYazi(); });
+$('#btn-kata').addEventListener('click', function () { if (MET.p <= 0) MET.p = 1; MET.mod = 'kata'; MET.hedef = 0; metYazi(); });
+metYazi();
+
+/* ---------- ATP ---------- */
+var ATP_IS = {
+  kas: ['💪', 'Kas kasılması', 'Kasların kasılması için gereken enerji ATP molekülünden sağlanır. Bir atletin koşması, bir okçunun yayı germesi ATP harcar.'],
+  protein: ['🧬', 'Protein sentezi', 'Amino asitlerin birleşerek protein oluşturması (anabolizma) enerji ister; bu enerji ATP\'den gelir.'],
+  sinir: ['⚡', 'Sinirsel iletim', 'Sinir hücrelerinin uyarıyı iletebilmesi için ATP gerekir.'],
+  bolunme: ['🔬', 'Hücre bölünmesi', 'Hücrenin bölünerek çoğalması ATP\'deki enerjiyle gerçekleşir.'],
+  buyume: ['🌱', 'Büyüme ve gelişme', 'Canlıların büyüme ve gelişmesinde de enerji kullanılır.']
+};
+var atpIs = 'kas';
+seritBagla('#atp-is', function (k) { atpIs = k; atpYazi(); });
+function atpYazi() { $('#atp-altyazi').innerHTML = '<b>' + ATP_IS[atpIs][1] + ':</b> ' + ATP_IS[atpIs][2]; }
+atpYazi();
+function atpCiz(t) {
+  var g = '', i = ATP_IS[atpIs];
+  g += '<rect x="20" y="80" width="120" height="70" rx="12" fill="#FFF3D6" stroke="#E0A33A" stroke-width="2"/>' + yazi(80, 112, 'Besin', { b: 18, k: 1 }) + yazi(80, 134, '(ör. glikoz)', { b: 13, r: '#55605A' });
+  g += ok(145, 115, 225, 115, '#C0392B', 4) + yazi(185, 100, 'hücresel', { b: 12, r: '#C0392B', k: 1 }) + yazi(185, 140, 'yıkım', { b: 12, r: '#C0392B', k: 1 });
+  var pul = 1 + 0.08 * Math.sin(t * 6);
+  g += '<polygon points="' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (z) { var aa = z / 14 * Math.PI * 2, r = (z % 2 ? 26 : 44) * pul; return f(275 + Math.cos(aa) * r) + ',' + f(115 + Math.sin(aa) * r); }).join(' ') + '" fill="#FFE27A" stroke="#E0A33A" stroke-width="2"/>' + yazi(275, 121, 'enerji', { b: 15, k: 1, r: '#7A5200' });
+  g += ok(320, 100, 395, 72, '#1D5FA8', 4) + ok(320, 135, 380, 158, '#B0B7BE', 3);
+  g += '<rect x="400" y="48" width="96" height="50" rx="10" fill="#1D5FA8"/>' + '<rect x="496" y="62" width="8" height="22" rx="2" fill="#1D5FA8"/>' + yazi(448, 81, 'ATP', { b: 22, k: 1, r: '#fff' });
+  g += yazi(448, 120, 'Enerjinin bir kısmı ATP\'de tutulur', { b: 12.5, r: '#123F66' });
+  g += yazi(450, 166, 'bir kısmı ısı olarak yayılır', { b: 13, r: '#7B8794' });
+  for (var w = 0; w < 3; w++) g += '<path d="M' + (420 + w * 26) + ',222 q6,-8 0,-16 t0,-16" fill="none" stroke="#C9A0A0" stroke-width="2.5" opacity="' + f(0.4 + 0.4 * Math.sin(t * 3 + w)) + '"/>';
+  g += ok(508, 73, 568, 100, '#1D5FA8', 4);
+  // hareket eden ATP jetonları
+  for (var k = 0; k < 3; k++) {
+    var p = (t * 0.45 + k / 3) % 1, x, y;
+    if (p < 0.45) { var q = p / 0.45; x = lerp(150, 250, q); y = 115; g += daire(x, y, 8, '#E0A33A', '#fff', 1.5, Math.sin(q * Math.PI) * 0.9 + 0.1); }
+    else { var q2 = (p - 0.45) / 0.55; x = lerp(448, 610, q2); y = lerp(73, 125, q2); g += '<rect x="' + f(x - 18) + '" y="' + f(y - 10) + '" width="36" height="20" rx="5" fill="#1D5FA8" opacity="' + f(Math.sin(q2 * Math.PI) * 0.8 + 0.2) + '"/>' + yazi(x, y + 5, 'ATP', { b: 11, k: 1, r: '#fff' }); }
+  }
+  g += daire(615, 130, 46, '#E3F0FB', '#1D5FA8', 2.5) + '<text x="615" y="146" text-anchor="middle" font-size="' + f(40 + 4 * Math.sin(t * 5)) + '">' + i[0] + '</text>';
+  g += yazi(615, 198, i[1], { b: 14, k: 1, r: '#123F66' });
+  $('#svg-atp').innerHTML = g;
+}
+
+/* =====================================================================
+   6. BOŞALTIM
+   ===================================================================== */
+var bosMod = 'tek';
+var BOS = {
+  tek: ['<b>Tek hücreli canlılarda</b> metabolik atıklar doğrudan <b>hücre zarından</b> dış ortama uzaklaştırılır. <span class="sayfa-no">(s. 37)</span>', '🔗 Maddelerin hücre zarından geçişi: Hücre Zarından Madde Geçişi <span class="yakinda">hazırlanıyor</span>'],
+  bitki: ['<b>Bitkilerde</b> boşaltım <b>terleme</b> (su buharı olarak), <b>damlama</b> (su damlaları olarak) ve <b>yaprak dökülmesi</b> şeklinde gerçekleşir. <span class="sayfa-no">(s. 37)</span>', '🔗 Terleme ve stoma: Meraklısına sayfası <span class="yakinda">planlanan</span>'],
+  insan: ['<b>İnsanlarda</b> boşaltım; böbreklerde <b>idrarın</b> süzülmesi, <b>karbondioksit ve su buharının</b> akciğerlerden atılması, <b>terleme</b> yoluyla su ve bazı atık maddelerin vücuttan uzaklaştırılması şeklinde gerçekleşir. <span class="sayfa-no">(s. 37)</span>', '🔗 Terlemenin ayrıntısı: <a href="../deri/">Deri ve Dokunma</a> (11. sınıf)']
+};
+function bosYazi() { $('#bos-metin').innerHTML = BOS[bosMod][0]; $('#bos-bag').innerHTML = BOS[bosMod][1]; }
+seritBagla('#bos-serit', function (k) { bosMod = k; bosYazi(); });
+bosYazi();
+var BOS_P = []; for (var _j = 0; _j < 14; _j++) BOS_P.push({ a: Math.random() * Math.PI * 2, r: 30 + Math.random() * 160, h: 12 + Math.random() * 14 });
+function bosCiz(t, dt) {
+  var g = '';
+  if (bosMod === 'tek') {
+    var yol = '';
+    for (var i = 0; i <= 60; i++) { var th = i / 60 * Math.PI * 2, r = 105 + 14 * Math.sin(th * 3 + t * 0.8) + 8 * Math.sin(th * 5 - t * 1.1); yol += (i ? ' L' : 'M') + f(330 + Math.cos(th) * r * 1.25) + ',' + f(170 + Math.sin(th) * r); }
+    g += '<path d="' + yol + 'Z" fill="#E7F1E4" stroke="#4E7F57" stroke-width="3.5"/>';
+    g += elips(320, 168, 30, 22, '#DCCDF2', '#6A4C9C', 2.5);
+    BOS_P.forEach(function (o) {
+      o.r += dt * o.h; if (o.r > 200) { o.r = 40 + Math.random() * 20; o.a = Math.random() * Math.PI * 2; }
+      var x = 330 + Math.cos(o.a) * o.r * 1.25, y = 170 + Math.sin(o.a) * o.r;
+      g += daire(x, y, 6, '#C0392B', '#7A1F14', 1, o.r > 120 ? cl((200 - o.r) / 80, 0, 1) : 1);
+    });
+    g += gosterge(200, 220, 120, 290, 'Atık hücre zarından çıkıyor', { sol: true });
+    g += gosterge(330, 66, 420, 30, 'Hücre zarı');
+  } else if (bosMod === 'bitki') {
+    g += '<rect x="0" y="300" width="680" height="40" fill="#C9A77C"/>';
+    g += '<path d="M340,300 C338,240 344,180 340,80" fill="none" stroke="#4E7F2A" stroke-width="8" stroke-linecap="round"/>';
+    // yapraklar: [taban x, taban y, uç x, uç y]
+    var YP = [[340, 250, 200, 236], [340, 205, 480, 188], [340, 160, 210, 140], [340, 118, 455, 96]];
+    var yaprak = function (l, dolgu) {
+      var mx = (l[0] + l[2]) / 2, my = (l[1] + l[3]) / 2, dx = l[2] - l[0], dy = l[3] - l[1], n = Math.hypot(dx, dy), px = -dy / n * 30, py = dx / n * 30;
+      return '<path d="M' + l[0] + ',' + l[1] + ' Q' + f(mx + px) + ',' + f(my + py) + ' ' + l[2] + ',' + l[3] + ' Q' + f(mx - px) + ',' + f(my - py) + ' ' + l[0] + ',' + l[1] + ' Z" fill="' + dolgu + '" stroke="#2F6B26" stroke-width="2"/>' + cizgi(l[0], l[1], l[2], l[3], '#2F6B26', 1.5);
+    };
+    YP.forEach(function (l, i) {
+      g += yaprak(l, i === 3 ? '#7CC36A' : '#5BAE4A');
+      var mx = (l[0] + l[2]) / 2, my = (l[1] + l[3]) / 2;
+      for (var v = 0; v < 2; v++) { var pp = (t * 0.5 + i * 0.3 + v * 0.5) % 1; g += '<path d="M' + f(mx - 18 + v * 30) + ',' + f(my - 22 - pp * 46) + ' q6,-8 0,-16 t0,-16" fill="none" stroke="#7FB3E0" stroke-width="2.5" opacity="' + f(Math.sin(pp * Math.PI)) + '"/>'; }
+    });
+    // damlama: alt yaprağın ucunda damla oluşup düşer
+    var dp = (t * 0.4) % 1, dx = 200, dy = 240;
+    if (dp < 0.6) g += daire(dx, dy, 3 + dp * 9, '#4DA3E0', '#1D5FA8', 1.2); else g += daire(dx, dy + (dp - 0.6) / 0.4 * 58, 8, '#4DA3E0', '#1D5FA8', 1.2);
+    // yaprak dökülmesi: sararan yaprak dalından kopup yere düşer
+    var lp = (t * 0.16) % 1, lq = ease(cl(lp / 0.85, 0, 1)), lx = lerp(560, 600, lq) + Math.sin(lq * 10) * 22, ly = lerp(150, 292, lq);
+    g += '<path d="M' + f(lx - 30) + ',' + f(ly) + ' Q' + f(lx) + ',' + f(ly - 14) + ' ' + f(lx + 30) + ',' + f(ly) + ' Q' + f(lx) + ',' + f(ly + 14) + ' ' + f(lx - 30) + ',' + f(ly) + ' Z" fill="#E0A33A" stroke="#A0661A" stroke-width="1.5" transform="rotate(' + f(Math.sin(lq * 10) * 35) + ' ' + f(lx) + ' ' + f(ly) + ')"/>';
+    g += gosterge(260, 120, 140, 70, 'Terleme (su buharı)', { sol: true }) + gosterge(196, 250, 110, 285, 'Damlama', { sol: true }) + yazi(580, 120, 'Yaprak dökülmesi', { b: 15, k: 1 });
+  } else {
+    g += insanCiz('#F7EFE6', '#C9B9A0');
+    g += elips(318, 140, 16, 30, '#F3B8C0', '#C0606E', 2) + elips(362, 140, 16, 30, '#F3B8C0', '#C0606E', 2);
+    g += '<path d="M318,186 c-12,0 -14,22 -2,26 c8,2 10,-6 8,-13 c-2,-6 2,-13 -6,-13 z" fill="#B5544E"/><path d="M362,186 c12,0 14,22 2,26 c-8,2 -10,-6 -8,-13 c2,-6 -2,-13 6,-13 z" fill="#B5544E"/>';
+    g += cizgi(322, 208, 334, 236, '#E0A33A', 3) + cizgi(358, 208, 346, 236, '#E0A33A', 3) + elips(340, 242, 14, 10, '#F6D776', '#C0903A', 2);
+    var ap = (t * 0.5) % 1;
+    g += '<g opacity="' + f(Math.sin(ap * Math.PI)) + '">' + yazi(lerp(290, 200, ap), 76, 'CO₂', { b: 15, k: 1, r: '#55605A' }) + '<path d="M' + f(lerp(296, 210, ap)) + ',92 q-6,-6 -12,0 t-12,0" fill="none" stroke="#7FB3E0" stroke-width="3"/></g>';
+    for (var d = 0; d < 3; d++) { var tp = (t * 0.35 + d / 3) % 1; g += '<path d="M' + (412 + d * 3) + ',' + f(150 + d * 22 + tp * 26) + ' c4,6 4,10 0,10 c-4,0 -4,-4 0,-10 z" fill="#4DA3E0" opacity="' + f(1 - tp) + '"/>'; }
+    g += gosterge(318, 130, 200, 130, 'Akciğerler: CO₂ ve su buharı', { sol: true }) + gosterge(318, 198, 200, 196, 'Böbrekler: idrar', { sol: true }) + gosterge(352, 242, 470, 270, 'İdrar kesesi') + gosterge(418, 170, 480, 120, 'Deri: ter');
+  }
+  $('#svg-bos').innerHTML = g;
+}
+
+/* =====================================================================
+   7. BÜYÜME VE GELİŞME
+   ===================================================================== */
+var zaman = 0, zamanOyna = false;
+function hBoy(z) { return 50 + 140 * ease(cl(z / 55, 0, 1)); }
+function bBoy(z) { return 30 + 2.55 * z; }
+function asama(z) {
+  if (z < 4) return ['Yeni doğan bebek', 'Bebek doğdu. Kilo almaya başlayacak.'];
+  if (z < 14) return ['Kilo alıyor: büyüme · Emekliyor: gelişme', 'Bebeğin kilo alması <b>büyüme</b>, emeklemeye başlaması <b>gelişmedir</b>.'];
+  if (z < 26) return ['Yürüyor, konuşuyor: gelişme', 'Yürümeye ve konuşmaya başlaması <b>gelişmedir</b>; boyu da uzuyor (<b>büyüme</b>).'];
+  if (z < 55) return ['Boyu uzuyor: büyüme', 'Hacim, kütle ve hücre sayısı artıyor: <b>büyüme</b> sürüyor.'];
+  return ['Yetişkin: büyüme durdu', 'Hayvanlarda büyüme <b>sınırlıdır</b>: yetişkinlikte durur. Bitki ise büyümeye devam ediyor.'];
+}
+function buyumeCiz() {
+  var g = '', z = zaman, zemin = 330;
+  g += '<rect x="0" y="' + zemin + '" width="440" height="30" fill="#E8E2D6"/>';
+  // insan
+  var h = hBoy(z), s = h / 290;
+  if (z < 6) g += insanCiz('#DCEAF7', '#1D5FA8', null, 'translate(115,' + f(zemin - 72 * s) + ') rotate(-90) scale(' + f(s) + ') translate(-340,-332)');
+  else g += insanCiz('#DCEAF7', '#1D5FA8', null, 'translate(' + f(115 - 340 * s) + ',' + f(zemin - 332 * s) + ') scale(' + f(s) + ')');
+  g += yazi(115, 26, 'Hayvan (insan)', { b: 17, k: 1, r: '#123F66' });
+  g += yazi(115, 48, asama(z)[0].split(' · ')[0], { b: 12.5, r: '#3A4540' });
+  if (asama(z)[0].indexOf(' · ') > 0) g += yazi(115, 64, asama(z)[0].split(' · ')[1], { b: 12.5, r: '#3A4540' });
+  // ağaç
+  var bh = bBoy(z), gov = 6 + z * 0.16, tx = 330, top = zemin - bh;
+  g += '<path d="M' + f(tx - gov) + ',' + zemin + ' L' + f(tx - gov * 0.5) + ',' + f(top + 20) + ' L' + f(tx + gov * 0.5) + ',' + f(top + 20) + ' L' + f(tx + gov) + ',' + zemin + ' Z" fill="#8B6B4A"/>';
+  var tr = 18 + z * 0.62;
+  [[0, 0, 1], [-0.7, 0.45, 0.75], [0.7, 0.45, 0.75], [0, 0.6, 0.8]].forEach(function (c) { g += daire(tx + c[0] * tr, top + 18 + c[1] * tr, tr * c[2], '#5BAE4A', '#2F6B26', 2); });
+  g += yazi(330, 26, 'Bitki (ağaç)', { b: 17, k: 1, r: '#1B5326' });
+  g += yazi(330, 48, z < 99 ? 'Yaşam boyu büyür' : 'Hâlâ büyüyor', { b: 12.5, r: '#3A4540' });
+  // grafik
+  var gx = 470, gy = 60, gw = 190, gh = 230;
+  g += '<rect x="' + (gx - 10) + '" y="' + (gy - 40) + '" width="' + (gw + 25) + '" height="' + (gh + 75) + '" rx="10" fill="#FAFBF9" stroke="#E3E6E1"/>';
+  g += yazi(gx + gw / 2, gy - 18, 'Boy – zaman', { b: 15, k: 1, r: '#3A4540' });
+  g += cizgi(gx, gy, gx, gy + gh, '#7B8794', 2) + cizgi(gx, gy + gh, gx + gw, gy + gh, '#7B8794', 2);
+  g += yazi(gx + gw, gy + gh + 20, 'zaman →', { b: 12, h: 'end', r: '#55605A' }) + yazi(gx + 4, gy + 4, 'boy', { b: 12, h: 'start', r: '#55605A' });
+  var Y = function (v) { return gy + gh - v / 290 * gh; };
+  var eg = function (fn, son, renk, k, op) { var p = []; for (var x = 0; x <= son; x += 2) p.push(f(gx + x / 100 * gw) + ',' + f(Y(fn(x)))); return '<polyline points="' + p.join(' ') + '" fill="none" stroke="' + renk + '" stroke-width="' + k + '"' + (op ? ' opacity="' + op + '"' : '') + '/>'; };
+  g += eg(hBoy, 100, '#1D5FA8', 2, 0.25) + eg(bBoy, 100, '#2E7D3A', 2, 0.25);
+  g += eg(hBoy, z, '#1D5FA8', 4) + eg(bBoy, z, '#2E7D3A', 4);
+  g += daire(gx + z / 100 * gw, Y(hBoy(z)), 6, '#1D5FA8') + daire(gx + z / 100 * gw, Y(bBoy(z)), 6, '#2E7D3A');
+  g += yazi(gx + gw - 4, Y(hBoy(100)) + 18, 'hayvan', { b: 12, k: 1, h: 'end', r: '#1D5FA8' }) + yazi(gx + gw - 30, Y(bBoy(100)) + 16, 'bitki', { b: 12, k: 1, h: 'end', r: '#2E7D3A' });
+  $('#svg-buyume').innerHTML = g;
+  $('#zaman-out').textContent = z < 1 ? 'başlangıç' : z >= 100 ? 'yaşamın sonu' : '%' + Math.round(z);
+  $('#buyume-altyazi').innerHTML = asama(z)[1];
+}
+$('#zaman').addEventListener('input', function (e) { zaman = +e.target.value; zamanOyna = false; $('#zaman-oynat').textContent = '▶ Oynat'; buyumeCiz(); });
+$('#zaman-oynat').addEventListener('click', function () {
+  zamanOyna = !zamanOyna; if (zamanOyna && zaman >= 100) zaman = 0;
+  this.textContent = zamanOyna ? '⏸ Durdur' : '▶ Oynat';
+});
+buyumeCiz();
+function tekBuyumeCiz(t) {
+  var p = (t % 6) / 6, g = '';
+  if (p < 0.55) {
+    var r = lerp(30, 48, ease(p / 0.55));
+    g += daire(340, 85, r, '#E7F1E4', '#4E7F57', 3) + daire(340, 85, r * 0.3, '#DCCDF2', '#6A4C9C', 2);
+    g += yazi(340, 158, 'Büyüyor: sitoplazma hacmi ve kütlesi artıyor', { b: 15, r: '#3A4540' });
+  } else {
+    var q = ease((p - 0.55) / 0.3), ay = lerp(0, 60, q), r2 = lerp(48, 32, q);
+    if (q < 0.5) g += elips(340, 85, 48 + q * 60, 48 - q * 20, '#E7F1E4', '#4E7F57', 3);
+    else { g += daire(340 - ay, 85, r2, '#E7F1E4', '#4E7F57', 3) + daire(340 + ay, 85, r2, '#E7F1E4', '#4E7F57', 3); }
+    g += daire(340 - ay, 85, 10, '#DCCDF2', '#6A4C9C', 2) + daire(340 + ay, 85, 10, '#DCCDF2', '#6A4C9C', 2);
+    g += yazi(340, 158, 'Bölündü: iki yeni hücre oluştu', { b: 15, r: '#3A4540' });
+  }
+  $('#svg-tekbuyume').innerHTML = g;
+}
+siniflayici('#sinif-buyume', '#sinif-buyume-puan', [
+  ['Yeni doğan bebeğin kilo alması', 'b', 'Kütle artışı büyümedir.'],
+  ['Bebeğin emeklemeye başlaması', 'g', 'Yapıların yeni bir görevi yapacak olgunluğa erişmesi gelişmedir.'],
+  ['Çocuğun boyunun uzaması', 'b', 'Hacim, kütle ve hücre sayısının artışı büyümedir.'],
+  ['Çocuğun konuşmaya başlaması', 'g', 'Yeni bir işlevin kazanılması gelişmedir.'],
+  ['Ağaç gövdesinin kalınlaşması', 'b', 'Hücre sayısının artmasıyla gövde kalınlaşır: büyüme.'],
+  ['Hücrelerin farklılaşıp özel görevli dokuları oluşturması', 'g', 'Hücrelerin farklılaşması gelişmedir.']
+], [['b', 'Büyüme'], ['g', 'Gelişme']]);
+
+/* =====================================================================
+   8. ÜREME
+   ===================================================================== */
+var UREME_YAZI = {
+  eseysiz: '<b>Eşeysiz üremede</b> tek bir ata bireyden döllenme olmadan yeni yavrular oluşur. Yavrular ata bireyle aynı kalıtsal özelliklere sahiptir. Tek hücreli canlılarda, bazı bitkilerde ve omurgasız hayvanlarda görülür. <span class="sayfa-no">(s. 38)</span><br><span class="ince">Görselde: çilek, toprak üstünde uzanan gövdelerinin uçlarında yeni bitkiler oluşturur. Yeni bitkiler ata bitkiyle aynı kalıtsal özelliklere sahiptir.</span>',
+  eseyli: '<b>Eşeyli üremede</b> dişi ve erkek üreme hücreleri birleşir (<b>döllenme</b>). Oluşan yavrular birbirinden ve atalarından farklı özelliklere sahiptir. Bitki ve hayvanların çoğu eşeyli ürer. <span class="sayfa-no">(s. 38)</span><br><span class="ince">Görselde: dişi ve erkek kuş; döllenmiş yumurtalardan, ikisinden de özellik taşıyan yavrular çıkar.</span>'
+};
+seritBagla('#ureme-serit', function (k) { $('#ureme-ikili').dataset.k = k; $('#ureme-metin').innerHTML = UREME_YAZI[k]; });
+$('#ureme-metin').innerHTML = UREME_YAZI.eseysiz;
+soruKur($('#ureme-soru'), sikKaristir([{ s: 'Aşağıdakilerden hangisi bir canlının kendi yaşamını sürdürebilmesi için zorunlu değildir?',
+  c: ['Beslenme', 'Üreme', 'Boşaltım', 'Enerji üretimi'], d: 1,
+  a: 'Üreme neslin devamı için zorunludur; ama canlı üremeden de yaşamını sürdürebilir. Beslenme, boşaltım ve enerji üretimi olmadan canlı yaşayamaz. (Kitap s. 33, Konuya Başlarken)' }])[0]);
+
+/* =====================================================================
+   9. TEPKİ VE HOMEOSTAZİ
+   ===================================================================== */
+var tepkiMod = 'bakteri';
+var BAK = { x: 160, y: 150, a: 0, sx: 520, sy: 150 };
+var GEY = { kurt: false, kx: -60, gx: 330 };
+var TEPKI = {
+  bakteri: ['<b>Tek hücreli canlılar</b> dış uyaranlara hücresel düzeyde tepki verir. Bakterilerin kimyasal bir maddenin varlığını algılayarak <b>yön değiştirmesi</b> buna örnektir. <span class="sayfa-no">(s. 38)</span><br><br>👉 Çizimde bir yere dokun: şekeri oraya koy ve bakteriyi izle.', ''],
+  aycicegi: ['<b>Çok hücreli canlılar</b> da dış uyaranlara tepki verir: ayçiçekleri <b>Güneş\'e yönelir</b>. Güneş gökyüzünde ilerledikçe çiçeğin baktığı yöne dikkat et. <span class="sayfa-no">(s. 38)</span>', '🔗 Işığa yönelmenin deneyi: <a href="../koleoptil/">Koleoptil Yönelme Deneyi</a> (11. sınıf) · Bitkilerde Tropizma ve Nasti <span class="yakinda">hazırlanıyor</span>'],
+  geyik: ['Bir hayvanın <b>avcıyı görüp kaçması</b> dış uyarana verilen bir tepkidir. Canlılar ayrıca çevre koşullarına uyum için <b>fizyolojik tepkiler</b> de verir: insanın vücut sıcaklığının değişmesi gibi (aşağıdaki homeostazi kartına bak). <span class="sayfa-no">(s. 38)</span>', '🔗 Uyarının iletilmesi: <a href="../sinirsel-iletim/">Sinirsel İletim</a> · <a href="../refleks/">Refleks Mekanizması</a> (11. sınıf)']
+};
+function tepkiYazi() {
+  $('#tepki-metin').innerHTML = TEPKI[tepkiMod][0];
+  var b = $('#tepki-bag'); b.innerHTML = TEPKI[tepkiMod][1]; b.hidden = !TEPKI[tepkiMod][1];
+  var e = $('#tepki-ek'); e.innerHTML = '';
+  if (tepkiMod === 'geyik') {
+    var d = document.createElement('button'); d.className = 'dugme ana'; d.textContent = GEY.kurt ? '↻ Baştan' : '🐺 Avcı yaklaşsın';
+    d.addEventListener('click', function () { if (GEY.kurt) { GEY.kurt = false; GEY.kx = -60; GEY.gx = 330; } else GEY.kurt = true; tepkiYazi(); });
+    e.appendChild(d);
+  }
+}
+seritBagla('#tepki-serit', function (k) { tepkiMod = k; tepkiYazi(); });
+tepkiYazi();
+$('#svg-tepki').addEventListener('pointerdown', function (ev) {
+  if (tepkiMod !== 'bakteri') return;
+  var sv = this, pt = sv.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  var p = pt.matrixTransform(sv.getScreenCTM().inverse());
+  BAK.sx = cl(p.x, 30, 650); BAK.sy = cl(p.y, 30, 270);
+});
+function tepkiCiz(t, dt) {
+  var g = '';
+  if (tepkiMod === 'bakteri') {
+    g += '<defs><radialGradient id="sekerG"><stop offset="0" stop-color="#F5B83D" stop-opacity=".75"/><stop offset="1" stop-color="#F5B83D" stop-opacity="0"/></radialGradient></defs>';
+    g += '<rect width="680" height="300" fill="#F4FAFD"/>' + daire(BAK.sx, BAK.sy, 120, 'url(#sekerG)');
+    for (var i = 0; i < 7; i++) { var a = i * 0.9 + t * 0.2; g += '<rect x="' + f(BAK.sx + Math.cos(a) * 16 - 5) + '" y="' + f(BAK.sy + Math.sin(a) * 16 - 5) + '" width="10" height="10" fill="#fff" stroke="#C0903A" stroke-width="1.5" transform="rotate(20 ' + f(BAK.sx) + ' ' + f(BAK.sy) + ')"/>'; }
+    g += yazi(BAK.sx, BAK.sy + 42, 'şeker', { b: 14, k: 1, r: '#7A5200' });
+    var hedefA = Math.atan2(BAK.sy - BAK.y, BAK.sx - BAK.x), uz = Math.hypot(BAK.sx - BAK.x, BAK.sy - BAK.y);
+    var fark = Math.atan2(Math.sin(hedefA - BAK.a), Math.cos(hedefA - BAK.a));
+    BAK.a += cl(fark, -2.2 * dt, 2.2 * dt) + Math.sin(t * 3) * 0.6 * dt;
+    if (uz > 34) { BAK.x += Math.cos(BAK.a) * 70 * dt; BAK.y += Math.sin(BAK.a) * 70 * dt; }
+    var gr = BAK.a * 180 / Math.PI, kp = 'M' + f(BAK.x - 30) + ',' + f(BAK.y);
+    for (var k = 1; k <= 12; k++) kp += ' L' + f(BAK.x - 30 - k * 5) + ',' + f(BAK.y + Math.sin(k * 0.8 - t * 10) * 5);
+    g += '<g transform="rotate(' + f(gr) + ' ' + f(BAK.x) + ' ' + f(BAK.y) + ')"><path d="' + kp + '" fill="none" stroke="#8A6D3B" stroke-width="2.5"/>' +
+      '<rect x="' + f(BAK.x - 30) + '" y="' + f(BAK.y - 13) + '" width="60" height="26" rx="13" fill="#E8D6AE" stroke="#A7865A" stroke-width="2.5"/></g>';
+    g += yazi(340, 288, uz > 34 ? 'Bakteri şekeri algılayıp ona doğru yön değiştiriyor' : 'Bakteri şekere ulaştı. Başka bir yere dokun.', { b: 15, r: '#3A4540' });
+  } else if (tepkiMod === 'aycicegi') {
+    var p = (t / 14) % 1, sx = lerp(60, 620, p), sy = 160 - Math.sin(p * Math.PI) * 120;
+    g += '<rect width="680" height="300" fill="' + (p < 0.08 || p > 0.92 ? '#F6E2C6' : '#E2F1FB') + '"/>';
+    g += daire(sx, sy, 26, '#FFD54A', '#F2A900', 3);
+    g += '<rect x="0" y="270" width="680" height="30" fill="#8DBB5A"/>';
+    [200, 340, 480].forEach(function (x) {
+      var a = Math.atan2(sy - 150, sx - x), hx = x + Math.cos(a) * 28, hy = 150 + Math.sin(a) * 28 + 12;
+      g += '<path d="M' + x + ',270 Q' + x + ',190 ' + f(hx - Math.cos(a) * 10) + ',' + f(hy - Math.sin(a) * 10) + '" fill="none" stroke="#4E7F2A" stroke-width="7"/>';
+      g += elips(x - 16, 228, 18, 8, '#5BAE4A', '#2F6B26', 1.5, -25) + elips(x + 16, 208, 18, 8, '#5BAE4A', '#2F6B26', 1.5, 25);
+      // çiçek başı yandan: yerel x ekseni Güneş'e bakar
+      var gg = '<g transform="translate(' + f(hx) + ',' + f(hy) + ') rotate(' + f(a * 180 / Math.PI) + ')">';
+      for (var y = -4; y <= 4; y++) gg += elips(10, y * 9, 16, 5, '#FFC21A', '#D99A00', 1, y * 9);
+      gg += elips(-6, 0, 7, 30, '#5BAE4A', '#2F6B26', 1.5) + elips(2, 0, 9, 33, '#6B4A2B', '#3E2A16', 2) + '</g>';
+      g += gg;
+    });
+    g += yazi(340, 292, 'Ayçiçekleri Güneş\'in konumuna göre yöneliyor', { b: 15, r: '#1B3A12', k: 1 });
+  } else {
+    g += '<rect width="680" height="300" fill="#EEF5E6"/><rect x="0" y="230" width="680" height="70" fill="#A8C97F"/>';
+    for (var tr = 0; tr < 5; tr++) g += daire(60 + tr * 150, 120, 50, '#5E9E4A', null) + '<rect x="' + (55 + tr * 150) + '" y="150" width="10" height="80" fill="#8B6B4A"/>';
+    if (GEY.kurt) { GEY.kx = Math.min(GEY.kx + 90 * dt, 260); if (GEY.kx > 60) GEY.gx = Math.min(GEY.gx + 220 * dt, 760); }
+    g += '<text x="' + f(GEY.gx) + '" y="225" font-size="74" text-anchor="middle" transform="translate(' + f(2 * GEY.gx) + ',0) scale(-1,1)">🦌</text>';
+    if (GEY.kurt) g += '<text x="' + f(GEY.kx) + '" y="228" font-size="64" text-anchor="middle" transform="translate(' + f(2 * GEY.kx) + ',0) scale(-1,1)">🐺</text>';
+    if (GEY.kurt && GEY.kx > 60 && GEY.gx < 700) g += '<text x="' + f(GEY.gx) + '" y="140" font-size="30" text-anchor="middle">❗</text>';
+    g += yazi(340, 290, !GEY.kurt ? 'Geyik otluyor' : GEY.gx < 700 ? 'Geyik avcıyı gördü ve kaçıyor (uyarı → tepki)' : 'Geyik kaçarak kurtuldu', { b: 15, k: 1, r: '#1B3A12' });
+  }
+  $('#svg-tepki').innerHTML = g;
+}
+
+/* ---------- Homeostazi ---------- */
+var HOM = { dis: 22, vucut: 37, kapali: false };
+$('#dis-sicaklik').addEventListener('input', function (e) { HOM.dis = +e.target.value; $('#dis-out').textContent = HOM.dis + ' °C'; homeoYazi(); });
+$('#denge-kapat').addEventListener('change', function (e) { HOM.kapali = e.target.checked; homeoYazi(); });
+function homeoYazi() {
+  var s;
+  if (HOM.kapali) s = '<b>Düşünce deneyi:</b> Dengeleme mekanizmaları çalışmasaydı vücut sıcaklığı dış ortamla birlikte değişirdi. Vücut sıcaklığı normalden çok uzaklaşınca hücreler ve dokular görevlerini yapamaz. Homeostazi bu yüzden sağlıklı yaşam için gereklidir. <span class="sayfa-no">(s. 39)</span>';
+  else if (HOM.dis > 30) s = '<b>Sıcak ortam:</b> Vücut <b>terler</b>. Ter deriden buharlaşırken vücudu serinletir; vücut sıcaklığı normal seviyede kalır. <span class="sayfa-no">(s. 39)</span>';
+  else if (HOM.dis < 12) s = '<b>Soğuk ortam:</b> Terleme durur ve vücut <b>titrer</b>: kasların kasılmasıyla ısı üretilir. Vücut sıcaklığı yine normal seviyede kalır.';
+  else s = '<b>Ilık ortam:</b> Vücut sıcaklığı yaklaşık 36,5–37 °C\'de dengededir. Dış ortamın sıcaklığını kaydırıcıyla değiştir.';
+  $('#homeo-metin').innerHTML = s;
+}
+homeoYazi();
+function renkSicak(T) {
+  var p = cl((T + 10) / 55, 0, 1), a = [120, 170, 230], b = [250, 240, 225], c = [245, 150, 90];
+  var r = p < 0.55 ? a.map(function (v, i) { return Math.round(lerp(v, b[i], p / 0.55)); }) : b.map(function (v, i) { return Math.round(lerp(v, c[i], (p - 0.55) / 0.45)); });
+  return 'rgb(' + r.join(',') + ')';
+}
+function termometre(x, y, h, T, min, max, baslik) {
+  var p = cl((T - min) / (max - min), 0, 1), g = '';
+  g += '<rect x="' + (x - 9) + '" y="' + y + '" width="18" height="' + h + '" rx="9" fill="#fff" stroke="#7B8794" stroke-width="2"/>';
+  g += daire(x, y + h + 10, 16, '#E53935', '#7B8794', 2);
+  g += '<rect x="' + (x - 5) + '" y="' + f(y + h - p * h) + '" width="10" height="' + f(p * h + 10) + '" fill="#E53935"/>';
+  g += yazi(x, y - 12, baslik, { b: 14, k: 1, r: '#3A4540' }) + yazi(x, y + h + 46, (Math.round(T * 10) / 10).toString().replace('.', ',') + ' °C', { b: 18, k: 1, r: '#16211C' });
+  return g;
+}
+function homeoCiz(t, dt) {
+  var hedef = HOM.kapali ? cl(HOM.dis, 32, 42) : 37 + cl((HOM.dis - 22) * 0.012, -0.4, 0.3);
+  HOM.vucut += (hedef - HOM.vucut) * Math.min(1, dt * (HOM.kapali ? 0.35 : 2));
+  var g = '<rect width="680" height="340" fill="' + renkSicak(HOM.dis) + '"/>';
+  g += termometre(70, 60, 190, HOM.dis, -10, 45, 'Dış ortam');
+  var tit = (!HOM.kapali && HOM.dis < 12) ? Math.sin(t * 40) * 2.2 : 0;
+  var vr = HOM.vucut > 39 ? '#F7C6B8' : HOM.vucut < 35 ? '#C8DDF2' : '#F7E3D2';
+  g += insanCiz(vr, '#B08A6A', null, 'translate(' + f(tit) + ',0) scale(0.9) translate(38,14)');
+  if (!HOM.kapali && HOM.dis > 30) {
+    var n = Math.round((HOM.dis - 30) / 3) + 2;
+    for (var i = 0; i < n; i++) { var p = (t * 0.5 + i / n) % 1, x = 280 + (i * 47) % 140, y = 90 + (i * 61) % 180 + p * 20; g += '<path d="M' + f(x) + ',' + f(y) + ' c4,6 4,10 0,10 c-4,0 -4,-4 0,-10 z" fill="#4DA3E0" opacity="' + f(1 - p) + '"/>' + '<path d="M' + f(x + 10) + ',' + f(y - 6 - p * 30) + ' q5,-6 0,-12 t0,-12" fill="none" stroke="#fff" stroke-width="2" opacity="' + f(Math.sin(p * Math.PI) * 0.8) + '"/>'; }
+    g += yazi(340, 330, 'Terleme', { b: 16, k: 1, r: '#123F66' });
+  } else if (!HOM.kapali && HOM.dis < 12) {
+    g += '<path d="M248,120 l-10,-6 M248,140 l-12,0 M248,160 l-10,6 M432,120 l10,-6 M432,140 l12,0 M432,160 l10,6" stroke="#123F66" stroke-width="3" stroke-linecap="round" opacity="' + f(0.5 + 0.5 * Math.sin(t * 20)) + '"/>';
+    g += yazi(340, 330, 'Titreme', { b: 16, k: 1, r: '#123F66' });
+  }
+  g += '<rect x="560" y="' + f(60 + 190 - (37.5 - 30) / 15 * 190) + '" width="60" height="' + f(1.5 / 15 * 190) + '" fill="#2E7D3A" opacity=".18"/>';
+  g += yazi(625, f(60 + 190 - (36.75 - 30) / 15 * 190 + 4), 'normal', { b: 12, h: 'start', k: 1, r: '#1B5326' });
+  g += termometre(590, 60, 190, HOM.vucut, 30, 45, 'Vücut');
+  if (HOM.vucut < 35 || HOM.vucut > 39.5) g += etiket(340, 30, HOM.vucut < 35 ? '⚠ Vücut sıcaklığı tehlikeli düzeyde düştü' : '⚠ Vücut sıcaklığı tehlikeli düzeyde yükseldi', { b: 16, k: 1, z: '#FBE9E7', c: '#C0392B', r: '#7A1F14' });
+  $('#svg-homeo').innerHTML = g;
+}
+
+/* =====================================================================
+   10. VARYASYON VE ADAPTASYON
+   ===================================================================== */
+var KELEBEKLER = [];
+function kelebekUret() {
+  KELEBEKLER = [];
+  for (var i = 0; i < 8; i++) KELEBEKLER.push({
+    renk: 'hsl(' + Math.round(18 + Math.random() * 16) + ',' + Math.round(78 + Math.random() * 18) + '%,' + Math.round(50 + Math.random() * 12) + '%)',
+    uc: 0.6 + Math.random() * 0.6, benek: 2 + Math.floor(Math.random() * 4), br: 3 + Math.random() * 3,
+    goz: 3 + Math.floor(Math.random() * 3), bant: Math.random() * 1, f: Math.random() * 6
+  });
+}
+var UST = 'M0,-2 C-18,-44 -72,-66 -96,-40 C-108,-20 -78,4 0,4 Z', ALT = 'M0,4 C-48,8 -76,40 -58,62 C-38,78 -10,48 0,12 Z';
+function kanat(k, ayna) {
+  var g = '<g' + (ayna ? ' transform="scale(-1,1)"' : '') + '>';
+  g += '<path d="' + UST + '" fill="' + k.renk + '" stroke="#3B2A1A" stroke-width="2"/>';
+  g += '<g clip-path="url(#kanatKirp)">' + elips(-88, -42, 34 * k.uc, 26 * k.uc, '#2A1E14', null, 0, -30) + elips(-30, -10, 14 * k.bant, 22, '#2A1E14', null, 0, 30, 0.85) + '</g>';
+  for (var i = 0; i < k.benek; i++) g += daire(-86 + i * 8, -42 + (i % 2) * 7, k.br, '#fff');
+  g += '<path d="' + ALT + '" fill="' + k.renk + '" stroke="#3B2A1A" stroke-width="2"/>';
+  for (var j = 0; j < k.goz; j++) g += daire(-52 + j * 11, 50 - j * 6, 3.4, '#2A1E14');
+  return g + '</g>';
+}
+function kelebekCiz(t) {
+  var g = '<defs><clipPath id="kanatKirp"><path d="' + UST + '"/></clipPath></defs><rect width="680" height="300" fill="#F7FBF2"/>';
+  KELEBEKLER.forEach(function (k, i) {
+    var x = 95 + (i % 4) * 163, y = 85 + Math.floor(i / 4) * 140, cp = 0.82 + 0.18 * Math.cos(t * 2.5 + k.f);
+    g += '<g transform="translate(' + x + ',' + y + ') scale(0.62)"><g transform="scale(' + f(cp) + ',1)">' + kanat(k) + kanat(k, true) + '</g>' + elips(0, 8, 6, 34, '#3B2A1A') + cizgi(-2, -24, -14, -46, '#3B2A1A', 2) + cizgi(2, -24, 14, -46, '#3B2A1A', 2) + '</g>';
+  });
+  $('#svg-kelebek').innerHTML = g;
+}
+kelebekUret();
+$('#kelebek-btn').addEventListener('click', kelebekUret);
+
+var adapMod = 'bukalemun';
+var ZEMIN = { yaprak: ['#5E9E4A', '#7FB85E', '#6FAE50', 'Yeşil yapraklar'], dal: ['#8B6B4A', '#A2825E', '#7E5E3E', 'Kahverengi dal'], kum: ['#D8C27A', '#E6D49A', '#CDB66A', 'Kuru otlar'] };
+var BUK = { zemin: 'yaprak', renk: [111, 174, 80] };
+function hexRgb(h) { var x = parseInt(h.slice(1), 16); return [(x >> 16) & 255, (x >> 8) & 255, x & 255]; }
+var ADAP = {
+  bukalemun: 'Bukalemun <b>bulunduğu zemine göre rengini değiştirir</b>. Böylece avcılarına ve avlarına karşı fark edilmesi zorlaşır. <span class="sayfa-no">(s. 39)</span><br><br>👉 Zemini değiştir, bukalemunu izle.',
+  ordek: 'Su kuşlarında <b>ayak parmaklarının perdeli</b> olması bir adaptasyondur. Perdeli ayak suda kürek gibi iş görür ve yüzmeyi kolaylaştırır. Karşılaştırma için perdesiz bir tavuk ayağı da çizildi. <span class="sayfa-no">(s. 39)</span>',
+  yaprak: 'Nemli bölge bitkilerinin <b>terlemeyi artıran geniş yaprakları</b> vardır. Havanın nemli olduğu yerlerde geniş yüzey, fazla suyun buhar olarak atılmasını kolaylaştırır. <span class="sayfa-no">(s. 39)</span>'
+};
+function adapYazi() {
+  $('#adap-metin').innerHTML = ADAP[adapMod];
+  var e = $('#adap-ek'); e.innerHTML = '';
+  if (adapMod === 'bukalemun') Object.keys(ZEMIN).forEach(function (k) {
+    var b = document.createElement('button'); b.className = 'dugme' + (BUK.zemin === k ? ' on' : ''); b.textContent = ZEMIN[k][3];
+    b.addEventListener('click', function () { BUK.zemin = k; adapYazi(); });
+    e.appendChild(b);
+  });
+}
+seritBagla('#adap-serit', function (k) { adapMod = k; adapYazi(); });
+adapYazi();
+function ayak(x, y, perde, renk) {
+  var uc = [[-62, 70], [0, 92], [62, 70]], g = '';
+  if (perde) g += '<path d="M' + x + ',' + y + ' L' + (x + uc[0][0]) + ',' + (y + uc[0][1]) + ' Q' + (x - 30) + ',' + (y + 70) + ' ' + (x + uc[1][0]) + ',' + (y + uc[1][1]) + ' Q' + (x + 30) + ',' + (y + 70) + ' ' + (x + uc[2][0]) + ',' + (y + uc[2][1]) + ' Z" fill="' + renk + '" opacity=".85" stroke="#B5651D" stroke-width="2"/>';
+  uc.forEach(function (u) { g += cizgi(x, y, x + u[0], y + u[1], perde ? '#D9822B' : '#C9A04A', 9); });
+  if (!perde) g += cizgi(x, y, x, y - 30 + 50, '#C9A04A', 0) + cizgi(x, y, x - 8, y - 22, '#C9A04A', 8);
+  g += cizgi(x, y, x, y - 90, perde ? '#D9822B' : '#C9A04A', 12);
+  return g;
+}
+function adapCiz(t, dt) {
+  var g = '';
+  if (adapMod === 'bukalemun') {
+    var Z = ZEMIN[BUK.zemin], hedef = hexRgb(Z[1]);
+    BUK.renk = BUK.renk.map(function (v, i) { return v + (hedef[i] - v) * Math.min(1, dt * 1.2); });
+    var br = 'rgb(' + BUK.renk.map(Math.round).join(',') + ')', bk = 'rgb(' + BUK.renk.map(function (v) { return Math.round(v * 0.7); }).join(',') + ')';
+    g += '<rect width="680" height="290" fill="' + Z[0] + '"/>';
+    for (var i = 0; i < 26; i++) { var x = (i * 97) % 680, y = (i * 53) % 290; g += BUK.zemin === 'dal' ? elips(x, y, 40, 6, Z[2], null, 0, (i * 37) % 180) : BUK.zemin === 'kum' ? cizgi(x, y + 20, x + 8, y - 20, Z[2], 4) : elips(x, y, 30, 12, Z[2], null, 0, (i * 41) % 180); }
+    g += '<rect x="0" y="206" width="680" height="16" rx="8" fill="#6B4A2B"/>';
+    g += '<path d="M410,165 C470,170 505,210 478,238 C455,258 420,236 436,214 C447,200 466,210 456,224" fill="none" stroke="' + bk + '" stroke-width="16" stroke-linecap="round"/>';
+    g += '<path d="M410,165 C470,170 505,210 478,238 C455,258 420,236 436,214 C447,200 466,210 456,224" fill="none" stroke="' + br + '" stroke-width="11" stroke-linecap="round"/>';
+    [[270, 1], [300, -1], [380, 1], [405, -1]].forEach(function (l) { g += cizgi(l[0], 170, l[0] + l[1] * 8, 208, bk, 11); });
+    g += elips(330, 152, 88, 42, br, bk, 3);
+    g += '<path d="M248,150 L205,148 Q196,160 210,172 L252,176 Z" fill="' + br + '" stroke="' + bk + '" stroke-width="3"/>';
+    g += '<path d="M232,138 Q250,112 270,128 L262,146 Z" fill="' + br + '" stroke="' + bk + '" stroke-width="3"/>';
+    g += daire(236, 152, 13, br, bk, 3) + daire(232 + Math.sin(t) * 3, 152, 4.5, '#111');
+    for (var s = 0; s < 6; s++) g += daire(290 + s * 15, 138 + (s % 2) * 10, 4, bk, null, 0, 0.6);
+  } else if (adapMod === 'ordek') {
+    g += '<rect width="680" height="290" fill="#F4FAFD"/><rect x="0" y="0" width="340" height="290" fill="#E3F1FA"/>';
+    g += ayak(170, 120, true, '#F2A65A') + ayak(510, 120, false);
+    g += yazi(170, 262, 'Ördek: perdeli ayak', { b: 17, k: 1, r: '#123F66' }) + yazi(510, 262, 'Tavuk: perdesiz ayak', { b: 17, k: 1, r: '#5A4500' });
+    for (var w = 0; w < 3; w++) g += '<path d="M' + (40 + w * 100) + ',' + f(250 - 10 * w + Math.sin(t * 2 + w) * 4) + ' q15,-8 30,0 t30,0" fill="none" stroke="#7FB3E0" stroke-width="2.5"/>';
+  } else {
+    g += '<rect width="680" height="290" fill="#E6F2EC"/><rect x="0" y="262" width="680" height="28" fill="#6B8E4E"/>';
+    g += '<path d="M340,262 C336,200 344,150 340,90" fill="none" stroke="#3E6B2A" stroke-width="9"/>';
+    [[340, 200, -1, 1.15], [340, 168, 1, 1.1], [340, 132, -1, 0.95], [340, 108, 1, 0.85]].forEach(function (l, i) {
+      var cx = l[0] + l[2] * 92 * l[3], cy = l[1] - 6;
+      g += elips(cx, cy, 98 * l[3], 40 * l[3], '#3E9B4A', '#24612C', 2.5, l[2] * -12) + cizgi(l[0], l[1], cx + l[2] * 80 * l[3], cy, '#24612C', 2);
+      for (var v = 0; v < 3; v++) { var p = (t * 0.45 + v / 3 + i * 0.2) % 1; g += '<path d="M' + f(cx - 40 + v * 40) + ',' + f(cy - 26 - p * 46) + ' q6,-8 0,-16 t0,-16" fill="none" stroke="#7FB3E0" stroke-width="2.5" opacity="' + f(Math.sin(p * Math.PI)) + '"/>'; }
+    });
+    g += yazi(340, 40, 'Geniş yapraklardan bol su buharı çıkar (terleme)', { b: 16, k: 1, r: '#1B5326' });
+  }
+  $('#svg-adap').innerHTML = g;
+}
+siniflayici('#sinif-varyasyon', '#sinif-varyasyon-puan', [
+  ['Aynı türden kelebeklerin kanat desenlerinin farklı olması', 'v', 'Aynı türün bireyleri arasındaki farklılık: varyasyon.'],
+  ['Su kuşlarının ayak parmaklarının perdeli olması', 'a', 'Suda yaşamayı kolaylaştıran türe özgü kalıtsal özellik: adaptasyon.'],
+  ['İnsanlarda göz rengi farklılıkları', 'v', 'Aynı türün bireyleri arasındaki farklılık: varyasyon.'],
+  ['Bukalemunun zemine göre renk değiştirmesi', 'a', 'Hayatta kalmayı sağlayan türe özgü özellik: adaptasyon.'],
+  ['Nemli bölge bitkilerinin geniş yapraklı olması', 'a', 'Bulunduğu çevreye uyumu sağlayan özellik: adaptasyon.'],
+  ['Aynı türden kedilerin tüy renklerinin farklı olması', 'v', 'Aynı türün bireyleri arasındaki farklılık: varyasyon.']
+], [['v', 'Varyasyon'], ['a', 'Adaptasyon']]);
+
+/* =====================================================================
+   11. VİRÜSLER
+   ===================================================================== */
+var virusMod = 'yapi', virusT = 0;
+var VIRUS_YAZI = {
+  yapi: 'Virüsler hücre yapısında değildir. Kalıtsal madde (nükleik asit) ve onu saran bir kılıftan oluşan basit yapılardır. Çizim, Görsel 1.23\'teki SARS-CoV-2 virüsüne benzetilerek yapılmıştır. <span class="sayfa-no">(s. 41)</span>',
+  boyut: 'Virüsler prokaryot ve ökaryot hücrelere göre <b>çok daha küçüktür</b>. Bir bakterinin yanında virüs bir nokta kadar kalır. (Boyutlar temsilîdir.) <span class="sayfa-no">(s. 41)</span>',
+  disari: '<b>Canlı hücre dışında</b> virüs beslenmez, büyümez, enerji üretmez, çoğalmaz. Bu durumda cansız bir parçacık gibidir.',
+  iceri: '<b>Canlı bir hücrenin içinde</b> virüsün kalıtsal maddesi, hücrenin yapı ve enerjisini kullanarak yeni virüslerin yapılmasını sağlar. Virüs ancak bu şekilde, canlı bir hücre içinde çoğalabilir.'
+};
+seritBagla('#virus-serit', function (k) { virusMod = k; virusT = 0; $('#virus-metin').innerHTML = VIRUS_YAZI[k]; });
+$('#virus-metin').innerHTML = VIRUS_YAZI.yapi;
+function virusSekil(x, y, r, t, o) {
+  var g = '<g' + (o != null ? ' opacity="' + f(o) + '"' : '') + '>';
+  for (var i = 0; i < 16; i++) { var a = i / 16 * Math.PI * 2 + t * 0.1; g += cizgi(x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(a) * r * 1.32, y + Math.sin(a) * r * 1.32, '#B03A48', Math.max(1.5, r * 0.06)) + daire(x + Math.cos(a) * r * 1.38, y + Math.sin(a) * r * 1.38, r * 0.1, '#E2483D', '#8A2A33', Math.max(1, r * 0.02)); }
+  g += daire(x, y, r, '#F6D7D9', '#B03A48', Math.max(1.5, r * 0.05));
+  if (r > 14) { var d = ''; for (var k = 0; k <= 40; k++) { var th = k / 40 * Math.PI * 2, rr = r * (0.48 + 0.14 * Math.sin(th * 6 + t)); d += (k ? ' L' : 'M') + f(x + Math.cos(th) * rr) + ',' + f(y + Math.sin(th) * rr); } g += '<path d="' + d + 'Z" fill="none" stroke="#7B3FA0" stroke-width="' + f(Math.max(1.5, r * 0.05)) + '"/>'; }
+  return g + '</g>';
+}
+function virusCiz(t, dt) {
+  virusT += dt;
+  var g = '', T = virusT;
+  if (virusMod === 'yapi') {
+    g += virusSekil(300, 165, 85, t);
+    g += gosterge(300 + Math.cos(-0.8) * 125, 165 + Math.sin(-0.8) * 125, 520, 60, 'Yüzey çıkıntıları (protein)');
+    g += gosterge(300 + 84, 165 + 10, 520, 180, 'Kılıf');
+    g += gosterge(300 + 40, 165 + 22, 520, 280, 'Kalıtsal madde (nükleik asit)');
+  } else if (virusMod === 'boyut') {
+    g += prokaryotCiz(300, 170, 1.4, t);
+    g += virusSekil(560, 170, 7, t) + gosterge(560, 180, 590, 270, 'Virüs', { sol: false });
+    g += yazi(300, 300, 'Bakteri (prokaryot hücre)', { b: 17, k: 1, r: '#6B5200' });
+  } else if (virusMod === 'disari') {
+    var x = 340 + Math.sin(t * 0.5) * 150, y = 165 + Math.sin(t * 0.8) * 50;
+    g += '<rect width="680" height="330" fill="#F7F8FA"/>' + virusSekil(x, y, 40, t * 0.3);
+    g += yazi(340, 310, 'Hücre dışında: hiçbir yaşamsal faaliyet yok', { b: 16, k: 1, r: '#55605A' });
+  } else {
+    var dongu = T % 9, cx = 360, cy = 185, R = 120, g2 = '';
+    var patla = dongu > 6.6, acil = cl((dongu - 6.6) / 0.6, 0, 1);
+    g += '<rect width="680" height="330" fill="#F4FAF2"/>';
+    g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#E7F1E4" stroke="#4E7F57" stroke-width="4"' + (patla ? ' stroke-dasharray="' + f(30 - acil * 18) + ' ' + f(acil * 26) + '"' : '') + '/>';
+    g += elips(cx - 30, cy + 20, 34, 26, '#DCCDF2', '#6A4C9C', 2);
+    var vy = dongu < 1.4 ? lerp(-30, cy - R - 30, ease(dongu / 1.4)) : cy - R - 30;
+    if (dongu < 3) g += virusSekil(cx + 20, vy, 22, t, dongu > 2.4 ? 1 - (dongu - 2.4) / 0.6 : 1);
+    if (dongu > 1.5 && dongu < 3.2) { var q = ease((dongu - 1.5) / 1.2); g += '<path d="M' + (cx + 20) + ',' + f(cy - R) + ' q10,' + f(20 * q) + ' 0,' + f(40 * q) + ' t0,' + f(40 * q) + '" fill="none" stroke="#7B3FA0" stroke-width="4"/>'; }
+    var n = dongu < 3 ? 0 : Math.min(8, Math.floor((dongu - 3) / 0.4) + 1);
+    for (var i = 0; i < n; i++) {
+      var a = i / 8 * Math.PI * 2, rr = 70, px = cx + Math.cos(a) * rr * 0.9, py = cy + Math.sin(a) * rr * 0.7;
+      if (patla) { px = cx + Math.cos(a) * lerp(rr, 230, acil); py = cy + Math.sin(a) * lerp(rr * 0.7, 160, acil); }
+      g2 += virusSekil(px, py, 14, t);
+    }
+    g += g2;
+    var etk = dongu < 1.5 ? '1. Virüs canlı hücreye tutunuyor' : dongu < 3.2 ? '2. Kalıtsal maddesini hücreye aktarıyor' : dongu < 6.6 ? '3. Hücre, virüsün kalıtsal maddesine göre yeni virüsler yapıyor' : '4. Yeni virüsler hücreden çıkıyor';
+    g += etiket(340, 318, etk, { b: 15, k: 1 });
+  }
+  $('#svg-virus').innerHTML = g;
+}
+ornekGoster(VIRUS, '#virus-detay', true);
+
+/* =====================================================================
+   12. SONUÇ — tahmin karşılaştırması
+   ===================================================================== */
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   13. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'Bir organizmanın canlı kabul edilmesi için hangisi gereklidir?',
+    c: ['Hareket edebilmesi', 'Gözle görülebilir büyüklükte olması', 'Canlıların ortak özelliklerinin hepsine sahip olması', 'Yalnızca büyüyebilmesi'], d: 2,
+    a: 'Bir organizmanın canlı sayılması için hücresel yapı, beslenme, metabolizma, boşaltım, büyüme, üreme, tepki, homeostazi gibi ortak özelliklerin hepsine sahip olması gerekir.' },
+  { s: 'Prokaryot hücreler için hangisi doğrudur?',
+    c: ['Belirgin bir çekirdekleri ve zarlı organelleri yoktur', 'Çekirdek zarıyla çevrili bir kalıtsal madde taşırlar', 'Yalnızca bitkilerde bulunurlar', 'Ökaryot hücrelerden daha büyüktürler'], d: 0,
+    a: 'Prokaryot hücrelerde belirgin çekirdek ve zarla çevrili organel yoktur; nispeten küçüktürler. Bakteri ve arkeler prokaryottur.' },
+  { s: 'Çok hücreli bir canlıda benzer yapı ve işleve sahip hücrelerin bir araya gelmesiyle ne oluşur?',
+    c: ['Organ', 'Doku', 'Sistem', 'Organel'], d: 1,
+    a: 'Benzer yapı ve işlevdeki hücreler dokuyu, dokular organları, organlar sistemleri oluşturur.' },
+  { s: 'Işıklı ortamda fotosentez yapıp karanlıkta besinini dış ortamdan hazır alan canlı hangisidir?',
+    c: ['Tavşan', 'Şapkalı mantar', 'Menekşe', 'Öglena'], d: 3,
+    a: 'Öglena ışıkta ototrof, karanlıkta heterotrof beslenir.' },
+  { s: 'Hangisi anabolik (yapım) bir tepkimedir?',
+    c: ['Amino asitlerden protein oluşması', 'Proteinlerin sindirilerek amino asitlere ayrılması', 'Glikozun enerji üretimi için parçalanması', 'Nişastanın glikozlara ayrılması'], d: 0,
+    a: 'Anabolizma küçük moleküllerden büyük moleküllerin oluşmasıdır: amino asitlerden protein, glikozdan polisakkarit.' },
+  { s: 'Kas kasılması, protein sentezi ve sinirsel iletim için gereken enerji doğrudan hangi molekülden sağlanır?',
+    c: ['Su', 'ATP', 'Glikojen', 'Karbondioksit'], d: 1,
+    a: 'Besinlerin yıkımıyla açığa çıkan enerjinin bir kısmı ATP\'de tutulur; hücresel işlevler ATP\'nin enerjisiyle gerçekleşir.' },
+  { s: 'Hangisi bitkilerde görülen bir boşaltım şekli değildir?',
+    c: ['Terleme', 'Damlama', 'Fotosentez', 'Yaprak dökülmesi'], d: 2,
+    a: 'Bitkilerde boşaltım terleme, damlama ve yaprak dökülmesi şeklinde olur. Fotosentez bir beslenme olayıdır.' },
+  { s: 'Hayvanlarda ve bitkilerde büyüme için hangisi doğrudur?',
+    c: ['İkisinde de ömür boyu sürer', 'Hayvanlarda sınırlıdır; bitkiler yaşamları boyunca büyür', 'Bitkilerde sınırlıdır; hayvanlar ömür boyu büyür', 'İkisinde de yalnızca hücre hacmi artar'], d: 1,
+    a: 'Hayvanlarda büyüme sınırlıyken bitkiler yaşamları boyunca büyümeye devam eder.' },
+  { s: 'Hangisi gelişmeye örnektir?',
+    c: ['Bebeğin kilo alması', 'Çocuğun boyunun uzaması', 'Bebeğin emeklemeye başlaması', 'Hücre sayısının artması'], d: 2,
+    a: 'Gelişme, yapıların bir görevi yapacak olgunluğa erişmesidir: emeklemeye başlamak gelişmedir. Kilo almak büyümedir.' },
+  { s: 'Eşeyli üreme için hangisi doğrudur?',
+    c: ['Tek bir ata bireyden döllenme olmadan yavru oluşur', 'Yavrular ata bireyle tamamen aynıdır', 'Yalnızca tek hücrelilerde görülür', 'Dişi ve erkek üreme hücreleri birleşir; yavrular farklı özelliklerde olur'], d: 3,
+    a: 'Eşeyli üremede döllenme olur ve farklı özelliklere sahip yavrular oluşur. Bitki ve hayvanların çoğu eşeyli ürer.' },
+  { s: 'Sıcak bir günde terleyerek vücut sıcaklığını normal seviyede tutmak hangi özelliğe örnektir?',
+    c: ['Homeostazi', 'Varyasyon', 'Üreme', 'Organizasyon'], d: 0,
+    a: 'Terleme ile vücut sıcaklığının normal seviyede tutulması homeostazi (iç denge) için yapılan bir faaliyettir.' },
+  { s: 'Bakterilerin kimyasal bir maddeyi algılayarak yön değiştirmesi hangi özelliğe örnektir?',
+    c: ['Boşaltım', 'Uyarılara tepki', 'Büyüme', 'Adaptasyon'], d: 1,
+    a: 'Tek hücreli canlılar dış uyaranlara hücresel düzeyde tepki verir; bakterinin kimyasala yönelmesi buna örnektir.' },
+  { s: 'Aynı türe ait kelebeklerin kanat desenlerinin farklı olması neye örnektir?',
+    c: ['Adaptasyon', 'Homeostazi', 'Varyasyon', 'Metabolizma'], d: 2,
+    a: 'Aynı türün bireyleri arasındaki farklılıklar varyasyondur. Genetik varyasyonun kaynağı mutasyonlar ve eşeyli üremedir.' },
+  { s: 'Su kuşlarının ayak parmaklarının perdeli olması neye örnektir?',
+    c: ['Varyasyon', 'Adaptasyon', 'Boşaltım', 'Gelişme'], d: 1,
+    a: 'Canlının çevresinde hayatta kalmasını ve üremesini sağlayan türe özgü kalıtsal özellikler adaptasyondur.' },
+  { s: 'Virüsler için hangisi doğrudur?',
+    c: ['Canlı ile cansız arasında kalan, hücrelerden çok daha küçük ve basit yapılardır', 'Ökaryot hücre yapısındadırlar', 'Kendi başlarına beslenip enerji üretirler', 'Bakterilerden daha büyüktürler'], d: 0,
+    a: 'Virüsler canlı hücre tanımına tam uymaz; cansız ile canlı arasında kalır. Prokaryot ve ökaryot hücrelerden çok daha küçük ve basittir.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  var orjCb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  q.cb = orjCb;
+  soruKur($('#test'), q, i + 1);
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0, gecen = 0;
+function dongu(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z; gecen += dt;
+  var b = aktifBolum;
+  if (b === 'hucre') { hucreCiz(gecen); orgCiz(gecen); }
+  else if (b === 'beslenme') oglenaCiz(gecen, dt);
+  else if (b === 'metabolizma') { metCiz(dt); atpCiz(gecen); }
+  else if (b === 'bosaltim') bosCiz(gecen, dt);
+  else if (b === 'buyume') {
+    if (zamanOyna) { zaman = Math.min(100, zaman + dt * 9); $('#zaman').value = zaman; if (zaman >= 100) { zamanOyna = false; $('#zaman-oynat').textContent = '▶ Oynat'; } buyumeCiz(); }
+    tekBuyumeCiz(gecen);
+  }
+  else if (b === 'tepki') { tepkiCiz(gecen, dt); homeoCiz(gecen, dt); }
+  else if (b === 'varyasyon') { kelebekCiz(gecen); adapCiz(gecen, dt); }
+  else if (b === 'virus') virusCiz(gecen, dt);
+  requestAnimationFrame(dongu);
+}
+// Kontrol için: #bolum=hucre
+(function () {
+  var h = location.hash, b = h.match(/bolum=(\w+)/);
+  if (b) adimaGit(b[1]);
+})();
+requestAnimationFrame(dongu);
+</script>
+</body>
+</html>
