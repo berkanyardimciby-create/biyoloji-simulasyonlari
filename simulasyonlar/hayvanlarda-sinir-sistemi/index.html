@@ -121,6 +121,17 @@
 .cip.sec{background:var(--s11);color:#fff}
 .cip-bank{position:sticky;top:0;z-index:5;background:var(--kart);padding:2px 0 6px;border-bottom:1px solid var(--cizgi)}
 .cip-bank .cip{min-height:40px;padding:4px 10px;font-size:14px}
+.cip-bank .cipler{display:grid;gap:6px}
+#cip-org{grid-template-columns:repeat(auto-fit,minmax(max(140px,calc((100% - 24px)/5)),1fr))}
+#cip-oz{grid-template-columns:repeat(auto-fit,minmax(max(140px,calc((100% - 18px)/4)),1fr))}
+.cip-bank .cip{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;min-height:48px;width:100%}
+.cip-grup{border-radius:12px;padding:6px 8px 8px;margin-top:8px}
+.cip-grup .cip-baslik{margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.cip-grup .cip-baslik::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--grup)}
+.cip-grup.org{--grup:var(--s11);background:#F6F1FB}
+.cip-grup.oz{--grup:#0E7C7B;background:#EEF7F6}
+.cip-grup.oz .cip{border-color:#0E7C7B;color:#0B5958}
+.cip-grup.oz .cip.sec{background:#0E7C7B;color:#fff}
 .cip-baslik{font-weight:700;color:var(--metin-2);font-size:14.5px;margin:10px 0 0}
 .tablo-kap{overflow-x:auto;margin:10px 0 6px}
 table.kt{border-collapse:collapse;width:100%;min-width:860px;font-size:14.5px}
@@ -338,10 +349,10 @@ details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
       <p class="metin">İncelediğin canlılarda sinir sisteminin <b>organizasyon düzeyini</b> (sinir ağı, gangliyon, sinir kordonu, merkezî sinir sistemi) ve <b>özelleşmiş yapıları</b> (beyin, duyu organları) tabloya yerleştir. <span class="sayfa-no">(6. Etkinlik, s. 68)</span></p>
       <p class="ince" style="margin:0"><b>Görsellere bakarak doldur:</b> tablodaki canlı grubunun adına (👁) dokun; o grubun sinir sistemi görseli tablonun üstünde açılır (kitapta s. 66-67). Sonra aşağıdan bir kart seç ve tablodaki boş kutuya dokun. Bir kart birden çok satırda kullanılabilir. Yanlış yerleştirdiysen kutuya yeniden dokunup başka kart koy.</p>
       <div class="cip-bank">
-      <div class="cip-baslik">Organizasyon düzeyi kartları</div>
-      <div class="cipler" id="cip-org"></div>
-      <div class="cip-baslik">Özelleşmiş yapı kartları</div>
-      <div class="cipler" id="cip-oz"></div>
+      <div class="cip-grup org"><div class="cip-baslik">Organizasyon düzeyi kartları → 2. sütun</div>
+      <div class="cipler" id="cip-org"></div></div>
+      <div class="cip-grup oz"><div class="cip-baslik">Özelleşmiş yapı kartları → 3. sütun</div>
+      <div class="cipler" id="cip-oz"></div></div>
       </div>
       <div class="tgorsel" id="tgorsel"><p class="ince" style="margin:0">Tablodan bir canlı grubunun adına dokun; görseli burada açılır.</p></div>
       <div class="tablo-kap">
@@ -938,18 +949,19 @@ var TG = [
   [['tablo-omurgasiz.webp', 58, 195, 368, 570, 'Süngerlerde sinir sistemi bulunmaz.']],
   [['tablo-omurgasiz.webp', 459, 130, 396, 625, 'Sölenterde (hidra) tüm vücuda yayılan ağsı sinir sistemi.']],
   [['tablo-omurgasiz.webp', 900, 145, 206, 610, 'Yassı solucanda (planarya) ip merdiven: beyin görevi yapan iki gangliyon, iki sinir şeridi, enine sinirler.']],
-  [['tablo-omurgasiz.webp', 900, 145, 206, 610, 'Yuvarlak solucanlar için ayrı görsel yok; kitaba göre yassı solucanlardaki gibi ip merdiven sinir sistemi bulunur.']],
+  [['yuvarlak-solucan.webp', 85, 315, 1432, 278, 'Yuvarlak solucanda (bağırsak solucanı) ip merdiven: baştaki iki gangliyon, iki sinir şeridi, enine sinirler. Yassı solucanlarla aynı sinir sistemi tipi; gövde silindirik ve bölümsüzdür.']],
   [['tablo-omurgasiz.webp', 1179, 145, 362, 610, 'Eklem bacaklıda (tespih böceği) baştaki büyük gangliyonlar ve her segmentte bir gangliyon.']],
-  [['tablo-omurgali.webp', 40, 151, 361, 207, 'Balıkta beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 145, 437, 151, 399, 'Balık beyni: büyük koklama lobu, yarım küreler tam ayrılmamış.']],
-  [['tablo-omurgali.webp', 431, 158, 358, 231, 'Sürüngende (kertenkele) beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 533, 437, 148, 399, 'Sürüngen beyni: iki yarım küre, küçük beyincik.']],
-  [['tablo-omurgali.webp', 844, 89, 315, 318, 'Kuşta beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 875, 437, 237, 399, 'Kuş beyni: iki yarım küre, büyük beyincik, düz yüzey.']],
-  [['omurgali.webp', 1235, 55, 265, 820, 'Memelide (insan) beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 1251, 437, 218, 399, 'Memeli beyni: kıvrımlı, yüzey alanı geniş; büyük beyincik.']]
+  [['tablo-omurgali.webp', 40, 151, 361, 207, 'Balıkta beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 141, 435, 159, 395, 'Balık beyni: büyük koklama lobu, yarım küreler tam ayrılmamış.']],
+  [['tablo-omurgali.webp', 431, 158, 358, 231, 'Sürüngende (kertenkele) beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 532, 435, 150, 395, 'Sürüngen beyni: iki yarım küre, küçük beyincik.']],
+  [['tablo-omurgali.webp', 844, 89, 315, 318, 'Kuşta beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 873, 435, 238, 395, 'Kuş beyni: iki yarım küre, büyük beyincik, düz yüzey.']],
+  [['tablo-omurgali.webp', 1190, 135, 378, 260, 'Memelide (kedi) beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 1254, 435, 249, 395, 'Memeli beyni: kıvrımlı, yüzey alanı geniş; büyük beyincik.']]
 ];
 function tgGoster(i) {
   document.querySelectorAll('#kt tbody tr[data-i]').forEach(function (tr) { tr.classList.toggle('goster', +tr.dataset.i === i); });
   $('#tgorsel').innerHTML = '<p class="baslik"><span>' + KT[i][0] + '</span><button type="button" id="tg-kapat">Kapat ✕</button></p><div class="resimler">' + TG[i].map(function (g) {
     var bx = g[3] >= 1600 ? 0 : g[1] / (1600 - g[3]) * 100, by = g[4] >= 900 ? 0 : g[2] / (900 - g[4]) * 100;
-    return '<figure><div class="kes" role="img" aria-label="' + g[5] + '" style="aspect-ratio:' + g[3] + '/' + g[4] + ';background-image:url(' + g[0] + ');background-size:' + (1600 / g[3] * 100) + '% auto;background-position:' + bx + '% ' + by + '%"></div><figcaption>' + g[5] + '</figcaption></figure>';
+    var genis = g[3] / g[4] > 3;
+    return '<figure' + (genis ? ' style="width:min(100%,760px)"' : '') + '><div class="kes" role="img" aria-label="' + g[5] + '" style="' + (genis ? 'width:100%;height:auto;' : '') + 'aspect-ratio:' + g[3] + '/' + g[4] + ';background-image:url(' + g[0] + ');background-size:' + (1600 / g[3] * 100) + '% auto;background-position:' + bx + '% ' + by + '%"></div><figcaption>' + g[5] + '</figcaption></figure>';
   }).join('') + '</div><p class="ince" style="margin:4px 0 0;font-size:12.5px">Görseller yapay zekâ ile üretilmiştir.</p>';
   $('#tg-kapat').onclick = function () { $('#tgorsel').innerHTML = '<p class="ince" style="margin:0">Tablodan bir canlı grubunun adına dokun; görseli burada açılır.</p>'; document.querySelectorAll('#kt tbody tr').forEach(function (tr) { tr.classList.remove('goster'); }); };
 }
