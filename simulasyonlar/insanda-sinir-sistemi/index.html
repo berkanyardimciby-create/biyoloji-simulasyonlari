@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnsanda Sinir Sistemi</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.ekbilgi a,.bilgikutu a{color:var(--s11-yazi);font-weight:700}
+.yonlendir{background:var(--s11-acik);border-left:4px solid var(--s11);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:15px;color:#3B2A63;margin:10px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.bilgikutu{background:#FFF8E6;border:1px solid #EBD49A;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#4A3B12;margin:12px 0 0}
+.bilgikutu b.bk{display:block;color:#7A5A00;font-size:14px;margin-bottom:2px}
+.bk-ikili{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.iki{grid-template-columns:1fr}}
+
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.foto-kap{position:relative;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#fff;line-height:0}
+.foto-kap svg{display:block;width:100%;height:auto}
+.uyari-not{font-size:13px;color:var(--metin-3);margin:6px 2px 0}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 0 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px}
+.altyazi b{color:var(--s11-yazi)}
+.altyazi h3{margin:0 0 4px;color:var(--s11-yazi)}
+.altyazi ul{margin:4px 0 0;padding-left:20px}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--metin-3);margin-top:8px}
+.lejant span::before{content:"";display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:2px;background:var(--r)}
+svg text.et{font-family:var(--yazi-govde);font-weight:700;fill:#1b2420;stroke:#fff;stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
+svg .cizgi-et{stroke:#1b2420;stroke-width:3}
+.gizle{opacity:0;transition:opacity .35s}
+.goster{opacity:1}
+
+/* nöron kartları */
+.noron3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+@media (max-width:800px){.noron3{grid-template-columns:1fr}}
+.nkart{border:2px solid var(--cizgi);border-radius:14px;background:#fff;padding:12px 14px;font-size:15.5px;color:var(--metin-2)}
+.nkart h3{margin:0 0 4px;font-size:18px}
+.nkart .yer{font-size:13.5px;font-weight:700;border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:6px}
+.n-duyu{border-color:#D86A4A}.n-duyu h3{color:#B4462A}.n-duyu .yer{background:#FBE3DA;color:#8A2F17}
+.n-ara{border-color:#7B3FA0}.n-ara h3{color:#5E2C80}.n-ara .yer{background:#EFE3F7;color:#4E2368}
+.n-motor{border-color:#2D6FD6}.n-motor h3{color:#1F55AA}.n-motor .yer{background:#DEE9FA;color:#1B4586}
+
+/* sıralama */
+.sira-hedef{display:grid;gap:6px;margin:10px 0}
+.sira-hedef .yuva{display:flex;gap:10px;align-items:center;min-height:48px;border:2px dashed var(--cizgi-2);border-radius:12px;padding:6px 12px;background:#fff;font-weight:600;color:var(--metin-3)}
+.sira-hedef .yuva .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);flex:none}
+.sira-hedef .yuva.dolu{border-style:solid;border-color:#2E7D3A;background:#F1F9F1;color:var(--metin)}
+.cipler{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.cip{min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--s11);background:#fff;color:var(--s11-yazi);font-weight:700;font-size:14.5px;cursor:pointer;text-align:left}
+.cip.sec{background:var(--s11);color:#fff}
+.cip:disabled{opacity:.3;cursor:default}
+.salla{animation:salla .35s}
+@keyframes salla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* sınıflandırma */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 60px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:0 4px}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+
+/* ---- şema + sahne (adım 3) ---- */
+.duzen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:960px){.duzen{grid-template-columns:1fr}}
+.skutu{background:#fff;border:1px solid var(--cizgi);border-radius:14px;padding:12px}
+.sema-kaydir{overflow-x:auto}
+.sema-alan{position:relative;width:100%;min-width:620px;aspect-ratio:1150/705;container-type:inline-size}
+.sema-alan svg{position:absolute;inset:0;width:100%;height:100%}
+.sema-alan svg path{fill:none;stroke:#4a5a6a;stroke-width:2.6}
+.dugum{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;border-radius:1cqw;border:.2cqw solid rgba(0,0,0,.18);cursor:pointer;padding:0 .6cqw;font:700 2.05cqw var(--yazi-govde);color:#1b2420;transition:transform .15s,box-shadow .15s}
+.dugum.yaprak{font-weight:600;font-size:1.9cqw;justify-content:flex-start;padding-left:1.2cqw}
+.dugum.kok{font:800 2.4cqw var(--yazi-baslik);letter-spacing:.02em}
+.dugum:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.dugum.secili{border-color:#1b2420;border-width:.35cqw;box-shadow:0 0 0 .5cqw rgba(255,179,0,.55)}
+.dugum.yolda{border-color:#1b2420}
+.k-sinir{background:#DCE6EF}.k-mss{background:#CFE3F3}.k-css{background:#CDEFE3}
+.k-beyin{background:#F9D3C8}.k-omurilik{background:#CFE3F3}
+.k-on{background:#F7C8D3}.k-uc{background:#F7C8D3}.k-ara{background:#FAD9B4}
+.k-talamus{background:#D9CCEC}.k-hipo{background:#FCD3AE}
+.k-orta{background:#FBEDA6}.k-arka{background:#CFEBCB}
+.k-beyincik{background:#E6DDB8}.k-pons{background:#D6EFCF}.k-sogan{background:#CFE8E6}
+.k-hipofiz{background:#F4C2CF}
+.dugum.ek{border-style:dashed;border-color:#8c3a52}
+.sema-alan svg path.kesik{stroke-dasharray:7 6;stroke:#8c3a52}
+.k-duyu{background:#E2D7F1}.k-motor{background:#C9ECE6}.k-somatik{background:#E5F0B8}.k-otonom{background:#FBD3AE}
+.syol{font-size:.9rem;color:var(--metin-3);margin-bottom:8px;min-height:24px}
+.syol button{background:none;border:0;padding:4px 2px;font:inherit;color:var(--vurgu);cursor:pointer;text-decoration:underline;min-height:32px}
+.syol span.son{color:var(--metin);font-weight:600}
+.sahne{position:relative;width:100%;aspect-ratio:4/3;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--cizgi)}
+.skatman{position:absolute;inset:0;width:100%;height:100%}
+#beyinKatman{opacity:0;transform:scale(.3);transition:opacity .45s ease,transform .55s ease;pointer-events:none}
+#beyinKatman.acik{opacity:1;transform:scale(1)}
+#vucutSvg{transition:opacity .45s ease}
+#vucutSvg.gizli{opacity:0}
+.vk{transition:opacity .45s ease}
+#beyinTaban{transition:filter .4s,opacity .4s}
+#beyinTaban.soluk{filter:grayscale(1);opacity:.35}
+.bolge{opacity:0;transition:opacity .4s}
+.bolge.yanik{opacity:1;animation:parla 1.6s ease-in-out infinite}
+@keyframes parla{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,0,0))}50%{filter:drop-shadow(0 0 10px rgba(255,170,0,.95))}}
+.setiket{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #1b2420;border-radius:8px;padding:3px 8px;font-weight:700;font-size:clamp(.7rem,1.3vw,.95rem);white-space:nowrap;pointer-events:none;line-height:1.3}
+#cizgiler line{stroke:#1b2420;stroke-width:3}
+#kesitPanel{position:absolute;right:2%;top:6%;width:46%;background:#fff;border:2px solid var(--cizgi-2);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);opacity:0;transform:translateX(30px) scale(.9);transition:opacity .4s,transform .4s;pointer-events:none;line-height:1.35}
+#kesitPanel.acik{opacity:1;transform:none}
+#kesitPanel img{width:100%;display:block}
+#kesitPanel .kb{font-size:clamp(.65rem,1.2vw,.85rem);margin-top:4px}
+.gm{color:#7a4f6a;font-weight:700}.am{color:#9a7b3e;font-weight:700}
+#mini{position:absolute;left:10px;bottom:10px;width:13%;min-width:64px;background:rgba(255,255,255,.92);border:1px solid var(--cizgi-2);border-radius:8px;padding:4px;cursor:pointer;opacity:0;transition:opacity .4s;pointer-events:none;line-height:1.2}
+#mini.acik{opacity:1;pointer-events:auto}
+#mini svg{width:100%;display:block}
+#mini small{display:block;text-align:center;font-size:.65rem;color:var(--metin-3)}
+.sbilgi{margin-top:12px}
+.sbilgi h3{margin:0 0 4px;font-size:1.1rem;color:var(--s11-yazi)}
+.sbilgi p{margin:0;color:var(--metin-2)}
+.katman-dug{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.katman-dug .dugme{min-height:40px;font-size:14px}
+.anlik *,.anlik *::before{transition:none!important}
+
+/* zarlar */
+#zar-damar.damar-parla{animation:parla 1.6s ease-in-out infinite}
+.zar-kap{max-width:960px}
+.zar-sira button.dogru{background:#E6F4E6;border-color:#2E7D3A;color:#1B5326}
+
+/* ak-gri */
+#madde-svg image.boya{transition:opacity .35s}
+#blok-uzak{transition:opacity .5s}
+#blok-svg .blok-halka{fill:none;stroke:#E8590C;stroke-width:9;animation:blokNabiz 1.4s ease-in-out infinite}
+@keyframes blokNabiz{50%{stroke-opacity:.35}}
+@media (prefers-reduced-motion:reduce){#blok-svg .blok-halka{animation:none}}
+
+/* beyin bölge görünümü */
+.bv{max-width:600px}
+.bv image.bb{opacity:0;transition:opacity .35s}
+.bv image.bb.on{opacity:1;animation:parla 1.6s ease-in-out infinite}
+.bv image.taban{transition:filter .35s,opacity .35s}
+.bv.secili image.taban{filter:grayscale(1);opacity:.4}
+.durum-kart{border:2px solid var(--s11);border-radius:14px;background:#fff;padding:12px 14px;margin-top:12px}
+.durum-kart .dsoru{font-weight:700;font-size:17px;margin:0 0 8px}
+.durum-kart .serit button.dogru{background:#E6F4E6;border-color:#2E7D3A;color:#1B5326}
+.durum-kart .serit button.yanlis{background:#FBE9E7;border-color:#C0392B;color:#7A1F14}
+
+/* eşleştirme */
+.esl{display:grid;gap:6px;margin-top:10px}
+.esl .t{display:grid;grid-template-columns:40px 1fr minmax(170px,auto);gap:10px;align-items:center;border:2px solid var(--cizgi);border-radius:12px;padding:6px 10px;background:#fff;cursor:pointer;font-size:15.5px}
+.esl .t .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700}
+.esl .t .y{min-height:40px;border:2px dashed var(--cizgi-2);border-radius:8px;padding:6px 8px;color:var(--metin-3);font-weight:700;display:flex;align-items:center}
+.esl .t.hedef{border-color:var(--s11);background:var(--s11-acik)}
+.esl .t.dogru{border-color:#2E7D3A;background:#F1F9F1;cursor:default}
+.esl .t.dogru .y{border-style:solid;border-color:#2E7D3A;color:#1B5326;background:#fff}
+@media (max-width:640px){.esl .t{grid-template-columns:36px 1fr}.esl .t .y{grid-column:2}}
+.kav-bank{position:sticky;bottom:0;z-index:5;background:var(--kart);border-top:1px solid var(--cizgi);padding:2px 0 6px;margin-top:8px}
+.cip-baslik{font-weight:700;color:var(--metin-2);font-size:14.5px;margin:10px 0 0}
+
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:10px 0 6px}
+table.ozet{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);width:20%}
+table.gorev-tablo{min-width:820px}
+table.gorev-tablo tbody th{width:11%}
+table.gorev-tablo td:last-child{background:#FFFBEF}
+.gorev-tablo .ip{transition:background .3s}
+.gorev-tablo .ip.yan{font-weight:800;background:#FFE27A;border-radius:4px;box-shadow:0 0 0 2px #FFE27A}
+#durum-ipucu.on{background:#FFF3C4;border-color:#D9A800;color:#5A4600}
+details.acil{margin-top:10px;border:1px solid var(--cizgi);border-radius:12px;background:#fff}
+details.acil summary{min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:700;color:var(--s11-yazi);cursor:pointer}
+details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>İnsanda Sinir Sistemi</h1>
+    <p class="giris">Ayağın bir taşa takıldığında düşmemek için dengeni toplar, kollarını uzatırsın; kalbin de hızlanır. Bütün bunları hangi yapılar yönetiyor? Sinir sisteminin bölümlerini şema üzerinde keşfet, beyni koruyan zarları sırala, beynin ve omuriliğin bölümlerini görevleriyle eşleştir.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../sinirsel-iletim/">Sinirsel İletim</a> (nöron, sinaps) · <a href="../refleks/">Refleks</a> (refleks yayı) · <a href="../hayvanlarda-sinir-sistemi/">Hayvanlarda Sinir Sistemi</a></span>
+    <span>➡️ <b>Sonraki konu:</b> Destek ve Hareket Sistemi <span class="ince">(yakında)</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="noronlar"><span class="no">2</span>Nöronlar iş başında</button>
+    <button data-adim="bolumler"><span class="no">3</span>Sinir sisteminin bölümleri</button>
+    <button data-adim="koruma"><span class="no">4</span>Beynin korunması</button>
+    <button data-adim="madde"><span class="no">5</span>Gri ve ak madde</button>
+    <button data-adim="onbeyin"><span class="no">6</span>Ön beyin</button>
+    <button data-adim="ortaarka"><span class="no">7</span>Orta ve arka beyin</button>
+    <button data-adim="omurilik"><span class="no">8</span>Omurilik ve çevresel sinirler</button>
+    <button data-adim="eslestir"><span class="no">9</span>Kontrol noktası</button>
+    <button data-adim="sonuc"><span class="no">10</span>Sonuç</button>
+    <button data-adim="test"><span class="no">11</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="metin">Bir uyarana karşı tepki verirken uyarı nöronlarla merkezî sinir sistemine taşınır, beyinde değerlendirilir ve oluşan cevap ilgili organa iletilir. <span class="sayfa-no">(s. 72)</span></p>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="noronlar">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NÖRONLAR -->
+  <section class="bolum" id="b-noronlar">
+    <div class="kart">
+      <h2>Nöronlar iş başında</h2>
+      <p class="metin">Nöronlar aralarındaki bağlantılar sayesinde sinir sistemine gelen bilgileri aktarabilir, değiştirebilir ve depolayabilir. İşlevlerine göre <b>duyu nöronu</b>, <b>ara nöron</b> ve <b>motor nöron</b> olarak sınıflandırılır. <span class="sayfa-no">(s. 76-77)</span></p>
+      <div class="serit" id="nr-ser" style="margin-top:10px">
+        <button data-k="duyu">Duyu nöronu</button><button data-k="ara">Ara nöron</button><button data-k="motor">Motor nöron</button><button data-k="hepsi">Hepsi</button>
+      </div>
+      <div class="foto-kap" style="max-width:980px">
+        <svg viewBox="150 20 1360 880" id="nr-svg" role="img" aria-label="Nöron tipleri: üstte reseptörle bağlantılı iki duyu nöronu, ortada iki ara nöron, altta tiroit bezine ve kasa bağlanan motor nöron">
+          <image href="noron.webp" width="1600" height="900"/>
+          <image class="sis" data-g="duyu" href="nm-duyu.webp" width="1600" height="900" opacity="0"/>
+          <image class="sis" data-g="ara" href="nm-ara.webp" width="1600" height="900" opacity="0"/>
+          <image class="sis" data-g="motor" href="nm-motor.webp" width="1600" height="900" opacity="0"/>
+          <defs><marker id="nr-ok-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E8541E"/></marker><marker id="nr-ok-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D6FD6"/></marker></defs>
+          <g id="nr-ok"></g>
+          <g id="nr-et"></g>
+          <path id="nr-yol1" d="" fill="none" stroke="none"/><path id="nr-yol2" d="" fill="none" stroke="none"/>
+          <circle id="nr-n1" r="12" fill="#fff" stroke-width="6" opacity="0"/><circle id="nr-n2" r="12" fill="#fff" stroke-width="6" opacity="0"/>
+        </svg>
+      </div>
+      <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir. Bir nöron çeşidi seç: yapıları etiketlenir, uyartının yönü hareketli noktayla gösterilir.</p>
+      <div class="altyazi" id="nr-yazi">Yukarıdan bir nöron çeşidi seç.</div>
+      <div class="noron3">
+        <div class="nkart n-duyu"><h3>Duyu nöronu</h3><span class="yer">Duyu organları ve iç organlar</span>
+          <div>İç ve dış ortamdan gelen uyaranları reseptörler yoluyla alır ve merkezî sinir sistemine iletir: ses, ışık, basınç, ısı gibi dış uyaranlar; kan basıncı, kandaki CO<sub>2</sub> düzeyi, vücut pozisyonu gibi iç uyaranlar. Dendritleri reseptörlerle, aksonları diğer nöronlarla bağlantı kurar.</div></div>
+        <div class="nkart n-ara"><h3>Ara nöron</h3><span class="yer">Beyin ve omurilik</span>
+          <div>Merkezî sinir sisteminin büyük kısmını oluşturur. Duyu ve motor nöronlar arasında bağlantı kurar; gelen uyartıları değerlendirerek tepki oluşumunu sağlar. Düşünme, karar verme ve bilgi depolama ara nöronlarda gerçekleşir. Çok sayıda dendrite ve genellikle bir aksona sahiptir.</div></div>
+        <div class="nkart n-motor"><h3>Motor nöron</h3><span class="yer">Beyin ve omurilikten çıkar</span>
+          <div>Merkezî sinir sisteminde oluşan cevabı (motor çıktıyı) ilgili kas veya salgı bezine iletir. Dendritleri ara nöronlarla, aksonları tepki organlarıyla bağlantılıdır.</div></div>
+      </div>
+      <p class="metin" style="margin-top:12px">Tepkinin gözlendiği kas, salgı bezi gibi organlara <b>efektör organ (tepki organı)</b> denir. Efektör organlarda kas kasılması ve gevşemesi, hormon ve enzim salgılanması gibi tepkiler görülür. <span class="sayfa-no">(s. 77)</span></p>
+      <p class="yonlendir">Nöronun yapısı ve uyartının iletimi <a href="../sinirsel-iletim/">Sinirsel İletim</a> sayfasında; duyu, ara ve motor nöronun birlikte çalıştığı refleks yayı <a href="../refleks/">Refleks</a> sayfasında işlendi.</p>
+    </div>
+
+    <div class="kart">
+      <h3>Taşa takılıp düşen koşucu <span class="sayfa-no">(s. 75)</span></h3>
+      <p class="ince" style="margin:0">Koşarken ayağı taşa takılan birinde kasların hareketi, dengenin sağlanması, kalbin hızlanması gibi tepkiler eş güdümlü olarak gerçekleşir. Olayları <b>doğru sırayla</b> dokunarak diz.</p>
+      <div class="sira-hedef" id="sira-hedef"></div>
+      <div class="cipler" id="sira-cip"></div>
+      <p class="ince" id="sira-durum" style="margin:4px 0 0"></p>
+      <details class="acil"><summary>Kitaptaki sorular ve cevapları</summary><div>
+        <p><b>a)</b> Uyarıyı ilk alan nöron: <b>duyu nöronu</b>. <b>b)</b> Bilgiyi değerlendiren: <b>ara nöron</b>. <b>c)</b> Ara nöronlar <b>merkezî sinir sisteminde</b> (beyin ve omurilik) bulunur. <b>ç)</b> Cevabı kaslara/organlara ulaştıran: <b>motor nöron</b>. <b>d)</b> Tepkiyi ortaya çıkaran yapı: <b>efektör (tepki) organ</b>, örneğin kaslar ve kalp.</p>
+      </div></details>
+    </div>
+
+    <div class="kart">
+      <h3>Hangi nöron etkilendi?</h3>
+      <p class="ince" style="margin:0">Kitaptaki bilgi kutularında üç durum anlatılıyor. Her birinde hangi nöron çeşidinin işi engellenmiştir?</p>
+      <div class="siniflar" id="noron-sinif"></div>
+      <p class="puan" id="noron-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="bolumler">Sinir sisteminin bölümlerine geç →</button></div>
+  </section>
+
+  <!-- 3. BÖLÜMLER -->
+  <section class="bolum" id="b-bolumler">
+    <div class="kart">
+      <h2>Sinir sisteminin bölümleri</h2>
+      <p class="metin">İnsanda sinir sistemi <b>merkezî sinir sistemi</b> ve <b>çevresel sinir sistemi</b> olmak üzere iki bölümde incelenir. Şemada bir kutuya dokun: o yapı sağdaki görselde gösterilir. <span class="sayfa-no">(s. 77, Şema 1.7.1)</span></p>
+      <div class="duzen">
+        <div class="skutu sema-kaydir">
+          <div class="sema-alan" id="semaAlan">
+            <svg viewBox="0 0 1150 705" preserveAspectRatio="none" aria-hidden="true">
+              <defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:#4a5a6a;stroke:none"/></marker></defs>
+              <g id="semaCizgi"></g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="skutu">
+            <div class="katman-dug" aria-label="Vücut katmanları">
+              <button class="dugme on" id="kt-mss">Merkezî (beyin + omurilik)</button>
+              <button class="dugme on" id="kt-css">Çevresel sinirler</button>
+            </div>
+            <div class="syol" id="syol"></div>
+            <div class="sahne" id="sahne">
+              <svg id="vucutSvg" class="skatman" viewBox="-408.5 0 1868 1401" preserveAspectRatio="xMidYMid meet">
+                <image href="vucut-gri.webp" x="0" y="0" width="1051" height="1401"/>
+                <image id="vMss" class="vk" href="vucut-mss.webp" x="0" y="0" width="1051" height="1401"/>
+                <image id="vCss" class="vk" href="vucut-css.webp" x="0" y="0" width="1051" height="1401"/>
+                <g id="organlar" class="vk" opacity="0">
+                  <path d="M578 440 c-10 -10 -26 -6 -26 8 c0 14 18 22 26 32 c8 -10 26 -18 26 -32 c0 -14 -16 -18 -26 -8z" fill="#d6455d" stroke="#8c1f33" stroke-width="2">
+                    <animateTransform attributeName="transform" type="scale" values="1;1.08;1" dur=".8s" repeatCount="indefinite" additive="sum"/>
+                  </path>
+                  <ellipse cx="596" cy="540" rx="30" ry="20" fill="#f0a35e" stroke="#a65e1c" stroke-width="2" transform="rotate(-20 596 540)"/>
+                </g>
+                <g id="kasIsaret" class="vk" opacity="0"><ellipse cx="318" cy="600" rx="22" ry="44" fill="#d9534f" opacity=".75" transform="rotate(14 318 600)"/></g>
+                <path id="iletiYolu" d="" fill="none" stroke="#ffb300" stroke-width="7" stroke-linecap="round" opacity="0"/>
+                <circle id="ileti" r="11" fill="#fff" stroke="#e65100" stroke-width="5" opacity="0"/>
+                <g id="kesitCizgi" opacity="0"><line id="kesitLine" x1="480" y1="420" x2="480" y2="420" stroke="#c62828" stroke-width="6" stroke-linecap="round"/></g>
+                <g id="bitis" opacity="0"><line x1="490" y1="600" x2="610" y2="600" stroke="#1b2420" stroke-width="3" stroke-dasharray="8 6"/></g>
+              </svg>
+              <div id="beyinKatman" class="skatman">
+                <svg class="skatman" viewBox="0 0 1400 1050" preserveAspectRatio="xMidYMid meet">
+                  <image id="beyinTaban" href="beyin.webp" x="0" y="0" width="1400" height="1050"/>
+                  <image class="bolge" data-b="uc-beyin" href="b-uc-beyin.webp" width="1400" height="1050"/>
+                  <image class="bolge" data-b="talamus" href="b-talamus.webp" width="1400" height="1050"/>
+                  <image class="bolge" data-b="hipotalamus" href="b-hipotalamus.webp" width="1400" height="1050"/>
+                  <image class="bolge" data-b="orta-beyin" href="b-orta-beyin.webp" width="1400" height="1050"/>
+                  <image class="bolge" data-b="pons" href="b-pons.webp" width="1400" height="1050"/>
+                  <image class="bolge" data-b="omurilik-sogani" href="b-omurilik-sogani.webp" width="1400" height="1050"/>
+                  <image class="bolge" data-b="beyincik" href="b-beyincik.webp" width="1400" height="1050"/>
+                  <image class="bolge" data-b="hipofiz" href="b-hipofiz.webp" width="1400" height="1050"/>
+                  <g id="cizgiler"></g>
+                </svg>
+                <div id="setiketler"></div>
+              </div>
+              <div id="vEtiketler"></div>
+              <div id="kesitPanel">
+                <img src="omurilik-kesit.webp" alt="Omuriliğin enine kesiti">
+                <div class="kb"><span class="gm">Gri madde</span> içte, kelebek biçiminde · <span class="am">Ak madde</span> dışta</div>
+              </div>
+              <div id="mini" title="Vücuda dön">
+                <svg viewBox="0 0 1051 1401"><image href="vucut-gri.webp" width="1051" height="1401"/><image href="vucut-mss.webp" width="1051" height="1401"/>
+                  <rect id="miniRect" x="0" y="0" width="10" height="10" fill="none" stroke="#c62828" stroke-width="22" rx="12"/></svg>
+                <small>Vücuda dön</small>
+              </div>
+            </div>
+            <p class="uyari-not">Vücut ve beyin görselleri yapay zekâ ile üretilmiştir.</p>
+            <div class="sbilgi" id="sbilgi"><h3>Sinir sistemi</h3><p>Şemadan bir kutuya dokun.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="ince" style="margin:10px 0 0">Kesik çizgili <b>hipofiz bezi</b> beynin bir bölümü değildir; hipotalamusa bağlı bir iç salgı bezidir. Şemada hipotalamusla ilişkisi için gösterildi.</p>
+    </div>
+    <div class="kart">
+      <h3>Merkezî sinir sistemi</h3>
+      <p class="metin" style="margin:0">Beyin ve omurilikten oluşur; iç veya dış ortamdan gelen uyaranları algılar, değerlendirir ve verilecek tepkiyi oluşturur. Merkezî sinir sisteminde <b>yüz milyardan fazla nöron</b> vardır. Bu nöronlar arasında kurulan çok sayıda sinaptik bağlantı sayesinde bilgiler işlenir, depolanır ve yeniden işlenir. <span class="sayfa-no">(s. 78)</span></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="koruma">Beyin nasıl korunuyor? →</button></div>
+  </section>
+
+  <!-- 4. KORUMA -->
+  <section class="bolum" id="b-koruma">
+    <div class="kart">
+      <h2>Beynin korunması: kafatası, zarlar ve BOS</h2>
+      <p class="metin">Beyin kafatası boşluğundadır ve kafatası kemikleri tarafından korunur. Kafatası kemiklerinin altında <b>meninges</b> (menincis) adı verilen <b>üç kat zar</b> bulunur; bu zarlar beyni ve omuriliği sarar. <span class="sayfa-no">(s. 78)</span></p>
+      <div class="foto-kap zar-kap">
+        <svg viewBox="640 170 1300 700" id="zar-svg" role="img" aria-label="Kafatası ve beyin zarlarının blok kesiti: dıştan içe deri, kemik zarı, kafatası kemiği, sert zar, örümceksi zar, BOS dolu boşluk, ince zar, gri madde ve ak madde">
+          <image href="zarlar.webp" x="0" y="0" width="1600" height="1200"/>
+          <image id="zar-damar" href="damar.webp" width="1600" height="1200" opacity="0"/>
+          <g id="zar-et"></g><g id="zar-damar-et"></g>
+        </svg>
+      </div>
+      <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir. Sağdaki kesit yüzeyinde katmanlar dıştan içe sıralanır; deri altındaki sarı yağ katmanı deriyle birlikte düşünülür.</p>
+      <h3 style="margin-top:12px">Dıştan içe sırala</h3>
+      <p class="ince" style="margin:0">Kafatasının dışından beynin içine doğru katmanları sırayla seç. Doğru seçtiğin katman görselde etiketlenir.</p>
+      <div class="serit zar-sira" id="zar-sira" style="margin-top:8px"></div>
+      <div class="satir"><button class="dugme" id="zar-damar-dug">🩸 Kan damarları</button><button class="dugme" id="zar-hepsi">Tümünü göster</button><button class="dugme" id="zar-sifir">↺ Baştan</button><span class="ince" id="zar-durum"></span></div>
+      <div class="altyazi" id="zar-yazi">İlk katmanı seç: kafaya dokunduğunda parmağın neye değer?</div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h3>Zarlar ve beyin omurilik sıvısı (BOS)</h3>
+          <ul class="metin" style="margin:0;padding-left:20px">
+            <li><b>Sert zar:</b> kafatası kemiklerinin hemen altındadır.</li>
+            <li><b>Örümceksi zar:</b> örümcek ağına benzer, bağ doku lifleri içerir.</li>
+            <li><b>İnce zar:</b> tüm beyin kıvrımlarını sarar; yapısında çok sayıda kan damarı bulunur.</li>
+            <li><b>BOS:</b> ince zar ile örümceksi zarın arasını doldurur. Kılcal damarların kan basıncı etkisiyle damar dışına sızdırdığı bu sıvı, nöronlarla kan damarları arasında madde alışverişini ve merkezî sinir sisteminin iyon dengesini sağlar.</li>
+          </ul>
+          <p class="metin">BOS beyin için bir <b>yastık</b> görevi görür: çok şiddetli olmayan bir darbede beyin bu sıvı içinde yüzer ve kafatasıyla birlikte hareket eder; böylece beynin herhangi bir bölümünün yer değiştirmesi önlenir. <span class="sayfa-no">(s. 78)</span></p>
+        </div>
+        <div>
+          <div class="bilgikutu" style="margin-top:0"><b class="bk">Bilgi kutusu: Menenjit</b>Menenjit, beyin zarlarının (meninges) iltihaplanmasıdır. Bu iltihaba <i>Streptococcus pneumoniae</i>, <i>Neisseria meningitidis</i>, <i>Haemophilus influenzae</i> gibi bakteriler neden olur. Bu bakteriler burun ve boğazda bulunur ve oradaki dokulara zarar vermez; dolaşım yoluyla beyne ulaşırsa tedavi edilmediğinde ölümcül olabilir. <span class="sayfa-no">(s. 78)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="madde">Gri ve ak maddeye geç →</button></div>
+  </section>
+
+  <!-- 5. GRİ VE AK MADDE -->
+  <section class="bolum" id="b-madde">
+    <div class="kart">
+      <h2>Gri madde ve ak madde</h2>
+      <p class="metin">Beyinden ve omurilikten enine kesit alındığında <b>gri madde</b> ve <b>ak madde</b> görülür. Ak madde <b>miyelinli aksonlardan</b> oluşur; miyelin kılıftaki lipoprotein tabakası beyaz göründüğü için bu ad verilir. Gri madde ise <b>nöron gövdelerinden</b> oluşur. <span class="sayfa-no">(s. 79, 81)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap">
+            <svg viewBox="40 90 1540 690" id="madde-svg" role="img" aria-label="Solda beynin enine kesiti, sağda omuriliğin enine kesiti">
+              <image href="akgri.webp" width="1600" height="900"/>
+              <image class="boya" id="boya-gri" href="gri.webp" width="1600" height="900" opacity="0"/>
+              <image class="boya" id="boya-ak" href="ak.webp" width="1600" height="900" opacity="0"/>
+              <text class="et" x="410" y="125" font-size="40" text-anchor="middle">Beyin (enine kesit)</text>
+              <text class="et" x="1190" y="230" font-size="40" text-anchor="middle">Omurilik (enine kesit)</text>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir; beyin ve omurilik aynı ölçekte değildir.</p>
+        </div>
+        <div>
+          <div class="serit" id="madde-ser">
+            <button data-k="gri">Gri maddeyi boya</button>
+            <button data-k="ak">Ak maddeyi boya</button>
+            <button data-k="iki">İkisi birlikte</button>
+          </div>
+          <div class="lejant"><span style="--r:#6E2896">gri madde (nöron gövdeleri)</span><span style="--r:#FFBE00">ak madde (miyelinli aksonlar)</span></div>
+          <div class="altyazi" id="madde-yazi">Bir düğmeye dokun ve iki kesitte maddelerin yerini karşılaştır.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Renkler nereden geliyor? Bir doku parçasına yakından bak</h3>
+      <p class="ince" style="margin:0 0 8px">Gri ve ak madde ayrı bir “boya” değildir; aynı nöronların farklı kısımlarının bir arada toplanmasıyla oluşur.</p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap">
+            <svg viewBox="430 40 1860 1400" id="blok-svg" role="img" aria-label="Sinir dokusundan kesilmiş bir blok: bir bölgede nöron gövdeleri ve dendritler (gri madde), diğer bölgede miyelinli aksonlar (ak madde)">
+              <defs>
+                <mask id="bm-gri" maskUnits="userSpaceOnUse" x="430" y="120" width="1860" height="1290"><image href="bm-gri.webp" x="430" y="120" width="1860" height="1290"/></mask>
+                <mask id="bm-ak" maskUnits="userSpaceOnUse" x="430" y="120" width="1860" height="1290"><image href="bm-ak.webp" x="430" y="120" width="1860" height="1290"/></mask>
+              </defs>
+              <g id="blok-ayna">
+              <image id="blok-img" href="blok.webp" x="430" y="120" width="1860" height="1290"/>
+              <g id="blok-uzak" opacity="0">
+                <rect mask="url(#bm-gri)" x="430" y="120" width="1860" height="1290" fill="#8E7B8E"/>
+                <rect mask="url(#bm-ak)" x="430" y="120" width="1860" height="1290" fill="#FBF7EC"/>
+              </g>
+              <g id="blok-hal"></g>
+              </g>
+              <g id="blok-et"></g>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <div class="serit" id="blok-yer">
+            <button data-k="beyin" class="on">Beyinde</button>
+            <button data-k="omurilik">Omurilikte</button>
+          </div>
+          <div class="serit" id="blok-ser">
+            <button data-k="govde">Hücre gövdeleri</button>
+            <button data-k="dendrit">Dendritler</button>
+            <button data-k="miyelin">Miyelinli aksonlar</button>
+            <button data-k="bolge">İki bölge</button>
+            <button data-k="uzak">Uzaktan bak</button>
+          </div>
+          <div class="altyazi" id="blok-yazi">Bir kısma dokun: nöronun hangi kısmı hangi rengi oluşturuyor?</div>
+          <div class="foto-kap" style="margin-top:12px;max-width:360px">
+            <svg viewBox="60 70 720 720" id="kesit-svg" role="img" aria-label="Kesit üzerinde büyüteç: soldaki doku bloğunun alındığı bölge">
+              <defs><clipPath id="mercek-k"><circle id="mercek-c" r="95"/></clipPath></defs>
+              <image href="akgri.webp" width="1600" height="900"/>
+              <g clip-path="url(#mercek-k)"><rect id="mercek-zemin" width="1600" height="900" fill="#fff"/><image id="mercek-img" href="akgri.webp" width="1600" height="900"/></g>
+              <line id="mercek-sap" stroke="#5B4636" stroke-width="16" stroke-linecap="round"/>
+              <circle id="mercek-hal" r="95" fill="none" stroke="#5B4636" stroke-width="10"/>
+              <text class="et" id="mercek-yazi" font-size="34" text-anchor="middle"></text>
+            </svg>
+          </div>
+          <p class="ince" id="mercek-not" style="margin:4px 0 0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Gri mi, ak mı?</h3>
+      <p class="ince" style="margin:0">Her ifade gri maddeyi mi, ak maddeyi mi anlatıyor?</p>
+      <div class="siniflar" id="madde-sinif"></div>
+      <p class="puan" id="madde-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="onbeyin">Ön beyne geç →</button></div>
+  </section>
+
+  <!-- 6. ÖN BEYİN -->
+  <section class="bolum" id="b-onbeyin">
+    <div class="kart">
+      <h2>Ön beyin: yarım küreler ve çapraz kontrol</h2>
+      <p class="metin">Beyin <b>ön beyin</b>, <b>orta beyin</b> ve <b>arka beyin</b> olmak üzere üç bölümde incelenir. Ön beyin, insan beynindeki en büyük kısımdır ve diğer kısımları üstten örter; <b>uç beyin</b> ve <b>ara beyin</b> olarak iki kısımda incelenir. <span class="sayfa-no">(s. 78)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap" style="max-width:440px;margin:0 auto">
+            <svg viewBox="0 -50 900 1140" id="ust-svg" role="img" aria-label="Beynin üstten görünüşü; ön taraf yukarıda. Rolando yarığının önü pembe, arkası mavi boyalı">
+              <defs>
+                <mask id="m-sol" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1043"><image href="yk-sol.webp" width="900" height="1043"/></mask>
+                <mask id="m-sag" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1043"><image href="yk-sag.webp" width="900" height="1043"/></mask>
+              </defs>
+              <image href="ustten.webp" width="900" height="1043"/>
+              <rect id="yk-sol" mask="url(#m-sol)" width="900" height="1043" fill="#F2B000" opacity="0"/>
+              <rect id="yk-sag" mask="url(#m-sag)" width="900" height="1043" fill="#F2B000" opacity="0"/>
+              <path id="ust-orta" d="M452 40 L448 1005" stroke="#E65100" stroke-width="10" fill="none" stroke-linecap="round" opacity="0"/>
+              <polyline id="ust-rolando" fill="none" stroke="#E65100" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity="0" points="62,429 74,444 86,446 98,457 110,473 122,480 134,483 146,485 158,488 170,495 182,521 194,550 206,564 218,572 230,577 242,580 266,581 290,586 314,598 338,605 362,611 386,629 410,650 434,659 458,653 482,639 506,616 530,602 554,599 578,591 602,584 626,587 650,586 674,577 698,556 710,532 722,503 746,487 770,480 794,453 818,449 830,443"/>
+              <text class="et" x="450" y="-14" font-size="34" text-anchor="middle">ÖN</text><text class="et" x="450" y="1066" font-size="34" text-anchor="middle">ARKA</text><g id="ust-et"></g>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir. Beyne üstten bakıyoruz; ön taraf yukarıdadır.</p>
+        </div>
+        <div>
+          <div class="serit" id="ust-ser">
+            <button data-k="yarik">Sağ ve sol yarım küre</button>
+            <button data-k="rolando">Rolando yarığı</button>
+            <button data-k="sagvucut">Sağ el hareket etsin</button>
+            <button data-k="solvucut">Sol ele dokunuldu</button>
+          </div>
+          <div class="altyazi" id="ust-yazi">Bir düğmeye dokun.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Uç beyin ve ara beyin <span class="sayfa-no">(s. 78-79)</span></h3>
+      <div class="iki">
+        <div>
+          <div class="foto-kap bv" id="bv1"></div>
+          <p class="uyari-not">Beynin orta kesiti; görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <div class="serit" id="bv1-ser">
+            <button data-k="uc">Uç beyin (beyin kabuğu)</button>
+            <button data-k="nasirli">Nasırlı cisim</button>
+            <button data-k="talamus">Talamus</button>
+            <button data-k="hipotalamus">Hipotalamus</button>
+            <button data-k="hipofiz">Hipofiz bezi</button>
+          </div>
+          <div class="altyazi" id="bv1-yazi">Bir yapıya dokun.</div>
+        </div>
+      </div>
+      <div class="bilgikutu"><b class="bk">Bilgi kutusu</b>Uç beyni işlevini yitirmiş bir kuşun havaya atılmadığı sürece uçamadığı, dışarıdan bir etki olmadan yürüyemediği gözlemlenmiştir. Aynı durumda kuşun açlık hissi olmadığı, ancak ağzına yiyecek verildiğinde yutma davranışını sergilediği saptanmıştır. Avcısı olabilecek bir canlıyı gördüğünde de kaçma davranışı göstermemiştir. <span class="sayfa-no">(s. 78)</span></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="ortaarka">Orta ve arka beyne geç →</button></div>
+  </section>
+
+  <!-- 7. ORTA VE ARKA BEYİN -->
+  <section class="bolum" id="b-ortaarka">
+    <div class="kart">
+      <h2>Orta beyin ve arka beyin</h2>
+      <p class="metin">Orta beyin, ön beyin ile arka beyin arasında, ponsun üzerinde bulunur. Arka beyin <b>beyincik</b>, <b>pons</b> ve <b>omurilik soğanından</b> oluşur. Orta beyin, pons ve omurilik soğanı birlikte <b>beyin sapını</b> oluşturur. <span class="sayfa-no">(s. 80)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap bv" id="bv2"></div>
+          <p class="uyari-not">Beynin orta kesiti; görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <div class="serit" id="bv2-ser">
+            <button data-k="orta">Orta beyin</button>
+            <button data-k="beyincik">Beyincik</button>
+            <button data-k="pons">Pons</button>
+            <button data-k="sogan">Omurilik soğanı</button>
+            <button data-k="sap">Beyin sapı</button>
+          </div>
+          <div class="altyazi" id="bv2-yazi">Bir yapıya dokun.</div>
+        </div>
+      </div>
+      <div class="bk-ikili">
+        <div class="bilgikutu"><b class="bk">Bilgi kutusu</b>Beyinciği işlevini yitirmiş bir kuş uçamaz. İnsanlarda beyincik olmazsa birey hareketlerinin nereye kadar devam edeceğini kestiremez; bazı durumlarda istemli hareketlerde titreme gözlenir. <span class="sayfa-no">(s. 80)</span></div>
+        <div class="bilgikutu"><b class="bk">Bilgi kutusu</b>Omurilik soğanı herhangi bir sebeple hasar alırsa solunum, dolaşım, sindirim gibi hayati sistemler de etkileneceği için kişi hayatını kaybedebilir. <span class="sayfa-no">(s. 80)</span></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Toplu tablo: hangi bölüm neyi yönetir?</h3>
+      <p class="ince" style="margin:0">Kitapta geçen tüm görevler ve günlük hayattan örnekler. Aşağıdaki etkinliğe geçmeden önce oku. <span class="sayfa-no">(s. 79-81)</span></p>
+      <div class="tablo-kap">
+        <table class="ozet gorev-tablo">
+          <thead><tr><th>Bölüm</th><th>Yapı</th><th>Kitapta geçen görevleri</th><th>Günlük hayattan örnek</th></tr></thead>
+          <tbody>
+            <tr><th rowspan="3">Ön beyin</th><td><b>Uç beyin</b> (beyin kabuğu)</td><td><span class="ip" data-ip="yazma">Düşünme, konuşma, cümle kurma, yazma</span>; görme, işitme ve diğer duyuların algılanması ve değerlendirilmesi; istemli kas hareketleri; zekâ ve hafıza. Sol yarım küre vücudun sağ tarafını, sağ yarım küre sol tarafını kontrol eder.</td><td><span class="ip" data-ip="yazma">Matematik problemi çözüp cevabı yazmak</span>; bir şiiri ezberlemek; arkadaşınla konuşmak; isteyerek elini kaldırmak; bir sesi duyup ne olduğunu anlamak</td></tr>
+            <tr><td><b>Talamus</b> (ara beyin)</td><td>Orta beyin, pons ve omurilik soğanından gelen uyarıların beyin kabuğuna ulaşmadan önceki son bağlantı noktası; <span class="ip" data-ip="gorme">duyu organlarından gelen uyarıları beyin kabuğundaki ilgili merkezlere iletir</span>. <b>Koku duyusu talamusa uğramaz.</b></td><td><span class="ip" data-ip="gorme">Gözden gelen uyarının görme merkezine</span>, kulaktan gelen uyarının işitme merkezine iletilmesi</td></tr>
+            <tr><td><b>Hipotalamus</b> (ara beyin)</td><td>İç organların ve dokuların çalışmasını kontrol eder; serbest bıraktırıcı hormonlarla hipofizin çalışmasını düzenler; <span class="ip" data-ip="susuz">açlık ve susuzluk</span>, <span class="ip" data-ip="sicaklik">vücut sıcaklığı,</span> uyanıklık, vücut sıvılarının derişimi, kan basıncı; karbohidrat ve yağ metabolizması, vücut ağırlığı; cinsel davranışlar ve duygular. Homeostazinin korunmasında etkilidir.</td><td><span class="ip" data-ip="susuz">Uzun süre su içmeyince susuzluk hissetmek</span>; öğün atlayınca acıkmak; <span class="ip" data-ip="sicaklik">sıcak bir günde vücut sıcaklığının düzenlenmesi</span>; sabah uyanmak</td></tr>
+            <tr><th>Orta beyin</th><td><b>Orta beyin</b></td><td>Ön beyin ile arka beyin arasında iletim (köprü gibi); kas tonusu ve vücut duruşu; <span class="ip" data-ip="gozbebek">göz bebeğinin ışıkta küçülüp karanlıkta büyümesi refleksi</span>; <span class="ip" data-ip="anises">ani bir ses karşısında yönün bulunması refleksi</span>.</td><td><span class="ip" data-ip="gozbebek">Karanlık bir odaya girince göz bebeğinin büyümesi</span>; <span class="ip" data-ip="anises">arkadan gelen ani bir sese doğru başını çevirmek</span>; köpeğin kulaklarını sesin geldiği yöne çevirmesi; dik oturabilmek</td></tr>
+            <tr><th rowspan="3">Arka beyin</th><td><b>Beyincik</b></td><td><span class="ip" data-ip="denge">Hareket ve vücut dengesinin kontrolü</span>; gözden ve iç kulaktaki yarım daire kanallarından gelen sinyalleri değerlendirir, kas hareketlerini düzenler.</td><td><span class="ip" data-ip="denge">Bisiklet sürerken dengede kalmak</span>; ip üstünde yürümek; hızla koşarken düşmemek</td></tr>
+            <tr><td><b>Pons</b> (Varolii köprüsü)</td><td><span class="ip" data-ip="solunum">Solunum ritminin düzenlenmesi; vücudun sağ ve sol tarafındaki kasların eş güdümü ve çalışması</span>; beyincik yarım küreleri arasında iletim.</td><td><span class="ip" data-ip="solunum">Nefes alıp verme ritminin düzenlenmesi</span>; yürürken sağ ve sol tarafın uyumlu çalışması</td></tr>
+            <tr><td><b>Omurilik soğanı</b></td><td><span class="ip" data-ip="hapsir">Yutma, hapşırma, çiğneme refleksleri</span>; <span class="ip" data-ip="dolasim">sindirim, solunum, dolaşım gibi yaşamsal olayların düzenlenmesi</span>; beyinden çıkan sinirler burada çapraz yapar.</td><td><span class="ip" data-ip="hapsir">Toz kaçınca hapşırmak</span>; lokmayı yutmak; <span class="ip" data-ip="dolasim">kalp atışı ve dolaşımın düzenlenmesi</span>; yemekten sonra sindirimin sürmesi</td></tr>
+            <tr><th>Omurilik</th><td><b>Omurilik</b></td><td>Refleks faaliyetlerinin kontrolü; çevreden gelen uyartıları beyne, beyinden çıkan motor cevapları efektör organlara iletir; beyin ile vücut arasında çift yönlü iletişim hattıdır. Duyu nöronlarının çoğu burada çapraz yapar.</td><td>Sıcak sobaya dokununca eli çekmek; diz kapağı refleksi; idrar boşaltımı refleksi</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ince" style="margin:6px 0 0">Beyin sapı: orta beyin, pons ve omurilik soğanı. Hipofiz bezi beynin bölümü değildir; hipotalamusa bağlı bir iç salgı bezidir.</p>
+    </div>
+    <div class="kart">
+      <h3>Hangi bölüm yönetiyor?</h3>
+      <p class="ince" style="margin:0">Her durumu beynin hangi bölümünün kontrol ettiğini seç. Seçtiğin bölüm görselde parlar.</p>
+      <div class="durum-kart" id="durum-kart">
+        <p class="dsoru" id="durum-soru"></p>
+        <div class="serit" id="durum-ser"></div>
+        <div class="altyazi" id="durum-yazi" style="min-height:0">Bir bölüm seç.</div>
+        <div class="satir" style="margin-top:8px"><button class="dugme ana" id="durum-sonraki" disabled>Sonraki durum →</button><button class="dugme" id="durum-ipucu" aria-pressed="false">💡 İpucu</button><span class="ince" id="durum-say"></span></div>
+        <p class="ince" id="durum-ipucu-yazi" hidden style="margin:8px 0 0">💡 Yukarıdaki tabloda bu durumla ilgili yazılar <b>sarı ve kalın</b>. <button class="dugme" id="durum-tabloya" style="min-height:36px;padding:0 10px">Tabloya bak ↑</button></p>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="omurilik">Omuriliğe geç →</button></div>
+  </section>
+
+  <!-- 8. OMURİLİK VE ÇSS -->
+  <section class="bolum" id="b-omurilik">
+    <div class="kart">
+      <h2>Omurilik</h2>
+      <p class="metin">Omurga 33 omurdan oluşur. Omurilik, omurların oluşturduğu kanal içinden geçen sinir demetlerinden meydana gelir ve yaklaşık 45 cm uzunluğundadır. <b>Omurilik boyun bölgesinden başlar ve bel bölgesinde biter; omurilikten çıkan sinir demetleri (uzantıları) kuyruk sokumuna kadar devam eder.</b> Omurilik, omurlar ve beyni de çevreleyen sert zar, örümceksi zar, ince zar ve BOS ile korunur. <span class="sayfa-no">(s. 81)</span></p>
+      <div class="satir"><button class="dugme" id="vucutta-goster">🧍 Omuriliği vücutta göster (şema adımı)</button></div>
+      <div class="ekbilgi"><span class="eb">Ek bilgi</span>Doğumda omurilik biraz daha aşağıda sona erer. Büyüme sırasında omurga omurilikten daha çok uzadığı için yetişkinde omurilik bel bölgesinde biter; aşağıdaki omurların içinden yalnızca omurilikten çıkan sinir demetleri geçer.</div>
+      <p class="yonlendir">Omurların bölgelere göre numaralı gösterimi <b>İskelet ve kas sistemi</b> sayfasında yer alacak <span class="ince">(yakında)</span>.</p>
+    </div>
+    <div class="kart">
+      <h3>Omuriliğin enine kesiti <span class="sayfa-no">(s. 81)</span></h3>
+      <div class="iki">
+        <div>
+          <div class="foto-kap">
+            <svg viewBox="820 210 780 480" id="om-svg" role="img" aria-label="Omuriliğin enine kesiti: içte kelebek biçimli gri madde, dışta ak madde; üstte dorsal kök, altta ventral kök">
+              <image href="akgri.webp" width="1600" height="900"/>
+              <path id="om-yol" d="M1560 478 L1540 477 C1500 460 1470 420 1450 385 C1430 345 1400 305 1370 300 C1340 298 1320 320 1305 360 L1285 430 L1272 450 L1285 520 L1305 560 C1320 590 1350 595 1380 592 C1420 585 1450 545 1480 505 L1505 475 L1560 478" fill="none" stroke="none"/>
+              <g id="om-et"></g>
+              <circle id="om-nokta" r="13" fill="#fff" stroke="#E8541E" stroke-width="6" opacity="0"/>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir; üst taraf sırt (dorsal), alt taraf karın (ventral) tarafıdır.</p>
+        </div>
+        <div>
+          <div class="satir"><button class="dugme ana" id="om-oynat">⚡ Uyartının yolunu izle</button><button class="dugme on" id="om-etiket">🏷️ Etiketler</button></div>
+          <div class="altyazi" id="om-yazi">Enine kesitte omurilikte <b>gri madde içte</b> (kelebek biçiminde), <b>ak madde dışta</b> bulunur. Sırt kısmındaki <b>dorsal kökte duyu nöronlarının</b>, karın kısmındaki <b>ventral kökte motor nöronların</b> bulunduğu sinir demetleri yer alır.</div>
+          <div class="lejant"><span style="--r:#E8541E">duyu nöronu ile gelen uyartı</span><span style="--r:#2D6FD6">motor nöron ile giden cevap</span></div>
+        </div>
+      </div>
+      <ul class="metin" style="padding-left:20px">
+        <li>Duyu nöronlarının çoğu omurilikte çapraz yaparak beyne gider: vücudun sağından gelen uyartı beynin sol yarım küresine iletilir. Beyinden çıkan motor nöronların çoğu ise omurilik soğanında çapraz yapar.</li>
+        <li>Omurilik refleks faaliyetlerini kontrol eder, çevreden gelen uyartıları beyne iletir ve beyinden çıkan motor cevapları efektör organlara ulaştırır. Beyin ile vücut arasındaki <b>çift yönlü iletişim hattıdır</b>.</li>
+        <li>Omurilikte oluşan hasarlar refleks kaybı, duyu ve motor işlevlerde bozulma ya da felce yol açabilir.</li>
+      </ul>
+      <div class="bilgikutu"><b class="bk">Bilgi kutusu</b>Omuriliğin beyinle bağlantısı kesilmiş olsa bile bazı basit refleksler ve yerel sinirsel düzenlemeler devam edebilir: yürüme, ağrı ya da acı uyaranlarından uzaklaşma, idrar boşaltımı, mide-bağırsak hareketleri, bazı kan damarlarının kasılıp gevşemesi ve bacak kaslarının sertleşmesi refleksleri. <span class="sayfa-no">(s. 81)</span></div>
+    </div>
+    <div class="kart">
+      <h2>Çevresel sinir sistemi</h2>
+      <p class="metin">Merkezî sinir sisteminden tüm vücuda dağılan ve vücuttan merkeze gelen sinirlerden oluşur. <b>Beyinden 12 çift</b>, <b>omurilikten 31 çift</b> sinir demeti çıkar; omurilikten çıkan sinir demetlerinde duyu nöronları ve motor nöronlar bulunur. Çevresel sinir sistemi <b>duyu bölümü</b> (reseptörler ve duyu nöronları) ve <b>motor bölümü</b> (motor nöronlar) olarak ikiye ayrılır. Motor bölüm <b>somatik</b> ve <b>otonom</b> sinir sistemi olarak iki kısımda incelenir. <span class="sayfa-no">(s. 82)</span></p>
+      <div class="noron3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="nkart n-motor"><h3>Somatik sinir sistemi</h3>Bilinçli (istemli) kas hareketlerini kontrol eder. İskelet kaslarını merkezî sinir sistemine bağlayan tüm sinirler somatik sinirlerdir; nöron gövdeleri merkezî sinir sisteminde, aksonları iskelet kaslarındadır.</div>
+        <div class="nkart n-duyu"><h3>Otonom sinir sistemi</h3>İstemsiz çalışır; bireyin bilinçli kontrolü dışındaki etkinlikleri yönetir. Sindirim, solunum, dolaşım, boşaltım gibi yaşamsal süreçler ve endokrin bezlerinin çalışması bu sistemle yönetilir.</div>
+      </div>
+      <h3 style="margin-top:14px">Somatik mi, otonom mu?</h3>
+      <div class="siniflar" id="ss-sinif"></div>
+      <p class="puan" id="ss-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="eslestir">Kontrol noktasına geç →</button></div>
+  </section>
+
+  <!-- 9. EŞLEŞTİRME -->
+  <section class="bolum" id="b-eslestir">
+    <div class="kart">
+      <h2>Kontrol noktası: tanım ve kavram eşleştirme</h2>
+      <p class="metin">Bir tanıma dokun, sonra alttaki kavramlardan doğru olanı seç. Kavramların bir kısmı hiçbir tanımla eşleşmez. <span class="sayfa-no">(s. 83)</span></p>
+      <div class="esl" id="esl-liste"></div>
+      <div class="kav-bank"><div class="cip-baslik">Kavramlar</div><div class="cipler" id="esl-kavram"></div></div>
+      <p class="ince" id="esl-durum" style="margin:6px 0 0"></p>
+      <details class="acil" id="esl-ek"><summary>Eşleşmeyen kavramların tanımları</summary><div id="esl-ek-ic"></div></details>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 10. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:22px">Özet tablo: beynin bölümleri</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Bölüm</th><th>Yapı</th><th>Başlıca görevleri</th></tr></thead>
+          <tbody>
+            <tr><th rowspan="3">Ön beyin</th><td>Uç beyin (beyin kabuğu)</td><td>Düşünme, konuşma, yazma; duyuların algılanması ve değerlendirilmesi; istemli kas hareketleri, zekâ, hafıza</td></tr>
+            <tr><td>Talamus</td><td>Duyu organlarından gelen uyarıları beyin kabuğundaki ilgili merkezlere iletir (koku hariç)</td></tr>
+            <tr><td>Hipotalamus</td><td>Açlık, susuzluk, vücut sıcaklığı, uyanıklık, vücut sıvılarının derişimi, kan basıncı; hipofizin çalışmasını düzenler; homeostazi</td></tr>
+            <tr><th>Orta beyin</th><td>Orta beyin</td><td>Kas tonusu ve vücut duruşu; göz bebeğinin ışığa göre büyüyüp küçülmesi, ani sesin yönünün bulunması refleksleri</td></tr>
+            <tr><th rowspan="3">Arka beyin</th><td>Beyincik</td><td>Hareket ve vücut dengesi (gözden ve iç kulaktan gelen sinyallerle)</td></tr>
+            <tr><td>Pons</td><td>Solunum ritmi; vücudun sağ ve sol tarafındaki kasların eş güdümü; beyincik yarım küreleri arasında iletim</td></tr>
+            <tr><td>Omurilik soğanı</td><td>Yutma, hapşırma, çiğneme refleksleri; sindirim, solunum, dolaşımın düzenlenmesi; sinirlerin çapraz yaptığı yer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>Uyarı <b>duyu nöronuyla</b> merkeze taşınır, <b>ara nöronlarda</b> değerlendirilir, cevap <b>motor nöronla</b> efektör organa iletilir.</li>
+        <li>Merkezî sinir sistemi beyin ve omurilikten; çevresel sinir sistemi duyu ve motor bölümden oluşur. Motor bölüm somatik (istemli) ve otonom (istemsiz) olarak ikiye ayrılır.</li>
+        <li>Beyin ve omurilik kemiklerle, üç kat zarla (sert, örümceksi, ince) ve BOS ile korunur.</li>
+        <li>Beyinde gri madde dışta, ak madde içte; omurilikte gri madde içte, ak madde dıştadır.</li>
+        <li>Beyinden 12 çift, omurilikten 31 çift sinir çıkar. Dorsal kökte duyu, ventral kökte motor nöronlar bulunur.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test" style="margin-top:12px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 11. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test-sorular"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.7 İnsanda Sinir Sistemi. Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Vücut, beyin, zar ve kesit görselleri yapay zekâ ile üretilmiştir; şema, etiketler ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+var $ = function (s) { return document.querySelector(s); };
+var ANLIK = /[?&]anlik/.test(location.search);
+var SVGNS = 'http://www.w3.org/2000/svg';
+var AZ = ANLIK || matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (AZ) document.documentElement.classList.add('anlik');
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+function karisik(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+function seritTikla(sel, k) { var b = document.querySelector(sel + ' button[data-k="' + k + '"]'); if (b) b.click(); }
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function salla(el) { el.classList.remove('salla'); void el.offsetWidth; el.classList.add('salla'); }
+
+/* SVG etiket: nokta + çizgi + yazı */
+function svgEtiket(g, px, py, lx, ly, yazi, fs, ank) {
+  var s = '';
+  if (px != null) s += '<line class="cizgi-et" x1="' + px + '" y1="' + py + '" x2="' + lx + '" y2="' + ly + '"/><circle cx="' + px + '" cy="' + py + '" r="' + Math.round(fs / 4) + '" fill="#1b2420" stroke="#fff" stroke-width="3"/>';
+  s += '<text class="et" x="' + lx + '" y="' + (ly + fs * 0.35) + '" font-size="' + fs + '" text-anchor="' + (ank || 'middle') + '">' + yazi + '</text>';
+  g.insertAdjacentHTML('beforeend', s);
+}
+
+/* ---------- bölümler ---------- */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (!ANLIK) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Sağ elini hareket ettirmek istediğinde bu hareketi beynin hangi tarafı kontrol eder?',
+    c: ['Sağ yarım küre', 'Sol yarım küre', 'İki yarım küre eşit olarak', 'Yalnızca omurilik'], d: 1,
+    a: 'Sol yarım küre vücudun sağ tarafından bilgi alır ve sağ tarafı kontrol eder; sinirler omurilik soğanında çapraz yapar (s. 78-80).', git: 'onbeyin' },
+  { s: 'Beyin ile kafatası kemikleri arasında ne bulunur?',
+    c: ['Hiçbir şey; beyin kemiğe yapışıktır', 'Yalnızca yağ dokusu', 'Üç kat zar ve zarlar arasında beyin omurilik sıvısı', 'Kas tabakası'], d: 2,
+    a: 'Kafatası kemiklerinin altında sert zar, örümceksi zar ve ince zar bulunur; örümceksi zar ile ince zar arasını BOS doldurur (s. 78).', git: 'koruma' },
+  { s: 'Bisiklet sürerken dengede kalmanı sağlayan beyin bölümü hangisidir?',
+    c: ['Beyincik', 'Hipotalamus', 'Talamus', 'Omurilik soğanı'], d: 0,
+    a: 'Beyincik hareket ve vücut dengesinin kontrol edildiği kısımdır; gözden ve iç kulaktaki yarım daire kanallarından gelen sinyallerle dengeyi sağlar (s. 80).', git: 'ortaarka' },
+  { s: 'Omuriliğin enine kesitinde gri madde nerede bulunur?',
+    c: ['Dışta, ince bir kabuk hâlinde', 'İçte, kelebek biçiminde', 'Yalnızca dorsal kökte', 'Omurilikte gri madde yoktur'], d: 1,
+    a: 'Omurilikte beyinden farklı olarak gri madde içte, ak madde dıştadır; gri madde kelebek biçimindedir (s. 81).', git: 'madde' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('noronlar'); });
+
+/* =====================================================================
+   2. NÖRONLAR
+   ===================================================================== */
+var SIRA = [
+  'Ayak taşa takılır; uyarı (uyaran) oluşur',
+  'Duyu nöronları uyarıyı merkezî sinir sistemine taşır',
+  'Ara nöronlar bilgiyi değerlendirir ve uygun yanıtı oluşturur',
+  'Motor nöronlar yanıtı hedef organlara iletir',
+  'Kaslar kasılır, denge korunur, kalp atışı hızlanır'
+];
+var siraN = 0;
+function siraKur() {
+  siraN = 0;
+  $('#sira-hedef').innerHTML = SIRA.map(function (s, i) { return '<div class="yuva" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span class="m">?</span></div>'; }).join('');
+  $('#sira-cip').innerHTML = '';
+  karisik(SIRA.map(function (s, i) { return i; })).forEach(function (i) {
+    var c = document.createElement('button'); c.className = 'cip'; c.textContent = SIRA[i];
+    c.addEventListener('click', function () {
+      if (i === siraN) {
+        var y = document.querySelector('#sira-hedef .yuva[data-i="' + i + '"]'); y.classList.add('dolu'); y.querySelector('.m').textContent = SIRA[i];
+        c.disabled = true; siraN++;
+        $('#sira-durum').textContent = siraN === SIRA.length ? 'Tebrikler! Uyaran → duyu nöronu → ara nöron → motor nöron → efektör organ.' : '';
+      } else { salla(c); $('#sira-durum').textContent = 'Bu olay ' + (siraN + 1) + '. sırada değil. Uyarının yolunu düşün.'; }
+    });
+    $('#sira-cip').appendChild(c);
+  });
+}
+siraKur();
+
+/* nöron tipleri görseli */
+var NR = {
+  duyu: { renk: '#E8541E',
+    yol: ['M440 132 L475 126 L500 118 L550 103 L600 95 L650 91 L700 97 L750 111 L800 126 L850 134 L900 136 L950 138 L1000 138 L1050 135 L1100 130 L1150 124 L1185 121 L1240 108 L1300 100',
+          'M330 276 L440 268 L475 258 L525 247 L575 234 L625 228 L675 226 L725 237 L775 252 L825 264 L875 270 L925 272 L975 272 L1025 270 L1075 266 L1125 261 L1175 256 L1240 246 L1290 236'],
+    et: [[360, 138, 230, 70, 'Reseptör'], [436, 133, 420, 45, 'Sinaps'], [585, 98, 600, 45, 'Miyelin kılıf'], [905, 72, 1010, 40, 'Hücre gövdesi'], [1300, 100, 1400, 185, 'Akson ucu'], [320, 280, 340, 380, 'Reseptör (basınç)']],
+    t: '<b>Duyu nöronu:</b> reseptörün aldığı uyarı nöron boyunca <b>merkezî sinir sistemine</b> taşınır. Üstte bir reseptör hücresiyle sinaps yapan, altta basınç reseptörünün içine uzanan iki duyu nöronu görülüyor. Hücre gövdesi lifin yanında, kısa bir sapla bağlıdır. Akson uçları uyartıyı <b>ara nörona verir</b>. <span class="sayfa-no">(s. 76, Görsel 1.7.2)</span>' },
+  ara: { renk: '#7B3FA0',
+    yol: ['M655 380 L653 430 L652 487 L655 540 L657 600 L652 645', 'M1268 330 C1200 345 1100 360 1030 392 L955 460 L960 520 L962 580 L965 645 C900 720 620 705 495 645'],
+    et: [[560, 400, 470, 420, 'Dendritler'], [652, 487, 470, 500, 'Hücre gövdesi'], [962, 560, 1110, 540, 'Akson'], [640, 652, 505, 600, 'Akson ucu']],
+    t: '<b>Ara nöron:</b> beyin ve omurilikte bulunur; <b>çok sayıda dendrite</b> ve genellikle <b>bir aksona</b> (görselde turuncu) sahiptir. Uyartıyı <b>duyu nöronunun akson ucundan dendritleriyle alır</b>, değerlendirir ve <b>aksonuyla motor nöronun dendritlerine verir</b>; nöronlar arasındaki bu bağlantılar sinapstır. Düşünme, karar verme ve bilgi depolama ara nöronlarda gerçekleşir. Görselde uyartının yolu sağdaki ara nöron üzerinden gösterildi. <span class="sayfa-no">(s. 76, Görsel 1.7.3)</span>' },
+  motor: { renk: '#2D6FD6',
+    yol: ['M380 720 L470 759 L520 776 L570 786 L620 789 L670 786 L720 769 L770 754 L820 736 L870 725 L920 713 L970 719 L1020 727 L1060 735 L1150 760 L1260 790',
+          'M380 720 L470 759 L520 776 L570 786 L620 789 L670 786 L720 769 L770 754 L820 736 L870 725 L920 713 L970 719 L1020 727 L1060 735 L1120 700 L1170 650 L1215 610'],
+    et: [[300, 625, 230, 560, 'Dendritler'], [382, 718, 260, 866, 'Hücre gövdesi'], [640, 788, 700, 865, 'Miyelin kılıf'], [1265, 610, 1420, 505, 'Tiroit bezi'], [1300, 800, 1060, 880, 'Sinir-kas bağlantısı']],
+    t: '<b>Motor nöron:</b> merkezî sinir sisteminde oluşan cevabı <b>tepki organlarına</b> iletir. Uyartıyı <b>dendritleriyle ara nörondan alır</b>, aksonuyla tepki organlarına verir. Görselde aksonun uçları bir salgı bezine (<b>tiroit bezi</b>) ve <b>kasa</b> ulaşıyor. <span class="sayfa-no">(s. 77, Görsel 1.7.4)</span>' }
+};
+var NR_OK = {
+  ara: [['M1268 330 C1200 345 1100 360 1035 388', 'k', 'Duyu nöronundan alır', 1185, 425], ['M965 650 C900 720 620 705 500 648', 'm', 'Motor nörona verir', 1075, 700]],
+  duyu: [['M1268 330 C1200 345 1100 360 1035 388', 'k', 'Ara nörona verir', 1185, 425]],
+  motor: [['M965 650 C900 720 620 705 500 648', 'k', 'Ara nörondan alır', 1075, 700]]
+};
+var nrAnim = null;
+function nrSec(k) {
+  document.querySelectorAll('#nr-svg image.sis').forEach(function (im) { im.setAttribute('opacity', k !== 'hepsi' && im.dataset.g !== k ? .82 : 0); });
+  document.querySelectorAll('.noron3 .nkart').forEach(function (c) { c.style.boxShadow = k !== 'hepsi' && c.classList.contains('n-' + k) ? '0 0 0 4px rgba(123,63,160,.25)' : ''; });
+  var g = $('#nr-et'); g.innerHTML = '';
+  var og = $('#nr-ok'); og.innerHTML = '';
+  (NR_OK[k] || []).forEach(function (o) {
+    var r = o[1] === 'k' ? '#E8541E' : '#2D6FD6';
+    og.insertAdjacentHTML('beforeend', '<path d="' + o[0] + '" fill="none" stroke="' + r + '" stroke-width="7" stroke-dasharray="16 10" stroke-linecap="round" marker-end="url(#nr-ok-' + o[1] + ')"/><text class="et" x="' + o[3] + '" y="' + o[4] + '" font-size="30" text-anchor="middle" style="fill:' + r + '">' + o[2] + '</text>');
+  });
+  if (nrAnim) cancelAnimationFrame(nrAnim); nrAnim = null;
+  var n1 = $('#nr-n1'), n2 = $('#nr-n2');
+  if (k === 'hepsi') {
+    n1.setAttribute('opacity', 0); n2.setAttribute('opacity', 0);
+    svgEtiket(g, null, null, 760, 60, 'Duyu nöronları', 34); svgEtiket(g, null, null, 800, 360, 'Ara nöronlar', 34); svgEtiket(g, null, null, 800, 880, 'Motor nöron', 34);
+    $('#nr-yazi').innerHTML = 'Uyarı <b>duyu nöronuyla</b> merkeze gelir, <b>ara nöronda</b> değerlendirilir, cevap <b>motor nöronla</b> tepki organına gider.';
+    return;
+  }
+  var d = NR[k];
+  d.et.forEach(function (e) { if (e[4]) svgEtiket(g, e[0], e[1], e[2], e[3], e[4], 30, 'middle'); else g.insertAdjacentHTML('beforeend', '<line class="cizgi-et" x1="' + e[0] + '" y1="' + e[1] + '" x2="' + (e[2] - 60) + '" y2="' + (e[3] + 10) + '"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="7" fill="#1b2420" stroke="#fff" stroke-width="3"/>'); });
+  $('#nr-yazi').innerHTML = d.t;
+  var y1 = $('#nr-yol1'), y2 = $('#nr-yol2');
+  y1.setAttribute('d', d.yol[0]); y2.setAttribute('d', d.yol[1]);
+  [n1, n2].forEach(function (n) { n.setAttribute('stroke', d.renk); n.setAttribute('opacity', 1); });
+  var L1 = y1.getTotalLength(), L2 = y2.getTotalLength();
+  function koy(t) { var p = y1.getPointAtLength(L1 * t), q = y2.getPointAtLength(L2 * t); n1.setAttribute('cx', p.x); n1.setAttribute('cy', p.y); n2.setAttribute('cx', q.x); n2.setAttribute('cy', q.y); }
+  if (AZ) { koy(.6); return; }
+  var t0 = performance.now(), sure = 2600;
+  (function a(t) { var k2 = ((t - t0) % (sure + 600)) / sure; koy(Math.min(1, k2)); nrAnim = requestAnimationFrame(a); })(t0);
+}
+seritBagla('#nr-ser', nrSec);
+
+siniflayici('#noron-sinif', '#noron-puan', [
+  ['Ameliyat öncesi yapılan anestezik iğne, uygulandığı bölgede acı ve ağrı hissini ortadan kaldırır.', 'duyu', 'Anestezik iğne uyartının iletimini engeller; uyarı merkezî sinir sistemine iletilemez. Duyu nöronlarının işi engellenir (s. 76).'],
+  ['Felç geçiren kişide uyarı alınır ama beyinde değerlendirilemez, vücut tepki veremez.', 'ara', 'Felçte duyu nöronu uyarıyı alır ancak beyindeki ara nöronlar değerlendiremez (s. 76).'],
+  ['Botoks uygulanan kaslara gelen sinyaller engellenir ve kas tepki veremez.', 'motor', 'Botoks etken maddesi kaslara gelen sinyalleri bloke eder; ara nöronda oluşan tepki motor nöronlarla kasa ulaşamaz (s. 77).']
+], [['duyu', 'Duyu'], ['ara', 'Ara'], ['motor', 'Motor']]);
+
+/* =====================================================================
+   3. ŞEMA + SAHNE
+   ===================================================================== */
+var vucutSvg = $('#vucutSvg'), beyinK = $('#beyinKatman');
+var VB = { tum: [-408.5, 0, 1868, 1401], ust: [120, 250, 720, 540], bas: [435, 107, 180, 135], govde: [301, 190, 640, 480] };
+var kolYol = [[293.4, 766.8], [294.6, 759.6], [299.4, 752.4], [302.4, 745.2], [303.6, 738.0], [304.2, 730.8], [304.8, 723.6], [312.0, 716.4], [319.2, 709.2], [325.2, 702.0], [325.2, 694.8], [325.2, 687.6], [327.0, 680.4], [328.2, 673.2], [329.4, 666.0], [330.6, 658.8], [331.8, 651.6], [333.0, 644.4], [334.8, 637.2], [336.0, 630.0], [337.8, 622.8], [340.2, 615.6], [343.2, 608.4], [345.6, 601.2], [349.2, 594.0], [352.8, 586.8], [355.2, 579.6], [355.2, 572.4], [355.2, 565.2], [360.6, 558.0], [361.2, 550.8], [362.4, 543.6], [365.4, 536.4], [367.8, 529.2], [370.2, 522.0], [372.6, 514.8], [374.4, 507.6], [376.2, 500.4], [378.0, 493.2], [379.2, 486.0], [380.4, 478.8], [381.6, 471.6], [382.2, 464.4], [383.4, 457.2], [384.0, 450.0], [385.2, 442.8], [385.8, 435.6], [387.0, 428.4], [388.2, 421.2], [389.4, 414.0], [391.2, 406.8], [393.0, 399.6], [396.0, 392.4], [403.2, 385.2], [410.4, 378.0], [417.6, 371.4], [424.8, 364.2], [432.0, 357.0], [439.2, 349.8], [446.4, 342.6], [453.6, 335.4], [460.8, 330.6], [468.0, 331.2], [475.2, 333.0], [482.4, 336.6], [489.6, 336.6], [496.8, 336.6], [504.0, 336.6], [511.2, 336.6], [525.6, 336.6]];
+
+var D = {
+  sinir:      { s:'vucut', vb:'tum', mss:1, css:1, b:'Sinir sistemi', t:'İnsanda sinir sistemi, merkezî sinir sistemi ve çevresel sinir sistemi olmak üzere iki bölümde incelenir.', yol:['sinir'] },
+  mss:        { s:'vucut', vb:'tum', mss:1, css:0, b:'Merkezî sinir sistemi', t:'Beyin ve omurilikten oluşur. İç ve dış ortamdan gelen uyaranları algılar, değerlendirir ve uyaranlara verilecek tepkiyi oluşturur.', yol:['sinir','mss'] },
+  css:        { s:'vucut', vb:'tum', mss:0, css:1, b:'Çevresel sinir sistemi', t:'Merkezî sinir sisteminden vücuda dağılan ve vücuttan merkeze gelen sinirlerden oluşur. Beyinden 12 çift, omurilikten 31 çift sinir demeti çıkar.', yol:['sinir','css'] },
+  duyu:       { s:'vucut', vb:'ust', mss:.5, css:1, ileti:'icerI', b:'Duyu bölümü', t:'İç ve dış uyaranları algılayan reseptörleri ve uyartıları merkezî sinir sistemine taşıyan duyu nöronlarını içerir: vücuttan merkeze.', yol:['sinir','css','duyu'] },
+  motor:      { s:'vucut', vb:'ust', mss:.5, css:1, ileti:'disarI', b:'Motor bölümü', t:'Merkezî sinir sisteminden cevap uyartılarını kas ve bezlere taşıyan motor nöronları kapsar: merkezden vücuda.', yol:['sinir','css','motor'] },
+  somatik:    { s:'vucut', vb:'ust', mss:.5, css:1, ileti:'disarI', kas:1, b:'Somatik sinir sistemi', t:'İskelet kaslarını yönetir. Yazı yazmak, yürümek, konuşmak gibi bilinçli (istemli) hareketleri kontrol eder.', yol:['sinir','css','motor','somatik'] },
+  otonom:     { s:'vucut', vb:'ust', mss:.5, css:1, ileti:'organ', b:'Otonom sinir sistemi', t:'İstemsiz çalışır: kalp atışının hızlanması, mide kaslarının kasılması, uykuda solunumun sürmesi, ter bezlerinin çalışması.', yol:['sinir','css','motor','otonom'] },
+  beyin:      { s:'beyin', bol:['uc-beyin','talamus','hipotalamus','orta-beyin','pons','omurilik-sogani','beyincik'], hepsi:1, b:'Beyin', t:'Kafatası boşluğundadır. Ön beyin, orta beyin ve arka beyin olmak üzere üç bölümde incelenir.', yol:['sinir','mss','beyin'] },
+  on:         { s:'beyin', bol:['uc-beyin','talamus','hipotalamus'], b:'Ön beyin', t:'Beynin en büyük kısmıdır, diğer kısımları üstten örter. Uç beyin ve ara beyin olarak iki kısımda incelenir.', yol:['sinir','mss','beyin','on'] },
+  uc:         { s:'beyin', bol:['uc-beyin'], b:'Uç beyin', t:'Sağ ve sol yarım kürelerden oluşur. Düşünme, konuşma, istemli hareketler, hafıza ve duyuların değerlendirildiği merkezler beyin kabuğundadır.', yol:['sinir','mss','beyin','on','uc'] },
+  ara:        { s:'beyin', bol:['talamus','hipotalamus'], b:'Ara beyin', t:'Talamus ve hipotalamus yapılarını içerir.', yol:['sinir','mss','beyin','on','ara'] },
+  talamus:    { s:'beyin', bol:['talamus'], b:'Talamus', t:'Duyu organlarından gelen uyarıları beyin kabuğundaki ilgili merkezlere iletir. Yalnızca koku duyusu talamusa uğramaz.', yol:['sinir','mss','beyin','on','ara','talamus'] },
+  hipotalamus:{ s:'beyin', bol:['hipotalamus'], b:'Hipotalamus', t:'Açlık, susuzluk, vücut sıcaklığı ve kan basıncını düzenler; hipofizin çalışmasını denetler. Homeostazide etkilidir.', yol:['sinir','mss','beyin','on','ara','hipotalamus'] },
+  orta:       { s:'beyin', bol:['orta-beyin'], b:'Orta beyin', t:'Kas tonusunu ve vücut duruşunu düzenler. Göz bebeğinin ışıkta küçülmesi ve ani sesin yönünün bulunması buradan kontrol edilir.', yol:['sinir','mss','beyin','orta'] },
+  arka:       { s:'beyin', bol:['beyincik','pons','omurilik-sogani'], b:'Arka beyin', t:'Beyincik, pons ve omurilik soğanından oluşur.', yol:['sinir','mss','beyin','arka'] },
+  beyincik:   { s:'beyin', bol:['beyincik'], b:'Beyincik', t:'Hareket ve vücut dengesini kontrol eder. İçteki ak madde “hayat ağacı” görünümü oluşturur.', yol:['sinir','mss','beyin','arka','beyincik'] },
+  pons:       { s:'beyin', bol:['pons'], b:'Pons', t:'Orta beyin ile omurilik soğanı arasındaki kalın sinir demetidir. Solunum ritminin düzenlenmesinde etkilidir.', yol:['sinir','mss','beyin','arka','pons'] },
+  sogan:      { s:'beyin', bol:['omurilik-sogani'], b:'Omurilik soğanı', t:'Yutma, hapşırma, çiğneme refleksleri ile solunum, dolaşım ve sindirim buradan düzenlenir. Beyinden çıkan sinirler burada çapraz yapar.', yol:['sinir','mss','beyin','arka','sogan'] },
+  hipofiz:    { s:'beyin', bol:['hipofiz'], b:'Hipofiz bezi', t:'Beynin bir bölümü değildir; hipotalamusa ince bir sapla bağlı iç salgı bezidir. Hipotalamus, salgıladığı serbest bıraktırıcı hormonlarla hipofizin ön kısmının çalışmasını düzenler.', yol:['sinir','mss','beyin','on','ara','hipotalamus','hipofiz'] },
+  omurilik:   { s:'omurilik', b:'Omurilik', t:'Boyun bölgesinden başlar ve bel bölgesinde sona erer; omurilikten çıkan sinir demetleri kuyruk sokumuna kadar devam eder. Enine kesitte gri madde içte, ak madde dıştadır.', yol:['sinir','mss','omurilik'] }
+};
+var ADLAR = { sinir:'Sinir sistemi', mss:'Merkezî', css:'Çevresel', beyin:'Beyin', on:'Ön beyin', uc:'Uç beyin', ara:'Ara beyin', talamus:'Talamus', hipotalamus:'Hipotalamus', hipofiz:'Hipofiz bezi', orta:'Orta beyin', arka:'Arka beyin', beyincik:'Beyincik', pons:'Pons', sogan:'Omurilik soğanı', omurilik:'Omurilik', duyu:'Duyu bölümü', motor:'Motor bölümü', somatik:'Somatik', otonom:'Otonom' };
+var BE = {
+  'uc-beyin':['Uç beyin',430,300,430,300],
+  'talamus':['Talamus',710,489,960,330],
+  'hipotalamus':['Hipotalamus',617,549,330,600],
+  'orta-beyin':['Orta beyin',721,595,980,560],
+  'pons':['Pons',732,715,450,760],
+  'omurilik-sogani':['Omurilik soğanı',783,835,470,900],
+  'beyincik':['Beyincik',953,730,1180,900],
+  'hipofiz':['Hipofiz bezi',574,668,400,820]
+};
+var bekle = function (ms) { return new Promise(function (r) { setTimeout(r, AZ ? 0 : ms); }); };
+var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+function vbAl(svg) { return svg.getAttribute('viewBox').split(/\s+/).map(Number); }
+function vbAnim(svg, hedef, ms) {
+  var bas = vbAl(svg);
+  if (AZ || ms === 0) { svg.setAttribute('viewBox', hedef.join(' ')); return Promise.resolve(); }
+  return new Promise(function (res) {
+    var t0 = performance.now();
+    (function adim(t) {
+      var k = Math.min(1, (t - t0) / ms), e = ease(k);
+      svg.setAttribute('viewBox', bas.map(function (v, i) { return v + (hedef[i] - v) * e; }).join(' '));
+      if (k < 1) requestAnimationFrame(adim); else res();
+    })(t0);
+  });
+}
+function vbEsit(a, b) { return a.every(function (v, i) { return Math.abs(v - b[i]) < 0.5; }); }
+
+var sahne = 'vucut', jeton = 0, katMss = true, katCss = true;
+var iletiDongu = null, organSira = 0;
+function iletiDurdur() {
+  if (iletiDongu) cancelAnimationFrame(iletiDongu); iletiDongu = null;
+  $('#ileti').setAttribute('opacity', 0); $('#iletiYolu').setAttribute('opacity', 0);
+  $('#organlar').setAttribute('opacity', 0); $('#kasIsaret').setAttribute('opacity', 0);
+}
+function iletiBaslat(tur, kas) {
+  iletiDurdur();
+  var yolEl = $('#iletiYolu'), d;
+  if (tur === 'organ') {
+    d = organSira++ % 2 ? 'M525 470 C 548 480 562 500 574 524' : 'M525 380 C 548 384 556 410 566 432';
+    $('#organlar').setAttribute('opacity', 1);
+  } else {
+    var p = kolYol.slice(); if (tur === 'disarI') p.reverse();
+    d = 'M' + p.map(function (q) { return q.join(' '); }).join(' L');
+    if (kas) $('#kasIsaret').setAttribute('opacity', 1);
+  }
+  yolEl.setAttribute('d', d); yolEl.setAttribute('opacity', .55);
+  var L = yolEl.getTotalLength(), dot = $('#ileti'); dot.setAttribute('opacity', 1);
+  var sure = tur === 'organ' ? 1200 : 2200, t0 = performance.now();
+  if (AZ) { var pt0 = yolEl.getPointAtLength(L * .6); dot.setAttribute('cx', pt0.x); dot.setAttribute('cy', pt0.y); return; }
+  (function dongu(t) {
+    var k = (t - t0) / sure;
+    if (k > 1 + 500 / sure) { if (tur === 'organ') { iletiBaslat(tur, kas); return; } t0 = t; k = 0; }
+    if (k > 1) k = 1;
+    var pt = yolEl.getPointAtLength(L * k);
+    dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+    iletiDongu = requestAnimationFrame(dongu);
+  })(t0);
+}
+function vucutUygula(d) {
+  $('#vMss').style.opacity = d.mss == null ? 1 : d.mss;
+  $('#vCss').style.opacity = d.css == null ? 1 : d.css;
+  katMss = (d.mss == null ? 1 : d.mss) > 0; katCss = (d.css == null ? 1 : d.css) > 0;
+  $('#kt-mss').classList.toggle('on', katMss); $('#kt-css').classList.toggle('on', katCss);
+  if (d.ileti) iletiBaslat(d.ileti, d.kas); else iletiDurdur();
+}
+function beyinUygula(d) {
+  var yak = d.bol || [];
+  document.querySelectorAll('.bolge').forEach(function (el) { el.classList.toggle('yanik', yak.indexOf(el.dataset.b) >= 0 && !d.hepsi); });
+  $('#beyinTaban').classList.toggle('soluk', !d.hepsi);
+  var et = $('#setiketler'), cz = $('#cizgiler'); et.innerHTML = ''; cz.innerHTML = '';
+  yak.forEach(function (k) {
+    var e = BE[k], ad = e[0], px = e[1], py = e[2], lx = e[3], ly = e[4];
+    if (px !== lx || py !== ly) cz.insertAdjacentHTML('beforeend', '<line x1="' + px + '" y1="' + py + '" x2="' + lx + '" y2="' + ly + '"/><circle cx="' + px + '" cy="' + py + '" r="9" fill="#1b2420"/>');
+    et.insertAdjacentHTML('beforeend', '<div class="setiket" style="left:' + (lx / 14) + '%;top:' + (ly / 10.5) + '%">' + ad + '</div>');
+  });
+}
+async function kesitAc(benim) {
+  $('#bitis').setAttribute('opacity', 1);
+  $('#vEtiketler').innerHTML = '<div class="setiket" style="left:' + ((610 - 301) / 640 * 100 + 14) + '%;top:' + ((600 - 190) / 480 * 100) + '%">Omurilik burada biter<br>(bel bölgesi)</div>';
+  var kc = $('#kesitCizgi'), ln = $('#kesitLine');
+  kc.setAttribute('opacity', 1);
+  if (AZ) ln.setAttribute('x2', 575);
+  else { var t0 = performance.now(); (function a(t) { var k = Math.min(1, (t - t0) / 500); ln.setAttribute('x2', 480 + 95 * ease(k)); if (k < 1) requestAnimationFrame(a); })(t0); }
+  await bekle(500); if (benim !== jeton) return;
+  $('#kesitPanel').classList.add('acik');
+}
+function kesitKapat() {
+  $('#kesitPanel').classList.remove('acik');
+  $('#kesitCizgi').setAttribute('opacity', 0);
+  $('#kesitLine').setAttribute('x2', 480);
+  $('#bitis').setAttribute('opacity', 0);
+  $('#vEtiketler').innerHTML = '';
+}
+function mini(sahneAd) {
+  var m = $('#mini'), r = $('#miniRect');
+  if (sahneAd === 'vucut') { m.classList.remove('acik'); return; }
+  var b = sahneAd === 'beyin' ? [455, 120, 140, 150] : [430, 300, 190, 330];
+  r.setAttribute('x', b[0]); r.setAttribute('y', b[1]); r.setAttribute('width', b[2]); r.setAttribute('height', b[3]);
+  m.classList.add('acik');
+}
+function yolCiz(d) {
+  var y = $('#syol'); y.innerHTML = '';
+  d.yol.forEach(function (k, i) {
+    if (i) y.insertAdjacentHTML('beforeend', ' › ');
+    if (i === d.yol.length - 1) y.insertAdjacentHTML('beforeend', '<span class="son">' + ADLAR[k] + '</span>');
+    else { var b = document.createElement('button'); b.textContent = ADLAR[k]; b.onclick = function () { semaSec(k); }; y.appendChild(b); }
+  });
+}
+async function sahneyeGec(hedef, benim) {
+  if (sahne === hedef) return;
+  if (sahne === 'beyin') {
+    beyinK.classList.remove('acik'); vucutSvg.classList.remove('gizli');
+    await bekle(450); if (benim !== jeton) return;
+  }
+  if (sahne === 'omurilik') { kesitKapat(); await bekle(250); if (benim !== jeton) return; }
+  sahne = 'vucut';
+  if (hedef === 'beyin') {
+    iletiDurdur(); $('#vMss').style.opacity = 1; $('#vCss').style.opacity = .5;
+    await vbAnim(vucutSvg, VB.bas, 700); if (benim !== jeton) return;
+    beyinK.classList.add('acik'); vucutSvg.classList.add('gizli');
+    await bekle(500); if (benim !== jeton) return;
+    sahne = 'beyin';
+  } else if (hedef === 'omurilik') {
+    iletiDurdur(); $('#vMss').style.opacity = 1; $('#vCss').style.opacity = .35;
+    await vbAnim(vucutSvg, VB.govde, 700); if (benim !== jeton) return;
+    sahne = 'omurilik';
+    await kesitAc(benim);
+  }
+}
+async function semaSec(anahtar, ozel) {
+  var d = D[anahtar], benim = ++jeton;
+  document.querySelectorAll('.dugum').forEach(function (b) { b.classList.toggle('secili', b.dataset.d === anahtar); b.classList.toggle('yolda', d.yol.indexOf(b.dataset.d) >= 0 && b.dataset.d !== anahtar); });
+  $('#sbilgi').innerHTML = ozel || '<h3>' + d.b + '</h3><p>' + d.t + '</p>';
+  yolCiz(d);
+  mini(d.s);
+  if (d.s === 'beyin' && sahne === 'beyin') { beyinUygula(d); return; }
+  if (d.s === 'vucut') {
+    await sahneyeGec('vucut', benim); if (benim !== jeton) return;
+    vucutUygula(d);
+    if (!vbEsit(vbAl(vucutSvg), VB[d.vb])) await vbAnim(vucutSvg, VB[d.vb], 650);
+    return;
+  }
+  if (d.s === 'beyin') { beyinUygula(d); await sahneyeGec('beyin', benim); return; }
+  if (d.s === 'omurilik') await sahneyeGec('omurilik', benim);
+}
+/* katman aç/kapa */
+function katmanDegis(hangi) {
+  if (hangi === 'mss') katMss = !katMss; else katCss = !katCss;
+  var k = katMss && katCss ? 'sinir' : katMss ? 'mss' : katCss ? 'css' : 'sinir';
+  var ozel = (!katMss && !katCss) ? '<h3>Katmanlar kapalı</h3><p>Yalnızca vücut ve iskelet görünüyor. Bir katmanı yeniden aç.</p>' : null;
+  var bm = katMss, bc = katCss;
+  semaSec(k, ozel).then(function () {
+    katMss = bm; katCss = bc;
+    $('#vMss').style.opacity = bm ? 1 : 0; $('#vCss').style.opacity = bc ? 1 : 0;
+    $('#kt-mss').classList.toggle('on', bm); $('#kt-css').classList.toggle('on', bc);
+  });
+}
+$('#kt-mss').addEventListener('click', function () { katmanDegis('mss'); });
+$('#kt-css').addEventListener('click', function () { katmanDegis('css'); });
+
+var SEMA = [
+  ['sinir','İNSANDA SİNİR SİSTEMİ',575,14,430,62,'k-sinir','kok'],
+  ['mss','Merkezî Sinir Sistemi',400,128,280,60,'k-mss'],
+  ['css','Çevresel Sinir Sistemi',935,128,280,60,'k-css'],
+  ['beyin','Beyin',200,242,170,58,'k-beyin'],
+  ['omurilik','Omurilik',600,242,170,58,'k-omurilik'],
+  ['duyu','Duyu Bölümü',790,242,180,58,'k-duyu'],
+  ['motor','Motor Bölümü',1015,242,210,58,'k-motor'],
+  ['on','Ön Beyin',82,356,150,54,'k-on'],
+  ['orta','Orta Beyin',248,356,150,54,'k-orta'],
+  ['arka','Arka Beyin',414,356,150,54,'k-arka'],
+  ['somatik','Somatik Sinir Sistemi',860,356,180,72,'k-somatik'],
+  ['otonom','Otonom Sinir Sistemi',1052,356,180,72,'k-otonom'],
+  ['uc','Uç Beyin',66,466,122,52,'k-uc'],
+  ['ara','Ara Beyin',212,466,148,52,'k-ara'],
+  ['talamus','Talamus',258,556,160,48,'k-talamus','yaprak'],
+  ['hipotalamus','Hipotalamus',258,618,160,48,'k-hipo','yaprak'],
+  ['hipofiz','Hipofiz bezi',462,630,150,48,'k-hipofiz','yaprak ek'],
+  ['beyincik','Beyincik',482,442,214,48,'k-beyincik','yaprak'],
+  ['pons','Pons',482,504,214,48,'k-pons','yaprak'],
+  ['sogan','Omurilik Soğanı',482,566,214,48,'k-sogan','yaprak']
+];
+var AGAC = { sinir:['mss','css'], mss:['beyin','omurilik'], css:['duyu','motor'], beyin:['on','orta','arka'], on:['uc','ara'], motor:['somatik','otonom'] };
+var LISTE = { ara:['talamus','hipotalamus'], arka:['beyincik','pons','sogan'] };
+(function semaKur() {
+  var alan = $('#semaAlan'), cz = $('#semaCizgi'), K = {};
+  SEMA.forEach(function (s) {
+    var k = s[0], cx = s[2], y = s[3], w = s[4], h = s[5];
+    K[k] = { cx: cx, y: y, w: w, h: h };
+    var b = document.createElement('button');
+    b.className = 'dugum ' + s[6] + ' ' + (s[7] || ''); b.dataset.d = k; b.textContent = s[1];
+    b.style.left = (cx - w / 2) / 11.5 + '%'; b.style.top = y / 7.05 + '%'; b.style.width = w / 11.5 + '%'; b.style.height = h / 7.05 + '%';
+    b.addEventListener('click', function () { semaSec(k); });
+    alan.appendChild(b);
+  });
+  var d = '';
+  Object.keys(AGAC).forEach(function (p) {
+    var P = K[p], c = AGAC[p], y0 = P.y + P.h, ym = y0 + (K[c[0]].y - y0) / 2;
+    c.forEach(function (ch) { var C = K[ch]; d += '<path marker-end="url(#ok)" d="M' + P.cx + ' ' + y0 + ' V' + ym + ' H' + C.cx + ' V' + (C.y - 1) + '"/>'; });
+  });
+  Object.keys(LISTE).forEach(function (p) {
+    var P = K[p], x = P.cx - P.w / 2 + 14;
+    LISTE[p].forEach(function (ch) { var C = K[ch], yc = C.y + C.h / 2; d += '<path marker-end="url(#ok)" d="M' + x + ' ' + (P.y + P.h) + ' V' + yc + ' H' + (C.cx - C.w / 2 - 1) + '"/>'; });
+  });
+  var H = K.hipotalamus, F = K.hipofiz;
+  d += '<path class="kesik" d="M' + (H.cx + H.w / 2) + ' ' + (H.y + H.h / 2) + ' H' + (F.cx - F.w / 2) + '"/>';
+  cz.innerHTML = d;
+})();
+$('#mini').addEventListener('click', function () { semaSec('sinir'); });
+semaSec('sinir');
+
+/* =====================================================================
+   4. ZARLAR
+   ===================================================================== */
+// [ad, nokta x,y, etiket y, açıklama]
+var ZAR = [
+  ['Deri', 1320, 240, 210, 'En dışta deri bulunur. Altındaki sarı yağ katmanını da deriyle birlikte düşün.'],
+  ['Kemik zarı', 1320, 314, 275, 'Kafatası kemiğini dıştan saran ince zardır.'],
+  ['Kafatası kemiği', 1320, 347, 340, 'Beyin, kafatası kemikleri tarafından korunur. Kemiğin içi süngerimsi yapıdadır.'],
+  ['Sert zar', 1320, 383, 405, 'Meninges zarlarının en dışındakidir; kafatası kemiklerinin hemen altında yer alır.'],
+  ['Örümceksi zar', 1380, 405, 470, 'Örümcek ağına benzeyen, bağ doku lifleri içeren zardır.'],
+  ['BOS', 1440, 468, 535, 'Örümceksi zar ile ince zar arasındaki boşluğu beyin omurilik sıvısı (BOS) doldurur.'],
+  ['İnce zar', 1440, 493, 600, 'Tüm beyin kıvrımlarını saran, çok sayıda kan damarı içeren en içteki zardır.'],
+  ['Gri madde', 1440, 522, 665, 'Beyin kabuğu: nöron gövdelerinden oluşan gri madde beyinde dışta bulunur.'],
+  ['Ak madde', 1320, 730, 730, 'Miyelinli aksonlardan oluşan ak madde beyinde içte bulunur.']
+];
+var DAMAR = ['Kan damarı', 930, 600, 845];
+var damarAcik = false;
+function damarGoster(acik) {
+  damarAcik = acik;
+  $('#zar-damar').setAttribute('opacity', acik ? 1 : 0);
+  $('#zar-damar').classList.toggle('damar-parla', acik);
+  $('#zar-damar-dug').classList.toggle('on', acik);
+  var g = $('#zar-damar-et'); g.innerHTML = '';
+  if (acik) svgEtiket(g, DAMAR[1], DAMAR[2], 1545, DAMAR[3], DAMAR[0], 36, 'start');
+}
+$('#zar-damar-dug').addEventListener('click', function () {
+  damarGoster(!damarAcik);
+  if (damarAcik) $('#zar-yazi').innerHTML = '<b>Kan damarları:</b> İnce zarın yapısında çok sayıda kan damarı bulunur; ince zar tüm beyin kıvrımlarını sarar. Kılcal damarların kan basıncı etkisiyle damar dışına sızdırdığı sıvı <b>BOS</b>tur; BOS nöronlarla kan damarları arasında madde alışverişini sağlar. <span class="sayfa-no">(s. 78)</span>';
+});
+var zarN = 0;
+function zarEtiket(i) {
+  var z = ZAR[i]; svgEtiket($("#zar-et"), z[1], z[2], 1545, z[3], z[0], 36, "start");
+}
+function zarKur() {
+  zarN = 0; $('#zar-et').innerHTML = ''; $('#zar-durum').textContent = ''; if (typeof damarGoster === 'function') damarGoster(false);
+  $('#zar-yazi').textContent = 'İlk katmanı seç: kafana dokunduğunda parmağın neye değer?';
+  var s = $('#zar-sira'); s.innerHTML = '';
+  karisik(ZAR.map(function (z, i) { return i; })).forEach(function (i) {
+    var b = document.createElement('button'); b.textContent = ZAR[i][0];
+    b.addEventListener('click', function () {
+      if (b.classList.contains('dogru')) return;
+      if (i === zarN) {
+        b.classList.add('dogru'); zarEtiket(i); zarN++;
+        $('#zar-yazi').innerHTML = '<b>' + zarN + '. ' + ZAR[i][0] + ':</b> ' + ZAR[i][4];
+        $('#zar-durum').textContent = zarN + ' / ' + ZAR.length;
+        if (zarN === ZAR.length) { damarGoster(true); $('#zar-yazi').innerHTML += '<br>Tebrikler! Sıra: deri → kemik zarı → kafatası kemiği → <b>sert zar → örümceksi zar → (BOS) → ince zar</b> → gri madde → ak madde.'; }
+      } else { salla(b); $('#zar-durum').textContent = 'Bu katman ' + (zarN + 1) + '. sırada değil.'; }
+    });
+    s.appendChild(b);
+  });
+}
+zarKur();
+$('#zar-sifir').addEventListener('click', zarKur);
+$('#zar-hepsi').addEventListener('click', function () {
+  $('#zar-et').innerHTML = ''; ZAR.forEach(function (z, i) { zarEtiket(i); });
+  damarGoster(true);
+  document.querySelectorAll('#zar-sira button').forEach(function (b) { b.classList.add('dogru'); });
+  zarN = ZAR.length; $('#zar-durum').textContent = '';
+  $('#zar-yazi').innerHTML = 'Dıştan içe: deri → kemik zarı → kafatası kemiği → <b>sert zar → örümceksi zar → BOS → ince zar</b> → gri madde → ak madde. İnce zarda çok sayıda kan damarı bulunur.';
+});
+
+/* =====================================================================
+   5. GRİ VE AK MADDE
+   ===================================================================== */
+var MADDE_YAZI = {
+  gri: '<b>Gri madde</b> nöron gövdelerinden oluşur. <b>Beyinde dışta</b> (beyin kabuğu), <b>omurilikte içte</b> kelebek biçimindedir. Beyin kabuğu yüksek oranda gri madde içerir.',
+  ak: '<b>Ak madde</b> miyelinli aksonlardan oluşur. <b>Beyinde içte</b>, <b>omurilikte dışta</b> bulunur. Beyin yarım kürelerini birbirine bağlayan yapılar da aksonlardan oluşur.',
+  iki: 'Beyin ve omurilikte yerleşim <b>terstir</b>: beyinde gri madde dışta, ak madde içte; omurilikte gri madde içte, ak madde dışta. Omurilik soğanında da gri madde içte, beyincikte ise beyindeki gibi dıştadır.'
+};
+seritBagla('#madde-ser', function (k) {
+  $('#boya-gri').setAttribute('opacity', k === 'gri' || k === 'iki' ? .75 : 0);
+  $('#boya-ak').setAttribute('opacity', k === 'ak' || k === 'iki' ? .6 : 0);
+  $('#madde-yazi').innerHTML = MADDE_YAZI[k];
+});
+/* ---------- doku bloğu (Gemini) ---------- */
+(function () {
+  var BLOK = {
+    govde: { h: [[1135, 730], [1552, 712], [848, 723], [907, 535], [1330, 640]], et: [[848, 723, 700, 190, 'Hücre gövdesi']],
+      t: 'Nöronların <b>hücre gövdeleri</b> bir bölgede toplanmıştır. Gövdelerde miyelin yoktur; çok sayıda gövdenin bir arada bulunduğu bu bölge <b>gri madde</b>dir. <span class="sayfa-no">(s. 79)</span>' },
+    dendrit: { h: [[1000, 690], [1240, 780], [1700, 760], [925, 625]], et: [[1000, 690, 700, 190, 'Dendrit']],
+      t: '<b>Dendritler</b> gövdenin çevresinde dallanır ve miyelinsizdir. Bu yüzden onlar da gövdelerle birlikte <b>gri madde</b> bölgesinde kalır.' },
+    miyelin: { h: [[1135, 895], [1550, 920], [1350, 985], [1010, 980]], et: [[1010, 980, 800, 1410, 'Miyelin kılıf'], [1135, 822, 800, 190, 'Akson (miyelinsiz kısım)']],
+      t: 'Gövdeden çıkan <b>akson</b>, gövdeler bölgesinden çıkınca <b>miyelin kılıfla</b> sarılır. Miyelindeki <b>lipoprotein</b> beyaz göründüğü için miyelinli aksonların toplandığı bölge <b>ak madde</b>dir. <span class="sayfa-no">(s. 79)</span>' },
+    bolge: { h: [], et: [[null, null, 1050, 330, 'GRİ MADDE'], [null, null, 1050, 1230, 'AK MADDE']],
+      t: '<b>Gri madde</b>: nöron gövdeleri ve dendritler. <b>Ak madde</b>: miyelinli aksonlar. İki bölgeyi aynı nöronlar oluşturur: gövdesi bir bölgede, miyelinli aksonu diğer bölgededir.' },
+    uzak: { h: [], et: [[null, null, 1050, 330, 'GRİ MADDE'], [null, null, 1050, 1230, 'AK MADDE']],
+      t: 'Kesite çıplak gözle bakınca tek tek nöronlar seçilmez: gövdelerin yığıldığı yer <b>gri</b>, miyelinli aksonların yığıldığı yer <b>beyaz</b> görünür. Beyin ve omurilik kesitlerinde gördüğün renkler budur.' }
+  };
+  var yer = 'beyin', kisim = null;
+  function ciz() {
+    var ters = yer === 'omurilik', et = $('#blok-et');
+    function fy(y) { return ters ? 1530 - y : y; }
+    $('#blok-ayna').setAttribute('transform', ters ? 'translate(0 1530) scale(1 -1)' : '');
+    et.innerHTML = '';
+    svgEtiket(et, null, null, 2270, 78, '↑ dış (yüzeye yakın)', 40, 'end');
+    svgEtiket(et, null, null, 2270, 1415, '↓ iç (merkeze yakın)', 40, 'end');
+    var b = kisim ? BLOK[kisim] : { h: [], et: [] };
+    $('#blok-hal').innerHTML = b.h.map(function (p) { return '<circle class="blok-halka" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (kisim === 'govde' ? 58 : 46) + '"/>'; }).join('');
+    b.et.forEach(function (e) {
+      var ly = e[0] == null ? fy(e[3]) : (ters ? (e[3] < 700 ? 1405 : 175) : e[3]);
+      svgEtiket(et, e[0], e[1] == null ? null : fy(e[1]), e[2], ly, e[4], 52);
+    });
+    $('#blok-uzak').setAttribute('opacity', kisim === 'uzak' ? .93 : 0);
+    var M = ters ? { vb: '830 250 740 470', x: 1215, y: 422, r: 82, z: 3, ty: 705, t: 'Omurilik (enine kesit)' }
+                 : { vb: '60 70 720 720', x: 470, y: 192, r: 85, z: 3, ty: 775, t: 'Beyin (enine kesit)' };
+    $('#kesit-svg').setAttribute('viewBox', M.vb);
+    ['#mercek-c', '#mercek-hal'].forEach(function (q) { var c = $(q); c.setAttribute('cx', M.x); c.setAttribute('cy', M.y); c.setAttribute('r', M.r); });
+    $('#mercek-img').setAttribute('transform', 'translate(' + M.x + ' ' + M.y + ') scale(' + M.z + ') translate(' + (-M.x) + ' ' + (-M.y) + ')');
+    var sap = $('#mercek-sap'), k = M.r * 0.707;
+    sap.setAttribute('x1', M.x + k); sap.setAttribute('y1', M.y + k); sap.setAttribute('x2', M.x + k + 70); sap.setAttribute('y2', M.y + k + 70);
+    var my = $('#mercek-yazi'); my.setAttribute('x', parseFloat(M.vb) + parseFloat(M.vb.split(' ')[2]) / 2); my.setAttribute('y', M.ty); my.textContent = M.t;
+    $('#mercek-not').innerHTML = '🔍 Soldaki doku bloğu, büyütecin gösterdiği bölgeden alınmış gibi düşün: ' + (ters ? 'yüzeye yakın tarafta <b>ak madde</b>, içte <b>gri madde</b>.' : 'yüzeyde <b>gri madde</b> (beyin kabuğu), içte <b>ak madde</b>.');
+    var yerYazi = ters
+      ? ' <i>Omurilikte</i> düzen terstir: gövdeler <b>içte</b> (kelebek biçimli gri madde), miyelinli aksonlar <b>dışta</b>. Görsel bu yüzden ters çevrildi.'
+      : ' <i>Beyinde</i> gövdeler <b>dışta</b> (beyin kabuğu), miyelinli aksonlar <b>içte</b>.';
+    $('#blok-yazi').innerHTML = (kisim ? b.t : 'Bir kısma dokun: nöronun hangi kısmı hangi rengi oluşturuyor?') + yerYazi +
+      (kisim === 'miyelin' ? '<div class="ekbilgi">Ak maddede görülen yıldız biçimli küçük hücreler nöron değildir; nöronları destekleyen hücrelerdir.</div>' : '');
+  }
+  seritBagla('#blok-yer', function (k) { yer = k; ciz(); });
+  seritBagla('#blok-ser', function (k) { kisim = k; ciz(); });
+  ciz();
+})();
+siniflayici('#madde-sinif', '#madde-puan', [
+  ['Beyinde dış kısımda bulunur', 'gri', 'Beyinde gri madde dışta (beyin kabuğu), ak madde içtedir (s. 79).'],
+  ['Omurilikte dış kısımda bulunur', 'ak', 'Omurilikte ak madde dışta, gri madde içtedir (s. 81).'],
+  ['Miyelinli aksonlardan oluşur', 'ak', 'Miyelin kılıftaki lipoprotein beyaz göründüğü için ak madde adını alır (s. 79).'],
+  ['Nöron gövdelerinden oluşur', 'gri', 'Gri madde nöron gövdelerinden oluşur (s. 79).'],
+  ['Omurilikte kelebek biçimindedir', 'gri', 'Gri madde ak madde içinde kelebek formuna benzer bir görünümdedir (s. 81).'],
+  ['Beyincikte “hayat ağacı” görünümünü oluşturur', 'ak', 'Beyincikte ak madde, gri madde içinde ağaç görünümü oluşturur (s. 80).']
+], [['gri', 'Gri madde'], ['ak', 'Ak madde']]);
+
+/* =====================================================================
+   6. ÖN BEYİN — üstten görünüş
+   ===================================================================== */
+var UST = {
+  yarik: { el: ['ust-orta', 'yk-sol', 'yk-sag'], renk: { sol: '#7B3FA0', sag: '#2D9C6F' }, et: [[220, 90, 'Sol yarım küre'], [680, 90, 'Sağ yarım küre'], [450, 548, 'Derin yarık']],
+    t: 'Beyin, önden arkaya uzanan derin bir yarıkla <b>sağ ve sol yarım küre</b> olarak ayrılır. Yarım küreler üstten <b>nasırlı cisim</b>, alttan <b>beyin üçgeni</b> ile birbirine bağlanır; bu yapılar genellikle nöronların aksonlarından oluşur. <span class="sayfa-no">(s. 78)</span>' },
+  rolando: { el: ['ust-rolando'], et: [[450, 720, 'Rolando yarığı']],
+    t: 'Uç beynin sol ve sağ yarım küresini enine bir şekilde ayıran yapıya <b>Rolando yarığı</b> denir. Görselde Rolando yarığının önü pembe, arkası mavi boyanmıştır. <span class="sayfa-no">(s. 79)</span>' },
+  sagvucut: { el: ['yk-sol'], renk: { sol: '#F2A900' }, et: [[220, 90, 'Sol yarım küre']],
+    t: 'Sağ elin hareketini <b>sol yarım küre</b> kontrol eder. Sol yarım küre vücudun sağ tarafından bilgi alır ve sağ tarafı kontrol eder. Beyinden çıkan sinirler omurilik soğanında <b>çapraz yapar</b>. <span class="sayfa-no">(s. 78-80)</span>' },
+  solvucut: { el: ['yk-sag'], renk: { sag: '#F2A900' }, et: [[680, 90, 'Sağ yarım küre']],
+    t: 'Sol eldeki dokunma uyarısı <b>sağ yarım küreye</b> ulaşır. Duyu nöronlarının çoğu omurilikte çapraz yaparak beyne gider; sağ yarım küre vücudun sol tarafından bilgi alır ve sol tarafı kontrol eder. <span class="sayfa-no">(s. 78, 81)</span>' }
+};
+seritBagla('#ust-ser', function (k) {
+  var u = UST[k];
+  ['ust-orta', 'ust-rolando', 'yk-sol', 'yk-sag'].forEach(function (id) { $('#' + id).setAttribute('opacity', u.el.indexOf(id) >= 0 ? (id.indexOf('yk') === 0 ? .45 : 1) : 0); });
+  if (u.renk) { if (u.renk.sol) $('#yk-sol').setAttribute('fill', u.renk.sol); if (u.renk.sag) $('#yk-sag').setAttribute('fill', u.renk.sag); }
+  var g = $('#ust-et'); g.innerHTML = '';
+  u.et.forEach(function (e) { svgEtiket(g, null, null, e[0], e[1], e[2], 40); });
+  $('#ust-yazi').innerHTML = u.t;
+});
+
+/* beyin orta kesit görüntüleyici (adım 6 ve 7) */
+var BV_KAT = ['uc-beyin', 'talamus', 'hipotalamus', 'hipofiz', 'orta-beyin', 'pons', 'omurilik-sogani', 'beyincik'];
+var BV_ET = {
+  'uc-beyin': [430, 300, 430, 300, 'Uç beyin'],
+  'nasirli': [700, 345, 640, 215, 'Nasırlı cisim'],
+  'talamus': [710, 485, 990, 330, 'Talamus'],
+  'hipotalamus': [617, 549, 380, 560, 'Hipotalamus'],
+  'hipofiz': [574, 668, 400, 860, 'Hipofiz bezi'],
+  'orta-beyin': [721, 595, 1010, 520, 'Orta beyin'],
+  'pons': [700, 715, 470, 780, 'Pons'],
+  'omurilik-sogani': [783, 835, 520, 910, 'Omurilik soğanı'],
+  'beyincik': [960, 730, 1110, 960, 'Beyincik']
+};
+function bvKur(kapId) {
+  var kap = $('#' + kapId);
+  var s = '<svg viewBox="170 70 1080 930" role="img" aria-label="Beynin orta kesiti"><image class="taban" href="beyin.webp" width="1400" height="1050"/>';
+  BV_KAT.forEach(function (k) { s += '<image class="bb" data-b="' + k + '" href="b-' + k + '.webp" width="1400" height="1050"/>'; });
+  s += '<g class="bv-et"></g></svg>';
+  kap.innerHTML = s;
+  return function (bolgeler, etiketler) {
+    kap.classList.toggle('secili', bolgeler.length > 0);
+    kap.querySelectorAll('image.bb').forEach(function (im) { im.classList.toggle('on', bolgeler.indexOf(im.dataset.b) >= 0); });
+    var g = kap.querySelector('.bv-et'); g.innerHTML = '';
+    etiketler.forEach(function (k) { var e = BV_ET[k]; svgEtiket(g, e[0] === e[2] && e[1] === e[3] ? null : e[0], e[1], e[2], e[3], e[4], 40); });
+  };
+}
+var bv1 = bvKur('bv1'), bv2 = bvKur('bv2');
+var BV1 = {
+  uc: [['uc-beyin'], ['uc-beyin'], '<h3>Uç beyin</h3>Sağ ve sol yarım kürelerden oluşur. <b>Beyin kabuğunda</b> düşünme, konuşma, cümle kurma, yazma; görme, işitme ve diğer duyuların algılanması ve değerlendirilmesi; istemli kas hareketleri, zekâ ve hafıza merkezleri yer alır. Bu merkezler hasar alırsa ilgili işlev gerçekleşemez. <span class="sayfa-no">(s. 79)</span>'],
+  nasirli: [[], ['nasirli'], '<h3>Nasırlı cisim</h3>Beynin iki yarım küresini <b>üstten</b> bağlayan yapıdır; alttan bağlayan yapıya <b>beyin üçgeni</b> denir. Bu yapılar genellikle nöronların aksonlarından oluşur. <span class="sayfa-no">(s. 78)</span>'],
+  talamus: [['talamus'], ['talamus'], '<h3>Talamus (ara beyin)</h3>Orta beyin, pons ve omurilik soğanından gelen uyarıların beyin kabuğuna ulaşmadan önceki <b>son bağlantı noktasıdır</b>. Duyu organlarından gelen uyarıları beyin kabuğundaki ilgili merkezlere iletir. <b>Yalnızca koku duyusu</b> talamusa uğramadan koku merkezine gider. <span class="sayfa-no">(s. 79)</span>'],
+  hipotalamus: [['hipotalamus'], ['hipotalamus'], '<h3>Hipotalamus (ara beyin)</h3>Talamusun altındadır. İç organların ve dokuların çalışmasını kontrol eder.<ul><li>Açlık ve susuzluk, vücut sıcaklığı, uyanıklık</li><li>Vücut sıvılarının derişimi ve kan basıncı</li><li>Karbohidrat ve yağ metabolizması, vücut ağırlığı</li><li>Cinsel davranışlar ve duygular</li></ul>Birçok iç ortam koşulunu düzenlediği için <b>homeostazinin</b> korunmasında etkilidir. <span class="sayfa-no">(s. 79)</span>'],
+  hipofiz: [['hipofiz', 'hipotalamus'], ['hipofiz', 'hipotalamus'], '<h3>Hipofiz bezi</h3>Beynin bir bölümü değildir; hipotalamusa bağlı bir iç salgı bezidir. Hipotalamustaki özelleşmiş hücreler <b>serbest bıraktırıcı hormonlar</b> salgılayarak hipofizin ön kısmının çalışmasını uyarır; böylece hipofizin çalışması düzenlenir. <span class="sayfa-no">(s. 79)</span>']
+};
+seritBagla('#bv1-ser', function (k) { var b = BV1[k]; bv1(b[0], b[1]); $('#bv1-yazi').innerHTML = b[2]; });
+
+/* =====================================================================
+   7. ORTA VE ARKA BEYİN
+   ===================================================================== */
+var BV2 = {
+  orta: [['orta-beyin'], ['orta-beyin'], '<h3>Orta beyin</h3>Ön beyin ile arka beyin arasında iletimi sağlayan bir köprü gibidir.<ul><li>Kas tonusu (dinlenirken ve bilinç açıkken kasların hafif kasılı olması) ve vücut duruşu</li><li>Göz bebeğinin ışıkta küçülüp karanlıkta büyümesi</li><li>Ani bir sesin yönünün bulunması (köpeklerin kulaklarını sesin geldiği yöne çevirmesi)</li></ul><span class="sayfa-no">(s. 80)</span>'],
+  beyincik: [['beyincik'], ['beyincik'], '<h3>Beyincik</h3>Omurilik soğanının üst kısmındadır; uç beyin gibi iki yarım küreden oluşur. İçte ak madde, dışta gri madde bulunur; ak madde <b>hayat ağacı</b> görünümü oluşturur. <b>Hareket ve vücut dengesi</b> buradan kontrol edilir: gözden ve iç kulaktaki yarım daire kanallarından gelen sinyalleri değerlendirir, kas hareketlerini düzenler. <span class="sayfa-no">(s. 80)</span>'],
+  pons: [['pons'], ['pons'], '<h3>Pons (Varolii köprüsü)</h3>Orta beyin ile omurilik soğanı arasındaki kalın sinir demetidir.<ul><li>Solunum ritminin düzenlenmesi</li><li>Vücudun sağ ve sol tarafındaki kasların eş güdümü</li><li>Beyincik yarım küreleri arasında iletim</li></ul><span class="sayfa-no">(s. 80)</span>'],
+  sogan: [['omurilik-sogani'], ['omurilik-sogani'], '<h3>Omurilik soğanı</h3>Beyinciğin alt kısmındadır; enine kesitte gri madde içte, ak madde dıştadır.<ul><li>Yutma, hapşırma, çiğneme refleksleri</li><li>Sindirim, solunum, dolaşımın düzenlenmesi</li><li>Beyinden çıkan sinirler burada <b>çapraz yapar</b>: vücudun sağ tarafı sol yarım küreden, sol tarafı sağ yarım küreden kontrol edilir.</li></ul><span class="sayfa-no">(s. 80)</span>'],
+  sap: [['orta-beyin', 'pons', 'omurilik-sogani'], ['orta-beyin', 'pons', 'omurilik-sogani'], '<h3>Beyin sapı</h3><b>Orta beyin, pons ve omurilik soğanı</b> birlikte beyin sapını oluşturur. Beyincik beyin sapına dâhil değildir. <span class="sayfa-no">(s. 80)</span>']
+};
+seritBagla('#bv2-ser', function (k) { var b = BV2[k]; bv2(b[0], b[1]); $('#bv2-yazi').innerHTML = b[2]; });
+
+var BOLUMLER = [['uc-beyin', 'Uç beyin'], ['talamus', 'Talamus'], ['hipotalamus', 'Hipotalamus'], ['orta-beyin', 'Orta beyin'], ['beyincik', 'Beyincik'], ['pons', 'Pons'], ['omurilik-sogani', 'Omurilik soğanı']];
+var DURUM = karisik([
+  ['Karanlık bir odaya girince göz bebeğinin büyümesi', 'orta-beyin', 'Göz bebeğinin ışıkta küçülüp karanlıkta büyümesi orta beyinden kontrol edilir.', 'gozbebek'],
+  ['Bisiklet sürerken dengede kalmak', 'beyincik', 'Beyincik hareket ve vücut dengesini kontrol eder.', 'denge'],
+  ['Toz kaçınca hapşırmak', 'omurilik-sogani', 'Yutma, hapşırma, çiğneme refleksleri omurilik soğanından kontrol edilir.', 'hapsir'],
+  ['Sıcak bir günde vücut sıcaklığının düzenlenmesi', 'hipotalamus', 'Vücut sıcaklığını hipotalamus düzenler.', 'sicaklik'],
+  ['Matematik problemi çözüp cevabı yazmak', 'uc-beyin', 'Düşünme ve yazma merkezleri uç beynin kabuğundadır.', 'yazma'],
+  ['Gözden gelen uyarının görme merkezine iletilmesi', 'talamus', 'Talamus duyu organlarından gelen uyarıları beyin kabuğundaki ilgili merkezlere iletir (koku hariç).', 'gorme'],
+  ['Solunum ritminin düzenlenmesi ve sağ-sol kasların eş güdümü', 'pons', 'Pons solunum ritminin düzenlenmesinde etkilidir ve sağ-sol kasların eş güdümünü kontrol eder.', 'solunum'],
+  ['Arkadan gelen ani bir sese doğru başını çevirmek', 'orta-beyin', 'Ani bir ses karşısında yönün bulunması orta beyinden kontrol edilir.', 'anises'],
+  ['Uzun süre su içmeyince susuzluk hissetmek', 'hipotalamus', 'Açlık ve susuzluğu hipotalamus düzenler.', 'susuz'],
+  ['Kalp atışı ve dolaşımın düzenlenmesi', 'omurilik-sogani', 'Sindirim, solunum, dolaşım gibi yaşamsal olaylar omurilik soğanından düzenlenir.', 'dolasim']
+]);
+var durumI = 0, durumDogru = 0, durumBitti = false;
+var ipucuAcik = false;
+function ipucuGuncelle() {
+  var k = DURUM[durumI][3];
+  document.querySelectorAll('.gorev-tablo .ip').forEach(function (e) { e.classList.toggle('yan', ipucuAcik && e.dataset.ip === k); });
+  $('#durum-ipucu').classList.toggle('on', ipucuAcik);
+  $('#durum-ipucu').setAttribute('aria-pressed', ipucuAcik);
+  $('#durum-ipucu-yazi').hidden = !ipucuAcik;
+}
+$('#durum-ipucu').addEventListener('click', function () { ipucuAcik = !ipucuAcik; ipucuGuncelle(); });
+$('#durum-tabloya').addEventListener('click', function () {
+  var e = document.querySelector('.gorev-tablo .ip.yan'); if (e) e.scrollIntoView({ behavior: ANLIK ? 'auto' : 'smooth', block: 'center' });
+});
+function durumGoster() {
+  var d = DURUM[durumI]; durumBitti = false;
+  ipucuGuncelle();
+  $('#durum-soru').textContent = (durumI + 1) + '. ' + d[0];
+  $('#durum-say').textContent = durumI + 1 + ' / ' + DURUM.length + ' · doğru: ' + durumDogru;
+  $('#durum-yazi').textContent = 'Bir bölüm seç.';
+  $('#durum-sonraki').disabled = true;
+  var s = $('#durum-ser'); s.innerHTML = '';
+  BOLUMLER.forEach(function (b) {
+    var bt = document.createElement('button'); bt.textContent = b[1];
+    bt.addEventListener('click', function () {
+      if (durumBitti) return;
+      bv2([b[0]], [b[0]]);
+      if (b[0] === d[1]) {
+        durumBitti = true; bt.classList.add('dogru'); durumDogru++;
+        $('#durum-yazi').innerHTML = '<b>Doğru.</b> ' + d[2];
+        $('#durum-say').textContent = durumI + 1 + ' / ' + DURUM.length + ' · doğru: ' + durumDogru;
+        $('#durum-sonraki').disabled = false;
+        if (durumI === DURUM.length - 1) { $('#durum-sonraki').textContent = 'Baştan başla ↺'; }
+      } else { bt.classList.add('yanlis'); bt.disabled = true; $('#durum-yazi').innerHTML = '<b>' + b[1] + '</b> bu durumu yönetmez. Tekrar dene.'; }
+    });
+    s.appendChild(bt);
+  });
+}
+$('#durum-sonraki').addEventListener('click', function () {
+  if (durumI === DURUM.length - 1) { durumI = 0; durumDogru = 0; $('#durum-sonraki').textContent = 'Sonraki durum →'; } else durumI++;
+  durumGoster();
+});
+durumGoster();
+
+/* =====================================================================
+   8. OMURİLİK
+   ===================================================================== */
+$('#vucutta-goster').addEventListener('click', function () { adimaGit('bolumler'); semaSec('omurilik'); });
+var OM_ET = [
+  [1440, 372, 1360, 240, 'Dorsal kök (duyu)'],
+  [1440, 549, 1360, 668, 'Ventral kök (motor)'],
+  [1150, 470, 860, 590, 'Gri madde'],
+  [1120, 330, 860, 310, 'Ak madde']
+];
+function omEtiket(goster) {
+  var g = $('#om-et'); g.innerHTML = '';
+  if (!goster) return;
+  OM_ET.forEach(function (e) { svgEtiket(g, e[0], e[1], e[2], e[3], e[4], 28, e[2] < 1000 ? 'start' : 'middle'); });
+  svgEtiket(g, null, null, 845, 232, 'Sırt (dorsal)', 24, 'start');
+  svgEtiket(g, null, null, 845, 678, 'Karın (ventral)', 24, 'start');
+}
+var omEtiketAcik = true; omEtiket(true);
+$('#om-etiket').addEventListener('click', function () { omEtiketAcik = !omEtiketAcik; this.classList.toggle('on', omEtiketAcik); omEtiket(omEtiketAcik); });
+var omAnim = null;
+function omOynat() {
+  var yol = $('#om-yol'), L = yol.getTotalLength(), dot = $('#om-nokta');
+  var p1 = 0.45, p2 = 0.55; // ara nöron bölgesi
+  var g = $('#om-et');
+  function konum(k) {
+    var pt = yol.getPointAtLength(L * k); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+    dot.setAttribute('stroke', k < p1 ? '#E8541E' : k < p2 ? '#7B3FA0' : '#2D6FD6');
+    $('#om-yazi').innerHTML = k < p1 ? '<b>1.</b> Reseptörden gelen uyartı <b>duyu nöronuyla</b> dorsal kökten omuriliğe girer.' : k < p2 ? '<b>2.</b> Gri maddedeki <b>ara nöron</b> uyartıyı değerlendirir.' : '<b>3.</b> Cevap <b>motor nöronla</b> ventral kökten çıkar ve kasa gider.';
+  }
+  if (omAnim) cancelAnimationFrame(omAnim);
+  dot.setAttribute('opacity', 1);
+  if (AZ) { konum(0.5); return; }
+  var t0 = performance.now(), sure = 4200;
+  (function a(t) { var k = Math.min(1, (t - t0) / sure); konum(k); if (k < 1) omAnim = requestAnimationFrame(a); else { omAnim = null; $('#om-yazi').innerHTML += ' <br>Refleks yayının ayrıntısı için <a href="../refleks/">Refleks</a> sayfasına bak.'; } })(t0);
+}
+$('#om-oynat').addEventListener('click', omOynat);
+
+siniflayici('#ss-sinif', '#ss-puan', [
+  ['Konuşurken dil ve dudakların hareket etmesi', 'som', 'Bilinçli kas hareketi: somatik sinir sistemi.'],
+  ['Yemekten sonra mide kaslarının kasılıp gevşemesi', 'oto', 'İstemsiz: otonom sinir sistemi.'],
+  ['Yazı yazarken kalemi tutmak', 'som', 'İskelet kasları istemli çalışır: somatik.'],
+  ['Uyurken nefes alıp vermenin sürmesi', 'oto', 'Bilinç dışında süren solunum: otonom.'],
+  ['Araba kullanırken direksiyonu çevirmek', 'som', 'Bireyin isteğiyle yapılan hareket: somatik.'],
+  ['Heyecanlanınca kalp atışının hızlanması', 'oto', 'İstemsiz: otonom.'],
+  ['Müzik aletinde bir parça çalmak', 'som', 'Parmaklar bilinçli hareket ettirilir: somatik.'],
+  ['Sıcak havada ter bezlerinin çalışması', 'oto', 'İstemsiz: otonom.'],
+  ['Böbreklerin kanı süzmesi', 'oto', 'Boşaltım gibi yaşamsal süreçler otonom sinir sistemiyle yönetilir.'],
+  ['Uyku sırasında melatonin salgılanması', 'oto', 'Endokrin bezlerinin çalışması otonom sinir sistemiyle yönetilir.']
+], [['som', 'Somatik'], ['oto', 'Otonom']]);
+
+/* =====================================================================
+   9. EŞLEŞTİRME (Kontrol Noktası, s. 83)
+   ===================================================================== */
+var KAVRAM = { a: 'BOS', b: 'Arka beyin', c: 'Motor nöron', 'ç': 'Ara nöron', d: 'Talamus', e: 'Ön beyin', f: 'Rolando yarığı', g: 'Meninges', 'ğ': 'Somatik sinir sistemi', h: 'Hipotalamus', 'ı': 'Duyu nöronu', i: 'Hipofiz', j: 'Otonom sinir sistemi', k: 'Omurilik soğanı', l: 'Beyincik', m: 'Beyin kabuğu', n: 'Ak madde', o: 'Gri madde' };
+var TANIM = [
+  ['Beynin vücudun açlık ile tokluk hissini, su dengesini ve sıcaklığını kontrol eden bölümüdür.', 'h'],
+  ['Koku hariç bütün duyuların sınıflandırıldığı beyin kısmıdır.', 'd'],
+  ['Kafatasının hemen altında yer alan ve beyni koruyan sert, örümceksi ve ince zarın genel adıdır.', 'g'],
+  ['Dışarıdan gelen uyarıları alan nöronlardır.', 'ı'],
+  ['Omurilik soğanı, pons ve beyinciğin oluşturduğu beyin kısmıdır.', 'b'],
+  ['Merkezî sinir sisteminin büyük bir kısmını ve tepki yanıtını oluşturan nöronlardır.', 'ç'],
+  ['İstemli hareket ettirilen kasları kontrol eden, çevresel sinir sisteminin motor bölümünde yer alan sinir sistemidir.', 'ğ'],
+  ['Vücuttaki tüm endokrin bezlerinin çalışmasını kontrol eden bezdir.', 'i'],
+  ['Beyinde oluşan tepki yanıtını belli bir kas ya da iç salgı bezine götüren nöronlardır.', 'c'],
+  ['Beyin yarım kürelerini enine ayıran derin çizgidir.', 'f'],
+  ['Uç beynin ve ara beynin oluşturduğu beyin kısmıdır.', 'e'],
+  ['Beyni darbelere karşı koruyan, beynin beslenmesini ve iyon dengesini sağlayan sıvıdır.', 'a']
+];
+var EK_TANIM = [
+  ['j', 'İstemsiz çalışan; sindirim, solunum, dolaşım, boşaltım gibi yaşamsal süreçleri ve endokrin bezlerinin çalışmasını yöneten, çevresel sinir sisteminin motor bölümündeki sistemdir.'],
+  ['k', 'Yutma, hapşırma, çiğneme reflekslerini ve sindirim, solunum, dolaşımı düzenleyen; beyinden çıkan sinirlerin çapraz yaptığı arka beyin kısmıdır.'],
+  ['l', 'Hareket ve vücut dengesini kontrol eden, iki yarım küreden oluşan ve içinde hayat ağacı görünümü bulunan arka beyin kısmıdır.'],
+  ['m', 'Yüksek oranda gri madde içeren; düşünme, konuşma, yazma, duyuların algılanması, istemli hareketler, zekâ ve hafıza merkezlerinin bulunduğu dış tabakadır.'],
+  ['n', 'Miyelinli nöronların akson kısımlarından oluşan, beyinde içte, omurilikte dışta bulunan kısımdır.'],
+  ['o', 'Nöron gövdelerinden oluşan, beyinde dışta, omurilikte içte (kelebek biçiminde) bulunan kısımdır.']
+];
+$('#esl-ek-ic').innerHTML = '<ul style="margin:0;padding-left:20px">' + EK_TANIM.map(function (e) { return '<li><b>' + e[0] + ') ' + KAVRAM[e[0]] + ':</b> ' + e[1] + '</li>'; }).join('') + '</ul>';
+var eslSec = null, eslCoz = {};
+TANIM.forEach(function (t, i) {
+  var d = document.createElement('div'); d.className = 't'; d.dataset.i = i;
+  d.innerHTML = '<span class="n">' + (i + 1) + '</span><span>' + t[0] + '</span><span class="y">(   )</span>';
+  d.addEventListener('click', function () {
+    if (eslCoz[i]) return; eslSec = i;
+    document.querySelectorAll('#esl-liste .t').forEach(function (x) { x.classList.toggle('hedef', x === d); });
+    $('#esl-durum').textContent = (i + 1) + '. tanım seçildi; şimdi kavramı seç.';
+  });
+  $('#esl-liste').appendChild(d);
+});
+Object.keys(KAVRAM).forEach(function (h) {
+  var c = document.createElement('button'); c.className = 'cip'; c.textContent = h + ') ' + KAVRAM[h];
+  c.addEventListener('click', function () {
+    if (eslSec == null) { $('#esl-durum').textContent = 'Önce bir tanıma dokun.'; return; }
+    var t = TANIM[eslSec], d = document.querySelector('#esl-liste .t[data-i="' + eslSec + '"]');
+    if (t[1] === h) {
+      eslCoz[eslSec] = 1; d.classList.remove('hedef'); d.classList.add('dogru'); d.querySelector('.y').textContent = h + ') ' + KAVRAM[h];
+      c.disabled = true; eslSec = null;
+      var n = Object.keys(eslCoz).length;
+      $('#esl-durum').textContent = n === TANIM.length ? 'Tebrikler, 12 tanımın hepsi eşleşti! Eşleşmeyen 6 kavramın tanımlarını aşağıda açabilirsin.' : n + ' / ' + TANIM.length + ' eşleşti.';
+      if (n === TANIM.length) $('#esl-ek').open = true;
+    } else { salla(d); $('#esl-durum').textContent = KAVRAM[h] + ' bu tanıma uymuyor, tekrar dene.'; }
+  });
+  $('#esl-kavram').appendChild(c);
+});
+
+/* =====================================================================
+   10. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  $('#karsilastir').innerHTML = TAHMIN.map(function (q, i) {
+    var t = tahmin[i], dm = t === q.d;
+    return '<div class="kars"><p class="s"><b>' + (i + 1) + '.</b> ' + q.s + '</p>' +
+      (t == null ? '<p class="d">Tahmin yapılmadı.</p>' : '<p class="d ' + (dm ? 'iyi' : 'kotu') + '">Tahminin: ' + q.c[t] + (dm ? ' ✓' : ' ✗') + '</p>') +
+      '<p style="margin:4px 0 0">' + q.a + ' <a href="#" data-git2="' + q.git + '">İlgili adıma dön</a></p></div>';
+  }).join('');
+  document.querySelectorAll('[data-git2]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); adimaGit(a.dataset.git2); }); });
+}
+
+/* =====================================================================
+   11. TEST
+   ===================================================================== */
+var TEST = [
+  { s: 'Talamusa uğramadan doğrudan ilgili merkeze giden duyu hangisidir?', c: ['Görme', 'İşitme', 'Koku', 'Dokunma'], d: 2,
+    a: 'Talamus duyu organlarından gelen uyarıları beyin kabuğundaki merkezlere iletir; yalnızca koku duyusu talamusa uğramaz (s. 79).' },
+  { s: 'Beyin zarlarının dıştan içe doğru sıralaması hangisidir?', c: ['İnce zar – örümceksi zar – sert zar', 'Sert zar – örümceksi zar – ince zar', 'Örümceksi zar – sert zar – ince zar', 'Sert zar – ince zar – örümceksi zar'], d: 1,
+    a: 'Dıştan içe sert zar, örümceksi zar ve ince zar sıralanır; BOS örümceksi zar ile ince zar arasındadır (s. 78).' },
+  { s: 'Beyin omurilik sıvısı (BOS) ile ilgili hangisi yanlıştır?', c: ['Örümceksi zar ile ince zar arasını doldurur', 'Merkezî sinir sisteminin iyon dengesini sağlar', 'Darbelere karşı yastık görevi görür', 'Sert zar ile kafatası kemiği arasında bulunur'], d: 3,
+    a: 'BOS, örümceksi zar ile ince zar arasındadır; sert zar kafatası kemiğinin hemen altındadır (s. 78).' },
+  { s: 'Omuriliğin enine kesiti için hangisi doğrudur?', c: ['Gri madde dışta, ak madde içtedir', 'Dorsal kökte motor nöronlar bulunur', 'Gri madde içte, kelebek biçimindedir; dorsal kökte duyu nöronları bulunur', 'Ventral kökte duyu nöronları bulunur'], d: 2,
+    a: 'Omurilikte gri madde içte (kelebek biçiminde), ak madde dıştadır; dorsal kökte duyu, ventral kökte motor nöronlar bulunur (s. 81).' },
+  { s: 'Beyin sapını oluşturan yapılar hangi seçenekte birlikte verilmiştir?', c: ['Talamus, hipotalamus, pons', 'Orta beyin, pons, omurilik soğanı', 'Beyincik, pons, omurilik soğanı', 'Uç beyin, ara beyin, orta beyin'], d: 1,
+    a: 'Orta beyin, pons ve omurilik soğanı beyin sapını oluşturur. Beyincik, pons ve omurilik soğanı ise arka beyni oluşturur (s. 80).' },
+  { s: 'Aşağıdakilerden hangisi otonom sinir sisteminin kontrolündedir?', c: ['Yürürken adım atmak', 'Uyurken nefes alıp vermenin sürmesi', 'Konuşurken dudakları hareket ettirmek', 'Spor yaparken topa vurmak'], d: 1,
+    a: 'Otonom sinir sistemi istemsiz çalışır; uykuda solunumun devamı bir örnektir. Diğerleri somatik sinir sistemiyle yapılan istemli hareketlerdir (s. 82).' },
+  { s: 'Hangisi hipotalamusun görevlerinden biri değildir?', c: ['Vücut sıcaklığını düzenlemek', 'Açlık ve susuzluk hissini düzenlemek', 'Hipofizin çalışmasını düzenlemek', 'Vücut dengesini sağlamak'], d: 3,
+    a: 'Vücut dengesini beyincik sağlar. Hipotalamus sıcaklık, açlık-susuzluk, kan basıncı gibi iç ortam koşullarını ve hipofizin çalışmasını düzenler (s. 79-80).' },
+  { s: 'Beyinden ve omurilikten çıkan sinir demeti sayıları hangisinde doğru verilmiştir?', c: ['12 çift – 31 çift', '31 çift – 12 çift', '12 çift – 33 çift', '10 çift – 31 çift'], d: 0,
+    a: 'Beyinden 12 çift, omurilikten 31 çift sinir demeti çıkar. 33 sayısı omurga omurlarının sayısıdır (s. 81-82).' }
+]; sikKaristir(TEST);
+var testCevap = 0, testDogru = 0;
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) { testCevap++; if (dm) testDogru++; if (testCevap === TEST.length) $('#test-puan').textContent = testDogru + ' / ' + TEST.length + ' doğru'; };
+  soruKur($('#test-sorular'), q, i + 1);
+});
+
+/* başlangıç adımı: #adim veya #adim:secim */
+(function () {
+  var h = location.hash.replace('#', '').split(':');
+  if (h[0] && document.getElementById('b-' + h[0])) adimaGit(h[0]);
+  if (h[0] === 'noronlar' && h[1]) seritTikla('#nr-ser', h[1]);
+  if (h[0] === 'bolumler' && h[1] && D[h[1]]) semaSec(h[1]);
+  if (h[0] === 'koruma' && h[1] === 'hepsi') $('#zar-hepsi').click();
+  if (h[0] === 'madde' && h[1]) seritTikla('#madde-ser', h[1]);
+  if (h[0] === 'madde' && h[2]) seritTikla('#blok-yer', h[2]);
+  if (h[0] === 'madde' && h[3]) seritTikla('#blok-ser', h[3]);
+  if (h[0] === 'onbeyin' && h[1]) seritTikla('#ust-ser', h[1]);
+  if (h[0] === 'onbeyin' && h[2]) seritTikla('#bv1-ser', h[2]);
+  if (h[0] === 'ortaarka' && h[1]) seritTikla('#bv2-ser', h[1]);
+  if (h[0] === 'ortaarka' && h[2] === 'ipucu') $('#durum-ipucu').click();
+  if (h[0] === 'omurilik' && h[1] === 'oynat') omOynat();
+})();
+</script>
+</body>
+</html>
