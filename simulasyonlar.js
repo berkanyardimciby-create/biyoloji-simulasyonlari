@@ -52,7 +52,7 @@ const SIMULASYONLAR = [
 
   // ---- Planlanan ----
   { id: "caprazlama", baslik: "Çaprazlama Laboratuvarı", aciklama: "Mendel çaprazlamaları, kan grupları, eşeye bağlı kalıtım ve soyağacı.", sinif: 12, tema: "gen", tur: "Model", durum: "planlanan" },
-  { id: "engelmann", baslik: "Engelmann Deneyi", aciklama: "Fotosentez hangi ışık renginde daha hızlı? Bakterilerle kanıtla.", sinif: 10, tema: "enerji", tur: "Klasik deney", durum: "planlanan" },
+  { id: "fotosentez-deneyleri", baslik: "Fotosentez Deneyleri", aciklama: "Helmont’tan Calvin’e: fotosentezde kullanılan ve üretilen maddeler nasıl keşfedildi? Deneyleri kendin yap, atomların yolunu izle.", sinif: 10, tema: "enerji", tur: "Klasik deney", durum: "planlanan" },
   { id: "bagisiklik-salgin", baslik: "Bağışıklık ve Salgın", aciklama: "Aktif ve pasif bağışıklık; aşılanma oranını değiştir, salgını izle.", sinif: 11, tema: "tepki", tur: "Model", durum: "planlanan" },
   { id: "kalp-dongusu", baslik: "Kalp Döngüsü", aciklama: "Kapakçıklar, basınç değişimi ve EKG eşzamanlı.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
   { id: "embriyonik-gelisim", baslik: "Embriyonik Gelişim", aciklama: "Döllenmeden doğuma: bölünme, blastula, gastrula ve organ oluşumunu haftalara göre izle.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
