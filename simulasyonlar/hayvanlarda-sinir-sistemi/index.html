@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayvanlarda Sinir Sistemi Farklılıkları</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.ekbilgi a{color:var(--s11-yazi);font-weight:700}
+.yonlendir{background:var(--s11-acik);border-left:4px solid var(--s11);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:15px;color:#3B2A63;margin:10px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.bilgikutu{background:#FFF8E6;border:1px solid #EBD49A;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#4A3B12;margin:12px 0 0}
+.bilgikutu b.bk{display:block;color:#7A5A00;font-size:14px;margin-bottom:2px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.iki{grid-template-columns:1fr}}
+
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+
+/* görsel sahneleri */
+.foto-kap{position:relative;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#fff;line-height:0}
+.foto-kap img,.foto-kap canvas,.foto-kap svg{display:block;width:100%;height:auto}
+.foto-kap .ust{position:absolute;inset:0;width:100%;height:100%}
+.kirp > .ic{position:absolute}
+.foto-kap canvas{cursor:pointer;touch-action:manipulation}
+.uyari-not{font-size:13px;color:var(--metin-3);margin:6px 2px 0}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 0 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px}
+.altyazi b{color:var(--s11-yazi)}
+.hiz{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hiz span{font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#EEF1EE;color:var(--metin-2)}
+.hiz span.on{background:var(--s11);color:#fff}
+.hbilgi h3{color:var(--s11-yazi);margin:0 0 4px}
+.hbilgi ul{margin:4px 0 0;padding-left:20px;font-size:15.5px;color:var(--metin-2)}
+.hbilgi li+li{margin-top:4px}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--metin-3);margin-top:8px}
+.lejant span::before{content:"";display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:2px;background:var(--r)}
+
+/* omurgalı beyinleri */
+.beyin-kap img.katman{position:absolute;inset:0;opacity:0;transition:opacity .35s, filter .35s;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.beyin-kap img.katman.on{opacity:1}
+.beyin-kap img.taban{transition:filter .35s, opacity .35s}
+.beyin-kap.secili img.taban{filter:grayscale(1);opacity:.5}
+.beyin-adlar{position:absolute;left:0;right:0;bottom:11%;line-height:1.2}
+.beyin-adlar span{position:absolute;bottom:0;transform:translateX(-50%);font-weight:700;font-size:clamp(12px,1.6vw,18px);color:var(--metin);background:rgba(255,255,255,.85);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.parca-ser button{display:inline-flex;align-items:center;gap:8px}
+.parca-ser i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--r);border:1px solid rgba(0,0,0,.2)}
+.hangisi{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff;margin-top:12px}
+.hangisi .dort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.hangisi .dort button{min-height:44px;border-radius:10px;border:2px solid var(--cizgi);background:#fff;font-weight:700;color:var(--metin-2);cursor:pointer;font-size:15px;padding:0 4px}
+.hangisi .dort button.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.hangisi .dort button.yanlis{border-color:#C0392B;background:#FBE9E7}
+
+/* omurgalı vücut */
+.omurgali-kap img.sinir{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.omurgali-kap.parla img.sinir{opacity:1;animation:parla 1.6s ease-in-out infinite;filter:saturate(2.2) drop-shadow(0 0 5px #F2A900)}
+@keyframes parla{50%{filter:saturate(3) brightness(1.08) drop-shadow(0 0 12px #F28C00)}}
+.omurgali-kap svg.ust{pointer-events:none;transition:opacity .3s}
+.kesitler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px;max-width:980px}
+@media (max-width:640px){.kesitler{grid-template-columns:1fr}}
+.kesitler figure{margin:0;border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:8px}
+.kesitler figcaption{font-weight:700;text-align:center;font-size:15px;color:var(--s11-yazi);margin-bottom:4px}
+.kesitler svg{display:block;width:100%;height:auto}
+
+/* sınıflandırma */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px}
+.madde .sec2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:0 4px}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+
+/* karşılaştırma tablosu */
+.cipler{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.cip{min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--s11);background:#fff;color:var(--s11-yazi);font-weight:700;font-size:14.5px;cursor:pointer;text-align:left}
+.cip.sec{background:var(--s11);color:#fff}
+.cip-bank{position:sticky;top:0;z-index:5;background:var(--kart);padding:2px 0 6px;border-bottom:1px solid var(--cizgi)}
+.cip-bank .cip{min-height:40px;padding:4px 10px;font-size:14px}
+.cip-baslik{font-weight:700;color:var(--metin-2);font-size:14.5px;margin:10px 0 0}
+.tablo-kap{overflow-x:auto;margin:10px 0 6px}
+table.kt{border-collapse:collapse;width:100%;min-width:860px;font-size:14.5px}
+table.kt th,table.kt td{border:1px solid var(--cizgi);padding:6px 8px;text-align:left;vertical-align:top}
+table.kt thead th{background:var(--s11-acik);color:var(--s11-yazi);font-size:14.5px}
+table.kt tbody th{background:var(--kart-acik);white-space:nowrap;padding:0}
+table.kt tbody th button{display:block;width:100%;min-height:52px;border:0;background:transparent;text-align:left;padding:6px 8px;font:inherit;font-weight:700;color:var(--metin);cursor:pointer}
+table.kt tbody th button::after{content:" 👁";font-size:13px}
+table.kt tbody tr.goster th{background:var(--s11);}
+table.kt tbody tr.goster th button{color:#fff}
+table.kt tbody tr.goster td{background:#FBF8FD}
+.tgorsel{position:sticky;top:var(--bank-h,150px);z-index:4;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px;margin:10px 0 0}
+.tgorsel .baslik{font-weight:700;color:var(--s11-yazi);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tgorsel .baslik button{min-height:36px;border:1px solid var(--cizgi-2);background:#fff;border-radius:8px;cursor:pointer;font-weight:600;color:var(--metin-2)}
+.tgorsel .resimler{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.tgorsel figure{margin:0;width:min-content}
+.tgorsel .kes{height:min(230px,30vh);border:1px solid var(--cizgi);border-radius:10px;background-repeat:no-repeat;background-color:#fff}
+.tgorsel figcaption{font-size:13.5px;color:var(--metin-2);margin-top:3px;min-width:230px}
+table.kt td.bos{cursor:pointer;min-width:150px}
+table.kt td .yer{display:block;min-height:40px;border:2px dashed var(--cizgi-2);border-radius:8px;padding:6px 8px;color:var(--metin-3);font-weight:600}
+table.kt td .yer.dolu{border-style:solid;border-color:var(--s11);color:var(--metin);background:#fff}
+table.kt td.hedef .yer{border-color:var(--s11);background:var(--s11-acik)}
+table.kt td.dogru .yer{border-color:#2E7D3A;background:#E6F4E6}
+table.kt td.yanlis .yer{border-color:#C0392B;background:#FBE9E7}
+table.kt td.gizli{color:transparent;background:repeating-linear-gradient(45deg,#F6F6F3,#F6F6F3 6px,#EFEFEA 6px,#EFEFEA 12px)}
+table.kt tr.grup th{background:#EDE7F3;color:var(--s11-yazi);text-align:center;font-size:13.5px;letter-spacing:.04em}
+
+/* nöron grafiği */
+.grafik{max-width:860px;border:1px solid var(--cizgi);border-radius:14px;background:#fff;padding:10px}
+.grafik svg{display:block;width:100%;height:auto}
+.grafik .cubuk{cursor:pointer}
+.grafik .cubuk:hover rect.c,.grafik .cubuk.on rect.c{fill:var(--s11-yazi)}
+.ipucu{min-height:2.6em;font-size:15px;color:var(--metin-2);margin:6px 4px 0}
+
+/* bulmaca */
+.bulmaca{display:grid;gap:8px;margin-top:10px}
+.ipu{display:grid;grid-template-columns:44px 1fr minmax(170px,auto);gap:10px;align-items:center;border:2px solid var(--cizgi);border-radius:12px;padding:6px 10px;background:#fff;cursor:pointer}
+.ipu .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700}
+.ipu .k{font-weight:700;color:var(--s11-yazi);letter-spacing:.06em;min-height:36px;display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.ipu .k i{display:inline-grid;place-items:center;width:22px;height:28px;border-bottom:2px solid var(--cizgi-2);font-style:normal;font-size:15px}
+.ipu .k i.sifre{background:#FFE9A8;border-radius:4px}
+.ipu.hedef{border-color:var(--s11);background:var(--s11-acik)}
+.ipu.dogru{border-color:#2E7D3A;background:#F1F9F1;cursor:default}
+.ipu.yanlis{animation:salla .35s}
+@keyframes salla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (max-width:640px){.ipu{grid-template-columns:40px 1fr}.ipu .k{grid-column:2}}
+.kelime-bank{position:sticky;bottom:0;z-index:5;background:var(--kart);border-top:1px solid var(--cizgi);padding:2px 0 6px;margin-top:8px}
+.sifre-kutu{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;font-weight:700}
+.sifre-kutu i{display:inline-grid;place-items:center;width:38px;height:44px;border:2px solid #E0B94A;background:#FFF6D8;border-radius:8px;font-style:normal;font-size:22px;color:#5A4500}
+
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+table.ozet{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);width:18%}
+details.acil{margin-top:10px;border:1px solid var(--cizgi);border-radius:12px;background:#fff}
+details.acil summary{min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:700;color:var(--s11-yazi);cursor:pointer}
+details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Hayvanlarda Sinir Sistemi Farklılıkları</h1>
+    <p class="giris">Bir süngere, bir deniz anasına, bir solucana ve bir kuşa dokunsan hepsi aynı şekilde mi tepki verir? Sinir sistemini basitten karmaşığa doğru incele: uyarının nasıl yayıldığını izle, sinir şeridinin yerini ve omurgalı beyinlerini karşılaştır.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../sinirsel-iletim/">Sinirsel İletim</a> (nöron, sinaps) · <a href="../refleks/">Refleks</a></span>
+    <span>➡️ <b>Sonraki konu:</b> İnsanda Sinir Sistemi <span class="ince">(yakında)</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="omurgasiz"><span class="no">2</span>Basitten karmaşığa</button>
+    <button data-adim="sirt"><span class="no">3</span>Karın mı, sırt mı?</button>
+    <button data-adim="beyin"><span class="no">4</span>Omurgalı beyinleri</button>
+    <button data-adim="tablo"><span class="no">5</span>Karşılaştırma tablosu</button>
+    <button data-adim="ogrenme"><span class="no">6</span>Sinir sistemi ve öğrenme</button>
+    <button data-adim="bulmaca"><span class="no">7</span>Kavram bulmacası</button>
+    <button data-adim="sonuc"><span class="no">8</span>Sonuç</button>
+    <button data-adim="test"><span class="no">9</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="metin">Sünger, deniz anası, solucan, böcek, sürüngen ve kuş; hepsi çevresinden gelen uyarıları algılar. Peki bu canlılar dışarıdan gelen uyarıları <b>nasıl</b> algılar ve iletir? <span class="sayfa-no">(s. 64)</span></p>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="omurgasiz">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OMURGASIZLAR -->
+  <section class="bolum" id="b-omurgasiz">
+    <div class="kart">
+      <h2>Basitten karmaşığa: omurgasızlar</h2>
+      <p class="metin">Sinir sistemi, çevreden gelen uyarıların algılanmasını ve hızlı bir şekilde yanıt verilmesini sağlar; farklı canlı gruplarında yapısal olarak çeşitlilik gösterir. <span class="sayfa-no">(s. 70)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap kirp" id="omz-kap" style="aspect-ratio:1520/560"><div class="ic" style="width:105.263%;left:-2.632%;top:-30.357%">
+            <img src="omurgasiz.webp" width="1600" height="900" alt="Soldan sağa: sünger (sinir yok), deniz anası (vücuda yayılmış sarı sinir ağı), planarya (baştaki iki turuncu gangliyon ve iki sinir şeridi; enine sinirlerle ip merdiven), toprak solucanı (ip merdiven, her segmentte bir gangliyon), karınca (büyük baş gangliyonu ve gangliyon zinciri)">
+            <canvas class="ust" id="omz-tuval" width="1600" height="900" aria-label="Hayvanın üzerine dokunarak uyarı ver"></canvas>
+          </div></div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir. Sarı: sinirler, turuncu: gangliyonlar.</p>
+        </div>
+        <div>
+          <div class="serit" id="omz-ser">
+            <button data-k="1">Sünger</button><button data-k="2">Deniz anası</button><button data-k="3">Planarya</button><button data-k="4">Toprak solucanı</button><button data-k="5">Karınca</button>
+          </div>
+          <p class="ince" style="margin:0">Bir hayvan seç, sonra görselde <b>vücudunun herhangi bir yerine dokun</b>: oraya bir uyarı (ör. dokunma) gelmiş olsun. Uyarının nasıl yayıldığını izle.</p>
+          <div class="satir" style="margin-top:8px">
+            <button class="dugme ana" id="omz-uyar">⚡ Uyarı ver</button>
+            <button class="dugme" id="omz-tekrar">↺ Temizle</button>
+          </div>
+          <div class="altyazi" id="omz-yazi">Önce bir hayvan seç.</div>
+          <div class="hiz" id="omz-hiz"><span data-h="yok">Sinir yok</span><span data-h="yavas">Yavaş, her yöne</span><span data-h="hizli">Hızlı, yönlendirilmiş</span></div>
+          <div class="lejant"><span style="--r:#E8541E">uyartı merkeze gidiyor</span><span style="--r:#2D6FD6">yanıt bölgeye dönüyor</span></div>
+        </div>
+      </div>
+      <div class="hbilgi kart" id="omz-bilgi" style="margin-top:14px;background:var(--kart-acik)"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sirt">Sinir şeridinin yerine bak →</button></div>
+  </section>
+
+  <!-- 3. KARIN MI SIRT MI -->
+  <section class="bolum" id="b-sirt">
+    <div class="kart">
+      <h2>Sinir şeridi: karında mı, sırtta mı?</h2>
+      <p class="metin">Omurgasızlarda sinir şeridi genellikle sindirim kanalının önünde bulunur ve <b>karın bölgesinden</b> geçer. Omurgalı hayvanlarda sinir şeridi (omurilik) sindirim kanalının arkasında, vücudun <b>sırt tarafında</b> bulunur. <span class="sayfa-no">(s. 70)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap omurgali-kap" id="omg-kap">
+            <img src="omurgali.webp" width="1600" height="900" alt="Yandan görünüşte balık, kaz ve insan: sarı beyin ve omurilik vücudun sırt tarafında, gri sindirim kanalı karın tarafında">
+            <img class="sinir" src="omurgali-sinir.webp" width="1600" height="900" alt="">
+            <svg class="ust" id="omg-svg" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <div class="satir">
+            <button class="dugme on" id="omg-parla">✨ Sinir sistemini parlat</button>
+            <button class="dugme on" id="omg-etiket">🏷️ Etiketler</button>
+          </div>
+          <div class="altyazi">Balıkta, kazda ve insanda <b>beyin ve omurilik</b> (merkezî sinir sistemi) vücudun <b>sırt tarafında</b>, sindirim kanalının arkasında uzanır. Sindirim kanalı ise <b>karın tarafındadır</b>.</div>
+          <p class="yonlendir">Omurgasızlarda durum tersinedir. Aşağıdaki enine kesitlerde karşılaştır.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Enine kesitte karşılaştır</h3>
+      <div class="kesitler">
+        <figure><figcaption>Omurgasız (toprak solucanı)</figcaption><svg viewBox="0 30 400 260" id="kesit-omz"></svg></figure>
+        <figure><figcaption>Omurgalı (balık)</figcaption><svg viewBox="0 30 400 260" id="kesit-omg"></svg></figure>
+      </div>
+      <p class="ince" style="margin:6px 0 0">Kesitler şematik olarak kodla çizilmiştir; yalnızca sinir şeridi ile sindirim kanalının yerini gösterir.</p>
+    </div>
+    <div class="kart">
+      <h3>Sinir şeridi nerede?</h3>
+      <p class="ince" style="margin:0">Her canlı için sinir şeridinin vücudun hangi tarafında olduğunu seç.</p>
+      <div class="siniflar" id="sirt-sinif"></div>
+      <p class="puan" id="sirt-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="beyin">Omurgalı beyinlerini karşılaştır →</button></div>
+  </section>
+
+  <!-- 4. OMURGALI BEYİNLERİ -->
+  <section class="bolum" id="b-beyin">
+    <div class="kart">
+      <h2>Omurgalı beyinlerini karşılaştır</h2>
+      <p class="metin">En gelişmiş sinir sistemi yapısı omurgalılarda görülür. Sinir sistemi <b>merkezî</b> ve <b>çevresel</b> olarak ikiye ayrılır; beyin ve omurilik merkezî sinir sistemini oluşturur. Beyin, canlı grupları arasında farklılık gösterir. <span class="sayfa-no">(s. 70)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap beyin-kap kirp" id="beyin-kap" style="aspect-ratio:1480/680"><div class="ic" style="width:108.108%;left:-5.405%;top:-20.588%">
+            <img class="taban" src="beyinler.webp" width="1600" height="900" alt="Üstten görünüşte dört omurgalı beyni, soldan sağa balık, sürüngen, kuş, memeli. Yeşil koklama lobu, pembe beyin yarım küresi, sarı optik lop, kahverengi beyincik, gri omurilik">
+            <img class="katman" data-p="koklama" src="beyin-koklama.webp" width="1600" height="900" alt="">
+            <img class="katman" data-p="yarimkure" src="beyin-yarimkure.webp" width="1600" height="900" alt="">
+            <img class="katman" data-p="optik" src="beyin-optik.webp" width="1600" height="900" alt="">
+            <img class="katman" data-p="beyincik" src="beyin-beyincik.webp" width="1600" height="900" alt="">
+            <img class="katman" data-p="omurilik" src="beyin-omurilik.webp" width="1600" height="900" alt="">
+            <div class="beyin-adlar"><span style="left:13.95%">Balık</span><span style="left:37.56%">Sürüngen</span><span style="left:61.08%">Kuş</span><span style="left:85.53%">Memeli</span></div>
+          </div></div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir; beyinler üstten görünüştedir ve ölçekli değildir.</p>
+        </div>
+        <div>
+          <div class="serit parca-ser" id="parca-ser">
+            <button data-k="koklama"><i style="--r:#8CCB8A"></i>Koklama lobu</button>
+            <button data-k="yarimkure"><i style="--r:#F2A3B8"></i>Beyin yarım küresi</button>
+            <button data-k="optik"><i style="--r:#F2D35E"></i>Optik lop</button>
+            <button data-k="beyincik"><i style="--r:#9A7A68"></i>Beyincik</button>
+            <button data-k="omurilik"><i style="--r:#C9D0D6"></i>Omurilik</button>
+          </div>
+          <div class="altyazi" id="parca-yazi">Bir bölüme dokun: dört beyinde birden parlar. Büyüklüğünü karşılaştır.</div>
+        </div>
+      </div>
+      <div class="hangisi" id="hangisi"></div>
+      <div class="bilgikutu"><b class="bk">Bilgi kutusu</b>Omurgalıların sinir sistemlerini karşılaştırmak için <b>beyin kütlesinin vücut kütlesine oranına</b> bakılır. Bu oran ne kadar fazla ise beyin o kadar gelişmiş demektir. Bu durum; daha hızlı ve doğru tepki verebilmeyi, bilginin depolanması için daha büyük bir kapasitenin olmasını, karmaşıklığın artmasını ve ilişki kurma yeteneğinin gelişmesini sağlar. <span class="sayfa-no">(s. 70)</span></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="tablo">Karşılaştırma tablosunu doldur →</button></div>
+  </section>
+
+  <!-- 5. KARŞILAŞTIRMA TABLOSU -->
+  <section class="bolum" id="b-tablo">
+    <div class="kart">
+      <h2>Sinir Sistemi Karşılaştırma Tablosu</h2>
+      <p class="metin">İncelediğin canlılarda sinir sisteminin <b>organizasyon düzeyini</b> (sinir ağı, gangliyon, sinir kordonu, merkezî sinir sistemi) ve <b>özelleşmiş yapıları</b> (beyin, duyu organları) tabloya yerleştir. <span class="sayfa-no">(6. Etkinlik, s. 68)</span></p>
+      <p class="ince" style="margin:0"><b>Görsellere bakarak doldur:</b> tablodaki canlı grubunun adına (👁) dokun; o grubun sinir sistemi görseli tablonun üstünde açılır (kitapta s. 66-67). Sonra aşağıdan bir kart seç ve tablodaki boş kutuya dokun. Bir kart birden çok satırda kullanılabilir. Yanlış yerleştirdiysen kutuya yeniden dokunup başka kart koy.</p>
+      <div class="cip-bank">
+      <div class="cip-baslik">Organizasyon düzeyi kartları</div>
+      <div class="cipler" id="cip-org"></div>
+      <div class="cip-baslik">Özelleşmiş yapı kartları</div>
+      <div class="cipler" id="cip-oz"></div>
+      </div>
+      <div class="tgorsel" id="tgorsel"><p class="ince" style="margin:0">Tablodan bir canlı grubunun adına dokun; görseli burada açılır.</p></div>
+      <div class="tablo-kap">
+        <table class="kt" id="kt">
+          <thead><tr><th>Canlı grubu</th><th>Sinir sisteminin organizasyon düzeyi</th><th>Özelleşmiş yapılar (beyin, duyu organları vb.)</th><th>Uyaranlara verilen örnek tepkiler</th><th>Benzerlik / farklılık çıkarımı</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="satir">
+        <button class="dugme ana" id="kt-kontrol">✓ Kontrol et</button>
+        <button class="dugme" id="kt-goster">Cevapları göster</button>
+        <button class="dugme" id="kt-sifirla">↺ Sıfırla</button>
+        <span class="puan" id="kt-puan"></span>
+      </div>
+      <p class="ince" style="margin:8px 0 0">Tepki ve çıkarım sütunları kontrol ettikten sonra açılır. Kitapta bu sütunları sen dolduruyorsun; buradaki örnekler yalnızca birer öneridir.</p>
+    </div>
+    <div class="kart">
+      <h3>Tablodan çıkarımlar <span class="sayfa-no">(s. 69)</span></h3>
+      <details class="acil"><summary>Hangi canlılarda sinir sistemi daha basit yapıdadır?</summary><div>Süngerlerde sinir sistemi yoktur; sölenterlerde en basit yapı olan ağsı sinir sistemi bulunur. Yassı ve yuvarlak solucanlarda ip merdiven sinir sistemiyle ilk merkezleşme (beyin görevi yapan gangliyonlar) görülür.</div></details>
+      <details class="acil"><summary>Hangi canlılarda gangliyon, sinir kordonu veya merkezî sinir sistemi görülür?</summary><div><b>Gangliyon:</b> yassı ve yuvarlak solucanlar (baştaki iki gangliyon), toprak solucanı ve eklem bacaklılar (her segmentte bir gangliyon). <b>Merkezî sinir sistemi</b> (beyin ve omurilik): balıklar, sürüngenler, kuşlar, memeliler.</div></details>
+      <details class="acil"><summary>Beyin ve duyu organları hangi gruplarda daha gelişmiştir?</summary><div>Omurgalılarda; en ileri düzey kıvrımlı, yüzey alanı geniş beyni olan memelilerdedir. Omurgasızlar içinde eklem bacaklıların baş gangliyonları büyük, duyu organları gelişmiştir.</div></details>
+      <details class="acil"><summary>Sinir sistemi basitten gelişmişe doğru değiştikçe tepkiler nasıl değişir?</summary><div>Ağsı sistemde uyarı çok yavaş, dalgalar hâlinde yayılır ve canlı tüm vücuduyla tepki verir. İp merdiven sistemde iletim daha hızlıdır, tepki yönlendirilmiştir ve uyaranın geldiği bölgeye özgü bir hareket yapılır. Omurgalılarda uyarılar hızlı değerlendirilir ve karmaşık davranışlar ortaya çıkar; memelilerde öğrenme, hafıza, problem çözme ve karar verme çok daha gelişmiştir.</div></details>
+      <details class="acil"><summary>Yapısal farklılıkların çevreye uyumda etkisi nedir?</summary><div>Örnekler: beyinciğin büyüklüğü hareket yeteneğine göre değişir; uçan kuşlarda ve yüzen balıklarda büyük, sürüngenlerde küçüktür. Koku ile yön bulan balıklarda koklama lobu büyüktür. Ortak nokta: hepsinde sinir hücreleri uyartı iletir; farklılıklar canlının yaşadığı ortama ve hareket biçimine uyum sağlar.</div></details>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="ogrenme">Sinir sistemi ve öğrenme →</button></div>
+  </section>
+
+  <!-- 6. ÖĞRENME -->
+  <section class="bolum" id="b-ogrenme">
+    <div class="kart">
+      <h2>Küçük bir beyin, büyük işler: meyve sineği</h2>
+      <p class="metin">Bilim insanlarının uzun yıllar süren çalışmalarının sonunda meyve sineğinin (<i>Drosophila melanogaster</i>) beyin haritası çıkarılmıştır. Haritada yaklaşık <b>139 000 nöron</b> bulunduğu tespit edilmiştir. En çok sinaps oluşturan nöronların büyük bölümünün beynin <b>öğrenme merkeziyle</b> bağlantılı olduğu görülmüştür. Meyve sineklerinin gördüğü her nesneyi tanıyabildiği ve bir hesaplama yapıp karar verebildiği de belirlenmiştir. <span class="sayfa-no">(s. 65)</span></p>
+      <p class="metin">Sinir sistemi; uyaranları algılama, yorumlama ve tepki oluşturma süreçlerini yönetir. <b>Sistem karmaşıklaştıkça öğrenme kapasitesi de artar.</b> Nöronlar arası bağlantıların (sinapsların) fazla olması bilginin yorumlanmasını ve depolanmasını sağlar. Öğrenme, mevcut bağlantıların güçlenmesi veya yenilerinin kurulmasıyla gerçekleşir. <span class="sayfa-no">(s. 65)</span></p>
+      <h3 style="margin-top:14px">Nöron sayılarını karşılaştır</h3>
+      <div class="grafik"><svg id="grafik" viewBox="0 0 760 330" role="img" aria-label="Bazı canlılarda yaklaşık nöron sayıları, logaritmik ölçek"></svg></div>
+      <p class="ipucu" id="grafik-ipucu">Bir çubuğa dokun.</p>
+      <div class="ekbilgi"><span class="eb">Ek bilgi (kitapta yok)</span>Meyve sineği dışındaki sayılar bilimsel kaynaklarda verilen <b>yaklaşık</b> değerlerdir. Eksen <b>logaritmiktir</b>: her çizgi bir öncekinin 10 katıdır. Bu yüzden insan beynindeki nöron sayısı (yaklaşık 86 milyar), meyve sineğininkinin yaklaşık 600 000 katı olduğu hâlde çubuklar yan yana sığar.</div>
+    </div>
+    <div class="kart">
+      <h3>Metinden yararlanarak düşün <span class="sayfa-no">(s. 65)</span></h3>
+      <details class="acil"><summary>Bilim insanları meyve sineğinin beyin haritasını çıkararak hangi sonuçlara ulaşmışlardır?</summary><div>Beyinde yaklaşık 139 000 nöron vardır; en çok sinaps oluşturan nöronların büyük bölümü öğrenme merkeziyle bağlantılıdır. Sinek gördüğü nesneleri tanıyabilir, hesaplama yapıp karar verebilir. Çok az nörondan oluşan basit bir beyin pek çok karmaşık işi yapabilmektedir.</div></details>
+      <details class="acil"><summary>Küçük bir beyne rağmen karmaşık davranışları yapabilmesindeki etken nedir?</summary><div>Nöron sayısı az olsa da nöronlar arasında çok sayıda sinaps (bağlantı) vardır ve bu bağlantıların büyük kısmı öğrenme merkezine bağlıdır. Bağlantıların çokluğu bilginin yorumlanmasını ve depolanmasını sağlar.</div></details>
+      <details class="acil"><summary>Sinir sisteminin gelişmişlik düzeyi ile öğrenme kapasitesi arasında nasıl bir ilişki vardır?</summary><div>Sistem karmaşıklaştıkça öğrenme kapasitesi artar. Basit yapılı canlılarda (ör. deniz anası) öğrenme sınırlıdır. Arı ve karınca gibi sosyal böceklerde beyin küçük olmasına rağmen öğrenme yeteneği bulunur. Memeliler deneyim yoluyla yeni davranışlar geliştirir ve problem çözebilir.</div></details>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="bulmaca">Kavram bulmacasına geç →</button></div>
+  </section>
+
+  <!-- 7. BULMACA -->
+  <section class="bolum" id="b-bulmaca">
+    <div class="kart">
+      <h2>Kavram bulmacası</h2>
+      <p class="metin">Kitaptaki Kontrol Noktası bulmacasının ipuçları. Bir ipucuna dokun, sonra aşağıdaki kelimelerden doğru olanı seç. Sarı kutulardaki harfler şifreyi oluşturur. <span class="sayfa-no">(s. 71)</span></p>
+      <div class="bulmaca" id="bulmaca-liste"></div>
+      <div class="kelime-bank"><div class="cip-baslik">Kelimeler</div>
+      <div class="cipler" id="kelimeler"></div></div>
+      <div class="sifre-kutu" id="sifre">Şifre: </div>
+      <p class="ince" id="bulmaca-durum" style="margin:6px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 8. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:22px">Özet tablo</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Canlı grubu</th><th>Sinir sistemi</th><th>Uyarının iletimi ve tepki</th></tr></thead>
+          <tbody>
+            <tr><th>Süngerler</th><td>Sinir sistemi yoktur.</td><td>Uyarılar kimyasal yolla hücreden hücreye iletilir.</td></tr>
+            <tr><th>Sölenterler</th><td>Ağsı sinir sistemi: bütün vücuda yayılmış, birbirine bağlı nöronlar (en basit yapı).</td><td>Uyarı her bölgeye çok yavaş ve dalgalar hâlinde iletilir; canlı tüm vücuduyla tepki verir.</td></tr>
+            <tr><th>Yassı ve yuvarlak solucanlar</th><td>İp merdiven: başta beyin görevi gören iki gangliyon, iki sinir şeridi ve enine sinirler.</td><td>İletim daha hızlı, tepki yönlendirilmiş; uyaranın geldiği bölgeye özgü hareket.</td></tr>
+            <tr><th>Toprak solucanı, eklem bacaklılar</th><td>Her segmentte bir gangliyon; eklem bacaklılarda baş gangliyonları büyük, duyu organları gelişmiş.</td><td>Arı, karınca gibi sosyal böceklerde öğrenme yeteneği bulunur.</td></tr>
+            <tr><th>Omurgalılar</th><td>Merkezî (beyin + omurilik) ve çevresel sinir sistemi; omurilik sırt tarafında.</td><td>Uyarılar hızlı değerlendirilir, karmaşık davranışlar ortaya çıkar; memelilerde kıvrımlı beyin ile öğrenme, hafıza, problem çözme.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>Omurgasızlarda sinir şeridi genellikle sindirim kanalının önünde, <b>karın</b> bölgesindedir; omurgalılarda omurilik sindirim kanalının arkasında, <b>sırt</b> tarafındadır.</li>
+        <li>Balıklarda beyin yarım küreleri tam olarak ayrılmamıştır; sürüngen, kuş ve memelilerde beyin iki yarım küreye ayrılmıştır.</li>
+        <li>Koklama lobu balıklarda büyük, memelilerde küçüktür. Beyincik hareket yeteneğine göre değişir: balık, kuş ve memelilerde büyük; sürüngenlerde küçüktür.</li>
+        <li>Sinir sistemi karmaşıklaştıkça tepkiler hızlanır, yönlendirilir ve öğrenme kapasitesi artar.</li>
+      </ul>
+      <p class="yonlendir">İnsanın sinir sistemi (beyin bölümleri, omurilik, çevresel sinir sistemi) bir sonraki sayfada ayrıntılı işlenecek: <b>İnsanda Sinir Sistemi</b> <span class="ince">(yakında)</span>.</p>
+      <button class="btn btn-ana" data-git="test" style="margin-top:12px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 9. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test-sorular"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.6 Hayvanlarda Sinir Sistemi Farklılıkları. Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Omurgasız, omurgalı ve beyin görselleri yapay zekâ ile üretilmiştir; kesitler, grafik ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+var ANLIK = /[?&]anlik/.test(location.search);
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+function seritSec(sel, k) { document.querySelectorAll(sel + ' button').forEach(function (x) { x.classList.toggle('on', x.dataset.k === String(k)); }); }
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+
+/* ---------- bölümler ---------- */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (!ANLIK) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Bir deniz anasının tek bir dokunacına dokunulursa ne olur?',
+    c: ['Yalnızca dokunulan dokunaç hareket eder', 'Uyarı yavaşça her yöne yayılır, deniz anası tüm vücuduyla tepki verir', 'Uyarı önce beynine gider, beyin karar verir', 'Hiçbir tepki vermez'], d: 1,
+    a: 'Sölenterlerde ağsı sinir sistemi vardır; uyarı vücudun her bölgesine çok yavaş ve dalgalar hâlinde iletilir, canlı tüm vücuduyla tepki verir (s. 70).', git: 'omurgasiz' },
+  { s: 'Süngerlerde uyarı nasıl iletilir?',
+    c: ['Ağsı sinir sistemiyle', 'İp merdiven sinir sistemiyle', 'Sinir sistemi yoktur; uyarı kimyasal yolla hücreden hücreye iletilir', 'Omurilik aracılığıyla'], d: 2,
+    a: 'Süngerlerde sinir sistemi yoktur. Uyarılar kimyasal yolla hücreden hücreye iletilir (s. 70).', git: 'omurgasiz' },
+  { s: 'Toprak solucanında sinir şeridi vücudun hangi tarafındadır?',
+    c: ['Sırt tarafında, sindirim kanalının arkasında', 'Karın tarafında, sindirim kanalının önünde', 'Tam ortada, sindirim kanalının içinde', 'Yalnızca baş bölgesinde'], d: 1,
+    a: 'Omurgasızlarda sinir şeridi genellikle sindirim kanalının önünde bulunur ve karın bölgesinden geçer; omurgalılarda ise sırt tarafındadır (s. 70).', git: 'sirt' },
+  { s: 'Koklama lobu hangisinde beynin geri kalanına göre daha büyüktür?',
+    c: ['Balık', 'Memeli', 'İkisinde de aynı', 'Hiçbirinde koklama lobu yoktur'], d: 0,
+    a: 'Koklama lobu balıklarda büyük, memelilerde küçüktür (s. 70).', git: 'beyin' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('omurgasiz'); });
+
+/* =====================================================================
+   2. OMURGASIZLAR: uyarının yayılması
+   ===================================================================== */
+// 400×225 ızgara (her hücre görselde 4×4 px). Değer: 0 boş, 1-5 hayvan; +8 sinir.
+var IZGARA_RLE = 'a18998d4a394d3a2d3a391d3a2d1a2d2a389d8a2d2a387d2a1d8a1d2a385d2a3d11a384d2a2d1l1d4l1d6a382d3a1d2l1d4l1d6a381d3a2d1l2d4l2d6a313c6a60d2a3d2l2d4l2d7a306c17a55d2a2d3l1d6l2d1l2d3a36e3a264c4a5c15a50d3a1l2d1l2d6l2d1l2d4a33e9a257c5a2c11k3c8a47d4a1l2d1l2d6l2d1l2d5a32e11a253c8k1c4k12c8a44d6l2d1l2d6l2d1l2d6a31e7m3e2a251c6k4c5k8c3k1c1k1c6a42d5l1d1l2d1l2d6l2d1l2d1l2d4a30e6m5e3a247c8k3c6k1c5k3c3k4c6a39d6l1d2l4d1l1d2l1d1l4d2l2d5a29e4m1e2m5e3a245c8k3c3a3k2a4c2k10c6a37d7l2d1l6d2l6d1l2d7a28e4m2e2m4e4a243c2a2c7a2c2a2k3a6c1k3c4k3c6a35d2a3d4l7d4l7d6a1d2a28e2m1e1m1e4m3e4a241c2a2c7a4c2k2c1k2a6c1k2c5k2c7a34d2a2d2l1d3l6d4l6d3l1d3a2d2a27e2m4e4m4e3a179b5a55c7k2c1a6c1k2c3k2c6k2c6k3c6a32d7l10d4l10d7a27e2m4e3m6e2a175b13a50c2a1c2k4c1a7k2c2a3k2c1a2c2k2c6k5c5a32d7l9d4l9d8a28e2m4e3m5e3a168b26a42c4k4c3a5c1k3a6k2a4k2c7k6c4a31d10l6d4l6d10a29e3m5e1m5e4a164b6a1b25a38c4k3c1a2c1a4c1k4a8k3c2k2c7k2c2k4c3a31d7l7d6l7d8a30e3m10e4a162b35a36c4k2c3a2c1a2c2k2c1k2a8k2c2k4c6k2c4k3c3a30d6l3d1l3d8l3d1l3d6a31e3m5e2m4e4a160b37a35c3k2c3a2c6a3k2a9k1c1k5c6k2c6k2c3a30d9l3d8l3d9a33e2m5e4m2e4a159b36a1b2a33c3k2c3a3c5a4k2a9k4c1k3c5k3c5k2c3a31d9l2d8l2d9a34e3m4e4m2e5a158b2a1b37a31c3k3c2a2c1k3c3a4k3a8k3c3k2c5k4c5k1c4a30d9l2d8l2d9a35e3m3e4m3e5a156b41a30c4k2c2a2c1k4c3a3k5c1a4c2k2c5k2c4k5c4k1c5a30d8l2d8l2d8a36e4m3e3m3e5a156b3a1b33a1b4a29c4k2c2a1c1k3c1k1c6k2c1k4c5k2c5k3c3k2c1k3c3k1c5a30d5l1d2l2d8l2d2l1d5a37e4m3e3m2e5a155b4a1b38a28c5k2c2a1k3a2k2c4k2c4k5c1k2c7k2c3k2c2k6c6a30d4l6d6l6d4a38e5m2e3m2e5a155b43a28c5k2c2k3a3k2c3k3c6k6c8k5c5k4c7a29d4l18d4a39e4m2e3m2e6a154b43a27c6k6a3c1k2c2k3c10k4c8k4c7k3c6a29d7l12d7a39e4m3e2m2e6a153b10a2b33a26c6k4c2a2c2k2c1k3c11k5c8k4c7k2c7a28d7l2d8l2d7a40e4m2e2m2e6a21f1a131b11a5b29a25c7k3c3a2c2k5c12k2c1k3c7k5c6k3c6a28d3l2d1l3d8l3d1l2d3a40e4m2e1m3e6a21f3a129b14a4b27a25c7k2c8k4c13k2c2k3c5k2c2k4c4k4c5a28d4l6d6l6d4a41e3m2e1m3e7a21f4a126b46a24c7k4c6k5c12k2c4k3c3k3c4k3c2k2c1k2c6a27d3l20d3a41e3m2e2m2e7a23f4a124b13a2b32a23c6k6c3k4c1k2c11k3c5k3c1k3c6k3c1k2c2k2c5a27d6l14d7a40e3m3e2m2e7a24f3a122b14a2b32a23c6k2c2k3c1k3c1a2k3c9k3c7k5c8k5c2k2c5a26d7l3d8l3d7a40e4m2e2m2e7a26f3a119b14a3b33a22c5k2c4k5c5k2c7k4c9k3c10k3c4k2c4a26d3l2d2l3d8l3d2l2d3a41e3m2e2m2e2m2e3a27f3a118b10a1b1a1b1a3b33a22c4k3c5k3c7k2c5k3c11k3c10k3c4k3c4a25d4l6d8l6d4a41e3m9e4a12f7a9f3a116b9a5b2a1b35a20c5k2c6k2c8k3c3k3c13k2c10k2c6k2c4a25d4l21d3a41m10e1m2e3a12f11a7f2a115b8a9b35a20c5k2c6k2c9k2c2k2c15k2c10k2c6k2c4a25d3l1d2l16d1l2d4a40e1m5e2m2e6a18f7a6f2a114b8a9b1a1b34a20c4k2c6k2c10k4c15k2c11k2c6k2c4a24d5a1d1l3d10l3d7a40m1e3m2e2m2e6a23f4a4f2a114b7a12b34a20c4k2c6k2c10k4c15k2c11k2c6k2c3a25d1a1d2a2d1l3d10l3d7a40m1e3m2e1m3e1m2e3a25f4a2f3a52f3a58b7a15b31a20c4k2c7k1c11k3c15k1c12k2c6k1c4a25d1a1d5l3d10l3d2l2d3a41m12e3a27f3a2f2a50f6a57b7a15b31a20c4k2c19k3c14k2c11k2c6k2c4a25d4l6d10l7d3a41m9e2m2e2a28f6a49f8a56b9a12b33a19c5k2c19k2c14k2c19k2c4a24d4l24d4a40m1e2m2e2m2e6a29f6a1f8a38f9a56b9a12b33a20c14k1c10k2c13k2c10k2c13a25d4l1d2l18d2l1d4a39e1m1e2m2e2m2e6a30f15a36f6a1f4a55b5a1b3a12b33a21c6k1c6k1c10k2c13k2c10k2c12a26d7l3d12l3d7a39e1m9e2m2e2a31f6n5f4a3f9a22f6a3f3a54b6a1b2a13b33a21c6k2c16k2c13k2c10k1c6k1c6a26d7l3d12l3d7a39m2e2m9e3a31f5n7f3a1f13a19f6a4f3a54b6a1b2a11b35a22c6k2c16k2c11k3c9k2c12a27d1a1d1l1d3l3d12l3d3l1d4a38e4m2e2m2e2m1e3a31f4n8f7a3n1f8a15f7a5f3a54b6a14b35a23c5k2c16k2c11k2c10k2c4k2c5a27d2a1d1l7d12l7d4a38e4m2e1m2e7a31f4n8f9n2f9a13f17a53b9a13b33a25c4k1c16k2c11k2c10k2c4k1c4a29d1a2d2l25d4a38m2e2m2e1m2e7a30f4n11f7n5f9a9f19a51b11a11b34a28c1k2c15k2c11k2c10k1c7a32d1a2l28d1a1d1a37e2m9e1m2e3a30f4n13f5n3f13a6f24a47b12a10b34a29k2c1a1c13k2c11k2c10k1c2a2c2a33d1a1d5l3d14l3d3l1d1a1d1a37e1m2e2m8e4a29f5n20f3n1f11a4f27a45b11a11b34a29k2a4c4a2c5k2c11k2c9k2c1a3c2a33d1a1d2a1d2l3d1a1d12l3d5a1d2a35e5m3e1m2e3m1e2a30f3n9f4n8f5n1f11a2f7a3f19a44b12a9b35a29k2c1a3c3a3c5k2c11k2c5a4k2a3c3a32d2a1d2a1d2l3d1a1d12l3d8a35e3a2m2e2m2e6a30f3n9f6n7f4n1f5n2f1n1f9n1f1a1f22a43b12a9b35a29k2c1a3c3a3c3k1c1k2c11k2c1k1c3a4k2a3c1k1c1a32d2a1l2d3l3d1a1d12l3d3l2d3a35e3a2m2e2m2e6a29f4n2f4n2f8n8f2n2f5n3f9n1f1n2f23a41b12a8b36a29k2c1a3c3a3c5k2c11k2c5a4k2a3c1k1c1a32d4l9d10l9d4a34e4a1e1m2e1m3e6a29f4n1f5n2f9n12f4n2f9n4f25a40b12a8b36a29k2c1a3c3a3c5k2c11k2c5a4k2a3c3a32d5l27d4a34e6m2e1m2e7a29f10n1f4a3f4n2f2n8f3n2f9n3f27a39b12a8b36a29k2c1a3c2a4c5k2c11k2c2k1c3a3k2c1a2c3a32d1a1d1l3d1l22d1l3d3a34e5m2e2m2e7a29f14a4f4n2f4n13f6n3f29a38b12a8b37a28k2a4c2a4c5k2c11k2c2k1c3a3c1k1c1a2c3a32d1a1d1l1d3l3d1a1d14l3d3l1d3a33e6m2e1m3e6a30f12a7f3n2f5n15f1n4f10n2f18a38b12a8b37a28k2a4c2a3c2k2c2k1c12k2c2k1c3a3c1k1c1a3c2a32d1a1d2a1d2l3d16l3d7a33e6m2e1m2e7a30f10a9f3n2f6n3f2n14f10n1f20a38b11a7b38a27c1k1c1a3c3a3c2k2c2k1c12k2c6a3c1k2a3c2a32d1a1d2a1d2l3d16l3d7a32e6m2e2m2e6a31f9a10f3n2f7n1f5n12f9n4f6n2f11a37b11a7b38a27c1k1c1a3c3a3c2k2c1k2c12k2c7a3k2a3c2a32d1a1d2a1d2l3d16l3d3l1d4a31e4a1e1m2e2m2e6a31f9a3f11n1f7n1f6n2f5n3f9n4f20a37b11a6b39a27k2a4c2a4c2k2c1k2c13k2c6a3k2a3c3a31d3l2d2l3d16l3d2l2d4a31e4a1e1m2e2m2e6a31f9a1f21n2f5n2f15n4f5n2f6n1f9a36b11a6b39a26c1k2a3c3a3c3k2c1k2c13k2c6a3c1k1c1a2c3a31d4l12d3l13d5a31e5m2e2m2e6a32f31n2f6n2f13n5f5n2f6n1f1n1f7a36b12a4b39a27k2c1a3c3a2c4k4c14k2c7a2c1k2a3c3a30d4l28d5a30e5m3e2m2e6a35f23a2f3n2f7n2f12n11f6n4f7a35b14a3b39a26c1k2a4c2a3c4k4c14k2c7a3k2c1a2c3a30d3l3d1l3d3l11d2l3d2l2d4a30e4m3e2m2e7a34f3a3f3a7f7a4f12n1f13n10f5n3f10a34b14a3b39a26c1k1c1a3c3a2c7k2c15k1c8a2c1k1c1a3c2a30d2l2d3l3d16l3d3l2d3a30e4m2e2m2e7a35f1a5f2a5f9a6f26n2f2n7f2n3f4n2f5a34b14a3b39a25c1k2a4c3a1c5k1c2k1c16k2c7a2c1k2a3c3a29d4a1d2l3d16l3d8a29e1m1e3m2e1m3e7a40f3a4f9a8f25n2f3n6f2n3f2n3f7a34b13a3b38a26c1k1c1a3c3a2c4k2c1k2c16k2c8a2k2c1a3c2a29d4a1d2l3d16l3d5a1d2a29e1m2e1m3e1m2e7a40f3a3f10a10f24n3f3n2f5n7f8a34b13a2b39a25c1k1c1a4c2a2c5k1c2k2c16k2c2k1c5a2c1k1c1a3c3a28d4a1d2l3d16l3d5a1d2a28e2m9e3m1e2a41f3a2f8a14f10a8f5n1f1n1f3n3f5n11f3a34b13a3b38a25k2a4c3a2c7k3c16k2c2k1c5a3k2a4c2a28d3l2d2l4d14l4d2l2d1a1d2a28e2m1e2m9e3a40f4a2f5a18f9a10f9n4f4n2f1n3f1n4f3a34b14a2b38a24k2c1a4c3a2c7k2c18k1c2k1c5a3c1k1c1a3c3a27d4l28d2a1d1a29e1m1e3m2e2m2e2m1e2a41f3a2f4a21f8a11f9n3f4n3f2n2f8a34b13a2b38a23c1k1c1a5c2a3c7k2c18k2c2k1c4a3c1k2a4c2a27d5l27d4a28e2m2e2m2e1m2e6a40f4a2f3a22f3a1f5a13f15n1f3n1f7a35b13a1b38a24k2a5c3a3c7k2c18k2c2k2c3a4k2a4c3a26d4l2d1l3d5l7d4l3d1l3d3a28e1m7e1m2e5a41f4a2f3a22f3a3f3a16f22a38b51a23c1k1c1a5c2a5c5k2c19k2c3k1c3a4c1k1c1a4c3a25d3l2d3l2d16l3d2l2d3a28e1m1e2m7e5a40f4a2f4a22f3a3f3a21f13a42b51a22c1k1c1a6c2a5c5k2c19k2c7a5k2a4c3a25d8l3d15l2d8a27e5m7e5a35f7a4f3a23f3a3f3a24f5a47b51a22c1k1a6c3a5c5k2c20k1c4k1c2a5k2c1a4c2a25d8l3d14l3d8a27e5m2e2m6e1a34f8a5f3a24f3a2f3a24f5a48b50a21c1k1c1a6c2a6c5k1c21k1c4k2c2a4c1k1c1a4c3a24d4l1d3l3d14l3d8a27e1m1e3m2e1m3e2m1e2a35f1a11f3a25f7a24f6a47b50a21k2a7c2a6c1k1c2k2c21k2c3k2c2a4c1k2a5c2a25d3l28d4a26e3m1e2m2e1m2e3m1e1a47f4a26f6a25f12a40b49a21c1k1c1a6c3a5c2k1c2k2c21k1c9a4k2a5c2a25d4l26d4a27e2m6e1m2e5a47f4a29f3a25f13a39b49a21c1k1a7c3a5c2k1c2k2c19a1c1k2c5k1c2a4c1k1c1a4c3a24d4l2d1l3d4l6d4l3d1l2d4a27e5m6e5a47f4a29f3a25f5a6f1a40b48a21c1k1c1a7c3a4c2k2c2k2c3a1c15a1c1k2c9a3c1k1c1a5c2a24d4l1d2l3d14l3d2l2d3a27e5m2e1m7e1a47f4a29f3a25f5a47b48a21c1k1c1a7c2a5c2k2c2k1c3a2c15a1c1k2a1c5k1c2a3c1k1c1a5c2a24d7l3d14l3d7a26e6m2e1m2e2m2e1a47f4a30f4a25f4a48b46a22c1k1a8c2a4c3k2c2k1c3a2c17k2a1c5k1c2a3c1k1c1a5c2a24d8l2d14l2d8a26e2m1e2m3e1m2e3m1e1a46f3a32f4a24f5a48b46a22k2a8c2a3c3k2c3k1c3a2c17k1c7k1c3a3k1c1a5c2a25d7l5d8l5d8a26e2m9e3m1e1a45f4a32f4a24f5a48b46a21c1k1c1a8c2a2c4k1c4k1c2a3c17k1c7k1c3a3k1c1a5c2a25d4l25d3a27e2m12e2a44f4a33f4a25f5a47b46a21c1k1c1a8c2a2c3k1c1a1c3k1c1a4c17k1c7k1c3a3k1c1a5c2a25d5l22d5a27e5m2e2m2e1m2e2a43f4a34f4a25f1a2f3a47b45a21c3a8c6k2c1a1c3k1c1a4c15a1k2a2c5k1c3a3k1c1a5c2a25d2a1d1l2d1l3d12l3d1l2d1a1d2a27e5m2e2m2e2m1e1a42f5a36f3a28f4a46b44a22c3a8c5k2c4a1c1k1c1a4c16k2a3c4k1c3a3k1c1a5c2a26d1a1d1l1d2l3d12l3d2l1d4a27e5m2e1m3e4a41f3a40f3a28f4a46b43a22c3a8c4k2c4a2c1k1c1a4c16k1c1a3c4k1c3a2c1k1c1a5c2a26d7l2d12l2d7a28e1m1e3m2e1m3e2m1e2a40f2a41f3a29f5a44b42a23c3a8c3k2c4a4k2a4c16k1c1a3c4k1c3a2c1k1c1a5c2a26d7l3d10l3d7a28e1m13e2a41f1a42f3a30f6a42b41a23c3a8c2k3c4a4k2a4c15k2a3c5k1c3a2c1k1c1a5c2a26d3l24d3a28e2m12e1a85f3a31f7a41b39a24c3a8c1k3c5a4k2a4c15k1c1a3c5k1c2a3k2a6c2a27d3l22d4a28e1m1e3m2e1m3e2m1e2a85f3a34f4a40b39a25c2a7c2k1c7a4c1k1a3c16k1c1a3c5k1c2a3k1c1a6c2a27d4l1d1l3d10l3d1l2d3a30e4m2e1m3e5a86f4a34f2a41b37a26c2a7c1k2c2a1c3a5c1k1c1a2c6a2c7k2c1a3c5k1c2a2c1k1c1a5c2a28d3l2d1l3d10l3d1l2d3a30e4m2e1m3e5a88f2a34f1a42b36a27c2a6c2k1c6a6c1k1c1a1c7a3c6k1c2a2c3a1c5a2c1k1c1a5c2a28d7l2d10l2d7a30e4m2e1m3e1m2e2a88f3a77b35a27c2a6c1k2c4a9k2c8a3c5k2c2a2c2a2c5a2k2a6c2a29d6l3d9l2d7a30m2e1m10e3a87f3a77b35a27c2a5c2k1c5a9k2c8a3c5k1c3a2c2a1c8k1c1a6c2a29d6l14d6a31e1m9e2m1e3a168b33a28c3a4c2k1c5a9c1k1c8a3c5k1c3a2c2a1c8k1c1a6c2a29d3l20d3a31m2e2m2e2m2e2m2e3a167b33a29c2a4c8a9c1k1c7a3c5k2c2a3c2a2c7k1a7c2a29d4l5d4l1d3l5d4a32e4m2e1m7e2a167b33a29c2a4c4a1c4a8c1k2c4a4c6k1c2a4c2a3c5k1c1a7c1a30d4l1d1l3d8l3d1l1d4a32e4m2e2m3e6a166b33a29c2a4c4a1c4a8c2k1c4a4c5k2c2a4c2a3c5k1c1a7c1a31d3l1d2l2d8l2d2l1d4a33e3m7e4m1e2a165b33a29c2a3c10a7c3k1c4a4c5k2c2a4c2a3c5k1c1a7c1a31d6l3d6l3d6a34e4m7e3m3e1a164b33a29c2a3c6a2c2a6c4k2c2a5c5k1c4a3c2a3c7a7c2a30d6l12d6a34e4m3e2m3e1m3e3a30e9a124b33a29c2a3c5a3c2a6c5k1c1a7c4k1c4a3c2a3c8a6c2a30d5l14d5a35e1m6e2m4e3m2e1a24e18a120b33a29c2a3c5a4c2a4c6k1c1a8c2k2c4a3c2a4c7a6c2a30d3l6d6l6d3a35m3e2m3e2m3e3m3e3a17e3m1e21a116b35a27c2a4c5a4c2a4c6k1c1a8c2k1c5a3c2a5c7a5c2a31d3l5d6l5d4a36e1m1e3m9e1m1e3m3e2a9e6m3e3a1e3a2e3a1e10a114b35a27c2a4c5a4c2a4c4a2k2a7c3k1c4a4c2a6c7a5c1a31d3l2d1l2d6l2d2l1d3a38e5m4e2m4e4m2e1m3e1m1e1m1e2m1e1m4e2m2e5m14e5a112b37a26c2a5c4a4c2a3c5a2c1k1a7c3k1c4a5c1a6c7a37d3l1d2l3d4l3d2l1d3a38e6m4e2m4e2m2e2m2e2m3e2m2e1m2e4m1e1m21e4a110b37a25c2a6c3a5c2a3c4a3c1k1c1a6c3k1c3a6c1a6c2a1c5a36d6l10d6a39e2m4e1m12e2m2e3m1e3m2e2m1e3m8e13m3e5a109b37a25c2a6c3a5c2a3c4a4k1c1a6c3k1c3a13c2a2c4a36d5l12d5a40e1m3e3m4e2m9e3m1e3m2e2m7e9m7e11a108b37a33c4a4c1a4c3a5k1c1a6c7a13c2a3c3a37d4l3d6l3d4a41e3m1e4m4e3m25e2m17e9a107b37a33c4a4c1a4c3a5k2a6c8a12c2a3c4a36d4l1d1l2d4l2d1l1d4a43e5m2e1m7e3m15e4m11e5m4e9a108b35a35c3a4c1a4c3a5k2a7c7a12c3a3c3a36d3l2d1l2d4l2d1l2d3a44e2m3e3m6e2m2e3m2e3m2e3m9e26a108b33a36c4a8c3a5c1k1a8c7a12c2a3c3a37d3l1d1l2d4l2d1l1d3a46e3m1e6m27e28a112b26a39c4a9c2a5c1k1a8c7a12c2a4c1a38d5l2d4l2d5a47e2m1e6m1e2m20e3m2e5a10e13a116b16a45c3a16c1k1a8c8a11c2a43d5l2d4l2d5a49e6m2e4m2e3m2e3m2e4m1e4m2e1a17e10a118b12a47c2a17c1k1a8c8a12c1a44d5l1d4l1d6a51e3m3e4m2e4m1e3m2e4m2e3a23e6a121b7a69c2a9c2a1c5a11c2a43d5l2d2l2d5a53e4m1e3m3e3m2e3m2e4m1a230c2a9c2a1c5a11c2a43d5l1d3l2d5a57e6m1e3m1e1m1e2m3a234c2a9c2a2c4a12c1a44d4l1d4l1d4a61e12a237c2a9c2a2c4a57d14a309c2a14c4a58d12a310c2a15c3a59d11a310c2a15c2a60d10a311c1a79d8a311c2a80d6a395d4a18998';
+var GW = 400, GH = 225, HC = 4;
+var IZ = new Uint8Array(GW * GH);
+(function () { var re = /([a-p])(\d+)/g, m, k = 0; while ((m = re.exec(IZGARA_RLE))) { var v = m[1].charCodeAt(0) - 97, n = +m[2]; IZ.fill(v, k, k + n); k += n; } })();
+function govde(i) { return IZ[i] & 7; }
+function sinirMi(i) { return IZ[i] >= 8; }
+
+var HAYVAN = {
+  1: { ad: 'Sünger', kutu: [62, 265, 229, 412], tur: 'yok', var: [150, 560],
+       yazi: '<b>Sinir sistemi yok.</b> Uyarı, kimyasal yolla yalnızca komşu hücrelere çok yavaş geçer. Merkez yoktur; tepki yereldir.',
+       bilgi: ['Süngerlerde sinir sistemi <b>yoktur</b>.', 'Uyarılar <b>kimyasal yolla hücreden hücreye</b> iletilir. <span class="sayfa-no">(s. 70)</span>'],
+       etiket: [[176, 300, 176, 240, 'Sinir sistemi yok']] },
+  2: { ad: 'Deniz anası (sölenter)', kutu: [353, 225, 290, 485], tur: 'ag', var: [372, 600],
+       yazi: '<b>Ağsı sinir sistemi.</b> Uyarı vücudun her bölgesine <b>çok yavaş ve dalgalar hâlinde</b> yayılıyor. Merkez yok; deniz anası <b>tüm vücuduyla</b> tepki verir.',
+       bilgi: ['Sölenterlerde bütün vücuda yayılmış, birbirine bağlı nöronlardan oluşan <b>ağsı sinir sistemi</b> görülür; en basit sinir sistemi yapısıdır.', 'Alınan bir uyarı vücudun her bölgesine <b>çok yavaş ve dalgalar hâlinde</b> iletilir.', 'Canlı uyarıya <b>tüm vücuduyla</b> tepki verir. <span class="sayfa-no">(s. 70)</span>'],
+       etiket: [[470, 300, 500, 200, 'Sinir ağı']] },
+  3: { ad: 'Planarya (yassı solucan)', kutu: [725, 189, 151, 523], tur: 'merkez', gang: [800, 268], var: [745, 560],
+       yazi: 'Uyartı sinir şeridiyle <b>hızla</b> baştaki <b>gangliyonlara</b> ulaştı; yanıt yalnızca <b>uyaranın geldiği bölgeye</b> döndü. Tepki <b>yönlendirilmiş</b>.',
+       bilgi: ['Sinir hücrelerinin gövdeleri baş bölgesinde birleşerek <b>iki gangliyon</b> (sinir hücresi kümesi) oluşturur. Gangliyonlar <b>beyin görevi</b> görür.', 'Gangliyonlardan çıkan <b>iki sinir şeridi</b>, <b>enine sinirlerle</b> birbirine bağlanır: <b>ip merdiven sinir sistemi</b>.', 'İletim ağsı sisteme göre <b>daha hızlıdır</b>, tepkiler <b>yönlendirilmiştir</b>; uyaranın geldiği bölgeye özgü bir hareket yapılır. <span class="sayfa-no">(s. 70)</span>', 'Yuvarlak solucanlarda da aynı yapı görülür.'],
+       etiket: [[783, 268, 905, 205, 'Beyin görevi yapan gangliyon'], [772, 470, 905, 470, 'Sinir şeridi'], [800, 410, 905, 380, 'Enine sinir']] },
+  4: { ad: 'Toprak solucanı', kutu: [972, 229, 311, 456], tur: 'merkez', gang: [1024, 278], var: [1236, 650],
+       yazi: 'Uyartı, ip merdivendeki <b>segment gangliyonlarından</b> geçerek baştaki gangliyona <b>hızla</b> ulaştı; yanıt uyaranın geldiği bölgeye döndü.',
+       bilgi: ['Toprak solucanında da <b>ip merdiven</b> tipi sinir sistemi vardır: baştaki gangliyonlardan çıkan <b>iki sinir şeridi enine sinirlerle</b> bağlanır.', 'Bu sistem toprak solucanında vücudun <b>her segmentinde bir gangliyon</b> meydana getirir.', 'Sinir şeridi sindirim kanalının önünde, <b>karın bölgesinden</b> geçer (görselde yandan görünmüyor; 3. adımdaki kesite bak). <span class="sayfa-no">(s. 70)</span>'],
+       etiket: [[1027, 275, 1130, 205, 'Baş gangliyonları'], [999, 562, 870, 610, 'Segment gangliyonu'], [1012, 470, 1120, 470, 'Enine sinir']] },
+  5: { ad: 'Karınca (eklem bacaklı)', kutu: [1129, 318, 412, 272], tur: 'merkez', gang: [1232, 400], var: [1500, 470],
+       yazi: 'Uyartı gangliyon zinciriyle <b>büyük baş gangliyonuna</b> hızla ulaştı; değerlendirilip yanıt ilgili bölgeye gönderildi.',
+       bilgi: ['Eklem bacaklılarda her segmentte bir gangliyon bulunur; <b>baş kısmındaki gangliyonlar daha büyüktür</b> ve <b>duyu organları daha gelişmiştir</b>.', 'Böcek beyni küçük olmasına rağmen özellikle <b>arı, karınca</b> gibi sosyal böceklerde <b>öğrenme yeteneği</b> bulunur. <span class="sayfa-no">(s. 70)</span>'],
+       etiket: [[1232, 398, 1200, 290, 'Büyük baş gangliyonu'], [1370, 450, 1420, 640, 'Gangliyon zinciri']] }
+};
+
+var tuval = $('#omz-tuval'), cx = tuval.getContext('2d');
+var ekran = document.createElement('canvas'); ekran.width = 1600; ekran.height = 900;
+var ex = ekran.getContext('2d');
+var RESIM = {}; [1, 2, 3, 4, 5].forEach(function (k) { var im = new Image(); im.src = 'hayvan-' + k + '.webp'; im.onload = ciz; RESIM[k] = im; });
+var sinirMaske = new Image(); sinirMaske.src = 'sinir-maske.webp'; sinirMaske.onload = ciz;
+var secHayvan = 0, olay = null, animNo = 0;
+
+function hucreMerkez(i) { return [(i % GW) * HC + HC / 2, Math.floor(i / GW) * HC + HC / 2]; }
+function enYakin(x, y, kosul, rmax) {
+  var gx = Math.floor(x / HC), gy = Math.floor(y / HC), en = -1, ed = 1e9;
+  for (var dy = -rmax; dy <= rmax; dy++) for (var dx = -rmax; dx <= rmax; dx++) {
+    var X = gx + dx, Y = gy + dy; if (X < 0 || Y < 0 || X >= GW || Y >= GH) continue;
+    var i = Y * GW + X; if (!kosul(i)) continue;
+    var d = dx * dx + dy * dy; if (d < ed) { ed = d; en = i; }
+  }
+  return en;
+}
+// Dial algoritması: hayvanın hücrelerinde maliyetli en kısa yol
+function mesafe(bas, a, sinirMal, govdeMal) {
+  var D = new Float32Array(GW * GH).fill(Infinity), O = new Int32Array(GW * GH).fill(-1);
+  var kova = [[bas]]; D[bas] = 0; var d = 0, kalan = 1;
+  while (kalan > 0 && d < 100000) {
+    var b = kova[d];
+    if (b) {
+      for (var q = 0; q < b.length; q++) {
+        var i = b[q]; kalan--; if (D[i] < d) continue;
+        var x = i % GW, y = (i - x) / GW;
+        for (var n = 0; n < 8; n++) {
+          var dx = [1, -1, 0, 0, 1, 1, -1, -1][n], dy = [0, 0, 1, -1, 1, -1, 1, -1][n];
+          var X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= GW || Y >= GH) continue;
+          var j = Y * GW + X; if (govde(j) !== a) continue;
+          var c = (sinirMi(j) ? sinirMal : govdeMal) * (n > 3 ? 1.4 : 1);
+          var nd = d + Math.max(1, Math.round(c));
+          if (nd < D[j]) { D[j] = nd; O[j] = i; (kova[nd] || (kova[nd] = [])).push(j); kalan++; }
+        }
+      }
+      kova[d] = null;
+    }
+    d++;
+  }
+  return { D: D, O: O };
+}
+
+function uyar(x, y) {
+  var a = secHayvan; if (!a) return;
+  var H = HAYVAN[a];
+  var bas = enYakin(x, y, function (i) { return govde(i) === a; }, 30);
+  if (bas < 0) return;
+  var t0 = performance.now(), o = { a: a, bas: bas, t0: t0, p: hucreMerkez(bas) };
+  if (H.tur === 'yok') {
+    o.m = mesafe(bas, a, 1, 1);
+  } else if (H.tur === 'ag') {
+    o.m = mesafe(bas, a, 1, 7);
+    o.lst = []; var en = 0;
+    for (var i = 0; i < GW * GH; i++) if (sinirMi(i) && govde(i) === a && isFinite(o.m.D[i])) { o.lst.push(i); if (o.m.D[i] > en) en = o.m.D[i]; }
+    o.enUzak = en;
+  } else {
+    o.m = mesafe(bas, a, 1, 7);
+    var hedef = enYakin(H.gang[0], H.gang[1], function (i) { return govde(i) === a && sinirMi(i); }, 12);
+    var yol = [], k = hedef; while (k >= 0) { yol.push(hucreMerkez(k)); k = o.m.O[k]; }
+    yol.reverse(); o.yol = yumusat(yol); o.g = hucreMerkez(hedef);
+  }
+  olay = o;
+  hizGoster(H.tur === 'yok' ? 'yok' : H.tur === 'ag' ? 'yavas' : 'hizli');
+  $('#omz-yazi').innerHTML = '<b>' + H.ad + ':</b> uyarı verildi…';
+  var no = ++animNo;
+  if (ANLIK) { olay.t0 = performance.now() - 60000; ciz(); return; }
+  (function dongu() { if (no !== animNo) return; var bitti = ciz(); if (!bitti) requestAnimationFrame(dongu); })();
+}
+function yumusat(p) {
+  if (p.length < 3) return p;
+  var s = [p[0]];
+  for (var i = 1; i < p.length - 1; i++) s.push([(p[i - 1][0] + p[i][0] * 2 + p[i + 1][0]) / 4, (p[i - 1][1] + p[i][1] * 2 + p[i + 1][1]) / 4]);
+  s.push(p[p.length - 1]);
+  var u = [0]; for (i = 1; i < s.length; i++) u.push(u[i - 1] + Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]));
+  s.uz = u; return s;
+}
+function yolParca(y, son) { // y yolunun 0..son uzunluğu
+  var n = []; for (var i = 0; i < y.length; i++) { if (y.uz[i] > son) { var a = y[i - 1], b = y[i], t = (son - y.uz[i - 1]) / (y.uz[i] - y.uz[i - 1]); n.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); break; } n.push(y[i]); }
+  return n;
+}
+function cizgiCiz(n, renk, kal) {
+  if (n.length < 2) return;
+  cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round';
+  cx.shadowColor = renk; cx.shadowBlur = 14; cx.strokeStyle = renk; cx.lineWidth = kal;
+  cx.beginPath(); cx.moveTo(n[0][0], n[0][1]); for (var i = 1; i < n.length; i++) cx.lineTo(n[i][0], n[i][1]); cx.stroke();
+  cx.shadowBlur = 0; cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = kal * 0.35; cx.stroke();
+  var u = n[n.length - 1]; cx.fillStyle = '#fff'; cx.strokeStyle = renk; cx.lineWidth = 3; cx.beginPath(); cx.arc(u[0], u[1], kal * 0.9, 0, 7); cx.fill(); cx.stroke();
+  cx.restore();
+}
+function halka(x, y, r, renk, op) { cx.save(); cx.globalAlpha = op; cx.strokeStyle = renk; cx.lineWidth = 5; cx.shadowColor = renk; cx.shadowBlur = 10; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.stroke(); cx.restore(); }
+function etiketCiz(e) {
+  cx.save(); cx.font = '700 30px Inter, system-ui, Segoe UI, Arial, sans-serif';
+  var w = cx.measureText(e[4]).width + 22, tx = cl(e[2], w / 2 + 6, 1594 - w / 2), ty = e[3];
+  cx.strokeStyle = '#3B2A63'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(e[0], e[1]); cx.lineTo(tx, ty); cx.stroke();
+  cx.fillStyle = '#3B2A63'; cx.beginPath(); cx.arc(e[0], e[1], 5, 0, 7); cx.fill();
+  cx.fillStyle = 'rgba(255,255,255,.95)'; cx.strokeStyle = '#7B3FA0'; cx.lineWidth = 2;
+  cx.beginPath(); if (cx.roundRect) cx.roundRect(tx - w / 2, ty - 23, w, 46, 10); else cx.rect(tx - w / 2, ty - 23, w, 46); cx.fill(); cx.stroke();
+  cx.fillStyle = '#3B2A63'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(e[4], tx, ty + 1); cx.restore();
+}
+
+function ciz() {
+  cx.clearRect(0, 0, 1600, 900);
+  if (!secHayvan) return true;
+  var H = HAYVAN[secHayvan], k = H.kutu, im = RESIM[secHayvan];
+  cx.fillStyle = 'rgba(255,255,255,.72)'; cx.fillRect(0, 0, 1600, 900);
+  if (im.complete && im.naturalWidth) cx.drawImage(im, k[0], k[1], k[2], k[3]);
+  var bitti = true;
+  if (olay && olay.a === secHayvan) {
+    var t = (performance.now() - olay.t0) / 1000, p = olay.p;
+    if (H.tur === 'yok') {
+      var r = Math.min(t * 5, 18), sonuk = t > 4.5 ? Math.max(0, 1 - (t - 4.5) / 1.5) : 1;
+      cx.save();
+      for (var i = 0; i < GW * GH; i++) { var d = olay.m.D[i]; if (d <= r) { var c = hucreMerkez(i); cx.fillStyle = 'rgba(155,90,200,' + (0.55 * (1 - d / 20) * sonuk) + ')'; cx.fillRect(c[0] - 2.5, c[1] - 2.5, 5, 5); } }
+      cx.restore();
+      halka(p[0], p[1], 10 + (t * 30) % 30, '#9B5AC8', sonuk * 0.8);
+      if (t < 6) bitti = false;
+      else $('#omz-yazi').innerHTML = H.yazi;
+    } else if (H.tur === 'ag') {
+      var hiz = 34, cephe = t * hiz;
+      ex.clearRect(0, 0, 1600, 900); ex.globalCompositeOperation = 'source-over';
+      for (var q = 0; q < olay.lst.length; q++) {
+        var j = olay.lst[q], dd = olay.m.D[j]; if (dd > cephe) continue;
+        var arka = cephe - dd, al = arka < 40 ? 1 : Math.max(0.35, 1 - (arka - 40) / 120);
+        var cc = hucreMerkez(j); ex.fillStyle = 'rgba(255,255,255,' + al + ')'; ex.beginPath(); ex.arc(cc[0], cc[1], 7, 0, 7); ex.fill();
+      }
+      if (sinirMaske.complete && sinirMaske.naturalWidth) { ex.globalCompositeOperation = 'destination-in'; ex.drawImage(sinirMaske, 0, 0); }
+      ex.globalCompositeOperation = 'source-in'; ex.fillStyle = '#E8541E'; ex.fillRect(0, 0, 1600, 900);
+      ex.globalCompositeOperation = 'source-over';
+      cx.save(); cx.shadowColor = '#FF7A2E'; cx.shadowBlur = 10; cx.drawImage(ekran, 0, 0); cx.drawImage(ekran, 0, 0); cx.restore();
+      halka(p[0], p[1], 8 + (t * 25) % 25, '#E8541E', Math.max(0, 1 - t / 3));
+      if (cephe < olay.enUzak + 10) { bitti = false; $('#omz-yazi').innerHTML = '<b>' + H.ad + ':</b> uyarı ağda yavaş yavaş, her yöne yayılıyor…'; }
+      else {
+        var tk = t - (olay.enUzak + 10) / hiz;
+        if (tk < 1.6) { bitti = false; halka(k[0] + k[2] / 2, k[1] + k[3] * 0.25, 70 + tk * 90, '#E8541E', 1 - tk / 1.6); }
+        $('#omz-yazi').innerHTML = H.yazi;
+      }
+    } else {
+      var y = olay.yol, L = y.uz[y.length - 1], v = 520, t1 = L / v, t2 = t1 + 0.7, t3 = t2 + L / v;
+      if (t < t1) { cizgiCiz(yolParca(y, t * v), '#E8541E', 9); bitti = false; $('#omz-yazi').innerHTML = '<b>' + H.ad + ':</b> uyartı sinir şeridi boyunca gangliyona gidiyor…'; }
+      else {
+        cizgiCiz(y, '#E8541E', 9);
+        var g = olay.g, tg = Math.min(1, (t - t1) / 0.7);
+        halka(g[0], g[1], 12 + tg * 26, '#7B3FA0', 1 - tg * 0.6);
+        if (t < t2) { bitti = false; $('#omz-yazi').innerHTML = '<b>' + H.ad + ':</b> gangliyon (beyin görevi) uyarıyı değerlendiriyor…'; }
+        else {
+          var ters = y.slice().reverse(); ters.uz = y.uz.map(function (u) { return L - u; }).reverse();
+          cizgiCiz(yolParca(ters, Math.min(L, (t - t2) * v)), '#2D6FD6', 7);
+          if (t < t3) bitti = false;
+          else {
+            var tt = t - t3; halka(p[0], p[1], 14 + (tt * 40) % 40, '#2D6FD6', Math.max(0.25, 1 - tt / 3));
+            if (tt < 3) bitti = false;
+            $('#omz-yazi').innerHTML = H.yazi;
+          }
+        }
+      }
+    }
+  }
+  H.etiket.forEach(etiketCiz);
+  return bitti;
+}
+function hizGoster(h) { document.querySelectorAll('#omz-hiz span').forEach(function (s) { s.classList.toggle('on', s.dataset.h === h); }); }
+function hayvanSec(a) {
+  secHayvan = +a; olay = null; animNo++; seritSec('#omz-ser', a);
+  var H = HAYVAN[a];
+  $('#omz-yazi').innerHTML = '<b>' + H.ad + '</b> seçildi. Görselde vücuduna dokun ya da “Uyarı ver”e bas.';
+  hizGoster('');
+  $('#omz-bilgi').innerHTML = '<h3>' + H.ad + '</h3><ul>' + H.bilgi.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
+  ciz();
+}
+seritBagla('#omz-ser', hayvanSec);
+tuval.addEventListener('click', function (e) {
+  var r = tuval.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1600, y = (e.clientY - r.top) / r.height * 900;
+  var i = enYakin(x, y, function (i) { return govde(i) > 0; }, 6);
+  if (i < 0) return;
+  var a = govde(i); if (a !== secHayvan) hayvanSec(a);
+  uyar(x, y);
+});
+$('#omz-uyar').addEventListener('click', function () { if (!secHayvan) hayvanSec(2); var v = HAYVAN[secHayvan].var; uyar(v[0], v[1]); });
+$('#omz-tekrar').addEventListener('click', function () { olay = null; animNo++; hizGoster(''); ciz(); if (secHayvan) $('#omz-yazi').innerHTML = '<b>' + HAYVAN[secHayvan].ad + '</b>: başka bir noktaya dokun.'; });
+$('#omz-bilgi').innerHTML = '<h3>Ne göreceksin?</h3><ul><li><b>Sünger:</b> sinir sistemi yok.</li><li><b>Deniz anası:</b> ağsı sinir sistemi.</li><li><b>Planarya:</b> ip merdiven sinir sistemi.</li><li><b>Toprak solucanı ve karınca:</b> her segmentte gangliyon.</li></ul>';
+
+/* =====================================================================
+   3. KARIN MI SIRT MI
+   ===================================================================== */
+function svgEt(x1, y1, x2, y2, t, sol) {
+  var w = t.length * 15.5 + 24, tx = sol ? x2 - w : x2;
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#3B2A63" stroke-width="2.5"/><circle cx="' + x1 + '" cy="' + y1 + '" r="5" fill="#3B2A63"/>' +
+    '<rect x="' + tx + '" y="' + (y2 - 22) + '" width="' + w + '" height="44" rx="10" fill="rgba(255,255,255,.95)" stroke="#7B3FA0" stroke-width="2"/>' +
+    '<text x="' + (tx + w / 2) + '" y="' + (y2 + 9) + '" text-anchor="middle" font-size="28" font-weight="700" fill="#3B2A63" font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">' + t + '</text>';
+}
+$('#omg-svg').innerHTML =
+  svgEt(170, 424, 150, 320, 'Beyin', true) + svgEt(420, 445, 380, 330, 'Omurilik (sırtta)') + svgEt(338, 505, 330, 640, 'Sindirim kanalı (karında)') +
+  svgEt(790, 196, 720, 120, 'Beyin', true) + svgEt(940, 447, 1000, 370, 'Omurilik') + svgEt(930, 565, 900, 740, 'Sindirim kanalı', true) +
+  svgEt(1380, 96, 1290, 60, 'Beyin', true) + svgEt(1407, 330, 1440, 250, 'Omurilik', true) + svgEt(1342, 378, 1300, 660, 'Sindirim kanalı', true);
+$('#omg-kap').classList.add('parla');
+$('#omg-parla').addEventListener('click', function () { var on = $('#omg-kap').classList.toggle('parla'); this.classList.toggle('on', on); });
+$('#omg-etiket').addEventListener('click', function () { var s = $('#omg-svg'); var on = s.style.opacity === '0'; s.style.opacity = on ? '1' : '0'; this.classList.toggle('on', on); });
+
+function kesit(omurgali) {
+  var F = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"', s = '';
+  function et(x1, y1, y2, t, r) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="262" y2="' + y2 + '" stroke="#55605A" stroke-width="1.5"/><circle cx="' + x1 + '" cy="' + y1 + '" r="3" fill="#55605A"/><text x="266" y="' + (y2 + 6) + '" font-size="17" font-weight="700" fill="' + r + '"' + F + '>' + t + '</text>'; }
+  s += '<text x="140" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#55605A"' + F + '>▲ SIRT</text>';
+  s += '<text x="140" y="276" text-anchor="middle" font-size="17" font-weight="700" fill="#55605A"' + F + '>▼ KARIN</text>';
+  s += '<ellipse cx="140" cy="158" rx="124" ry="90" fill="#E6EBF0" stroke="#8C9AA6" stroke-width="3"/>';
+  if (omurgali) {
+    s += '<path d="M114 88 Q140 74 166 88 L161 118 Q140 127 119 118 Z" fill="#F1ECE2" stroke="#A89C86" stroke-width="2.5"/>';
+    s += '<circle cx="140" cy="100" r="12" fill="#F2C230" stroke="#B88A00" stroke-width="2.5"/>';
+    s += '<ellipse cx="140" cy="143" rx="24" ry="14" fill="#F1ECE2" stroke="#A89C86" stroke-width="2.5"/>';
+    s += '<ellipse cx="140" cy="200" rx="32" ry="24" fill="#C4A79B" stroke="#8A6A5C" stroke-width="2.5"/><ellipse cx="140" cy="200" rx="14" ry="10" fill="#E6EBF0"/>';
+    s += et(150, 96, 84, 'omurilik', '#7A5A00') + et(162, 143, 140, 'omur', '#55605A') + et(170, 205, 200, 'sindirim', '#6B4A3C') + '<text x="266" y="224" font-size="17" font-weight="700" fill="#6B4A3C"' + F + '>kanalı</text>';
+  } else {
+    s += '<ellipse cx="140" cy="145" rx="42" ry="31" fill="#C4A79B" stroke="#8A6A5C" stroke-width="2.5"/><ellipse cx="140" cy="145" rx="19" ry="13" fill="#E6EBF0"/>';
+    s += '<circle cx="140" cy="215" r="12" fill="#F2C230" stroke="#B88A00" stroke-width="2.5"/>';
+    s += et(180, 140, 128, 'sindirim', '#6B4A3C') + '<text x="266" y="152" font-size="17" font-weight="700" fill="#6B4A3C"' + F + '>kanalı</text>' + et(151, 219, 226, 'sinir şeridi', '#7A5A00');
+  }
+  return s;
+}
+$('#kesit-omz').innerHTML = kesit(false);
+$('#kesit-omg').innerHTML = kesit(true);
+siniflayici('#sirt-sinif', '#sirt-puan', [
+  ['Toprak solucanı', 'karin', 'Omurgasız: sinir şeridi sindirim kanalının önünde, karın bölgesinde.'],
+  ['Kaz', 'sirt', 'Omurgalı: omurilik sindirim kanalının arkasında, sırt tarafında.'],
+  ['Karınca', 'karin', 'Eklem bacaklılar omurgasızdır: sinir şeridi karın bölgesinde.'],
+  ['Balık', 'sirt', 'Omurgalı: omurilik sırt tarafında.'],
+  ['Planarya', 'karin', 'Omurgasız: sinir şeritleri genellikle karın bölgesinden geçer.'],
+  ['Kedi', 'sirt', 'Memeliler omurgalıdır: omurilik sırt tarafında.'],
+  ['Arı', 'karin', 'Böcekler (eklem bacaklılar) omurgasızdır: sinir şeridi karın bölgesinde.'],
+  ['Kertenkele', 'sirt', 'Sürüngenler omurgalıdır: omurilik sırt tarafında.']
+], [['karin', 'Karın tarafı'], ['sirt', 'Sırt tarafı']]);
+
+/* =====================================================================
+   4. OMURGALI BEYİNLERİ
+   ===================================================================== */
+var PARCA = {
+  koklama: '<b>Koklama lobu</b> koku bilgisini değerlendirir. Koklama lobu <b>balıklarda büyük, memelilerde küçüktür</b>. <span class="sayfa-no">(s. 70)</span> Görselde balığın yeşil lobu beyninin büyük bir kısmını kaplıyor; memelide yarım kürelerin önünde küçük kalıyor.',
+  yarimkure: '<b>Beyin yarım küreleri:</b> balıklarda <b>tam olarak ayrılmamıştır</b>; sürüngenler, kuşlar ve memelilerde beyin <b>iki yarım küreye</b> ayrılmıştır. Memeliler daha gelişmiş ve <b>kıvrımlı (yüzey alanı geniş)</b> bir beyne sahiptir; öğrenme, hafıza, problem çözme ve karar verme memelilerde çok daha gelişmiştir. <span class="sayfa-no">(s. 70)</span>',
+  optik: '<b>Optik lop</b> görme ile ilgilidir. Balıkta beynin büyük bir bölümünü oluşturur ve üstten açıkça görülür. Memelide yarım küreler çok büyüdüğü için optik lop onların altında kalır; görselde yalnızca küçük bir kısmı görünüyor.',
+  beyincik: '<b>Beyinciğin</b> büyüklüğü <b>hareket yeteneğine</b> göre değişir. Beyincik <b>balık, kuş ve memelilerde büyük; sürüngenlerde küçüktür</b>. <span class="sayfa-no">(s. 70)</span> Yüzme ve uçma gibi hareketler güçlü bir denge ve koordinasyon ister.',
+  omurilik: '<b>Omurilik</b> beyinle birlikte <b>merkezî sinir sistemini</b> oluşturur. Bütün omurgalılarda sindirim kanalının arkasında, <b>sırt tarafında</b> bulunur. <span class="sayfa-no">(s. 70)</span>'
+};
+seritBagla('#parca-ser', function (k) {
+  var kap = $('#beyin-kap'), ayni = kap.dataset.p === k;
+  kap.dataset.p = ayni ? '' : k; kap.classList.toggle('secili', !ayni);
+  kap.querySelectorAll('img.katman').forEach(function (im) { im.classList.toggle('on', !ayni && im.dataset.p === k); });
+  if (ayni) { seritSec('#parca-ser', ''); $('#parca-yazi').innerHTML = 'Bir bölüme dokun: dört beyinde birden parlar. Büyüklüğünü karşılaştır.'; }
+  else $('#parca-yazi').innerHTML = PARCA[k];
+});
+var HANGI = [
+  { s: 'Koklama lobu beynin geri kalanına göre en büyük olan hangisi?', d: 0, a: 'Koklama lobu balıklarda büyük, memelilerde küçüktür.', p: 'koklama' },
+  { s: 'Beyinciği en küçük olan hangisi?', d: 1, a: 'Beyincik balık, kuş ve memelilerde büyük; sürüngenlerde küçüktür. Beyinciğin büyüklüğü hareket yeteneğine göre değişir.', p: 'beyincik' },
+  { s: 'Beyin yarım küreleri tam olarak ayrılmamış olan hangisi?', d: 0, a: 'Balıklarda beyin yarım küreleri tam olarak ayrılmamıştır; sürüngen, kuş ve memelilerde iki yarım küre vardır.', p: 'yarimkure' },
+  { s: 'Kıvrımlı, yüzey alanı geniş beyni olan hangisi?', d: 3, a: 'Memeliler daha gelişmiş ve kıvrımlı (yüzey alanı geniş) bir beyne sahiptir.', p: 'yarimkure' }
+];
+var hNo = 0, hDogru = 0;
+function hangiKur() {
+  var kap = $('#hangisi');
+  if (hNo >= HANGI.length) { kap.innerHTML = '<b>Hangisi? oyunu bitti:</b> ' + hDogru + ' / ' + HANGI.length + ' doğru. <button class="dugme" id="h-yeniden">↺ Yeniden</button>'; $('#h-yeniden').onclick = function () { hNo = 0; hDogru = 0; hangiKur(); }; return; }
+  var q = HANGI[hNo];
+  kap.innerHTML = '<b>Hangisi? (' + (hNo + 1) + '/' + HANGI.length + ')</b> ' + q.s + '<div class="dort">' + ['Balık', 'Sürüngen', 'Kuş', 'Memeli'].map(function (a, i) { return '<button data-i="' + i + '">' + a + '</button>'; }).join('') + '</div><div class="geri-yer"></div>';
+  kap.querySelectorAll('.dort button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (kap.dataset.cevap === '1') return; kap.dataset.cevap = '1';
+      var i = +b.dataset.i, dm = i === q.d; if (dm) hDogru++;
+      kap.querySelectorAll('.dort button')[q.d].classList.add('dogru'); if (!dm) b.classList.add('yanlis');
+      kap.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + ' <button class="dugme" id="h-sonraki">Sonraki →</button></div>';
+      var pb = document.querySelector('#parca-ser button[data-k="' + q.p + '"]'); if (pb && $('#beyin-kap').dataset.p !== q.p) pb.click();
+      $('#h-sonraki').onclick = function () { hNo++; kap.dataset.cevap = ''; hangiKur(); };
+    });
+  });
+}
+hangiKur();
+
+/* =====================================================================
+   5. KARŞILAŞTIRMA TABLOSU
+   ===================================================================== */
+var ORG = { o1: 'Sinir sistemi yok', o2: 'Sinir ağı (ağsı sinir sistemi)', o3: 'İp merdiven: 2 gangliyon + 2 sinir şeridi', o4: 'Her segmentte bir gangliyon (sinir kordonu)', o5: 'Merkezî sinir sistemi (beyin + omurilik) ve çevresel sinir sistemi' };
+var OZ = { y1: 'Özelleşmiş yapı yok', y2: 'Beyin yok; nöronlar tüm vücuda yayılmış', y3: 'Baştaki iki gangliyon beyin görevi görür', y4: 'Büyük baş gangliyonları, gelişmiş duyu organları', y5: 'Beyin: yarım küreler tam ayrılmamış, koklama lobu büyük', y6: 'Beyin iki yarım küre; beyincik küçük', y7: 'Beyin iki yarım küre; beyincik büyük', y8: 'Kıvrımlı, yüzey alanı geniş beyin; beyincik büyük' };
+var KT = [
+  ['Süngerler', 'o1', 'y1', 'Uyarıya yalnızca çevredeki hücreler yavaş ve yerel tepki verir.', 'Sinir hücresi yok; iletim kimyasal yolla hücreden hücreye.'],
+  ['Sölenterler', 'o2', 'y2', 'Hidraya dokunulunca tüm vücudu büzülür.', 'İlk sinir hücreleri; merkez yok, iletim yavaş, tüm vücutla tepki.'],
+  ['Yassı solucanlar', 'o3', 'y3', 'Planarya ışıktan kaçar, besine yönelir.', 'İlk merkezleşme: baştaki gangliyonlar; iletim daha hızlı, tepki yönlendirilmiş.'],
+  ['Yuvarlak solucanlar', 'o3', 'y3', 'Besin kokusu gibi kimyasal uyaranlara yönelir.', 'Yassı solucanlarla benzer ip merdiven yapısı.'],
+  ['Eklem bacaklılar', 'o4', 'y4', 'Arı çiçeğin yerini öğrenir; karınca koku izini takip eder.', 'Gangliyonlar büyüyüp gelişmiş; sosyal böceklerde öğrenme.'],
+  ['Balıklar', 'o5', 'y5', 'Suyun titreşimini algılayıp sürü hâlinde yön değiştirir.', 'Omurilik sırtta; koku önemli olduğu için koklama lobu büyük.'],
+  ['Sürüngenler', 'o5', 'y6', 'Vücudu soğuyunca güneşlenir.', 'Hareket yeteneği daha sınırlı; beyincik küçük.'],
+  ['Kuşlar', 'o5', 'y7', 'Uçarken dengesini korur, yönünü bulur.', 'Uçma ve denge nedeniyle beyincik gelişmiş.'],
+  ['Memeliler', 'o5', 'y8', 'Deneyimle öğrenir, problem çözer.', 'En gelişmiş beyin: öğrenme, hafıza, karar verme.']
+];
+var secCip = null, ktCevap = {}, ktKontrol = false;
+function cipKur(kap, liste, tur) {
+  Object.keys(liste).forEach(function (k) {
+    var b = document.createElement('button'); b.className = 'cip'; b.dataset.k = k; b.dataset.t = tur; b.textContent = liste[k];
+    b.addEventListener('click', function () {
+      var ayni = secCip && secCip.k === k; document.querySelectorAll('.cip').forEach(function (x) { x.classList.remove('sec'); });
+      secCip = ayni ? null : { k: k, t: tur }; if (!ayni) b.classList.add('sec');
+      document.querySelectorAll('#kt td.bos').forEach(function (td) { td.classList.toggle('hedef', !!secCip && td.dataset.t === tur); });
+    });
+    $(kap).appendChild(b);
+  });
+}
+cipKur('#cip-org', ORG, 'org'); cipKur('#cip-oz', OZ, 'oz');
+var tb = $('#kt tbody');
+KT.forEach(function (r, i) {
+  if (i === 0) tb.insertAdjacentHTML('beforeend', '<tr class="grup"><th colspan="5">OMURGASIZLAR</th></tr>');
+  if (i === 5) tb.insertAdjacentHTML('beforeend', '<tr class="grup"><th colspan="5">OMURGALILAR</th></tr>');
+  tb.insertAdjacentHTML('beforeend', '<tr data-i="' + i + '"><th><button data-i="' + i + '">' + r[0] + '</button></th><td class="bos" data-i="' + i + '" data-t="org"><span class="yer">+ kart koy</span></td><td class="bos" data-i="' + i + '" data-t="oz"><span class="yer">+ kart koy</span></td><td class="gizli" data-g="3">' + r[3] + '</td><td class="gizli" data-g="4">' + r[4] + '</td></tr>');
+});
+document.querySelectorAll('#kt td.bos').forEach(function (td) {
+  td.addEventListener('click', function () {
+    if (!secCip || secCip.t !== td.dataset.t) { if (!secCip) { $('#kt-puan').textContent = 'Önce bir kart seç.'; } return; }
+    var key = td.dataset.i + td.dataset.t; ktCevap[key] = secCip.k;
+    td.classList.remove('dogru', 'yanlis');
+    var y = td.querySelector('.yer'); y.textContent = (td.dataset.t === 'org' ? ORG : OZ)[secCip.k]; y.classList.add('dolu');
+    $('#kt-puan').textContent = '';
+  });
+});
+function ktDenetle(goster) {
+  var dg = 0, top = 0;
+  document.querySelectorAll('#kt td.bos').forEach(function (td) {
+    var i = +td.dataset.i, t = td.dataset.t, dogru = KT[i][t === 'org' ? 1 : 2], key = i + t;
+    if (goster) { ktCevap[key] = dogru; var y = td.querySelector('.yer'); y.textContent = (t === 'org' ? ORG : OZ)[dogru]; y.classList.add('dolu'); }
+    top++; var ok = ktCevap[key] === dogru; if (ok) dg++;
+    td.classList.toggle('dogru', ok); td.classList.toggle('yanlis', !ok && !!ktCevap[key]);
+  });
+  document.querySelectorAll('#kt td.gizli').forEach(function (td) { td.classList.remove('gizli'); });
+  $('#kt-puan').textContent = goster ? 'Cevaplar gösterildi.' : dg + ' / ' + top + ' doğru';
+}
+// s. 66-67 görselleri: [resim, x, y, w, h, açıklama] (1600×900 görsel koordinatı)
+var TG = [
+  [['tablo-omurgasiz.webp', 58, 195, 368, 570, 'Süngerlerde sinir sistemi bulunmaz.']],
+  [['tablo-omurgasiz.webp', 459, 130, 396, 625, 'Sölenterde (hidra) tüm vücuda yayılan ağsı sinir sistemi.']],
+  [['tablo-omurgasiz.webp', 900, 145, 206, 610, 'Yassı solucanda (planarya) ip merdiven: beyin görevi yapan iki gangliyon, iki sinir şeridi, enine sinirler.']],
+  [['tablo-omurgasiz.webp', 900, 145, 206, 610, 'Yuvarlak solucanlar için ayrı görsel yok; kitaba göre yassı solucanlardaki gibi ip merdiven sinir sistemi bulunur.']],
+  [['tablo-omurgasiz.webp', 1179, 145, 362, 610, 'Eklem bacaklıda (tespih böceği) baştaki büyük gangliyonlar ve her segmentte bir gangliyon.']],
+  [['tablo-omurgali.webp', 40, 151, 361, 207, 'Balıkta beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 145, 437, 151, 399, 'Balık beyni: büyük koklama lobu, yarım küreler tam ayrılmamış.']],
+  [['tablo-omurgali.webp', 431, 158, 358, 231, 'Sürüngende (kertenkele) beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 533, 437, 148, 399, 'Sürüngen beyni: iki yarım küre, küçük beyincik.']],
+  [['tablo-omurgali.webp', 844, 89, 315, 318, 'Kuşta beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 875, 437, 237, 399, 'Kuş beyni: iki yarım küre, büyük beyincik, düz yüzey.']],
+  [['omurgali.webp', 1235, 55, 265, 820, 'Memelide (insan) beyin ve omurilik sırt tarafında.'], ['tablo-omurgali.webp', 1251, 437, 218, 399, 'Memeli beyni: kıvrımlı, yüzey alanı geniş; büyük beyincik.']]
+];
+function tgGoster(i) {
+  document.querySelectorAll('#kt tbody tr[data-i]').forEach(function (tr) { tr.classList.toggle('goster', +tr.dataset.i === i); });
+  $('#tgorsel').innerHTML = '<p class="baslik"><span>' + KT[i][0] + '</span><button type="button" id="tg-kapat">Kapat ✕</button></p><div class="resimler">' + TG[i].map(function (g) {
+    var bx = g[3] >= 1600 ? 0 : g[1] / (1600 - g[3]) * 100, by = g[4] >= 900 ? 0 : g[2] / (900 - g[4]) * 100;
+    return '<figure><div class="kes" role="img" aria-label="' + g[5] + '" style="aspect-ratio:' + g[3] + '/' + g[4] + ';background-image:url(' + g[0] + ');background-size:' + (1600 / g[3] * 100) + '% auto;background-position:' + bx + '% ' + by + '%"></div><figcaption>' + g[5] + '</figcaption></figure>';
+  }).join('') + '</div><p class="ince" style="margin:4px 0 0;font-size:12.5px">Görseller yapay zekâ ile üretilmiştir.</p>';
+  $('#tg-kapat').onclick = function () { $('#tgorsel').innerHTML = '<p class="ince" style="margin:0">Tablodan bir canlı grubunun adına dokun; görseli burada açılır.</p>'; document.querySelectorAll('#kt tbody tr').forEach(function (tr) { tr.classList.remove('goster'); }); };
+}
+document.querySelectorAll('#kt tbody th button').forEach(function (b) { b.addEventListener('click', function () { tgGoster(+b.dataset.i); }); });
+function bankYukseklik() { var b = document.querySelector('.cip-bank'); if (b) document.documentElement.style.setProperty('--bank-h', b.offsetHeight + 'px'); }
+window.addEventListener('resize', bankYukseklik); setTimeout(bankYukseklik, 0);
+document.querySelectorAll('.adimlar button,[data-git]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(bankYukseklik, 50); }); });
+
+$('#kt-kontrol').addEventListener('click', function () { ktDenetle(false); });
+$('#kt-goster').addEventListener('click', function () { ktDenetle(true); });
+$('#kt-sifirla').addEventListener('click', function () {
+  ktCevap = {}; document.querySelectorAll('#kt td.bos').forEach(function (td) { td.classList.remove('dogru', 'yanlis'); var y = td.querySelector('.yer'); y.textContent = '+ kart koy'; y.classList.remove('dolu'); });
+  document.querySelectorAll('#kt td[data-g]').forEach(function (td) { td.classList.add('gizli'); }); $('#kt-puan').textContent = '';
+});
+
+/* =====================================================================
+   6. NÖRON GRAFİĞİ (logaritmik)
+   ===================================================================== */
+var NORON = [
+  ['Yuvarlak solucan (C. elegans)', 302, '302', 'Bilimsel çalışmalarda kullanılan, 1 mm boyunda bir yuvarlak solucan; bütün nöronları ve bağlantıları haritalanmış ilk hayvandır.'],
+  ['Meyve sineği', 139000, '139 000', 'Kitaptaki çalışma: beyin haritasında yaklaşık 139 000 nöron. En çok sinaps oluşturan nöronların çoğu öğrenme merkezine bağlı.'],
+  ['Bal arısı', 1e6, '≈ 1 milyon', 'Sosyal bir böcek: çiçeklerin yerini öğrenir ve kovandaki arılara aktarır.'],
+  ['Fare', 7e7, '≈ 70 milyon', 'Bir memeli: labirent deneylerinde yolu öğrenebilir.'],
+  ['İnsan', 8.6e10, '≈ 86 milyar', 'Kıvrımlı, yüzey alanı geniş beyin: öğrenme, hafıza, problem çözme ve karar verme en ileri düzeyde.']
+];
+(function () {
+  var F = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"', s = '', X0 = 250, X1 = 740, lmin = 2, lmax = 11;
+  function xp(v) { return X0 + (Math.log10(v) - lmin) / (lmax - lmin) * (X1 - X0); }
+  for (var e = lmin; e <= lmax; e++) {
+    var x = xp(Math.pow(10, e));
+    s += '<line x1="' + x + '" y1="12" x2="' + x + '" y2="292" stroke="#E4E7E2" stroke-width="1"/>';
+    var et = { 2: '100', 3: '1 bin', 4: '10 bin', 5: '100 bin', 6: '1 milyon', 7: '10 mn', 8: '100 mn', 9: '1 milyar', 10: '10 mr', 11: '100 mr' }[e];
+    s += '<text x="' + x + '" y="312" text-anchor="middle" font-size="12.5" fill="#6B756F"' + F + '>' + et + '</text>';
+  }
+  NORON.forEach(function (n, i) {
+    var y = 22 + i * 54, w = xp(n[1]) - X0;
+    s += '<g class="cubuk" data-i="' + i + '"><rect x="0" y="' + (y - 6) + '" width="760" height="50" fill="transparent"/>' +
+      '<text x="' + (X0 - 10) + '" y="' + (y + 24) + '" text-anchor="end" font-size="15" font-weight="600" fill="#16211C"' + F + '>' + n[0] + '</text>' +
+      '<rect class="c" x="' + X0 + '" y="' + (y + 6) + '" width="' + w + '" height="26" rx="4" fill="' + (i === 1 ? '#7B3FA0' : '#B99AD0') + '"/>' +
+      '<text x="' + (X0 + w + 8) + '" y="' + (y + 25) + '" font-size="14.5" font-weight="700" fill="#16211C"' + F + (X0 + w > 650 ? ' text-anchor="end" dx="-16" fill="#fff"' : '') + '>' + n[2] + '</text></g>';
+  });
+  s += '<line x1="' + X0 + '" y1="12" x2="' + X0 + '" y2="292" stroke="#9AA39D" stroke-width="1.5"/>';
+  $('#grafik').innerHTML = s;
+  document.querySelectorAll('#grafik .cubuk').forEach(function (g) {
+    g.addEventListener('click', function () {
+      document.querySelectorAll('#grafik .cubuk').forEach(function (x) { x.classList.toggle('on', x === g); });
+      var n = NORON[+g.dataset.i]; $('#grafik-ipucu').innerHTML = '<b>' + n[0] + ' — ' + n[2] + ' nöron.</b> ' + n[3];
+    });
+  });
+})();
+
+/* =====================================================================
+   7. BULMACA (s. 71)
+   ===================================================================== */
+var BUL = [
+  [1, 'Her segmentinde bir gangliyon bulunan canlı grubu.', 'EKLEM BACAKLILAR'],
+  [2, 'Sinir hücrelerinin birleşerek oluşturduğu düğümlerin adı.', 'GANGLİYON'],
+  [3, 'Sinir hücrelerine ilk rastlanılan hayvan grubu.', 'SÖLENTERLER'],
+  [4, 'Sinir şeridi sırt bölgesinde yer alan hayvanların oluşturduğu grup.', 'OMURGALILAR'],
+  [5, 'Beyin oluşumunun görüldüğü ilk hayvan grubu.', 'YASSI SOLUCANLAR'],
+  [6, 'Omurgalılarda sinir sistemi organizasyonu en gelişmiş hayvan grubu.', 'MEMELİLER'],
+  [7, 'Sinir hücrelerinin tüm vücuda yayılmasıyla oluşan en basit sinir sistemi.', 'AĞSI'],
+  [8, 'Omurgalılarda sinir sisteminin ana merkezi olan ve öğrenme, hafıza, yönetim gibi işlevlerden sorumlu organ.', 'BEYİN'],
+  [9, 'Uçma ve denge yeteneği nedeniyle gelişmiş bir beyinciğe sahip olan hayvanların oluşturduğu grup.', 'KUŞLAR'],
+  [10, 'Sinir şeridi genellikle karın bölgesinde yer alan hayvanların oluşturduğu grup.', 'OMURGASIZLAR'],
+  [11, 'Omurgalılarda beyinciği en küçük olan hayvan grubu.', 'SÜRÜNGENLER']
+];
+// Şifre harfleri: [kelime numarası, harf sırası] — kitaptaki şifre sırası 5, 3, 9, 2, 11
+var SIFRE = [[5, 12], [3, 2], [9, 6], [2, 8], [11, 5]];
+var bulSec = null, bulCoz = {};
+BUL.forEach(function (b) {
+  var d = document.createElement('div'); d.className = 'ipu'; d.dataset.n = b[0];
+  d.innerHTML = '<span class="n">' + b[0] + '</span><span>' + b[1] + '</span><span class="k">' + harfKutu(b, false) + '</span>';
+  d.addEventListener('click', function () { if (bulCoz[b[0]]) return; bulSec = b[0]; document.querySelectorAll('.ipu').forEach(function (x) { x.classList.toggle('hedef', x === d); }); $('#bulmaca-durum').textContent = b[0] + '. ipucu seçildi; şimdi kelimeyi seç.'; });
+  $('#bulmaca-liste').appendChild(d);
+});
+function harfKutu(b, acik) {
+  var h = Array.from(b[2]), s = '', sira = 0;
+  h.forEach(function (c) {
+    if (c === ' ') { s += '<span style="width:8px"></span>'; return; }
+    sira++; var sf = SIFRE.some(function (p) { return p[0] === b[0] && p[1] === sira; });
+    s += '<i' + (sf ? ' class="sifre"' : '') + '>' + (acik ? c : '') + '</i>';
+  });
+  return s;
+}
+var kelimeler = BUL.map(function (b) { return b[2]; }).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+kelimeler.forEach(function (k) {
+  var c = document.createElement('button'); c.className = 'cip'; c.textContent = k;
+  c.addEventListener('click', function () {
+    if (!bulSec) { $('#bulmaca-durum').textContent = 'Önce bir ipucuna dokun.'; return; }
+    var b = BUL[bulSec - 1], d = document.querySelector('.ipu[data-n="' + bulSec + '"]');
+    if (b[2] === k) {
+      bulCoz[bulSec] = 1; d.classList.remove('hedef'); d.classList.add('dogru'); d.querySelector('.k').innerHTML = harfKutu(b, true);
+      c.disabled = true; c.style.opacity = '.35'; bulSec = null; sifreYaz();
+      var n = Object.keys(bulCoz).length; $('#bulmaca-durum').textContent = n === BUL.length ? 'Tebrikler, bulmaca tamamlandı!' : n + ' / ' + BUL.length + ' kelime bulundu.';
+    } else { d.classList.remove('yanlis'); void d.offsetWidth; d.classList.add('yanlis'); $('#bulmaca-durum').textContent = 'Bu kelime bu ipucuna uymuyor, tekrar dene.'; }
+  });
+  $('#kelimeler').appendChild(c);
+});
+function harfAl(n, sira) { return Array.from(BUL[n - 1][2].replace(/ /g, ''))[sira - 1]; }
+function sifreYaz() { $('#sifre').innerHTML = 'Şifre: ' + SIFRE.map(function (p) { return '<i>' + (bulCoz[p[0]] ? harfAl(p[0], p[1]) : '') + '</i>'; }).join(''); }
+sifreYaz();
+
+/* =====================================================================
+   8. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  $('#karsilastir').innerHTML = TAHMIN.map(function (q, i) {
+    var t = tahmin[i], dm = t === q.d;
+    return '<div class="kars"><p class="s"><b>' + (i + 1) + '.</b> ' + q.s + '</p>' +
+      (t == null ? '<p class="d">Tahmin yapılmadı.</p>' : '<p class="d ' + (dm ? 'iyi' : 'kotu') + '">Tahminin: ' + q.c[t] + (dm ? ' ✓' : ' ✗') + '</p>') +
+      '<p style="margin:4px 0 0">' + q.a + ' <a href="#" data-git2="' + q.git + '">İlgili adıma dön</a></p></div>';
+  }).join('');
+  document.querySelectorAll('[data-git2]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); adimaGit(a.dataset.git2); }); });
+}
+
+/* =====================================================================
+   9. TEST
+   ===================================================================== */
+var TEST = [
+  { s: 'Uyarının vücudun her bölgesine çok yavaş ve dalgalar hâlinde iletildiği sinir sistemi hangi canlıda görülür?', c: ['Planarya', 'Deniz anası', 'Toprak solucanı', 'Balık'], d: 1,
+    a: 'Sölenterlerde (deniz anası, hidra) ağsı sinir sistemi bulunur; uyarı çok yavaş ve dalgalar hâlinde iletilir, canlı tüm vücuduyla tepki verir (s. 70).' },
+  { s: 'İp merdiven sinir sistemi için hangisi yanlıştır?', c: ['Baş bölgesinde beyin görevi gören iki gangliyon bulunur', 'İki sinir şeridi enine sinirlerle birbirine bağlanır', 'İletim ağsı sinir sistemine göre daha yavaştır', 'Uyaranın geldiği bölgeye özgü bir hareket yapılır'], d: 2,
+    a: 'İp merdiven sinir sisteminde uyartı iletimi ağsı sinir sistemine göre daha hızlıdır ve tepkiler daha yönlendirilmiştir (s. 70).' },
+  { s: 'Omurgasız ve omurgalı hayvanlarda sinir şeridinin konumu için hangisi doğrudur?', c: ['İkisinde de sırt tarafındadır', 'Omurgasızlarda genellikle karın, omurgalılarda sırt tarafındadır', 'Omurgasızlarda sırt, omurgalılarda karın tarafındadır', 'İkisinde de karın tarafındadır'], d: 1,
+    a: 'Omurgasızlarda sinir şeridi genellikle sindirim kanalının önünde, karın bölgesinde; omurgalılarda sindirim kanalının arkasında, sırt tarafındadır (s. 70).' },
+  { s: 'Beyinciği en küçük olan omurgalı grubu hangisidir?', c: ['Balıklar', 'Kuşlar', 'Sürüngenler', 'Memeliler'], d: 2,
+    a: 'Beyinciğin büyüklüğü hareket yeteneğine göre değişir: balık, kuş ve memelilerde büyük; sürüngenlerde küçüktür (s. 70).' },
+  { s: 'Memelilerde öğrenme, hafıza ve problem çözmenin daha gelişmiş olmasının nedeni hangisidir?', c: ['Koklama loblarının büyük olması', 'Beyin yarım kürelerinin tam ayrılmamış olması', 'Kıvrımlı, yüzey alanı geniş bir beyne sahip olmaları', 'Sinir şeridinin karın tarafında olması'], d: 2,
+    a: 'Memeliler daha gelişmiş ve kıvrımlı (yüzey alanı geniş) bir beyne sahiptir; bu sayede üst düzey zihinsel işlevler çok daha etkilidir (s. 70).' },
+  { s: 'Meyve sineği beyin haritası çalışmasından çıkarılabilecek sonuç hangisidir?', c: ['Öğrenme yalnızca memelilerde görülür', 'Az sayıda nörona sahip basit bir beyin de karmaşık işler yapabilir', 'Meyve sineğinin beyninde hiç sinaps yoktur', 'Nöron sayısı arttıkça öğrenme kapasitesi azalır'], d: 1,
+    a: 'Yaklaşık 139 000 nörondan oluşan meyve sineği beyni nesneleri tanıyabilir, hesaplama yapıp karar verebilir; en çok sinaps oluşturan nöronların çoğu öğrenme merkezine bağlıdır (s. 65).' }
+]; sikKaristir(TEST);
+var testCevap = 0, testDogru = 0;
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) { testCevap++; if (dm) testDogru++; if (testCevap === TEST.length) $('#test-puan').textContent = testDogru + ' / ' + TEST.length + ' doğru'; };
+  soruKur($('#test-sorular'), q, i + 1);
+});
+
+/* başlangıç adımı: #adim veya #adim:hayvan */
+(function () {
+  var h = location.hash.replace('#', '').split(':');
+  if (h[0] && document.getElementById('b-' + h[0])) adimaGit(h[0]);
+  if (h[0] === 'omurgasiz' && h[1]) { hayvanSec(+h[1]); if (h[2]) { var v = HAYVAN[+h[1]].var; uyar(v[0], v[1]); } }
+  if (h[0] === 'beyin' && h[1]) { var b = document.querySelector('#parca-ser button[data-k="' + h[1] + '"]'); if (b) b.click(); }
+  if (h[0] === 'tablo' && h[1] === 'cevap') ktDenetle(true);
+  if (h[0] === 'tablo' && h[2]) tgGoster(+h[2]);
+  setTimeout(bankYukseklik, 0);
+})();
+</script>
+</body>
+</html>
