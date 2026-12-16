@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destek ve Hareket Sistemi</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.ekbilgi a,.bilgikutu a,.altyazi a{color:var(--s11-yazi);font-weight:700}
+.yonlendir{background:var(--s11-acik);border-left:4px solid var(--s11);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#3B2A63;margin:12px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.bilgikutu{background:#FFF8E6;border:1px solid #EBD49A;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#4A3B12;margin:12px 0 0}
+.bilgikutu b.bk{display:block;color:#7A5A00;font-size:14px;margin-bottom:2px}
+
+.adimlar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-bottom:6px;margin-bottom:16px}
+@media (max-width:1000px){.adimlar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adimlar button{width:100%;text-align:left;line-height:1.2;padding-top:6px;padding-bottom:6px;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.iki{grid-template-columns:1fr}}
+
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.serit button.dogru{background:#E6F4E6;border-color:#2E7D3A;color:#1B5326}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.foto-kap{position:relative;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#F2F2EC;line-height:0}
+.foto-kap.uzun{max-width:540px;margin:0 auto}
+.foto-kap svg{display:block;width:100%;height:auto}
+.uyari-not{font-size:13px;color:var(--metin-3);margin:6px 2px 0}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 0 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px}
+.altyazi b{color:var(--s11-yazi)}
+.altyazi ul{margin:4px 0 0;padding-left:20px}
+svg text.et{font-family:var(--yazi-govde);font-weight:700;fill:#1b2420;stroke:#fff;stroke-width:.28em;paint-order:stroke;stroke-linejoin:round}
+svg .cizgi-et{stroke:#1b2420;stroke-width:3}
+svg .hedef-nokta{cursor:pointer}
+
+/* panel kartları */
+.panel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.panel4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+@media (max-width:980px){.panel4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.panel3{grid-template-columns:1fr}}
+@media (max-width:520px){.panel4{grid-template-columns:1fr}}
+.pkart{border:2px solid var(--cizgi);border-radius:14px;background:#fff;overflow:hidden;font-size:15px;color:var(--metin-2);display:flex;flex-direction:column}
+.pkart img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}
+.panel3 .pkart img{aspect-ratio:4/3}
+.pkart .ic{padding:10px 12px}
+.pkart h3{margin:0 0 4px;font-size:18px;color:var(--s11-yazi)}
+.pkart .yer{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--s11-acik);color:var(--s11-yazi);margin-bottom:6px}
+.pkart.dogru{border-color:#2E7D3A}
+.pkart.yanlis{border-color:#C0392B}
+.pkart .sec4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.pkart .sec4 button{min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px}
+.pkart .sec4 button.dogru{background:#E6F4E6;border-color:#2E7D3A;color:#1B5326}
+.pkart .sec4 button.yanlis{background:#FBE9E7;border-color:#C0392B;color:#7A1F14}
+
+/* sınıflandırma */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 60px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:0 6px}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+
+/* iskelet bul oyunu */
+.bul-soru{font-size:18px;font-weight:700;color:var(--s11-yazi);margin:6px 0 0}
+
+/* omurga */
+#om-svg image.bolge{opacity:0;transition:opacity .35s}
+#om-svg image.bolge.on{opacity:1}
+.ok-isaret{display:flex;align-items:center;gap:10px;margin:8px 0 10px;font-weight:700;color:var(--s11-yazi);font-size:16px}
+.ok-ok{width:42px;height:42px;flex:none;fill:var(--s11)}
+.ok-isaret .dar{display:none}
+@media (max-width:900px){.ok-sol{transform:rotate(90deg)}.ok-isaret .gen{display:none}.ok-isaret .dar{display:inline}}
+#dzs-svg .yon{font-size:46px;font-weight:700;fill:#4A2C82;paint-order:stroke;stroke:#fff;stroke-width:8px}
+#is-svg image.bolge{opacity:0;transition:opacity .35s}
+#is-svg image.bolge.on{opacity:1}
+.is-renk{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#om-svg image.taban{transition:opacity .35s}
+.om-sayi{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.om-sayi span{border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;color:#fff}
+
+/* kol animasyonu */
+.kol-sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;line-height:0}
+.kol-sahne svg{width:100%;height:auto;display:block}
+.aralik{width:100%;min-height:44px;accent-color:var(--s11)}
+.durum{font-weight:700;color:var(--s11-yazi);font-size:16px;margin:8px 0 0}
+
+/* kaldıraç */
+.kal-kart{cursor:pointer}
+.panel3 .kal-kart img{aspect-ratio:auto;object-fit:contain}
+.kal-kart.on{border-color:var(--s11);box-shadow:0 0 0 2px var(--s11)}
+.kal-kart .ic{font-size:14.5px}
+.kal-sat{display:flex;gap:6px;align-items:flex-start;margin-top:3px}
+.kik{width:18px;height:18px;flex:none;margin-top:2px}
+.kal-sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;line-height:0;margin-top:8px}
+.kal-sahne svg{width:100%;height:auto;display:block}
+.kal-kontrol{display:grid;gap:10px;margin-top:10px}
+.kal-kontrol label{font-weight:600;color:var(--metin-2);font-size:15.5px}
+.kal-sonuc{font-size:17px;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;margin-top:10px;color:var(--metin-2)}
+.kal-sonuc .buyuk{font-family:var(--yazi-baslik);font-size:24px;font-weight:700;color:#B4342A}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--metin-3);margin-top:8px}
+.lejant span::before{content:"";display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:2px;background:var(--r)}
+
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.tablo-kap{overflow-x:auto;margin:10px 0 6px}
+table.ozet{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);width:18%}
+details.acil{margin-top:10px;border:1px solid var(--cizgi);border-radius:12px;background:#fff}
+details.acil summary{min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:700;color:var(--s11-yazi);cursor:pointer}
+details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
+.anlik *{transition:none!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Destek ve Hareket Sistemi</h1>
+    <p class="giris">Yürümek, koşmak, yazı yazmak... Her harekette kemikler, kaslar ve eklemler birlikte çalışır. Kemik ve kıkırdak dokunun yapısını incele, iskeleti ve eklemleri tanı, kol bükülürken kasların ne yaptığını izle ve vücudundaki kaldıraçları dene.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../insanda-sinir-sistemi/">İnsanda Sinir Sistemi</a> (somatik ve otonom sinirler) · <a href="../refleks/">Refleks</a> (diz kapağı refleksinde kasılan ve gevşeyen kas)</span>
+    <span>➡️ <b>Sonraki konu:</b> Kasların kasılma mekanizması <span class="ince">(yakında)</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="ekip"><span class="no">2</span>Hareketin ekibi</button>
+    <button data-adim="kemikdoku"><span class="no">3</span>Kemik doku</button>
+    <button data-adim="kemikcesit"><span class="no">4</span>Kemik çeşitleri</button>
+    <button data-adim="iskelet"><span class="no">5</span>İskelet</button>
+    <button data-adim="kikirdak"><span class="no">6</span>Kıkırdak doku</button>
+    <button data-adim="eklem"><span class="no">7</span>Eklemler</button>
+    <button data-adim="kas"><span class="no">8</span>Kas doku</button>
+    <button data-adim="antagonist"><span class="no">9</span>Kaslar birlikte</button>
+    <button data-adim="kaldirac"><span class="no">10</span>Kaldıraç sistemi</button>
+    <button data-adim="sonuc"><span class="no">11</span>Sonuç</button>
+    <button data-adim="test"><span class="no">12</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="metin">Vücuda destek olan ve hareketi sağlayan kemikler; kaslar ve eklemlerle birlikte çalışır. <span class="sayfa-no">(s. 88)</span></p>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="ekip">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EKİP -->
+  <section class="bolum" id="b-ekip">
+    <div class="kart">
+      <h2>Hareketin ekibi</h2>
+      <p class="metin">Vücutta gerçekleşen hareketler kemikler, eklemler ve kasların oluşturduğu <b>destek ve hareket sistemi</b> ile sağlanır. Bu sistem hareketi sağlamanın yanında vücuda destek olur, şekil verir, kan hücrelerini üretir, iç organlara ve kaslara bağlanma yüzeyi oluşturur, mineralleri depolar ve iç organları korur. <span class="sayfa-no">(s. 90)</span></p>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Yapı</th><th>Görevi</th></tr></thead>
+          <tbody>
+            <tr><th>Kemikler</th><td>Kasların tutunması için bölge oluşturur, vücuda şekil verir ve destek olur.</td></tr>
+            <tr><th>Kaslar</th><td>Kasılıp gevşeyerek kemiklere kuvvet uygular, hareketi sağlar.</td></tr>
+            <tr><th>Eklemler</th><td>Kemikler arasında bağlantı kurar, eş güdümü sağlar.</td></tr>
+            <tr><th>Bağlar (ligamentler)</th><td>Eklemlerin gücünü artırır, hareketi belli sınırlar içinde tutar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ince" style="margin:0"><span class="sayfa-no">(s. 88-89, 94, 96)</span></p>
+    </div>
+    <div class="kart">
+      <h3>Bu görev kimin?</h3>
+      <p class="ince" style="margin:0">Her görevi yapan yapıyı seç.</p>
+      <div class="siniflar" id="ekip-sinif"></div>
+      <p class="puan" id="ekip-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kemikdoku">Kemik dokuya geç →</button></div>
+  </section>
+
+  <!-- 3. KEMİK DOKU -->
+  <section class="bolum" id="b-kemikdoku">
+    <div class="kart">
+      <h2>Kemik doku</h2>
+      <p class="metin">İskelet kemik dokudan oluşur. Kemik doku <b>kemik hücreleri</b> ve <b>kemik ara maddesinden</b> oluşur; ara maddeye <b>osein</b> denir. Kemik doku bol kan damarı ve sinir içeren <b>canlı</b> bir dokudur. <span class="sayfa-no">(s. 90-91)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap">
+            <svg viewBox="-430 40 2280 1140" id="os-svg" role="img" aria-label="Kemik dokunun blok kesiti: üstte halka halka osteonlar ve ortalarında kan damarlı Havers kanalları, yanlarda periost, altta gözenekli süngerimsi kemik doku">
+              <image href="osteon.webp" width="1600" height="1200"/>
+              <g class="et-g"></g>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir. Bir yapı seç: görselde gösterilir.</p>
+        </div>
+        <div>
+          <div class="serit" id="os-ser"></div>
+          <div class="altyazi" id="os-yazi">Yukarıdan bir yapı seç.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h3>Osein: kemiğin ara maddesi</h3>
+          <p class="metin" style="margin:0">Oseinin <b>organik</b> kısmında kolajen lifler ve çeşitli proteinler; <b>inorganik</b> kısmında kalsiyum, fosfat, kalsiyum florür, kalsiyum karbonat, potasyum ve magnezyum bulunur. <span class="sayfa-no">(s. 90)</span></p>
+          <p class="metin">Kemik hücrelerine <b>osteosit</b> denir. Osteositler yıldız şeklindedir; osein içindeki <b>lakün</b> adı verilen boşluklarda bulunur ve birbirlerine <b>sitoplazmik kanalcıklarla</b> bağlıdır. <span class="sayfa-no">(s. 90)</span></p>
+        </div>
+        <div>
+          <h3>Sert ve süngerimsi kemik doku</h3>
+          <div class="tablo-kap">
+            <table class="ozet" style="min-width:0">
+              <thead><tr><th></th><th>Sert (sıkı)</th><th>Süngerimsi</th></tr></thead>
+              <tbody>
+                <tr><th>Yeri</th><td>Kemiğin dış kısmı</td><td>Sert kemiğin altında</td></tr>
+                <tr><th>Yapısı</th><td>Osteonlar (lamelli halkalar)</td><td>Gözenekli</td></tr>
+                <tr><th>Havers ve Volkmann kanalı</th><td>Var</td><td>Yok</td></tr>
+                <tr><th>Kemik iliği</th><td>—</td><td>Kırmızı kemik iliği</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="bilgikutu"><b class="bk">Periost</b>Kemiklerin dış yüzeyini saran, bağ doku yapısında, sinir ve kan damarı içeren zardır. Yeni kemik hücrelerinin üretimi, kemiğin kalınlaşması, yenilenmesi ve onarılması periostun görevlerindendir. <span class="sayfa-no">(s. 91)</span></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kemikcesit">Kemik çeşitlerine geç →</button></div>
+  </section>
+
+  <!-- 4. KEMİK ÇEŞİTLERİ -->
+  <section class="bolum" id="b-kemikcesit">
+    <div class="kart">
+      <h2>Uzun kemiğin yapısı</h2>
+      <p class="metin">Uzun kemiklerde dıştan içe doğru <b>periost, sert kemik doku ve süngerimsi kemik doku</b> bulunur. Orta kısımdaki ilik boşluğunda sarı kemik iliği vardır. <span class="sayfa-no">(s. 91)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap uzun">
+            <svg viewBox="-100 40 1400 1520" id="uk-svg" role="img" aria-label="Uyluk kemiğinin boyuna kesiti: uçlarda kıkırdak ve süngerimsi doku, ortada sarı kemik iliğiyle dolu ilik boşluğu, dışta sert kemik ve periost">
+              <image href="uzun-kemik.webp" width="1200" height="1600"/>
+              <g class="et-g"></g>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir (uyluk kemiğinin boyuna kesiti).</p>
+        </div>
+        <div>
+          <div class="serit" id="uk-ser"></div>
+          <div class="altyazi" id="uk-yazi">Yukarıdan bir yapı seç.</div>
+          <div class="bilgikutu"><b class="bk">Bilgi kutusu: kemik iliği <span class="sayfa-no">(s. 92)</span></b>Kemik iliği kök hücrelerden oluşur. Yenidoğanın ilik boşlukları kan hücresi üreten kırmızı ilikle doludur. Doğumdan sonra bu hücreler yerlerini kademeli olarak yağ biriktiren kök hücrelere bırakır ve <b>sarı kemik iliği</b> oluşur; sarı ilik kemik, kıkırdak ve kas gelişimi için gereken yağı depolar. <b>Kırmızı kemik iliği</b> kırmızı kan hücreleri, beyaz kan hücreleri ve trombositleri (kan pulcukları) üretir.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Şekillerine göre kemikler</h2>
+      <p class="metin">Kemikler şekillerine göre <b>uzun, kısa, yassı ve düzensiz</b> olarak dört grupta incelenir. Her kemiğin tipini seç. <span class="sayfa-no">(s. 91-92)</span></p>
+      <div class="panel4" id="kt-kartlar"></div>
+      <p class="puan" id="kt-puan"></p>
+      <p class="uyari-not">Görseller yapay zekâ ile üretilmiştir.</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="iskelet">İskelete geç →</button></div>
+  </section>
+
+  <!-- 5. İSKELET -->
+  <section class="bolum" id="b-iskelet">
+    <div class="kart">
+      <h2>İnsanda iskelet sistemi</h2>
+      <p class="metin">İskelet <b>baş, gövde, kollar ve bacaklar</b> olmak üzere dört kısımda incelenir. Yetişkin bir insanda <b>206-213</b> kemik bulunur. Kafatası ve göğüs kafesi gibi yapılar hayati organları korur; kemikler kalsiyum, fosfat, magnezyum gibi mineralleri depolar ve homeostazi için gerektiğinde kana verir. <span class="sayfa-no">(s. 92)</span></p>
+      <div class="iki">
+        <div>
+          <div class="foto-kap">
+            <svg viewBox="-300 40 1800 1530" id="is-svg" role="img" aria-label="Önden insan iskeleti">
+              <image href="iskelet.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="bas" href="is-bas.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="govde" href="is-govde.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="kol" href="is-kol.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="bacak" href="is-bacak.webp" width="1200" height="1600"/>
+              <g class="et-g"></g><g id="is-nokta"></g>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <h3>Keşfet</h3>
+          <div class="serit" id="is-ser"></div>
+          <div class="altyazi" id="is-yazi">Bir bölge seç: o bölge renklenir ve kemikleri etiketlenir.</div>
+          <h3 style="margin-top:16px">Kemiği bul</h3>
+          <p class="ince" style="margin:0">Adı verilen kemiğin üstündeki noktaya dokun.</p>
+          <div class="satir" style="margin-top:8px"><button class="dugme ana" id="bul-basla">Oyunu başlat</button><span class="puan" id="bul-puan"></span></div>
+          <p class="bul-soru" id="bul-soru"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <div class="foto-kap" style="max-width:560px">
+            <svg viewBox="40 40 1420 1530" id="om-svg" role="img" aria-label="Yandan omurga; boyun, sırt, bel, sağrı ve kuyruk sokumu bölgeleri farklı renklerde">
+              <image class="taban" href="omurga-gri.webp" width="1200" height="1600" opacity=".45"/>
+              <image class="bolge" data-b="boyun" href="om-boyun.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="sirt" href="om-sirt.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="bel" href="om-bel.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="sagri" href="om-sagri.webp" width="1200" height="1600"/>
+              <image class="bolge" data-b="kuyruk" href="om-kuyruk.webp" width="1200" height="1600"/>
+              <g class="et-g"></g>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir; renkler bölgeleri ayırt etmek içindir.</p>
+        </div>
+        <div>
+          <div class="ekbilgi" style="margin-top:0"><span class="eb">EK BİLGİ · Omurga kaç omurdan oluşur?</span>
+            Omurga yukarıdan aşağıya beş bölgeden oluşur. Toplam <b>33 omur</b> vardır; sağrı ve kuyruk sokumu omurları yetişkinde kaynaşmıştır. Bir bölge seç.<br><span class="ince">Bölge adları (boyun, sırt, bel, sağrı omurları) kitapta geçmez, ek bilgidir. Kitap <b>omurga</b>, <b>omur</b> ve <b>kuyruk sokumu</b> adlarını kullanır (s. 92, 94).</span>
+            <div class="serit" id="om-ser" style="margin-top:8px"></div>
+            <div class="om-sayi" id="om-sayi"></div>
+            <p id="om-yazi" style="margin:8px 0 0"></p>
+            <p style="margin:8px 0 0">Omurilik, omurganın içindeki kanalda bulunur; yetişkinde omurganın tamamı boyunca uzanmaz, 1-2. bel omuru hizasında sona erer. <a href="../insanda-sinir-sistemi/#omurilik">İnsanda Sinir Sistemi</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kikirdak">Kıkırdak dokuya geç →</button></div>
+  </section>
+
+  <!-- 6. KIKIRDAK -->
+  <section class="bolum" id="b-kikirdak">
+    <div class="kart">
+      <h2>Kıkırdak doku</h2>
+      <p class="metin">Kıkırdak doku hücrelerine <b>kondrosit</b>, bu hücrelerin salgıladığı ara maddeye <b>kondrin</b> denir. Kondrositler yuvarlak ya da ovaldir ve <b>kapsül</b> içinde yer alır. Kıkırdak doku <b>sinir ve kan damarı içermez</b>; besin ve oksijeni bağ dokudan difüzyonla alır, atıklarını da difüzyonla verir. Esnek, dayanıklı ve pürüzsüz olduğu için kemiklere hareket kolaylığı sağlar. <span class="sayfa-no">(s. 93)</span></p>
+      <p class="metin">Embriyonik dönemde iskelet çoğunlukla kıkırdaktan oluşur; zamanla kemikleşir, bazı kısımlar kıkırdak olarak kalır. Ara maddedeki liflere göre üç çeşidi vardır:</p>
+      <div class="panel3">
+        <div class="pkart"><img src="kik-hiyalin.webp" width="516" height="512" alt="Mikroskopta hiyalin kıkırdak: camsı, düzgün ara madde içinde gruplar hâlinde kondrositler"><div class="ic"><h3>Hiyalin kıkırdak</h3><span class="yer">Eklem yapan kemik başları, kaburga uçları, burun ucu, soluk borusu</span><div>Kolajen lif ve diğer çeşitlere göre daha fazla kıkırdak hücresi içerir; basınca dayanıklıdır. Mikroskopta saydam ve <b>camsı</b> görünür. Embriyonik iskelet hiyalin kıkırdaktandır.</div></div></div>
+        <div class="pkart"><img src="kik-elastik.webp" width="516" height="512" alt="Mikroskopta elastik kıkırdak: kondrositlerin arasında koyu renkli, ağ gibi elastik lifler"><div class="ic"><h3>Elastik kıkırdak</h3><span class="yer">Kulak kepçesi, östaki borusu, kulak yolu, epiglottis</span><div>Bol miktarda <b>elastik lif</b> içerir; bu nedenle esnek ve bükülebilir.</div></div></div>
+        <div class="pkart"><img src="kik-fibroz.webp" width="516" height="512" alt="Mikroskopta fibröz kıkırdak: dalgalı, paralel kolajen lif demetleri arasında sıra hâlinde az sayıda kondrosit"><div class="ic"><h3>Fibröz kıkırdak</h3><span class="yer">Omurlar arası diskler, köprücük kemiği eklemleri</span><div>Yoğun <b>kolajen lif</b>, az kondrosit içerir; basınç ve çekmeye dayanıklıdır.</div></div></div>
+      </div>
+      <p class="uyari-not">Mikroskop görünümleri yapay zekâ ile çizilmiştir. <span class="sayfa-no">(s. 93, Görsel 1.9.9-1.9.12)</span></p>
+    </div>
+    <div class="kart">
+      <h3>Hangi kıkırdak?</h3>
+      <p class="ince" style="margin:0">Her yapıda bulunan kıkırdak çeşidini seç.</p>
+      <div class="siniflar" id="kik-sinif"></div>
+      <p class="puan" id="kik-puan"></p>
+    </div>
+    <div class="kart">
+      <h3>Kontrol noktası: kemik mi, kıkırdak mı? <span class="sayfa-no">(s. 98, soru 3)</span></h3>
+      <p class="ince" style="margin:0">Her özellik hangi dokuya ait?</p>
+      <div class="siniflar" id="kk-sinif"></div>
+      <p class="puan" id="kk-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="eklem">Eklemlere geç →</button></div>
+  </section>
+
+  <!-- 7. EKLEMLER -->
+  <section class="bolum" id="b-eklem">
+    <div class="kart">
+      <h2>Eklemler</h2>
+      <p class="metin">Kemiklerin birbirine bağlandıkları noktalara <b>eklem</b> denir. Eklemde birleşen kemikler birbirine fibröz bağ doku lifleri olan <b>ligamentlerle</b> bağlanır; eklem bölgelerinde kaslar da kemikle bağlantı kurar. Oynar eklemlerin yapısını diz ekleminde incele. <span class="sayfa-no">(s. 94)</span></p>
+      <div class="iki">
+        <div>
+          <div class="serit" id="dz-gor" style="margin-bottom:8px"><button data-k="yan" class="on">Yandan (kesit)</button><button data-k="on">Önden</button></div>
+          <div class="foto-kap" id="dz-yan">
+            <svg viewBox="-350 60 1900 1480" id="dz-svg" role="img" aria-label="Diz ekleminin önden kesiti: uyluk kemiği, kaval ve baldır kemiği, diz kapağı, kıkırdak, bağlar ve eklem boşluğu">
+              <image href="diz.webp" width="1200" height="1600"/>
+              <g class="et-g"></g>
+            </svg>
+          </div>
+          <div class="foto-kap" id="dz-on" style="background:#F9F9F5" hidden>
+            <svg viewBox="-400 -40 1620 1180" id="dzs-svg" role="img" aria-label="Sol diz önden, diz kapağı kaldırılmış: kemikler arasında iç ve dış menisküs, ortada çapraz bağlar, iç yanda iç yan bağ, dış yanda baldır kemiğine inen dış yan bağ">
+              <image href="diz-on.webp" width="817" height="1110"/>
+              <text x="-380" y="40" class="yon">◀ İÇ</text><text x="1200" y="40" class="yon" text-anchor="end">DIŞ ▶</text>
+              <g class="et-g"></g>
+            </svg>
+          </div>
+          <p class="uyari-not" id="dz-not">Görsel yapay zekâ ile üretilmiştir (diz ekleminin kesiti).</p>
+        </div>
+        <div>
+          <div class="serit" id="dz-ser"></div>
+          <div class="altyazi" id="dz-yazi">Yukarıdan bir yapı seç.</div>
+          <div class="ekbilgi"><span class="eb">EK BİLGİ · Sporcuların sık duyduğu diz sakatlıkları</span>
+            Bu adlar kitapta geçmez: menisküs bir <b>kıkırdak</b>, çapraz ve yan bağlar birer <b>ligamenttir</b>. Bu yapılar dizin <b>önden</b> görünüşünde gösterilir; bir yapı seçince görsel kendiliğinden önden görünüşe geçer.
+            <div class="serit" id="dzs-ser" style="margin-top:8px"></div>
+            <p id="dzs-yazi" style="margin:8px 0 0"></p>
+            <p class="ince" style="margin:8px 0 0">Dizde şişlik, kilitlenme ya da “boşalma” hissi olursa doktora başvurulur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Hareket yeteneğine göre eklemler</h2>
+      <div class="panel3">
+        <div class="pkart"><img src="eklem-oynar.webp" width="507" height="522" alt="Kalça eklemi: uyluk kemiğinin yuvarlak başı kalça kemiğindeki çukura oturmuş, yüzeyler kıkırdakla kaplı"><div class="ic"><h3>Oynar eklem</h3><span class="yer">Diz, dirsek, omuz, alt çene, kalça</span><div>Geniş hareket yeteneği vardır. Kemik yüzeyleri aşınmayı önleyen <b>kıkırdakla</b> kaplıdır; eklemi <b>eklem kapsülü</b> sarar. Kapsülün iç yüzündeki <b>sinovyal zar</b> eklem boşluğuna <b>sinovyal sıvı</b> salgılar; bu sıvı kemik uçlarının sürtünmesini engeller. <b>Ligamentler</b> eklemi sağlamlaştırır ve hareketi belli sınırlar içinde tutar.</div></div></div>
+        <div class="pkart"><img src="eklem-yari.webp" width="506" height="522" alt="İki bel omuru ve aralarında kıkırdak yapılı disk"><div class="ic"><h3>Yarı oynar eklem</h3><span class="yer">Omurlar arası eklemler</span><div>Sınırlı hareket yeteneği vardır. Eklem kapsülü ve sinovyal sıvı <b>bulunmaz</b>. İki kemik arasında sürtünmeyi azaltan ve darbelere karşı yastık görevi gören <b>kıkırdak disk</b> bulunur. Omurgaya hem esneklik hem sağlamlık kazandırır.</div></div></div>
+        <div class="pkart"><img src="eklem-oynamaz.webp" width="506" height="522" alt="Yandan kafatası; kemikler arasında zikzak çizgili dikiş yerleri"><div class="ic"><h3>Oynamaz eklem</h3><span class="yer">Kafatası ve yüz kemikleri arası</span><div>Hareket yeteneği yoktur. Kemikler birbirine sıkı sıkıya bağlıdır; eklem kapsülü ve sinovyal sıvı bulunmaz. Hareket yerine <b>koruma ve dayanıklılık</b> sağlar; kafatasındaki eklemler beyni korur.</div></div></div>
+      </div>
+      <p class="uyari-not">Görseller yapay zekâ ile üretilmiştir. <span class="sayfa-no">(s. 94, Görsel 1.9.14-1.9.16)</span></p>
+    </div>
+    <div class="kart">
+      <h3>Hangi eklem?</h3>
+      <p class="ince" style="margin:0">Her eklemin hareket yeteneğine göre çeşidini seç.</p>
+      <div class="siniflar" id="ek-sinif"></div>
+      <p class="puan" id="ek-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kas">Kas dokuya geç →</button></div>
+  </section>
+
+  <!-- 8. KAS DOKU -->
+  <section class="bolum" id="b-kas">
+    <div class="kart">
+      <h2>Kas doku</h2>
+      <p class="metin">Kas doku kasılıp gevşeme yeteneğine sahip <b>kas hücrelerinden (lif)</b> oluşur; <b>ara madde bulunmaz</b>. Kas hücresinin zarına <b>sarkolemma</b>, sitoplazmasına <b>sarkoplazma</b> denir. Kasılmayı sağlayan telciklere <b>miyofibril</b> denir; miyofibriller <b>aktin</b> ve <b>miyozin</b> filamentlerinden oluşur. <span class="sayfa-no">(s. 95)</span></p>
+      <div class="panel3">
+        <div class="pkart"><img src="kas-cizgili.webp" width="506" height="509" alt="Çizgili kas: paralel uzun lifler, enine açık-koyu bantlar, çekirdekler liflerin kenarında"><div class="ic"><h3>İskelet kası (çizgili kas)</h3><span class="yer">Kol, bacak, sırt, karın, yüz</span><div>Çok sayıda hücrenin kaynaşmasıyla oluşan liflerde <b>çok çekirdek</b> vardır; çekirdekler hücre zarına yakındır. Miyoglobin pigmenti nedeniyle kırmızıdır. Aktin (ince, açık) ve miyozinin (kalın, koyu) dizilişi <b>enine çizgili</b> görünüm verir. <b>Somatik</b> sinirlerin kontrolünde; <b>istemli</b>, hızlı kasılır, çabuk yorulur.</div></div></div>
+        <div class="pkart"><img src="kas-duz.webp" width="506" height="509" alt="Düz kas: mekik biçimli hücreler, her birinin ortasında tek çekirdek, bant yok"><div class="ic"><h3>Düz kas</h3><span class="yer">Sindirim kanalı, kan damarları, iç organ duvarları</span><div><b>Mekik</b> şeklindedir; <b>tek çekirdeklidir</b>, çekirdek hücrenin ortasındadır. Bantlaşma görülmez. <b>Otonom</b> sinirlerin kontrolünde; <b>istemsiz</b>, yavaş kasılıp gevşer, uzun süre çalışır.</div></div></div>
+        <div class="pkart"><img src="kas-kalp.webp" width="506" height="509" alt="Kalp kası: dallanan, enine bantlı lifler; çekirdekler ortada, lifler arasında koyu geçiş çizgileri"><div class="ic"><h3>Kalp kası</h3><span class="yer">Yalnızca kalp</span><div>Çizgili kasa benzer, bantlaşma görülür; farklı olarak <b>düzensiz dallanmalar</b> vardır. Genellikle bir veya iki çekirdeklidir, çekirdekler merkezdedir. <b>İstemsiz</b> çalışır; hızlı, düzenli ve uzun süreli çalışır.</div></div></div>
+      </div>
+      <p class="uyari-not">Görünümler yapay zekâ ile çizilmiştir. <span class="sayfa-no">(s. 95-96, Görsel 1.9.18-1.9.20)</span></p>
+      <p class="yonlendir">İskelet kaslarını yöneten somatik ve iç organlardaki düz kası yöneten otonom sinir sistemi <a href="../insanda-sinir-sistemi/#omurilik">İnsanda Sinir Sistemi</a> sayfasında işlendi. Aktin ve miyozinin kasılmayı nasıl sağladığı ayrı sayfada işlenecek <span class="ince">(yakında)</span>.</p>
+    </div>
+    <div class="kart">
+      <h3>Kontrol noktası: hangi kas? <span class="sayfa-no">(s. 99, soru 4)</span></h3>
+      <p class="ince" style="margin:0">Her özellik hangi kas çeşidine ait?</p>
+      <div class="siniflar" id="kas-sinif"></div>
+      <p class="puan" id="kas-puan"></p>
+      <details class="acil"><summary>Kas çeşidi farklı olsaydı ne olurdu?</summary><div>
+        <p class="ince" style="margin-top:0">Kitaptaki çalışma yaprağına (s. 90) benzer sorular; başka kaslarla. Önce kendin düşün, sonra oku.</p>
+        <p><b>1. Mide ve bağırsak duvarındaki kaslar çizgili (iskelet) kas olsaydı?</b><br>
+          <b>Ne değişirdi:</b> Besinleri ilerletmek için her seferinde istemli olarak kasmamız gerekirdi; uyurken ya da başka işle uğraşırken sindirim dururdu. Çizgili kas çabuk yorulduğu için saatler süren sindirim hareketleri kesintiye uğrardı.<br>
+          <b>Neyi kaybederdik:</b> Besinin, biz farkına bile varmadan yavaş ve sürekli kasılmalarla mideden bağırsaklara ilerlemesini.</p>
+        <p><b>2. Göz kapağını kapatan kas düz kas olsaydı?</b><br>
+          <b>Ne değişirdi:</b> Düz kas yavaş kasıldığı için göze toz ya da böcek gelince kapak geç kapanır, göz zarar görebilirdi. İstemsiz çalıştığı için gözümüzü isteyerek kapatamaz, açık tutamazdık.<br>
+          <b>Neyi yapamazdık:</b> Hızlı ve istediğimiz anda göz kırpmayı.</p>
+        <p><b>3. Diyafram (soluk alıp vermemizi sağlayan, göğüs ile karın boşluğunu ayıran kas) düz kas olsaydı?</b><br>
+          <b>Ne değişirdi:</b> Soluk alıp verme yavaşlar; koşarken ihtiyaç duyulan hızlı ve derin soluklar alınamazdı.<br>
+          <b>Neyi yapamazdık:</b> Nefesimizi isteyerek tutmayı (ör. suya dalarken), konuşurken ya da şarkı söylerken soluğumuzu ayarlamayı.</p>
+      </div></details>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="antagonist">Kasların birlikte çalışmasına geç →</button></div>
+  </section>
+
+  <!-- 9. ANTAGONİST -->
+  <section class="bolum" id="b-antagonist">
+    <div class="kart">
+      <h2>Kemik ve kasların birlikte çalışması</h2>
+      <p class="metin">Çizgili kasların bir ucu kemiğe, diğer ucu hareketli bir ekleme veya deriye bağlanır. Kasın gücü, kası kemiğe bağlayan <b>tendon</b> ile kemiğe iletilir. <span class="sayfa-no">(s. 96)</span></p>
+      <div class="iki">
+        <div>
+          <div class="serit" id="kol-ser"><button data-k="buk" class="on">Bükme hareketi</button><button data-k="ac">Açma hareketi</button></div>
+          <div class="foto-kap" id="kol-buk-kap">
+            <svg viewBox="-330 80 1430 980" id="kb-svg" role="img" aria-label="Dirsekten bükülmüş kol: önde kasılıp kalınlaşmış bükücü kas, arkada gevşemiş açıcı kas">
+              <image href="kol-buk.webp" width="840" height="1200"/>
+              <g class="et-g"></g>
+            </svg>
+          </div>
+          <div class="foto-kap" id="kol-ac-kap" hidden>
+            <svg viewBox="-350 80 1250 1100" id="ka-svg" role="img" aria-label="Dirsekten açılmış kol: önde uzamış bükücü kas, arkada kasılmış açıcı kas">
+              <image href="kol-ac.webp" width="740" height="1200"/>
+              <g class="et-g"></g>
+            </svg>
+          </div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir. Kitapta Görsel 1.9.21 "Kasma Hareketi" adıyla geçer; kastedilen bükme hareketidir.</p>
+          <div class="altyazi" id="kol-yazi"></div>
+        </div>
+        <div>
+          <h3>Kolu sen hareket ettir</h3>
+          <div class="kol-sahne">
+            <svg viewBox="10 10 470 520" id="kol-anim" role="img" aria-label="Basit kol modeli: üst kol kemiği, ön kol kemikleri, önde bükücü kas, arkada açıcı kas">
+              <g id="ka-kemik"></g><g id="ka-kas"></g><g id="ka-et"></g>
+            </svg>
+          </div>
+          <label class="ince" for="kol-aci" style="display:block;margin-top:8px">Dirsek açısı</label>
+          <input type="range" class="aralik" id="kol-aci" min="15" max="140" value="20" aria-label="Kolun bükülme miktarı">
+          <div class="satir"><button class="dugme ana" id="kol-buk">Kolu bük</button><button class="dugme" id="kol-ac">Kolu aç</button></div>
+          <p class="durum" id="kol-durum"></p>
+          <div class="lejant"><span style="--r:#B9302A">kasılan kas (kalınlaşır, kısalır)</span><span style="--r:#EBB3AA">gevşeyen kas (incelir, uzar)</span><span style="--r:#E9E4D6">tendon</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <div class="foto-kap" style="max-width:400px"><img src="karin.webp" width="1000" height="1333" alt="Önden karın kasları: ortada dikey, bölmeli düz karın kası; yanlarda çapraz lifli yan karın kasları" style="width:100%;height:auto;display:block"></div>
+          <p class="uyari-not">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <h3>Antagonist kaslar</h3>
+          <p class="metin" style="margin-top:0">Hareket sırasında kasların çoğu çift olarak ve zıt çalışır. Kas çiftlerinden biri kasılırken diğeri gevşer; birbirine <b>zıt çalışan</b> bu kaslara <b>antagonist kaslar</b> denir. Kol ve bacakta bulunan kaslar antagonisttir: kolu dirsekten büken <b>bükücü kas</b> kasılırken açan <b>açıcı kas</b> gevşer, böylece eklem hareketi aşağı-yukarı eksende gerçekleşir. <span class="sayfa-no">(s. 96-97)</span></p>
+          <p class="ok-isaret"><svg class="ok-ok" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L36 21 H26 V37 H14 V21 H4 Z"/></svg> Örnek: üstteki kol görseli ve kol modeli</p>
+          <p class="yonlendir">Diz kapağı refleksinde uyluğun ön kası kasılırken arka kasın gevşemesi de antagonist çalışmaya bir örnektir: <a href="../refleks/">Refleks</a></p>
+          <h3 style="margin-top:18px">Sinerjist kaslar</h3>
+          <p class="metin" style="margin:0">Aynı yönde çalışan ve <b>aynı anda kasılıp gevşeyen</b> kaslara <b>sinerjist kaslar</b> denir. Karın ve sırt kasları bu kaslara örnektir. Örneğin yerden bir cisim kaldırırken karın kasları birlikte kasılarak gövdeyi sabitler. <span class="sayfa-no">(s. 97)</span></p>
+          <p class="ok-isaret"><svg class="ok-ok ok-sol" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 20 L21 4 V14 H37 V26 H21 V36 Z"/></svg> <span>Örnek: <span class="gen">soldaki</span><span class="dar">yukarıdaki</span> karın kasları</span></p>
+          <p class="metin"><b>Farkı hatırla:</b> antagonist kaslarda biri kasılırken diğeri gevşer; sinerjist kaslar birlikte kasılır, birlikte gevşer.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Antagonist mi, sinerjist mi?</h3>
+      <div class="siniflar" id="as-sinif"></div>
+      <p class="puan" id="as-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kaldirac">Kaldıraç sistemine geç →</button></div>
+  </section>
+
+  <!-- 10. KALDIRAÇ -->
+  <section class="bolum" id="b-kaldirac">
+    <div class="kart">
+      <h2>Vücuttaki kaldıraçlar</h2>
+      <p class="metin">Kemik, kas ve eklemlerin eş zamanlı çalışması fizikteki <b>kaldıraç</b> sistemine benzer. Kaldıraç bir <b>destek noktası</b>, bir <b>yük kolu</b> ve bir <b>kuvvet kolundan</b> oluşur. Vücutta kemikler, kaslar tarafından eklemler etrafında hareket ettirilen kaldıraçlardır; destek, yük ve kuvvetin yerine göre üç tip kaldıraç vardır. <span class="sayfa-no">(s. 97)</span></p>
+      <p class="ok-isaret" style="font-weight:600"><span><b>Tipi bulmanın yolu:</b> ortada ne olduğuna bak. Destek ortadaysa <b>1. tip</b>, yük ortadaysa <b>2. tip</b>, kuvvet ortadaysa <b>3. tip</b>.</span></p>
+      <div class="panel3 kal-kartlar">
+        <div class="pkart kal-kart" data-k="1" role="button" tabindex="0"><img src="kal-1.webp" width="700" height="872" alt="Baş ve boyun: kafatası-omurga eklemi destek, başın ağırlığı yük, ense kasları kuvvet"><div class="ic"><h3>1. tip kaldıraç</h3><span class="yer">Destek ortada</span><div style="font-weight:700;margin-bottom:4px">Baş ve boyun</div>
+          <div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M10 3 L18 17 H2 Z" fill="#E0A100" stroke="#7a5a00" stroke-width="1.5"/></svg><span><b>Destek:</b> kafatası ile omurganın birleştiği eklem</span></div><div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M7 2 H13 V11 H17 L10 18 L3 11 H7 Z" fill="#2B3A55"/></svg><span><b>Yük:</b> başın ağırlığı</span></div><div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M7 18 H13 V9 H17 L10 2 L3 9 H7 Z" fill="#C0392B"/></svg><span><b>Kuvvet:</b> boynun arka kısmındaki kaslar</span></div></div></div>
+        <div class="pkart kal-kart" data-k="2" role="button" tabindex="0"><img src="kal-2.webp" width="700" height="872" alt="Ayak ucunda yükselme: parmak ucu destek, vücut ağırlığı yük, baldır kasları kuvvet"><div class="ic"><h3>2. tip kaldıraç</h3><span class="yer">Yük ortada</span><div style="font-weight:700;margin-bottom:4px">Ayak ucunda yükselme</div>
+          <div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M10 3 L18 17 H2 Z" fill="#E0A100" stroke="#7a5a00" stroke-width="1.5"/></svg><span><b>Destek:</b> ayak parmaklarının yere değdiği bölge</span></div><div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M7 2 H13 V11 H17 L10 18 L3 11 H7 Z" fill="#2B3A55"/></svg><span><b>Yük:</b> vücut ağırlığı</span></div><div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M7 18 H13 V9 H17 L10 2 L3 9 H7 Z" fill="#C0392B"/></svg><span><b>Kuvvet:</b> baldır kasları (topuğu yukarı çeker)</span></div></div></div>
+        <div class="pkart kal-kart" data-k="3" role="button" tabindex="0"><img src="kal-3.webp" width="700" height="872" alt="Elde ağırlık: dirsek destek, eldeki ağırlık yük, bükücü kas kuvvet"><div class="ic"><h3>3. tip kaldıraç</h3><span class="yer">Kuvvet ortada</span><div style="font-weight:700;margin-bottom:4px">Elde ağırlık kaldırma</div>
+          <div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M10 3 L18 17 H2 Z" fill="#E0A100" stroke="#7a5a00" stroke-width="1.5"/></svg><span><b>Destek:</b> dirsek eklemi</span></div><div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M7 2 H13 V11 H17 L10 18 L3 11 H7 Z" fill="#2B3A55"/></svg><span><b>Yük:</b> eldeki ağırlık ve ön kol</span></div><div class="kal-sat"><svg class="kik" viewBox="0 0 20 20"><path d="M7 18 H13 V9 H17 L10 2 L3 9 H7 Z" fill="#C0392B"/></svg><span><b>Kuvvet:</b> üst kolun önündeki bükücü kas</span></div></div></div>
+      </div>
+      <p class="uyari-not">Görseller yapay zekâ ile üretilmiştir; sağ alttaki küçük kaldıraç şemaları sonradan, görseldeki yönle aynı olacak biçimde çizildi. Bir karta dokun: aşağıda kuvveti hesaplayabilirsin. <span class="sayfa-no">(s. 97, Görsel 1.9.23)</span></p>
+    </div>
+    <div class="kart" id="kal-dene">
+      <h3>Kas ne kadar kuvvet uygulamalı?</h3>
+      <p class="ince" style="margin:0">Bir tip seç; kaydırıcılarla yükü ya da uzaklığı değiştir.</p>
+      <div class="serit" id="kal-ser" style="margin-top:10px"><button data-k="1">1. tip: baş ve boyun</button><button data-k="2">2. tip: ayak ucunda yükselme</button><button data-k="3" class="on">3. tip: elde ağırlık</button></div>
+      <div class="iki">
+        <div>
+          <div class="kal-sahne"><svg viewBox="0 0 720 330" id="kal-svg" role="img" aria-label="Kaldıraç şeması: çubuk, destek noktası, yük ve kuvvet okları"></svg></div>
+          <div class="lejant"><span style="--r:#E0A100">destek</span><span style="--r:#2B3A55">yük</span><span style="--r:#C0392B">kas kuvveti</span></div>
+        </div>
+        <div>
+          <p class="metin" id="kal-aciklama" style="margin:0"></p>
+          <div class="kal-kontrol" id="kal-kontrol"></div>
+          <div class="kal-sonuc" id="kal-sonuc"></div>
+          <p class="ince" style="margin:8px 0 0">Kuvvet × kuvvet kolu = Yük × yük kolu. <b>Buradaki sayılar (uzunluklar, ağırlıklar, açılar) kitapta yoktur, ezberlenmez;</b> yalnızca kuvvetin nasıl değiştiğini görmek için yaklaşık seçilmiştir.</p>
+        </div>
+      </div>
+      <div class="ekbilgi" id="kal-ek" hidden><span class="eb">EK BİLGİ (kitap dışı)</span>Telefona bakarken başı öne eğdiğimizde başın ağırlık merkezi destek noktasının daha da önüne kayar, yük kolu uzar. Kaydırıcıyı 0°'den 60°'ye getirip kas kuvvetinin nasıl arttığını gör. Boyun kasları başı tutmak için daha fazla kuvvet uygular; uzun süre bu duruşta kalmak boyun ağrısına yol açabilir.</div>
+    </div>
+    <div class="kart">
+      <h3>Kitaptaki çalışma yaprağı sorusu <span class="sayfa-no">(s. 90, soru 5)</span></h3>
+      <details class="acil"><summary>Yerden bir cisim kaldırırken kas, kemik ve eklem nasıl eş güdüm içinde çalışır?</summary><div>
+        <p>Sinir sisteminden gelen uyartıyla kol ve bacaktaki bükücü kaslar kasılır, açıcı kaslar gevşer (antagonist). Kasların kuvveti tendonlarla kemiklere iletilir; kemikler dirsek, diz ve kalça eklemlerinin çevresinde kaldıraç gibi döner. Karın ve sırt kasları birlikte kasılarak (sinerjist) gövdeyi sabitler. Eklem yüzeylerini kaplayan kıkırdak ve sinovyal sıvı sürtünmeyi azaltır, ligamentler eklemi sınırlar içinde tutar.</p>
+      </div></details>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 11. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:22px">Özet tablo: destek ve hareket sistemindeki dokular</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Doku</th><th>Hücre</th><th>Ara madde</th><th>Kan damarı ve sinir</th><th>Bulunduğu yerlere örnek</th></tr></thead>
+          <tbody>
+            <tr><th>Kemik</th><td>Osteosit (lakünde, yıldız şeklinde)</td><td>Osein (kolajen + kalsiyum, fosfat...)</td><td>Var (Havers ve Volkmann kanalları)</td><td>İskelet</td></tr>
+            <tr><th>Kıkırdak</th><td>Kondrosit (kapsül içinde)</td><td>Kondrin</td><td>Yok; difüzyonla beslenir</td><td>Eklem yüzeyleri, kulak kepçesi, omurlar arası disk</td></tr>
+            <tr><th>Kas</th><td>Kas lifi (sarkolemma, sarkoplazma)</td><td>Yok</td><td>Var</td><td>İskelet kası, düz kas, kalp kası</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li>Hareket; kemik, kas ve eklemlerin eş güdümlü çalışmasıyla gerçekleşir. Kasın gücü tendonla kemiğe iletilir, eklemler kemikleri bağlar, ligamentler eklemi sağlamlaştırır.</li>
+        <li>Sert kemikte osteonlar ve Havers-Volkmann kanalları vardır; süngerimsi kemikte kırmızı kemik iliği kan hücrelerini üretir. Periost kemiğin kalınlaşmasını ve onarılmasını, epifiz plağı boyca uzamasını sağlar.</li>
+        <li>Kıkırdak çeşitleri: hiyalin (camsı, eklem yüzeyleri), elastik (kulak kepçesi), fibröz (omurlar arası disk).</li>
+        <li>Eklemler oynar, yarı oynar ve oynamaz olarak üçe ayrılır; yalnızca oynar eklemlerde eklem kapsülü ve sinovyal sıvı bulunur.</li>
+        <li>Antagonist kaslardan biri kasılırken diğeri gevşer; sinerjist kaslar birlikte kasılıp gevşer. Kemikler eklemler etrafında kaldıraç gibi çalışır.</li>
+      </ul>
+      <details class="acil"><summary>Kontrol noktası: insan gibi hareket eden bir robot tasarlasaydın? <span class="sayfa-no">&nbsp;(s. 99, soru 5)</span></summary><div>
+        <p>Örnek bir cevap: kemikler için hafif ama sağlam metal ya da karbon fiber çubuklar (destek, kaldıraç kolu); kaslar için çekerek kısalan motorlu kablolar veya yapay kas lifleri, her eklemde zıt çalışan iki tane (antagonist); kıkırdak için kaygan ve aşınmaya dayanıklı plastik kaplama; eklem sıvısı için yağlayıcı; ligamentler için hareketi sınırlayan esnek kayışlar; sinir sistemi yerine motorları yöneten sensörler ve bir denetleyici.</p>
+      </div></details>
+      <button class="btn btn-ana" data-git="test" style="margin-top:12px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 12. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test-sorular"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.9 Harekete Dayalı Tepki. Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. İskelet, kemik, eklem, doku ve kas görselleri yapay zekâ ile üretilmiştir; etiketler, kol modeli ve kaldıraç deneyi kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+var $ = function (s) { return document.querySelector(s); };
+var ANLIK = /[?&]anlik/.test(location.search);
+var AZ = ANLIK || matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (AZ) document.documentElement.classList.add('anlik');
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+function karisik(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+function seritTikla(sel, k) { var b = document.querySelector(sel + ' button[data-k="' + k + '"]'); if (b) b.click(); }
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  karisik(maddeler.map(function (m, i) { return i; })).forEach(function (i) {
+    var m = maddeler[i];
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+
+/* SVG etiket: nokta + çizgi + yazı. e = [px, py, lx, ly] */
+function svgEtiket(g, e, yazi, fs) {
+  var px = e[0], py = e[1], lx = e[2], ly = e[3];
+  var ank = lx < px ? 'end' : 'start', bosluk = ank === 'end' ? 8 : -8, r = e[4];
+  var x1 = px, y1 = py, s;
+  if (r) { var dx = lx + bosluk - px, dy = ly - py, L = Math.hypot(dx, dy) || 1; x1 = px + dx / L * r; y1 = py + dy / L * r; }
+  s = '<line class="cizgi-et" x1="' + x1 + '" y1="' + y1 + '" x2="' + (lx + bosluk) + '" y2="' + ly + '"/>' +
+    (r ? '<circle cx="' + px + '" cy="' + py + '" r="' + r + '" fill="none" stroke="#fff" stroke-width="9"/><circle cx="' + px + '" cy="' + py + '" r="' + r + '" fill="none" stroke="#1b2420" stroke-width="4"/>'
+       : '<circle cx="' + px + '" cy="' + py + '" r="' + Math.round(fs / 4) + '" fill="#1b2420" stroke="#fff" stroke-width="3"/>') +
+    '<text class="et" x="' + lx + '" y="' + (ly + fs * 0.35) + '" font-size="' + fs + '" text-anchor="' + ank + '">' + yazi + '</text>';
+  g.insertAdjacentHTML('beforeend', s);
+}
+
+/* Etiketli görsel: parçalar [{k, ad, et:[[px,py,lx,ly],...], b:bilgi, ozel?:svg}] */
+function etiketliKur(o) {
+  var g = document.querySelector(o.svg + ' .et-g');
+  var ser = $(o.serit);
+  ser.innerHTML = o.parcalar.map(function (p) { return '<button data-k="' + p.k + '">' + p.ad + '</button>'; }).join('') + (o.tumu === false ? '' : '<button data-k="hepsi">Tümü</button>');
+  function goster(k) {
+    g.innerHTML = '';
+    o.parcalar.forEach(function (p) {
+      if (k !== p.k && k !== 'hepsi') return;
+      if (p.ozel && k === p.k) g.insertAdjacentHTML('beforeend', p.ozel);
+      (p.et || []).forEach(function (e) { svgEtiket(g, e, p.yazi || p.ad, o.fs); });
+    });
+    if (k === 'hepsi') { $(o.yazi).innerHTML = o.hepsiYazi || 'Tüm yapılar etiketlendi. Ayrıntı için bir yapı seç.'; return; }
+    var p = o.parcalar.filter(function (x) { return x.k === k; })[0];
+    $(o.yazi).innerHTML = '<b>' + p.ad + ':</b> ' + p.b;
+  }
+  seritBagla(o.serit, goster);
+  return goster;
+}
+
+/* ---------- bölümler ---------- */
+function adimaGit(ad) {
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (ad === 'antagonist') kolCiz(kolAci);
+  if (!ANLIK) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Kolunu dirsekten bükerken üst kolun arkasındaki kas ne yapar?',
+    c: ['O da kasılır', 'Gevşer', 'Hiçbir değişiklik olmaz', 'Kemiği iter'], d: 1,
+    a: 'Kol bükülürken öndeki bükücü kas kasılır, arkadaki açıcı kas gevşer. Birbirine zıt çalışan bu kaslara antagonist kaslar denir (s. 96-97).', git: 'antagonist' },
+  { s: 'Elinde tuttuğun ağırlığı dirseğine yaklaştırırsan kol kasının uygulaması gereken kuvvet ne olur?',
+    c: ['Artar', 'Azalır', 'Değişmez', 'Sıfır olur'], d: 1,
+    a: 'Elde ağırlık kaldırma 3. tip kaldıraçtır. Ağırlık dirseğe yaklaştıkça yük kolu kısalır ve kasın uygulaması gereken kuvvet azalır (s. 97).', git: 'kaldirac' },
+  { s: 'Kan hücreleri vücudun neresinde üretilir?',
+    c: ['Kalpte', 'Kırmızı kemik iliğinde', 'Sarı kemik iliğinde', 'Kıkırdakta'], d: 1,
+    a: 'Kırmızı kemik iliği kök hücreler içerir; kırmızı ve beyaz kan hücrelerini ve trombositleri üretir. Sarı kemik iliği yağ depolar (s. 91-92).', git: 'kemikcesit' },
+  { s: 'Kıkırdak dokuda kan damarı bulunur mu?',
+    c: ['Evet, kemikteki kadar çok', 'Hayır; besin ve oksijeni difüzyonla alır', 'Yalnızca kulak kepçesinde bulunur', 'Evet, Havers kanallarında'], d: 1,
+    a: 'Kıkırdak doku sinir ve kan damarı içermez; besin ve oksijeni bağ dokudan difüzyonla alır (s. 93).', git: 'kikirdak' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('ekip'); });
+
+/* =====================================================================
+   2. EKİP
+   ===================================================================== */
+siniflayici('#ekip-sinif', '#ekip-puan', [
+  ['Kasılıp gevşeyerek kemiklere kuvvet uygular', 'kas', 'Kaslar kemiklere kuvvet uygulayarak vücudun hareket etmesini sağlar.'],
+  ['Kemikler arasında bağlantı kurar', 'eklem', 'Eklemler kemikler arasında bağlantı kurarak hareketi sağlar.'],
+  ['Kasların tutunması için yüzey oluşturur', 'kemik', 'Kemikler kasların tutunacağı bölgeyi oluşturur.'],
+  ['Hareketin belli sınırlar içinde gerçekleşmesini sağlar', 'bag', 'Ligamentler eklemlere sağlamlık kazandırır, hareketi sınırlar (s. 94).'],
+  ['Kan hücrelerini üretir', 'kemik', 'Kemiklerin içindeki kırmızı kemik iliği kan hücrelerini üretir.'],
+  ['Kalsiyum ve fosfat gibi mineralleri depolar', 'kemik', 'Kemikler mineralleri depolar, gerektiğinde kana verir (s. 92).'],
+  ['Kafatası ve göğüs kafesi olarak iç organları korur', 'kemik', 'Kafatası beyni, göğüs kafesi kalp ve akciğerleri korur.'],
+  ['Eklemde birleşen kemikleri birbirine bağlar', 'bag', 'Eklemdeki kemikler fibröz bağ doku lifleri olan ligamentlerle bağlanır.']
+], [['kemik', 'Kemik'], ['kas', 'Kas'], ['eklem', 'Eklem'], ['bag', 'Bağ']]);
+
+/* =====================================================================
+   3. KEMİK DOKU (osteon blok)
+   ===================================================================== */
+etiketliKur({ svg: '#os-svg', serit: '#os-ser', yazi: '#os-yazi', fs: 48, parcalar: [
+  { k: 'osteon', ad: 'Osteon', et: [[1060, 300, 1420, 170]], b: 'Sert kemik dokuyu oluşturan silindirik yapı. İç içe geçmiş daireler hâlinde lamelli görünümü vardır (s. 91).' },
+  { k: 'havers', ad: 'Havers kanalı', et: [[968, 165, 1420, 70]], b: 'Lamelli görünümün ortasındaki kanal. İçinden <b>kan damarları ve sinirler</b> geçer; osteositler buradan besin ve oksijen alır, atıklarını verir (s. 91).' },
+  { k: 'volkmann', ad: 'Volkmann kanalı', et: [[1070, 560, 1420, 520]], b: 'Havers kanallarını birbirine bağlayan kısa, yan kanallar (Folkman kanalları) (s. 91).' },
+  { k: 'osteosit', ad: 'Osteosit', et: [[1240, 398, 1420, 330, 38]], b: 'Kemik hücresi. Yıldız şeklindedir, osein içindeki <b>lakün</b> adlı boşluklarda bulunur ve sitoplazmik kanalcıklarla birbirine bağlıdır (s. 90).' },
+  { k: 'sert', ad: 'Sert (sıkı) kemik doku', et: [[440, 420, 190, 330]], b: 'Kemiklerin dış kısmındaki sert tabaka; osteonlardan oluşur (s. 91).' },
+  { k: 'periost', ad: 'Periost', et: [[240, 480, 190, 470]], b: 'Kemiği dıştan saran bağ doku zarı. Sinir ve kan damarı içerir; kemiğin kalınlaşmasını, yenilenmesini ve onarılmasını sağlar (s. 91).' },
+  { k: 'damar', ad: 'Kan damarı', et: [[362, 640, 190, 620]], b: 'Kemik bol kan damarı içeren canlı bir dokudur. Damarlar periosttan Volkmann ve Havers kanallarına girer.' },
+  { k: 'sinir', ad: 'Sinir', et: [[526, 700, 190, 770]], b: 'Kemik dokuda sinirler de bulunur; Havers kanalından damarlarla birlikte geçer (s. 91).' },
+  { k: 'sungerimsi', ad: 'Süngerimsi kemik doku', et: [[560, 960, 190, 960]], b: 'Sert kemiğin altındaki gözenekli doku. Havers ve Volkmann kanalı bulunmaz (s. 91).' },
+  { k: 'kirmizi', ad: 'Kırmızı kemik iliği', et: [[1130, 840, 1420, 860]], b: 'Süngerimsi kemiğin gözeneklerinde bulunur ve kan hücrelerini üretir (s. 91).' }
+] });
+
+/* =====================================================================
+   4. KEMİK ÇEŞİTLERİ
+   ===================================================================== */
+var UK_BOLUM = '<g stroke="#4E2368" stroke-width="6" fill="none"><path d="M330 85 H300 V385 H330"/><path d="M330 400 H300 V1300 H330"/><path d="M330 1315 H300 V1510 H330"/></g>' +
+  '<text class="et" x="280" y="248" font-size="44" text-anchor="end">Baş</text><text class="et" x="280" y="865" font-size="44" text-anchor="end">Gövde</text><text class="et" x="280" y="1428" font-size="44" text-anchor="end">Baş</text>';
+etiketliKur({ svg: '#uk-svg', serit: '#uk-ser', yazi: '#uk-yazi', fs: 46, parcalar: [
+  { k: 'bolum', ad: 'Baş ve gövde', ozel: UK_BOLUM, b: 'Uzun kemiğin iki ucuna <b>baş</b>, orta kısmına <b>gövde</b> denir. Boyu eninden fazladır. Örnekler: pazu, ön kol, arka kol, parmak kemikleri; uyluk, kaval, baldır (s. 91).' },
+  { k: 'kikirdak', ad: 'Kıkırdak', et: [[440, 88, 330, 70], [500, 1508, 330, 1508]], b: 'Kemiğin eklem yapan baş kısmını kaplayan hiyalin kıkırdak (eklem kıkırdağı da denir); sürtünmeyi azaltır (s. 91, 93).' },
+  { k: 'epifiz', ad: 'Epifiz plağı', et: [[560, 392, 330, 470], [520, 1345, 330, 1250]], b: 'Baş ile gövde arasında kıkırdaktan yapılmış <b>büyüme bölgesi</b>. Gelişimini tamamlayan bireylerde zamanla kemikleşir ve kemiğin <b>boyca uzaması durur</b> (s. 91).' },
+  { k: 'periost', ad: 'Periost', et: [[737, 742, 830, 700]], b: 'En dıştaki bağ doku zarı; kemiğin kalınlaşmasını ve onarılmasını sağlar (s. 91).' },
+  { k: 'sert', ad: 'Sert kemik doku', et: [[664, 600, 830, 600]], b: 'Uzun kemiğin dış yüzeyi, özellikle gövdesi sert kemik dokudan oluşur (s. 91).' },
+  { k: 'sungerimsi', ad: 'Süngerimsi kemik doku', et: [[640, 1262, 830, 1262]], b: 'Uzun kemiğin uç kısımları süngerimsi kemik dokudan oluşur (s. 91).' },
+  { k: 'kirmizi', ad: 'Kırmızı kemik iliği', et: [[650, 290, 830, 280]], b: 'Süngerimsi dokunun gözeneklerinde bulunur; kan hücrelerini üretir (s. 91-92).' },
+  { k: 'sari', ad: 'Sarı kemik iliği', et: [[600, 820, 830, 900]], b: 'Gövdedeki ilik boşluğunda bulunur; yağ depolar (s. 91-92).' },
+  { k: 'bosluk', ad: 'İlik boşluğu', et: [[600, 1150, 830, 1110]], b: 'Uzun kemiğin orta kısmındaki boşluk; içinde sarı kemik iliği bulunur (s. 91).' },
+  { k: 'damar', ad: 'Kan damarı', et: [[480, 805, 330, 805]], b: 'Kemiğe giren damarlar ilik boşluğuna kadar uzanır; kemik canlı bir dokudur.' }
+] });
+
+var KT = [
+  { img: 'kt-uzun.webp', d: 'uzun', alt: 'Pazu kemiği', ad: 'Pazu kemiği', b: 'Boyu eninden fazladır. Diğer örnekler: ön kol, arka kol, parmak, uyluk, kaval, baldır kemikleri.' },
+  { img: 'kt-kisa.webp', d: 'kisa', alt: 'Ayak bilek kemikleri', ad: 'Ayak bilek kemikleri', b: 'Boyu ve genişliği yaklaşık eşittir. Dışta periost ve sert kemik, içte süngerimsi kemik (kırmızı ilik) bulunur; kemik kanalı yoktur. El bilek kemikleri de kısadır.' },
+  { img: 'kt-yassi.webp', d: 'yassi', alt: 'Kalça kemiği önden', ad: 'Kalça kemiği', b: 'Levhaya benzer. Dıştan içe periost, sert kemik doku ve süngerimsi kemik doku bulunur. Kürek ve kafatası kemikleri de yassıdır.' },
+  { img: 'kt-duzensiz.webp', d: 'duzensiz', alt: 'Bir omur', ad: 'Omur', b: 'Belirli bir şekli yoktur; periost, sert ve süngerimsi kemik doku içerir. Bazı yüz kemikleri de düzensizdir.' }
+];
+var KT_AD = { uzun: 'Uzun', kisa: 'Kısa', yassi: 'Yassı', duzensiz: 'Düzensiz' };
+var ktCev = 0, ktDog = 0;
+karisik(KT).forEach(function (k) {
+  var d = document.createElement('div'); d.className = 'pkart';
+  d.innerHTML = '<img src="' + k.img + '" width="636" height="636" alt="' + k.alt + '"><div class="ic"><h3>' + k.ad + '</h3><div class="sec4">' +
+    Object.keys(KT_AD).map(function (t) { return '<button data-v="' + t + '">' + KT_AD[t] + '</button>'; }).join('') + '</div><div class="nt"></div></div>';
+  d.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (d.dataset.ok) return; d.dataset.ok = 1;
+      var dm = b.dataset.v === k.d; ktCev++; if (dm) ktDog++;
+      d.classList.add(dm ? 'dogru' : 'yanlis');
+      d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === k.d) x.classList.add('dogru'); else if (x === b) x.classList.add('yanlis'); });
+      d.querySelector('.nt').innerHTML = '<p style="margin:8px 0 0">' + (dm ? '✓ ' : '✗ ') + '<b>' + KT_AD[k.d] + ' kemik.</b> ' + k.b + '</p>';
+      if (ktCev === KT.length) $('#kt-puan').textContent = ktDog + ' / ' + KT.length + ' doğru';
+    });
+  });
+  $('#kt-kartlar').appendChild(d);
+});
+
+/* =====================================================================
+   5. İSKELET
+   ===================================================================== */
+var KEMIK = [
+  { ad: 'Kafatası', g: 'bas', e: [560, 110, 230, 110], b: 'Beyni korur; kemikleri arasında oynamaz eklemler vardır.' },
+  { ad: 'Üst çene kemiği', g: 'bas', e: [572, 228, 230, 215] },
+  { ad: 'Alt çene kemiği', g: 'bas', e: [625, 262, 970, 270], b: 'Kafatasına oynar eklemle bağlanır; çiğnerken hareket eder.' },
+  { ad: 'Göğüs kemiği', g: 'govde', e: [600, 430, 970, 420] },
+  { ad: 'Kaburga kemiği', g: 'govde', e: [690, 500, 970, 510], b: 'Göğüs kemiği ve omurgayla göğüs kafesini oluşturur; kalbi ve akciğerleri korur. Uçları hiyalin kıkırdaktır.' },
+  { ad: 'Omurga', g: 'govde', e: [600, 640, 970, 630], b: 'Omurlardan oluşur; omurlar arasında yarı oynar eklemler vardır.' },
+  { ad: 'Kuyruk sokumu', g: 'govde', e: [600, 800, 970, 790] },
+  { ad: 'Köprücük kemiği', g: 'kol', e: [480, 345, 230, 330] },
+  { ad: 'Pazu kemiği', g: 'kol', e: [425, 480, 230, 480], b: 'Üst kolun uzun kemiği.' },
+  { ad: 'Ön kol kemiği', g: 'kol', e: [362, 725, 230, 760], b: 'Ön kolun baş parmak tarafındaki kemiği.' },
+  { ad: 'Arka kol kemiği', g: 'kol', e: [812, 700, 970, 720], b: 'Ön kolun serçe parmak tarafındaki kemiği; dirsek eklemini oluşturur.' },
+  { ad: 'El tarak kemikleri', g: 'kol', e: [335, 858, 230, 890], b: 'Avuç içindeki uzun kemikler; bilek kemikleriyle parmak kemikleri arasında bulunur. Kitaptaki görselde hepsi birlikte <b>el kemikleri</b> diye adlandırılır (bilek + tarak + parmak).' },
+  { ad: 'Kalça kemiği', g: 'bacak', e: [500, 720, 230, 690], b: 'Yassı kemik örneği.' },
+  { ad: 'Oturga kemiği', g: 'bacak', e: [655, 852, 970, 870], b: 'Kalça kemiğinin en alt kısmı; otururken vücudun ağırlığı bu kemiğin üstüne biner. Kitapta yalnızca s. 92 görselinde etiket olarak geçer.' },
+  { ad: 'Uyluk kemiği', g: 'bacak', e: [490, 960, 230, 1000], b: 'Vücudun en uzun kemiği; uzun kemik örneği.' },
+  { ad: 'Diz kapağı', g: 'bacak', e: [520, 1118, 230, 1118] },
+  { ad: 'Kaval kemiği', g: 'bacak', e: [535, 1280, 230, 1270], b: 'Bacağın iç taraftaki kalın kemiği.' },
+  { ad: 'Baldır kemiği', g: 'bacak', e: [703, 1280, 970, 1280], b: 'Bacağın dış taraftaki ince kemiği.' },
+  { ad: 'Ayak tarak kemikleri', g: 'bacak', e: [520, 1480, 230, 1480], b: 'Ayak tabanındaki uzun kemikler; ayak bilek kemikleriyle parmak kemikleri arasında bulunur. Kitaptaki görselde hepsi birlikte <b>ayak kemikleri</b> diye adlandırılır. Ayak bilek kemikleri kısa kemik örneğidir.' }
+];
+var IS_GRUP = { bas: 'Baş', govde: 'Gövde', kol: 'Kollar ve omuz', bacak: 'Bacaklar ve kalça' };
+var IS_RENK = { bas: '#2F6FD0', govde: '#D9741A', kol: '#2A9A4A', bacak: '#9440B8' };
+function isBoya(k) { document.querySelectorAll('#is-svg image.bolge').forEach(function (im) { im.classList.toggle('on', k === 'hepsi' || im.dataset.b === k); }); }
+var isG = $('#is-svg .et-g'), isN = $('#is-nokta');
+$('#is-ser').innerHTML = Object.keys(IS_GRUP).map(function (k) { return '<button data-k="' + k + '"><span class="is-renk" style="background:' + IS_RENK[k] + '"></span>' + IS_GRUP[k] + '</button>'; }).join('') + '<button data-k="hepsi">Tümü</button>';
+function isGoster(k) {
+  bulBitir();
+  isG.innerHTML = ''; isBoya(k);
+  var secili = KEMIK.filter(function (x) { return k === 'hepsi' || x.g === k; });
+  secili.forEach(function (x) { svgEtiket(isG, x.e, x.ad, 50); });
+  $('#is-yazi').innerHTML = k === 'hepsi' ? 'Toplam ' + KEMIK.length + ' kemik ya da kemik grubu etiketlendi. Renkler iskeletin dört kısmını gösterir; ayrıntı için bir bölge seç.' :
+    '<b>' + IS_GRUP[k] + ':</b><ul>' + secili.map(function (x) { return '<li><b>' + x.ad + '</b>' + (x.b ? ': ' + x.b : '') + '</li>'; }).join('') + '</ul>';
+}
+seritBagla('#is-ser', isGoster);
+
+var bulSira = [], bulN = 0, bulHata = 0;
+function bulBitir() { isN.innerHTML = ''; $('#bul-soru').textContent = ''; }
+function bulSor() {
+  if (bulN >= bulSira.length) { $('#bul-soru').textContent = '🎉 Bitti! ' + bulSira.length + ' kemiği ' + bulHata + ' hatayla buldun.'; $('#bul-puan').textContent = ''; return; }
+  $('#bul-soru').textContent = (bulN + 1) + '/' + bulSira.length + ' · ' + KEMIK[bulSira[bulN]].ad + ' nerede?';
+}
+$('#bul-basla').addEventListener('click', function () {
+  document.querySelectorAll('#is-ser button').forEach(function (b) { b.classList.remove('on'); });
+  isG.innerHTML = ''; isBoya(''); $('#is-yazi').textContent = 'Oyun sürüyor: noktalara dokun. Doğru bulduğun kemik etiketlenir.';
+  bulSira = karisik(KEMIK.map(function (x, i) { return i; })); bulN = 0; bulHata = 0;
+  isN.innerHTML = KEMIK.map(function (x, i) {
+    return '<g class="hedef-nokta" data-i="' + i + '"><circle cx="' + x.e[0] + '" cy="' + x.e[1] + '" r="34" fill="transparent"/><circle class="gn" cx="' + x.e[0] + '" cy="' + x.e[1] + '" r="15" fill="#7B3FA0" stroke="#fff" stroke-width="5"/></g>';
+  }).join('');
+  isN.querySelectorAll('.hedef-nokta').forEach(function (n) {
+    n.addEventListener('click', function () {
+      if (bulN >= bulSira.length) return;
+      var i = +n.dataset.i, gn = n.querySelector('.gn');
+      if (i === bulSira[bulN]) {
+        gn.setAttribute('fill', '#2E7D3A'); n.style.pointerEvents = 'none';
+        svgEtiket(isG, KEMIK[i].e, KEMIK[i].ad, 50); bulN++; bulSor();
+      } else {
+        bulHata++; gn.setAttribute('fill', '#C0392B');
+        setTimeout(function () { gn.setAttribute('fill', '#7B3FA0'); }, 600);
+        $('#bul-puan').textContent = 'Hata: ' + bulHata;
+      }
+    });
+  });
+  $('#bul-puan').textContent = '';
+  bulSor();
+});
+
+/* omurga */
+var OM = {
+  boyun: { ad: 'Boyun omurları', n: 7, renk: '#D9534F', e: [600, 230, 800, 220], b: 'Boynu oluşturan 7 omur. En üstteki omur kafatasıyla eklem yapar; başın öne-arkaya hareketinde destek noktasıdır.' },
+  sirt: { ad: 'Sırt omurları', n: 12, renk: '#3E7CC4', e: [715, 620, 800, 620], b: 'Göğüs bölgesindeki 12 omur; kaburgalar bu omurlarla eklem yapar.' },
+  bel: { ad: 'Bel omurları', n: 5, renk: '#D4A72C', e: [672, 1080, 800, 1080], b: 'Belde, göğüs kafesinin altındaki 5 omur; vücudun ağırlığını en çok taşıyan, en iri omurlar. Aralarındaki diskler fibröz kıkırdaktır.' },
+  sagri: { ad: 'Sağrı omurları', n: 5, renk: '#3E9A5E', e: [705, 1345, 800, 1340], b: 'Belin altında, iki kalça kemiğinin arasındaki 5 omur; yetişkinde kaynaşarak tek bir kemik (sağrı kemiği) oluşturur.' },
+  kuyruk: { ad: 'Kuyruk sokumu omurları', n: 4, renk: '#8A4FC0', e: [668, 1490, 800, 1500], b: 'Omurganın en alt ucundaki 4 küçük omur; kaynaşarak kuyruk sokumunu (s. 92) oluşturur.' }
+};
+$('#om-ser').innerHTML = Object.keys(OM).map(function (k) { return '<button data-k="' + k + '">' + OM[k].ad.replace(' omurları', '') + '</button>'; }).join('') + '<button data-k="hepsi">Tümü</button>';
+$('#om-sayi').innerHTML = Object.keys(OM).map(function (k) { return '<span style="background:' + OM[k].renk + '">' + OM[k].n + '</span>'; }).join('<b style="align-self:center">+</b>') + '<b style="align-self:center">= 33</b>';
+var omG = $('#om-svg .et-g');
+seritBagla('#om-ser', function (k) {
+  omG.innerHTML = '';
+  document.querySelectorAll('#om-svg image.bolge').forEach(function (im) { im.classList.toggle('on', k === 'hepsi' || im.dataset.b === k); });
+  Object.keys(OM).forEach(function (x) { if (k === 'hepsi' || k === x) svgEtiket(omG, OM[x].e, OM[x].ad + ' · ' + OM[x].n, 42); });
+  if (k === 'hepsi') svgEtiket(omG, [500, 1112, 440, 1112], 'Omurlar arası disk', 42);
+  $('#om-yazi').innerHTML = k === 'hepsi' ? 'Omurlar arasındaki <b>disk</b> fibröz kıkırdaktır; bu eklemler <b>yarı oynar</b> eklemdir.' : '<b>' + OM[k].ad + ' (' + OM[k].n + '):</b> ' + OM[k].b;
+});
+
+/* =====================================================================
+   6. KIKIRDAK
+   ===================================================================== */
+siniflayici('#kik-sinif', '#kik-puan', [
+  ['Kulak kepçesi', 'elastik', 'Kulak kepçesi elastik kıkırdaktır; bu yüzden bükülüp eski hâline döner.'],
+  ['Omurlar arası disk', 'fibroz', 'Omurlar arası diskler fibröz kıkırdaktır; basınç ve çekmeye dayanıklıdır.'],
+  ['Burun ucu', 'hiyalin', 'Burun ucunda hiyalin kıkırdak bulunur.'],
+  ['Epiglottis (gırtlak kapağı)', 'elastik', 'Epiglottis elastik kıkırdaktır.'],
+  ['Kaburga uçları', 'hiyalin', 'Kaburgaların göğüs kemiğine bağlanan uçları hiyalin kıkırdaktır.'],
+  ['Köprücük kemiği eklemi', 'fibroz', 'Köprücük kemiği eklemlerinde fibröz kıkırdak bulunur.'],
+  ['Soluk borusu', 'hiyalin', 'Soluk borusunun halkaları hiyalin kıkırdaktır.'],
+  ['Kemiklerin eklem yapan baş kısmı', 'hiyalin', 'Eklem yüzeyleri hiyalin kıkırdakla kaplıdır.'],
+  ['Östaki borusu', 'elastik', 'Östaki borusunda elastik kıkırdak bulunur.']
+], [['hiyalin', 'Hiyalin'], ['elastik', 'Elastik'], ['fibroz', 'Fibröz']]);
+
+siniflayici('#kk-sinif', '#kk-puan', [
+  ['Hücrelerine osteosit denir', 'kemik', 'Kemik hücreleri osteosit; kıkırdak hücreleri kondrosittir.'],
+  ['Ara maddesine kondrin denir', 'kikirdak', 'Kıkırdağın ara maddesi kondrin, kemiğinki oseindir.'],
+  ['Hücreleri kapsül içinde bulunur', 'kikirdak', 'Kondrositler kapsül içinde yer alır (s. 93).'],
+  ['Kan damarı ve sinir içerir', 'kemik', 'Kemik bol damar ve sinir içerir; kıkırdak içermez.'],
+  ['Besin ve oksijeni bağ dokudan difüzyonla alır', 'kikirdak', 'Kıkırdakta damar olmadığı için beslenme difüzyonla olur.'],
+  ['Sert bölümünde Havers ve Volkmann kanalları vardır', 'kemik', 'Bu kanallar sert kemik dokuya aittir.'],
+  ['Hücreler arası madde bulunur', 'ikisi', 'İkisinde de ara madde vardır (osein, kondrin). Ara maddesi olmayan doku kas dokudur.'],
+  ['Kolajen lif içerir', 'ikisi', 'Oseinin organik kısmında da, kıkırdak ara maddesinde de kolajen lif bulunur.']
+], [['kemik', 'Kemik'], ['kikirdak', 'Kıkırdak'], ['ikisi', 'İkisi de']]);
+
+/* =====================================================================
+   7. EKLEMLER (diz)
+   ===================================================================== */
+etiketliKur({ svg: '#dz-svg', serit: '#dz-ser', yazi: '#dz-yazi', fs: 54, parcalar: [
+  { k: 'uyluk', ad: 'Uyluk kemiği', et: [[720, 300, 1000, 250]], b: 'Diz ekleminin üstündeki uzun kemik.' },
+  { k: 'kaval', ad: 'Kaval kemiği', et: [[560, 1250, 170, 1250]], b: 'Diz ekleminin altındaki kalın kemik.' },
+  { k: 'baldir', ad: 'Baldır kemiği', et: [[830, 1300, 1000, 1300]], b: 'Kaval kemiğinin yanındaki ince kemik.' },
+  { k: 'dizkapagi', ad: 'Diz kapağı kemiği', et: [[285, 690, 170, 690]], b: 'Eklemin önünde, uyluk kasının tendonu içinde bulunan küçük kemik.' },
+  { k: 'kikirdak', ad: 'Kıkırdak', et: [[700, 690, 1000, 470]], b: 'Eklemi oluşturan kemik yüzeylerini kaplar (eklem kıkırdağı da denir); aşınmayı önler (s. 94).' },
+  { k: 'kapsul', ad: 'Eklem kapsülü', et: [[905, 640, 1000, 620]], b: 'Eklemin etrafını saran bağ doku yapısı (s. 94).' },
+  { k: 'zar', ad: 'Sinovyal zar', et: [[880, 760, 1000, 760]], b: 'Eklem kapsülünün iç yüzünü kaplar; eklem boşluğuna sinovyal sıvı salgılar (s. 94).' },
+  { k: 'sivi', ad: 'Sinovyal sıvı', et: [[722, 836, 1000, 880]], b: 'Eklem sıvısı. Kemik uçlarının birbirine sürtünmesini engelleyerek aşınmayı önler ve eklemin rahat hareket etmesini sağlar (s. 94).' },
+  { k: 'ligament', ad: 'Ligament', et: [[610, 880, 170, 900], [848, 1060, 1000, 1040]], b: 'Kemikleri birbirine bağlayan bağlar. Ekleme sağlamlık kazandırır, hareketin belli sınırlar içinde olmasını sağlar (s. 94).' },
+  { k: 'kas', ad: 'Kas', et: [[470, 200, 170, 200]], b: 'Uyluğun ön kası. Eklem bölgelerinde kaslar da kemiğe bağlanır (s. 94).' },
+  { k: 'tendon', ad: 'Tendon', et: [[340, 430, 170, 430]], b: 'Kası kemiğe bağlayan yapı; kasın kuvvetini kemiğe iletir (s. 96).' }
+] });
+
+/* diz: sporda sık sakatlanan yapılar (ek bilgi, kitap dışı) */
+var DZS = [
+  { k: 'menisku', ad: 'Menisküs', et: [[175, 561, -30, 500], [662, 561, 850, 500]], b: 'Uyluk kemiği ile kaval kemiği arasında, her dizde iki tane (iç ve dış) bulunan hilal (C) biçimli kıkırdak yastık (fibröz kıkırdak). Darbeyi yumuşatır, kemik yüzeylerinin birbirine oturmasını sağlar. <b>Sakatlık:</b> ayak yere sabitken diz aniden dönerse yırtılabilir (futbol, basketbol).' },
+  { k: 'capraz', ad: 'Çapraz bağlar', et: [[409, 448, 850, 300]], b: 'Eklemin ortasında birbirini X biçiminde çaprazlayan iki bağ: <b>ön çapraz bağ</b> ve <b>arka çapraz bağ</b>. Kaval kemiğinin öne-arkaya kaymasını önler. <b>Sakatlık:</b> ani duruş, yön değiştirme ya da kötü düşüşte ön çapraz bağ kopabilir.' },
+  { k: 'icyan', ad: 'İç yan bağ', et: [[113, 720, -30, 780]], b: 'Dizin iç tarafında (iki dizin birbirine bakan yüzü) uyluk kemiğini kaval kemiğine bağlar; dizin içe doğru bükülmesini önler. <b>Sakatlık:</b> dizin dış yanına gelen darbe (ör. kayarak yapılan müdahale) bu bağı gerer ya da yırtar.' },
+  { k: 'disyan', ad: 'Dış yan bağ', et: [[744, 603, 850, 720]], b: 'Dizin dış tarafında uyluk kemiğini baldır kemiğinin başına bağlar; dizin dışa doğru bükülmesini önler. Dizin iç yanına gelen darbeyle zorlanır; iç yan bağa göre daha seyrek yaralanır.' }
+];
+(function () {
+  var g = $('#dzs-svg .et-g');
+  $('#dzs-ser').innerHTML = DZS.map(function (p) { return '<button data-k="' + p.k + '">' + p.ad + '</button>'; }).join('') + '<button data-k="hepsi">Tümü</button>';
+  var NOT = { yan: 'Görsel yapay zekâ ile üretilmiştir (diz ekleminin kesiti).', on: 'Sol diz, önden; diz kapağı kaldırılmış. Görsel yapay zekâ ile üretilmiştir.' };
+  function dzGorunum(k) {
+    $('#dz-yan').hidden = k !== 'yan'; $('#dz-on').hidden = k !== 'on'; $('#dz-not').textContent = NOT[k];
+    document.querySelectorAll('#dz-gor button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === k); });
+  }
+  document.querySelectorAll('#dz-gor button').forEach(function (b) { b.addEventListener('click', function () { dzGorunum(b.dataset.k); }); });
+  document.querySelectorAll('#dz-ser button').forEach(function (b) { b.addEventListener('click', function () { dzGorunum('yan'); }); });
+  seritBagla('#dzs-ser', function (k) {
+    dzGorunum('on');
+    g.innerHTML = '';
+    DZS.forEach(function (p) { if (k === 'hepsi' || k === p.k) p.et.forEach(function (e) { svgEtiket(g, e, p.ad, 54); }); });
+    var p = DZS.filter(function (x) { return x.k === k; })[0];
+    $('#dzs-yazi').innerHTML = k === 'hepsi' ? 'Dört yapı etiketlendi. Ayrıntı için birini seç.' : '<b>' + p.ad + ':</b> ' + p.b;
+  });
+})();
+
+siniflayici('#ek-sinif', '#ek-puan', [
+  ['Diz', 'oynar', 'Diz geniş hareketli bir oynar eklemdir.'],
+  ['Dirsek', 'oynar', 'Dirsek oynar eklemdir.'],
+  ['Omuz', 'oynar', 'Omuz oynar eklemdir.'],
+  ['Alt çene ile kafatası arası', 'oynar', 'Alt çene eklemi oynar eklemdir (s. 94).'],
+  ['Kalça', 'oynar', 'Kalça eklemi oynar eklemdir.'],
+  ['Omurlar arası', 'yari', 'Omurlar arasında kıkırdak disk bulunan yarı oynar eklemler vardır.'],
+  ['Kafatası kemikleri arası', 'oynamaz', 'Kafatası kemikleri sıkı sıkıya bağlıdır; beyni korur.'],
+  ['Yüz kemikleri arası', 'oynamaz', 'Yüz kemikleri arasındaki eklemler oynamazdır.']
+], [['oynar', 'Oynar'], ['yari', 'Yarı oynar'], ['oynamaz', 'Oynamaz']]);
+
+/* =====================================================================
+   8. KAS
+   ===================================================================== */
+siniflayici('#kas-sinif', '#kas-puan', [
+  ['Çok çekirdekli; çekirdekler hücre zarına yakın', 'cizgili', 'İskelet kası lifleri çok hücrenin kaynaşmasıyla oluşur.'],
+  ['Mekik şeklinde; tek çekirdek ortada', 'duz', 'Düz kas hücreleri mekik şeklindedir.'],
+  ['Düzensiz dallanmalar; 1-2 çekirdek merkezde', 'kalp', 'Kalp kasında düzensiz dallanmalar görülür.'],
+  ['İstemli çalışır, hızlı kasılır, çabuk yorulur', 'cizgili', 'İskelet kasları somatik sinirlerle istemli çalışır.'],
+  ['Bantlaşma görülmez', 'duz', 'Düz kasta aktin ve miyozin düzenli dizilmediği için bant görülmez.'],
+  ['Sindirim kanalı ve damar duvarında bulunur', 'duz', 'İç organların duvarında düz kas bulunur.'],
+  ['İstemsiz; hızlı, düzenli ve uzun süre çalışır', 'kalp', 'Kalp kası istemsizdir; hızlı, düzenli ve yorulmadan çalışır.'],
+  ['Otonom sinirlerin kontrolünde, yavaş kasılır', 'duz', 'Düz kas otonom sinirlerin kontrolündedir.'],
+  ['Miyoglobin nedeniyle kırmızıdır, kol ve bacakta bulunur', 'cizgili', 'İskelet kası lifleri demir içeren miyoglobin pigmenti nedeniyle kırmızıdır.']
+], [['cizgili', 'Çizgili'], ['duz', 'Düz'], ['kalp', 'Kalp']]);
+
+/* =====================================================================
+   9. ANTAGONİST
+   ===================================================================== */
+function kolGorselEtiket(svgSel, liste) {
+  var g = $(svgSel + ' .et-g'); g.innerHTML = '';
+  liste.forEach(function (x) { svgEtiket(g, x[0], x[1], 40); });
+}
+var KOL = {
+  buk: { et: [[[430, 520, 600, 330], 'Bükücü kas: kasıldı'], [[262, 620, 60, 620], 'Açıcı kas: gevşedi'], [[505, 740, 560, 1000], 'Tendon'], [[445, 835, 60, 880], 'Dirsek eklemi'], [[335, 470, 60, 440], 'Pazu kemiği']],
+    y: '<b>Bükme hareketi:</b> üst kolun önündeki <b>bükücü kas kasılır</b>; kısalıp kalınlaşır ve tendonla bağlı olduğu ön kol kemiğini yukarı çeker. Arkadaki <b>açıcı kas gevşer</b>, esneyip uzar. Dirsek eklemi hareketin aşağı-yukarı eksende olmasını sağlar (s. 96-97).' },
+  ac: { et: [[[375, 600, 520, 470], 'Bükücü kas: gevşedi'], [[240, 640, 40, 640], 'Açıcı kas: kasıldı'], [[425, 800, 520, 800], 'Tendon'], [[365, 890, 520, 960], 'Dirsek eklemi'], [[320, 560, 40, 480], 'Pazu kemiği']],
+    y: '<b>Açma hareketi:</b> bu kez üst kolun arkasındaki <b>açıcı kas kasılır</b>, öndeki <b>bükücü kas gevşer</b>; ön kol aşağı inerek açılır (s. 97).' }
+};
+seritBagla('#kol-ser', function (k) {
+  $('#kol-buk-kap').hidden = k !== 'buk'; $('#kol-ac-kap').hidden = k !== 'ac';
+  kolGorselEtiket(k === 'buk' ? '#kb-svg' : '#ka-svg', KOL[k].et);
+  $('#kol-yazi').innerHTML = KOL[k].y;
+});
+
+/* kol modeli */
+var kolAci = 20, kolOnceki = 20, kolHareket = 0;
+var OMUZ = { x: 170, y: 70 }, DIRSEK = { x: 170, y: 290 };
+function nokta(p, u, s) { return { x: p.x + u.x * s, y: p.y + u.y * s }; }
+function uzun(a, b) { return Math.hypot(b.x - a.x, b.y - a.y); }
+function kolGeom(phi) {
+  var r = phi * Math.PI / 180, u = { x: Math.sin(r), y: Math.cos(r) }, n = { x: u.y, y: -u.x };
+  var bB = nokta(nokta(DIRSEK, u, 50), n, 10);
+  var tB = nokta(DIRSEK, u, -24);
+  return { u: u, n: n, el: nokta(DIRSEK, u, 215), bA: { x: 186, y: 96 }, bB: bB, tA: { x: 152, y: 96 }, tB: tB };
+}
+var BL = [uzun(kolGeom(140).bA, kolGeom(140).bB), uzun(kolGeom(15).bA, kolGeom(15).bB)];
+var TL = [uzun(kolGeom(15).tA, kolGeom(15).tB), uzun(kolGeom(140).tA, kolGeom(140).tB)];
+function karis(a, b, t) { return Math.round(a + (b - a) * t); }
+function renk(c) { return 'rgb(' + karis(235, 185, c) + ',' + karis(179, 48, c) + ',' + karis(170, 42, c) + ')'; }
+function kasYolu(A, B, w, w2, on) {
+  var d = { x: (B.x - A.x) / uzun(A, B), y: (B.y - A.y) / uzun(A, B) };
+  var A2 = nokta(A, d, 20), B2 = nokta(B, d, -20);
+  var p = { x: d.y * on, y: -d.x * on }, M = { x: (A2.x + B2.x) / 2, y: (A2.y + B2.y) / 2 };
+  var c1 = nokta(M, p, w * 2), c2 = nokta(M, p, -w2 * 2);
+  return { yol: 'M' + A2.x + ' ' + A2.y + ' Q' + c1.x + ' ' + c1.y + ' ' + B2.x + ' ' + B2.y + ' Q' + c2.x + ' ' + c2.y + ' ' + A2.x + ' ' + A2.y + 'Z',
+    t1: [A, A2], t2: [B2, B], et: nokta(M, p, w + 26) };
+}
+function kolCiz(phi) {
+  var g = kolGeom(phi);
+  var cb = Math.max(0, Math.min(1, (BL[1] - uzun(g.bA, g.bB)) / (BL[1] - BL[0])));
+  var ct = Math.max(0, Math.min(1, (TL[1] - uzun(g.tA, g.tB)) / (TL[1] - TL[0])));
+  var kemik = function (a, b, w) { return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="#8A7A55" stroke-width="' + (w + 5) + '" stroke-linecap="round"/><line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="#EFE5CB" stroke-width="' + w + '" stroke-linecap="round"/>'; };
+  var on1 = nokta(DIRSEK, g.n, 6), on2 = nokta(DIRSEK, g.n, -6);
+  $('#ka-kemik').innerHTML = '<path d="M110 40 Q170 20 230 40 L215 75 Q170 62 125 75Z" fill="#EFE5CB" stroke="#8A7A55" stroke-width="3"/>' +
+    kemik(OMUZ, DIRSEK, 22) + kemik(nokta(on1, g.u, -18), nokta(on1, g.u, 205), 11) + kemik(on2, nokta(on2, g.u, 205), 11) +
+    '<circle cx="' + OMUZ.x + '" cy="' + OMUZ.y + '" r="20" fill="#DDE3EA" stroke="#8A7A55" stroke-width="3"/>' +
+    '<circle cx="' + DIRSEK.x + '" cy="' + DIRSEK.y + '" r="15" fill="#FFD866" stroke="#8A6A00" stroke-width="3"/>' +
+    '<circle cx="' + g.el.x + '" cy="' + g.el.y + '" r="20" fill="#F2C9A8" stroke="#A9775A" stroke-width="3"/>';
+  var b = kasYolu(g.bA, g.bB, 11 + 24 * cb, 3 + 6 * cb, 1), t = kasYolu(g.tA, g.tB, 11 + 24 * ct, 3 + 6 * ct, -1);
+  var tendon = function (s) { return '<line x1="' + s[0].x + '" y1="' + s[0].y + '" x2="' + s[1].x + '" y2="' + s[1].y + '" stroke="#E9E4D6" stroke-width="7" stroke-linecap="round"/><line x1="' + s[0].x + '" y1="' + s[0].y + '" x2="' + s[1].x + '" y2="' + s[1].y + '" stroke="#B8B09A" stroke-width="1.5"/>'; };
+  $('#ka-kas').innerHTML = '<path d="' + t.yol + '" fill="' + renk(ct) + '" stroke="#7A2A22" stroke-width="2.5"/>' + tendon(t.t1) + tendon(t.t2) +
+    '<path d="' + b.yol + '" fill="' + renk(cb) + '" stroke="#7A2A22" stroke-width="2.5"/>' + tendon(b.t1) + tendon(b.t2);
+  var et = function (x, y, s, ank) { return '<text class="et" x="' + x + '" y="' + y + '" font-size="19" text-anchor="' + (ank || 'start') + '">' + s + '</text>'; };
+  var cz = function (a, x, y) { return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + x + '" y2="' + y + '" stroke="#1b2420" stroke-width="2"/><circle cx="' + a.x + '" cy="' + a.y + '" r="4" fill="#1b2420"/>'; };
+  var bm = nokta(b.et, { x: -1, y: 0 }, 20), tm = nokta(t.et, { x: 1, y: 0 }, 20);
+  $('#ka-et').innerHTML = cz(bm, 255, 82) + et(258, 88, 'Bükücü kas') + cz(tm, 100, 200) + et(96, 206, 'Açıcı kas', 'end') +
+    et(DIRSEK.x - 22, DIRSEK.y + 8, 'Dirsek eklemi', 'end') + et(OMUZ.x - 70, OMUZ.y - 30, 'Omuz', 'end');
+  var dir = kolHareket;
+  var durum;
+  if (dir > 0) durum = 'Kol bükülüyor: bükücü kas kasılıyor, açıcı kas gevşiyor.';
+  else if (dir < 0) durum = 'Kol açılıyor: açıcı kas kasılıyor, bükücü kas gevşiyor.';
+  else durum = phi > 90 ? 'Kol bükülü: bükücü kas kasılmış, açıcı kas gevşemiş.' : (phi < 40 ? 'Kol açık: açıcı kas kasılmış, bükücü kas gevşemiş.' : 'Kolu bükmek ya da açmak için kaydır.');
+  $('#kol-durum').textContent = durum;
+}
+$('#kol-aci').addEventListener('input', function () {
+  var v = +this.value; kolHareket = v > kolAci ? 1 : (v < kolAci ? -1 : 0); kolAci = v; kolCiz(v);
+});
+$('#kol-aci').addEventListener('change', function () { kolHareket = 0; kolCiz(kolAci); });
+var kolAnim = null;
+function kolGit(hedef) {
+  cancelAnimationFrame(kolAnim);
+  var bas = kolAci, t0 = performance.now(), sure = AZ ? 1 : 1400;
+  kolHareket = hedef > bas ? 1 : -1;
+  (function adim(t) {
+    var k = Math.min(1, (t - t0) / sure), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    kolAci = bas + (hedef - bas) * e; $('#kol-aci').value = kolAci; kolCiz(kolAci);
+    if (k < 1) kolAnim = requestAnimationFrame(adim); else { kolHareket = 0; kolCiz(kolAci); }
+  })(t0);
+}
+$('#kol-buk').addEventListener('click', function () { kolGit(140); });
+$('#kol-ac').addEventListener('click', function () { kolGit(15); });
+kolCiz(kolAci);
+
+siniflayici('#as-sinif', '#as-puan', [
+  ['Üst kolun önündeki ve arkasındaki kaslar', 'ant', 'Biri kolu bükerken diğeri açar; zıt çalışırlar.'],
+  ['Karın kasları', 'sin', 'Karın kasları aynı yönde, birlikte kasılıp gevşer (s. 97).'],
+  ['Sırt kasları', 'sin', 'Kitapta sinerjist kaslara örnek olarak verilir (s. 97).'],
+  ['Uyluğun ön ve arka kasları (diz refleksi)', 'ant', 'Ön kas kasılırken arka kas gevşer; bacak öne doğru açılır.'],
+  ['Bacak kasları (bükücü ve açıcı)', 'ant', 'Kol ve bacakta bulunan kaslar antagonisttir (s. 97).']
+], [['ant', 'Antagonist'], ['sin', 'Sinerjist']]);
+
+/* =====================================================================
+   10. KALDIRAÇ
+   ===================================================================== */
+var KAL = {
+  1: { aciklama: '<b>1. tip kaldıraç: baş ve boyun.</b> Destek noktası kafatası ile omurganın birleştiği eklemdir; yük kafatasının ağırlığıdır. Başın ağırlık merkezi destek noktasının önünde olduğu için baş öne eğilme eğilimindedir; <b>boynun arka kasları</b> kasılarak başı dik tutar. Destek, yük ile kuvvet arasındadır (s. 97).',
+    min: -6, max: 10, destek: 0, kuvvet: -4, yukYon: 1, kuvYon: 1, yuk: { ad: 'Başın öne eğilme açısı (0° = baş dik)', min: 0, max: 60, step: 5, deger: 0, birim: '°', aci: true }, agirlik: { sabit: 5, ad: 'Baş' },
+    et: { destek: 'Kafatası-omurga eklemi', yuk: 'Baş ağırlığı', kuvvet: 'Boyun kasları' } },
+  2: { aciklama: '<b>2. tip kaldıraç: ayak ucunda yükselme.</b> Destek noktası ayak parmaklarının yere değdiği bölgedir; yük vücut ağırlığıdır; kuvvet <b>baldır kaslarının</b> kasılmasıyla topuktan uygulanır. Yük, destek ile kuvvet arasındadır; kuvvet kolu yük kolundan uzun olduğu için vücut ağırlığını kaldırmak kolaylaşır (s. 97).',
+    min: -2, max: 21, ayna: true, destek: 0, kuvvet: 18, sabitYuk: 13, yukYon: 1, kuvYon: -1, agirlik: { min: 20, max: 90, deger: 60, ad: 'Vücut ağırlığı' },
+    et: { destek: 'Ayak parmakları', yuk: 'Vücut ağırlığı', kuvvet: 'Baldır kasları' } },
+  3: { aciklama: '<b>3. tip kaldıraç: elde ağırlık kaldırma.</b> Destek noktası <b>dirsek eklemidir</b>; yük eldeki ağırlık ve ön kolun ağırlığıdır; kuvvet üst kolun önündeki <b>bükücü kasın</b> kasılmasıyla oluşur. Kuvvet, destek ile yük arasındadır; kuvvet kolu yük kolundan kısadır. <b>Ağırlığı dirseğe yaklaştır</b> ve kuvvetin nasıl değiştiğini gör (s. 97).',
+    min: -2, max: 37, destek: 0, kuvvet: 4, yukYon: 1, kuvYon: -1, yuk: { ad: 'Ağırlığın dirseğe uzaklığı (yük kolu)', min: 8, max: 34, deger: 30, birim: ' cm' }, agirlik: { min: 1, max: 10, deger: 5, ad: 'Eldeki ağırlık' },
+    et: { destek: 'Dirsek eklemi', yuk: 'Ağırlık', kuvvet: 'Bükücü kas' } }
+};
+var kalTip = 3, kalDurum = {};
+/* 1. tip: eğilme açısından yük kolu (cm): baş dikken ağırlık merkezi eklemin ~2 cm önünde; eğildikçe öne kayar (yaklaşık model) */
+function kalAciKol(aci) { return Math.round(2 + 8 * Math.sin(aci * Math.PI / 180)); }
+function kalYkYazi(t, v) { return t.yuk.aci ? v + '° → yük kolu ≈ ' + kalAciKol(v) + ' cm' : v + t.yuk.birim; }
+function kalKontrolKur() {
+  var t = KAL[kalTip], h = '';
+  if (!kalDurum[kalTip]) kalDurum[kalTip] = { yk: t.yuk ? t.yuk.deger : t.sabitYuk, w: t.agirlik.sabit || t.agirlik.deger };
+  var d = kalDurum[kalTip];
+  if (t.yuk) h += '<label>' + t.yuk.ad + ': <b id="kal-yk-d">' + kalYkYazi(t, d.yk) + '</b><input type="range" class="aralik" id="kal-yk" min="' + t.yuk.min + '" max="' + t.yuk.max + '" step="' + (t.yuk.step || 1) + '" value="' + d.yk + '"></label>';
+  if (!t.agirlik.sabit) h += '<label>' + t.agirlik.ad + ': <b id="kal-w-d">' + d.w + ' kg</b><input type="range" class="aralik" id="kal-w" min="' + t.agirlik.min + '" max="' + t.agirlik.max + '" value="' + d.w + '"></label>';
+  if (t.yuk && t.yuk.aci) h += '<p class="ince" style="margin:-4px 0 0">⚠ Açıdan yük koluna geçiş yaklaşık bir modeldir, kitapta yoktur; ezberleme. Akılda kalması gereken: baş öne eğildikçe yük kolu uzar, boyun kasları daha çok kuvvet uygular.</p>';
+  $('#kal-kontrol').innerHTML = h;
+  if ($('#kal-yk')) $('#kal-yk').addEventListener('input', function () { d.yk = +this.value; $('#kal-yk-d').textContent = kalYkYazi(t, d.yk); kalCiz(); });
+  if ($('#kal-w')) $('#kal-w').addEventListener('input', function () { d.w = +this.value; $('#kal-w-d').textContent = d.w + ' kg'; kalCiz(); });
+  $('#kal-aciklama').innerHTML = t.aciklama;
+  $('#kal-ek').hidden = kalTip !== 1;
+  kalCiz();
+}
+function kalCiz() {
+  var t = KAL[kalTip], d = kalDurum[kalTip];
+  var yukPoz = kalTip === 2 ? t.sabitYuk : (t.yuk.aci ? kalAciKol(d.yk) : d.yk);
+  var kuvKolu = Math.abs(t.kuvvet - t.destek), yukKolu = Math.abs(yukPoz - t.destek);
+  var F = d.w * yukKolu / kuvKolu;
+  var x0 = 60, x1 = 660, sc = (x1 - x0) / (t.max - t.min);
+  var ayna = !!t.ayna; /* 2. tip: görseldeki gibi parmak ucu (destek) sağda, topuk solda */
+  var X = function (cm) { return ayna ? x1 - (cm - t.min) * sc : x0 + (cm - t.min) * sc; };
+  var yB = 150, s = '';
+  s += '<defs><marker id="kok-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C0392B"/></marker><marker id="kok-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2B3A55"/></marker></defs>';
+  s += '<rect x="' + x0 + '" y="' + (yB - 8) + '" width="' + (x1 - x0) + '" height="16" rx="8" fill="#EFE5CB" stroke="#8A7A55" stroke-width="3"/>';
+  var xd = X(t.destek);
+  s += '<path d="M' + xd + ' ' + (yB + 9) + ' L' + (xd - 22) + ' ' + (yB + 48) + ' L' + (xd + 22) + ' ' + (yB + 48) + 'Z" fill="#FFD866" stroke="#8A6A00" stroke-width="3"/>';
+  /* ok uzunlukları aynı ölçekte: büyük olan 95 px */
+  var enb = Math.max(d.w, F);
+  var uzY = 18 + 77 * d.w / enb, uzF = 18 + 77 * F / enb;
+  var xy = X(yukPoz), xk = X(t.kuvvet);
+  /* yük aşağı doğru: ok yukarıdan çubuğa */
+  s += '<line x1="' + xy + '" y1="' + (yB - 14 - uzY) + '" x2="' + xy + '" y2="' + (yB - 14) + '" stroke="#2B3A55" stroke-width="7" marker-end="url(#kok-b)"/>';
+  /* kuvvet: kuvYon < 0 → kas yukarı çeker, > 0 → aşağı çeker */
+  if (t.kuvYon < 0) s += '<line x1="' + xk + '" y1="' + (yB - 12) + '" x2="' + xk + '" y2="' + (yB - 12 - uzF) + '" stroke="#C0392B" stroke-width="7" marker-end="url(#kok-r)"/>';
+  else s += '<line x1="' + xk + '" y1="' + (yB - 14 - uzF) + '" x2="' + xk + '" y2="' + (yB - 14) + '" stroke="#C0392B" stroke-width="7" marker-end="url(#kok-r)"/>';
+  /* kollar */
+  var kol = function (xa, xb, y, yazi, renk) { var a = Math.min(xa, xb), b = Math.max(xa, xb); return '<path d="M' + a + ' ' + (y - 8) + ' V' + y + ' H' + b + ' V' + (y - 8) + '" fill="none" stroke="' + renk + '" stroke-width="3"/><text x="' + ((a + b) / 2) + '" y="' + (y + 20) + '" font-size="16" font-weight="700" fill="' + renk + '" text-anchor="middle">' + yazi + '</text>'; };
+  s += kol(xd, xk, 250, 'kuvvet kolu ' + kuvKolu + ' cm', '#C0392B');
+  s += kol(xd, xy, 292, 'yük kolu ' + yukKolu + ' cm', '#2B3A55');
+  var et = function (x, y, yazi, ank) { return '<text class="et" x="' + x + '" y="' + y + '" font-size="17" text-anchor="' + (ank || 'middle') + '">' + yazi + '</text>'; };
+  s += et(xd, yB + 68, t.et.destek);
+  s += et(xy, 22, t.et.yuk + (kalTip === 1 ? '' : ' (' + d.w + ' kg)'));
+  s += ayna ? et(xk - 12, yB - 14 - uzF + 10, t.et.kuvvet, 'end') : et(xk + 12, yB - 14 - uzF + 10, t.et.kuvvet, 'start');
+  $('#kal-svg').innerHTML = s;
+  var kat = F / d.w;
+  $('#kal-sonuc').innerHTML = 'Kasın uygulaması gereken kuvvet ≈ <span class="buyuk">' + (Math.round(F * 10) / 10).toLocaleString('tr-TR') + ' kg</span> ağırlık kadar<br>' +
+    'Yük kolu ' + yukKolu + ' cm, kuvvet kolu ' + kuvKolu + ' cm → kas, yükün <b>' + (Math.round(kat * 10) / 10).toLocaleString('tr-TR') + ' katı</b> kuvvet uygular. ' +
+    (kat > 1 ? 'Kuvvet kolu kısa olduğu için kas yükten fazla kuvvet uygular.' : 'Kuvvet kolu uzun olduğu için kas yükten az kuvvet uygular.');
+}
+seritBagla('#kal-ser', function (k) { kalTip = +k; kalKontrolKur(); document.querySelectorAll('.kal-kart').forEach(function (c) { c.classList.toggle('on', c.dataset.k === k); }); });
+document.querySelectorAll('.kal-kart').forEach(function (c) {
+  function sec() { seritTikla('#kal-ser', c.dataset.k); $('#kal-dene').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  c.addEventListener('click', sec);
+  c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sec(); } });
+});
+document.querySelector('.kal-kart[data-k="3"]').classList.add('on');
+kalKontrolKur();
+
+/* =====================================================================
+   11. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  $('#karsilastir').innerHTML = TAHMIN.map(function (q, i) {
+    var t = tahmin[i], dm = t === q.d;
+    return '<div class="kars"><p class="s"><b>' + (i + 1) + '.</b> ' + q.s + '</p>' +
+      (t == null ? '<p class="d">Tahmin yapılmadı.</p>' : '<p class="d ' + (dm ? 'iyi' : 'kotu') + '">Tahminin: ' + q.c[t] + (dm ? ' ✓' : ' ✗') + '</p>') +
+      '<p style="margin:4px 0 0">' + q.a + ' <a href="#" data-git2="' + q.git + '">İlgili adıma dön</a></p></div>';
+  }).join('');
+  document.querySelectorAll('[data-git2]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); adimaGit(a.dataset.git2); }); });
+}
+
+/* =====================================================================
+   12. TEST
+   ===================================================================== */
+var TEST = [
+  { s: 'Havers kanalı ile ilgili hangisi doğrudur?', c: ['Süngerimsi kemik dokuda bulunur', 'İçinden kan damarları ve sinirler geçer', 'Kıkırdak dokuda bulunur', 'Kan hücrelerini üretir'], d: 1,
+    a: 'Havers kanalı sert kemik dokudaki osteonların ortasındadır; içinden kan damarları ve sinirler geçer. Süngerimsi kemikte Havers kanalı yoktur (s. 91).' },
+  { s: 'Kemiğin kalınlaşmasını ve kırıldığında onarılmasını sağlayan yapı hangisidir?', c: ['Epifiz plağı', 'Periost', 'Sarı kemik iliği', 'Kıkırdak'], d: 1,
+    a: 'Periost yeni kemik hücrelerinin üretimini, kemiğin kalınlaşmasını, yenilenmesini ve onarılmasını sağlar. Epifiz plağı boyca uzamayı sağlar (s. 91).' },
+  { s: 'Gelişimini tamamlamış bir insanda kemiklerin boyca uzamasının durmasının nedeni nedir?', c: ['Periostun kaybolması', 'Sarı kemik iliğinin kırmızıya dönüşmesi', 'Epifiz plağının kemikleşmesi', 'Havers kanallarının kapanması'], d: 2,
+    a: 'Epifiz plağı baş ile gövde arasındaki kıkırdak büyüme bölgesidir; gelişim tamamlanınca kemikleşir ve boyca uzama durur (s. 91).' },
+  { s: 'Kulak kepçesinin bükülüp eski hâline dönebilmesini sağlayan doku hangisidir?', c: ['Hiyalin kıkırdak', 'Fibröz kıkırdak', 'Elastik kıkırdak', 'Süngerimsi kemik'], d: 2,
+    a: 'Elastik kıkırdak bol elastik lif içerdiği için esnek ve bükülebilirdir; kulak kepçesinde bulunur (s. 93).' },
+  { s: 'Eklem kapsülü ve sinovyal sıvı bulunmayan, kemikleri arasında kıkırdak disk olan eklem hangisidir?', c: ['Diz eklemi', 'Omurlar arası eklem', 'Kafatası kemikleri arası eklem', 'Omuz eklemi'], d: 1,
+    a: 'Omurlar arası eklemler yarı oynar eklemdir: kapsül ve sinovyal sıvı yoktur, aradaki kıkırdak disk yastık görevi görür (s. 94).' },
+  { s: 'Kalp kası için hangisi doğrudur?', c: ['Bantlaşma görülmez', 'İstemli çalışır', 'Bantlaşma görülür ama istemsiz çalışır', 'Mekik şeklindedir, tek çekirdeği ortadadır'], d: 2,
+    a: 'Kalp kası çizgili kas gibi bantlıdır ve düzensiz dallanmalar gösterir; istemsiz çalışır, hızlı, düzenli ve uzun süreli kasılır (s. 96).' },
+  { s: 'Kol dirsekten bükülürken üst koldaki kaslarda ne olur?', c: ['Bükücü kas kasılır, açıcı kas gevşer', 'İki kas da kasılır', 'Bükücü kas gevşer, açıcı kas kasılır', 'İki kas da gevşer'], d: 0,
+    a: 'Bükücü ve açıcı kaslar antagonisttir: kol bükülürken bükücü kas kasılır, açıcı kas gevşer (s. 96-97).' },
+  { s: 'Elde ağırlık kaldırma hareketi için hangisi doğrudur?', c: ['Destek noktası yük ile kuvvet arasındadır', 'Kuvvet kolu yük kolundan uzundur', 'Ağırlık dirseğe yaklaştıkça kasın uygulaması gereken kuvvet azalır', 'İkinci tip kaldıraç örneğidir'], d: 2,
+    a: 'Elde ağırlık kaldırma 3. tip kaldıraçtır: destek dirsek, kuvvet destek ile yük arasında. Ağırlık dirseğe yaklaşınca yük kolu kısalır, gereken kuvvet azalır (s. 97).' },
+  { s: 'Kıkırdak doku besin ve oksijeni nasıl alır?', c: ['Havers kanallarındaki damarlardan', 'Kendi kan damarlarından', 'Bağ dokudan difüzyonla', 'Kırmızı kemik iliğinden'], d: 2,
+    a: 'Kıkırdak doku sinir ve kan damarı içermez; besin ve oksijeni bağ dokudan difüzyonla alır (s. 93).' }
+]; sikKaristir(TEST);
+var testCevap = 0, testDogru = 0;
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) { testCevap++; if (dm) testDogru++; if (testCevap === TEST.length) $('#test-puan').textContent = testDogru + ' / ' + TEST.length + ' doğru'; };
+  soruKur($('#test-sorular'), q, i + 1);
+});
+
+/* başlangıç: ilk sekmeler */
+seritTikla('#kol-ser', 'buk');
+
+/* başlangıç adımı: #adim veya #adim:secim */
+(function () {
+  var h = location.hash.replace('#', '').split(':');
+  if (h[0] && document.getElementById('b-' + h[0])) adimaGit(h[0]);
+  if (h[0] === 'kemikdoku' && h[1]) seritTikla('#os-ser', h[1]);
+  if (h[0] === 'kemikcesit' && h[1]) seritTikla('#uk-ser', h[1]);
+  if (h[0] === 'iskelet' && h[1]) seritTikla('#is-ser', h[1]);
+  if (h[0] === 'iskelet' && h[2]) seritTikla('#om-ser', h[2]);
+  if (h[0] === 'eklem' && h[1]) { seritTikla('#dz-ser', h[1]); seritTikla('#dzs-ser', h[1]); }
+  if (h[0] === 'antagonist' && h[1]) seritTikla('#kol-ser', h[1]);
+  if (h[0] === 'antagonist' && h[2]) { kolAci = +h[2]; $('#kol-aci').value = kolAci; kolCiz(kolAci); }
+  if (h[0] === 'kaldirac' && h[1]) seritTikla('#kal-ser', h[1]);
+})();
+</script>
+</body>
+</html>
