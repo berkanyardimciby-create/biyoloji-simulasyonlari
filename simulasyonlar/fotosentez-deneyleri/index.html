@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotosentez Deneyleri</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s10-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s10-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.kitapdisi a{color:var(--s10-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{background:var(--s10-acik);border-left:4px solid var(--s10);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.kitapdisi{background:#F3EEFB;border-left:4px solid #7A5BB5;border-radius:10px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:12px 0 0;max-width:900px}
+.kitapdisi a{color:#5B3C99}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.adimlar button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s10)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s10-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.iki-esit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:860px){.iki-esit{grid-template-columns:1fr}}
+
+/* bilim insanı */
+.kisi-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 4px}
+.kisi-bas h2{margin:0}
+.kisi-bas .yil{font-family:var(--yazi-baslik);font-weight:700;color:var(--metin-3);font-size:17px}
+.okunus{color:var(--metin-3);font-size:14.5px;margin:0 0 8px}
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s10);background:var(--s10-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.sorular-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media (max-width:860px){.sorular-iki{grid-template-columns:1fr}}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme.ana{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme.on{background:var(--s10-acik);border-color:var(--s10);color:var(--s10-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.anahtar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.anahtar button{min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--cizgi-2);background:#fff;font-weight:700;font-size:15px;color:var(--metin-3);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.anahtar button .isaret{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;border:2px solid currentColor;font-size:15px;line-height:1}
+.anahtar button[aria-pressed="true"]{border-color:var(--s10);background:var(--s10-acik);color:var(--s10-yazi)}
+.kaydirici{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;font-weight:600;color:var(--metin-2)}
+.kaydirici input[type=range]{flex:1;min-width:180px;height:44px;accent-color:var(--s10)}
+.kaydirici output{min-width:70px;font-family:var(--yazi-baslik);font-size:18px;color:var(--s10-yazi)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);touch-action:manipulation}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+.foto{margin:0}
+.foto img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.ana-foto img{width:100%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s10-yazi)}
+
+.veri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.veri div{border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:8px 10px;text-align:center;font-size:14px;color:var(--metin-2)}
+.veri div b{display:block;font-family:var(--yazi-baslik);font-size:24px;color:var(--s10-yazi)}
+@media (max-width:560px){.veri{grid-template-columns:1fr 1fr}}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.siniflar.orta{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.siniflar.genis{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+@media (max-width:520px){.siniflar.orta{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.siniflar.genis{grid-template-columns:1fr}}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px}
+.madde .sec2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 12px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s10-acik);color:var(--s10-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+table.genis{min-width:680px}
+table.ozet td.evet{color:#1B5326;font-weight:700}
+table.ozet td.hayir{color:#8A2A1A;font-weight:700}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+
+/* denklemler */
+.denklem{font-family:var(--yazi-baslik);font-size:clamp(19px,2.6vw,27px);font-weight:700;color:var(--metin);background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0}
+.denklem .ok-d{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;color:var(--metin-3);line-height:1.1}
+.denklem .ok-d i{font-style:normal;font-size:26px;color:var(--metin-2);line-height:.9}
+.denklem small{font-family:var(--yazi-govde,inherit);font-size:14px;font-weight:600;color:var(--metin-3);flex-basis:100%}
+.denklem .vurgu-o2{background:#E3F0FB;border-radius:6px;padding:0 4px;color:#123F66}
+.denklem .vurgu-s{background:#FFF3C4;border-radius:6px;padding:0 4px;color:#6A4A00}
+.denklem .vurgu-h{background:#FDE7E3;border-radius:6px;padding:0 4px;color:#7A1F14}
+
+/* deney tasarımı */
+.soru-sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+@media (max-width:760px){.soru-sec{grid-template-columns:1fr}}
+.soru-sec button{min-height:56px;border-radius:12px;border:2px solid var(--cizgi-2);background:#fff;font-weight:700;font-size:16px;color:var(--metin-2);cursor:pointer;padding:6px 12px}
+.soru-sec button.on{border-color:var(--s10);background:var(--s10-acik);color:var(--s10-yazi)}
+.cipler{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cipler button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.cipler button.sec{border-color:var(--s10);background:var(--s10-acik);color:var(--s10-yazi)}
+.cipler button.dogru{border-color:#2E7D3A;background:#E6F4E6;color:#1B5326}
+.cipler button.yanlis{border-color:#C0392B;background:#FBE9E7;color:#7A1F14}
+.cipler button.kacti{border-style:dashed;border-color:#C77A1E;color:#7A4508}
+.duzenek{border-left:6px solid var(--s10);background:#fff;border:1px solid var(--cizgi);border-left-width:6px;border-radius:12px;padding:10px 14px;font-size:16px;color:var(--metin-2);margin:6px 0 14px}
+.tas-blok{border-top:1px dashed var(--cizgi-2);padding-top:12px;margin-top:4px}
+.tas-blok h3{font-size:17px;color:var(--s10-yazi)}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.izo-kap{position:relative;line-height:0;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#fff}
+.izo-kap img{display:block;width:100%;height:auto}
+.izo-kap .izo-anim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.krom{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
+.krom img{width:92px;height:auto;border-radius:8px;border:1px solid #D9CDEF;background:#fff}
+.krom .sag{flex:1;min-width:220px}
+.krom ol{margin:6px 0 0;padding-left:22px}
+.krom li.yeni{font-weight:700}
+.krom li.sonra{color:#9A8FB3}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">10. sınıf · Enerji</span>
+    <h1>Fotosentez Deneyleri</h1>
+    <p class="giris">Bitki büyürken kütlesini nereden alır? Fotosentezde hangi maddeler kullanılır, hangileri üretilir? Helmont’tan Calvin’e bilim tarihindeki deneyleri kendin yap, atomların yolunu izle ve kendi kontrollü deneyini tasarla.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../fotosentez/">Fotosentez</a> (kloroplast, ışığın kullanıldığı tepkimeler, Calvin döngüsü)</span>
+    <span>🔬 <b>Kontrollü deney:</b> <a href="../bilimsel-yontem/">Biyoloji ve Bilimsel Yöntem</a> (9. sınıf)</span>
+    <span>➡️ <b>Sonraki konu:</b> Kemosentez <span class="yakinda">sayfası henüz yok</span></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="helmont"><span class="no">2</span>Helmont</button>
+    <button data-adim="priestley"><span class="no">3</span>Priestley</button>
+    <button data-adim="ingenhousz"><span class="no">4</span>Ingenhousz</button>
+    <button data-adim="engelmann"><span class="no">5</span>Engelmann</button>
+    <button data-adim="hill"><span class="no">6</span>Hill</button>
+    <button data-adim="calvin"><span class="no">7</span>Calvin</button>
+    <button data-adim="denklem"><span class="no">8</span>Denklem ve atomların yolu</button>
+    <button data-adim="tasarla"><span class="no">9</span>Deneyini tasarla</button>
+    <button data-adim="sonuc"><span class="no">10</span>Sonuç</button>
+    <button data-adim="test"><span class="no">11</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; deneyleri yaptıktan sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, deneylere geç</button>
+        <button class="btn btn-ikincil" data-git="helmont">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HELMONT -->
+  <section class="bolum" id="b-helmont">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="helmont.webp" alt="Helmont, saksıda büyümüş söğüt ağacı ve iki kefeli terazinin yanında" width="1100" height="825"></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Helmont bir söğüt fidanını ve kuru toprağı ayrı ayrı tartmıştır. Toprağı saksıya yerleştirip fidanı dikmiş, toprağın yüzeyini <b>hava ve suyun köklere ulaşmasını engellemeyecek şekilde kapatmış</b>, toprağı sulamış ve fidanı <b>beş yıl</b> büyümeye bırakmıştır. Süre sonunda ağacın gövde, kök ve dallarını tartmış; toprağı kurutup yeniden tartmıştır. <span class="sayfa-no">(s. 33)</span></p>
+          </div>
+        </div>
+        <div>
+          <div class="kisi-bas"><h2>Jan Baptist van Helmont</h2><span class="yil">17. yüzyıl</span></div>
+          <p class="okunus">Okunuşu: Yan Baptist ven Helmınt</p>
+          <div class="sahne"><svg id="svg-helmont" viewBox="0 0 640 420" role="img" aria-label="Saksıda büyüyen söğüt ve tartım sonuçları"></svg></div>
+          <div class="kaydirici"><label for="hel-yil">Yıl</label><input type="range" id="hel-yil" min="0" max="5" step="0.1" value="0"><output id="hel-yil-o">0</output></div>
+          <div class="satir" style="margin-top:8px">
+            <button class="dugme ana" id="hel-oynat">▶ 5 yılı oynat</button>
+            <button class="dugme" id="hel-tart" disabled>⚖️ Ağacı sök, toprağı kurut ve tart</button>
+          </div>
+          <p class="altyazi" id="hel-alt">Kaydırıcıyı sürükle ya da 5 yılı oynat. Fidanın kütlesini ölçmek için onu topraktan çıkarmak gerekir; bu yüzden tartım deneyin sonunda yapılır.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Verileri yorumla</h3>
+      <div class="sorular-iki" id="hel-sorular"></div>
+      <p class="kitapdisi"><b>Bugün ne biliyoruz?</b> Bitkinin kuru kütlesinin büyük kısmı havadaki <b>CO₂</b>’den gelir; CO₂ fotosentezle organik maddeye bağlanır (bkz. <a href="#" data-git="calvin">Calvin</a>). Helmont havadaki gazları hesaba katmamıştı. Bu not kitapta yok, ezberlenmez; kitapta ve kavram haritasında Helmont “kütle artışının sudan kaynaklandığını söyleyen kişi” olarak geçer.</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="priestley">Priestley’e geç →</button></div>
+  </section>
+
+  <!-- 3. PRIESTLEY -->
+  <section class="bolum" id="b-priestley">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="priestley.webp" alt="Priestley, iki cam fanustaki mum ve fareleri inceliyor; birinde bitki var" width="1100" height="825"></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Bir kimyacı olan Priestley, 1774’te hava ile ilgili deneylerinde <b>bitkilerin havaya oksijen verdiğini gözlemleyen ilk kişi</b> olmuştur. Hava almayacak şekilde kapatılmış cam kavanoza yanan bir mum ve canlı bir fare koymuş; bir süre sonra mumun söndüğünü, farenin öldüğünü görmüştür. Kavanoza canlı bir bitki de koyduğunda fare hayatta kalmış, mum yanmaya devam etmiştir. <span class="sayfa-no">(s. 33)</span></p>
+          </div>
+        </div>
+        <div>
+          <div class="kisi-bas"><h2>Joseph Priestley</h2><span class="yil">1774</span></div>
+          <p class="okunus">Okunuşu: Cosıf Pristli</p>
+          <div class="serit" id="pr-isik"><button data-k="aydinlik" class="on">☀️ Aydınlık ortam</button><button data-k="karanlik">🌑 Sürekli karanlık</button></div>
+          <div class="sahne"><svg id="svg-priestley" viewBox="0 0 640 400" role="img" aria-label="Üç kapalı kavanoz: mum ve fare, mum fare ve bitki, yalnız fare"></svg></div>
+          <div class="satir" style="margin-top:8px">
+            <button class="dugme ana" id="pr-basla">▶ Kavanozları kapat, deneyi başlat</button>
+            <button class="dugme" id="pr-sifirla">↺ Sıfırla</button>
+          </div>
+          <p class="altyazi" id="pr-alt">Üç kavanoz aynı anda kapatılır. A ile B arasındaki tek fark bitki; A ile C arasındaki tek fark mum.</p>
+          <p class="kitapdisi" style="font-size:14px">“Yalnız fare” kavanozu ve “Sürekli karanlık” seçeneği kitapta yok; mumun ve ışığın etkisini düşünmen için eklendi (bkz. Ingenhousz).</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Deneyi yorumla</h3>
+      <div class="sorular-iki" id="pr-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="ingenhousz">Ingenhousz’a geç →</button></div>
+  </section>
+
+  <!-- 4. INGENHOUSZ -->
+  <section class="bolum" id="b-ingenhousz">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="ingenhousz.webp" alt="Ingenhousz, pencere önündeki cam kapta kabarcık çıkaran su bitkisini büyüteçle inceliyor" width="1100" height="825"></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Ingenhousz 1779’da su bitkilerindeki <b>yeşil kısımların ışık olduğunda hava kabarcıkları çıkardığını</b>, ışık olmadığında bu olayın gerçekleşmediğini gözlemlemiştir. Kabarcıklardaki gazın <b>oksijen</b> olduğunu ve bitkilerin <b>karanlıkta karbondioksit çıkardığını</b> tespit etmiştir. Böylece fotosentez için güneş ışığının gerektiğini ve bitkilerin yalnızca yeşil kısımlarının fotosentez yapabildiğini ortaya koymuştur. <span class="sayfa-no">(s. 34)</span></p>
+          </div>
+        </div>
+        <div>
+          <div class="kisi-bas"><h2>Jan Ingenhousz</h2><span class="yil">1779</span></div>
+          <p class="okunus">Okunuşu: Yan İngenhous</p>
+          <div class="serit" id="ing-isik"><button data-k="1" class="on">💡 Işık var</button><button data-k="0">🌑 Işık yok</button></div>
+          <div class="sahne"><svg id="svg-ingenhousz" viewBox="0 0 640 400" role="img" aria-label="Cam kapta su bitkisi ve lamba"></svg></div>
+          <div class="veri" id="ing-veri"></div>
+          <div class="satir" style="margin-top:8px"><button class="dugme" id="ing-sifirla">↺ Sayaçları sıfırla</button></div>
+          <p class="altyazi" id="ing-alt"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Gözlemlerini yorumla</h3>
+      <div class="sorular-iki" id="ing-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="engelmann">Engelmann’a geç →</button></div>
+  </section>
+
+  <!-- 5. ENGELMANN -->
+  <section class="bolum" id="b-engelmann">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="engelmann.webp" alt="Engelmann, prizmadan geçen ışığın ipliksi alglere düştüğü düzeneği mikroskopla inceliyor" width="1100" height="825"></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Engelmann 1883’te <b>ipliksi alg</b> ve <b>oksijenli solunum yapan bakteriler</b> kullanmıştır. Işığı prizmadan geçirerek elde ettiği kırmızı, turuncu, sarı, yeşil, mavi ve mor ışıkları ipliksi algin üzerine düşürmüştür. Bakterilerin <b>mor, mavi ve kırmızı</b> ışığın düştüğü bölgelerde daha fazla kümeleştiğini görmüştür. Bu deneyle pigmentlerin, özellikle klorofilin en çok mor, mavi ve kırmızı ışığı soğurduğunu ve fotosentezin bu ışıkların düştüğü kısımlarda daha hızlı gerçekleştiğini ispatlamıştır. <span class="sayfa-no">(s. 29)</span></p>
+          </div>
+          <p class="yonlendir">Bu deney kitapta “Fotosentez hızını etkileyen faktörler” konusunda (ışığın dalga boyu) anlatılır. Işığın rengini değiştirip fotosentez hızını <a href="../fotosentez/">Fotosentez</a> sayfasında da deneyebilirsin.</p>
+        </div>
+        <div>
+          <div class="kisi-bas"><h2>Theodor Engelmann</h2><span class="yil">1883</span></div>
+          <p class="okunus">Okunuşu: Teodor Engılmın</p>
+          <div class="sahne"><svg id="svg-engelmann" viewBox="0 0 640 410" role="img" aria-label="Prizma, ipliksi alg ve bakteriler"></svg></div>
+          <div class="satir" style="margin-top:8px">
+            <button class="dugme ana" id="eng-isik">🔦 Işığı prizmadan geçir</button>
+            <button class="dugme" id="eng-karistir">↺ Bakterileri karıştır</button>
+          </div>
+          <p class="altyazi" id="eng-alt">Işık kapalıyken bakteriler suyun her yerine dağılmış durumda.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Gözlemlerini yorumla</h3>
+      <div class="sorular-iki" id="eng-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="hill">Hill’e geç →</button></div>
+  </section>
+
+  <!-- 6. HILL -->
+  <section class="bolum" id="b-hill">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="hill.webp" alt="Robert Hill, lamba önünde yeşil sıvılı deney tüplerini inceliyor" width="1100" height="825"></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Robert Hill 1937’de fotosentezin <b>ışığın kullanıldığı tepkimeleri</b> üzerinde çalışmıştır. Ortamda ışık, su ve uygun bir <b>hidrojen yakalayıcısı</b> bulunduğunda <b>izole kloroplastların bile ortamda CO₂ olmadan O₂ oluşturabildiklerini</b> görmüştür. Yapraklarda doğal bir hidrojen yakalayıcı maddenin bulunduğunu da ortaya koymuştur. Bu reaksiyon, O₂’nin ışığın kullanıldığı tepkimelerde oluştuğunu ve kökeninin CO₂ değil H₂O olduğunu göstermesi bakımından önemlidir. <span class="sayfa-no">(s. 34)</span></p>
+          </div>
+        </div>
+        <div>
+          <div class="kisi-bas"><h2>Robert Hill</h2><span class="yil">1937</span></div>
+          <p class="okunus">Tüpte yapraktan ayrılmış (izole) kloroplastlar var. Ortamdaki maddeleri tek tek aç ya da kapat.</p>
+          <div class="anahtar" id="hill-anahtar">
+            <button data-k="isik" aria-pressed="true"><span class="isaret">✓</span>Işık</button>
+            <button data-k="su" aria-pressed="true"><span class="isaret">✓</span>Su</button>
+            <button data-k="yak" aria-pressed="true"><span class="isaret">✓</span>Hidrojen yakalayıcı</button>
+            <button data-k="co2" aria-pressed="true"><span class="isaret">✓</span>CO₂</button>
+          </div>
+          <div class="sahne" style="margin-top:10px"><svg id="svg-hill" viewBox="0 0 640 360" role="img" aria-label="İzole kloroplast tüpü ve Hill reaksiyonu"></svg></div>
+          <div class="satir" style="margin-top:8px"><button class="dugme ana" id="hill-kaydet">📝 Bu denemeyi tabloya yaz</button></div>
+          <p class="altyazi" id="hill-alt"></p>
+        </div>
+      </div>
+      <div class="tablo-kap" id="hill-tablo-kap" hidden>
+        <table class="ozet">
+          <thead><tr><th>Deneme</th><th>Işık</th><th>Su</th><th>Hidrojen yakalayıcı</th><th>CO₂</th><th>O₂ oluştu mu?</th></tr></thead>
+          <tbody id="hill-tablo"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hill reaksiyonu</h3>
+      <div class="denklem">2H₂O <span class="ok-d">Işık<i>⟶</i></span> <span class="vurgu-o2">O₂</span> + 4H⁺ + 4e⁻<small>Suyun ayrışmasıyla O₂ açığa çıkar; H⁺ ve e⁻’ler hidrojen yakalayıcıya aktarılır.</small></div>
+      <p class="yonlendir">Yapraktaki doğal hidrojen yakalayıcı, <a href="../fotosentez/">Fotosentez</a> sayfasındaki ışığın kullanıldığı tepkimelerde gördüğün <b>NADP⁺</b>’dır (NADPH’ye dönüşür).</p>
+      <div class="sorular-iki" id="hill-sorular" style="margin-top:14px"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="calvin">Calvin’e geç →</button></div>
+  </section>
+
+  <!-- 7. CALVIN -->
+  <section class="bolum" id="b-calvin">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="calvin.webp" alt="Melvin Calvin, yeşil alg kültürü düzeneğinin yanında kâğıt kromatografi şeridini inceliyor" width="1100" height="825"></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Melvin Calvin ve arkadaşları 1946’da fotosentezin <b>ışığın kullanılmadığı tepkimeleri</b> üzerine çalışmıştır. Bir dizi deney sonucunda fotosentezde gerçekleşen <b>karbon metabolizmasını</b> açıklamışlar; atmosferik karbondioksidin <b>organik bileşiklere nasıl dönüştürüldüğünü</b> ayrıntılarıyla ifade etmişlerdir. Calvin bu katkılarından ötürü <b>1961’de Nobel Ödülü</b>’ne layık görülmüştür. Döngüsel olarak gerçekleşen bu tepkimeler dizisi <b>Calvin döngüsü</b> olarak adlandırılmıştır. <span class="sayfa-no">(s. 34)</span></p>
+          </div>
+        </div>
+        <div>
+          <div class="kisi-bas"><h2>Melvin Calvin</h2><span class="yil">1946 · Nobel 1961</span></div>
+          <p class="okunus">Okunuşu: Melvin Kelvin</p>
+          <div class="sahne"><svg id="svg-calvin" viewBox="0 0 640 330" role="img" aria-label="Işığın kullanıldığı tepkimeler ve Calvin döngüsü"></svg></div>
+          <p class="altyazi">Işığın kullanıldığı tepkimelerde üretilen <b>ATP</b> ve <b>NADPH</b>, Calvin döngüsünde CO₂’nin organik moleküllere dönüştürülmesinde kullanılır. Ayrıntısı: <a href="../fotosentez/" style="color:var(--s10-yazi);font-weight:700">Fotosentez</a> sayfası, 4. adım.</p>
+          <div class="kitapdisi">
+            <b>Calvin karbonun yolunu nasıl izledi?</b> (Kitapta yok, ezberlenmez.) Alglere kısa süre <b>radyoaktif karbonlu CO₂</b> verdi, sonra hücreleri hemen öldürüp içlerindeki maddeleri <b>kâğıt kromatografisiyle</b> ayırdı. Süre uzadıkça işaretli karbon daha fazla maddede görünür; bu sıralama karbonun yolunu verir.
+            <div class="krom">
+              <img src="kromatografi.webp" alt="Renkli lekelerle ayrılmış kâğıt kromatografi şeridi" width="450" height="600">
+              <div class="sag">
+                <div class="serit" id="krom-sure" style="margin:0"><button data-k="0" class="on">2 sn</button><button data-k="1">5 sn</button><button data-k="2">30 sn</button><button data-k="3">1 dk</button></div>
+                <ol id="krom-liste"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kontrol et</h3>
+      <div class="sorular-iki" id="cal-sorular"></div>
+      <p class="metin" style="margin-top:6px">Fotosentez mekanizması 1800’lü yıllardan bu yana bilinse de karmaşık kimyasal tepkimelerin bazı basamakları <b>hâlâ tam olarak aydınlatılamamıştır</b>. <span class="sayfa-no">(s. 35)</span></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="denklem">Denkleme ve atomların yoluna geç →</button></div>
+  </section>
+
+  <!-- 8. DENKLEM -->
+  <section class="bolum" id="b-denklem">
+    <div class="kart">
+      <h2>Fotosentezde kullanılan ve üretilen maddeler</h2>
+      <p class="metin">Bitkilerin kloroplast taşıyan yeşil kısımlarında ışık varlığında CO₂ ve H₂O’dan organik maddeler üretilir. Bu sırada bitkiler atmosfere O₂ verir. <span class="sayfa-no">(s. 35)</span></p>
+      <div class="denklem">6CO₂ + 12H₂O <span class="ok-d">Işık<i>⟶</i>Klorofil</span> C₆H₁₂O₆ + 6O₂ + 6H₂O<small>Eşitliğin iki tarafında da H₂O bulunur: su hem tüketilir hem üretilir.</small></div>
+      <div class="denklem">6CO₂ + 6H₂O <span class="ok-d">Işık<i>⟶</i>Klorofil</span> C₆H₁₂O₆ + 6O₂<small>Su molekülü sayıları sadeleştirilmiş denklem. C₆H₁₂O₆ bir çeşit karbohidrat olan glikozdur.</small></div>
+      <h3 style="margin-top:14px">Kullanılır mı, üretilir mi?</h3>
+      <div class="siniflar" id="sinif-madde"></div>
+      <p class="puan" id="sinif-madde-puan" style="margin:12px 0 0"></p>
+    </div>
+
+    <div class="kart">
+      <h2>Atomların yolu</h2>
+      <p class="ince" style="margin:0 0 8px">Bir atom grubunu seç: denklemin sol tarafındaki atomların ürünlerde nereye gittiğini gör. <span class="sayfa-no">(s. 35-36)</span></p>
+      <div class="serit" id="atom-sec">
+        <button data-k="c">C (CO₂’den)</button>
+        <button data-k="oc">O (CO₂’den)</button>
+        <button data-k="ow">O (H₂O’dan)</button>
+        <button data-k="h">H (H₂O’dan)</button>
+        <button data-k="hepsi" class="on">Hepsi</button>
+      </div>
+      <div class="sahne"><svg id="svg-atom" viewBox="0 0 640 260" role="img" aria-label="Fotosentez denkleminde atomların izlediği yol"></svg></div>
+      <p class="altyazi" id="atom-alt"></p>
+    </div>
+
+    <div class="kart">
+      <h2>Ağır oksijen izotopu deneyi</h2>
+      <p class="metin">Bilim insanları <b>ağır oksijen izotopu</b> kullanarak fotosentezde üretilen oksijenlerin kaynağının CO₂ değil H₂O olduğunu ispatlamışlardır. <span class="sayfa-no">(s. 35)</span> İki kapta da fotosentez yapan algler var. Ağır oksijenle işaretlenen madde iki kapta farklı.</p>
+      <div class="iki-esit" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
+        <div>
+          <div class="izo-kap"><img src="agir-oksijen.webp" alt="İçinde yeşil alg bulunan iki erlenmayer kabı ve güneş: A kabı ağır oksijenli su ile normal CO₂, B kabı normal su ile ağır oksijenli CO₂" width="1400" height="670"><svg class="izo-anim" id="izo-anim" viewBox="0 0 1400 670" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          <div class="satir" style="margin-top:8px"><button class="dugme ana" id="izo-basla">☀️ Işık ver, çıkan O₂’yi incele</button></div>
+        </div>
+        <div>
+          <p class="altyazi" id="izo-alt" style="margin-top:0">Önce tahmin et: işaretli (ağır) oksijen hangi kaptan çıkan O₂’de görünecek?</p>
+          <div id="izo-soru"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <h2>Hidrojen kaynağı değişirse: mor kükürt bakterileri</h2>
+      <p class="metin">CO₂, fotosentezde kullanılan <b>tek karbon kaynağıdır</b>. Ancak hidrojen kaynakları farklılık gösterebilir: bitkiler ve bazı bakteriler H₂O’yu, bazı fotosentetik bakteriler ise hidrojen sülfürü (H₂S) kullanır. <span class="sayfa-no">(s. 35)</span></p>
+      <div class="iki-esit">
+        <div><b>Bitkiler, öglena, algler ve siyanobakteriler</b>
+          <div class="denklem">6CO₂ + 12<span class="vurgu-h">H₂O</span> <span class="ok-d">Işık<i>⟶</i>Klorofil</span> C₆H₁₂O₆ + <span class="vurgu-o2">6O₂</span> + 6H₂O</div></div>
+        <div><b>Mor kükürt bakterileri</b>
+          <div class="denklem">6CO₂ + 12<span class="vurgu-h">H₂S</span> <span class="ok-d">Işık<i>⟶</i>Klorofil</span> C₆H₁₂O₆ + <span class="vurgu-s">12S</span> + 6H₂O</div></div>
+      </div>
+      <p class="metin">Tüm fotosentez çeşitlerinde CO₂ tüketilip C₆H₁₂O₆ (glikoz veya farklı monosakkaritler) üretilir. Tüketilen <b>hidrojen kaynağı</b> değişince atmosfere verilen <b>yan ürün</b> de değişir. <span class="sayfa-no">(s. 35)</span></p>
+      <h3 style="margin-top:12px">Hangisinde?</h3>
+      <div class="siniflar orta" id="sinif-bakteri"></div>
+      <p class="puan" id="sinif-bakteri-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="tasarla">Kendi deneyini tasarla →</button></div>
+  </section>
+
+  <!-- 9. DENEY TASARLA -->
+  <section class="bolum" id="b-tasarla">
+    <div class="kart">
+      <h2>Kontrollü deney tasarla</h2>
+      <p class="metin">Kitaptaki 3. Etkinlik: Fotosentezde kullanılan ve üretilen maddelerle ilgili kontrollü bir deney tasarla. Bir araştırma sorusu seç; hipotezini, bağımsız, bağımlı ve sabit tutulan değişkenlerini belirle. <span class="sayfa-no">(s. 33-34)</span></p>
+      <div class="soru-sec" id="tas-soru">
+        <button data-k="isik">💡 Fotosentez için ışık gerekli midir?</button>
+        <button data-k="co2">🫧 Fotosentezde CO₂ kullanılır mı?</button>
+        <button data-k="su">💧 Bitkinin büyümesi için su gerekli midir?</button>
+      </div>
+      <div id="tas-icerik"><p class="ince">Başlamak için yukarıdan bir araştırma sorusu seç.</p></div>
+    </div>
+    <div class="kart" id="tas-form-kart" hidden>
+      <h2>Deney tasarım formu</h2>
+      <div class="tablo-kap"><table class="ozet"><tbody id="tas-form"></tbody></table></div>
+      <div id="tas-sonuc"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 10. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Kontrol noktası: kim neyi gösterdi?</h2>
+      <p class="ince" style="margin:0">Kitaptaki kavram haritasının bilim insanı kutularını tamamla. <span class="sayfa-no">(s. 36)</span></p>
+      <div class="siniflar genis" id="sinif-kisi"></div>
+      <p class="puan" id="sinif-kisi-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart">
+      <h2>Bilim tarihinde fotosentez</h2>
+      <div class="tablo-kap">
+        <table class="ozet genis">
+          <thead><tr><th>Bilim insanı</th><th>Yıl</th><th>Ne yaptı?</th><th>Ne ortaya koydu?</th></tr></thead>
+          <tbody>
+            <tr><th>J. B. van Helmont</th><td>17. yüzyıl</td><td>Söğüt fidanını 5 yıl saksıda büyütüp fidanı ve toprağı tarttı.</td><td>Bitkideki kütle artışının sudan kaynaklandığı sonucuna vardı.</td></tr>
+            <tr><th>Joseph Priestley</th><td>1774</td><td>Kapalı kavanozda mum ve fareyi bitkili ve bitkisiz denedi.</td><td>Kirlenen hava bitkilerce temizlenir; bitkilerin havaya oksijen verdiğini ilk gözlemleyen kişi.</td></tr>
+            <tr><th>Jan Ingenhousz</th><td>1779</td><td>Su bitkilerini ışıkta ve karanlıkta gözledi.</td><td>Fotosentez için ışık gerekir; yalnız yeşil kısımlar fotosentez yapar; kabarcıktaki gaz O₂’dir; karanlıkta CO₂ çıkar.</td></tr>
+            <tr><th>Theodor Engelmann</th><td>1883</td><td>Prizmadan geçen ışığı ipliksi alge düşürdü, oksijenli solunum yapan bakterileri izledi.</td><td>Klorofil en çok mor, mavi ve kırmızı ışığı soğurur; fotosentez bu ışıklarda daha hızlıdır.</td></tr>
+            <tr><th>Robert Hill</th><td>1937</td><td>İzole kloroplastları ışık, su ve hidrojen yakalayıcıyla, CO₂ olmadan denedi.</td><td>O₂ ışığın kullanıldığı tepkimelerde oluşur ve kaynağı H₂O’dur: 2H₂O → O₂ + 4H⁺ + 4e⁻</td></tr>
+            <tr><th>Melvin Calvin ve ark.</th><td>1946 (Nobel 1961)</td><td>Işığın kullanılmadığı tepkimeleri inceledi.</td><td>CO₂’nin organik bileşiklere dönüşümünü (karbon metabolizmasını) açıkladı: Calvin döngüsü.</td></tr>
+            <tr><th>Bilim insanları</th><td>—</td><td>Ağır oksijen izotopuyla işaretli su ve CO₂ kullandı.</td><td>Üretilen O₂’nin kaynağı CO₂ değil H₂O’dur.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:12px">Özetle</h3>
+      <ul>
+        <li>Fotosentezde <b>CO₂ ve H₂O kullanılır</b>; <b>glikoz (organik besin) ve O₂ üretilir</b>, su da yeniden oluşur: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (ışık, klorofil).</li>
+        <li><b>Atomların yolu:</b> CO₂’deki C atomu glikoza; CO₂’deki O atomları glikoza ve açığa çıkan suya; sudaki H atomları glikoza ve açığa çıkan suya; sudaki O atomları <b>O₂</b> olarak atmosfere geçer.</li>
+        <li>CO₂ tek karbon kaynağıdır; hidrojen kaynağı değişebilir. H₂S kullanan <b>mor kükürt bakterileri</b> O₂ yerine <b>kükürt (S)</b> oluşturur.</li>
+        <li>Kontrollü deneyde yalnızca bağımsız değişken değiştirilir, bağımlı değişken ölçülür, diğer bütün koşullar sabit tutulur.</li>
+        <li>Fotosentezin bazı basamakları hâlâ tam olarak aydınlatılamamıştır: bilimsel bilgi yeni çalışmalarla gelişir.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 11. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.3 Fotosentezde Kullanılan ve Üretilen Maddeler (Engelmann deneyi: 1.2, s. 29). Kavramlar, deneyler ve sayfa numaraları MEB 10. sınıf Biyoloji ders kitabına göredir. Bilim insanı görselleri temsilîdir, yapay zekâ ile üretilmiştir; deney düzenekleri ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+function tr(v, b) { return v.toFixed(b == null ? 1 : b).replace('.', ','); }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function tohumlu(s) { s = (s * 7919 + 104729) % 2147483646 + 1; var r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; r(); r(); r(); return r; }
+
+/* ---------- ortak çizim parçaları ---------- */
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function ok(x1, y1, x2, y2, renk, k) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(12, k * 3.6), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"/>';
+}
+function daire(x, y, r, dolgu, kenar, k, op) {
+  return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function elips(x, y, rx, ry, dolgu, kenar, k, aci, op) {
+  return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (aci ? ' transform="rotate(' + f(aci) + ' ' + f(x) + ' ' + f(y) + ')"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function kutuD(x, y, w, h, z, c) { return '<rect x="' + f(x - w / 2) + '" y="' + f(y - h / 2) + '" width="' + f(w) + '" height="' + f(h) + '" rx="12" fill="' + z + '" stroke="' + c + '" stroke-width="2.5"/>'; }
+function karistirBasit(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+/* ---------- şerit (sekme) düğmeleri ---------- */
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+
+/* ---------- sınıflandırma kutuları ---------- */
+// maddeler: [ad, doğru anahtar, açıklama]; secenekler: [[anahtar, etiket], ...]
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+/* ---------- tek soru (anında geri bildirim) ---------- */
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function sorulariKur(sel, liste) { sikKaristir(liste); liste.forEach(function (q, i) { soruKur($(sel), q, i + 1); }); }
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (ad === 'helmont') helCiz();
+  if (ad === 'priestley') prCiz();
+  if (ad === 'denklem') atomCiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Helmont bir söğüt fidanını 5 yıl saksıda büyüttü; ağaç yaklaşık 72 kg kütle kazandı. Saksıdaki kuru toprak sence ne kadar azalmıştır?',
+    c: ['Neredeyse hiç; yalnızca yaklaşık 0,1 kg', 'Ağacın kazandığı kadar, yaklaşık 72 kg', 'Bunun yaklaşık yarısı kadar, 36 kg', 'Toprak azalmaz, tam tersine artar'], d: 0,
+    a: 'Kuru toprak 80 kg’dan 79,9 kg’a indi. Ağacın kazandığı kütle topraktan gelmedi.', git: 'helmont' },
+  { s: 'Hava almayan bir cam kavanoza yanan bir mum, canlı bir fare ve canlı bir bitki konup aydınlık bir yerde bekletiliyor. Ne olur?',
+    c: ['Mum söner, fare ölür; bitkinin bir etkisi olmaz', 'Fare hayatta kalır, mum yanmaya devam eder', 'Mum yanmaya devam eder ama fare ölür', 'Önce bitki, sonra fare ölür'], d: 1,
+    a: 'Priestley bitkili kavanozda farenin hayatta kaldığını, mumun yanmaya devam ettiğini gözlemledi: kirlenen hava bitkilerce temizlenir.', git: 'priestley' },
+  { s: 'Fotosentezde açığa çıkan oksijen (O₂) hangi molekülden gelir?',
+    c: ['Karbondioksitten (CO₂)', 'Glikozdan', 'Sudan (H₂O)', 'Yarısı sudan, yarısı karbondioksitten'], d: 2,
+    a: 'Hill’in çalışması ve ağır oksijen izotopu deneyleri, O₂’nin kaynağının CO₂ değil H₂O olduğunu gösterdi.', git: 'denklem' },
+  { s: 'Bir su bitkisi karanlıkta bekletilirse yapraklarından oksijen kabarcığı çıkar mı?',
+    c: ['Evet, ışıktakiyle aynı hızda çıkar', 'Evet, ışıktakinden daha hızlı çıkar', 'Hayır; kabarcık çıkışı durur', 'Yalnızca köklerinden kabarcık çıkar'], d: 2,
+    a: 'Ingenhousz, su bitkilerinin yeşil kısımlarının yalnızca ışıkta hava (oksijen) kabarcığı çıkardığını gözlemledi.', git: 'ingenhousz' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('helmont'); });
+
+/* =====================================================================
+   2. HELMONT
+   ===================================================================== */
+var hel = { yil: 0, oyn: false, tartildi: false, damla: [], biriken: 0 };
+var AGAC = (function () {
+  var r = tohumlu(11);
+  // dallar: [x0, y0, kontrol x, kontrol y, x1, y1, kalınlık]
+  var dallar = [[0, -70, -30, -110, -66, -150, 6], [0, -86, 34, -125, 64, -168, 6], [-2, -120, -20, -175, -42, -222, 5], [2, -124, 22, -178, 38, -228, 5], [0, -48, -26, -70, -52, -96, 4], [0, -56, 28, -76, 50, -102, 4], [0, -150, -2, -205, 4, -256, 5], [-36, -138, -62, -150, -84, -176, 3], [32, -146, 56, -160, 82, -190, 3]];
+  var yap = [], ip = [], renk = ['#6F9E4B', '#86B35A', '#5E8C3E', '#7AA84F', '#93BE63'];
+  function nokta(d, t) { var u = 1 - t; return [u * u * d[0] + 2 * u * t * d[2] + t * t * d[4], u * u * d[1] + 2 * u * t * d[3] + t * t * d[5]]; }
+  dallar.forEach(function (d) {
+    // dal boyunca sarkan ince söğüt sürgünleri
+    for (var i = 0; i < 4; i++) {
+      var t = 0.45 + 0.55 * (i / 3) + (r() - 0.5) * 0.08, p = nokta(d, cl(t, 0, 1)), boy = 34 + r() * 46, kay = (r() - 0.5) * 22;
+      var x2 = p[0] + kay, y2 = p[1] + boy;
+      ip.push({ d: 'M' + f(p[0]) + ',' + f(p[1]) + ' Q' + f(p[0] + kay * 0.2) + ',' + f(p[1] + boy * 0.35) + ' ' + f(x2) + ',' + f(y2), s: r() });
+      for (var j = 1; j <= 6; j++) {
+        var q = j / 6, lx = lerp(p[0], x2, q) + Math.sin(q * 3) * kay * 0.1, ly = lerp(p[1], y2, q * q * 0.4 + q * 0.6);
+        var yon = j % 2 ? 1 : -1;
+        yap.push({ x: lx + yon * 4, y: ly, a: 90 + yon * (20 + r() * 18), rx: 7 + r() * 3, r: renk[Math.floor(r() * 5)], s: r() });
+      }
+    }
+  });
+  yap.sort(function (a, b) { return a.s - b.s; });
+  ip.sort(function (a, b) { return a.s - b.s; });
+  return { dallar: dallar, yap: yap, ip: ip };
+})();
+function agacSvg(g, x, y) {
+  var s = lerp(0.22, 1, Math.pow(g, 0.85)), o = '<g transform="translate(' + x + ',' + y + ') scale(' + f(s * 100) / 100 + ')">';
+  o += '<path d="M-9,0 Q-6,-80 -3,-160 L3,-160 Q6,-80 9,0 Z" fill="#7A5A3A"/>';
+  AGAC.dallar.forEach(function (d) { o += '<path d="M' + d[0] + ',' + d[1] + ' Q' + d[2] + ',' + d[3] + ' ' + d[4] + ',' + d[5] + '" stroke="#7A5A3A" stroke-width="' + d[6] + '" fill="none" stroke-linecap="round"/>'; });
+  var ni = Math.round(AGAC.ip.length * (0.3 + 0.7 * g));
+  for (var k = 0; k < ni; k++) o += '<path d="' + AGAC.ip[k].d + '" stroke="#8A7A4A" stroke-width="1.4" fill="none"/>';
+  var n = Math.round(AGAC.yap.length * (0.3 + 0.7 * g));
+  for (var i = 0; i < n; i++) { var l = AGAC.yap[i]; o += elips(l.x, l.y, l.rx, 2.4, l.r, null, 0, l.a); }
+  return o + '</g>';
+}
+function helCiz() {
+  var g = hel.yil / 5, s = '';
+  s += '<rect width="640" height="420" fill="#FBF7EE"/><rect y="388" width="640" height="32" fill="#E9DDC6"/>';
+  hel.damla.forEach(function (d) { s += '<line x1="' + f(d.x) + '" y1="' + f(d.y) + '" x2="' + f(d.x - 2) + '" y2="' + f(d.y + 12) + '" stroke="#5B9BD5" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>'; });
+  s += agacSvg(g, 170, 292);
+  s += '<path d="M90,298 L250,298 L230,388 L110,388 Z" fill="#C46A3C" stroke="#8E4724" stroke-width="3"/>';
+  s += '<rect x="84" y="290" width="172" height="14" rx="4" fill="#B65E33" stroke="#8E4724" stroke-width="3"/>';
+  s += '<rect x="94" y="283" width="152" height="7" rx="2" fill="#8C8C8C"/>';
+  for (var i = 0; i < 12; i++) s += daire(102 + i * 12.5, 286.5, 1.6, '#4A4A4A');
+  s += '<line x1="98" y1="285" x2="54" y2="262" stroke="#6B6B6B" stroke-width="1.5"/>' + yazi(50, 256, 'delikli kapak', { b: 14, r: '#55605A' });
+  // sağ panel
+  s += yazi(470, 46, 'Yıl: ' + tr(hel.yil) + ' / 5', { b: 26, k: 1, r: '#1B5326' });
+  s += '<rect x="360" y="60" width="220" height="10" rx="5" fill="#E2E8E2"/><rect x="360" y="60" width="' + f(220 * g) + '" height="10" rx="5" fill="#2E7D3A"/>';
+  var agacD = hel.tartildi ? '75 kg' : (hel.yil === 0 ? '2,5 kg' : '? (tartılmadı)');
+  var topD = hel.tartildi ? '79,9 kg' : (hel.yil === 0 ? '80 kg' : '? (saksıda)');
+  s += kutuD(470, 132, 250, 78, '#F1F9F1', '#2E7D3A') + yazi(470, 118, hel.yil === 0 ? 'Söğüt fidanı' : 'Söğüt (gövde, kök, dallar)', { b: 15, k: 1, r: '#1B5326' }) + yazi(470, 152, agacD, { b: agacD.length > 8 ? 20 : 28, k: 1 });
+  s += kutuD(470, 232, 250, 78, '#FBF1E6', '#8E4724') + yazi(470, 218, 'Kuru toprak', { b: 15, k: 1, r: '#7A4508' }) + yazi(470, 252, topD, { b: topD.length > 8 ? 20 : 28, k: 1 });
+  if (hel.tartildi) {
+    s += yazi(470, 310, 'Söğüt: +72,5 kg', { b: 22, k: 1, r: '#1B5326' });
+    s += yazi(470, 342, 'Toprak: yalnızca −0,1 kg', { b: 22, k: 1, r: '#8E4724' });
+  }
+  s += yazi(470, 380, '💧 Sulama: yalnızca yağmur suyu', { b: 14, r: '#3B5F86' });
+  $('#svg-helmont').innerHTML = s;
+  $('#hel-yil-o').textContent = tr(hel.yil);
+  $('#hel-tart').disabled = !(hel.yil >= 5 && !hel.tartildi);
+}
+function helAdim(dt) {
+  if (hel.oyn) {
+    hel.yil = Math.min(5, hel.yil + dt * 0.9);
+    $('#hel-yil').value = hel.yil;
+    hel.biriken += dt;
+    while (hel.biriken > 0.03) { hel.biriken -= 0.03; hel.damla.push({ x: 100 + Math.random() * 140, y: -10 - Math.random() * 30 }); }
+    if (hel.yil >= 5) { hel.oyn = false; $('#hel-alt').textContent = '5 yıl doldu. Şimdi ağacı topraktan çıkarıp tartabilirsin.'; }
+  }
+  hel.damla.forEach(function (d) { d.y += dt * 430; });
+  hel.damla = hel.damla.filter(function (d) { return d.y < 276; });
+}
+$('#hel-yil').addEventListener('input', function () {
+  hel.yil = +this.value; hel.oyn = false; if (hel.yil < 5) hel.tartildi = false;
+  $('#hel-alt').textContent = hel.yil >= 5 ? '5 yıl doldu. Şimdi ağacı topraktan çıkarıp tartabilirsin.' : 'Ağaç büyüyor. Saksıya yalnızca yağmur suyu veriliyor.';
+  helCiz();
+});
+$('#hel-oynat').addEventListener('click', function () { if (hel.yil >= 5) { hel.yil = 0; hel.tartildi = false; } hel.oyn = true; $('#hel-alt').textContent = 'Ağaç büyüyor. Saksıya yalnızca yağmur suyu veriliyor.'; });
+$('#hel-tart').addEventListener('click', function () { hel.tartildi = true; $('#hel-alt').innerHTML = 'Ağaç <b>72,5 kg</b> kütle kazandı; kuru toprak ise yalnızca <b>0,1 kg</b> azaldı.'; helCiz(); });
+sorulariKur('#hel-sorular', [
+  { s: 'Ağaç 72,5 kg kütle kazanırken kuru toprak yalnızca 0,1 kg azaldı. Bu veri neyi gösterir?',
+    c: ['Ağacın kazandığı kütle topraktan gelmemiştir', 'Ağacın kütlesinin tamamı topraktan gelmiştir', 'Bitkilerin topraktaki hiçbir maddeye ihtiyacı yoktur', 'Terazi hatalı ölçüm yapmıştır'], d: 0,
+    a: 'Toprak neredeyse aynı kütlede kaldı; kütle artışının kaynağı başka bir yerde aranmalıdır. (0,1 kg’lık küçük azalma, bitkinin topraktan aldığı az miktardaki maddeleri gösterir; kütle artışını açıklamaz.)' },
+  { s: 'Helmont bu deneyden hangi sonuca varmıştır?',
+    c: ['Bitkilerdeki kütle artışı sudan kaynaklanır', 'Bitkiler kütlelerini topraktan alır', 'Bitkiler havaya oksijen verir', 'Fotosentez için ışık gerekir'], d: 0,
+    a: 'Saksıya yalnızca su verildiği için Helmont, bitkilerdeki kütle artışının sudan kaynaklandığı sonucuna varmıştır.' },
+  { s: 'Helmont, saksıdaki toprağın yüzeyini hava ve suyun geçişini engellemeyecek şekilde kapattı. Bunun amacı ne olabilir?',
+    c: ['Saksıya dışarıdan toz, toprak ya da yaprak düşüp ölçümü bozmasın', 'Ağacın ışık almasını engellemek', 'Toprağın ısınmasını sağlamak', 'Kökleri havasız bırakmak'], d: 0,
+    a: 'Toprağın kütlesini karşılaştıracağı için dışarıdan madde girmesini önledi; hava ve suyun geçişini ise engellemedi (bu bir çıkarım sorusudur; kitapta gerekçe yazılmaz).' }
+]);
+
+/* =====================================================================
+   3. PRIESTLEY
+   ===================================================================== */
+var pr = { t: 0, calis: false, isik: 'aydinlik', par: [], bir: 0, bitti: false };
+var PR_SON = 14;
+var PR_KAV = [ // harf, merkez x, başlık, mum, bitki
+  { h: 'A', x: 112, b: 'Mum + fare', mum: true, bitki: false },
+  { h: 'B', x: 322, b: 'Mum + fare + bitki', mum: true, bitki: true },
+  { h: 'C', x: 532, b: 'Yalnız fare', mum: false, bitki: false }
+];
+function prO2(h) {
+  if (h === 'B') return pr.isik === 'aydinlik' ? 0.94 : Math.max(0, 1 - pr.t / 7.5);
+  if (h === 'C') return Math.max(0, 1 - pr.t / 13);
+  return Math.max(0, 1 - pr.t / 8);
+}
+// sürekli karanlıkta bitkinin solması (0: sağlıklı, 1: ölü)
+function prSolma() { return pr.isik === 'karanlik' ? cl((pr.t - 6) / 5, 0, 1) : 0; }
+function renkKar(a, b, t) {
+  var p = function (h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; };
+  var x = p(a), y = p(b);
+  return 'rgb(' + Math.round(lerp(x[0], y[0], t)) + ',' + Math.round(lerp(x[1], y[1], t)) + ',' + Math.round(lerp(x[2], y[2], t)) + ')';
+}
+function fareSvg(x, y, olu) {
+  var c = olu ? '#D6D6D6' : '#F7F7F7', s = '<g>';
+  if (olu) {
+    s += elips(x, y + 4, 20, 8, c, '#9A9A9A', 1.5);
+    s += daire(x - 18, y + 2, 7.5, c, '#9A9A9A', 1.5) + daire(x - 16, y - 6, 4.5, '#E9BDBD');
+    s += '<path d="M' + (x - 22) + ',' + (y - 1) + ' l4,4 M' + (x - 18) + ',' + (y - 1) + ' l-4,4" stroke="#555" stroke-width="1.4"/>';
+    s += '<path d="M' + (x + 19) + ',' + (y + 6) + ' q10,3 18,-2" stroke="#C99" stroke-width="2" fill="none"/>';
+  } else {
+    s += elips(x, y, 20, 12, c, '#9A9A9A', 1.5);
+    s += daire(x - 18, y - 4, 8.5, c, '#9A9A9A', 1.5) + daire(x - 15, y - 13, 4.8, '#F2C4C4', '#9A9A9A', 1);
+    s += daire(x - 22, y - 6, 1.8, '#222') + daire(x - 27, y - 2, 1.6, '#E79');
+    s += '<path d="M' + (x + 19) + ',' + (y + 2) + ' q10,5 18,-5" stroke="#E2A0A0" stroke-width="2" fill="none"/>';
+  }
+  return s + '</g>';
+}
+function mumSvg(x) {
+  return '<rect x="' + (x - 9) + '" y="266" width="18" height="54" rx="3" fill="#F3E6C4" stroke="#CDBB8E" stroke-width="1.5"/><line x1="' + x + '" y1="266" x2="' + x + '" y2="258" stroke="#333" stroke-width="2"/>';
+}
+function alevSvg(x, o2) {
+  if (o2 < 0.4) return '<path d="M' + x + ',256 q-6,-12 2,-22 q-8,10 -2,22" stroke="#999" stroke-width="2" fill="none" opacity="0.6"/>';
+  var k = 0.55 + 0.45 * (o2 - 0.4) / 0.6, tit = 1 + 0.06 * Math.sin(performance.now() / 70);
+  return elips(x, 248 - 4 * k, 6 * k, 12 * k * tit, '#FFB13B', null, 0, 0, 0.95) + elips(x, 251 - 3 * k, 2.8 * k, 6 * k, '#FFF2A8');
+}
+function bitkiSvg(x, w) {
+  var yaprak = renkKar('#4E9A3E', '#9C7A3C', w), yaprak2 = renkKar('#5BAE48', '#A98A4A', w), kenar = renkKar('#2F6E25', '#6E5426', w);
+  var tx = x + 26 * w, ty = 212 + 34 * w;
+  var s = '<rect x="' + (x - 14) + '" y="298" width="28" height="22" rx="3" fill="#9C5B34"/>';
+  s += '<path d="M' + x + ',298 C' + (x - 3) + ',272 ' + f(x + 2 + 14 * w) + ',' + f(244 + 10 * w) + ' ' + f(tx) + ',' + f(ty) + '" stroke="' + renkKar('#3E7D33', '#7A6232', w) + '" stroke-width="3.2" fill="none"/>';
+  [[284, -1], [273, 1], [262, -1], [251, 1], [240, -1], [229, 1], [218, -1]].forEach(function (p, i) {
+    var q = (298 - p[0]) / 86, lx = lerp(x, tx, q * q), ly = lerp(298, ty, q) , b = 12 - i * 0.6;
+    s += elips(lx + p[1] * (b + 1) * (1 - 0.4 * w), ly + 6 * w, b * (1 - 0.15 * w), 5 * (1 - 0.35 * w), i % 2 ? yaprak2 : yaprak, kenar, 1, p[1] * (-28 + 85 * w));
+  });
+  if (w < 0.95) s += elips(tx, ty - 4, 4.5, 7, yaprak2, kenar, 1, 40 * w);
+  return s;
+}
+function kavanozSvg(k) {
+  var cx = k.x, o2 = prO2(k.h), s = '', w = k.bitki ? prSolma() : 0;
+  s += yazi(cx, 40, k.h + ': ' + k.b, { b: 16, k: 1, r: '#1B5326' });
+  var yol = 'M' + (cx - 80) + ',320 L' + (cx - 80) + ',200 A80,80 0 0 1 ' + (cx + 80) + ',200 L' + (cx + 80) + ',320 Z';
+  s += '<path d="' + yol + '" fill="#EEF6FB"/>';
+  s += '<path d="' + yol + '" fill="#6B6B60" opacity="' + f((1 - o2) * 0.34 * 100) / 100 + '"/>';
+  if (k.mum) s += mumSvg(cx - 52);
+  if (k.bitki) s += bitkiSvg(cx + 50, w);
+  s += fareSvg(k.bitki ? cx - 6 : (k.mum ? cx + 18 : cx), 309, o2 < 0.18);
+  if (k.mum && pr.isik !== 'karanlik') s += alevSvg(cx - 52, o2);
+  s += '<path d="' + yol + '" fill="none" stroke="#8FB3C9" stroke-width="3"/>';
+  s += elips(cx - 54, 178, 6, 26, '#fff', null, 0, 24, 0.55);
+  s += daire(cx, 112, 8, '#DDECF4', '#8FB3C9', 2.5);
+  // oksijen çubuğu
+  var dur = o2 < 0.18 ? 'tükendi' : (o2 < 0.4 ? 'azaldı' : (o2 > 0.9 ? 'yeterli' : 'azalıyor'));
+  s += yazi(cx - 80, 356, 'Oksijen', { b: 13, h: 'start', r: '#55605A' }) + yazi(cx + 80, 356, dur, { b: 13, h: 'end', k: 1, r: o2 < 0.4 ? '#C0392B' : '#1D5FA8' });
+  s += '<rect x="' + (cx - 80) + '" y="362" width="160" height="14" rx="7" fill="#E2E8E2"/><rect x="' + (cx - 80) + '" y="362" width="' + f(160 * o2) + '" height="14" rx="7" fill="' + (o2 < 0.4 ? '#C0392B' : '#2E7D9E') + '"/>';
+  return s;
+}
+function prCiz() {
+  var s = '<rect width="640" height="400" fill="#FBF8F1"/><rect x="20" y="320" width="600" height="16" rx="3" fill="#C8A27A"/>';
+  PR_KAV.forEach(function (k) { s += kavanozSvg(k); });
+  pr.par.forEach(function (p) { var o = Math.sin(Math.PI * cl(p.t / p.omur, 0, 1)); s += yazi(p.x, p.y, p.m, { b: 11, k: 1, r: p.r, op: o }); });
+  if (pr.isik === 'karanlik') {
+    s += '<rect width="640" height="400" fill="#0B1530" opacity="0.38"/>';
+    PR_KAV.forEach(function (k) { if (k.mum) s += alevSvg(k.x - 52, prO2(k.h)); });
+    if (prSolma() >= 1) s += '<rect x="334" y="186" width="76" height="22" rx="11" fill="#7A4508"/>' + yazi(372, 202, 'bitki öldü', { b: 13, k: 1, r: '#FFFFFF' });
+  }
+  $('#svg-priestley').innerHTML = s;
+}
+function prAdim(dt) {
+  if (!pr.calis) return;
+  pr.t += dt;
+  pr.bir += dt;
+  if (pr.bir > 0.6) {
+    pr.bir = 0;
+    var bAy = pr.isik === 'aydinlik', gri = '#6B6B60';
+    if (prO2('A') > 0.15) pr.par.push({ x: 112 - 40 + Math.random() * 60, y: 240, vx: 0, vy: -16, t: 0, omur: 2.4, m: 'CO₂', r: gri });
+    if (prO2('C') > 0.15) pr.par.push({ x: 532 - 30 + Math.random() * 40, y: 262, vx: 0, vy: -16, t: 0, omur: 2.4, m: 'CO₂', r: gri });
+    if (bAy) {
+      pr.par.push({ x: 284, y: 222, vx: 34, vy: 4, t: 0, omur: 2.4, m: 'CO₂', r: gri });
+      pr.par.push({ x: 358, y: 266, vx: -36, vy: 2, t: 0, omur: 2.4, m: 'O₂', r: '#1D5FA8' });
+    } else if (prSolma() < 1) pr.par.push({ x: 322 - 40 + Math.random() * 80, y: 236, vx: 0, vy: -16, t: 0, omur: 2.4, m: 'CO₂', r: '#E9E4D4' });
+  }
+  pr.par.forEach(function (p) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; });
+  pr.par = pr.par.filter(function (p) { return p.t < p.omur; });
+  var t = pr.t, m;
+  if (pr.isik === 'aydinlik') {
+    if (t < 4.8) m = 'Mumlar yanıyor, fareler soluk alıp veriyor. Kapalı kavanozlarda hava değişmeye başladı…';
+    else if (t < 6.6) m = 'A kavanozunda mum söndü. B kavanozunda mum hâlâ yanıyor.';
+    else if (t < 10.7) m = 'A kavanozunda fare öldü. C kavanozundaki fare hâlâ yaşıyor: orada oksijeni mum tüketmiyor, ama hava giderek azalıyor…';
+    else m = 'C kavanozundaki fare de öldü. Yalnız B kavanozunda fare yaşıyor ve mum yanıyor: bitki kirlenen havayı temizledi.';
+  } else {
+    if (t < 4.5) m = 'Karanlıkta mumlar yanıyor, fareler soluk alıp veriyor…';
+    else if (t < 6.2) m = 'Karanlıkta A’da da B’de de mum söndü: bitki ışık olmadan havayı temizleyemiyor.';
+    else if (t < 11) m = 'B kavanozunda fare de öldü. Bitki ışık alamadığı için fotosentez yapamıyor ve solmaya başladı.';
+    else m = 'Sürekli karanlıkta bitki de öldü: fotosentez yapamayan bitki besin üretemez, kendi besin kaynakları da tükenir. C’deki fare de oksijen bitince öldü.';
+  }
+  $('#pr-alt').textContent = m;
+  if (pr.t > PR_SON) { pr.calis = false; pr.bitti = true; }
+}
+var PR_ILK = 'Üç kavanoz aynı anda kapatılır. A ile B arasındaki tek fark bitki; A ile C arasındaki tek fark mum.';
+seritBagla('#pr-isik', function (k) { pr.isik = k; pr.t = 0; pr.calis = false; pr.par = []; $('#pr-alt').textContent = k === 'karanlik' ? 'Sürekli karanlık ortam seçildi. Ne olacağını tahmin et ve deneyi başlat.' : PR_ILK; prCiz(); });
+$('#pr-basla').addEventListener('click', function () { pr.t = 0; pr.par = []; pr.calis = true; });
+$('#pr-sifirla').addEventListener('click', function () { pr.t = 0; pr.par = []; pr.calis = false; $('#pr-alt').textContent = PR_ILK; prCiz(); });
+sorulariKur('#pr-sorular', [
+  { s: 'A ve B kavanozları arasındaki tek fark nedir? (Bu deneyin bağımsız değişkeni)',
+    c: ['B kavanozunda bitki bulunması', 'Mumun boyu', 'Farenin büyüklüğü', 'Kavanozların rengi'], d: 0,
+    a: 'İki kavanozda da mum ve fare var; yalnızca bitkinin bulunup bulunmaması değiştirilmiştir.' },
+  { s: 'Priestley bu deneyin sonucunda ne ifade etmiştir?',
+    c: ['Kirlenen havanın bitkiler tarafından temizlendiğini', 'Bitkilerin karanlıkta karbondioksit verdiğini', 'Oksijenin sudan geldiğini', 'Farelerin bitkilerle beslendiğini'], d: 0,
+    a: 'Bitkili kavanozda fare yaşadı, mum yandı. Priestley kirlenen havanın bitkiler tarafından temizlendiğini ifade etti ve bitkilerin havaya oksijen verdiğini gözlemleyen ilk kişi oldu.' },
+  { s: 'B kavanozu (bitkili) karanlıkta bekletilseydi ne olurdu?',
+    c: ['Mum söner, fare ölür; sürekli karanlıkta bir süre sonra bitki de ölürdü', 'Fare yaşardı; bitki karanlıkta da oksijen üretir', 'Mum daha uzun süre yanardı', 'Yalnız bitki ölür, fare yaşardı'], d: 0,
+    a: 'Bitkinin havayı temizlemesi (O₂ vermesi) fotosentezle olur; fotosentez için ışık gerekir. Sürekli karanlıkta fotosentez yapamayan bitki besin üretemez ve bir süre sonra o da ölür. Işığın gerekliliğini bir sonraki adımda Ingenhousz gösterdi.' },
+  { s: 'Yalnız fare bulunan C kavanozundaki fare, A kavanozundakinden neden daha geç öldü?',
+    c: ['A kavanozunda yanan mum da havadaki oksijeni tükettiği için', 'C kavanozundaki fare daha büyük olduğu için', 'C kavanozunda bitki bulunduğu için', 'Mum havaya oksijen verdiği için'], d: 0,
+    a: 'A’da hem mum hem fare oksijen tüketir; oksijen daha çabuk biter. C’de yalnız fare tükettiği için oksijen daha geç biter, ama bitki olmadığından sonunda o fare de ölür.' }
+]);
+
+/* =====================================================================
+   4. INGENHOUSZ
+   ===================================================================== */
+var ing = { isik: true, kab: [], co2: [], say: { a: 0, k: 0 }, sure: { a: 0, k: 0 }, bir: 0 };
+var ING_YAP = [];
+(function () { for (var i = 0; i < 7; i++) { var y = 152 + i * 21; ING_YAP.push({ y: y, x: 262 + 6 * Math.sin(y / 40) }); } })();
+function ingSx(y) { return 262 + 6 * Math.sin(y / 40); }
+var ingCo2Say = 0;
+function ingCo2() { var l = ING_YAP[Math.floor(Math.random() * ING_YAP.length)], yon = Math.random() < 0.5 ? -1 : 1; ingCo2Say++; return { x: l.x + yon * (24 + Math.random() * 12), y: l.y - 4, r: 3 + Math.random() * 2.5, v: 30 + Math.random() * 18, et: ingCo2Say % 2 === 1 }; }
+function ingCiz() {
+  var s = '<rect width="640" height="400" fill="#F6F3EA"/><rect y="372" width="640" height="28" fill="#C8A27A"/>';
+  if (ing.isik) s += '<polygon points="520,112 548,92 400,120 400,340" fill="#FFE89A" opacity="0.45"/>';
+  // kap
+  s += '<rect x="114" y="122" width="272" height="246" fill="#D7ECF3" opacity="0.9"/>';
+  s += '<line x1="114" y1="122" x2="386" y2="122" stroke="#8FB9CC" stroke-width="2"/>';
+  s += '<rect x="114" y="346" width="272" height="22" fill="#D9C59A"/>';
+  // kökler ve gövdenin yeşil olmayan kısmı
+  s += '<path d="M258,352 q-14,8 -26,12 M262,352 q4,10 18,14 M260,354 q-2,8 -6,12" stroke="#A88B5F" stroke-width="2.5" fill="none"/>';
+  s += '<path d="M260,352 C262,330 258,310 ' + f(ingSx(292)) + ',292" stroke="#A88B5F" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M' + f(ingSx(292)) + ',292 C' + f(ingSx(250)) + ',250 ' + f(ingSx(190)) + ',190 ' + f(ingSx(142)) + ',142" stroke="#3E8E3E" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  ING_YAP.forEach(function (l) { s += elips(l.x - 18, l.y, 20, 5, '#4FA34A', '#2F7A2C', 1, 24) + elips(l.x + 18, l.y, 20, 5, '#4FA34A', '#2F7A2C', 1, -24); });
+  ing.kab.forEach(function (k) { s += daire(k.x, k.y, k.r, 'rgba(225,242,255,0.9)', '#2F7FC0', 1.5); if (k.et) s += yazi(k.x + k.r + 3, k.y + 4, 'O₂', { b: 13, k: 1, h: 'start', r: '#1D5FA8' }); });
+  s += '<rect x="110" y="96" width="280" height="276" rx="6" fill="none" stroke="#9BB6C6" stroke-width="4"/>';
+  // etiketler
+  s += '<line x1="108" y1="205" x2="232" y2="205" stroke="#2F7A2C" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s += yazi(56, 198, 'yeşil', { b: 14, k: 1, r: '#2F7A2C' }) + yazi(56, 215, 'kısımlar', { b: 14, k: 1, r: '#2F7A2C' });
+  s += '<line x1="108" y1="320" x2="252" y2="320" stroke="#8A6B3F" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s += yazi(56, 306, 'yeşil', { b: 14, k: 1, r: '#8A6B3F' }) + yazi(56, 323, 'olmayan', { b: 14, k: 1, r: '#8A6B3F' }) + yazi(56, 340, 'kısım', { b: 14, k: 1, r: '#8A6B3F' });
+  // lamba
+  s += '<line x1="560" y1="104" x2="560" y2="372" stroke="#555" stroke-width="5"/><rect x="530" y="366" width="60" height="8" rx="3" fill="#444"/>';
+  s += '<path d="M512,84 L566,70 L574,100 L520,116 Z" fill="#3F4A44"/>';
+  s += daire(522, 108, 10, ing.isik ? '#FFE066' : '#BBB', ing.isik ? '#E0B000' : '#888', 2);
+  if (!ing.isik) s += '<rect width="640" height="400" fill="#0B1530" opacity="0.45"/>';
+  ing.co2.forEach(function (p) { s += daire(p.x, p.y, p.r, 'rgba(245,170,90,0.85)', '#B5651D', 1.5); if (p.et) s += yazi(p.x + p.r + 3, p.y + 4, 'CO₂', { b: 13, k: 1, h: 'start', r: ing.isik ? '#8A4A10' : '#FFD7A8' }); });
+  s += yazi(250, 40, ing.isik ? 'Işık var: çok O₂, biraz CO₂ (solunum)' : 'Işık yok: O₂ kabarcığı yok, yalnız CO₂ (solunum)', { b: 18, k: 1, r: ing.isik ? '#1B5326' : '#FFFFFF' });
+  s += daire(128, 72, 6, 'rgba(225,242,255,0.9)', '#2F7FC0', 1.5) + yazi(140, 77, 'O₂ kabarcığı', { b: 14, k: 1, h: 'start', r: ing.isik ? '#1D5FA8' : '#CFE4FA' });
+  s += daire(258, 72, 6, 'rgba(245,170,90,0.85)', '#B5651D', 1.5) + yazi(270, 77, 'CO₂ kabarcığı', { b: 14, k: 1, h: 'start', r: ing.isik ? '#8A4A10' : '#FFD7A8' });
+  $('#svg-ingenhousz').innerHTML = s;
+}
+function ingVeri() {
+  $('#ing-veri').innerHTML = '<div>Işıkta, yeşil kısımlardan<b>' + ing.say.a + '</b>kabarcık (' + Math.round(ing.sure.a) + ' sn)</div>' +
+    '<div>Karanlıkta<b>' + ing.say.k + '</b>kabarcık (' + Math.round(ing.sure.k) + ' sn)</div>' +
+    '<div>Yeşil olmayan kısımlardan<b>0</b>kabarcık</div>';
+  $('#ing-alt').innerHTML = ing.isik ? 'Kabarcıklar yalnızca <b>yeşil yapraklardan</b> çıkıyor; Ingenhousz bu gazın <b>oksijen</b> olduğunu tespit etti. Bitki gündüz de <b>solunum</b> yapar ve az miktarda <b>CO₂</b> verir; ama ışıkta fotosentezle üretilen O₂ çok daha fazladır. Bu yüzden ışıkta çıkan gazın büyük kısmı O₂’dir.' : 'Karanlıkta fotosentez durdu, O₂ kabarcığı çıkmıyor. Bitki <b>solunuma devam eder</b> ve yalnızca <b>CO₂</b> çıkarır (Ingenhousz bitkilerin karanlıkta CO₂ çıkardığını da tespit etti).';
+}
+function ingAdim(dt) {
+  if (ing.isik) { ing.sure.a += dt; ing.bir += dt; while (ing.bir > 0.11) { ing.bir -= 0.11; var l = ING_YAP[Math.floor(Math.random() * ING_YAP.length)], yon = Math.random() < 0.5 ? -1 : 1; ing.kab.push({ x: l.x + yon * (30 + Math.random() * 6), y: l.y - 8, r: 3 + Math.random() * 3, v: 34 + Math.random() * 22, et: ing.say.a % 4 === 0 }); ing.say.a++; }
+    ing.bir2 = (ing.bir2 || 0) + dt; while (ing.bir2 > 1.6) { ing.bir2 -= 1.6; ing.co2.push(ingCo2()); } }
+  else { ing.sure.k += dt; ing.bir += dt; while (ing.bir > 0.45) { ing.bir -= 0.45; ing.co2.push(ingCo2()); } }
+  ing.kab.forEach(function (k) { k.y -= k.v * dt; k.x += Math.sin(k.y / 9) * 0.3; });
+  ing.kab = ing.kab.filter(function (k) { return k.y > 126; });
+  ing.co2.forEach(function (p) { p.t += dt; p.y -= p.v * dt; p.x += Math.sin(p.y / 9) * 0.3; });
+  ing.co2 = ing.co2.filter(function (p) { return p.y > 126; });
+}
+seritBagla('#ing-isik', function (k) { ing.isik = k === '1'; ing.bir = 0; if (!ing.isik) ing.kab = ing.kab.filter(function (b) { return b.y < 140; }); ingVeri(); });
+$('#ing-sifirla').addEventListener('click', function () { ing.say = { a: 0, k: 0 }; ing.sure = { a: 0, k: 0 }; ingVeri(); });
+sorulariKur('#ing-sorular', [
+  { s: 'Işık kapatılınca kabarcık çıkışı durdu. Bu gözlem neyi gösterir?',
+    c: ['Fotosentez için ışık gereklidir', 'Bitki karanlıkta daha çok oksijen üretir', 'Kabarcıkların ışıkla ilgisi yoktur', 'Bitki karanlıkta ölür'], d: 0,
+    a: 'Kabarcıklar (O₂) yalnızca ışıkta çıktı: Ingenhousz fotosentez için güneş ışığının gerektiğini ortaya koydu.' },
+  { s: 'Kabarcıklar bitkinin hangi kısımlarından çıkmaktadır?',
+    c: ['Yalnızca yeşil kısımlarından', 'Yalnızca köklerinden', 'Bitkinin her yerinden eşit miktarda', 'Yalnızca gövdenin yeşil olmayan kısmından'], d: 0,
+    a: 'Bitkilerin yalnızca yeşil (kloroplast taşıyan) kısımları fotosentez yapabilir.' },
+  { s: 'Ingenhousz’a göre bitkiler karanlıkta hangi gazı çıkarır?',
+    c: ['Karbondioksit', 'Oksijen', 'Azot', 'Hidrojen'], d: 0,
+    a: 'Ingenhousz bitkilerin karanlıkta karbondioksit çıkardığını tespit etmiştir. Bitkiler gece gündüz solunum yapar; karanlıkta fotosentez olmadığı için yalnız CO₂ çıkar.' }
+]);
+
+/* =====================================================================
+   5. ENGELMANN
+   ===================================================================== */
+var BANT = [{ ad: 'Mor', r: '#8E4FD0', p: 0.85 }, { ad: 'Mavi', r: '#2F7FE0', p: 1 }, { ad: 'Yeşil', r: '#3FB34D', p: 0.12 }, { ad: 'Sarı', r: '#F0D030', p: 0.2 }, { ad: 'Turuncu', r: '#F59030', p: 0.42 }, { ad: 'Kırmızı', r: '#E23A2B', p: 0.95 }];
+var EX0 = 150, EX1 = 610, EBW = (EX1 - EX0) / 6, EY = 280;
+var eng = { isik: false, bak: [] };
+(function () { for (var i = 0; i < 150; i++) eng.bak.push({ x: EX0 + Math.random() * (EX1 - EX0), y: 225 + Math.random() * 110, tx: 0, ty: 0, a: Math.random() * 6.28, z: Math.random() * 10 }); })();
+function engHedef() {
+  var top = BANT.reduce(function (s, b) { return s + b.p * b.p; }, 0);
+  eng.bak.forEach(function (b) {
+    if (eng.isik) {
+      var r = Math.random() * top, i = 0;
+      while (i < 5 && r > BANT[i].p * BANT[i].p) { r -= BANT[i].p * BANT[i].p; i++; }
+      b.tx = EX0 + i * EBW + 4 + Math.random() * (EBW - 8); b.ty = EY + (Math.random() - 0.5) * 44;
+    } else { b.tx = EX0 + Math.random() * (EX1 - EX0); b.ty = 225 + Math.random() * 110; }
+  });
+}
+engHedef();
+function engSay() {
+  var n = BANT.map(function () { return 0; });
+  eng.bak.forEach(function (b) { if (Math.abs(b.y - EY) < 30) { var i = Math.floor((b.x - EX0) / EBW); if (i >= 0 && i < 6) n[i]++; } });
+  return n;
+}
+function engCiz() {
+  var s = '<rect width="640" height="410" fill="#1B2330"/>';
+  s += '<line x1="0" y1="96" x2="100" y2="96" stroke="#FFFFFF" stroke-width="6" opacity="' + (eng.isik ? 0.9 : 0.15) + '"/>';
+  if (eng.isik) BANT.forEach(function (b, i) {
+    var x0 = EX0 + i * EBW, x1 = x0 + EBW;
+    s += '<polygon points="112,' + (100 + i * 2) + ' 112,' + (103 + i * 2) + ' ' + f(x1) + ',258 ' + f(x0) + ',258" fill="' + b.r + '" opacity="0.32"/>';
+    s += '<rect x="' + f(x0) + '" y="258" width="' + f(EBW) + '" height="76" fill="' + b.r + '" opacity="0.2"/>';
+  });
+  s += '<polygon points="96,62 128,120 64,120" fill="#BFE3F2" stroke="#E9F6FB" stroke-width="2" opacity="0.85"/>';
+  s += yazi(96, 144, 'prizma', { b: 13, r: '#C9D6E2' });
+  // ipliksi alg
+  for (var x = EX0; x < EX1 - 1; x += 23) { s += '<rect x="' + f(x) + '" y="' + (EY - 10) + '" width="23" height="20" rx="5" fill="#5DAF4E" stroke="#2F7A2C" stroke-width="1.5"/>'; s += '<path d="M' + f(x + 3) + ',' + (EY + 4) + ' l5,-8 l5,8 l5,-8" stroke="#1F5E1C" stroke-width="1.5" fill="none"/>'; }
+  eng.bak.forEach(function (b) { s += elips(b.x, b.y, 4.5, 2.2, '#E3ECF6', null, 0, f(b.a * 57.3)); });
+  // sayım çubukları
+  var n = engSay(), mx = Math.max(45, Math.max.apply(null, n));
+  BANT.forEach(function (b, i) {
+    var x = EX0 + i * EBW + 10, w = EBW - 20, h = 36 * n[i] / mx;
+    s += '<rect x="' + f(x) + '" y="' + f(384 - h) + '" width="' + f(w) + '" height="' + f(h) + '" rx="3" fill="' + b.r + '"/>';
+    s += yazi(x + w / 2, 401, b.ad, { b: 12, k: 1, r: '#DCE4EE' });
+  });
+  s += yazi(14, 372, 'alg üzerindeki', { b: 12, h: 'start', r: '#C9D6E2' }) + yazi(14, 387, 'bakteri sayısı', { b: 12, h: 'start', r: '#C9D6E2' });
+  s += yazi(EX0 - 6, EY + 5, 'ipliksi alg', { b: 13, h: 'end', k: 1, r: '#9FDB8F' });
+  s += elips(40, 200, 4.5, 2.2, '#E3ECF6') + yazi(52, 205, 'bakteri', { b: 13, h: 'start', r: '#C9D6E2' });
+  $('#svg-engelmann').innerHTML = s;
+}
+function engAdim(dt) {
+  eng.bak.forEach(function (b) {
+    b.z += dt;
+    var k = Math.min(1, dt * 0.9);
+    b.x += (b.tx - b.x) * k + (Math.random() - 0.5) * 1.6; b.y += (b.ty - b.y) * k + (Math.random() - 0.5) * 1.6;
+    b.a += (Math.random() - 0.5) * 0.3;
+    if (Math.random() < dt * 0.15) { b.tx += (Math.random() - 0.5) * 14; b.ty += (Math.random() - 0.5) * 10; }
+  });
+}
+$('#eng-isik').addEventListener('click', function () {
+  eng.isik = !eng.isik; engHedef();
+  this.textContent = eng.isik ? '🔦 Işığı kapat' : '🔦 Işığı prizmadan geçir';
+  $('#eng-alt').innerHTML = eng.isik ? 'Prizma beyaz ışığı renklerine ayırdı. Bakteriler toplanmaya başladı: en çok hangi renklerin düştüğü bölgelerde?' : 'Işık kapalıyken bakteriler suyun her yerine dağılıyor.';
+});
+$('#eng-karistir').addEventListener('click', function () { eng.bak.forEach(function (b) { b.x = EX0 + Math.random() * (EX1 - EX0); b.y = 225 + Math.random() * 110; }); engHedef(); });
+sorulariKur('#eng-sorular', [
+  { s: 'Oksijenli solunum yapan bakteriler en çok hangi renklerin düştüğü bölgelerde kümelendi?',
+    c: ['Mor, mavi ve kırmızı', 'Yeşil ve sarı', 'Yalnızca yeşil', 'Bütün renklerde eşit'], d: 0,
+    a: 'Bakteriler mor, mavi ve kırmızı ışığın düştüğü bölgelerde daha fazla kümelendi.' },
+  { s: 'Bakterilerin bu bölgelerde toplanmasının nedeni nedir?',
+    c: ['Bu bölgelerde fotosentez daha hızlıdır ve daha çok O₂ üretilir', 'Bakteriler bu renkleri sever', 'Bu bölgelerde daha az O₂ vardır', 'Bakteriler bu bölgelerde fotosentez yapar'], d: 0,
+    a: 'Bakteriler oksijenli solunum yapar; O₂’nin çok üretildiği yerde toplanır. Klorofil en çok mor, mavi ve kırmızı ışığı soğurur; fotosentez bu ışıkların düştüğü kısımlarda daha hızlıdır.' }
+]);
+
+/* =====================================================================
+   6. HILL
+   ===================================================================== */
+var hl = { isik: true, su: true, yak: true, co2: true, kab: [], o2: [], bir: 0, log: [] };
+function hlOlur() { return hl.isik && hl.su && hl.yak; }
+function hillCiz() {
+  var s = '<rect width="640" height="360" fill="#F4F6F2"/>', olur = hlOlur();
+  if (hl.isik) s += '<polygon points="86,96 96,80 182,150 182,280" fill="#FFE89A" opacity="0.5"/>';
+  s += '<path d="M40,60 L92,50 L98,86 L48,98 Z" fill="#3F4A44"/>' + daire(78, 92, 11, hl.isik ? '#FFE066' : '#BBB', hl.isik ? '#E0B000' : '#888', 2);
+  s += yazi(70, 132, hl.isik ? 'ışık açık' : 'ışık kapalı', { b: 13, k: 1, r: '#55605A' });
+  // tüp
+  var tup = 'M165,40 L165,290 A35,35 0 0 0 235,290 L235,40';
+  s += '<defs><clipPath id="tupk"><path d="' + tup + ' Z"/></clipPath></defs>';
+  s += '<g clip-path="url(#tupk)">';
+  if (hl.su) {
+    s += '<rect x="160" y="110" width="80" height="230" fill="#6BB85A" opacity="0.85"/>';
+    var r1 = tohumlu(5), r2 = tohumlu(50);
+    for (var i = 0; i < 30; i++) s += elips(172 + r1() * 56, 120 + r1() * 205, 5, 2.6, '#2F7A2C', null, 0, r1() * 180);
+    if (hl.yak) for (var j = 0; j < 14; j++) s += daire(172 + r2() * 56, 125 + r2() * 190, 3, '#F08A24');
+  } else {
+    s += '<rect x="160" y="290" width="80" height="50" fill="#4E8C3E"/>';
+    if (hl.yak) for (var m = 0; m < 5; m++) s += daire(180 + m * 10, 305, 3, '#F08A24');
+  }
+  hl.kab.forEach(function (k) { s += daire(k.x, k.y, k.r, 'rgba(255,255,255,0.8)', '#5E9DBE', 1.5); });
+  s += '</g>';
+  s += '<path d="' + tup + '" fill="none" stroke="#8FB3C9" stroke-width="4"/>';
+  s += yazi(200, 352, hl.su ? 'izole kloroplastlar (suda)' : 'izole kloroplastlar (susuz)', { b: 13, k: 1, r: '#2F7A2C' });
+  hl.o2.forEach(function (p) { s += yazi(p.x, p.y, 'O₂', { b: 15, k: 1, r: '#1D5FA8', op: 1 - p.t / 2 }); });
+  // CO2
+  if (hl.co2) { s += '<path d="M290,30 Q250,30 222,60" stroke="#888" stroke-width="5" fill="none"/>' + yazi(298, 30, 'CO₂', { b: 15, k: 1, h: 'start', r: '#555' }); }
+  else s += yazi(250, 28, 'CO₂ verilmiyor', { b: 15, k: 1, h: 'start', r: '#8A2A1A' });
+  // sağ panel
+  var x = 395;
+  [['isik', 'Işık'], ['su', 'Su'], ['yak', 'Hidrojen yakalayıcı'], ['co2', 'CO₂']].forEach(function (k, i) {
+    var v = hl[k[0]];
+    s += yazi(x, 80 + i * 30, (v ? '✓ ' : '✗ ') + k[1], { b: 17, k: 1, h: 'start', r: v ? '#1B5326' : '#8A2A1A' });
+  });
+  s += kutuD(512, 230, 236, 64, olur ? '#E3F0FB' : '#F1F1EE', olur ? '#1D5FA8' : '#B9BDB8');
+  s += yazi(512, 238, olur ? 'O₂ oluşuyor' : 'O₂ oluşmuyor', { b: 24, k: 1, r: olur ? '#123F66' : '#6B6F6B' });
+  s += yazi(512, 292, olur ? '2H₂O → O₂ + 4H⁺ + 4e⁻' : (hl.isik && hl.su ? 'H⁺ ve e⁻’leri alacak madde yok' : '2H₂O → O₂ + 4H⁺ + 4e⁻'), { b: 17, k: 1, r: olur ? '#1D5FA8' : '#8A8F8A' });
+  if (olur) s += yazi(512, 316, 'H⁺ ve e⁻ → hidrojen yakalayıcıya', { b: 13, r: '#C06A10' });
+  $('#svg-hill').innerHTML = s;
+  var alt;
+  if (olur && !hl.co2) alt = '<b>CO₂ olmadığı hâlde O₂ oluşuyor!</b> Demek ki O₂ CO₂’den gelmiyor; kaynağı su.';
+  else if (olur) alt = 'Işık, su ve hidrojen yakalayıcı varken O₂ oluşuyor. Şimdi <b>CO₂’yi kapat</b>: O₂ oluşmaya devam edecek mi?';
+  else if (!hl.isik) alt = 'Işık olmadan O₂ oluşmuyor: Hill reaksiyonu ışığın kullanıldığı tepkimelerin bir parçası.';
+  else if (!hl.su) alt = 'Su olmadan O₂ oluşmuyor: O₂, suyun ayrışmasından gelir.';
+  else alt = 'Hidrojen yakalayıcı olmadan O₂ oluşmuyor: sudan ayrılan H⁺ ve e⁻’leri alacak bir madde gerekir.';
+  $('#hill-alt').innerHTML = alt;
+}
+function hillAdim(dt) {
+  if (hlOlur()) { hl.bir += dt; while (hl.bir > 0.18) { hl.bir -= 0.18; hl.kab.push({ x: 174 + Math.random() * 52, y: 300 + Math.random() * 20, r: 2.5 + Math.random() * 2.5, v: 60 + Math.random() * 30 }); } }
+  hl.kab.forEach(function (k) { k.y -= k.v * dt; if (k.y < 112 && !k.cik) { k.cik = true; if (Math.random() < 0.15 && hl.o2.length < 3) hl.o2.push({ x: 190 + Math.random() * 30, y: 100, t: 0 }); } });
+  hl.kab = hl.kab.filter(function (k) { return k.y > 108; });
+  hl.o2.forEach(function (p) { p.t += dt; p.y -= 26 * dt; });
+  hl.o2 = hl.o2.filter(function (p) { return p.t < 2; });
+}
+document.querySelectorAll('#hill-anahtar button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var k = b.dataset.k; hl[k] = !hl[k];
+    b.setAttribute('aria-pressed', hl[k] ? 'true' : 'false'); b.querySelector('.isaret').textContent = hl[k] ? '✓' : '';
+    if (!hlOlur()) hl.kab = [];
+    hillCiz();
+  });
+});
+$('#hill-kaydet').addEventListener('click', function () {
+  var anahtar = [hl.isik, hl.su, hl.yak, hl.co2].join();
+  if (hl.log.indexOf(anahtar) >= 0) { $('#hill-alt').innerHTML = 'Bu deneme zaten tabloda. Bir koşulu değiştirip yeniden dene.'; return; }
+  hl.log.push(anahtar);
+  var e = function (v) { return '<td class="' + (v ? 'evet' : 'hayir') + '">' + (v ? 'Var' : 'Yok') + '</td>'; };
+  $('#hill-tablo').insertAdjacentHTML('beforeend', '<tr><th>' + hl.log.length + '</th>' + e(hl.isik) + e(hl.su) + e(hl.yak) + e(hl.co2) + '<td class="' + (hlOlur() ? 'evet' : 'hayir') + '">' + (hlOlur() ? 'Evet' : 'Hayır') + '</td></tr>');
+  $('#hill-tablo-kap').hidden = false;
+});
+sorulariKur('#hill-sorular', [
+  { s: 'Hill’in deneyinde ortamda CO₂ olmadığı hâlde O₂ oluşması neyi gösterir?',
+    c: ['Fotosentezde oluşan O₂’nin kaynağı CO₂ değil H₂O’dur', 'Kloroplastlar CO₂ olmadan glikoz üretebilir', 'O₂, hidrojen yakalayıcıdan gelir', 'Fotosentez için ışık gerekmez'], d: 0,
+    a: 'CO₂ yokken de O₂ oluştu; O₂ suyun ayrışmasından gelir: 2H₂O → O₂ + 4H⁺ + 4e⁻.' },
+  { s: 'Hill reaksiyonuna göre O₂ fotosentezin hangi tepkimelerinde oluşur?',
+    c: ['Işığın kullanıldığı tepkimelerde', 'Işığın kullanılmadığı tepkimelerde', 'Calvin döngüsünde', 'Hücresel solunumda'], d: 0,
+    a: 'Hill, ışığın kullanıldığı tepkimeler üzerinde çalıştı; O₂ bu tepkimelerde oluşur.' },
+  { s: 'Tüpte ışık ve su var ama hidrojen yakalayıcı yoksa ne olur?',
+    c: ['O₂ oluşmaz; sudan ayrılan H⁺ ve e⁻’leri alacak madde yoktur', 'Daha fazla O₂ oluşur', 'CO₂ oluşur', 'Glikoz oluşur'], d: 0,
+    a: 'Hill, ortamda ışık, su ve uygun bir hidrojen yakalayıcı bulunduğunda O₂ oluştuğunu gördü. Yapraktaki doğal hidrojen yakalayıcı NADP⁺’dır.' }
+]);
+
+/* =====================================================================
+   7. CALVIN
+   ===================================================================== */
+(function () {
+  var s = '<defs><marker id="uc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#55605A"/></marker></defs>';
+  s += '<rect width="640" height="330" fill="#FBFBF8"/>';
+  s += kutuD(160, 160, 210, 96, '#FFF6D6', '#D9A21B') + yazi(160, 154, 'Işığın kullanıldığı', { b: 16, k: 1, r: '#7A5600' }) + yazi(160, 174, 'tepkimeler', { b: 16, k: 1, r: '#7A5600' });
+  s += ok(160, 34, 160, 108, '#E0B000', 4) + yazi(186, 44, 'Işık', { b: 16, k: 1, h: 'start', r: '#A07800' });
+  s += ok(80, 290, 118, 212, '#1D5FA8', 3.5) + yazi(70, 310, 'H₂O', { b: 17, k: 1, r: '#1D5FA8' });
+  s += ok(200, 212, 238, 290, '#1D5FA8', 3.5) + yazi(250, 310, 'O₂', { b: 17, k: 1, r: '#1D5FA8' });
+  s += daire(470, 160, 78, '#E6F4E6', '#2E7D3A', 3);
+  s += '<path d="M470,96 A64,64 0 1 1 410,138" fill="none" stroke="#2E7D3A" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#uc)"/>';
+  s += yazi(470, 156, 'Calvin', { b: 18, k: 1, r: '#1B5326' }) + yazi(470, 178, 'döngüsü', { b: 18, k: 1, r: '#1B5326' });
+  s += ok(266, 130, 392, 130, '#C06A10', 3.5) + yazi(329, 112, 'ATP, NADPH', { b: 15, k: 1, r: '#C06A10' });
+  s += ok(392, 192, 266, 192, '#8A8F8A', 3) + yazi(329, 214, 'ADP + Pi, NADP⁺', { b: 14, k: 1, r: '#6B6F6B' });
+  s += ok(470, 20, 470, 80, '#555', 4) + yazi(496, 36, 'CO₂', { b: 17, k: 1, h: 'start', r: '#333' });
+  s += ok(470, 240, 470, 292, '#2E7D3A', 4) + yazi(470, 316, 'Glikoz ve organik moleküller', { b: 16, k: 1, r: '#1B5326' });
+  $('#svg-calvin').innerHTML = s;
+})();
+var KROM = [
+  ['İlk ürün: 3 karbonlu bir bileşik (PGA)', 0],
+  ['PGAL ve öteki şeker fosfatlar', 1],
+  ['Glikoz, sükroz', 2],
+  ['Aminoasitler ve diğer organik moleküller', 3]
+];
+function kromYaz(k) {
+  $('#krom-liste').innerHTML = KROM.map(function (m) { return '<li class="' + (m[1] === k ? 'yeni' : (m[1] > k ? 'sonra' : '')) + '">' + (m[1] > k ? '— henüz işaretli değil —' : m[0]) + '</li>'; }).join('');
+}
+seritBagla('#krom-sure', function (k) { kromYaz(+k); });
+kromYaz(0);
+sorulariKur('#cal-sorular', [
+  { s: 'Calvin ve arkadaşlarının çalışmaları fotosentezin hangi kısmını aydınlatmıştır?',
+    c: ['Işığın kullanılmadığı tepkimelerde CO₂’nin organik bileşiklere dönüşümünü', 'O₂’nin kaynağının su olduğunu', 'Klorofilin hangi ışıkları soğurduğunu', 'Bitkilerin havayı temizlediğini'], d: 0,
+    a: 'Calvin fotosentezde gerçekleşen karbon metabolizmasını açıkladı; bu tepkimeler dizisi Calvin döngüsü olarak adlandırıldı.' },
+  { s: 'Calvin döngüsü için gerekli ATP ve NADPH nereden gelir?',
+    c: ['Işığın kullanıldığı tepkimelerden', 'Doğrudan topraktan', 'Hücresel solunumdan gelen CO₂’den', 'Glikozun yıkımından'], d: 0,
+    a: 'Işığın kullanıldığı tepkimelerde üretilen ATP ve NADPH, Calvin döngüsünde kullanılır; ADP + Pi ve NADP⁺ geri döner.' }
+]);
+
+/* =====================================================================
+   8. DENKLEM VE ATOMLARIN YOLU
+   ===================================================================== */
+siniflayici('#sinif-madde', '#sinif-madde-puan', [
+  ['Karbondioksit (CO₂)', 'k', 'CO₂ kullanılır; fotosentezdeki tek karbon kaynağıdır.'],
+  ['Su (H₂O)', 'i', 'Su denklemin iki tarafında da var: 12 su kullanılır, 6 su yeniden oluşur.'],
+  ['Oksijen (O₂)', 'u', 'O₂ üretilir ve atmosfere verilir.'],
+  ['Glikoz (C₆H₁₂O₆)', 'u', 'Glikoz (organik besin) üretilir.'],
+  ['Hidrojen sülfür (H₂S) – mor kükürt bakterisinde', 'k', 'Mor kükürt bakterileri hidrojen kaynağı olarak H₂S kullanır.'],
+  ['Kükürt (S) – mor kükürt bakterisinde', 'u', 'H₂S kullanıldığında yan ürün olarak O₂ yerine kükürt oluşur.']
+], [['k', 'Kullanılır'], ['u', 'Üretilir'], ['i', 'İkisi de']]);
+
+var ATOM_RENK = { c: '#B06A00', oc: '#C0392B', ow: '#1D5FA8', h: '#2E7D3A' };
+var ATOM_SATIR = [
+  { y: 74, p: [['6', null], ['C', 'c'], ['O₂', 'oc'], [' + 12', null], ['H₂', 'h'], ['O', 'ow']] },
+  { y: 226, p: [['C₆', 'c'], ['H₁₂', 'h'], ['O₆', 'oc'], [' + 6', null], ['O₂', 'ow'], [' + 6', null], ['H₂', 'h'], ['O', 'oc']] }
+];
+var ATOM_MET = {
+  c: '<b>CO₂’deki C atomu → glikoz.</b> 6 CO₂’deki 6 karbon, glikozun (C₆) yapısına katılır.',
+  oc: '<b>CO₂’deki O atomları → glikoz ve açığa çıkan su.</b> 6 CO₂’deki 12 oksijenin 6’sı glikoza (O₆), 6’sı açığa çıkan 6 suya katılır.',
+  ow: '<b>Sudaki O atomları → O₂.</b> 12 sudaki 12 oksijen, 6 O₂ olarak atmosfere verilir. Bu yüzden O₂’nin kaynağı sudur.',
+  h: '<b>Sudaki H atomları → glikoz ve açığa çıkan su.</b> 12 sudaki 24 hidrojenin 12’si glikoza (H₁₂), 12’si açığa çıkan 6 suya katılır.',
+  hepsi: 'Renkler atomların kaynağını gösterir. Dikkat: açığa çıkan O₂’deki oksijenler (mavi) sudan, açığa çıkan sudaki oksijen (kırmızı) CO₂’den gelir.'
+};
+var atomSecim = 'hepsi';
+function atomCiz() {
+  var svg = $('#svg-atom'), gruplar = atomSecim === 'hepsi' ? ['c', 'oc', 'ow', 'h'] : [atomSecim];
+  var s = '<rect width="640" height="260" fill="#FFFFFF"/><g id="atom-ok"></g>';
+  ATOM_SATIR.forEach(function (sat, si) {
+    s += '<text id="atom-s' + si + '" x="290" y="' + sat.y + '" text-anchor="middle" font-size="38" font-weight="700" xml:space="preserve"' + FONT + '>';
+    sat.p.forEach(function (pp) { var r = pp[1] ? (gruplar.indexOf(pp[1]) >= 0 ? ATOM_RENK[pp[1]] : '#C4CBC6') : '#55605A'; s += '<tspan fill="' + r + '">' + pp[0] + '</tspan>'; });
+    s += '</text>';
+  });
+  s += '<line x1="590" y1="44" x2="590" y2="214" stroke="#55605A" stroke-width="3"/><polygon points="590,226 582,210 598,210" fill="#55605A"/>';
+  s += yazi(582, 128, 'Işık', { b: 14, k: 1, h: 'end', r: '#A07800' }) + yazi(582, 146, 'Klorofil', { b: 14, k: 1, h: 'end', r: '#2E7D3A' });
+  s += yazi(20, 30, 'Kullanılanlar', { b: 13, k: 1, h: 'start', r: '#7A847E' }) + yazi(20, 254, 'Üretilenler', { b: 13, k: 1, h: 'start', r: '#7A847E' });
+  svg.innerHTML = s;
+  // parçaların gerçek yatay konumlarını ölç
+  var konum = ATOM_SATIR.map(function (sat, si) {
+    var el = document.getElementById('atom-s' + si), i = 0, sonuc = [];
+    sat.p.forEach(function (pp) {
+      var bas = i, son = i + pp[0].length - 1; i += pp[0].length;
+      if (!pp[1]) return;
+      var x1, x2;
+      try { x1 = el.getStartPositionOfChar(bas).x; x2 = el.getEndPositionOfChar(pp[0] === 'O' || pp[0] === 'C' ? son : bas).x; } catch (e) { x1 = x2 = 290; }
+      sonuc.push({ g: pp[1], x: (x1 + x2) / 2 });
+    });
+    return sonuc;
+  });
+  var o = '';
+  gruplar.forEach(function (g) {
+    konum[0].filter(function (k) { return k.g === g; }).forEach(function (k1) {
+      konum[1].filter(function (k) { return k.g === g; }).forEach(function (k2) {
+        var x1 = f(k1.x), x2 = f(k2.x), renk = ATOM_RENK[g], op = atomSecim === 'hepsi' ? 0.55 : 0.95;
+        o += '<path d="M' + x1 + ',88 C' + x1 + ',140 ' + x2 + ',140 ' + x2 + ',186" fill="none" stroke="' + renk + '" stroke-width="' + (atomSecim === 'hepsi' ? 2.5 : 3.5) + '" opacity="' + op + '"/>';
+        o += '<polygon points="' + x2 + ',194 ' + f(k2.x - 6) + ',183 ' + f(k2.x + 6) + ',183" fill="' + renk + '" opacity="' + op + '"/>';
+      });
+    });
+  });
+  document.getElementById('atom-ok').innerHTML = o;
+  $('#atom-alt').innerHTML = ATOM_MET[atomSecim];
+}
+seritBagla('#atom-sec', function (k) { atomSecim = k; atomCiz(); });
+atomCiz();
+
+// ağır oksijen izotopu: boş kap görselinin üzerine moleküller kodla çizilir
+var IZO_KAP = [{ x: 378, agir: true }, { x: 1018, agir: false }];
+var IZO_R = { agir: '#7B3FA8', agirK: '#4A1F6E', su: '#2F6FC0', suK: '#1B4A85', co2: '#D0402F', co2K: '#8A1F14' };
+var izo = { acik: false, mol: [], o2: [], bir: 0, say: 0 };
+function izoYari(y) { return 95 + (y - 420) * 0.42; }
+(function () {
+  IZO_KAP.forEach(function (k) {
+    var ekle = function (tur, n) { for (var i = 0; i < n; i++) { var y = 425 + Math.random() * 110, h = izoYari(y) - 20; izo.mol.push({ k: k, tur: tur, x: k.x + (Math.random() * 2 - 1) * h, y: y, vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 20, a: Math.random() * 360, va: (Math.random() - 0.5) * 60 }); } };
+    ekle('alg', 22); ekle('su', 5); ekle('co2', 3);
+  });
+})();
+function izoSu(x, y, a, agir) {
+  return '<g transform="rotate(' + f(a) + ' ' + f(x) + ' ' + f(y) + ')">' + daire(x - 13, y + 9, 6.5, '#FFFFFF', '#7A847E', 1.5) + daire(x + 13, y + 9, 6.5, '#FFFFFF', '#7A847E', 1.5) + daire(x, y, 12, agir ? IZO_R.agir : IZO_R.su, agir ? IZO_R.agirK : IZO_R.suK, 2) + daire(x - 4, y - 4, 3.5, '#FFFFFF', null, 0, 0.7) + '</g>';
+}
+function izoCo2(x, y, a, agir) {
+  var o = function (xx) { return daire(xx, y, 11, agir ? IZO_R.agir : IZO_R.co2, agir ? IZO_R.agirK : IZO_R.co2K, 2) + daire(xx - 3, y - 4, 3, '#FFFFFF', null, 0, 0.7); };
+  return '<g transform="rotate(' + f(a) + ' ' + f(x) + ' ' + f(y) + ')">' + o(x - 20) + o(x + 20) + daire(x, y, 9.5, '#3A3A3A', '#111', 1.5) + '</g>';
+}
+function izoO2(x, y, a, agir, op) {
+  var r = agir ? IZO_R.agir : IZO_R.su, k = agir ? IZO_R.agirK : IZO_R.suK;
+  return '<g opacity="' + f(op) + '" transform="rotate(' + f(a) + ' ' + f(x) + ' ' + f(y) + ')">' + daire(x - 11, y, 12, r, k, 2) + daire(x + 11, y, 12, r, k, 2) + daire(x - 15, y - 4, 3.5, '#FFFFFF', null, 0, 0.7) + daire(x + 7, y - 4, 3.5, '#FFFFFF', null, 0, 0.7) + '</g>';
+}
+function izoAdim(dt) {
+  izo.mol.forEach(function (m) {
+    m.vx += (Math.random() - 0.5) * 40 * dt; m.vy += (Math.random() - 0.5) * 40 * dt;
+    m.vx = cl(m.vx, -22, 22); m.vy = cl(m.vy, -16, 16);
+    m.x += m.vx * dt; m.y += m.vy * dt; m.a += m.va * dt;
+    if (m.y < 422) { m.y = 422; m.vy = Math.abs(m.vy); } if (m.y > 538) { m.y = 538; m.vy = -Math.abs(m.vy); }
+    var h = izoYari(m.y) - (m.tur === 'alg' ? 8 : 24);
+    if (m.x < m.k.x - h) { m.x = m.k.x - h; m.vx = Math.abs(m.vx); } if (m.x > m.k.x + h) { m.x = m.k.x + h; m.vx = -Math.abs(m.vx); }
+  });
+  if (izo.acik) {
+    izo.bir += dt;
+    if (izo.bir > 0.5) { izo.bir = 0; izo.say++; IZO_KAP.forEach(function (k) { izo.o2.push({ k: k, x: k.x + (Math.random() - 0.5) * 120, y: 432, a: Math.random() * 180, et: izo.say % 3 === 1 }); }); }
+    izo.o2.forEach(function (o) { o.y -= 105 * dt; o.x += (o.k.x + Math.sin(o.y / 40) * 14 - o.x) * Math.min(1, dt * 1.6); o.a += 40 * dt; });
+    izo.o2 = izo.o2.filter(function (o) { return o.y > -30; });
+  }
+  var s = '', zaman = performance.now() / 1000;
+  if (!izo.acik) {
+    s += '<rect width="1400" height="670" fill="#0B1530" opacity="0.4"/>';
+    s += '<rect x="490" y="300" width="420" height="56" rx="28" fill="#0B1530" opacity="0.75"/>' + yazi(700, 337, 'Kaplar karanlıkta: ışık verilmedi', { b: 26, k: 1, r: '#FFFFFF' });
+  } else {
+    s += '<defs><radialGradient id="izoIsik"><stop offset="0" stop-color="#FFF4C2" stop-opacity="0.95"/><stop offset="0.45" stop-color="#FFE68A" stop-opacity="0.55"/><stop offset="1" stop-color="#FFE68A" stop-opacity="0"/></radialGradient></defs>';
+    [[239, 235], [883, 235]].forEach(function (g) {
+      s += daire(g[0], g[1], 120, 'url(#izoIsik)');
+      for (var i = 0; i < 12; i++) { var aci = i * Math.PI / 6 + zaman * 0.4, r1 = 40, r2 = 58 + 6 * Math.sin(zaman * 3 + i); s += '<line x1="' + f(g[0] + r1 * Math.cos(aci)) + '" y1="' + f(g[1] + r1 * Math.sin(aci)) + '" x2="' + f(g[0] + r2 * Math.cos(aci)) + '" y2="' + f(g[1] + r2 * Math.sin(aci)) + '" stroke="#F2A91E" stroke-width="6" stroke-linecap="round"/>'; }
+      s += daire(g[0], g[1], 32, '#FFC93A', '#EE9B00', 3) + daire(g[0] - 9, g[1] - 9, 9, '#FFF2B0', null, 0, 0.8);
+    });
+  }
+  izo.mol.forEach(function (m) {
+    var agir = m.k.agir;
+    if (m.tur === 'alg') s += elips(m.x, m.y, 6, 4, '#3E9A3E', '#2A6E2A', 1, m.a);
+    else if (m.tur === 'su') s += izoSu(m.x, m.y, m.a, agir);
+    else s += izoCo2(m.x, m.y, m.a, !agir);
+  });
+  izo.o2.forEach(function (o) {
+    var op = cl(o.y / 90, 0, 1) * cl((440 - o.y) / 30, 0, 1);
+    s += izoO2(o.x, o.y, o.a, o.k.agir, op);
+    if (o.et) s += yazi(o.x + 32, o.y + 9, 'O₂', { b: 26, k: 1, h: 'start', r: o.k.agir ? IZO_R.agirK : IZO_R.suK, op: op });
+  });
+  // renk açıklaması
+  s += '<rect x="540" y="18" width="320" height="118" rx="16" fill="#FFFFFF" opacity="0.9"/>';
+  s += daire(568, 46, 11, IZO_R.agir, IZO_R.agirK, 2) + yazi(590, 54, 'ağır oksijen izotopu', { b: 23, k: 1, h: 'start', r: IZO_R.agirK });
+  s += daire(568, 78, 11, IZO_R.su, IZO_R.suK, 2) + yazi(590, 86, 'sudaki normal oksijen', { b: 23, h: 'start', r: '#33403A' });
+  s += daire(568, 110, 11, IZO_R.co2, IZO_R.co2K, 2) + yazi(590, 118, 'CO₂’deki normal oksijen', { b: 23, h: 'start', r: '#33403A' });
+  $('#izo-anim').innerHTML = s;
+}
+$('#izo-basla').addEventListener('click', function () { izo.acik = true; this.disabled = true; $('#izo-alt').innerHTML = '<b>A kabında</b> (ağır oksijenli su verilen) çıkan O₂ ağır oksijen taşıyor; <b>B kabında</b> (ağır oksijenli CO₂ verilen) çıkan O₂ normal. Ağır oksijen CO₂’den O₂’ye geçmedi.'; });
+izoAdim(0);
+soruKur($('#izo-soru'), sikKaristir([{ s: 'Bu deneyin sonucu neyi ispatlar?',
+  c: ['Fotosentezde üretilen O₂’nin kaynağı H₂O’dur', 'Fotosentezde üretilen O₂’nin kaynağı CO₂’dir', 'O₂ hem sudan hem CO₂’den eşit miktarda gelir', 'Algler ağır oksijeni kullanamaz'], d: 0,
+  a: 'İşaretli (ağır) oksijen yalnızca su işaretlendiğinde O₂’de görüldü. CO₂’deki oksijenler glikoza ve açığa çıkan suya katılır.' }])[0]);
+
+siniflayici('#sinif-bakteri', '#sinif-bakteri-puan', [
+  ['Hidrojen kaynağı olarak su (H₂O) kullanır', 'b', 'Bitkiler, öglena, algler ve siyanobakteriler suyu kullanır.'],
+  ['Hidrojen kaynağı olarak H₂S kullanır', 'm', 'Mor kükürt bakterileri hidrojen sülfürü kullanır.'],
+  ['Yan ürün olarak O₂ açığa çıkarır', 'b', 'Suyun kullanıldığı fotosentezde O₂ açığa çıkar.'],
+  ['Yan ürün olarak kükürt (S) oluşturur', 'm', '6CO₂ + 12H₂S → C₆H₁₂O₆ + 12S + 6H₂O'],
+  ['Karbon kaynağı olarak CO₂ kullanır', 'i', 'CO₂ fotosentezde kullanılan tek karbon kaynağıdır.'],
+  ['Glikoz (C₆H₁₂O₆) üretir', 'i', 'Tüm fotosentez çeşitlerinde CO₂ tüketilip glikoz üretilir.']
+], [['b', 'Bitki'], ['m', 'Mor kükürt bakterisi'], ['i', 'İkisi de']]);
+
+/* =====================================================================
+   9. DENEY TASARLA
+   ===================================================================== */
+var TAS = {
+  isik: { soru: 'Fotosentez için ışık gerekli midir?',
+    duzen: 'Aynı türden ve aynı büyüklükte iki su bitkisi, eşit miktarda su bulunan iki behere konur. Beherlerden biri ışıklı ortamda, diğeri karanlıkta 10 dakika bekletilir; yapraklardan çıkan kabarcıklar sayılır.',
+    hip: ['Işık yoksa su bitkisi fotosentez yapamaz; yapraklarından kabarcık (O₂) çıkmaz.', 'Bitkiler ışığı sever.', 'Karanlıkta bitkiler dinlenir.', 'Işık bitkiler için önemlidir ama bu ölçülemez.'],
+    bagimsiz: ['Ortamda ışık bulunup bulunmaması', 'Çıkan kabarcık sayısı', 'Beherdeki su miktarı', 'Bitkinin türü'],
+    bagimli: ['Çıkan kabarcık (O₂) sayısı', 'Ortamda ışık bulunup bulunmaması', 'Ortamın sıcaklığı', 'Beherin büyüklüğü'],
+    sabit: [['Bitkinin türü ve büyüklüğü', 1], ['Su miktarı', 1], ['Sıcaklık', 1], ['Bekleme süresi', 1], ['Işık', 0], ['Kabarcık sayısı', 0]],
+    sonuc: 'Işıktaki beherde kabarcık çıkar, karanlıktakinde çıkmaz. Veriler hipotezi destekler (Ingenhousz’un gözlemi).' },
+  co2: { soru: 'Fotosentezde CO₂ kullanılır mı?',
+    duzen: 'Aynı türden ve aynı büyüklükte iki saksı bitkisi, iki kapalı cam fanusa konur. Fanuslardan birine CO₂ tutucu (KOH) yerleştirilir, diğerine konmaz. İkisi aynı ışıkta bekletilir; sonra yapraklarda nişasta olup olmadığı iyot testiyle (9. sınıftan) araştırılır.',
+    hip: ['Ortamda CO₂ yoksa bitki fotosentezle nişasta yapamaz.', 'CO₂ bitkilere zararlıdır.', 'Bitkiler kapalı fanusta yaşayamaz.', 'Bitkiler havayı sever.'],
+    bagimsiz: ['Ortamda CO₂ bulunup bulunmaması', 'Yapraklarda nişasta oluşup oluşmaması', 'Işık şiddeti', 'Fanusun büyüklüğü'],
+    bagimli: ['Yapraklarda nişasta oluşup oluşmaması (iyot testi)', 'Ortamda CO₂ bulunup bulunmaması', 'Işık şiddeti', 'Saksının rengi'],
+    sabit: [['Bitkinin türü ve büyüklüğü', 1], ['Işık', 1], ['Sıcaklık', 1], ['Bekleme süresi', 1], ['Sulama', 1], ['CO₂ miktarı', 0], ['Nişasta miktarı', 0]],
+    sonuc: 'KOH’suz fanustaki bitkinin yaprakları iyotla mavi-mor renk verir (nişasta var); KOH’lu fanustakiler renk vermez. Veriler hipotezi destekler.' },
+  su: { soru: 'Bitkinin büyümesi için su gerekli midir?',
+    duzen: 'Aynı türden ve aynı büyüklükte iki saksı mısır fidesi aynı ışıkta bekletilir. Fidelerden biri düzenli sulanır, diğeri sulanmaz. İki hafta sonra fidelerin boyu ve kütlesi ölçülür.',
+    hip: ['Sulanmayan fide yeterli su bulamaz, fotosentezi yavaşlar ve daha az büyür.', 'Su bitkiler için iyidir.', 'Sulanan fide mutlu olur.', 'Mısır suyu sevmez.'],
+    bagimsiz: ['Sulama yapılıp yapılmaması', 'Fidenin kütle artışı', 'Işık şiddeti', 'Saksının rengi'],
+    bagimli: ['Fidenin boyu ve kütle artışı', 'Sulama yapılıp yapılmaması', 'Saksıdaki toprak miktarı', 'Işık şiddeti'],
+    sabit: [['Bitkinin türü ve büyüklüğü', 1], ['Işık', 1], ['Sıcaklık', 1], ['Saksı ve toprak miktarı', 1], ['Deney süresi', 1], ['Sulama', 0], ['Kütle artışı', 0]],
+    sonuc: 'Sulanan fide büyür, sulanmayan solar ve büyümez. Veriler hipotezi destekler. Not: Su eksikliği bitkiyi başka yollardan da etkiler; suyun fotosentezde kullanıldığını kesin gösteren deneyler Hill ve ağır oksijen deneyleridir.' }
+};
+var tas = null;
+function tasarlaKur(k) {
+  var t = TAS[k], kap = $('#tas-icerik');
+  tas = { k: k, cevap: {}, sabit: false };
+  kap.innerHTML = '<div class="duzenek"><b>Düzenek:</b> ' + t.duzen + '</div>' +
+    '<div class="tas-blok"><h3>1. Hipotezini seç</h3><div id="tas-hip"></div></div>' +
+    '<div class="tas-blok"><h3>2. Bağımsız değişken (değiştirdiğin)</h3><div id="tas-bsz"></div></div>' +
+    '<div class="tas-blok"><h3>3. Bağımlı değişken (ölçtüğün)</h3><div id="tas-bli"></div></div>' +
+    '<div class="tas-blok"><h3>4. Sabit tutulması gerekenleri işaretle</h3><p class="ince" style="margin:0">Birden fazla seçebilirsin; sonra “Kontrol et”e dokun.</p><div class="cipler" id="tas-cip"></div><button class="dugme ana" id="tas-cip-kontrol">Kontrol et</button><div id="tas-cip-geri"></div></div>';
+  var kur = function (sel, s, sec, alan, aciklama) {
+    var q = sikKaristir([{ s: s, c: sec.slice(), d: 0, a: aciklama }])[0];
+    q.cb = function (dm) { tas.cevap[alan] = { dm: dm, metin: sec[0] }; tasFormYaz(); };
+    soruKur($(sel), q);
+  };
+  kur('#tas-hip', 'Test edilebilir bir hipotez hangisidir?', t.hip, 'hip', 'Hipotez test edilebilir, ölçülebilir bir sonuç öngörmelidir.');
+  kur('#tas-bsz', 'Bu deneyde araştırmacının değiştirdiği değişken hangisidir?', t.bagimsiz, 'bsz', 'Bağımsız değişken, iki grup arasında bilerek değiştirilen tek koşuldur.');
+  kur('#tas-bli', 'Bu deneyde sonuç olarak ölçülen değişken hangisidir?', t.bagimli, 'bli', 'Bağımlı değişken, bağımsız değişkene bağlı olarak değişen ve ölçülen sonuçtur.');
+  karistirBasit(t.sabit).forEach(function (c) {
+    var b = document.createElement('button'); b.textContent = c[0]; b.dataset.d = c[1];
+    b.addEventListener('click', function () { if (tas.sabit) return; b.classList.toggle('sec'); });
+    $('#tas-cip').appendChild(b);
+  });
+  $('#tas-cip-kontrol').addEventListener('click', function () {
+    if (tas.sabit) return; tas.sabit = true; this.disabled = true;
+    var hata = 0;
+    document.querySelectorAll('#tas-cip button').forEach(function (b) {
+      var sec = b.classList.contains('sec'), d = b.dataset.d === '1';
+      b.classList.remove('sec');
+      if (sec && d) b.classList.add('dogru'); else if (sec && !d) { b.classList.add('yanlis'); hata++; } else if (!sec && d) { b.classList.add('kacti'); hata++; }
+    });
+    $('#tas-cip-geri').innerHTML = '<div class="geri ' + (hata ? 'kotu' : 'iyi') + '">' + (hata ? '<b>' + hata + ' eksik ya da fazla seçim var.</b> Yeşil: doğru seçim. Kırmızı: sabit tutulamaz, çünkü bağımsız ya da bağımlı değişkendir. Turuncu kesikli: sabit tutulmalıydı.' : '<b>Tam doğru.</b> Bağımsız değişken dışındaki bütün koşullar iki grupta aynı tutulmalıdır.') + '</div>';
+    tasFormYaz();
+  });
+  $('#tas-form-kart').hidden = true;
+}
+function tasFormYaz() {
+  var t = TAS[tas.k], c = tas.cevap;
+  if (!(c.hip && c.bsz && c.bli && tas.sabit)) return;
+  var sabitler = t.sabit.filter(function (x) { return x[1]; }).map(function (x) { return x[0]; }).join(', ');
+  $('#tas-form').innerHTML = '<tr><th>Araştırma sorusu</th><td>' + t.soru + '</td></tr>' +
+    '<tr><th>Hipotez</th><td>' + t.hip[0] + '</td></tr>' +
+    '<tr><th>Bağımsız değişken</th><td>' + t.bagimsiz[0] + '</td></tr>' +
+    '<tr><th>Bağımlı değişken</th><td>' + t.bagimli[0] + '</td></tr>' +
+    '<tr><th>Sabit tutulanlar</th><td>' + sabitler + '</td></tr>' +
+    '<tr><th>Düzenek</th><td>' + t.duzen + '</td></tr>';
+  var dg = ['hip', 'bsz', 'bli'].filter(function (a) { return c[a].dm; }).length;
+  $('#tas-sonuc').innerHTML = '<div class="durum iyi"><b>Beklenen sonuç:</b> ' + t.sonuc + '</div><p class="ince">Seçimlerinden ' + dg + ' / 3 tanesi ilk denemede doğruydu. Kitaptaki etkinlikte bu formu doldurup deneyi grubunla gerçekten yapar ve bir deney raporu hazırlarsın.</p>';
+  $('#tas-form-kart').hidden = false;
+}
+document.querySelectorAll('#tas-soru button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('#tas-soru button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    tasarlaKur(b.dataset.k);
+  });
+});
+
+/* =====================================================================
+   10. SONUÇ
+   ===================================================================== */
+siniflayici('#sinif-kisi', '#sinif-kisi-puan', [
+  ['Bitkilerdeki kütle artışının sudan kaynaklandığını söyleyen kişi', 'hel', 'J. B. van Helmont: söğüt deneyi.'],
+  ['Fotosentezde güneş ışığının gerekli olduğunu söyleyen kişi', 'ing', 'Jan Ingenhousz: su bitkisi yalnızca ışıkta kabarcık çıkardı.'],
+  ['Açığa çıkan oksijenin kaynağının su olduğunu kanıtlayan kişi', 'hill', 'Robert Hill: izole kloroplastlar CO₂ olmadan O₂ oluşturdu.'],
+  ['Organik besin üretiminde CO₂ kullanıldığını gösteren kişi', 'cal', 'Melvin Calvin: CO₂’nin organik bileşiklere dönüşümü (Calvin döngüsü).']
+], [['hel', 'Helmont'], ['ing', 'Ingenhousz'], ['hill', 'Hill'], ['cal', 'Calvin']]);
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   11. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'Helmont söğüt deneyinin sonunda hangi sonuca varmıştır?',
+    c: ['Bitkilerdeki kütle artışı sudan kaynaklanır', 'Bitkiler kütlelerini topraktan alır', 'Bitkiler havaya oksijen verir', 'Fotosentez için ışık gerekir'], d: 0,
+    a: 'Toprağın kütlesi neredeyse değişmediği için Helmont, kütle artışının sudan kaynaklandığı sonucuna vardı.' },
+  { s: 'Priestley’in deneylerinde bitkili kavanozdaki farenin hayatta kalması neyi göstermiştir?',
+    c: ['Bitkilerin karanlıkta CO₂ verdiğini', 'Kirlenen havanın bitkiler tarafından temizlendiğini', 'O₂’nin kaynağının su olduğunu', 'Farelerin bitkilerle beslendiğini'], d: 1,
+    a: 'Priestley kirlenen havanın bitkiler tarafından temizlendiğini ifade etti; bitkilerin havaya oksijen verdiğini gözlemleyen ilk kişidir.' },
+  { s: 'Ingenhousz’un çalışmaları aşağıdakilerden hangisini ortaya koymuştur?',
+    c: ['Klorofil en çok yeşil ışığı soğurur', 'Bitki kütlesi sudan gelir', 'Fotosentez için ışık gerekir ve yalnızca yeşil kısımlar fotosentez yapar', 'CO₂ organik bileşiklere Calvin döngüsünde dönüşür'], d: 2,
+    a: 'Su bitkilerinin yeşil kısımları yalnızca ışıkta oksijen kabarcığı çıkardı.' },
+  { s: 'Engelmann deneyinde oksijenli solunum yapan bakteriler ipliksi algin hangi bölgelerinde daha fazla kümelenmiştir?',
+    c: ['Yeşil ve sarı ışığın düştüğü bölgelerde', 'Işık düşmeyen bölgelerde', 'Algin her yerinde eşit', 'Mor, mavi ve kırmızı ışığın düştüğü bölgelerde'], d: 3,
+    a: 'Klorofil en çok mor, mavi ve kırmızı ışığı soğurur; fotosentez buralarda hızlıdır, daha çok O₂ üretilir.' },
+  { s: 'Robert Hill, ışık, su ve hidrojen yakalayıcı bulunan ama CO₂ bulunmayan ortamda izole kloroplastların O₂ oluşturduğunu gördü. Bu sonuç neyi gösterir?',
+    c: ['Fotosentezde oluşan O₂’nin kaynağı CO₂ değil H₂O’dur', 'Kloroplastlar CO₂ olmadan glikoz üretebilir', 'Işığın kullanılmadığı tepkimeler ışığa ihtiyaç duyar', 'O₂ hidrojen yakalayıcıdan gelir'], d: 0,
+    a: 'Hill reaksiyonu: 2H₂O → O₂ + 4H⁺ + 4e⁻. O₂ ışığın kullanıldığı tepkimelerde sudan oluşur.' },
+  { s: 'Melvin Calvin ve arkadaşlarının çalışmaları ile ilgili hangisi doğrudur?',
+    c: ['O₂’nin kaynağının su olduğunu ilk kez göstermişlerdir', 'Işığın kullanılmadığı tepkimelerde CO₂’nin organik bileşiklere dönüşümünü açıklamışlardır', 'Bitkilerin havaya oksijen verdiğini ilk kez gözlemlemişlerdir', 'Söğüt fidanının kütle artışını ölçmüşlerdir'], d: 1,
+    a: 'Calvin 1961’de Nobel Ödülü aldı; bu tepkimeler dizisine Calvin döngüsü denir.' },
+  { s: 'Fotosentezde üretilen glikozun (C₆H₁₂O₆) yapısındaki oksijen atomları hangi molekülden gelir?',
+    c: ['Sudan (H₂O)', 'Atmosferdeki O₂’den', 'Karbondioksitten (CO₂)', 'Klorofilden'], d: 2,
+    a: 'CO₂’deki O atomları glikozun ve açığa çıkan suyun yapısına katılır; sudaki O atomları O₂ olarak atmosfere verilir.' },
+  { s: 'Mor kükürt bakterilerinin fotosentezi bitkilerinkiyle karşılaştırıldığında hangisi doğrudur?',
+    c: ['CO₂ yerine H₂S’yi karbon kaynağı olarak kullanır', 'Glikoz üretmez', 'Işık olmadan gerçekleşir', 'Hidrojen kaynağı H₂S’dir; yan ürün olarak O₂ yerine kükürt (S) oluşur'], d: 3,
+    a: 'CO₂ tek karbon kaynağıdır ve glikoz üretilir; hidrojen kaynağı değişince yan ürün değişir: 6CO₂ + 12H₂S → C₆H₁₂O₆ + 12S + 6H₂O.' },
+  { s: 'Kapalı iki fanustan birine CO₂ tutucu (KOH) konuyor, diğerine konmuyor. İki fanusa aynı türden, aynı büyüklükte birer bitki konup aynı ışık ve sıcaklıkta bekletiliyor. Bu deneyde bağımsız değişken hangisidir?',
+    c: ['Ortamda CO₂ bulunup bulunmaması', 'Işık şiddeti', 'Yapraklarda oluşan nişasta miktarı', 'Bitkinin türü'], d: 0,
+    a: 'Değiştirilen tek koşul CO₂’dir. Nişasta miktarı ölçülen (bağımlı) değişkendir; ışık, sıcaklık ve bitki türü sabit tutulur.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function cevrim(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z;
+  if (aktifBolum === 'helmont' && (hel.oyn || hel.damla.length)) { helAdim(dt); helCiz(); }
+  if (aktifBolum === 'priestley' && (pr.calis || pr.par.length)) { prAdim(dt); pr.par.forEach(function (p) { if (!pr.calis) p.t += dt; }); pr.par = pr.par.filter(function (p) { return p.t < p.omur; }); prCiz(); }
+  else if (aktifBolum === 'priestley') prCiz();
+  if (aktifBolum === 'ingenhousz') { ingAdim(dt); ingCiz(); if (Math.floor(z / 250) !== Math.floor((z - dt * 1000) / 250)) ingVeri(); }
+  if (aktifBolum === 'engelmann') { engAdim(dt); engCiz(); }
+  if (aktifBolum === 'hill') { hillAdim(dt); hillCiz(); }
+  if (aktifBolum === 'denklem') izoAdim(dt);
+  requestAnimationFrame(cevrim);
+}
+helCiz(); prCiz(); ingCiz(); ingVeri(); engCiz(); hillCiz();
+// Kontrol için: #bolum=hill
+(function () {
+  var h = location.hash, b = h.match(/bolum=(\w+)/);
+  if (b) adimaGit(b[1]);
+})();
+requestAnimationFrame(cevrim);
+</script>
+</body>
+</html>
