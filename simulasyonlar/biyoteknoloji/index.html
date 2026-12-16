@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetik Mühendisliği ve Biyoteknoloji</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s12-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.kitapdisi a{color:var(--s12-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{background:var(--s12-acik);border-left:4px solid var(--s12);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.kitapdisi{background:#F3EEFB;border-left:4px solid #7A5BB5;border-radius:10px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:12px 0 0;max-width:900px}
+.kitapdisi a{color:#5B3C99}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.iki-esit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters,.iki-esit{grid-template-columns:1fr}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+.kitap-metin ul{margin:4px 0 0;padding-left:20px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.sorular-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media (max-width:860px){.sorular-iki{grid-template-columns:1fr}}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.dugme.ana{background:var(--s12);border-color:var(--s12);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);touch-action:manipulation}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+.foto{margin:0}
+.foto img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.ana-foto img{width:100%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s12-yazi)}
+
+/* etiketli görsel */
+.etiketli{position:relative;line-height:0}
+.etiketli img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.etiketli .et{position:absolute;line-height:1.2;background:rgba(255,255,255,.92);color:#2A1220;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:3px 8px;font-size:clamp(11px,1.25vw,14.5px);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.siniflar.orta{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.siniflar.genis{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+@media (max-width:520px){.siniflar.orta,.siniflar.genis{grid-template-columns:1fr}}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:90px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* sıralama */
+.sira-liste{display:grid;gap:8px;margin-top:10px}
+.sira-b{display:flex;align-items:center;gap:10px;min-height:48px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.sira-b .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sek-acik);color:var(--metin-3);font-weight:700}
+.sira-b.dogru{border-color:#2E7D3A;background:#F1F9F1;cursor:default}
+.sira-b.dogru .n{background:#2E7D3A;color:#fff}
+.sira-b.yanlis{border-color:#C0392B;background:#FBE9E7}
+
+/* adım listesi (animasyon) */
+.adim-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.adim-liste li{border:1px solid var(--cizgi);border-radius:10px;padding:7px 10px;font-size:15px;color:var(--metin-3);background:#fff}
+.adim-liste li.gecti{color:var(--metin-2)}
+.adim-liste li.su-an{border-color:var(--s12);background:var(--s12-acik);color:var(--s12-yazi);font-weight:600}
+
+/* kavram kutuları */
+.kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.kutu{border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:10px 12px;font-size:15px;color:var(--metin-2)}
+.kutu b.bas{display:block;font-family:var(--yazi-baslik);font-size:16.5px;color:var(--s12-yazi);margin-bottom:3px}
+
+/* akış */
+.akis{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:10px 0}
+.akis .ad{flex:1 1 150px;border:2px solid var(--cizgi);border-radius:12px;background:#fff;padding:8px 10px;font-size:14.5px;color:var(--metin-2)}
+.akis .ad .tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-bottom:4px}
+.akis .ok-a{flex:none;align-self:center;font-size:22px;color:var(--metin-3)}
+.tag.gm{background:#E3EEFB;color:#1D4F8A}
+.tag.bt{background:#FDE8F0;color:#7A1A43}
+.akis .ad.gm{border-color:#9CC0EA}
+.akis .ad.bt{border-color:#E8A3C2}
+
+/* zaman çizelgesi */
+.zaman{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:3px solid var(--s12-acik)}
+.zaman li{position:relative;margin:0 0 10px;font-size:15.5px;color:var(--metin-2)}
+.zaman li::before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--s12)}
+.zaman b.yil{font-family:var(--yazi-baslik);color:var(--s12-yazi);margin-right:6px}
+
+/* DNA dizisi */
+.dizi{font-family:Consolas,"Courier New",monospace;font-size:clamp(13px,1.6vw,17px);background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.dizi .t{background:#FFE2B8;border:1px solid #E0A050;border-radius:4px;padding:0 2px;margin:0 1px}
+.dizi .k{color:#A31E5A;font-weight:700}
+.dizi .ad{font-family:var(--yazi-govde,inherit);font-weight:700;color:var(--metin-2);margin-right:8px}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 12px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s12-acik);color:var(--s12-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+table.genis{min-width:680px}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+
+/* tartışma */
+.gorus{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gorus button{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--cizgi-2);background:#fff;font-weight:700;font-size:15.5px;color:var(--metin-2);cursor:pointer}
+.gorus button.sec{border-color:var(--s12);background:var(--s12-acik);color:var(--s12-yazi)}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Genden proteine</span>
+    <h1>Genetik Mühendisliği ve Biyoteknoloji</h1>
+    <p class="giris">İnsan insülini bakteride nasıl üretilir? Olay yerindeki bir damla kan kime aittir? Dolly kimin ikiziydi? Gen klonlamayı, DNA parmak izini, kök hücreyi ve klonlamayı adım adım kendin yap; GDO ve biyoetik tartışmasında kendi görüşünü oluştur.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../protein-sentezi/">Protein Sentezi</a> (gen, DNA → mRNA → protein)</span>
+    <span>🧬 DNA’nın yapısı ve eşlenmesi: <a href="../dna-replikasyonu/">DNA Replikasyonu</a> <span class="yakinda">sayfası henüz yok</span></span>
+    <span>⚖️ <b>Bilim etiği:</b> <a href="../bilimsel-yontem/">Biyoloji ve Bilimsel Yöntem</a> (9. sınıf)</span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="kavram"><span class="no">2</span>Genetik mühendisliği mi, biyoteknoloji mi?</button>
+    <button data-adim="gen"><span class="no">3</span>Gen klonlama</button>
+    <button data-adim="parmak"><span class="no">4</span>DNA parmak izi</button>
+    <button data-adim="kok"><span class="no">5</span>Kök hücre</button>
+    <button data-adim="dolly"><span class="no">6</span>Klonlama: Dolly</button>
+    <button data-adim="model"><span class="no">7</span>Model organizmalar</button>
+    <button data-adim="etki"><span class="no">8</span>İnsan hayatına etkisi</button>
+    <button data-adim="gdo"><span class="no">9</span>GDO, biyogüvenlik, biyoetik</button>
+    <button data-adim="sonuc"><span class="no">10</span>Sonuç</button>
+    <button data-adim="test"><span class="no">11</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="kavram">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KAVRAMLAR -->
+  <section class="bolum" id="b-kavram">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="insulin.webp" alt="Laboratuvarda biyoreaktör, petri kabında bakteri kolonileri ve bir şişe insülin" width="1100" height="825"></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p><b>Genetik mühendisliği</b>, istenen özellikte bir genin çeşitli tekniklerle izolasyonu, çoğaltılması, nükleotit dizilişlerinin belirlenmesi ya da bir canlıdan alınarak başka bir canlıya aktarılmasıyla uğraşır. Genetik mühendisliği, bugünkü biyoteknolojinin temelini oluşturur. <span class="sayfa-no">(s. 40)</span></p>
+            <p><b>Biyoteknoloji</b>, doğa bilimleri ve mühendislik dallarından yararlanılarak DNA teknolojisiyle yeni bir organizma elde etmek ya da mevcut organizmanın yapısında istenilen yönde değişiklikler oluşturmak amacıyla yapılan çalışmaların tamamını kapsayan bilim dalıdır. <span class="sayfa-no">(s. 41)</span></p>
+          </div>
+        </div>
+        <div>
+          <h2>Aynı ilaç, iki alan</h2>
+          <p class="metin" style="margin-top:0">İstenen genin başka bir canlıya <b>aktarılması</b> genetik mühendisliğinin alanıdır. O canlıdan istenen <b>ürünün elde edilmesi</b> biyoteknolojinin alanıdır. Kitaptaki insülin örneğini izle:</p>
+          <div class="akis">
+            <div class="ad gm"><span class="tag gm">Genetik mühendisliği</span><br>İnsan insülin geni <i>E. coli</i> bakterisine aktarılır; bakteri insülin üretme özelliği kazanır.</div>
+            <span class="ok-a">→</span>
+            <div class="ad bt"><span class="tag bt">Biyoteknoloji</span><br>Bakterinin ürettiği insülin saflaştırılır, gerekli kontrolleri yapılır ve ilaç özelliği kazandırılır.</div>
+          </div>
+          <h3 style="margin-top:14px">Hangi alana girer?</h3>
+          <div class="siniflar" id="sinif-gmbt" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-gmbt-puan" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Temel kavramlar</h2>
+      <div class="kutular">
+        <div class="kutu"><b class="bas">Genom</b>Bir organizmanın genetik bilgisinin tamamı.</div>
+        <div class="kutu"><b class="bas">Gen</b>DNA üzerinde yer alan, transkripsiyonu yapılabilen, düzenleyici ve fonksiyonel bölümleri olan bölge.</div>
+        <div class="kutu"><b class="bas">Rekombinant DNA</b>Farklı kaynaklardan gelen DNA parçalarının birleştirilmesiyle oluşan yeni DNA molekülü.</div>
+        <div class="kutu"><b class="bas">Transgenik canlı (GDO)</b>Rekombinant DNA’ya sahip canlı; genetiği değiştirilmiş organizma.</div>
+        <div class="kutu"><b class="bas">Biyoteknolojik ürün</b>Genetik mühendisliği uygulamaları sonucu elde edilen ürün.</div>
+        <div class="kutu"><b class="bas">Klonlama</b>Bir genin kopyasını oluşturmak için kullanılan yöntem ve tekniklerin tamamı (gen klonlaması).</div>
+      </div>
+      <h3 style="margin-top:16px">Biyoteknolojinin bilinen uygulamaları <span class="sayfa-no">(s. 41)</span></h3>
+      <div class="kutular">
+        <div class="kutu"><b class="bas">Melezleme</b>Genetik yapısı farklı bireyler çaprazlanarak melez bireyler elde edilir. Çekinik genlerin bir araya gelmesi önlenerek hastalıkların oluşmasının önüne geçilir.</div>
+        <div class="kutu"><b class="bas">Yapay döllenme</b>Damızlık özelliklerine sahip verimli bireylerden alınan spermler dondurularak yumurtaların döllenmesinde kullanılır.</div>
+        <div class="kutu"><b class="bas">Poliploidi</b>Vücut (somatik) hücrelerinde ikiden fazla kromozom takımı bulunması. Normalden daha büyük ürünler elde edilir; kültür bitkileri genellikle bu yöntemle üretilir.</div>
+      </div>
+      <h3 style="margin-top:16px">Büyük projeler ve yeni teknolojiler <span class="sayfa-no">(s. 42–43)</span></h3>
+      <div class="kutular">
+        <div class="kutu"><b class="bas">İnsan Genom Projesi</b>İnsanın genetik yapısına ilişkin bilgilerle bireylerin genetik yapısına uygun ilaçlar geliştirilecek, adli tıpta suçluların saptanması kolaylaşacak, hastalıklara genetik yatkınlıklar belirlenecek, biyoteknolojik aşılar üretilecek.</div>
+        <div class="kutu"><b class="bas">Yapay doku</b>Laboratuvarda canlı hücrelerden oluşturulan doku.</div>
+        <div class="kutu"><b class="bas">Yapay organ</b>Görevini tam yapamayan organların yerine mekanik malzemelerden tasarlanan, doku mühendisliği ile üretilen organ.</div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="kavram-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="gen">Gen klonlamaya geç →</button></div>
+  </section>
+
+  <!-- 3. GEN KLONLAMA -->
+  <section class="bolum" id="b-gen">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Bakteride gen klonlama</h2>
+          <div class="sahne"><svg id="svg-gen" viewBox="0 0 760 440" role="img" aria-label="Bakteride gen klonlamanın beş basamağı"></svg></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme" id="gk-geri">◀ Geri</button>
+            <button class="dugme ana" id="gk-ileri">Sonraki basamak ▶</button>
+            <button class="dugme" id="gk-bas">↺ Baştan</button>
+          </div>
+          <p class="altyazi" id="gk-alt"></p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Gen klonlamasıyla insan DNA’sından izole edilen genler bakterilere aktarılır. Böylece <b>insülin</b> ve <b>büyüme hormonu</b> gibi ürünler daha kolay ve ucuz üretilir. <span class="sayfa-no">(s. 44)</span></p>
+          <ol class="adim-liste" id="gk-liste"></ol>
+          <p class="yonlendir">Kesen enzim: <b>restriksiyon enzimi</b>. Birleştiren enzim: <b>DNA ligaz</b>. Geni taşıyan araç (vektör): <b>bakteri plazmidi</b>.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Basamakları sıraya koy</h3>
+      <p class="ince" style="margin:0">Sıradaki basamağa dokun. Yanlış seçersen kırmızı yanar, yeniden dene.</p>
+      <div class="sira-liste" id="sira-gen"></div>
+      <p class="durum" id="sira-gen-durum">Önce 1. basamağı bul.</p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="gen-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="parmak">DNA parmak izine geç →</button></div>
+  </section>
+
+  <!-- 4. DNA PARMAK İZİ -->
+  <section class="bolum" id="b-parmak">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="dna-parmak-izi.webp" alt="1980’lerde bir laboratuvarda bilim insanı ışıklı masada DNA parmak izi bantlarını büyüteçle inceliyor" width="1100" height="825"><figcaption>Temsilî görsel: ışıklı masada DNA parmak izi filmi incelenirken.</figcaption></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Her insanın DNA’sını oluşturan baz sırası diğer insanlarınkinden farklıdır (<b>tek yumurta ikizleri hariç</b>). Bu dizilimin belirli tekniklerle izinin çıkarılmasına <b>DNA parmak izi yöntemi</b> denir. 1984’te <b>Sir Alec Jeffreys</b> (Sör Alek Cefri) tarafından keşfedilmiştir. <span class="sayfa-no">(s. 44)</span></p>
+            <p><b>Kullanım alanları:</b> suçluların tespiti, babalık davaları (ana baba tayini), safkan ırkların belirlenmesi, bitki ve hayvan türlerinin korunması.</p>
+          </div>
+        </div>
+        <div>
+          <h2>1. Herkesin DNA’sı neden farklı?</h2>
+          <p class="metin" style="margin-top:0">İki ayrı insanın DNA’sında her 100 nükleotitte 1 ya da 2 nükleotit farklıdır. Ayrıca DNA’da <b>tekrar eden diziler</b> vardır: <b>GGAAG</b> dizisi bir kişide 4 kez, başka bir kişide 7 kez tekrarlanabilir.</p>
+          <div class="dizi"><span class="ad">Kişi A</span>…TC<span class="k">|</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="k">|</span>CA…</div>
+          <div class="dizi"><span class="ad">Kişi B</span>…TC<span class="k">|</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="t">GGAAG</span><span class="k">|</span>CA…</div>
+          <p class="ince" style="margin:4px 0 0"><span style="color:#A31E5A;font-weight:700">|</span> kesici enzimin kestiği yer. Tekrar sayısı farklı olunca kesilen parçaların <b>uzunluğu</b> da farklı olur: A’nın parçası kısa, B’ninki uzundur.</p>
+
+          <h2 style="margin-top:16px">2. Az DNA’yı çoğalt: PCR</h2>
+          <p class="metin" style="margin-top:0">Olay yerindeki bir damla kan, sperm ya da saç dibindeki doku çok az DNA içerir. <b>PCR</b> (polimeraz zincir reaksiyonu) ile DNA bölümleri laboratuvarda çoğaltılır. Bu yöntemde <b>yüksek sıcaklıkta yapısı bozulmayan DNA polimeraz</b> enzimi kullanılır. <span class="sayfa-no">(s. 44–45)</span></p>
+          <div class="sahne"><svg id="svg-pcr" viewBox="0 0 520 190" role="img" aria-label="PCR döngülerinde DNA kopya sayısı"></svg></div>
+          <div class="satir" style="margin-top:8px">
+            <button class="dugme ana" id="pcr-ileri">+1 döngü</button>
+            <button class="dugme" id="pcr-sifir">↺ Sıfırla</button>
+          </div>
+          <p class="kitapdisi">Her PCR döngüsünde DNA kopya sayısı iki katına çıkar; 30 döngüde 1 molekülden milyarlarca kopya oluşur. Bu sayılar kitapta yok, ezberlenmez.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>3. Kes ve jelde ayır: elektroforez</h2>
+          <div class="serit" id="pi-vaka"><button data-k="suc" class="on">🔍 Suç vakası</button><button data-k="baba">👶 Babalık vakası</button></div>
+          <div class="sahne"><svg id="svg-jel" viewBox="0 0 640 470" role="img" aria-label="Elektroforez jelinde DNA bantları"></svg></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme ana" id="pi-basla">⚡ Akımı aç (elektroforez)</button>
+            <button class="dugme" id="pi-sifir">↺ Yeniden yükle</button>
+          </div>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Çoğaltılan DNA <b>kesici enzimlerle</b> farklı büyüklükte parçalara ayrılır, parçalar jele yüklenir. <b>Elektroforez</b> ile farklı uzunluktaki parçalar ayrılır: <b>kısa parçalar uzunlara göre daha hızlı hareket eder</b>. Parçalar jelde büyüklüklerine göre bantlar oluşturur; bu bantlaşma her bireyde kendine özgüdür. <span class="sayfa-no">(s. 45)</span></p>
+          <p class="durum" id="pi-soru"></p>
+          <div class="gorus" id="pi-cevap"></div>
+          <div id="pi-geri"></div>
+          <p class="kitapdisi">DNA eksi (−) yüklüdür; bu yüzden jelde artı (+) kutba doğru ilerler. Bu bilgi kitapta yok, ezberlenmez.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="parmak-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kok">Kök hücreye geç →</button></div>
+  </section>
+
+  <!-- 5. KÖK HÜCRE -->
+  <section class="bolum" id="b-kok">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="kordon-kani.webp" alt="Göbek kordonu kanı torbaya alınıyor; yanda buharı yükselen sıvı azot tankından örnek kutuları çıkarılıyor" width="1100" height="825"><figcaption>Kordon kanı alınır, dondurulur ve sıvı azot tanklarında −196 °C’ta saklanır.</figcaption></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Döllenmeyi izleyen ilk <b>4-5 gün</b> içinde zigottan oluşan tüm hücreler aynı genetik yapıdadır. Gerekli ortam sağlandığında bu hücreler bilinen çok sayıda hücre türüne dönüşebilir. Bu hücrelere <b>kök hücre</b> denir. <span class="sayfa-no">(s. 45)</span></p>
+            <p>Kök hücreler henüz <b>farklılaşmamıştır</b>; sınırsız bölünebilir, kendini yenileyebilir, organ ve dokulara dönüşebilir.</p>
+          </div>
+        </div>
+        <div>
+          <h2>Kök hücre neye dönüşebilir?</h2>
+          <div class="serit" id="kok-tur"><button data-k="emb" class="on">Embriyonik</button><button data-k="kor">Kordon kanı</button><button data-k="yet">Yetişkin</button></div>
+          <div class="sahne"><svg id="svg-kok" viewBox="0 0 640 430" role="img" aria-label="Kök hücre türlerinin dönüşebildiği hücreler"></svg></div>
+          <p class="altyazi" id="kok-alt"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki-esit">
+        <div>
+          <h3>Kök hücre çalışmalarının tarihi <span class="sayfa-no">(s. 45–47)</span></h3>
+          <ul class="zaman">
+            <li><b class="yil">1960</b>Kemik iliğinden alınan kök hücreler lösemi tedavisinde kullanıldı.</li>
+            <li><b class="yil">1980</b>Yenidoğan bebeklerin kordon kanında bol miktarda kök hücre bulunduğu ve tedavide kullanılabileceği fikri ileri sürüldü.</li>
+            <li><b class="yil">1988</b>Kemik iliği yetmezliği olan bir çocuk ilk kez kordon kanıyla tedavi edildi.</li>
+            <li><b class="yil">1998</b>ABD’li <b>James Thomson</b> (Ceymis Tamsın) ve ekibi insan embriyonik kök hücrelerini ilk kez laboratuvarda embriyodan ayrıştırıp çoğalttı.</li>
+          </ul>
+          <h3 style="margin-top:12px">Tedaviyi sınırlayan etkenler</h3>
+          <ul>
+            <li>İnsanlar üzerindeki denemeler henüz yetersizdir; bazı tedaviler insanda hiç denenmemiştir.</li>
+            <li>Nakledilen kök hücreler dokuda <b>kanser oluşturma riski</b> taşıyabilir.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kordon kanı neden saklanır? <span class="sayfa-no">(s. 46–47)</span></h3>
+          <ul>
+            <li>İleride kök hücre tedavisi gerekirse doku uyumu olan verici aramadan, kişinin <b>kendi</b> bebeklik çağı kök hücreleriyle tedavi edilebilmesi.</li>
+            <li>Bebeğin kardeşlerinde ya da yakın akrabalarında çıkabilecek hastalıkların tedavisi.</li>
+          </ul>
+          <p style="margin:8px 0 4px;font-weight:600">Kordon kanı kök hücreleriyle tedavi edilen başlıca hastalıklar:</p>
+          <div class="kutular" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+            <div class="kutu">Kanser</div><div class="kutu">Bağışıklık yetersizlikleri</div><div class="kutu">Doğuştan gelen metabolik düzensizlikler</div><div class="kutu">Kalıtsal kan hastalıkları</div><div class="kutu">Kemik iliği hastalıkları</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hangi kök hücre?</h3>
+      <div class="siniflar orta" id="sinif-kok"></div>
+      <p class="puan" id="sinif-kok-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="dolly">Klonlamaya geç →</button></div>
+  </section>
+
+  <!-- 6. KLONLAMA: DOLLY -->
+  <section class="bolum" id="b-dolly">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="dolly.webp" alt="Çiftlikte beyaz yüzlü koyun ve yanında beyaz önlüklü bilim insanı" width="1100" height="825"><figcaption>Temsilî görsel: Dolly ve Dr. Ian Wilmut.</figcaption></figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p><b>Klonlama</b>, dışarıdan müdahale ile bir canlının DNA’sının kopyalanarak genetik ikizinin oluşturulmasıdır. En çok kullanılan yöntem <b>çekirdek transferidir</b>. <span class="sayfa-no">(s. 46)</span></p>
+            <p>1997’de <b>Dr. Ian Wilmut</b> (İyan Vilmut) ve ekibi ilk kez bir memeliyi kopyaladı: <b>Dolly</b>, farklılaşmış bir hücrenin çekirdeğinin aktarılmasıyla olgun bir koyundan klonlanmış bir kuzudur. <span class="sayfa-no">(s. 50)</span></p>
+          </div>
+        </div>
+        <div>
+          <h2>Dolly nasıl klonlandı?</h2>
+          <div class="sahne"><svg id="svg-dolly" viewBox="0 0 720 470" role="img" aria-label="Dolly’nin klonlanma basamakları"></svg></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme" id="do-geri">◀ Geri</button>
+            <button class="dugme ana" id="do-ileri">Sonraki basamak ▶</button>
+            <button class="dugme" id="do-bas">↺ Baştan</button>
+          </div>
+          <p class="altyazi" id="do-alt"></p>
+        </div>
+      </div>
+      <div id="do-soru" style="margin-top:12px"></div>
+      <p class="kitapdisi">Gerçek deneyde çekirdeği veren koyun <b>beyaz yüzlü</b>, yumurtayı veren ve taşıyıcı anne olan koyunlar <b>kara yüzlü</b> ırktandı. Dolly’nin beyaz yüzlü doğması, onun çekirdeği veren koyunun ikizi olduğunu gözle de gösteriyordu. Koyunların renkleri kitapta yok, ezberlenmez.</p>
+    </div>
+    <div class="kart">
+      <h3>Dolly’nin klonlanma basamaklarını sıraya koy <span class="sayfa-no">(s. 51)</span></h3>
+      <div class="sira-liste" id="sira-dolly"></div>
+      <p class="durum" id="sira-dolly-durum">Önce 1. basamağı bul.</p>
+    </div>
+    <div class="kart">
+      <div class="iki-esit">
+        <div>
+          <h3>Kurbağada çekirdek transferi <span class="sayfa-no">(s. 46)</span></h3>
+          <div class="akis">
+            <div class="ad">İribaşın <b>bağırsak hücresinden</b> çekirdek çıkarılır.</div>
+            <span class="ok-a">→</span>
+            <div class="ad">Farklı bir kurbağanın döllenmiş yumurtasının çekirdeği <b>UV ışını</b> ile yok edilir.</div>
+            <span class="ok-a">→</span>
+            <div class="ad">Bağırsak hücresinin çekirdeği bu yumurtaya enjekte edilir.</div>
+            <span class="ok-a">→</span>
+            <div class="ad">Gelişen <b>iribaş</b>, çekirdeği veren iribaşın genetik ikizidir.</div>
+          </div>
+          <p class="biliyor"><b>Biliyor musunuz?</b> Ülkemizde ilk klonlama 2007’de İstanbul Üniversitesi Veteriner Fakültesindeki ekipler tarafından koyun üzerinde yapıldı; dünyaya gelen kuzuya <b>Oyalı</b> adı verildi. <span class="sayfa-no">(s. 46)</span></p>
+        </div>
+        <div>
+          <h3>Gen klonlaması mı, canlı klonlama mı?</h3>
+          <div class="tablo-kap">
+            <table class="ozet">
+              <thead><tr><th></th><th>Gen klonlaması</th><th>Klonlama (çekirdek transferi)</th></tr></thead>
+              <tbody>
+                <tr><th>Ne kopyalanır?</th><td>Tek bir gen</td><td>Bütün bir canlı</td></tr>
+                <tr><th>Nasıl?</th><td>Gen plazmide eklenip bakteride çoğaltılır.</td><td>Vücut hücresinin çekirdeği, çekirdeği çıkarılmış yumurtaya aktarılır.</td></tr>
+                <tr><th>Sonuç</th><td>Genetik yapısı aynı hücreler (ve ürünleri, ör. insülin)</td><td>Çekirdeği veren canlının genetik ikizi</td></tr>
+                <tr><th>Örnek</th><td>İnsülin, büyüme hormonu üreten bakteriler</td><td>Dolly (1997), Oyalı (2007)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="dolly-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="model">Model organizmalara geç →</button></div>
+  </section>
+
+  <!-- 7. MODEL ORGANİZMALAR -->
+  <section class="bolum" id="b-model">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto etiketli">
+            <img src="model-organizmalar.webp" alt="Altı model organizma: maya hücreleri, meyve sineği, nematod, tavuk embriyosu, Xenopus kurbağası, balon balığı" width="1200" height="800">
+            <span class="et" style="left:1%;top:2%">a. Tomurcuklanan maya</span>
+            <span class="et" style="left:34.3%;top:2%">b. Meyve sineği</span>
+            <span class="et" style="left:67.6%;top:2%">c. Nematod</span>
+            <span class="et" style="left:1%;top:52%">ç. Tavuk embriyosu</span>
+            <span class="et" style="left:34.3%;top:52%">d. Xenopus (kurbağa)</span>
+            <span class="et" style="left:67.6%;top:52%">e. Balon balığı</span>
+          </figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Deney ve araştırmalarda kullanılmaya uygun olan ve çeşitli biyolojik olayları anlamak için üzerinde çalışılan canlılara <b>model organizma</b> denir. Model organizma belirli bir genetik dizilim, hastalık ya da özellik taşır. <span class="sayfa-no">(s. 47)</span></p>
+          </div>
+        </div>
+        <div>
+          <h2>İyi bir model organizma nasıl olmalı?</h2>
+          <p class="ince" style="margin:0">Her özellik için karar ver: model organizma seçiminde önemli mi?</p>
+          <div class="siniflar" id="sinif-olcut" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-olcut-puan" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Üç grup model organizma <span class="sayfa-no">(s. 47–48)</span></h2>
+      <div class="tablo-kap">
+        <table class="ozet genis">
+          <thead><tr><th>Grup</th><th>Ne için kullanılır?</th><th>Örnekler</th></tr></thead>
+          <tbody>
+            <tr><th>Genetik model organizmalar</th><td>Genetik analizler. Çok hızlı ürerler.</td><td><i>Saccharomyces cerevisiae</i> (Sakhoromises serevisa, tomurcuklanan maya), <i>Drosophila melanogaster</i> (Drosofila melanogaster, meyve sineği), <i>Caenorhabditis elegans</i> (Kinorhabtidis elegans, bir nematod)</td></tr>
+            <tr><th>Deneysel model organizmalar</th><td>Embriyoları gelişim biyolojisinde kullanılır.</td><td><i>Gallus gallus</i> (Galus galus, tavuk), <i>Xenopus laevis</i> (Senopus levis, bir kurbağa türü)</td></tr>
+            <tr><th>Genomik model organizmalar</th><td>İnsanınkine benzer genlere sahiptir ama genomları daha küçüktür.</td><td><i>Fugu rubripes</i> (Fugu rubrifes, balon balığı)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Görseldeki canlıları gruplarına yerleştir</h3>
+      <div class="siniflar orta" id="sinif-model"></div>
+      <p class="puan" id="sinif-model-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="etki">İnsan hayatına etkisine geç →</button></div>
+  </section>
+
+  <!-- 8. İNSAN HAYATINA ETKİSİ -->
+  <section class="bolum" id="b-etki">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto etiketli">
+            <img src="geleneksel.webp" alt="Mayalanmış ekmek hamuru, peynir, yoğurt, sirke, turşu ve ekmek" width="1200" height="800">
+            <span class="et" style="left:1%;top:2%">Ekmek hamuru</span>
+            <span class="et" style="left:34.3%;top:2%">Peynir</span>
+            <span class="et" style="left:67.6%;top:2%">Yoğurt</span>
+            <span class="et" style="left:1%;top:52%">Sirke</span>
+            <span class="et" style="left:34.3%;top:52%">Turşu</span>
+            <span class="et" style="left:67.6%;top:52%">Mayalı ekmek</span>
+          </figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Eski çağlardan beri ekmek, peynir, sirke, yoğurt ve yerel fermente ürünlerin üretiminde biyoteknoloji kullanılmıştır. Ekmek hamurunun mayalanması bir <b>fermantasyon</b> sürecidir. <span class="sayfa-no">(s. 48)</span></p>
+          </div>
+        </div>
+        <div>
+          <h2>Geleneksel ve modern biyoteknoloji</h2>
+          <ul class="zaman">
+            <li><b class="yil">1940’lara kadar</b><b>Geleneksel biyoteknoloji:</b> mikroorganizmalarda genetik yapı değişikliği yapılmaz; mayalanma teknolojisi ağırlıklıdır.</li>
+            <li><b class="yil">1970’lerin başından itibaren</b><b>Modern biyoteknoloji:</b> genetik yapıya müdahale edilerek canlılara yeni özellikler kazandırılır; uygulamalar endüstriyel olarak yaygınlaşır.</li>
+          </ul>
+          <p style="margin:6px 0 0;font-size:15px;color:var(--metin-2)"><b>Modern dönemin başlıca uygulamaları:</b> aşı üretimi, memeli hücre kültürü, polisakkaritler gibi yeni ürünler, antibiyotik, aseton ve bütanol gibi organik çözücüler, proteince zenginleştirilmiş gıdalar.</p>
+          <h3 style="margin-top:12px">Hangi döneme ait?</h3>
+          <div class="siniflar" id="sinif-donem" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-donem-puan" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Rekombinant DNA teknolojisiyle üretilen ürünler <span class="sayfa-no">(s. 49)</span></h2>
+      <p class="metin" style="margin-top:0">Önceleri binlerce litre kandan yalnızca birkaç gram elde edilebilen <b>interferon</b>, bugün bakterilere üretilerek hem daha ucuza hem daha çok elde ediliyor. Her ürünü kullanıldığı yerle eşleştir.</p>
+      <div class="siniflar genis" id="sinif-urun"></div>
+      <p class="puan" id="sinif-urun-puan" style="margin:12px 0 0"></p>
+      <p class="yonlendir">Rekombinant DNA teknolojisiyle üretilen <b>enzimler</b> deterjan, şeker ve peynir üretiminde de kullanılır. Uygulama alanları: enzim, atık, çevre ve yenilenebilir kaynaklar teknolojisi, sağlık, ziraat ve hayvancılık.</p>
+    </div>
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Gen terapisi</h2>
+          <div class="sahne"><svg id="svg-terapi" viewBox="0 0 760 300" role="img" aria-label="Gen terapisinin dört basamağı"></svg></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme" id="gt-geri">◀ Geri</button>
+            <button class="dugme ana" id="gt-ileri">Sonraki basamak ▶</button>
+          </div>
+          <p class="altyazi" id="gt-alt"></p>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA</span>
+            <p>Canlıda bulunan işlev ve yapıca bozuk genlerin tespiti, değiştirilmesi ve onarımına <b>gen terapisi</b> denir. DNA teknolojisindeki en büyük beklenti, genetik bozuklukların gen aktarımı yoluyla düzeltilmesidir. Yöntem bazı etik sorunlar doğursa da gelecekte çok daha fazla önem kazanacaktır. <span class="sayfa-no">(s. 49)</span></p>
+            <p>Hemofili, kas körelmesi gibi birçok hastalık biyoteknolojik yöntemlerle tedavi edilebilmektedir. Kanserli hücrelere karşı, hastadan alınan bağışıklık hücrelerinin genetiği değiştirilerek kanserli hücreyi yok edecek hâle getirilmiştir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="etki-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="gdo">GDO ve biyoetiğe geç →</button></div>
+  </section>
+
+  <!-- 9. GDO, BİYOGÜVENLİK, BİYOETİK -->
+  <section class="bolum" id="b-gdo">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto etiketli">
+            <img src="gdo.webp" alt="Mısır, pamuk, soya, kanola ve kabak" width="1280" height="720">
+            <span class="et" style="left:1%;top:3%">Mısır</span>
+            <span class="et" style="left:21%;top:3%">Pamuk</span>
+            <span class="et" style="left:41%;top:3%">Soya</span>
+            <span class="et" style="left:61%;top:3%">Kanola</span>
+            <span class="et" style="left:81%;top:3%">Kabak</span>
+          </figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Gen mühendisleri tarafından genleri değiştirilen canlılara <b>genetiği değiştirilmiş organizmalar (GDO)</b> ya da <b>transgenik organizmalar</b> denir. Genetiği değiştirilen canlılar kimyasallara ya da zararlılara karşı daha dirençli olur; bu da tarımda kimyasal böcek ilacı kullanımını azaltır. <span class="sayfa-no">(s. 51)</span></p>
+          </div>
+        </div>
+        <div>
+          <h2>Hangi GDO neye dirençli?</h2>
+          <p class="ince" style="margin:0">Kitaptaki örneklere göre eşleştir.</p>
+          <div class="siniflar" id="sinif-direnc" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-direnc-puan" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>GDO hakkında iki görüş <span class="sayfa-no">(s. 51–52)</span></h2>
+      <p class="metin" style="margin-top:0">Kimilerine göre GDO 21. yüzyılda insanlığın sorunlarını çözecek, kimilerine göre birçok olumsuz sonuç doğuracak. Her ifade hangi görüşe ait?</p>
+      <div class="siniflar orta" id="sinif-gorus"></div>
+      <p class="puan" id="sinif-gorus-puan" style="margin:12px 0 0"></p>
+      <p class="yonlendir">GDO’lu ürünlerin insan sağlığına etkilerinin tam olarak anlaşılması için bilimsel araştırmalar hâlen devam etmektedir.</p>
+    </div>
+    <div class="kart">
+      <div class="iki-esit">
+        <div>
+          <h2>Biyogüvenlik</h2>
+          <p class="metin" style="margin-top:0">Canlıların sağlığını, çeşitliliğini ve çevreyi korumak için GDO’lu ürünlerin doğurabileceği riskleri <b>değerlendirmek ve kontrol altına almak</b>. Biyoteknolojik çalışmaların doğayı ve insan yaşamını etkilememesi için ülkelerce <b>yasal denetim</b> altına alınmasıdır. <span class="sayfa-no">(s. 52–53)</span></p>
+        </div>
+        <div>
+          <h2>Biyoetik</h2>
+          <p class="metin" style="margin-top:0">Biyoteknolojideki gelişmelerin canlı yaşamları, insanın özgürlüğü ve onuru açısından doğurduğu <b>ahlaki, dinî, sosyal ve çevresel</b> sorunlara çözüm geliştirmeyle ilgili kavram. Terimi ilk kez <b>1970</b>’te Hollandalı biyokimyacı <b>Van Rensselaer Potter</b> (Fan Rensiler Putır) kullandı. <span class="sayfa-no">(s. 52)</span></p>
+        </div>
+      </div>
+      <ul class="zaman">
+        <li><b class="yil">1992</b>BM Rio Konferansı’nda “Biyolojik Çeşitlilik Sözleşmesi” adı altında bir protokol hazırlanması kararlaştırıldı.</li>
+        <li><b class="yil">2000</b>Sözleşmeye ek Biyogüvenlik Protokolü (Cartagena) ülkelerin imzasına açıldı; Türkiye imzaladı.</li>
+        <li><b class="yil">2003</b>Cartagena Biyogüvenlik Protokolü yürürlüğe girdi: GDO’ların sınır ötesi hareketleriyle ilgili, evrensel düzeyde bağlayıcı ilk hukuk belgesi.</li>
+        <li><b class="yil">2004</b>Türkiye 24 Ocak 2004’te protokolü kabul etti.</li>
+      </ul>
+      <h3 style="margin-top:12px">Biyogüvenlik mi, biyoetik mi?</h3>
+      <div class="siniflar orta" id="sinif-bgbe"></div>
+      <p class="puan" id="sinif-bgbe-puan" style="margin:12px 0 0"></p>
+      <p class="yonlendir">Etik, Yunanca “ethos” sözcüğünden gelir; “ahlak kuramı” ya da “teorik ahlak” da denebilir. Bilim etiğini 9. sınıfta gördük: <a href="../bilimsel-yontem/">Biyoloji ve Bilimsel Yöntem</a>.</p>
+    </div>
+    <div class="kart">
+      <h2>Sen ne düşünüyorsun?</h2>
+      <p class="ince" style="margin:0">Bu soruların tek doğru cevabı yok. Önce görüşünü seç, sonra iki tarafın gerekçelerini oku.</p>
+      <div id="tartisma"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 10. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve öğrendiklerin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Biyoteknoloji uygulamaları bir bakışta</h2>
+      <div class="tablo-kap">
+        <table class="ozet genis">
+          <thead><tr><th>Uygulama</th><th>Ne yapılır?</th><th>Ne işe yarar?</th></tr></thead>
+          <tbody>
+            <tr><th>Gen klonlama</th><td>Gen ve plazmit aynı restriksiyon enzimiyle kesilir, DNA ligazla birleştirilir (rekombinant DNA), bakteriye aktarılıp çoğaltılır.</td><td>İnsülin, büyüme hormonu, interferon, eritropoietin, aşı üretimi</td></tr>
+            <tr><th>DNA parmak izi</th><td>DNA PCR ile çoğaltılır, kesici enzimlerle kesilir, elektroforezle jelde ayrılır; kısa parça daha hızlı gider.</td><td>Suçlu tespiti, babalık, safkan ırk belirleme, türlerin korunması</td></tr>
+            <tr><th>Kök hücre</th><td>Farklılaşmamış hücreler istenen hücre tiplerine dönüştürülür.</td><td>Lösemi ve kemik iliği hastalıkları gibi hastalıkların tedavisi, yapay doku ve organ</td></tr>
+            <tr><th>Klonlama</th><td>Vücut hücresinin çekirdeği, çekirdeği çıkarılmış yumurtaya aktarılır.</td><td>Genetik ikiz elde etme (Dolly 1997, Oyalı 2007)</td></tr>
+            <tr><th>Model organizma</th><td>Kısa yaşam döngülü, laboratuvarda kolay yetişen, genom haritası çıkarılmış canlılar üzerinde çalışılır.</td><td>Genetik analiz, gelişim biyolojisi, insan genleri hakkında bilgi</td></tr>
+            <tr><th>GDO</th><td>Bitki ya da hayvana başka bir canlıdan gen aktarılır.</td><td>Zararlılara, ilaçlara, virüslere dirençli ürün; daha bol ürün</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:12px">Özetle</h3>
+      <ul>
+        <li>Genin aktarılması <b>genetik mühendisliğinin</b>, o canlıdan ürün elde edilmesi <b>biyoteknolojinin</b> alanıdır.</li>
+        <li>Farklı kaynaklardan gelen DNA’ların birleşmesiyle <b>rekombinant DNA</b>, bunu taşıyan canlı olarak <b>transgenik canlı (GDO)</b> oluşur.</li>
+        <li>DNA parmak izinin bantlaşması her bireyde kendine özgüdür; yalnızca <b>tek yumurta ikizlerinde</b> aynıdır.</li>
+        <li><b>Embriyonik</b> kök hücre bütün bir organizmayı oluşturabilir; <b>kordon kanı</b> kök hücresi tüm hücre tiplerine dönüşür ama organizma oluşturamaz; <b>yetişkin</b> kök hücre yalnızca bulunduğu dokunun hücrelerine dönüşür.</li>
+        <li>Klonlanan canlı, <b>çekirdeği veren</b> canlının genetik ikizidir.</li>
+        <li>Biyoteknolojinin riskleri <b>biyogüvenlik</b> ile yasal olarak denetlenir; ahlaki ve sosyal sorunlar <b>biyoetik</b> içinde tartışılır.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 11. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">12. Sınıf Biyoloji · 1. Ünite: Genden Proteine · 1.2.2 Genetik Mühendisliği ve Biyoteknoloji, 1.2.3 Uygulamalar, 1.2.4 İnsan Hayatına Etkisi. Kavramlar ve sayfa numaraları MEB 12. sınıf Biyoloji ders kitabına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function tohumlu(s) { s = (s * 7919 + 104729) % 2147483646 + 1; var r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; r(); r(); r(); return r; }
+
+/* ---------- ortak çizim parçaları ---------- */
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function ok(x1, y1, x2, y2, renk, k, op) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(12, k * 3.6), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  var o = op != null ? ' opacity="' + f(op) + '"' : '';
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"' + o + '/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"' + o + '/>';
+}
+function daire(x, y, r, dolgu, kenar, k, op) {
+  return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function elips(x, y, rx, ry, dolgu, kenar, k, aci, op) {
+  return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (aci ? ' transform="rotate(' + f(aci) + ' ' + f(x) + ' ' + f(y) + ')"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function kutuR(x, y, w, h, rx, dolgu, kenar, k, op) {
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - h / 2) + '" width="' + f(w) + '" height="' + f(h) + '" rx="' + f(rx) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function karistirBasit(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+/* ---------- şerit (sekme) düğmeleri ---------- */
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+
+/* ---------- sınıflandırma kutuları ---------- */
+// maddeler: [ad, doğru anahtar, açıklama]; secenekler: [[anahtar, etiket], ...]
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+/* ---------- sıralama etkinliği ---------- */
+function siralayici(kapSel, durumSel, adimlar) {
+  var kap = $(kapSel), sira = 0, hata = 0, dizi;
+  do { dizi = karistirBasit(adimlar.map(function (x, i) { return i; })); } while (dizi.every(function (x, i) { return x === i; }));
+  dizi.forEach(function (i) {
+    var b = document.createElement('button'); b.className = 'sira-b';
+    b.innerHTML = '<span class="n">?</span><span>' + adimlar[i] + '</span>';
+    b.addEventListener('click', function () {
+      if (b.classList.contains('dogru')) return;
+      if (i === sira) {
+        sira++; b.classList.add('dogru'); b.querySelector('.n').textContent = sira;
+        var d = $(durumSel);
+        if (sira === adimlar.length) { d.className = 'durum iyi'; d.textContent = '✓ Tamamlandı! ' + (hata ? hata + ' yanlış denemeyle bitirdin.' : 'Hiç yanlış yapmadın.'); }
+        else { d.className = 'durum'; d.textContent = sira + ' basamak yerinde. Sıradaki: ' + (sira + 1) + '. basamak.'; }
+      } else {
+        hata++; b.classList.add('yanlis'); setTimeout(function () { b.classList.remove('yanlis'); }, 650);
+        var d2 = $(durumSel); d2.className = 'durum kotu'; d2.textContent = 'Bu basamak şimdi değil. ' + (sira + 1) + '. basamağı ara.';
+      }
+    });
+    kap.appendChild(b);
+  });
+}
+
+/* ---------- tek soru (anında geri bildirim) ---------- */
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function sorulariKur(sel, liste) { sikKaristir(liste); liste.forEach(function (q, i) { soruKur($(sel), q, i + 1); }); }
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'İnsanın insülin geni bir bakteriye aktarılıp bakteri çoğaltılırsa ne olur?',
+    c: ['Bakteriler insan insülini üretir', 'Bakteriler insan hücresine dönüşür', 'Gen bakteride çalışmaz, hiçbir şey değişmez', 'Bakteriler ortamdaki insülini parçalar'], d: 0,
+    a: 'Gen klonlamasıyla insan insülin geni bakteriye aktarılır; kültürde çoğalan bakteriler insülin üretir.', git: 'gen' },
+  { s: 'Kesilen DNA parçaları elektroforezle jelde ilerletiliyor. Hangi parçalar daha hızlı hareket eder?',
+    c: ['Uzun parçalar', 'Kısa parçalar', 'Hepsi aynı hızda', 'Parçalar jelde hareket etmez'], d: 1,
+    a: 'Kısa DNA parçaları uzunlara göre daha hızlı hareket eder; parçalar büyüklüklerine göre bantlar oluşturur.', git: 'parmak' },
+  { s: 'Bir koyunun meme hücresinin çekirdeği, başka bir koyunun çekirdeği çıkarılmış yumurtasına aktarılıyor; embriyo üçüncü bir koyunun rahminde gelişiyor. Doğan kuzu hangisinin genetik ikizidir?',
+    c: ['Meme hücresini (çekirdeği) veren koyunun', 'Yumurtayı veren koyunun', 'Taşıyıcı koyunun', 'Hiçbirinin; üçünün karışımıdır'], d: 0,
+    a: 'Dolly, meme hücresinin çekirdeği alınan koyunun genetik ikizidir: genetik bilgi çekirdekte bulunur.', git: 'dolly' },
+  { s: 'Yenidoğan bebeğin kordon kanından alınan kök hücreler için hangisi doğrudur?',
+    c: ['Tek başına bütün bir organizmayı oluşturabilir', 'Bilinen tüm hücre tiplerine dönüşebilir ama bir organizma oluşturamaz', 'Yalnızca kan hücrelerine dönüşebilir', 'Hiçbir hücre tipine dönüşemez'], d: 1,
+    a: 'Kordon kanı kök hücreleri en kolay elde edilen kök hücrelerdir; tüm hücre tiplerine dönüşebilir ama bir organizma oluşturamaz.', git: 'kok' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('kavram'); });
+
+/* =====================================================================
+   2. KAVRAMLAR
+   ===================================================================== */
+siniflayici('#sinif-gmbt', '#sinif-gmbt-puan', [
+  ['İnsan insülin geninin <i>E. coli</i> bakterisine aktarılması', 'gm', 'Genin bir canlıdan başka bir canlıya aktarılması genetik mühendisliğinin alanıdır.'],
+  ['Bakterinin ürettiği insülinin saflaştırılıp ilaç hâline getirilmesi', 'bt', 'İstenen amaca yönelik ürün elde edilmesi biyoteknolojinin alanıdır.'],
+  ['İstenen bir genin izole edilip nükleotit dizilişinin belirlenmesi', 'gm', 'Genin izolasyonu, çoğaltılması ve dizilişinin belirlenmesi genetik mühendisliğinin işidir.'],
+  ['Plazmide yabancı bir gen eklenerek rekombinant DNA oluşturulması', 'gm', 'Yeni gen kombinasyonu (rekombinant DNA) üretmek genetik mühendisliğidir.'],
+  ['Damızlık boğa spermlerinin dondurulup yapay döllemede kullanılması', 'bt', 'Kitap yapay döllemeyi biyoteknoloji uygulamalarına örnek verir; gen aktarımı yoktur.'],
+  ['Mayalardan ekmek, peynir ve yoğurt gibi ürünler elde edilmesi', 'bt', 'Canlılardan ürün elde etmek biyoteknolojidir (geleneksel biyoteknoloji).']
+], [['gm', 'Genetik mühendisliği'], ['bt', 'Biyoteknoloji']]);
+
+sorulariKur('#kavram-sorular', [
+  { s: 'Rekombinant DNA’ya sahip canlıya ne ad verilir?',
+    c: ['Transgenik canlı (GDO)', 'Klon', 'Model organizma', 'Melez'], d: 0,
+    a: 'Rekombinant DNA’ya sahip canlı transgenik canlı ya da genetiği değiştirilmiş organizma (GDO) olarak adlandırılır.' },
+  { s: 'Somatik hücrelerinde ikiden fazla kromozom takımı bulunan, normalden daha büyük ürün veren kültür bitkileri hangi yöntemle elde edilir?',
+    c: ['Melezleme', 'Yapay döllenme', 'Poliploidi', 'Gen klonlama'], d: 2,
+    a: 'Somatik hücrelerde ikiden fazla kromozom takımı bulunmasına poliploidi denir; kültür bitkileri genellikle bu yöntemle üretilir.' },
+  { s: 'Laboratuvarda canlı hücrelerden oluşturulan dokulara ne denir?',
+    c: ['Yapay organ', 'Yapay doku', 'Kök hücre', 'Rekombinant doku'], d: 1,
+    a: 'Canlı hücrelerden laboratuvarda oluşturulan dokuya yapay doku; mekanik malzemelerden doku mühendisliğiyle üretilen organa yapay organ denir.' },
+  { s: 'Genetik yapısı farklı bireylerin çaprazlanmasıyla çekinik genlerin bir araya gelmesi önlenerek hastalıkların önüne geçilmesi hangi uygulamadır?',
+    c: ['Poliploidi', 'Klonlama', 'Gen terapisi', 'Melezleme'], d: 3,
+    a: 'Melezlemede genetik yapısı farklı bireyler çaprazlanır ve melez bireyler elde edilir.' }
+]);
+
+/* =====================================================================
+   3. GEN KLONLAMA
+   ===================================================================== */
+var GK_ADIM = [
+  { b: 'Başlangıç', t: 'Solda geni kullanılacak canlının (insan) hücresi, sağda bir bakteri var. Amaç: insülin genini bakteriye aktarıp çoğaltmak.' },
+  { b: '1. İzolasyon', t: 'Geni kullanılacak canlıya ait DNA ve vektör olarak kullanılacak bakteri plazmidi saf olarak izole edilir.' },
+  { b: '2. Kesme', t: 'DNA’daki istenilen gen ve bakteri plazmidi aynı restriksiyon enzimiyle kesilir. Aynı enzimle kesildikleri için uçları birbirine uyar.' },
+  { b: '3. Birleştirme', t: 'Gen, DNA ligaz enzimiyle plazmide eklenir. Farklı kaynaktan gelen iki DNA’nın birleşimi olan bu plazmide rekombinant (yeni bileşenli) DNA denir.' },
+  { b: '4. Aktarım', t: 'Rekombinant DNA bakteri hücresine aktarılır.' },
+  { b: '5. Çoğaltma', t: 'Rekombinant DNA içeren bakteriler kültür ortamında çoğaltılır. Gen klonlanmış ve yeni hücrelere aktarılmış olur; bakteriler insülin üretir.' }
+];
+var gk = { a: 0, t: 1, uz: 0 };
+var GK = { y: 112, x0: 200, x1: 560, g0: 340, g1: 420, px: 380, py: 300, R: 62 };
+var GK_TH = (GK.g1 - GK.g0) / 2 / GK.R;
+var RENK = { gen: '#E07A1F', insan: '#8A8F98', plz: '#3A78C2', enz: '#8E44AD', lig: '#2E8B57' };
+function aciN(cx, cy, R, a) { return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; }
+function yayN(cx, cy, R, a1, a2, n) { var p = []; n = n || 40; for (var i = 0; i <= n; i++) p.push(aciN(cx, cy, R, a1 + (a2 - a1) * i / n)); return p; }
+function duzN(xa, xb, y, n) { var p = []; n = n || 12; for (var i = 0; i <= n; i++) p.push([xa + (xb - xa) * i / n, y]); return p; }
+function dnaCiz(p, renk, k, op) {
+  if (op != null && op <= 0.01) return '';
+  var d = 'M' + p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' L');
+  var o = op != null ? ' opacity="' + f(op) + '"' : '';
+  return '<path d="' + d + '" fill="none" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round" stroke-linejoin="round"' + o + '/>' +
+    '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="' + f(k * 0.3) + '" stroke-linecap="butt" stroke-dasharray="2 3"' + o + '/>';
+}
+function bakteri(cx, cy, w, h, op, kromo) {
+  var s = kutuR(cx, cy, w, h, h / 2, '#EAF5E4', '#5E9C4E', 3, op);
+  if (kromo !== false) {
+    var p = []; for (var i = 0; i <= 60; i++) { var a = i / 60 * Math.PI * 2; p.push([cx - w * 0.12 + Math.cos(a) * w * 0.2 + Math.sin(a * 5) * 6, cy + Math.sin(a) * h * 0.22 + Math.cos(a * 4) * 5]); }
+    s += '<path d="M' + p.map(function (q) { return f(q[0]) + ',' + f(q[1]); }).join(' L') + 'Z" fill="none" stroke="#7D8C75" stroke-width="2.5"' + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+  }
+  return s;
+}
+function enzim(x, y, op) {
+  // ağzı aşağı bakan "pacman" biçimi
+  var r = 15, a1 = Math.PI / 2 + 0.5, a2 = Math.PI / 2 - 0.5 + Math.PI * 2;
+  var p1 = aciN(x, y, r, a1), p2 = aciN(x, y, r, a2);
+  return '<path d="M' + f(x) + ',' + f(y) + ' L' + f(p1[0]) + ',' + f(p1[1]) + ' A' + r + ',' + r + ' 0 1,1 ' + f(p2[0]) + ',' + f(p2[1]) + ' Z" fill="' + RENK.enz + '" opacity="' + f(op) + '"/>';
+}
+function ligaz(x, y, op) { return kutuR(x, y, 22, 14, 6, RENK.lig, '#1E5E3A', 1.5, op); }
+function plazmitTam(cx, cy, R, k, genVar, op) {
+  var s = '';
+  if (genVar) {
+    s += dnaCiz(yayN(cx, cy, R, -Math.PI / 2 + GK_TH, 1.5 * Math.PI - GK_TH), RENK.plz, k, op);
+    s += dnaCiz(yayN(cx, cy, R, -Math.PI / 2 - GK_TH, -Math.PI / 2 + GK_TH, 14), RENK.gen, k, op);
+  } else s += dnaCiz(yayN(cx, cy, R, 0, Math.PI * 2, 48), RENK.plz, k, op);
+  return s;
+}
+function gkCiz() {
+  var a = gk.a, e = ease(gk.t), s = '';
+  var cellOp = a === 0 ? 1 : a === 1 ? lerp(1, 0.18, e) : a <= 3 ? 0.18 : 0;
+  // insan hücresi ve bakteri (başlangıç)
+  if (cellOp > 0.01) {
+    s += daire(150, 240, 105, '#FBEFF4', '#C98BA6', 3, cellOp) + daire(150, 240, 50, '#F3D6E2', '#B0306A', 2.5, cellOp);
+    s += bakteri(610, 240, 230, 130, cellOp);
+    s += yazi(150, 372, 'İnsan hücresi', { b: 16, k: 1, r: '#7A1A43', op: cellOp }) + yazi(610, 330, 'Bakteri', { b: 16, k: 1, r: '#3D6B32', op: cellOp });
+  }
+  // çekirdekteki DNA ve doğrusal DNA
+  var lineP = function (xa, xb) { return duzN(xa, xb, GK.y, 14).map(function (q) { var src = [150 + (q[0] - 380) * 0.19, 240 + 6 * Math.sin(q[0] / 12)]; var k = a === 0 ? 0 : a === 1 ? e : 1; return [lerp(src[0], q[0], k), lerp(src[1], q[1], k)]; }); };
+  var kalin = a === 0 ? 5 : a === 1 ? lerp(5, 11, e) : 11;
+  if (a <= 3) {
+    var sep = a === 2 ? cl((e - 0.55) / 0.45, 0, 1) * 16 : a === 3 ? 16 : 0;
+    var yanOp = a === 3 ? 1 - e : (a === 0 ? 1 : 1);
+    var dOp = a === 0 ? 1 : 1;
+    s += dnaCiz(lineP(GK.x0, GK.g0).map(function (q) { return [q[0] - sep, q[1]]; }), RENK.insan, kalin, a === 0 ? cellOp : yanOp * dOp);
+    s += dnaCiz(lineP(GK.g1, GK.x1).map(function (q) { return [q[0] + sep, q[1]]; }), RENK.insan, kalin, a === 0 ? cellOp : yanOp * dOp);
+    if (a <= 2) s += dnaCiz(lineP(GK.g0, GK.g1), RENK.gen, kalin, a === 0 ? cellOp : 1);
+  }
+  // plazmit
+  var pR, pX, pY, acik = 0;
+  if (a === 0) { pX = 660; pY = 272; pR = 15; }
+  else if (a === 1) { pX = lerp(660, GK.px, e); pY = lerp(272, GK.py, e); pR = lerp(15, GK.R, e); }
+  else { pX = GK.px; pY = GK.py; pR = GK.R; }
+  if (a === 0) s += plazmitTam(pX, pY, pR, 4, false, cellOp) + plazmitTam(560, 205, 10, 3, false, cellOp);
+  else if (a === 1) s += plazmitTam(pX, pY, pR, lerp(4, 11, e), false, 1);
+  else if (a === 2) {
+    acik = cl((e - 0.55) / 0.45, 0, 1) * GK_TH;
+    if (acik < 0.01) s += plazmitTam(pX, pY, pR, 11, false, 1);
+    else s += dnaCiz(yayN(pX, pY, pR, -Math.PI / 2 + acik, 1.5 * Math.PI - acik), RENK.plz, 11, 1);
+  } else if (a === 3) {
+    s += dnaCiz(yayN(pX, pY, pR, -Math.PI / 2 + GK_TH, 1.5 * Math.PI - GK_TH), RENK.plz, 11, 1);
+    // gen düz konumdan plazmitteki boşluğa
+    var gp = []; for (var i = 0; i <= 14; i++) { var u = i / 14, sx = lerp(GK.g0, GK.g1, u), aa = -Math.PI / 2 - GK_TH + 2 * GK_TH * u, hp = aciN(pX, pY, pR, aa); gp.push([lerp(sx, hp[0], e), lerp(GK.y, hp[1], e)]); }
+    s += dnaCiz(gp, RENK.gen, 11, 1);
+    if (e > 0.8) {
+      var lo = (e - 0.8) / 0.2, j1 = aciN(pX, pY, pR, -Math.PI / 2 - GK_TH), j2 = aciN(pX, pY, pR, -Math.PI / 2 + GK_TH);
+      s += ligaz(j1[0], j1[1], lo) + ligaz(j2[0], j2[1], lo);
+      s += yazi(pX - 120, pY - 72, 'DNA ligaz', { b: 15, k: 1, r: RENK.lig, op: lo }) + yazi(pX, pY + 98, 'Rekombinant DNA', { b: 18, k: 1, r: '#7A1A43', op: lo });
+    }
+  }
+  // etiketler
+  if (a >= 1 && a <= 2) {
+    s += yazi(GK.x0, GK.y - 22, 'İnsan DNA’sı', { b: 15, k: 1, r: '#555B63', h: 'start' });
+    s += yazi((GK.g0 + GK.g1) / 2, GK.y + 30, 'insülin geni', { b: 15, k: 1, r: RENK.gen });
+    s += yazi(GK.px + GK.R + 14, GK.py + 6, 'Plazmit (vektör)', { b: 15, k: 1, r: RENK.plz, h: 'start' });
+  }
+  // kesme: enzimler
+  if (a === 2) {
+    var ey = lerp(30, GK.y - 22, cl(e / 0.5, 0, 1)), py2 = lerp(GK.py - 160, GK.py - GK.R - 22, cl(e / 0.5, 0, 1));
+    var eo = e < 0.75 ? 1 : 1 - (e - 0.75) / 0.25;
+    s += enzim(GK.g0, ey, eo) + enzim(GK.g1, ey, eo) + enzim(GK.px, py2, eo);
+    s += yazi(GK.px, 40, 'restriksiyon enzimi', { b: 15, k: 1, r: RENK.enz, op: eo });
+  }
+  // aktarım
+  if (a === 4) {
+    var bo = cl(e * 1.6, 0, 1);
+    s += bakteri(380, 290, 360, 190, bo);
+    s += plazmitTam(lerp(GK.px, 470, e), lerp(GK.py, 300, e), lerp(GK.R, 30, e), lerp(11, 6, e), true, 1);
+    s += yazi(380, 410, 'Rekombinant DNA taşıyan bakteri', { b: 17, k: 1, r: '#3D6B32', op: bo });
+  }
+  // çoğaltma
+  if (a === 5) {
+    s += elips(380, 240, 340, 175, '#FFF9EC', '#D8C08A', 3);
+    s += yazi(380, 432, 'Kültür ortamı', { b: 16, k: 1, r: '#8A6A20' });
+    var zaman = Math.min(gk.uz, 4.2), n = Math.min(16, Math.pow(2, Math.floor(zaman)));
+    var rnd = tohumlu(11), yer = [];
+    for (var i2 = 0; i2 < 16; i2++) yer.push([120 + (i2 % 4) * 170 + (rnd() - 0.5) * 40, 125 + Math.floor(i2 / 4) * 68 + (rnd() - 0.5) * 20, (rnd() - 0.5) * 50]);
+    for (var b = 0; b < n; b++) {
+      var y0 = yer[b];
+      s += '<g transform="rotate(' + f(y0[2]) + ' ' + f(y0[0]) + ' ' + f(y0[1]) + ')">' + bakteri(y0[0], y0[1], 86, 40, 1, false) + plazmitTam(y0[0] + 16, y0[1], 9, 3.5, true, 1) + '</g>';
+    }
+    var ins = Math.floor(cl((gk.uz - 1.2) / 3, 0, 1) * 40), r2 = tohumlu(29);
+    for (var k2 = 0; k2 < ins; k2++) { var ix = 90 + r2() * 580, iy = 100 + r2() * 270; s += '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (z) { var aa = z * Math.PI / 3; return f(ix + 6 * Math.cos(aa)) + ',' + f(iy + 6 * Math.sin(aa)); }).join(' ') + '" fill="#F2B33D" stroke="#B5801A" stroke-width="1.2"/>'; }
+    s += '<g>' + kutuR(640, 44, 190, 42, 10, '#fff', '#D8C08A', 1.5) + '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (z) { var aa = z * Math.PI / 3; return f(565 + 7 * Math.cos(aa)) + ',' + f(44 + 7 * Math.sin(aa)); }).join(' ') + '" fill="#F2B33D" stroke="#B5801A" stroke-width="1.2"/>' + yazi(580, 50, 'insülin', { b: 15, k: 1, r: '#8A5A00', h: 'start' }) + '</g>';
+    s += yazi(110, 50, 'Bakteri sayısı: ' + n, { b: 17, k: 1, r: '#3D6B32', h: 'start' });
+  }
+  $('#svg-gen').innerHTML = s;
+}
+function gkGuncelle() {
+  $('#gk-alt').innerHTML = '<b>' + GK_ADIM[gk.a].b + ':</b> ' + GK_ADIM[gk.a].t;
+  $('#gk-liste').innerHTML = GK_ADIM.slice(1).map(function (x, i) { var c = i + 1 < gk.a ? 'gecti' : i + 1 === gk.a ? 'su-an' : ''; return '<li class="' + c + '"><b>' + x.b + '</b> ' + x.t.split('. ')[0].replace(/\.$/, '') + '.</li>'; }).join('');
+  $('#gk-geri').disabled = gk.a === 0; $('#gk-ileri').disabled = gk.a === GK_ADIM.length - 1;
+  gkCiz();
+}
+$('#gk-ileri').addEventListener('click', function () { if (gk.a < GK_ADIM.length - 1) { gk.a++; gk.t = 0; gk.uz = 0; gkGuncelle(); } });
+$('#gk-geri').addEventListener('click', function () { if (gk.a > 0) { gk.a--; gk.t = 1; gk.uz = 9; gkGuncelle(); } });
+$('#gk-bas').addEventListener('click', function () { gk.a = 0; gk.t = 1; gk.uz = 0; gkGuncelle(); });
+function gkAdim(dt) { if (gk.t < 1) { gk.t = Math.min(1, gk.t + dt / 2.2); gkCiz(); } else if (gk.a === 5 && gk.uz < 4.3) { gk.uz += dt; gkCiz(); } }
+gkGuncelle();
+
+siralayici('#sira-gen', '#sira-gen-durum', [
+  'Geni kullanılacak canlının DNA’sı ve bakteri plazmidi saf olarak izole edilir.',
+  'İstenilen gen ve plazmit aynı restriksiyon enzimiyle kesilir.',
+  'Gen, DNA ligaz enzimiyle plazmide eklenir; rekombinant DNA oluşur.',
+  'Rekombinant DNA bakteri hücresine aktarılır.',
+  'Bakteriler kültür ortamında çoğaltılır; gen klonlanmış olur.'
+]);
+
+sorulariKur('#gen-sorular', [
+  { s: 'Gen klonlamada bakteri plazmidinin görevi nedir?',
+    c: ['Geni kesmek', 'Geni taşıyan araç (vektör) olmak', 'Gen parçalarını birleştirmek', 'İnsülini saflaştırmak'], d: 1,
+    a: 'Plazmit, aktarılacak geni bakteriye taşıyan vektördür.' },
+  { s: 'İstenilen gen ve plazmit neden aynı restriksiyon enzimiyle kesilir?',
+    c: ['Böylece bakteri ölmez', 'Uçları birbirine uyar ve birleştirilebilir', 'Gen daha hızlı çoğalır', 'Plazmit daha küçük olur'], d: 1,
+    a: 'Aynı enzim aynı biçimde keser; gen parçası ile açılan plazmidin uçları birbirine uyar ve DNA ligazla birleştirilir.' },
+  { s: 'Gen ile plazmidi birleştiren enzim hangisidir?',
+    c: ['Restriksiyon enzimi', 'DNA polimeraz', 'DNA ligaz', 'RNA polimeraz'], d: 2,
+    a: 'DNA ligaz, DNA parçalarını birbirine bağlar.' },
+  { s: 'Plazmide insan geni eklendiğinde oluşan molekül neden “rekombinant DNA” olarak adlandırılır?',
+    c: ['Farklı kaynaklardan gelen iki DNA’nın birleşimi olduğu için', 'Yalnızca bakteri DNA’sı içerdiği için', 'Kendini eşleyemediği için', 'RNA’ya dönüştüğü için'], d: 0,
+    a: 'Rekombinant (yeni bileşenli) DNA, farklı kaynaktan gelen iki DNA’nın kombinasyonudur.' }
+]);
+
+/* =====================================================================
+   4. DNA PARMAK İZİ
+   ===================================================================== */
+var pcr = { n: 0, t: 1 };
+function pcrCiz() {
+  var s = '', top = Math.pow(2, pcr.n), once = pcr.n ? Math.pow(2, pcr.n - 1) : 0;
+  s += yazi(20, 30, 'Döngü: ' + pcr.n, { b: 18, k: 1, r: '#7A1A43', h: 'start' }) + yazi(500, 30, 'DNA kopyası: ' + top, { b: 18, k: 1, r: '#7A1A43', h: 'end' });
+  for (var i = 0; i < top; i++) {
+    var x = 46 + (i % 8) * 60, y = 62 + Math.floor(i / 8) * 32, op = i < once ? 1 : pcr.t;
+    s += dnaCiz(duzN(x - 20, x + 20, y, 6), i === 0 ? '#B0306A' : '#D9739E', 8, op);
+  }
+  if (pcr.n === 0) s += yazi(260, 70, '← olay yerinden alınan tek DNA parçası', { b: 15, r: '#555', h: 'middle' });
+  $('#svg-pcr').innerHTML = s;
+  $('#pcr-ileri').disabled = pcr.n >= 5;
+}
+$('#pcr-ileri').addEventListener('click', function () { if (pcr.n < 5) { pcr.n++; pcr.t = 0; pcrCiz(); } });
+$('#pcr-sifir').addEventListener('click', function () { pcr.n = 0; pcr.t = 1; pcrCiz(); });
+
+var VAKA = {
+  suc: { serit: ['Olay yeri', 'Şüpheli 1', 'Şüpheli 2', 'Şüpheli 3'], bant: [[8, 5, 3, 2], [9, 5, 4, 2], [8, 5, 3, 2], [7, 6, 3, 1]], dogru: 2,
+    soru: 'Olay yerinde bulunan kan örneği hangi şüpheliye ait?', sec: [1, 2, 3],
+    iyi: 'Olay yerindeki bantların <b>tamamı</b> Şüpheli 2’nin bantlarıyla aynı hizada. Bantlaşma her bireyde kendine özgüdür (tek yumurta ikizleri hariç).',
+    kotu: 'Bu şüphelinin bantlarından bazıları olay yerindekilerle aynı hizada değil. Bütün bantların eşleşmesi gerekir.' },
+  baba: { serit: ['Anne', 'Çocuk', 'Olası baba 1', 'Olası baba 2'], bant: [[9, 6, 4, 2], [9, 7, 4, 3], [8, 7, 5, 3], [7, 5, 2, 1]], dogru: 2,
+    soru: 'Çocuğun biyolojik babası hangisi? İpucu: Çocuğun her bandı ya anneden ya babadan gelir.', sec: [2, 3],
+    iyi: 'Çocuğun iki bandı anneden geliyor (pembe). Anneden gelmeyen iki bandın (mavi) <b>ikisi de</b> yalnızca Olası baba 1’de var.',
+    kotu: 'Olası baba 2’de çocuğun anneden gelmeyen bantlarından biri var ama diğeri yok. Babanın, anneden gelmeyen bantların tamamını taşıması gerekir.' }
+};
+var pi = { v: 'suc', p: 0, calis: false, cevap: null };
+var PI_X = [145, 275, 405, 535];
+function piY(b) { return 108 + (10 - b) * 33; }
+function piCiz() {
+  var V = VAKA[pi.v], s = '';
+  s += kutuR(340, 250, 520, 380, 14, '#DCE9F5', '#8FB0CF', 2);
+  s += yazi(42, 88, '−', { b: 34, k: 1, r: '#333' }) + yazi(42, 432, '+', { b: 30, k: 1, r: '#C0392B' }) + ok(42, 112, 42, 400, '#9AA5B1', 3);
+  V.serit.forEach(function (ad, i) {
+    var x = PI_X[i], vurgu = pi.cevap != null && (i === V.dogru || (pi.v === 'suc' && i === 0) || (pi.v === 'baba' && i === 1));
+    s += yazi(x, 40, ad, { b: 16, k: 1, r: vurgu ? '#1B5326' : '#2A1220' });
+    s += kutuR(x, 76, 74, 12, 3, '#B7CBE0', '#8FB0CF', 1);
+    if (pi.cevap != null && i === V.dogru) s += kutuR(x, 250, 100, 366, 10, 'none', '#2E7D3A', 3);
+    V.bant[i].forEach(function (b) {
+      var y = lerp(76, piY(b), pi.p), renk = '#2B2F6B';
+      if (pi.cevap != null && pi.v === 'baba' && i === 1) renk = V.bant[0].indexOf(b) >= 0 ? '#C2185B' : '#1D5FA8';
+      s += kutuR(x, y, 74, 10, 3, renk, null, 0, pi.p === 0 ? 0.35 : 0.88);
+    });
+  });
+  if (pi.cevap != null) {
+    var ref = pi.v === 'suc' ? 0 : 1;
+    V.bant[ref].forEach(function (b) {
+      if (pi.v === 'baba' && V.bant[0].indexOf(b) >= 0) return;
+      s += '<line x1="95" y1="' + piY(b) + '" x2="590" y2="' + piY(b) + '" stroke="' + (pi.v === 'baba' ? '#1D5FA8' : '#2E7D3A') + '" stroke-width="1.8" stroke-dasharray="7 5"/>';
+    });
+  }
+  if (pi.p === 0) s += yazi(340, 250, 'DNA parçaları kuyucuklara yüklendi. Akımı aç.', { b: 17, k: 1, r: '#4A5A6A' });
+  else if (pi.p < 1) s += yazi(340, 462, 'Kısa parçalar daha hızlı ilerliyor…', { b: 15, k: 1, r: '#4A5A6A' });
+  $('#svg-jel').innerHTML = s;
+}
+function piVakaKur() {
+  var V = VAKA[pi.v];
+  pi.p = 0; pi.calis = false; pi.cevap = null;
+  $('#pi-soru').innerHTML = '<b>Soru:</b> ' + V.soru; $('#pi-soru').className = 'durum';
+  $('#pi-geri').innerHTML = '';
+  $('#pi-cevap').innerHTML = V.sec.map(function (i) { return '<button data-i="' + i + '" disabled>' + V.serit[i] + '</button>'; }).join('');
+  $('#pi-cevap').querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (pi.cevap != null) return;
+      var i = +b.dataset.i, dm = i === V.dogru; pi.cevap = i;
+      b.classList.add('sec');
+      $('#pi-cevap').querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+      $('#pi-geri').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + (dm ? V.iyi : V.kotu + ' ' + V.iyi) + '</div>';
+      piCiz();
+    });
+  });
+  $('#pi-basla').disabled = false;
+  piCiz();
+}
+function piAdim(dt) {
+  if (!pi.calis) return;
+  pi.p = Math.min(1, pi.p + dt / 3.2);
+  if (pi.p >= 1) { pi.calis = false; $('#pi-cevap').querySelectorAll('button').forEach(function (x) { x.disabled = false; }); }
+  piCiz();
+}
+seritBagla('#pi-vaka', function (k) { pi.v = k; piVakaKur(); });
+$('#pi-basla').addEventListener('click', function () { if (pi.p >= 1) return; pi.calis = true; $('#pi-basla').disabled = true; });
+$('#pi-sifir').addEventListener('click', piVakaKur);
+piVakaKur(); pcrCiz();
+
+sorulariKur('#parmak-sorular', [
+  { s: 'DNA parmak izi yönteminde PCR’ın amacı nedir?',
+    c: ['DNA’yı jelde ayırmak', 'Az miktardaki DNA’yı laboratuvarda çoğaltmak', 'DNA’yı kesmek', 'Bantları boyamak'], d: 1,
+    a: 'PCR ile DNA bölümleri laboratuvar koşullarında çoğaltılır; yüksek sıcaklıkta bozulmayan DNA polimeraz kullanılır.' },
+  { s: 'PCR’da kullanılan DNA polimeraz enziminin önemli özelliği nedir?',
+    c: ['Yüksek sıcaklıkta yapısı bozulmaz', 'DNA’yı belirli yerlerden keser', 'Yalnızca RNA üzerinde çalışır', 'DNA parçalarını birleştirir'], d: 0,
+    a: 'PCR’da yüksek sıcaklıkta yapısı bozulmayan DNA polimeraz enzimi kullanılır.' },
+  { s: 'Aşağıdaki iki kişiden hangilerinin DNA parmak izi birbirinin aynısıdır?',
+    c: ['Anne ve çocuğu', 'Kardeşler', 'Tek yumurta ikizleri', 'Çift yumurta ikizleri'], d: 2,
+    a: 'Her insanın DNA baz sırası diğer insanlarınkinden farklıdır; tek yumurta ikizleri hariç.' },
+  { s: 'DNA parmak izi aşağıdakilerin hangisinde kullanılmaz?',
+    c: ['Babalık davaları', 'Safkan ırkların belirlenmesi', 'Suçluların tespiti', 'Bir bakteriye insülin geni aktarılması'], d: 3,
+    a: 'Gen aktarımı gen klonlamasıyla yapılır. DNA parmak izi suçlu tespiti, babalık, safkan ırk belirleme ve türlerin korunmasında kullanılır.' }
+]);
+
+/* =====================================================================
+   5. KÖK HÜCRE
+   ===================================================================== */
+var KOK_HEDEF = [
+  { k: 'org', ad: 'Bütün bir organizma', y: 52 },
+  { k: 'kemik', ad: 'Kemik hücresi', y: 117 },
+  { k: 'sinir', ad: 'Sinir hücresi', y: 182 },
+  { k: 'kan', ad: 'Kan hücreleri', y: 247 },
+  { k: 'kas', ad: 'Kas hücresi', y: 312 },
+  { k: 'pank', ad: 'Pankreas hücresi', y: 377 }
+];
+var KOK_TUR = {
+  emb: { kaynak: 'Blastosistin iç hücre kitlesi', acik: ['org', 'kemik', 'sinir', 'kan', 'kas', 'pank'],
+    alt: '<b>Embriyonik kök hücreler</b> tek başına bir organizmayı oluşturacak güce sahiptir. Döllenmiş yumurta → morula → blastosist; kök hücreler blastosistin <b>iç hücre kitlesinden</b> alınır.' },
+  kor: { kaynak: 'Göbek kordonu kanı', acik: ['kemik', 'sinir', 'kan', 'kas', 'pank'],
+    alt: '<b>Kordon kanı kök hücreleri</b> en kolay elde edilen kök hücrelerdir; bilinen tüm hücre tiplerine dönüşebilir ama <b>bir organizma oluşturamaz</b>.' },
+  yet: { kaynak: 'Kemik iliği (örnek)', acik: ['kan'],
+    alt: '<b>Yetişkin kök hücreleri</b> bulunduğu doku ve organdaki hücre tiplerine dönüşebilir, <b>diğer hücre tiplerine dönüşemez</b>. Örneğin kemik iliğindeki kök hücreler kan hücrelerini oluşturur (1960: lösemi tedavisi).' }
+};
+var kok = { tur: 'emb', t: 0 };
+function kokIkon(k, x, y) {
+  var s = '';
+  if (k === 'org') { s += elips(x + 2, y + 6, 13, 16, '#F6C3CF', '#C9788C', 2) + daire(x - 2, y - 10, 10, '#F6C3CF', '#C9788C', 2) + daire(x - 4, y - 11, 2.5, '#5A2A35'); }
+  else if (k === 'kemik') { for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; s += '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + 22 * Math.cos(a)) + '" y2="' + f(y + 13 * Math.sin(a)) + '" stroke="#B59A6A" stroke-width="2"/>'; } s += elips(x, y, 14, 9, '#EBDDBF', '#B59A6A', 2) + daire(x, y, 4, '#8A6D3B'); }
+  else if (k === 'sinir') { for (var j = 0; j < 5; j++) { var b = Math.PI * 0.6 + j * 0.45; s += '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + 16 * Math.cos(b)) + '" y2="' + f(y + 16 * Math.sin(b)) + '" stroke="#D4A017" stroke-width="2.5" stroke-linecap="round"/>'; } s += '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + 26) + '" y2="' + f(y - 6) + '" stroke="#D4A017" stroke-width="3" stroke-linecap="round"/>' + daire(x, y, 8, '#F7D774', '#B8860B', 2); }
+  else if (k === 'kan') { s += elips(x - 6, y, 12, 9, '#D9443A', '#9E2A22', 1.5) + elips(x - 6, y, 5, 3.5, '#B5332B') + elips(x + 10, y + 4, 10, 7.5, '#D9443A', '#9E2A22', 1.5); }
+  else if (k === 'kas') { s += elips(x, y, 26, 7, '#C96A5A', '#8E3E31', 2); for (var m = -18; m <= 18; m += 6) s += '<line x1="' + (x + m) + '" y1="' + (y - 5) + '" x2="' + (x + m) + '" y2="' + (y + 5) + '" stroke="#8E3E31" stroke-width="1"/>'; }
+  else if (k === 'pank') { [[-8, -6], [8, -6], [0, 7], [-12, 8], [12, 8]].forEach(function (p) { s += daire(x + p[0], y + p[1], 7.5, '#D9C6EF', '#8C6BB5', 1.5); }); }
+  return s;
+}
+function kokKaynak(t, x, y) {
+  var s = '';
+  if (t === 'emb') {
+    s += daire(x, y, 52, '#FDF1F5', null);
+    for (var i = 0; i < 18; i++) { var a = i / 18 * Math.PI * 2; s += daire(x + 50 * Math.cos(a), y + 50 * Math.sin(a), 8, '#F4D6E1', '#C98BA6', 1.2); }
+    [[0, -28], [-12, -22], [12, -22], [-6, -12], [6, -12], [0, -36]].forEach(function (p) { s += daire(x + p[0], y + p[1], 8, '#E7A6C0', '#B0306A', 1.5); });
+    s += yazi(x, y + 20, 'iç hücre', { b: 12, r: '#7A1A43' }) + yazi(x, y + 34, 'kitlesi', { b: 12, r: '#7A1A43' });
+  } else if (t === 'kor') {
+    s += '<path d="M' + x + ',' + (y - 62) + ' C' + (x + 30) + ',' + (y - 80) + ' ' + (x - 30) + ',' + (y - 95) + ' ' + x + ',' + (y - 110) + '" fill="none" stroke="#9E2A22" stroke-width="5"/>';
+    s += kutuR(x, y, 74, 104, 16, '#C7362C', '#7E1C16', 2.5) + kutuR(x, y - 18, 50, 24, 6, '#fff', null, 0, 0.85) + yazi(x, y - 13, 'Kordon', { b: 11, k: 1, r: '#7E1C16' }) + kutuR(x, y + 30, 40, 6, 3, '#E7685E');
+  } else {
+    s += daire(x - 52, y - 12, 15, '#F1E6CC', '#B59A6A', 2) + daire(x - 52, y + 12, 15, '#F1E6CC', '#B59A6A', 2) + daire(x + 52, y - 12, 15, '#F1E6CC', '#B59A6A', 2) + daire(x + 52, y + 12, 15, '#F1E6CC', '#B59A6A', 2);
+    s += kutuR(x, y, 110, 32, 10, '#F1E6CC', '#B59A6A', 2) + kutuR(x, y, 84, 14, 6, '#C7362C');
+  }
+  return s;
+}
+function kokCiz() {
+  var T = KOK_TUR[kok.tur], s = '';
+  s += kokKaynak(kok.tur, 95, 215) + yazi(95, 312, T.kaynak, { b: 14, k: 1, r: '#2A1220' });
+  s += ok(158, 215, 218, 215, '#B0306A', 4);
+  s += daire(265, 215, 42, '#F8D3E2', '#B0306A', 3) + daire(265, 215, 15, '#B0306A') + yazi(265, 280, 'Kök hücre', { b: 16, k: 1, r: '#7A1A43' });
+  KOK_HEDEF.forEach(function (h, i) {
+    var on = T.acik.indexOf(h.k) >= 0, x1 = 310, y1 = 215, x2 = 418, y2 = h.y;
+    if (on) {
+      s += ok(x1, y1, x2, y2, '#2E8B57', 3.5);
+      for (var d = 0; d < 2; d++) { var u = (kok.t * 0.55 + d * 0.5 + i * 0.13) % 1; s += daire(lerp(x1, x2, u), lerp(y1, y2, u), 4, '#7FD19B'); }
+    } else {
+      s += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#C9CED4" stroke-width="2.5" stroke-dasharray="6 6"/>';
+      s += yazi(lerp(x1, x2, 0.62), lerp(y1, y2, 0.62) + 6, '✗', { b: 18, k: 1, r: '#C0392B' });
+    }
+    s += '<g opacity="' + (on ? 1 : 0.3) + '">' + kokIkon(h.k, 448, h.y) + yazi(480, h.y + 5, h.ad, { b: 15.5, k: on ? 1 : 0, r: '#2A1220', h: 'start' }) + '</g>';
+  });
+  $('#svg-kok').innerHTML = s;
+}
+function kokGuncelle() { $('#kok-alt').innerHTML = KOK_TUR[kok.tur].alt; kokCiz(); }
+seritBagla('#kok-tur', function (k) { kok.tur = k; kokGuncelle(); });
+kokGuncelle();
+
+siniflayici('#sinif-kok', '#sinif-kok-puan', [
+  ['Tek başına bütün bir organizmayı oluşturabilir.', 'emb', 'Yalnızca embriyonik kök hücreler bir organizmayı oluşturacak güce sahiptir.'],
+  ['En kolay elde edilen kök hücredir; tüm hücre tiplerine dönüşür ama organizma oluşturamaz.', 'kor', 'Kordon kanı kök hücrelerinin özelliğidir.'],
+  ['Yalnızca bulunduğu doku ve organdaki hücre tiplerine dönüşebilir.', 'yet', 'Yetişkin kök hücreleri diğer hücre tiplerine dönüşemez.'],
+  ['1998’de James Thomson ve ekibi bu hücreleri embriyodan ayrıştırıp çoğalttı.', 'emb', 'Thomson ilk kez insan embriyonik kök hücrelerini laboratuvarda çoğalttı.'],
+  ['Doğumdan sonra dondurulup sıvı azotta −196 °C’ta saklanır.', 'kor', 'Göbek kordonundan alınan kan sıvı azot tanklarında saklanır.'],
+  ['1960’ta kemik iliğinden alınarak lösemi tedavisinde kullanıldı.', 'yet', 'Kemik iliğindeki kök hücreler yetişkin kök hücrelerdir.']
+], [['emb', 'Embriyonik'], ['kor', 'Kordon kanı'], ['yet', 'Yetişkin']]);
+
+/* =====================================================================
+   6. KLONLAMA: DOLLY
+   ===================================================================== */
+var DO_ADIM = [
+  'Başlangıç: A koyunu meme hücresini, B koyunu yumurta hücresini verecek.',
+  'Ergin koyunun (A) meme dokusundan bir hücre alınır.',
+  'Meme hücresi besin bakımından az olan ortama alınarak hücre döngüsü durdurulur.',
+  'Farklı bir koyundan (B) alınan yumurta hücresinin çekirdeği çıkarılır.',
+  'Meme hücresinin çekirdeği, çekirdeği çıkarılmış yumurtanın içine elektrik akımıyla yerleştirilip kaynaştırılır.',
+  'Elektrik akımı hücre bölünmesini başlatır ve embriyo oluşur.',
+  'Embriyo, taşıyıcı annelik yapacak farklı bir koyunun rahmine yerleştirilir.',
+  'Yavru kuzu Dolly dünyaya gelir. Dolly, meme hücresinin çekirdeği alınan koyunun (A) genetik ikizidir.'
+];
+var dol = { a: 0, t: 1 };
+function koyun(x, y, s, kara, yon, op) {
+  var yuz = kara ? '#2E2A28' : '#F4EEE2', yun = '#F3EEE3', ken = '#CDBFA6', o = '';
+  o += '<g transform="translate(' + f(x) + ',' + f(y) + ') scale(' + f(s * yon) + ',' + f(s) + ')"' + (op != null ? ' opacity="' + f(op) + '"' : '') + '>';
+  [-30, -12, 12, 30].forEach(function (lx) { o += '<rect x="' + (lx - 4) + '" y="18" width="8" height="34" rx="3" fill="' + (kara ? '#2E2A28' : '#E4DAC6') + '"/>'; });
+  for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2; o += daire(Math.cos(a) * 44, Math.sin(a) * 24, 15, yun, ken, 1.5); }
+  o += elips(0, 0, 46, 26, yun);
+  o += elips(50, -18, 13, 19, yuz, kara ? '#111' : '#BDB09A', 1.5, -25) + elips(38, -32, 10, 5, yuz, kara ? '#111' : '#BDB09A', 1.2, -20) + daire(54, -24, 2.6, kara ? '#fff' : '#2E2A28');
+  o += '</g>';
+  return o;
+}
+function hucre(x, y, r, dolgu, kenar, cx, cy, cr, crenk, op) {
+  var s = daire(x, y, r, dolgu, kenar, 2.5, op);
+  if (cr) s += daire(cx, cy, cr, crenk, null, 0, op);
+  return s;
+}
+function simsek(x, y, op) { return '<polygon points="' + [[0, -26], [-10, 2], [-1, 2], [-8, 26], [12, -6], [2, -6], [9, -26]].map(function (p) { return f(x + p[0]) + ',' + f(y + p[1]); }).join(' ') + '" fill="#FFD23F" stroke="#B8860B" stroke-width="1.5" opacity="' + f(op) + '"/>'; }
+function doCiz() {
+  var a = dol.a, e = ease(dol.t), s = '';
+  var P = function (k) { return a > k ? 1 : a === k ? e : 0; };
+  var A = [110, 90], B = [610, 90], MH = [190, 250], YU = [530, 250], EM = [360, 250];
+  s += koyun(A[0], A[1], 0.95, false, 1) + yazi(A[0], 170, 'A koyunu', { b: 15, k: 1, r: '#2A1220' }) + yazi(A[0], 187, 'meme hücresi verir', { b: 12.5, r: '#5A5A5A' });
+  s += koyun(B[0], B[1], 0.95, true, -1) + yazi(B[0], 170, 'B koyunu', { b: 15, k: 1, r: '#2A1220' }) + yazi(B[0], 187, 'yumurta verir', { b: 12.5, r: '#5A5A5A' });
+  // besin bakımından az ortam (kap)
+  var kapOp = P(2) * (1 - P(4));
+  if (kapOp > 0.01) { s += elips(MH[0], MH[1] + 28, 62, 14, '#E9F1F7', '#9DB4C8', 2, 0, kapOp) + yazi(MH[0], MH[1] + 66, 'besin bakımından az ortam', { b: 13, k: 1, r: '#4A6A84', op: kapOp }) + yazi(MH[0] + 50, MH[1] + 8, '⏸', { b: 18, op: kapOp }); }
+  // meme hücresi
+  if (a >= 1) {
+    var mx = lerp(A[0] + 20, MH[0], P(1)), my = lerp(A[1] + 10, MH[1], P(1)), mr = lerp(8, 26, P(1));
+    var govOp = 1 - P(4);
+    var nx = lerp(mx, YU[0], P(4)), ny = my;
+    if (a >= 5) { nx = lerp(YU[0], EM[0], cl(P(5) * 2, 0, 1)); }
+    s += daire(mx, my, mr, '#FCE3EC', '#B0306A', 2.5, govOp);
+    if (a < 5) s += daire(nx, ny, mr * 0.4, '#B0306A');
+    if (P(1) > 0.9 && a < 4) s += yazi(mx, my - 36, 'meme hücresi', { b: 13, k: 1, r: '#7A1A43' });
+  }
+  // yumurta
+  if (a >= 3) {
+    var yx = lerp(B[0] - 20, YU[0], cl(P(3) * 2, 0, 1)), yy = lerp(B[1] + 10, YU[1], cl(P(3) * 2, 0, 1)), yr = lerp(10, 34, cl(P(3) * 2, 0, 1));
+    if (a >= 5) { yx = lerp(YU[0], EM[0], cl(P(5) * 2, 0, 1)); yy = YU[1]; }
+    var yumOp = a >= 6 ? 0 : 1;
+    // bölünme
+    var n = a >= 5 ? (P(5) < 0.5 ? 1 : Math.pow(2, Math.min(3, Math.floor((P(5) - 0.5) * 8)))) : 1;
+    if (a < 5 || n === 1) {
+      if (yumOp) {
+        s += daire(yx, yy, yr, '#FFF3CF', '#C9A23A', 2.5);
+        // B'nin çekirdeği
+        var cP = cl((P(3) - 0.5) * 2, 0, 1);
+        if (a === 3 && cP < 1) s += daire(lerp(yx + 4, 610, cP), lerp(yy + 4, 318, cP), 11, '#3A78C2', null, 0, 1 - cP);
+        if (a < 3) s += daire(yx, yy, 11, '#3A78C2');
+        if (a === 3 && P(3) > 0.35) s += '<line x1="' + f(628) + '" y1="' + f(340) + '" x2="' + f(lerp(610, yx + 14, 1 - cP)) + '" y2="' + f(lerp(318, yy + 12, 1 - cP)) + '" stroke="#8C96A0" stroke-width="6" stroke-linecap="round"/>' + yazi(628, 365, 'çekirdek çıkarılır', { b: 13, k: 1, r: '#3A5A80' });
+        if (a >= 4 && P(4) >= 1) s += daire(yx, yy, 10.4, '#B0306A');
+        if (a === 3 && P(3) > 0.9) s += yazi(yx, yy + 52, 'çekirdeksiz yumurta', { b: 13, k: 1, r: '#8A6A10' });
+      }
+    } else if (a < 6) {
+      var rr = n === 8 ? 11 : 34 / Math.sqrt(n) * 1.05, pos = n === 2 ? [[-1, 0], [1, 0]] : n === 4 ? [[-1, -1], [1, -1], [-1, 1], [1, 1]] : [[-1.6, -0.8], [-0.55, -1.2], [0.55, -1.2], [1.6, -0.8], [-1.6, 0.8], [-0.55, 1.2], [0.55, 1.2], [1.6, 0.8]];
+      s += daire(yx, yy, n === 8 ? 44 : 40, '#FFF8E3', '#E3C77A', 2);
+      pos.forEach(function (p) { var k9 = n === 8 ? 1.6 : 1; s += daire(yx + p[0] * rr * k9, yy + p[1] * rr * k9, rr, '#FFF3CF', '#C9A23A', 2) + daire(yx + p[0] * rr * k9, yy + p[1] * rr * k9, rr * 0.32, '#B0306A'); });
+      if (P(5) > 0.9) s += yazi(yx, yy + 62, 'Embriyo', { b: 15, k: 1, r: '#7A1A43' });
+    }
+    if (a === 4 && e > 0.7) s += simsek(YU[0] + 50, YU[1] - 30, 1) + yazi(YU[0] + 64, YU[1] - 52, 'elektrik akımı', { b: 13, k: 1, r: '#8A6A10', h: 'start' });
+    if (a === 5 && P(5) < 0.4) s += simsek(yx + 46, yy - 30, 1 - P(5) / 0.4);
+  }
+  // taşıyıcı koyun
+  if (a >= 6) {
+    var cOp = cl(P(6) * 2, 0, 1), C = [300, 380];
+    s += koyun(C[0], C[1], 1.05, true, 1, cOp) + yazi(C[0], 455, 'Taşıyıcı koyun', { b: 15, k: 1, r: '#2A1220', op: cOp });
+    var ex = lerp(EM[0], C[0] - 4, P(6)), ey = lerp(EM[1], C[1] + 2, P(6)), es = lerp(1, 0.35, P(6));
+    s += daire(ex, ey, 40 * es, '#FFF3CF', '#C9A23A', 2) + daire(ex, ey, 12 * es, '#B0306A');
+    if (P(6) > 0.9) s += yazi(C[0] - 4, C[1] - 62, 'embriyo rahimde', { b: 12.5, k: 1, r: '#7A1A43' });
+  }
+  // Dolly
+  if (a >= 7) {
+    var dOp = P(7), D = [500, 400];
+    s += koyun(D[0], D[1], 0.7, false, 1, dOp) + yazi(D[0], 455, 'Dolly', { b: 17, k: 1, r: '#7A1A43', op: dOp });
+    s += '<path d="M' + (D[0] + 40) + ',' + (D[1] - 40) + ' C' + 640 + ',' + 260 + ' ' + 330 + ',' + 130 + ' ' + (A[0] + 70) + ',' + (A[1] + 20) + '" fill="none" stroke="#B0306A" stroke-width="2.5" stroke-dasharray="8 6" opacity="' + f(dOp) + '"/>';
+    s += yazi(450, 150, 'genetik ikiz', { b: 15, k: 1, r: '#B0306A', op: dOp });
+  }
+  $('#svg-dolly').innerHTML = s;
+}
+function doGuncelle() {
+  $('#do-alt').innerHTML = '<b>' + (dol.a === 0 ? 'Başlangıç' : dol.a + '. basamak') + ':</b> ' + DO_ADIM[dol.a].replace(/^Başlangıç: /, '');
+  $('#do-geri').disabled = dol.a === 0; $('#do-ileri').disabled = dol.a === DO_ADIM.length - 1;
+  doCiz();
+}
+$('#do-ileri').addEventListener('click', function () { if (dol.a < DO_ADIM.length - 1) { dol.a++; dol.t = 0; doGuncelle(); } });
+$('#do-geri').addEventListener('click', function () { if (dol.a > 0) { dol.a--; dol.t = 1; doGuncelle(); } });
+$('#do-bas').addEventListener('click', function () { dol.a = 0; dol.t = 1; doGuncelle(); });
+function doAdim(dt) { if (dol.t < 1) { dol.t = Math.min(1, dol.t + dt / 2.4); doCiz(); } }
+doGuncelle();
+(function () {
+  var q = [{ s: 'Dolly hangi koyunun genetik ikizidir?', c: ['A koyunu (meme hücresinin çekirdeğini veren)', 'B koyunu (yumurtayı veren)', 'Taşıyıcı koyun'], d: 0,
+    a: 'Genetik bilgi çekirdekte bulunur. Dolly, meme hücresinin çekirdeği alınan koyunun (A) genetik ikizidir; yumurtayı veren ve taşıyıcı koyunlar ona çekirdek DNA’sı vermemiştir.' }];
+  sikKaristir(q); soruKur($('#do-soru'), q[0]);
+})();
+
+siralayici('#sira-dolly', '#sira-dolly-durum', DO_ADIM.slice(1).map(function (x) { return x.replace(/ Dolly, meme.*$/, ''); }));
+
+sorulariKur('#dolly-sorular', [
+  { s: 'Klonlamada en çok kullanılan yöntem hangisidir?',
+    c: ['Çekirdek transferi', 'Elektroforez', 'PCR', 'Melezleme'], d: 0,
+    a: 'Klonlamada en çok kullanılan yöntem çekirdek transferidir.' },
+  { s: 'Kurbağa klonlama deneyinde döllenmiş yumurtanın kendi çekirdeği nasıl yok edilmiştir?',
+    c: ['Elektrik akımıyla', 'Restriksiyon enzimiyle', 'UV ışınıyla', 'Sıvı azotla'], d: 2,
+    a: 'Farklı bir kurbağanın döllenmiş yumurtasının çekirdeği UV ışını ile yok edilir, sonra bağırsak hücresinin çekirdeği enjekte edilir.' },
+  { s: 'Dolly’nin bilim dünyasında büyük yankı uyandırmasının nedeni nedir?',
+    c: ['İlk transgenik bitki olması', 'Farklılaşmış bir vücut hücresinin çekirdeğinden olgun bir koyundan klonlanması', 'Kök hücreden elde edilmesi', 'Tek yumurta ikizi olması'], d: 1,
+    a: 'Dolly, farklılaşmış bir hücrenin (meme hücresi) çekirdeği aktarılarak olgun bir koyundan klonlanmıştır.' }
+]);
+
+/* =====================================================================
+   7. MODEL ORGANİZMALAR
+   ===================================================================== */
+siniflayici('#sinif-olcut', '#sinif-olcut-puan', [
+  ['Yaşam döngüsü kısa olmalı', 'e', 'Kısa sürede çok kuşak izlenebilir.'],
+  ['Laboratuvar ortamında yetiştirilebilmeli', 'e', 'Kitaptaki ölçütlerden biridir.'],
+  ['Mümkün olduğunca büyük ve uzun ömürlü olmalı', 'h', 'Tersine: yaşam döngüsü kısa olmalı, laboratuvarda kolay yetişmeli.'],
+  ['Genom haritası çıkarılmış olmalı', 'e', 'Genleri bilinen canlıda sonuçlar daha kolay yorumlanır.'],
+  ['Genom büyüklüğü elverişli olmalı', 'e', 'Kitaptaki ölçütlerden biridir.'],
+  ['Ekonomik koşullara uymalı', 'e', 'Kitaptaki ölçütlerden biridir.'],
+  ['Genetik uygulamalar için elverişli olmalı', 'e', 'Kitaptaki ölçütlerden biridir.'],
+  ['Yalnızca insana çok benzeyen memeliler seçilmeli', 'h', 'Maya, sinek, solucan, balık gibi çok farklı canlılar model organizmadır.']
+], [['e', 'Önemli'], ['h', 'Önemli değil']]);
+siniflayici('#sinif-model', '#sinif-model-puan', [
+  ['a. Tomurcuklanan maya (<i>Saccharomyces cerevisiae</i>)', 'gen', 'Genetik model organizma: çok hızlı ürer.'],
+  ['b. Meyve sineği (<i>Drosophila melanogaster</i>)', 'gen', 'Genetik model organizma.'],
+  ['c. Nematod (<i>Caenorhabditis elegans</i>)', 'gen', 'Genetik model organizma.'],
+  ['ç. Tavuk (<i>Gallus gallus</i>) embriyosu', 'den', 'Deneysel model organizma: embriyosu gelişim biyolojisinde kullanılır.'],
+  ['d. Kurbağa (<i>Xenopus laevis</i>)', 'den', 'Deneysel model organizma.'],
+  ['e. Balon balığı (<i>Fugu rubripes</i>)', 'genom', 'Genomik model organizma: insanınkine benzer genler, daha küçük genom.']
+], [['gen', 'Genetik'], ['den', 'Deneysel'], ['genom', 'Genomik']]);
+
+/* =====================================================================
+   8. İNSAN HAYATINA ETKİSİ
+   ===================================================================== */
+siniflayici('#sinif-donem', '#sinif-donem-puan', [
+  ['Ekmek hamurunun mayalanması', 'g', 'Mayalanma teknolojisi: geleneksel biyoteknoloji.'],
+  ['Bakterilere insan insülini ürettirilmesi', 'm', 'Genetik yapıya müdahale: modern biyoteknoloji.'],
+  ['Sütten yoğurt ve peynir yapılması', 'g', 'Eski çağlardan beri bilinen fermente ürünler.'],
+  ['Rekombinant DNA ile aşı üretimi', 'm', 'Aşı üretimi modern dönemin başlıca uygulamalarındandır.'],
+  ['Üzümden sirke elde edilmesi', 'g', 'Sirke geleneksel biyoteknoloji ürünüdür.'],
+  ['Bakterilere interferon ürettirilmesi', 'm', 'Gen aktarımıyla üretim: modern biyoteknoloji.']
+], [['g', 'Geleneksel'], ['m', 'Modern']]);
+siniflayici('#sinif-urun', '#sinif-urun-puan', [
+  ['İnsülin', 'seker', 'Şeker hastalığının tedavisinde kullanılır.'],
+  ['Büyüme hormonu', 'cuce', 'Cücelik görülen çocukların tedavisinde kullanılır.'],
+  ['İnterferon', 'virus', 'Hücrelerin virüslere karşı oluşturduğu protein yapılı savunma maddesidir.'],
+  ['Eritropoietin', 'kan', 'Alyuvar üretimini uyaran böbrek hormonu; böbrek hastalarındaki kansızlığın tedavisinde kullanılır.']
+], [['seker', 'Şeker hastalığı'], ['cuce', 'Cücelik'], ['virus', 'Virüslere karşı savunma'], ['kan', 'Böbrek hastalarında kansızlık']]);
+
+var GT = [
+  'Normal (sağlıklı) bireyden alınan gen klonlanır.',
+  'Gen zararsız bir virüse aktarılır.',
+  'Hastanın kemik iliğinden alınan hücreler bu rekombinant virüsle enfekte edilir; virüs normal geni hücrenin DNA’sına aktarır.',
+  'Normal geni taşıyan hücreler hastaya enjekte edilir.'
+];
+var gt = { a: 0 };
+function gtCiz() {
+  var s = '', X = [95, 285, 475, 665], Y = 120;
+  var op = function (i) { return i <= gt.a ? 1 : 0.13; };
+  // 1: gen
+  s += '<g opacity="' + op(0) + '">' + dnaCiz(duzN(35, 155, Y - 20, 10), '#8A8F98', 9) + dnaCiz(duzN(75, 115, Y - 20, 6), '#2E8B57', 9);
+  s += dnaCiz(duzN(60, 100, Y + 20, 6), '#2E8B57', 8) + dnaCiz(duzN(90, 130, Y + 38, 6), '#2E8B57', 8) + yazi(X[0], Y + 80, 'sağlam gen', { b: 14, k: 1, r: '#1E6B40' }) + '</g>';
+  // 2: virüs
+  s += '<g opacity="' + op(1) + '">';
+  s += '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (z) { var aa = z * Math.PI / 3 + Math.PI / 6; return f(X[1] + 38 * Math.cos(aa)) + ',' + f(Y + 38 * Math.sin(aa)); }).join(' ') + '" fill="#EDE3F7" stroke="#7A5BB5" stroke-width="3"/>';
+  for (var i = 0; i < 6; i++) { var aa = i * Math.PI / 3 + Math.PI / 6, p1 = aciN(X[1], Y, 38, aa), p2 = aciN(X[1], Y, 52, aa); s += '<line x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '" stroke="#7A5BB5" stroke-width="3"/>' + daire(p2[0], p2[1], 4, '#7A5BB5'); }
+  s += dnaCiz(duzN(X[1] - 16, X[1] + 16, Y, 6), '#2E8B57', 7) + yazi(X[1], Y + 80, 'zararsız virüs', { b: 14, k: 1, r: '#5B3C99' }) + '</g>';
+  // 3: kemik iliği hücresi
+  s += '<g opacity="' + op(2) + '">' + daire(X[2], Y, 52, '#FDECEA', '#C7362C', 3) + daire(X[2], Y, 24, '#F7C9C4', '#9E2A22', 2);
+  s += dnaCiz(duzN(X[2] - 16, X[2] + 16, Y, 6), '#8A8F98', 5) + dnaCiz(duzN(X[2] - 5, X[2] + 7, Y, 3), '#2E8B57', 5);
+  s += '<polygon points="' + [0, 1, 2, 3, 4, 5].map(function (z) { var aa = z * Math.PI / 3 + Math.PI / 6; return f(X[2] + 40 + 14 * Math.cos(aa)) + ',' + f(Y - 38 + 14 * Math.sin(aa)); }).join(' ') + '" fill="#EDE3F7" stroke="#7A5BB5" stroke-width="2"/>';
+  s += yazi(X[2], Y + 80, 'hastanın kemik iliği hücresi', { b: 14, k: 1, r: '#9E2A22' }) + '</g>';
+  // 4: şırınga
+  s += '<g opacity="' + op(3) + '">' + kutuR(X[3] - 6, Y, 96, 30, 6, '#F4F8FB', '#6A7F92', 2.5) + kutuR(X[3] - 14, Y, 70, 20, 4, '#FDECEA');
+  [-30, -12, 6].forEach(function (dx) { s += daire(X[3] - 14 + dx, Y, 6, '#F7C9C4', '#C7362C', 1.5) + daire(X[3] - 14 + dx, Y, 2, '#2E8B57'); });
+  s += '<line x1="' + (X[3] + 42) + '" y1="' + Y + '" x2="' + (X[3] + 82) + '" y2="' + Y + '" stroke="#6A7F92" stroke-width="3"/>' + kutuR(X[3] - 62, Y, 14, 40, 3, '#6A7F92') + '<line x1="' + (X[3] - 90) + '" y1="' + Y + '" x2="' + (X[3] - 62) + '" y2="' + Y + '" stroke="#6A7F92" stroke-width="5"/>';
+  s += yazi(X[3], Y + 80, 'hastaya enjekte edilir', { b: 14, k: 1, r: '#3E5466' }) + '</g>';
+  for (var j = 0; j < 3; j++) s += ok(X[j] + 64, Y, X[j + 1] - 66, Y, j < gt.a ? '#B0306A' : '#D5D9DE', 3.5);
+  X.forEach(function (x, k) { s += daire(x, 30, 15, k <= gt.a ? '#B0306A' : '#E3E6EA') + yazi(x, 36, String(k + 1), { b: 15, k: 1, r: '#fff' }); });
+  s += yazi(380, 278, GT[gt.a], { b: 15.5, k: 1, r: '#2A1220' });
+  $('#svg-terapi').innerHTML = s;
+  $('#gt-alt').innerHTML = '<b>' + (gt.a + 1) + '. basamak:</b> ' + GT[gt.a];
+  $('#gt-geri').disabled = gt.a === 0; $('#gt-ileri').disabled = gt.a === GT.length - 1;
+}
+$('#gt-ileri').addEventListener('click', function () { if (gt.a < GT.length - 1) { gt.a++; gtCiz(); } });
+$('#gt-geri').addEventListener('click', function () { if (gt.a > 0) { gt.a--; gtCiz(); } });
+gtCiz();
+
+sorulariKur('#etki-sorular', [
+  { s: '1940’lı yıllara kadar mayalanma teknolojisinin ağırlıkta olduğu, mikroorganizmalarda genetik yapı değişikliği yapılmayan döneme ne ad verilir?',
+    c: ['Modern biyoteknoloji', 'Geleneksel biyoteknoloji', 'Gen terapisi', 'Genetik mühendisliği'], d: 1,
+    a: 'Bu dönem geleneksel biyoteknoloji olarak adlandırılır; 1970’lerden itibaren modern biyoteknoloji dönemi başlar.' },
+  { s: 'Canlıda bulunan işlev ve yapıca bozuk genlerin tespiti, değiştirilmesi ve onarımına ne denir?',
+    c: ['Gen klonlaması', 'Gen terapisi', 'DNA parmak izi', 'Poliploidi'], d: 1,
+    a: 'Gen terapisi, genetik bozuklukların gen aktarımı yoluyla düzeltilmesini amaçlar.' },
+  { s: 'Gen terapisinde sağlam gen hastanın hücrelerine hangi araçla taşınır?',
+    c: ['Zararsız bir virüsle', 'Restriksiyon enzimiyle', 'Sıvı azotla', 'Elektroforezle'], d: 0,
+    a: 'Normal gen klonlanıp zararsız bir virüse aktarılır; virüs geni hastanın kemik iliği hücrelerinin DNA’sına aktarır.' }
+]);
+
+/* =====================================================================
+   9. GDO, BİYOGÜVENLİK, BİYOETİK
+   ===================================================================== */
+siniflayici('#sinif-direnc', '#sinif-direnc-puan', [
+  ['Mısır', 'zar', 'GDO’lu mısır zararlılara karşı dirençlidir.'],
+  ['Pamuk', 'zar', 'GDO’lu pamuk zararlılara karşı dirençlidir.'],
+  ['Soya', 'ilac', 'GDO’lu soya böcek ilaçlarına dirençlidir.'],
+  ['Kanola', 'ilac', 'GDO’lu kanola böcek ilaçlarına dirençlidir.'],
+  ['Kabak', 'vir', 'GDO’lu kabak virüslere dirençlidir.']
+], [['zar', 'Zararlılara'], ['ilac', 'Böcek ilaçlarına'], ['vir', 'Virüslere']]);
+siniflayici('#sinif-gorus', '#sinif-gorus-puan', [
+  ['Genetik müdahaleyle daha bol ürün elde edilir; artan gıda ihtiyacı karşılanabilir.', 's', 'GDO’yu savunanların görüşüdür.'],
+  ['GDO’lu ürünleri tüketenlerde besin alerjisi görülebilir.', 'k', 'Besin alerjisi en sık görülen sağlık riski olarak gösterilir.'],
+  ['Dirençli bitkiler sayesinde tarımda kimyasal böcek ilacı kullanımı azalır.', 's', 'GDO’yu savunanların gerekçelerinden biridir.'],
+  ['Direnç genleri üreme yoluyla yabani türlere geçebilir ve besin zincirine zarar verebilir.', 'k', 'GDO’yu sakıncalı bulanların kaygısıdır.'],
+  ['Susuzluğa dayanıklı bitkiler geliştirilebilir.', 's', 'Bu çalışmalar hâlen sürüyor; dünyamızın geleceği için önemli olabilir.'],
+  ['Bu ürünlerin etiketlerine uyarı yazılmalı ve patentli olmalıdır.', 'k', 'Sakıncalı bulanlar etiketleme ister.']
+], [['s', 'Savunanlar'], ['k', 'Karşı çıkanlar']]);
+siniflayici('#sinif-bgbe', '#sinif-bgbe-puan', [
+  ['GDO’lu ürünlerin çevreye ve canlıların sağlığına risklerinin değerlendirilip kontrol altına alınması', 'bg', 'Risk değerlendirme ve kontrol biyogüvenliktir.'],
+  ['Biyoteknolojinin insanın özgürlüğü ve onuru açısından doğurduğu sorunların tartışılması', 'be', 'Ahlaki ve sosyal sorunlar biyoetiğin konusudur.'],
+  ['Biyoteknolojik çalışmaların ülkelerce yasal denetim altına alınması', 'bg', 'Yasal denetim biyogüvenliktir.'],
+  ['Genetik müdahalenin dinî ve ahlaki açıdan kabul edilebilirliğinin sorgulanması', 'be', 'Biyoetik kavramı ahlaki, dinî, sosyal ve çevresel kaygılardan doğmuştur.'],
+  ['GDO’ların sınır ötesi hareketlerini düzenleyen Cartagena Protokolü', 'bg', 'Cartagena Biyogüvenlik Protokolü bağlayıcı bir hukuk belgesidir.'],
+  ['Terimin 1970’te Van Rensselaer Potter tarafından ilk kez kullanılması', 'be', 'Biyoetik terimini ilk kez Potter kullanmıştır.']
+], [['bg', 'Biyogüvenlik'], ['be', 'Biyoetik']]);
+
+var TARTISMA = [
+  { s: 'GDO’lu tarım ürünlerinin üretimine izin verilmeli mi?',
+    arti: ['Daha bol ürün; artan gıda ihtiyacına çözüm olabilir.', 'Zararlılara dirençli bitkiler daha az böcek ilacı gerektirir.', 'Susuzluğa dayanıklı bitkiler geliştirilebilir.', 'Aşı ve ilaç yapımında kullanılabilir.'],
+    eksi: ['Besin alerjisi riski taşır.', 'Direnç genleri yabani türlere geçip besin zincirine zarar verebilir.', 'İnsan sağlığına etkileri henüz tam anlaşılmamıştır.', 'Biyolojik çeşitlilik için sakıncalı olabilir.'] },
+  { s: 'Kalıtsal bir hastalığı tedavi etmek için insanın genlerine müdahale edilmeli mi (gen terapisi)?',
+    arti: ['Hemofili, kas körelmesi gibi hastalıklar tedavi edilebilir.', 'Genetik bozukluklar gen aktarımıyla düzeltilebilir.', 'Kanserli hücreleri yok eden bağışıklık hücreleri geliştirilebilir.'],
+    eksi: ['Yöntem bazı etik sorunlar doğurur.', 'Uzun vadeli etkileri henüz bilinmiyor olabilir.*', 'Tedavi dışı amaçlarla (ör. istenen özellikleri seçme) kötüye kullanılabilir.*'] }
+];
+TARTISMA.forEach(function (t, i) {
+  var d = document.createElement('div'); d.className = 'soru'; d.style.marginTop = '14px';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + t.s + '</p><div class="gorus"><button>👍 Evet</button><button>🤔 Kararsızım</button><button>👎 Hayır</button></div><div class="gerekce" hidden></div>';
+  var g = d.querySelector('.gerekce');
+  d.querySelectorAll('.gorus button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      d.querySelectorAll('.gorus button').forEach(function (x) { x.classList.toggle('sec', x === b); });
+      g.hidden = false;
+      g.innerHTML = '<div class="iki-esit"><div class="kutu"><b class="bas">Destekleyenlerin gerekçeleri</b><ul style="margin:4px 0 0;padding-left:20px">' + t.arti.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="kutu"><b class="bas">Karşı çıkanların gerekçeleri</b><ul style="margin:4px 0 0;padding-left:20px">' + t.eksi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+        (t.eksi.some(function (x) { return x.indexOf('*') >= 0; }) ? '<p class="ince" style="margin:6px 0 0">* Tartışma için eklendi; kitapta yok, ezberlenmez.</p>' : '') +
+        '<p class="ince" style="margin:6px 0 0">Bilimsel bir tartışmada görüşünü gerekçeleriyle savun; karşı görüşün gerekçelerini de dinle.</p>';
+    });
+  });
+  $('#tartisma').appendChild(d);
+});
+
+/* =====================================================================
+   10. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   11. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'E. coli bakterisine insülin üretme özelliğinin kazandırılması hangi alanın, üretilen insülinin saflaştırılıp ilaç hâline getirilmesi hangi alanın konusudur?',
+    c: ['Genetik mühendisliği – biyoteknoloji', 'Biyoteknoloji – genetik mühendisliği', 'İkisi de genetik mühendisliği', 'İkisi de biyoteknoloji'], d: 0,
+    a: 'Genin aktarılması genetik mühendisliğinin, istenen ürünün elde edilmesi biyoteknolojinin alanıdır.' },
+  { s: 'Bakteride gen klonlamanın basamakları için hangi sıralama doğrudur?',
+    c: ['Kesme → izolasyon → aktarım → birleştirme → çoğaltma', 'İzolasyon → kesme → birleştirme → aktarım → çoğaltma', 'İzolasyon → birleştirme → kesme → çoğaltma → aktarım', 'Aktarım → izolasyon → kesme → birleştirme → çoğaltma'], d: 1,
+    a: 'DNA ve plazmit izole edilir, aynı restriksiyon enzimiyle kesilir, DNA ligazla birleştirilir, bakteriye aktarılır ve kültürde çoğaltılır.' },
+  { s: 'Gen klonlamada restriksiyon enzimi ve DNA ligazın görevleri sırasıyla hangisidir?',
+    c: ['Birleştirmek – kesmek', 'Çoğaltmak – kesmek', 'Kesmek – birleştirmek', 'Kesmek – çoğaltmak'], d: 2,
+    a: 'Restriksiyon enzimi DNA’yı keser; DNA ligaz kesilen parçaları birleştirir.' },
+  { s: 'Elektroforezde jelin başlangıcından en uzağa giden bantlar için ne söylenebilir?',
+    c: ['En uzun DNA parçalarıdır', 'En kısa DNA parçalarıdır', 'RNA parçalarıdır', 'Protein parçalarıdır'], d: 1,
+    a: 'Kısa DNA parçalarının hareketi uzun olanlara göre daha hızlıdır; bu yüzden daha uzağa giderler.' },
+  { s: 'Bir babalık testinde çocuğun DNA bantlarından anneden gelmeyenlerin tamamı olası babada da bulunuyor. Bu sonuç neyi gösterir?',
+    c: ['Olası babanın biyolojik baba olabileceğini', 'Annenin biyolojik anne olmadığını', 'Çocuğun tek yumurta ikizi olduğunu', 'Testin hatalı olduğunu'], d: 0,
+    a: 'Çocuğun her bandı ya anneden ya babadan gelir; anneden gelmeyen bantların hepsi olası babada varsa o kişi biyolojik baba olabilir.' },
+  { s: 'Kök hücreler için hangisi yanlıştır?',
+    c: ['Henüz farklılaşmamış hücrelerdir', 'Sınırsız bölünebilir ve kendini yenileyebilir', 'Organ ve dokulara dönüşebilir', 'Tüm kök hücre türleri bir organizmayı oluşturabilir'], d: 3,
+    a: 'Yalnızca embriyonik kök hücreler tek başına bir organizmayı oluşturabilir.' },
+  { s: 'Kök hücre tedavisini sınırlayan etkenlerden biri hangisidir?',
+    c: ['Kök hücrelerin bölünememesi', 'Nakledilen kök hücrelerin dokuda kanser oluşturma riski', 'Kordon kanının saklanamaması', 'Kök hücrelerin yalnızca bitkilerde bulunması'], d: 1,
+    a: 'İnsan denemelerinin yetersizliği ve nakledilen kök hücrelerin kanser oluşturma riski tedaviyi sınırlar.' },
+  { s: 'Dolly’nin klonlanmasında meme hücresinin çekirdeği ile çekirdeği çıkarılmış yumurta nasıl kaynaştırılmıştır?',
+    c: ['UV ışınıyla', 'Elektrik akımıyla', 'Restriksiyon enzimiyle', 'Sıvı azotla'], d: 1,
+    a: 'Çekirdek elektrik akımıyla yumurtaya yerleştirilip kaynaştırılır; elektrik akımı bölünmeyi de başlatır.' },
+  { s: 'Kısa yaşam döngüsü, laboratuvarda yetiştirilebilme ve genom haritasının çıkarılmış olması hangi canlıların seçiminde aranan özelliklerdir?',
+    c: ['Transgenik canlıların', 'Klon canlıların', 'Model organizmaların', 'Melez canlıların'], d: 2,
+    a: 'Bunlar model organizma seçiminde önemli olan ölçütlerdir.' },
+  { s: 'İnsanınkine benzer genlere sahip ama genomu daha küçük olduğu için kullanılan balon balığı (Fugu) hangi gruptandır?',
+    c: ['Genetik model organizma', 'Deneysel model organizma', 'Genomik model organizma', 'Transgenik organizma'], d: 2,
+    a: 'Fugu rubripes genomik model organizmalara örnektir.' },
+  { s: 'Hücrelerin virüslere karşı oluşturduğu, önceleri binlerce litre kandan yalnızca birkaç gram elde edilebilen protein yapılı savunma maddesi hangisidir?',
+    c: ['İnsülin', 'Eritropoietin', 'Büyüme hormonu', 'İnterferon'], d: 3,
+    a: 'İnterferon bugün DNA teknolojisiyle bakterilere üretilerek daha ucuz ve daha çok elde edilir.' },
+  { s: 'Biyoteknolojik çalışmaların doğayı ve insan yaşamını etkilememesi için ülkelerce yasal denetim altına alınmasına ne denir?',
+    c: ['Biyoetik', 'Biyogüvenlik', 'Gen terapisi', 'Biyolojik çeşitlilik'], d: 1,
+    a: 'Biyogüvenlik risklerin değerlendirilmesi ve yasal denetimdir; biyoetik ise ahlaki ve sosyal sorunlarla ilgilenir.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function cevrim(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z;
+  if (aktifBolum === 'gen') gkAdim(dt);
+  if (aktifBolum === 'parmak') { piAdim(dt); if (pcr.t < 1) { pcr.t = Math.min(1, pcr.t + dt / 0.6); pcrCiz(); } }
+  if (aktifBolum === 'kok') { kok.t += dt; kokCiz(); }
+  if (aktifBolum === 'dolly') doAdim(dt);
+  requestAnimationFrame(cevrim);
+}
+// Kontrol için: #bolum=gen
+(function () {
+  var h = location.hash, b = h.match(/bolum=(\w+)/);
+  if (b) adimaGit(b[1]);
+})();
+requestAnimationFrame(cevrim);
+</script>
+</body>
+</html>
