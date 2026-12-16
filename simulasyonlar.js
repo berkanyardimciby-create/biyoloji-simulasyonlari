@@ -59,6 +59,7 @@ const SIMULASYONLAR = [
   { id: "embriyonik-gelisim", baslik: "Embriyonik Gelişim", aciklama: "Döllenmeden doğuma: bölünme, blastula, gastrula ve organ oluşumunu haftalara göre izle.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
   { id: "bitkilerde-eseyli-ureme", baslik: "Bitkilerde Eşeyli Üreme", aciklama: "Çiçeğin kısımları, tozlaşma, döllenme, tohum ve meyve oluşumu.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
   { id: "madde-donguleri", baslik: "Madde Döngüleri", aciklama: "Su, karbon ve azot döngüsünde bir halkayı kaldır, sistemin nasıl bozulduğunu gör.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "planlanan" },
+  { id: "bobrekte-suzulme", baslik: "Böbrekte Süzülme ve Geri Emilim", aciklama: "Kan nefronda nasıl süzülür, hangi maddeler geri emilir, idrar nasıl oluşur? Böbreğin iç dengeyi korumadaki rolünü izle.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
   { id: "seker-metabolizmasi", baslik: "İnsanda Şeker Metabolizması", aciklama: "İnsülin-glukagon dengesi; tip 1 ve tip 2 diyabet senaryoları.", sinif: 11, tema: "homeostazi", tur: "Model", durum: "planlanan" },
 
   // ---- Program dışı (Meraklısına) ----
