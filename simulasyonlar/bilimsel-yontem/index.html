@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biyoloji ve Bilimsel Yöntem</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s9-acik);color:var(--s9-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s9-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s9-yazi)}
+.onbilgi a,.yonlendir a,.metin a{color:var(--s9-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{background:var(--s9-acik);border-left:4px solid var(--s9);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.kitapdisi{background:#F3EEFB;border-left:4px solid #7A5BB5;border-radius:10px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:12px 0 0;max-width:900px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-size:14px}
+.adimlar button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s9)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s9-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s9);background:var(--s9-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.ana{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.on{background:var(--s9-acik);border-color:var(--s9);color:var(--s9-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kaydirici{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;font-weight:600;color:var(--metin-2)}
+.kaydirici input[type=range]{flex:1;min-width:180px;height:44px;accent-color:var(--s9)}
+.kaydirici output{min-width:70px;font-family:var(--yazi-baslik);font-size:18px;color:var(--s9-yazi)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);touch-action:manipulation}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+.foto{margin:12px 0 0}
+.foto img{display:block;max-width:100%;width:auto;height:auto;max-height:260px;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14.5px;color:var(--metin-2);margin-top:6px;max-width:640px}
+.ana-foto img{max-height:none;width:100%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s9-yazi)}
+
+/* kartlar */
+.ozellikler{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz>b{display:block;color:var(--s9-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{color:var(--metin)}
+.oz .ik{font-size:24px;float:left;margin:0 8px 0 0;line-height:1}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px}
+.madde .sec2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:0 4px}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* zaman çizelgesi */
+.zaman{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 12px}
+@media (max-width:700px){.zaman{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zaman button{min-height:54px;border-radius:12px;border:1px solid var(--cizgi-2);background:#fff;cursor:pointer;color:var(--metin-2);font-weight:600;font-size:13.5px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.zaman button b{font-family:var(--yazi-baslik);font-size:15px;color:var(--s9-yazi)}
+.zaman button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.zaman button.on b{color:#fff}
+.zaman button.gordu:not(.on){background:var(--s9-acik)}
+.donem{font-size:13px;font-weight:700;color:var(--metin-3);margin:2px 0 4px;letter-spacing:.02em}
+.kesif h3{font-size:21px;color:var(--s9-yazi);margin:0 0 2px}
+.kesif .yil{font-family:var(--yazi-baslik);font-weight:700;color:var(--metin-3)}
+.kisiler{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kisiler span{background:#fff;border:1px solid var(--cizgi);border-radius:999px;padding:4px 10px;font-size:14.5px;font-weight:600;color:var(--metin)}
+.kisiler span i{font-style:normal;color:var(--metin-3);font-weight:500}
+
+/* sıralama oyunu */
+.havuz{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.havuz button{min-height:48px;padding:6px 14px;border-radius:12px;border:2px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin);cursor:pointer;text-align:left}
+.havuz button.hata{animation:salla .35s;border-color:#C0392B;background:#FBE9E7}
+@keyframes salla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.dizi{display:grid;gap:6px;margin:8px 0;counter-reset:d}
+.dizi div{border:2px solid #2E7D3A;background:#F1F9F1;border-radius:12px;padding:8px 12px;font-weight:600;color:#1B5326;display:flex;gap:10px;align-items:baseline}
+.dizi div::before{counter-increment:d;content:counter(d);display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#2E7D3A;color:#fff;font-size:14px}
+.dizi div small{font-weight:500;color:var(--metin-2)}
+.dizi div.bos{border:2px dashed var(--cizgi-2);background:#fff;color:var(--metin-3);font-weight:500;min-height:44px;align-items:center}
+.dizi div.bos::before{background:var(--cizgi);color:var(--metin-3)}
+.dizi div.yeni{animation:yerles .35s}
+@keyframes yerles{from{transform:scale(.96);opacity:.4}}
+.havuz.izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.havuz.izgara button{width:100%;text-align:center}
+.havuz:empty{display:none}
+.sira-baslik{font-size:14px;font-weight:700;color:var(--metin-3);margin:12px 0 2px;letter-spacing:.02em}
+
+/* yöntem basamakları */
+.basamak-liste{display:grid;gap:6px;margin:8px 0}
+.basamak-liste button{min-height:48px;text-align:left;border-radius:12px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15.5px;color:var(--metin-2);cursor:pointer;padding:6px 12px;display:flex;gap:10px;align-items:center}
+.basamak-liste button .no{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-size:14px}
+.basamak-liste button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.basamak-liste button.on .no{background:#fff;color:var(--s9)}
+.ornek-kutu{border:1px solid var(--cizgi);border-left:6px solid var(--s9);border-radius:12px;padding:10px 14px;background:#fff;font-size:16px;color:var(--metin-2)}
+.ornek-kutu b.bas{display:block;color:var(--s9-yazi);font-size:17px;margin-bottom:4px}
+.ornek-kutu .guve{margin-top:8px;background:var(--kart-acik);border-radius:10px;padding:8px 10px}
+
+/* güve deneyi */
+.cubuklar{display:grid;gap:8px;margin:10px 0 0}
+.cubuk{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;font-weight:600;font-size:15px;color:var(--metin-2)}
+.cubuk .yol{height:26px;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:8px;overflow:hidden}
+.cubuk .dol{height:100%;border-radius:7px;transition:width .3s}
+.cubuk output{font-family:var(--yazi-baslik);font-size:18px;color:var(--metin)}
+.tablo-kap{overflow-x:auto;margin:8px 0 12px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s9-acik);color:var(--s9-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+table.genis{min-width:640px}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+
+.degiskenler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 0}
+@media (max-width:640px){.degiskenler{grid-template-columns:1fr}}
+.dg{border-radius:14px;padding:12px 16px;font-size:16.5px;color:var(--metin-2);display:flex;flex-direction:column;gap:4px}
+.dg .ad{font-family:var(--yazi-baslik);font-size:21px;font-weight:800}
+.dg .ornek{margin-top:4px;padding-top:6px;border-top:1px dashed currentColor;font-size:15.5px}
+.dg.bagimsiz{background:#E3F0FB;border:3px solid #1D5FA8}.dg.bagimsiz .ad{color:#123F66}
+.dg.bagimli{background:#FDF1E1;border:3px solid #C77A1E}.dg.bagimli .ad{color:#7A4508}
+/* söğüt */
+.otopark{margin:16px 0 6px;border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:var(--kart-acik)}
+.otopark h3{margin:0 0 8px}
+.akis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:a}
+@media (max-width:900px){.akis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.akis{grid-template-columns:1fr}}
+.akis>div{position:relative;background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--metin-2)}
+.akis>div b{display:block;color:var(--metin);font-size:15.5px;margin:2px 0 4px}
+.akis .no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#7A4508;color:#fff;font-weight:700;font-size:14px}
+@media (min-width:901px){.akis>div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:800;color:#7A4508;font-size:18px;z-index:1}}
+
+.gol-kap{position:relative;line-height:0}
+.gol-kap .pusula{position:absolute;top:10px;right:10px;width:clamp(84px,17%,124px);height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.kiyi{position:absolute;left:12px;line-height:1.2;background:rgba(255,255,255,.88);border-radius:8px;padding:3px 9px;font-weight:700;font-size:14px}
+.kiyi.kuzey{top:12px;color:#1B5326}.kiyi.guney{bottom:12px;color:#7A4508}
+
+.veri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.veri div{border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:8px 10px;text-align:center;font-size:14px;color:var(--metin-2)}
+.veri div b{display:block;font-family:var(--yazi-baslik);font-size:26px;color:var(--s9-yazi)}
+@media (max-width:560px){.veri{grid-template-columns:1fr 1fr}}
+blockquote.kayit{margin:10px 0;border-left:4px solid var(--cizgi-2);background:#fff;border-radius:0 10px 10px 0;padding:8px 12px;font-size:15.5px;color:var(--metin-2)}
+
+/* etik */
+.rapor-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.rapor{border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:10px 12px;font-size:15px;color:var(--metin-2)}
+.rapor b{display:block;color:var(--s9-yazi);font-size:16px;margin-bottom:4px}
+details.tartis{border:1px solid var(--cizgi);border-radius:12px;background:#fff;margin-top:8px}
+details.tartis summary{min-height:44px;display:flex;align-items:center;padding:6px 12px;font-weight:700;color:var(--s9-yazi);cursor:pointer}
+details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">9. sınıf · Yaşam</span>
+    <h1>Biyoloji ve Bilimsel Yöntem</h1>
+    <p class="giris">Biyoloji nasıl bu kadar gelişti? Akşemseddin'den mRNA aşılarına dönüm noktalarını gez; bilimin nasıl yapıldığını keşfet, kendi kontrollü deneyini kur ve bir araştırmanın etiğe uygun olup olmadığına karar ver.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi gerekmez:</b> 9. sınıfın ilk konusudur.</span>
+    <span>➡️ <b>Sonraki konu:</b> <a href="../canlilarin-ortak-ozellikleri/">Canlıların Ortak Özellikleri</a></span>
+    <span>🔬 <b>Kontrollü deney örnekleri:</b> <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a> · <a href="../koleoptil/">Koleoptil Yönelme Deneyi</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="biyoloji"><span class="no">2</span>Biyoloji neden önemli?</button>
+    <button data-adim="donum"><span class="no">3</span>Dönüm noktaları</button>
+    <button data-adim="doga"><span class="no">4</span>Bilimin doğası</button>
+    <button data-adim="yontem"><span class="no">5</span>Bilimsel yöntem</button>
+    <button data-adim="guve"><span class="no">6</span>Güve deneyi</button>
+    <button data-adim="sogut"><span class="no">7</span>Söğüt vakası</button>
+    <button data-adim="etik"><span class="no">8</span>Bilim etiği</button>
+    <button data-adim="sonuc"><span class="no">9</span>Sonuç</button>
+    <button data-adim="test"><span class="no">10</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="biyoloji">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BİYOLOJİ -->
+  <section class="bolum" id="b-biyoloji">
+    <div class="kart">
+      <h2>Biyoloji: yaşam bilimi</h2>
+      <p class="metin"><b>Biyoloji</b>, canlıların yapılarını ve işlevlerini inceleyerek yaşamın doğasının anlaşılmasına yardımcı olan bilim dalıdır. Canlıların birbirleriyle ve çevreleriyle nasıl etkileşime girdiğini inceleyen doğa bilimlerinin bir parçası olarak da tanımlanır. <span class="sayfa-no">(s. 17)</span></p>
+      <div class="ozellikler">
+        <div class="oz"><span class="ik">🩺</span><b>Sağlık</b><span>İnsan vücudunun yapı ve işlevinin anlaşılması, hastalıkların ve mekanizmalarının aydınlatılması, <b>yeni tedavi yöntemleri</b> biyolojinin katkısıyla gerçekleşir.</span></div>
+        <div class="oz"><span class="ik">🌳</span><b>Çevre</b><span>Ekosistemlerin canlı ve cansız bileşenleri arasındaki dengenin korunması, <b>biyolojik çeşitliliğin</b> sürdürülmesi, doğal kaynakların sürdürülebilir kullanımı.</span></div>
+        <div class="oz"><span class="ik">🌾</span><b>Tarım ve ekonomi</b><span>Tarımsal uygulamalarla <b>gıda üretiminin</b> ve tarımsal verimliliğin artırılması. Biyoloji hem ekonomik gelişme hem çevresel sürdürülebilirlik için önemlidir.</span></div>
+        <div class="oz"><span class="ik">🚀</span><b>Uzay araştırmaları</b><span>İnsan bedeninin uzaydaki zorlayıcı koşullara tepkisi incelenir. Bitkilerden ilham alınarak geliştirilen <b>MOXIE</b> (moksi) adlı cihaz karbondioksidi oksijene dönüştürebilir. Türkiye'nin ilk uzay yolcusu Alper Gezeravcı da Uluslararası Uzay İstasyonunda yaşam bilimleriyle ilgili deneyler yapmıştır. <span class="sayfa-no">(s. 16)</span></span></div>
+      </div>
+      <p class="metin">Biyoloji tek başına çalışmaz: uzay mühendisliği, astrofizik, uzay biyolojisi, uzay kimyası gibi farklı disiplinlerle birlikte gelişir. <span class="sayfa-no">(s. 16)</span></p>
+    </div>
+    <div class="kart">
+      <h3>Hangi alana katkı?</h3>
+      <p class="ince" style="margin:0">Her biyolojik çalışmanın en çok hangi alana katkı sağladığını seç.</p>
+      <div class="siniflar" id="sinif-alan"></div>
+      <p class="puan" id="sinif-alan-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="donum">Dönüm noktalarına geç →</button></div>
+  </section>
+
+  <!-- 3. DÖNÜM NOKTALARI -->
+  <section class="bolum" id="b-donum">
+    <div class="kart">
+      <h2>Biyolojinin dönüm noktaları</h2>
+      <p class="metin">Dönüm noktaları, insanlığın yaşamı ve doğayı anlama şeklini kökten değiştiren, kendisinden sonra gelen araştırmalara yön veren keşif ve buluşlardır. <span class="sayfa-no">(s. 17-19)</span> Bir yıla dokun; keşfi ve katkısını incele.</p>
+      <p class="donem">ZAMAN ÇİZELGESİ (eskiden yeniye)</p>
+      <div class="zaman" id="zaman"></div>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img id="kesif-img" src="01-aksemseddin.webp" width="1100" height="825" alt=""><figcaption id="kesif-alt"></figcaption></figure>
+        </div>
+        <div class="kesif" id="kesif"></div>
+      </div>
+      <div class="ozellikler" id="kesif-katki" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"></div>
+      <p class="ince" style="margin:6px 0 0">Kitap bu katkıları 1. Etkinlik'te öğrencinin araştırmasına bırakır (“İnsanlığa hangi katkıları sunmuştur?”, s. 20); burada kısa bir özet verilmiştir.</p>
+    </div>
+    <div class="kart">
+      <h3>Hangisi önce?</h3>
+      <p class="ince" style="margin:0">Aşağıdaki keşiflere <b>en eskisinden başlayarak</b> sırayla dokun. Yıllar gizli; yanlış sıradakini seçersen kutu sallanır.</p>
+      <div class="havuz" id="sira-havuz"></div>
+      <p class="sira-baslik">SENİN SIRALAMAN (eskiden yeniye)</p>
+      <div class="dizi" id="sira-dizi"></div>
+      <div class="satir"><button class="dugme" id="sira-yeni">↻ Başka keşiflerle dene</button><span class="puan" id="sira-puan"></span></div>
+    </div>
+    <div class="kart">
+      <h3>Kaynağın güvenilir mi?</h3>
+      <p class="metin" style="margin-top:0">Bir dönüm noktasını araştırırken bilginin güvenilirliğini kontrol et: Bilimsel makale mi? Hakem ya da editör değerlendirmesinden geçmiş mi? “.edu/.gov” uzantılı bir siteden mi? Uzman görüşü var mı? Alanındaki son gelişmeleri yansıtıyor mu? <span class="sayfa-no">(s. 20)</span></p>
+      <div class="siniflar" id="sinif-kaynak"></div>
+      <p class="puan" id="sinif-kaynak-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="doga">Bilimin doğasına geç →</button></div>
+  </section>
+
+  <!-- 4. BİLİMİN DOĞASI -->
+  <section class="bolum" id="b-doga">
+    <div class="kart">
+      <h2>Bilim ve bilimin doğası</h2>
+      <p class="metin">Bilimin tek ve tam bir tanımı yoktur. Genel olarak <b>bilim</b>, evrendeki olaylara ve merak edilen sorulara yanıt arama sürecinde sistematik bilgi edinme ve bu bilgileri güvenilir ve geçerli biçimde açıklamadır. <b>Bilimin doğası</b>; bilimsel araştırmaların nasıl yapıldığını, bilimsel bilginin nasıl elde edilip değerlendirildiğini ve toplumda nasıl kullanıldığını açıklayan kavramdır. <span class="sayfa-no">(s. 22-23)</span></p>
+      <div class="ozellikler" id="doga-kartlar"></div>
+    </div>
+    <div class="kart">
+      <h3>Örnek olay: DNA'nın yapısının keşfi</h3>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="06-dna.webp" width="1100" height="825" loading="lazy" alt="Laboratuvarda metal çubuklardan yapılmış çift sarmal DNA modeli; arkadaki ışıklı panoda X ışını kırınım fotoğrafı"><figcaption>Franklin'in X ışını kırınım çalışması (panoda) ve Watson ile Crick'in çift sarmal modeli. Temsilî, yapay zekâ ile üretilmiştir.</figcaption></figure>
+        </div>
+        <div>
+          <div class="serit" id="dna-serit">
+            <button data-k="degis" class="on">Değişebilirlik</button>
+            <button data-k="cikarim">Çıkarım</button>
+            <button data-k="bakis">Farklı bakış açıları</button>
+          </div>
+          <div class="ornek-kutu" id="dna-metin"></div>
+          <p class="ince">Bilimin doğasını bilmek, yazılı ve görsel basında çıkan yeni iddiaları doğrudan kabul etmek yerine bilimsel olarak değerlendirmeyi sağlar. <span class="sayfa-no">(s. 24)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Doğru mu, yanlış mı?</h3>
+      <p class="ince" style="margin:0">Bilimin doğasıyla ilgili her ifadeyi değerlendir.</p>
+      <div class="siniflar" id="sinif-doga"></div>
+      <p class="puan" id="sinif-doga-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="yontem">Bilimsel yönteme geç →</button></div>
+  </section>
+
+  <!-- 5. BİLİMSEL YÖNTEM -->
+  <section class="bolum" id="b-yontem">
+    <div class="kart">
+      <h2>Bilimsel yöntem basamakları</h2>
+      <p class="metin"><b>Bilimsel yöntem</b>; araştırma sorularının test edilmesi, gözlemlerin yapılması ve sonuçların analiz edilmesi yoluyla bilginin artmasını sağlayan bir süreçtir. Bilimde evrensel olarak kabul edilen <b>tek bir yöntem yoktur</b>; aşağıdaki basamaklar biyoloji, fizik, kimya gibi temel bilimlerde genellikle tercih edilen yoldur. <span class="sayfa-no">(s. 24-25)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="guve.webp" width="1100" height="825" loading="lazy" alt="Ağaç gövdesinde iki güve: birinin kanatlarında baykuş gözüne benzeyen halkalı desenler var, diğeri desensiz kahverengi; yanda dalda küçük bir kuş, yukarıda bir baykuş"><figcaption>Kitaptaki örnek: kanatlarında baykuş gözüne benzeyen desenler olan güve, desensiz güve, onları avlayabilecek küçük bir kuş ve kuşları avlayan baykuş. Yapay zekâ ile üretilmiştir.</figcaption></figure>
+        </div>
+        <div>
+          <div id="yontem-oyun">
+            <h3 style="margin-top:0">Önce sırala</h3>
+            <p class="ince" style="margin:0">Basamaklara doğru sırayla dokun. Hepsi yerleşince her basamağın güve örneğini açabilirsin.</p>
+            <div class="havuz izgara" id="yontem-havuz"></div>
+            <p class="sira-baslik">SENİN SIRALAMAN</p>
+            <div class="dizi" id="yontem-dizi"></div>
+          </div>
+          <div id="yontem-gezgin" hidden>
+            <h3 style="margin-top:0">Güve örneğiyle basamaklar</h3>
+            <div class="basamak-liste" id="yontem-liste"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ornek-kutu" id="yontem-metin" hidden style="margin-top:12px"></div>
+    </div>
+    <div class="kart">
+      <h3>Sonuç hipotezi desteklemezse?</h3>
+      <div class="iki">
+        <div class="sahne"><svg id="svg-dongu" viewBox="0 0 680 422" role="img" aria-label="Bilimsel yöntem akış şeması"></svg></div>
+        <div>
+          <div class="serit" id="dongu-serit">
+            <button data-k="destek" class="on">✓ Sonuçlar hipotezi destekliyor</button>
+            <button data-k="destekyok">✗ Sonuçlar hipotezi desteklemiyor</button>
+          </div>
+          <p class="metin" id="dongu-metin" style="margin-top:0"></p>
+          <div class="ozellikler" style="grid-template-columns:1fr">
+            <div class="oz"><b>Hipotez</b><span>Bir durumun ya da olayın nedeninin, bağlantısının veya sonucunun açıklanması için sunulan önerme. <b>Test edilebilir</b>, doğruluğu ya da yanlışlığı gösterilebilir olmalıdır.</span></div>
+            <div class="oz"><b>Tahmin</b><span>Hipotez test edilmeden önce hipotezden akıl yürütme yoluyla çıkarılan sonuç. Çoğu zaman “…ise …” biçimindedir.</span></div>
+            <div class="oz"><b>Çıkarım</b><span>Bilimsel çalışma sürecinde elde edilen verilerin yorumlanması.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="guve">Güve deneyine geç →</button></div>
+  </section>
+
+  <!-- 6. GÜVE DENEYİ -->
+  <section class="bolum" id="b-guve">
+    <div class="kart">
+      <h2>Kontrollü deney: göz desenleri işe yarıyor mu?</h2>
+      <p class="metin"><b>Hipotez:</b> Göz desenleri güveyi yiyebilecek avcıları uzaklaştırır. <b>Tahmin:</b> Bir güvenin kanatlarında göz desenleri varsa avcı kuşlar güveyi yemekten kaçınır. Bunu sınamak için <b>eşit sayıda</b> benekli ve beneksiz güve, avcı kuşların olduğu ortamda bir süre bekletilir; sonra kalan güveler sayılır. <span class="sayfa-no">(s. 26)</span></p>
+      <div class="iki">
+        <div>
+          <div class="sahne"><svg id="svg-guve" viewBox="0 0 680 420" role="img" aria-label="Ağaç gövdesindeki güveler ve avcı kuş"></svg></div>
+          <p class="altyazi" id="guve-altyazi"></p>
+        </div>
+        <div>
+          <div class="kaydirici"><label for="guve-n">Her gruptan güve</label><input type="range" id="guve-n" min="6" max="14" step="1" value="10"><output id="guve-n-o">10</output></div>
+          <div class="kaydirici"><label for="guve-s">Kuş saldırısı</label><input type="range" id="guve-s" min="8" max="24" step="1" value="14"><output id="guve-s-o">14</output></div>
+          <div class="serit" id="guve-senaryo" style="margin-top:10px">
+            <button data-k="gercek" class="on">Doğada gözlenen</button>
+            <button data-k="etkisiz">Desen işe yaramasaydı</button>
+          </div>
+          <div class="satir">
+            <button class="dugme ana" id="guve-basla">▶ Deneyi başlat</button>
+            <button class="dugme" id="guve-hiz">Hız: 1×</button>
+            <button class="dugme" id="guve-kur">↺ Yeniden kur</button>
+          </div>
+          <div class="cubuklar">
+            <div class="cubuk"><span>🟠 Göz desenli</span><div class="yol"><div class="dol" id="cb-desen" style="background:#C98A3A;width:100%"></div></div><output id="cb-desen-o">10</output></div>
+            <div class="cubuk"><span>🟤 Desensiz</span><div class="yol"><div class="dol" id="cb-duz" style="background:#7A6650;width:100%"></div></div><output id="cb-duz-o">10</output></div>
+          </div>
+          <div class="durum" id="guve-durum">Deneyi başlat; kuşların hangi güveleri yediğini izle.</div>
+        </div>
+      </div>
+      <h3 style="margin-top:16px">Deneme kayıtları</h3>
+      <div class="tablo-kap">
+        <table class="ozet"><thead><tr><th>Deneme</th><th>Senaryo</th><th>Başlangıç (her grup)</th><th>Kalan göz desenli</th><th>Kalan desensiz</th></tr></thead><tbody id="guve-tablo"><tr><td colspan="5" class="ince">Henüz deneme yok. Birkaç kez tekrarla: tek bir deneme şansa bağlı olabilir.</td></tr></tbody></table>
+      </div>
+      <p class="kitapdisi">🟣 <b>Kitapta yok:</b> Kuşların güveyi yeme olasılıkları ve sayılar bu canlandırma için seçilmiştir; ezberlenmez. Akılda tutulacak olan: göz desenli güveler avcı kuşlar tarafından <b>daha az avlanır</b>.</p>
+    </div>
+    <div class="kart">
+      <h3>Deneyin değişkenleri</h3>
+      <div class="degiskenler">
+        <div class="dg bagimsiz"><b class="ad">Bağımsız değişken</b><span>Araştırmacının <b>değiştirdiği</b> ve etkisini araştırdığı değişken.</span><span class="ornek">🦋 Güvede: <b>göz deseni olup olmaması</b></span></div>
+        <div class="dg bagimli"><b class="ad">Bağımlı değişken</b><span>Bağımsız değişkene <b>bağlı olarak değişen</b> değişken.</span><span class="ornek">🦋 Güvede: <b>kalan güve sayısı</b></span></div>
+      </div>
+      <p class="ince" style="margin:6px 0 14px">Kitaptaki tanımlar. <span class="sayfa-no">(s. 26)</span></p>
+      <div id="guve-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sogut">Söğüt vakasına geç →</button></div>
+  </section>
+
+  <!-- 7. SÖĞÜT VAKASI -->
+  <section class="bolum" id="b-sogut">
+    <div class="kart">
+      <h2>Söğüt ağaçlarının gizemi</h2>
+      <p class="metin">Aynı su kaynağından beslenen, aynı toprak yapısına sahip bir gölün kuzey kıyısındaki söğütlerin hepsi gür ve sağlıklı; güney kıyısındakilerde ise hastalık, yapraklarda sararma, erken dökülme ve gelişim geriliği var. <span class="sayfa-no">(s. 27)</span></p>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><div class="gol-kap"><img src="sogut.webp" width="1100" height="825" loading="lazy" alt="Kuşbakışı göl: üst kıyıda gür yeşil söğütler; alt kıyıda sararmış söğütler, yeni bir otopark ve otoparktan göle inen drenaj kanalı"><svg class="pusula" viewBox="0 0 120 120" role="img" aria-label="Yön: yukarısı kuzey, aşağısı güney"><circle cx="60" cy="60" r="57" fill="rgba(255,255,255,.92)" stroke="#55605A" stroke-width="2"/><polygon points="60,30 68,60 52,60" fill="#C0392B"/><polygon points="60,90 68,60 52,60" fill="#55605A"/><polygon points="90,60 60,66 60,54" fill="#B9C2BC"/><polygon points="30,60 60,66 60,54" fill="#B9C2BC"/><circle cx="60" cy="60" r="4.5" fill="#fff" stroke="#55605A" stroke-width="1.5"/><text x="60" y="25" text-anchor="middle" font-size="22" font-weight="800" fill="#C0392B" font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">K</text><text x="60" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="#16211C" font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">G</text><text x="106" y="67" text-anchor="middle" font-size="18" font-weight="700" fill="#55605A" font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">D</text><text x="14" y="67" text-anchor="middle" font-size="18" font-weight="700" fill="#55605A" font-family="Inter, system-ui, Segoe UI, Arial, sans-serif">B</text></svg><span class="kiyi kuzey">Kuzey kıyısı</span><span class="kiyi guney">Güney kıyısı</span></div><figcaption>Üstte kuzey kıyısı, altta güney kıyısı. Güneyde yeni yapılan otopark ve göle inen drenaj hattı görülüyor. Yapay zekâ ile üretilmiştir.</figcaption></figure>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Bilim insanının gözlem kaydı</h3>
+          <div class="veri">
+            <div><b>400</b>kuzeydeki söğüt (hepsi sağlıklı)</div>
+            <div><b>80</b>güneydeki söğüt</div>
+            <div><b>60</b>güneyde hastalıklı</div>
+            <div><b>42</b>hastalıklı ve drenaja yakın</div>
+            <div><b>↓</b>yaprakta klorofil</div>
+            <div><b>⚠</b>kök emici tüylerinde bozulma</div>
+          </div>
+          <blockquote class="kayit">“…hastalıklı ağaçların %70'inin (42 ağaç) gölün güney kıyısına yeni inşa edilen otoparkın zemininden sızan araç atık sularının ulaştığı drenaj hattına yakın bölgelerde yer aldığı görülmüştür.” <span class="sayfa-no">(s. 27)</span></blockquote>
+        </div>
+      </div>
+      <div class="otopark">
+        <h3>🚗 Bir otopark söğütlere nasıl zarar verebilir?</h3>
+        <div class="akis">
+          <div><span class="no">1</span><b>Araçlar iz bırakır</b>Park eden araçlardan zemine motor yağı ve yakıt damlar; lastik ve fren aşınmasından ağır metal içeren tozlar dökülür.</div>
+          <div><span class="no">2</span><b>Yağmur hepsini yıkar</b>Asfalt suyu toprağa geçirmez. Yağmur suyu bu kirleri toplayarak yüzeyden akar.</div>
+          <div><span class="no">3</span><b>Drenaj tek yere taşır</b>Kirli su drenaj hattında toplanır ve hattın ulaştığı bölgeye, yani güney kıyısına yoğun biçimde ulaşır.</div>
+          <div><span class="no">4</span><b>Kökler zarar görür</b>Söğütler bu suyu kökleriyle alır. Kök emici tüyleri bozulur; su ve mineral alımı azalır.</div>
+          <div><span class="no">5</span><b>Yapraklar sararır</b>Klorofil azalır, yapraklar sararıp erken dökülür, gelişim geriler.</div>
+        </div>
+        <p class="kitapdisi" style="max-width:none">🟣 <b>Kitapta bu ayrıntılar yok:</b> Kitap yalnızca “motorlu taşıt atıkları içeren kimyasal sular”, yapraktaki “ağır metal oranı”, klorofil azalması ve kök emici tüylerindeki bozulmadan söz eder <span class="sayfa-no">(s. 27-28)</span>. Yukarıdaki adımlar bu ifadeleri anlamana yardım etmek içindir; ezberlenmez. Unutma: bu açıklama henüz <b>deneyle sınanmadı</b>.</p>
+      </div>
+      <div class="siniflar" id="sogut-hesap" style="grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:4px 16px;border:0"></div>
+    </div>
+    <div class="kart">
+      <h3>Hipotezi sınayan kontrollü deney</h3>
+      <p class="metin" style="margin-top:0"><b>Hipotez:</b> Drenaj hattına yakın söğütler, otoparktan sızan ve motorlu taşıt atıkları içeren kimyasal suları kökleriyle alır; yapraklarında klorofil kaybı yaşanır ve bitkiler hastalanır. Laboratuvarda <b>özdeş genç söğüt fidanları</b> ikiye ayrılır: biri normal göl suyuyla, diğeri otopark drenajından alınan atık su karışımlı göl suyuyla sulanır. <span class="sayfa-no">(s. 28)</span></p>
+      <div class="iki">
+        <div>
+          <div class="sahne"><svg id="svg-fidan" viewBox="0 0 680 330" role="img" aria-label="Kontrol ve deney grubundaki söğüt fidanları"></svg></div>
+          <div class="kaydirici"><label for="fidan-gun">Geçen süre</label><input type="range" id="fidan-gun" min="0" max="30" step="1" value="0"><output id="fidan-gun-o">0. gün</output></div>
+        </div>
+        <div>
+          <div class="serit" id="fidan-senaryo">
+            <button data-k="destek" class="on">Sonuç hipotezi destekliyorsa</button>
+            <button data-k="destekyok">Desteklemiyorsa</button>
+          </div>
+          <p class="metin" id="fidan-metin" style="margin-top:0"></p>
+          <p class="kitapdisi">🟣 <b>Kitapta yok:</b> Kitap bu deneyin sonucunu vermez; çizimdeki gün sayısı ve sararma yalnızca iki olası sonucu karşılaştırmak için seçilmiştir.</p>
+        </div>
+      </div>
+      <h3 style="margin-top:16px">Hangisi hangi değişken?</h3>
+      <div class="siniflar" id="sinif-degisken"></div>
+      <p class="puan" id="sinif-degisken-puan" style="margin:12px 0 0"></p>
+      <p class="yonlendir">🔍 Bilim insanları bir sonuca varmak için <b>asla tek bir kanıtla yetinmez</b>. Söğütler fark edilmeyen başka bir nedenle de (o bölgeye özgü bir mantar enfeksiyonu ya da taban suyu seviyesinin farkı gibi) hastalanmış olabilir; bu yüzden farklı kontrollü deneylerle yeni kanıtlar aramaya devam ederler. <span class="sayfa-no">(s. 28)</span></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="etik">Bilim etiğine geç →</button></div>
+  </section>
+
+  <!-- 8. BİLİM ETİĞİ -->
+  <section class="bolum" id="b-etik">
+    <div class="kart">
+      <h2>Bilim etiği</h2>
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto" style="margin-top:0"><img src="etik.webp" width="1100" height="825" loading="lazy" alt="Hastanede cam bölmeli izolasyon odasında yatağında oturan genç bir gönüllü; camın dışında koruyucu giysili bir doktor not tutuyor"><figcaption>Doktor gözetimindeki gönüllü (temsilî). Yapay zekâ ile üretilmiştir.</figcaption></figure>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Örnek olay: “Human Challenge” (Humın çelınç)</h3>
+          <p class="metin" style="margin-top:0">2021'de İngiltere'de COVID-19 için onaylanan bir araştırmada 18-30 yaş arasındaki <b>36 sağlıklı gönüllüye</b>, kontrollü koşullarda bilerek canlı SARS-CoV-2 verildi. Amaç; bulaşma için gereken en düşük dozu belirlemek, bağışıklık sisteminin ilk saatlerdeki tepkisini incelemek ve aşı-tedavi çalışmalarını hızlandırmaktı. Gönüllüler özel hava filtreli birimde 14 gün izole edildi, sürekli doktor gözetiminde tutuldu ve yaklaşık 4.500 sterlin ödeme aldı. <span class="sayfa-no">(s. 30)</span></p>
+          <p class="metin">Araştırma tartışmalara yol açtı: virüsün gençlerde uzun vadeli etkileri henüz bilinmiyordu. Bazı uzmanlar sağlıklı bireylerin bilerek enfekte edilmesinin tıbbın temel etik ilkeleriyle çelişebileceğini; bazı araştırmacılar ise çalışmanın milyonlarca insanın yaşamını korumaya katkı sağlayabileceğini savundu.</p>
+          <details class="tartis"><summary>💬 Yüksek ödeme, gönüllünün kararını etkiler mi?</summary><div>Gönüllü olmanın şartı, riskleri bilerek ve <b>baskı altında kalmadan</b> karar vermektir (gönüllü onamı). Yüksek bir ödeme, parasal ihtiyacı olan birinin riskleri olduğundan küçük görmesine yol açabilir; bu da hem gönüllülüğü hem de yükün herkes arasında adil dağılmasını (adalet) tartışmalı hâle getirir. Karşı görüş: ödeme, katılımcının zamanının ve katlandığı zorluğun karşılığıdır. Sen hangisine daha yakınsın?</div></details>
+          <details class="tartis"><summary>💬 Acil durumda etik kurallar esnetilebilir mi?</summary><div>Bir tarafta <b>bireysel haklar</b> (gönüllünün sağlığı, bilgilendirilmesi, istediği an çekilebilmesi), diğer tarafta <b>toplumsal yarar</b> (aşının daha hızlı geliştirilmesi) vardır. Bu tür kararlar bilim insanlarının tek başına değil, etik kurulların denetiminde verilir. Görüşünü bu iki tarafı karşılaştırarak gerekçelendir.</div></details>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Örnek olay: dönem ödevi raporları</h3>
+      <p class="metin" style="margin-top:0">Bir biyoloji öğretmeni dörder kişilik üç gruba ödev verdi: doğal yaşam parkında beş yabani hayvanı gözlemlemek ve fotoğraflamak, güvenilir kaynaklardan bilgi toplamak, hayvanların doğal yaşam alanlarından uzak tutulmasıyla ilgili 10 ziyaretçiye anket uygulamak ve hepsini raporlayıp sunmak. Öğretmen raporlarda şunları fark etti. <span class="sayfa-no">(s. 31)</span></p>
+      <p class="ince" style="margin:0">Her bulgu bilim etiğine uygun mu, aykırı mı?</p>
+      <div class="siniflar" id="sinif-etik"></div>
+      <p class="puan" id="sinif-etik-puan" style="margin:12px 0 0"></p>
+      <p class="kitapdisi">🟣 <b>Kitapta bu adlarla geçmez, ezberlenmez:</b> Başkasının emeğini kaynak göstermeden kendininmiş gibi kullanmaya bilim dünyasında <i>intihal</i>, verileri değiştirmeye ya da hiç toplanmamış veri yazmaya <i>veri çarpıtma / uydurma</i> denir.</p>
+    </div>
+    <div class="kart">
+      <h3>Kontrol noktası: D mi, Y mi?</h3>
+      <p class="ince" style="margin:0">Kitaptaki ifadeleri değerlendir; yanlış olanların doğrusunu oku. <span class="sayfa-no">(s. 32)</span></p>
+      <div class="siniflar" id="sinif-dy"></div>
+      <p class="puan" id="sinif-dy-puan" style="margin:12px 0 0"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 9. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve gözlemin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+
+      <h3 style="margin-top:22px">Bilimsel yöntem basamakları ve güve örneği</h3>
+      <div class="tablo-kap">
+        <table class="ozet genis">
+          <thead><tr><th>Basamak</th><th>Ne yapılır?</th><th>Güve örneğinde</th></tr></thead>
+          <tbody id="ozet-yontem"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul>
+        <li><b>Hücre teorisi:</b> bütün canlılar hücrelerden oluşur; yeni hücreler önceden var olan hücrelerden meydana gelir; hücre canlılığın temel yapısal ve işlevsel birimidir. <span class="sayfa-no">(s. 98)</span></li>
+        <li>Biyoloji; sağlık, çevre, tarım, ekonomi ve uzay araştırmalarına katkı sağlar. Penisilin, DNA'nın çift sarmal yapısı, PCR, CRISPR-Cas ve mRNA aşıları gibi <b>dönüm noktaları</b> sonraki araştırmalara yön vermiştir.</li>
+        <li>Bilimsel bilgi <b>değişebilir</b>; sosyal ve kültürel yapıdan etkilenir; gözlem ve çıkarıma dayanır; bilim insanının bakış açısı yorumu etkileyebilir. <b>Teori ve kanun</b> arasında hiyerarşi yoktur: kanun “nasıl”, teori “neden” sorusuna cevap arar.</li>
+        <li>Bilimde <b>tek bir yöntem yoktur</b>. Hipotez test edilebilir olmalıdır; kontrollü deneyde bağımsız değişken değiştirilir, bağımlı değişken ölçülür, diğer koşullar sabit tutulur.</li>
+        <li>Veriler hipotezi desteklemezse hipotez gözden geçirilir; destekliyorsa sonuçlar raporlanıp bilim çevrelerine duyurulur. Tek kanıtla yetinilmez.</li>
+        <li><b>Bilim etiği:</b> veriler değiştirilmez, desteklemeyen veriler gizlenmez, kaynak gösterilir, katkısı olmayan kişi rapora yazılmaz, gönüllüler bilgilendirilir ve korunur.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 10. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">9. Sınıf Biyoloji · 1. Tema: Yaşam · 1.1 Biyolojinin Önemi ve Dönüm Noktaları · 1.2 Bilimin Doğası ve Bilimsel Araştırma Süreçleri · 1.3 Bilim Etiği. Kavramlar, örnek olaylar ve sayfa numaraları MEB 9. sınıf Biyoloji ders kitabına göredir. Bilim insanı ve sahne görselleri temsilîdir, yapay zekâ ile üretilmiştir; şema ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+
+/* ---------- ortak çizim parçaları ---------- */
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function kutu(x, y, w, h, t, o) {
+  o = o || {};
+  var s = '<g' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + '><rect x="' + f(x - w / 2) + '" y="' + f(y - h / 2) + '" width="' + f(w) + '" height="' + f(h) + '" rx="12" fill="' + (o.z || '#fff') + '" stroke="' + (o.c || '#9AA59E') + '" stroke-width="' + (o.k || 2) + '"/>';
+  var sat = String(t).split('|');
+  sat.forEach(function (st, i) { s += yazi(x, y + (i - (sat.length - 1) / 2) * 17 + 5, st, { b: o.b || 15, k: 1, r: o.r || '#16211C' }); });
+  return s + '</g>';
+}
+function ok(x1, y1, x2, y2, renk, k) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(12, k * 3.6), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"/>';
+}
+function daire(x, y, r, dolgu, kenar, k, op) {
+  return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function elips(x, y, rx, ry, dolgu, kenar, k, aci, op) {
+  return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + f(rx) + '" ry="' + f(ry) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (aci ? ' transform="rotate(' + f(aci) + ' ' + f(x) + ' ' + f(y) + ')"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function renkKar(a, b, t) {
+  var p = function (h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; };
+  var x = p(a), y = p(b);
+  return 'rgb(' + Math.round(lerp(x[0], y[0], t)) + ',' + Math.round(lerp(x[1], y[1], t)) + ',' + Math.round(lerp(x[2], y[2], t)) + ')';
+}
+function karistirBasit(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+/* ---------- şerit (sekme) düğmeleri ---------- */
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+
+/* ---------- sınıflandırma kutuları ---------- */
+// maddeler: [ad, doğru anahtar, açıklama]; secenekler: [[anahtar, etiket], ...]
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+/* ---------- tek soru (anında geri bildirim) ---------- */
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+
+/* ---------- sırayla dokunma oyunu ---------- */
+// ogeler: [{ad, alt}] doğru sırada; bitince cb()
+function siraOyunu(havuzSel, diziSel, ogeler, cb) {
+  var havuz = $(havuzSel), dizi = $(diziSel), sira = 0, hata = 0;
+  havuz.innerHTML = ''; dizi.innerHTML = '';
+  ogeler.forEach(function () { var d = document.createElement('div'); d.className = 'bos'; d.innerHTML = '<span>…</span>'; dizi.appendChild(d); });
+  karistirBasit(ogeler.map(function (o, i) { return i; })).forEach(function (i) {
+    var b = document.createElement('button'); b.textContent = ogeler[i].ad;
+    b.addEventListener('click', function () {
+      if (i === sira) {
+        var d = dizi.children[sira]; d.className = 'yeni'; d.innerHTML = '<span>' + ogeler[i].ad + (ogeler[i].alt ? ' <small>' + ogeler[i].alt + '</small>' : '') + '</span>';
+        b.remove(); sira++;
+        if (sira === ogeler.length && cb) cb(hata);
+      } else {
+        hata++; b.classList.remove('hata'); void b.offsetWidth; b.classList.add('hata');
+      }
+    });
+    havuz.appendChild(b);
+  });
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (ad === 'guve') guveCiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Bilimsel araştırmalarda her bilim dalında izlenen tek ve evrensel bir yöntem var mıdır?',
+    c: ['Evet; her araştırmada aynı basamaklar aynı sırayla izlenir', 'Hayır; araştırma sorusuna ve bilim dalına göre farklı yöntemler kullanılabilir', 'Evet; ama yalnızca biyolojide', 'Hayır; bilim insanları hiçbir yönteme uymaz'], d: 1,
+    a: 'Bilimde evrensel olarak kabul edilen tek bir bilimsel yöntem yoktur. Fizikte deneysel ve matematiksel modeller, sosyal bilimlerde gözlem ve anketler daha çok tercih edilir.', git: 'doga' },
+  { s: 'Göz desenli ve desensiz güveler avcı kuşlarla birlikte bekletiliyor. Araştırmacının değiştirdiği (bağımsız) değişken hangisidir?',
+    c: ['Deneyin sonunda kalan güve sayısı', 'Kuşların ne kadar acıktığı', 'Güvenin kanatlarında göz deseni olup olmaması', 'Ağaç gövdesinin rengi'], d: 2,
+    a: 'Güvelerin göz deseni bulundurma durumu bağımsız değişkendir; desen durumuna göre değişen güve sayısı bağımlı değişkendir.', git: 'guve' },
+  { s: 'Bir bilimsel bilgi zamanla değişebilir mi?',
+    c: ['Evet; yeni bulgular ve gelişmeler ışığında değişebilir', 'Hayır; bir kez kanıtlanan bilgi kesindir', 'Yalnızca teoriler değişir, kanunlar değişmez', 'Yalnızca hatalı deneylerin sonuçları değişir'], d: 0,
+    a: 'Bilimsel bilgiler kesin, mutlak ve değişmez değildir. Örneğin genetik bilgiyi hangi molekülün taşıdığı uzun süre tartışıldı; yeni verilerle DNA olduğu gösterildi.', git: 'doga' },
+  { s: 'Bir araştırma raporuna, çalışmaya hiç katkısı olmayan bir arkadaşın adını yazmak için ne söylenebilir?',
+    c: ['Grup çalışmalarında sorun değildir', 'Raporun güvenilirliğini artırır', 'Öğretmen izin verirse etiğe uygundur', 'Bilim etiğine aykırıdır'], d: 3,
+    a: 'Bilimsel bir yayında ya da raporda yalnızca çalışmaya katkısı olanların adı yer alır; katkısı olmayanı yazmak bilim etiğine aykırıdır.', git: 'etik' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('biyoloji'); });
+
+/* =====================================================================
+   2. BİYOLOJİ
+   ===================================================================== */
+siniflayici('#sinif-alan', '#sinif-alan-puan', [
+  ['Penisilinin keşfiyle bakteri kaynaklı hastalıkların tedavi edilmesi', 'saglik', 'Önceden ölümcül olan birçok hastalık penisilin sayesinde kontrol altına alındı.'],
+  ['Nesli tehlikedeki türlerin korunması', 'cevre', 'Biyolojik çeşitliliğin sürdürülmesi çevre alanına katkıdır.'],
+  ['Daha verimli ürün veren bitkilerin geliştirilmesi', 'tarim', 'Tarımsal verimliliğin artırılması gıda üretimine ve ekonomiye katkıdır.'],
+  ['mRNA aşılarının geliştirilmesi', 'saglik', 'mRNA aşılarıyla COVID-19 pandemisi kontrol altına alındı.'],
+  ['Göldeki canlılar ile su kirliliği arasındaki ilişkinin incelenmesi', 'cevre', 'Ekosistemin canlı ve cansız bileşenleri arasındaki dengenin korunması çevre alanına girer.'],
+  ['Kuraklığa dayanıklı tahıl çeşitlerinin araştırılması', 'tarim', 'Kuraklık ve açlıkla mücadele tarımsal uygulamalarla yapılır.']
+], [['saglik', '🩺 Sağlık'], ['cevre', '🌳 Çevre'], ['tarim', '🌾 Tarım']]);
+
+/* =====================================================================
+   3. DÖNÜM NOKTALARI
+   ===================================================================== */
+var KESIF = [
+  { yil: '1389-1459', y: 1430, ad: 'Hastalık etmenlerinin bulaşma yollarının keşfi', kisa: 'Bulaşma yolları', img: '01-aksemseddin', kisi: [['Akşemseddin', '']],
+    m: 'Akşemseddin, tıp tarihinde mikroorganizmaların hastalıklardaki rolünü ortaya koyan ve hastalıkların mikroorganizmalar aracılığıyla bulaşabileceği düşüncesini ileri süren öncü hekimlerden biri olarak kabul edilir.',
+    bk: 'Hastalıkların gözle görülmeyen küçük canlılar aracılığıyla bulaşabileceği fikri ortaya kondu. Bu düşünce, yüzyıllar sonra gelişecek mikrop ve bulaşma anlayışının öncüsü oldu.', ik: 'Bulaşıcı hastalıklardan korunmada temizlik ve hastayla teması azaltma gibi önlemlerin neden önemli olduğunun anlaşılmasına katkı sağladı.',
+    alt: 'Akşemseddin (temsilî). Yıllar, yaşadığı dönemi gösterir.' },
+  { yil: '1665', y: 1665, ad: 'Mikroskobun keşfi', kisa: 'Mikroskop', img: '02-hooke', kisi: [['Robert Hooke', 'Rabırt Huk']],
+    m: 'Günümüzde kullanılan iki mercekli (bileşik) mikroskopların temeli olan ilk mikroskop geliştirilerek canlıların mikro dünyasına yolculuk serüveninde önemli bir adım atılmıştır. Hooke, gözlemlediği canlıların çizimlerini içeren “Micrographia” (Mikrografya) adlı eserini 1665\'te yayımladı.',
+    bk: 'Gözle görülemeyen mikro dünya incelenebilir hâle geldi. Hooke, mantar kesitinde gördüğü küçük odacıklara “hücre” adını verdi; hücre biyolojisi ve mikrobiyolojinin önü açıldı.', ik: 'Mikroorganizmaların görülmesi, hastalıkların laboratuvarda teşhis edilmesi ve tıbbın gelişmesi mikroskop sayesinde mümkün oldu.',
+    alt: 'Robert Hooke (temsilî): mikroskop, ışığı toplayan su küresi ve mantar kesitinin çizimi.' },
+  { yil: '1838', y: 1838, ad: 'Hücre teorisinin oluşturulması', kisa: 'Hücre teorisi', img: '03-hucre-teorisi', kisi: [['Matthias Schleiden', 'Matyas Şilden'], ['Theodor Schwann', 'Teodor Şıvan'], ['Rudolf Virchow', 'Rudolf Virkov']],
+    m: 'Organizmaların yapı taşı olan hücreler tanımlanmış ve biyoloji bilimine yeni bir bakış açısı getirilmiştir.',
+    md: { bas: 'Hücre teorisine göre:', m: ['Bütün canlılar hücrelerden oluşur.', 'Yeni hücreler, önceden var olan hücrelerden meydana gelir.', 'Hücre, canlılığın temel yapısal ve işlevsel birimidir.'], kay: 's. 98' },
+    bk: 'Bütün canlıların ortak yapı biriminin hücre olduğu kabul edildi; bu, biyolojinin birleştirici ilkelerinden biri oldu. Yeni hücrelerin var olan hücrelerden oluşması, canlıların kendiliğinden oluştuğu düşüncesini zayıflattı.', ik: 'Hastalıklar hücre düzeyinde incelenmeye başlandı. Örneğin kanserin, hücrelerin kontrolsüz bölünmesiyle ilişkili olduğu bu bakış açısıyla anlaşıldı; modern tıbbın temeli atıldı.',
+    alt: 'Mikroskopta bitki hücreleri (yeşil) ve hayvan hücreleri (pembe). Temsilîdir.', bag: ['../canlilarin-ortak-ozellikleri/', 'Canlıların Ortak Özellikleri (hücresel yapı)'] },
+  { yil: '1865', y: 1865, ad: 'Kalıtım kurallarının belirlenmesi', kisa: 'Kalıtım kuralları', img: '04-mendel', kisi: [['Gregor Johann Mendel', 'Gıregor Yohan Mendel']],
+    m: 'Bezelyeler üzerinde yapılan çalışmalarda bazı özelliklerin ebeveynden yavrulara belirli kalıplar içinde aktarıldığı gösterilmiş, genetik bilginin nesiller arasında nasıl aktarıldığının ilk açıklaması yapılmıştır. Mendel kalıtım biliminin öncüsüdür.',
+    bk: 'Kalıtımın rastgele değil, belirli kurallara göre gerçekleştiği gösterildi. Genetik biliminin temeli atıldı.', ik: 'Bitki ve hayvan ıslahıyla daha verimli ürün ve hayvan elde edilmesine, kalıtsal hastalıkların nesiller boyunca nasıl aktarıldığının anlaşılmasına katkı sağladı.',
+    alt: 'Gregor Mendel bezelye bahçesinde (temsilî).' },
+  { yil: '1928', y: 1928, ad: 'Antibiyotiğin keşfi', kisa: 'Antibiyotik', img: '05-fleming', kisi: [['Alexander Fleming', 'Aleksandır Fileming']],
+    m: 'Bakteri kaynaklı hastalıkların tedavisinde çığır açan antibiyotiklerin ilk örneği olan <b>penisilin</b> keşfedilmiştir. Önceden ölümcül olan birçok hastalık kontrol altına alınmış, cerrahi müdahalelerin ve tıbbi tedavilerin güvenilirliği artmıştır. Antibiyotiklere dirençli mikroorganizmaların artışına rağmen penisilin ve türevleri hâlâ en etkili antibiyotikler arasındadır.',
+    bk: 'Bazı mikroorganizmaların bakterileri öldüren maddeler üretebildiği keşfedildi; yeni antibiyotiklerin aranması bu keşifle başladı.', ik: 'Bakteri kaynaklı hastalıklar tedavi edilebilir oldu, ameliyatlar daha güvenli hâle geldi ve milyonlarca insanın hayatı kurtuldu. Bilinçsiz antibiyotik kullanımı ise dirençli bakterilerin artmasına yol açar.',
+    alt: 'Alexander Fleming petri kabını inceliyor (temsilî).' },
+  { yil: '1953', y: 1953, ad: 'DNA çift sarmal yapısının keşfi', kisa: 'DNA çift sarmalı', img: '06-dna', kisi: [['Rosalind Franklin', 'Rozalin Fıranklin'], ['James Watson', 'Ceymis Vatsın'], ['Francis Crick', 'Fıransis Kırik']],
+    m: 'DNA\'nın kendi etrafında dönen çift sarmal bir yapıya sahip olduğu belirlenmiş, genetik materyalin hücrede nasıl saklandığı ortaya çıkarılmıştır. Franklin\'in X ışını kırınım çalışmaları, Watson ve Crick\'in modelinde kilit rol oynamıştır.',
+    bk: 'Genetik bilginin DNA\'da nasıl saklandığı ve iki zincirin birbirine kalıplık edebileceği anlaşıldı. Moleküler biyolojinin başlangıcı kabul edilir; sonraki biyoteknoloji çalışmalarının hepsi bu bilgiye dayanır.', ik: 'Genetik hastalıkların teşhisi, DNA testleri (akrabalık tespiti, adli tıp) ve gen tedavisi gibi uygulamaların temelini oluşturdu.',
+    alt: 'Çift sarmal DNA modeli ve X ışını kırınım fotoğrafı (temsilî).', bag: ['../organik-bilesikler/', 'Organik Bileşikler (nükleik asitler)'] },
+  { yil: '1973', y: 1973, ad: 'Rekombinant DNA teknolojisi', kisa: 'Rekombinant DNA', img: '07-rekombinant', kisi: [['Stanley Norman Cohen', 'Sitenli Normın Kohen'], ['Herbert Wayne Boyer', 'Herbırt Vayn Boyır']],
+    m: 'Genetik materyalin çoğaltılması ve başka canlılara aktarılması sağlanarak biyoteknoloji, tıp, tarım ve endüstriyel alanda önemli gelişmeler yaşanmıştır. Bu teknoloji birçok canlının genetik yapısını yeniden düzenlemeye yarar.',
+    bk: 'Bir canlının geninin başka bir canlıya aktarılabileceği gösterildi; genetik mühendisliği doğdu.', ik: 'İnsülin gibi ilaçlar bakterilere ürettirilmeye başlandı; diyabet hastalarının tedavisi kolaylaştı. Aşı ve ilaç üretiminde, tarımda daha dayanıklı bitkilerin geliştirilmesinde kullanıldı.',
+    alt: 'Bakteriye aktarılan halka DNA (plazmit) ve laboratuvar çalışması (temsilî).' },
+  { yil: '1985', y: 1985, ad: 'Polimeraz zincir reaksiyonunun (PCR) keşfi', kisa: 'PCR', img: '08-pcr', kisi: [['Kary Mullis', 'Kari Mulis']],
+    m: 'Belirli bir DNA dizisini milyonlarca kez çoğaltmak için kullanılan teknik, moleküler biyoloji ve genetik araştırmalar için köklü bir değişim olarak kabul edilmektedir.',
+    bk: 'Çok az miktardaki DNA kısa sürede çoğaltılabildi; genetik araştırmalar hızlandı ve kolaylaştı.', ik: 'Hastalık teşhisinde (ör. COVID-19 PCR testi), adli tıpta olay yerinden alınan örneklerin incelenmesinde ve akrabalık testlerinde kullanılır.',
+    alt: 'PCR cihazı ve DNA\'nın çoğaltılması (temsilî).' },
+  { yil: '1996', y: 1996, ad: 'Canlı klonlanması', kisa: 'Klonlama', img: '09-klonlama', kisi: [['Ian Wilmut', 'İyan Vilmut'], ['Keith Campbell', 'Keyt Kempıl']],
+    m: 'Yetişkin ve somatik bir hücreden klonlanan ilk memeli olan <b>Dolly</b> (Doli) adlı koyunun klonlanmasıyla geliştirilen teknoloji, organizmaların genetik olarak bire bir kopyalarının üretilmesine olanak sağlamıştır.',
+    bk: 'Özelleşmiş bir vücut hücresinin, bütün bir canlıyı oluşturacak genetik bilgiyi taşıdığı gösterildi.', ik: 'Değerli hayvanların çoğaltılması ve nesli tehlikedeki türlerin korunması için yeni yollar açtı; kök hücre araştırmalarına yön verdi. Canlı klonlama aynı zamanda önemli etik tartışmaları da beraberinde getirdi.',
+    alt: 'Dolly koyunu ve laboratuvar (temsilî).' },
+  { yil: '1990-2003', y: 2003, ad: 'İnsan genom projesi', kisa: 'İnsan genomu', img: '10-genom', kisi: [],
+    m: 'İnsan genomunun DNA dizisi tamamen ortaya çıkarılarak genetik araştırmalarda önemli gelişmelere imza atılmıştır. Proje, insan DNA\'sının ortaya çıkarılmasını ve haritalanmasını amaçlamıştır.',
+    bk: 'İnsan DNA\'sının dizisi okunarak genlerin kromozomlardaki yerleri haritalandı; genetik araştırmalar için temel bir başvuru kaynağı oluştu.', ik: 'Kalıtsal hastalıklara yol açan genlerin bulunmasına, hastalık risklerinin önceden belirlenmesine ve kişiye özel tedavi yaklaşımlarına katkı sağladı.',
+    alt: 'Kromozomlar ve DNA dizisinin okunması (temsilî).' },
+  { yil: '2012', y: 2012, ad: 'CRISPR-Cas (Kırispır-kas) sisteminin keşfi', kisa: 'CRISPR-Cas', img: '11-crispr', kisi: [['Jennifer Anne Doudna', 'Jenifır An Duna'], ['Emmanuelle Charpentier', 'Emanuel Şarpıntır']],
+    m: 'İstenilen bir gen bölgesinde kontrollü düzenleme yapılmasına imkân veren bu teknoloji; gen tedavisi, genetik hastalıkların düzeltilmesi, bitki ve hayvanlarda genetik iyileştirmeler gibi birçok alanda ilerleme sağlamıştır. DNA üzerinde ekleme, çıkarma ya da dizilim değiştirme yapılabilir.',
+    bk: 'DNA\'nın istenen bir noktası hassas, hızlı ve ucuz biçimde düzenlenebilir hâle geldi; genlerin görevini araştırmak kolaylaştı.', ik: 'Orak hücre anemisi gibi kalıtsal hastalıkların tedavisinde kullanılmaya başlandı; hastalıklara ve kuraklığa dayanıklı bitkilerin geliştirilmesinde umut veriyor.',
+    alt: 'DNA\'yı belirli bir noktadan kesen CRISPR-Cas sistemi; makas bir benzetmedir (temsilî).' },
+  { yil: '2021', y: 2021, ad: 'Yeni nesil (mRNA) aşıların geliştirilmesi', kisa: 'mRNA aşıları', img: '12-mrna', kisi: [],
+    m: 'mRNA teknolojisi kullanılarak geliştirilen aşılarla COVID-19 pandemisi kontrol altına alınmış, kanser hastalığının tedavisi için umut verici sonuçlar elde edilmiştir.',
+    bk: 'Hücreye protein üretme talimatı (mRNA) verilerek bağışıklık kazandırılabildiği gösterildi; aşılar çok kısa sürede tasarlanabilir hâle geldi.', ik: 'COVID-19 pandemisinin kontrol altına alınmasına yardım etti; kanser tedavisi için de umut verici sonuçlar elde edildi. Aşıdaki mRNA kısa sürede parçalanır, hücrenin DNA\'sını değiştirmez.',
+    alt: 'Aşı şişesi ve hücreye giren mRNA (temsilî).' }
+];
+var gorulen = {};
+KESIF.forEach(function (k, i) {
+  var b = document.createElement('button'); b.innerHTML = '<b>' + k.yil + '</b>' + k.kisa;
+  b.addEventListener('click', function () { kesifGoster(i); });
+  $('#zaman').appendChild(b);
+});
+function kesifGoster(i) {
+  var k = KESIF[i]; gorulen[i] = 1;
+  document.querySelectorAll('#zaman button').forEach(function (b, j) { b.classList.toggle('on', j === i); b.classList.toggle('gordu', !!gorulen[j]); });
+  $('#kesif-img').src = k.img + '.webp'; $('#kesif-img').alt = k.alt; $('#kesif-alt').textContent = k.alt + ' Yapay zekâ ile üretilmiştir.';
+  var kis = k.kisi.length ? '<div class="kisiler">' + k.kisi.map(function (p) { return '<span>' + p[0] + (p[1] ? ' <i>(' + p[1] + ')</i>' : '') + '</span>'; }).join('') + '</div>' : '<p class="ince">Bu dönüm noktası için kitapta bir bilim insanı adı verilmez; pek çok araştırmacının ortak çalışmasıdır.</p>';
+  $('#kesif').innerHTML = '<span class="yil">' + (i + 1) + '. dönüm noktası · ' + k.yil + '</span><h3>' + k.ad + '</h3>' + kis + '<p class="metin" style="margin-top:6px">' + k.m + ' <span class="sayfa-no">(s. 18-19)</span></p>' +
+    (k.md ? '<div class="ornek-kutu"><b class="bas">' + k.md.bas + '</b><ol style="margin:4px 0 0;padding-left:22px;font-weight:600;color:var(--metin)">' + k.md.m.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol><p class="ince" style="margin:6px 0 0">Kitapta bu bilgiler madde madde değil, 2. temanın girişinde tek paragrafta geçer. <span class="sayfa-no">(' + k.md.kay + ')</span></p></div>' : '') +
+    (k.bag ? '<p class="yonlendir">🔗 İlgili sayfa: <a href="' + k.bag[0] + '">' + k.bag[1] + '</a></p>' : '') +
+    '<div class="satir" style="margin-top:12px"><button class="dugme" id="kesif-geri"' + (i === 0 ? ' disabled' : '') + '>← Önceki</button><button class="dugme ana" id="kesif-ileri"' + (i === KESIF.length - 1 ? ' disabled' : '') + '>Sonraki →</button></div>';
+  $('#kesif-katki').innerHTML = '<div class="oz"><span class="ik">🔬</span><b>Bilime katkısı</b><span>' + k.bk + '</span></div><div class="oz"><span class="ik">🌍</span><b>İnsanlığa katkısı</b><span>' + k.ik + '</span></div>';
+  $('#kesif-geri').addEventListener('click', function () { kesifGoster(i - 1); });
+  $('#kesif-ileri').addEventListener('click', function () { kesifGoster(i + 1); });
+}
+kesifGoster(0);
+// önceden yükle
+KESIF.forEach(function (k) { var im = new Image(); im.src = k.img + '.webp'; });
+['sp-guve-desen', 'sp-guve-duz', 'sp-kus'].forEach(function (n) { var im = new Image(); im.src = n + '.webp'; });
+
+function siraKur() {
+  var sec = karistirBasit(KESIF.map(function (k, i) { return i; })).slice(0, 5).sort(function (a, b) { return KESIF[a].y - KESIF[b].y; });
+  $('#sira-puan').textContent = '';
+  siraOyunu('#sira-havuz', '#sira-dizi', sec.map(function (i) { return { ad: KESIF[i].ad, alt: '· ' + KESIF[i].yil + (KESIF[i].kisi.length ? ' · ' + KESIF[i].kisi.map(function (p) { return p[0]; }).join(', ') : '') }; }), function (hata) {
+    $('#sira-puan').textContent = hata ? 'Tamamlandı · ' + hata + ' hatalı dokunuş' : 'Kusursuz! Hiç hata yapmadın.';
+  });
+}
+$('#sira-yeni').addEventListener('click', siraKur);
+siraKur();
+
+siniflayici('#sinif-kaynak', '#sinif-kaynak-puan', [
+  ['Hakem değerlendirmesinden geçmiş bilimsel bir dergideki makale', 'guv', 'Hakemli bilimsel makaleler uzmanlarca incelenmiştir.'],
+  ['Kaynağı belirtilmemiş bir sosyal medya paylaşımı', 'sup', 'Kimin yazdığı ve neye dayandığı belli değildir; doğrulanmadan kullanılmaz.'],
+  ['Bir üniversitenin “.edu” uzantılı sayfasındaki güncel bilgi', 'guv', '“.edu/.gov” uzantılı ve güncel kaynaklar daha güvenilirdir.'],
+  ['Yazarı belli olmayan, 15 yıl önce yazılmış bir blog yazısı', 'sup', 'Yazarı bilinmiyor ve alanındaki son gelişmeleri yansıtmıyor olabilir.'],
+  ['Bakanlığın “.gov” uzantılı resmî sayfası', 'guv', 'Resmî kurumların sayfaları güvenilir kaynaklar arasındadır.'],
+  ['“Mucize ilaç” diye reklam yapan bir satış sitesi', 'sup', 'Satış amacı taşıyan, uzman görüşüne dayanmayan iddialar bilimsel olarak değerlendirilmelidir.']
+], [['guv', '✓ Güvenilir'], ['sup', '? Şüpheli']]);
+
+/* =====================================================================
+   4. BİLİMİN DOĞASI
+   ===================================================================== */
+var DOGA = [
+  ['🔄', 'Bilimsel bilginin değişebilir olması', 'Bilimsel bilgiler kesin, mutlak ve değişmez değildir. Zaman içinde yeni bulgular ve gelişmeler ışığında değişebilir.',
+    'Genetik bilgiyi hangi molekülün taşıdığı uzun süre tartışıldı; yeni verilerle bunun DNA olduğu gösterildi.'],
+  ['🌍', 'Bilimsel bilginin sosyal ve kültürel yapısı', 'Bilimsel bilgi ve bilim, toplumun kültürel ve sosyal özelliklerinden bağımsız olarak düşünülemez. Toplumların yaşam tarzları, anlayışları, kabulleri ve kültürel ögeleri bilimsel bilginin üretilmesinde etkilidir.', ''],
+  ['💡', 'Bilimsel bilginin özgünlüğü', 'Bilimsel bilginin özgünlüğü, daha önce bilinmeyen veya keşfedilmemiş bir gerçeğin açığa çıkarılması ya da mevcut bilginin yeni bir bakış açısıyla yeniden değerlendirilmesidir.',
+    'Watson ve Crick, önceki araştırmacıların bulgularını yeni bir bakış açısıyla birleştirerek çift sarmal modelini ortaya koydu.'],
+  ['👓', 'Öznellik (subjektiflik)', 'Bilim insanlarının yaşantıları, bakış açıları, eğitimleri, kabulleri ve değerleri yaptıkları çalışmalarda etkili olabilir. Bilim insanlarının yorum ve çıkarımlarına bağlı olarak bilimsel bilgi şekillenebilir. Bu bağlamda bilimin ve bilimsel bilginin <b>mutlak olarak nesnel olduğu söylenemez</b>.',
+    'Aynı sorulara (ör. kalp sağlığı için yağlı yiyeceklerden mi, karbohidratlardan mı kaçınılmalı?) bilim insanları farklı cevaplar verebilir; çünkü verileri farklı bakış açılarıyla yorumlarlar.'],
+  ['⚖️', 'Bilimsel teoriler ve kanunların birbirinden farklı yapıları', 'Teori ve kanun kavramları arasında hiyerarşik bir ilişki yoktur. Bu kavramlar birbirinden bağımsızdır ve zamanla birbirine dönüşmez; her biri kendi kapsamında bilgi sunar. Kanunlar doğal olayların <b>“nasıl”</b> gerçekleştiği sorusuna cevap verirken teoriler kanunları açıklar ve <b>“neden”</b> sorusuna cevap vermeye çalışır.', ''],
+  ['👁️', 'Bilimsel bilginin gözlemlere ve çıkarımlara dayalı olması', 'Bilimsel bilgi sistematik bir sürecin neticesinde elde edilir. Bu süreçte gözlemlere ve çıkarımlara dayalı olarak yorumlar yapılır ve bulgulara erişilir.',
+    'Güvenin kanatlarındaki desenleri gözlemleyen araştırmacı, deney verilerinden desenlerin avcıları uzaklaştırdığı çıkarımını yapar.'],
+  ['🧭', 'Bilimsel yöntem algısı', 'Bilimsel yöntem basamaklarının her bilimsel çalışmada aynı şekilde ilerlemesi gerektiğine yönelik söylem, bilimin doğasına göre bir yanılgıdır. Bilimde evrensel olarak kabul edilen tek bir bilimsel yöntem yoktur; farklı bilim dallarında farklı uygulamalar yapılır.',
+    'Fizikte deneysel ve matematiksel modeller, sosyal bilimlerde gözlem ve anketler daha çok tercih edilir.']
+];
+$('#doga-kartlar').innerHTML = DOGA.map(function (d, i) { return '<div class="oz"><span class="ik">' + d[0] + '</span><b>' + (i + 1) + '. ' + d[1] + '</b><span>' + d[2] + '</span>' + (d[3] ? '<span style="display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--cizgi-2)"><b>Örnek:</b> ' + d[3] + '</span>' : '') + '</div>'; }).join('') + '<p class="ince" style="grid-column:1/-1;margin:0">Açıklamalar kitaptaki ifadelerdir. <span class="sayfa-no">(s. 23)</span> Örnekler kitabın s. 23-27 sayfalarından alınmıştır.</p>';
+var DNA_METIN = {
+  degis: '<b class="bas">🔄 Bilimsel bilgi değişebilir</b>DNA\'nın yapı ve işlevlerinin keşfi sürecinde, genetik bilgiyi hangi biyomolekülün (protein, RNA, DNA) taşıdığı bilim insanları arasında uzun süre tartışıldı. Yeni teknolojiler ve daha fazla deneysel veriyle genetik bilginin aktarımından sorumlu molekülün <b>DNA</b> olduğu gösterildi. <span class="sayfa-no">(s. 24)</span>',
+  cikarim: '<b class="bas">👁️ Bilimsel çıkarım</b>Watson ve Crick\'in çalışmaları; mevcut bilgilerin kullanılmasını, önceki araştırmacıların bulgularına dayanılmasını ve deneylerle birçok <b>çıkarım</b> yapılmasını içerir. Bilim tek bir kişinin değil, birbirinin üzerine kurulan çalışmaların ürünüdür. <span class="sayfa-no">(s. 24)</span>',
+  bakis: '<b class="bas">👓 Farklı bakış açıları</b>Rosalind Franklin\'in X ışını kırınım çalışmaları Watson ve Crick\'i etkilemiş, DNA\'nın yapısını anlamada <b>kilit rol</b> oynamıştır. Farklı bilim insanları aynı konuya farklı bakış açıları getirebilir ve teorik bakış açıları bilimsel anlayışı etkileyebilir. <span class="sayfa-no">(s. 24)</span>'
+};
+function dnaYaz(k) { $('#dna-metin').innerHTML = DNA_METIN[k]; }
+seritBagla('#dna-serit', dnaYaz); dnaYaz('degis');
+siniflayici('#sinif-doga', '#sinif-doga-puan', [
+  ['Bilimsel bilgi kesindir; bir kez ortaya konduktan sonra değişmez.', 'y', 'Yanlış. Bilimsel bilgi yeni bulgular ışığında değişebilir.'],
+  ['Toplumun kültürü ve yaşam tarzı bilimsel bilginin üretilmesinde etkili olabilir.', 'd', 'Doğru. Bilimsel bilginin sosyal ve kültürel yapısı vardır.'],
+  ['Bir teori yeterince kanıtlanınca kanuna dönüşür.', 'y', 'Yanlış. Teori ile kanun arasında hiyerarşi yoktur; kanun “nasıl”, teori “neden” sorusuna cevap verir.'],
+  ['Bilim insanlarının bakış açıları ve eğitimleri yorumlarını etkileyebilir.', 'd', 'Doğru. Bu, bilimin öznel (subjektif) yönüdür.'],
+  ['Her bilimsel çalışmada aynı basamaklar aynı sırayla izlenmelidir.', 'y', 'Yanlış. Evrensel tek bir yöntem yoktur; yöntem araştırma sorusuna ve bilim dalına göre değişir.'],
+  ['Mevcut bir bilginin yeni bir bakış açısıyla yeniden değerlendirilmesi de özgünlüktür.', 'd', 'Doğru. Özgünlük yalnızca yeni bir şey bulmak değildir.']
+], [['d', 'D · Doğru'], ['y', 'Y · Yanlış']]);
+
+/* =====================================================================
+   5. BİLİMSEL YÖNTEM
+   ===================================================================== */
+var YONTEM = [
+  { ad: 'Gözlem yapma', ne: 'Duyu organları ve araç gereçlerle olayların sistemli ve dikkatli incelenmesi. Bilimsel araştırmanın ilk aşaması kabul edilir.',
+    g: 'Ormanda yürürken ağaç gövdesinde dinlenen bir güve görüyorsun. Kanatlarındaki lekelerin güveyi baykuş yüzüne benzettiğini fark ediyorsun.' },
+  { ad: 'Problemi belirleme', ne: 'Gözlem ve toplanan veriler ışığında çözülmek istenen durumun tam olarak ifade edilmesi; “Neden?”, “Nasıl?” soruları sorulur.',
+    g: '“Güvenin kanatlarında neden baykuş yüzüne benzeyen göz desenleri var?”' },
+  { ad: 'Veri toplama', ne: 'Problem hakkında bilinenlerin uygun araçlarla, titizlikle toplanması. Çözümün bilimsel olması için çok sayıda veriye dayanması gerekir.',
+    g: 'Güvelerin göz desenleri üzerine araştırma yapılıyor mu? Hangi sonuçlara ulaşılmış? Desenler güveye yaşamsal bir avantaj sağlıyor mu? Bazı kuşların güveleri yediğini, baykuşların da bu kuşları avladığını öğreniyorsun.' },
+  { ad: 'Hipotez oluşturma', ne: 'Bir olayın nedeninin, bağlantısının ya da sonucunun açıklanması için sunulan, test edilebilir önerme.',
+    g: '“Göz desenleri güveyi yiyebilecek avcıları uzaklaştırır.”' },
+  { ad: 'Hipoteze dayalı tahmin', ne: 'Hipotez test edilmeden akıl yürütmeyle çıkarılan sonuç. Zaman kaybını önler, araştırmayı kolaylaştırır.',
+    g: '“Bir güvenin kanatlarında göz desenleri varsa avcı kuşlar güveyi yemekten kaçınır.”' },
+  { ad: 'Deney tasarlama', ne: 'Tahmini test etmek için kontrollü deney tasarlanır ya da bilimsel kaynaklardan kanıt toplanır. Bağımsız değişken değiştirilir, bağımlı değişken ölçülür.',
+    g: 'Eşit sayıda benekli ve beneksiz güve avcı kuşların olduğu ortamda bir süre bekletilir, sonra kalan güveler sayılır. <br><b>Bağımsız değişken:</b> göz deseni olup olmaması · <b>Bağımlı değişken:</b> güve sayısı.' },
+  { ad: 'Analiz ve sonuç çıkarma', ne: 'Veriler yorumlanır (çıkarım). Hipotezle çelişirse hipotez gözden geçirilir; yetersizse yeni veri toplanır; destekliyorsa sonuçlar raporlanıp duyurulur.',
+    g: 'Göz desenli güvelerin daha az avlandığı tespit edilirse hipotezi destekleyen kanıt elde edilmiş olur: benekler avcıların kaçmasına ve güvenin hayatta kalmasına yardımcı olur.' }
+];
+function yontemGezgin() {
+  $('#yontem-oyun').hidden = true; $('#yontem-gezgin').hidden = false;
+  var l = $('#yontem-liste'); l.innerHTML = '';
+  YONTEM.forEach(function (y, i) {
+    var b = document.createElement('button'); b.innerHTML = '<span class="no">' + (i + 1) + '</span>' + y.ad;
+    b.addEventListener('click', function () { yontemSec(i); });
+    l.appendChild(b);
+  });
+  yontemSec(0);
+}
+function yontemSec(i) {
+  document.querySelectorAll('#yontem-liste button').forEach(function (b, j) { b.classList.toggle('on', j === i); });
+  var y = YONTEM[i], m = $('#yontem-metin'); m.hidden = false;
+  m.innerHTML = '<b class="bas">' + (i + 1) + '. ' + y.ad + '</b>' + y.ne + ' <span class="sayfa-no">(s. 25-26)</span><div class="guve">🦋 <b>Güve örneğinde:</b> ' + y.g + '</div>';
+}
+siraOyunu('#yontem-havuz', '#yontem-dizi', YONTEM.map(function (y) { return { ad: y.ad }; }), function () { setTimeout(yontemGezgin, 700); });
+
+// akış şeması
+var dongu = 'destek';
+function donguCiz() {
+  var g = '', mavi = '#1D5FA8', ac = '#E3F0FB', yes = '#2E7D3A', kir = '#C0392B';
+  var A = [['Gözlem', 100, 50], ['Problem', 100, 125], ['Veri toplama', 100, 200], ['Hipotez', 100, 275], ['Tahmin', 100, 350]];
+  A.forEach(function (a, i) { g += kutu(a[1], a[2], 150, 44, a[0], { z: ac, c: mavi, r: '#123F66' }); if (i < A.length - 1) g += ok(a[1], a[2] + 22, a[1], A[i + 1][2] - 24, mavi, 3); });
+  g += ok(175, 350, 248, 350, mavi, 3);
+  g += kutu(330, 350, 160, 44, 'Deney tasarlama', { z: ac, c: mavi, r: '#123F66' });
+  g += ok(330, 328, 330, 268, mavi, 3);
+  g += kutu(330, 245, 160, 44, 'Analiz ve sonuç', { z: ac, c: mavi, r: '#123F66' });
+  var d = dongu === 'destek';
+  // destekliyor
+  g += ok(410, 236, 488, 170, yes, d ? 4 : 2);
+  g += kutu(570, 150, 190, 60, 'Sonuçlar raporlanır,|bilim çevrelerine duyurulur', { z: d ? '#E6F4E6' : '#fff', c: yes, r: '#1B5326', b: 14, op: d ? 1 : 0.4, k: d ? 3 : 2 });
+  g += yazi(452, 216, 'destekliyor', { b: 13, k: 1, h: 'start', r: yes, op: d ? 1 : 0.5 });
+  // desteklemiyor
+  g += ok(410, 258, 512, 316, kir, d ? 2 : 4);
+  g += kutu(585, 345, 180, 56, 'Hipotez gözden geçirilir|ya da yeni veri toplanır', { z: d ? '#fff' : '#FBE9E7', c: kir, r: '#7A1F14', b: 14, op: d ? 0.4 : 1, k: d ? 2 : 3 });
+  g += yazi(452, 262, 'desteklemiyor', { b: 13, k: 1, h: 'start', r: kir, op: d ? 0.5 : 1 });
+  if (!d) {
+    // geri dönüş yolu kutuların altından ve solundan dolaşır; hiçbir yazının üstünden geçmez
+    g += '<path d="M585,373 L585,398 L12,398 L12,275 L14,275" fill="none" stroke="' + kir + '" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>' + ok(12, 275, 24, 275, kir, 3);
+    g += yazi(300, 416, 'yeni hipotez kurulur', { b: 13, k: 1, r: kir });
+  }
+  g += yazi(570, 52, 'Genellikle tercih edilen yol;', { b: 13, r: '#55605A' }) + yazi(570, 70, 'tek ve evrensel yöntem değildir.', { b: 13, r: '#55605A' });
+  $('#svg-dongu').innerHTML = g;
+  $('#dongu-metin').innerHTML = d ? 'Veriler hipotezi destekliyorsa deney sonuçları raporlanarak <b>bilim çevrelerine duyurulur</b>. Böylece başka bilim insanları da sonuçları sınayabilir. <span class="sayfa-no">(s. 26)</span>' : 'Bulgular hipotezle çelişirse hipotez <b>tekrar gözden geçirilir</b> ve gerekiyorsa değiştirilir. Veriler hipotezi desteklemek için yeterli değilse yeni gözlem ya da deneylerle <b>yeni veriler</b> toplanır. Desteklenmeyen hipotez başarısızlık değil, bilginin ilerlemesidir. <span class="sayfa-no">(s. 26)</span>';
+}
+seritBagla('#dongu-serit', function (k) { dongu = k; donguCiz(); });
+donguCiz();
+
+/* =====================================================================
+   6. GÜVE DENEYİ
+   ===================================================================== */
+var KABUK = (function () {
+  var s = '<rect x="0" y="0" width="680" height="420" fill="#4F4237"/>', i, x, p;
+  for (i = 0; i < 26; i++) {
+    x = 8 + i * 26.5 + (i % 3) * 3; p = 'M' + x + ',0';
+    for (var y = 30; y <= 420; y += 30) p += ' Q' + f(x + ((y / 30) % 2 ? 7 : -7)) + ',' + (y - 15) + ' ' + f(x + Math.sin(i * 1.7 + y * 0.03) * 5) + ',' + y;
+    s += '<path d="' + p + '" fill="none" stroke="' + (i % 2 ? '#3A3029' : '#6A5A4B') + '" stroke-width="' + (i % 2 ? 3 : 2) + '" opacity=".7"/>';
+  }
+  for (i = 0; i < 14; i++) s += elips((i * 97) % 660 + 10, (i * 61) % 400 + 10, 22, 9, '#7E9160', null, 0, (i * 37) % 60 - 30, 0.4);
+  return s;
+})();
+function guveSvg(x, y, tip, op, aci, sk) {
+  // Gemini görselinden kesilmiş güveler (sp-guve-desen / sp-guve-duz)
+  sk = sk || 1;
+  var desen = tip === 'desen', w = desen ? 62 : 54, h = desen ? 62 * 177 / 300 : 54 * 240 / 300;
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(aci || 0) + ') scale(' + f(sk) + ')"' + (op != null ? ' opacity="' + f(op) + '"' : '') + '>' +
+    '<image href="sp-guve-' + (desen ? 'desen' : 'duz') + '.webp" x="' + f(-w / 2) + '" y="' + f(-h / 2) + '" width="' + f(w) + '" height="' + f(h) + '"/></g>';
+}
+function kusSvg(x, y, yon, kanat, op) {
+  // Gemini görselinden kesilmiş kuş (sağa bakıyor); kanat çırpma için hafif dikey esneme
+  var w = 104, h = 104 * 292 / 360, sy = 0.9 + 0.1 * kanat;
+  return '<g transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + (yon < 0 ? -1 : 1) + ' ' + f(sy) + ')"' + (op != null ? ' opacity="' + f(op) + '"' : '') + '>' +
+    '<image href="sp-kus.webp" x="' + f(-w / 2) + '" y="' + f(-h / 2) + '" width="' + f(w) + '" height="' + f(h) + '"/></g>';
+}
+var guve = { liste: [], kus: null, kalanSaldiri: 0, calisiyor: false, hiz: 1, senaryo: 'gercek', bekle: 0, deneme: 0, bitti: false, n: 10, olay: '' };
+function guveKur() {
+  var n = +$('#guve-n').value, hucreler = [];
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 8; c++) hucreler.push([46 + c * 84, 70 + r * 88]);
+  hucreler = karistirBasit(hucreler).slice(0, n * 2);
+  guve.liste = hucreler.map(function (h, i) { return { x: h[0] + (Math.random() - 0.5) * 30, y: h[1] + (Math.random() - 0.5) * 26, tip: i < n ? 'desen' : 'duz', aci: (Math.random() - 0.5) * 50, var_: true, sol: 1 }; });
+  guve.kus = null; guve.calisiyor = false; guve.bitti = false; guve.n = n; guve.olay = '';
+  guve.kalanSaldiri = +$('#guve-s').value;
+  $('#guve-basla').textContent = '▶ Deneyi başlat'; $('#guve-basla').disabled = false;
+  $('#guve-durum').className = 'durum'; $('#guve-durum').textContent = 'Deneyi başlat; kuşların hangi güveleri yediğini izle.';
+  guveSay(); guveCiz();
+}
+function guveSay() {
+  var d = guve.liste.filter(function (g) { return g.var_ && g.tip === 'desen'; }).length, z = guve.liste.filter(function (g) { return g.var_ && g.tip === 'duz'; }).length;
+  $('#cb-desen').style.width = (d / guve.n * 100) + '%'; $('#cb-desen-o').textContent = d;
+  $('#cb-duz').style.width = (z / guve.n * 100) + '%'; $('#cb-duz-o').textContent = z;
+  return [d, z];
+}
+function yemeOlasiligi(tip) { return guve.senaryo === 'gercek' ? (tip === 'desen' ? 0.2 : 0.85) : 0.55; }
+function saldiriBaslat() {
+  var canli = guve.liste.filter(function (g) { return g.var_; });
+  if (!canli.length || guve.kalanSaldiri <= 0) { guveBitir(); return; }
+  var h = canli[Math.floor(Math.random() * canli.length)], soldan = Math.random() < 0.5;
+  guve.kalanSaldiri--;
+  guve.kus = { h: h, t: 0, faz: 'gel', x0: soldan ? -50 : 730, y0: 20 + Math.random() * 120, yer: Math.random() < yemeOlasiligi(h.tip) };
+}
+function guveBitir() {
+  guve.calisiyor = false; guve.bitti = true; guve.kus = null;
+  var s = guveSay(); guve.deneme++;
+  var tb = $('#guve-tablo'); if (guve.deneme === 1) tb.innerHTML = '';
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + guve.deneme + '</td><td>' + (guve.senaryo === 'gercek' ? 'Doğada gözlenen' : 'Desen işe yaramasaydı') + '</td><td>' + guve.n + '</td><td><b>' + s[0] + '</b></td><td><b>' + s[1] + '</b></td>';
+  tb.appendChild(tr);
+  var dz = $('#guve-durum');
+  if (s[0] > s[1]) { dz.className = 'durum iyi'; dz.innerHTML = '✓ Göz desenli güvelerden <b>' + s[0] + '</b>, desensizlerden <b>' + s[1] + '</b> güve kaldı. Göz desenliler daha az avlandı: veriler hipotezi <b>destekliyor</b>. Sonucun şans olmadığından emin olmak için deneyi tekrarla.'; }
+  else { dz.className = 'durum kotu'; dz.innerHTML = 'Göz desenli güvelerden <b>' + s[0] + '</b>, desensizlerden <b>' + s[1] + '</b> güve kaldı. Göz desenliler daha az avlanmadı: veriler hipotezi <b>desteklemiyor</b>. ' + (guve.senaryo === 'gercek' ? 'Tek bir deneme şansa bağlı olabilir; tekrarla.' : 'Bu durumda hipotez gözden geçirilmeli ve yeni bir açıklama aranmalıdır.'); }
+  $('#guve-basla').textContent = '▶ Yeniden dene'; $('#guve-basla').disabled = false;
+}
+function guveAdim(dt) {
+  if (!guve.calisiyor) return;
+  dt *= guve.hiz;
+  if (!guve.kus) { guve.bekle -= dt; if (guve.bekle <= 0) saldiriBaslat(); return; }
+  var k = guve.kus; k.t += dt;
+  if (k.faz === 'gel' && k.t >= 1.0) {
+    k.faz = 'tepki'; k.t = 0;
+    if (k.yer) { k.h.var_ = false; k.h.sol = 1; guve.olay = 'Desensiz güve yenildi.'; if (k.h.tip === 'desen') guve.olay = 'Göz desenli güve bu kez yenildi.'; }
+    else guve.olay = k.h.tip === 'desen' ? 'Kuş göz desenlerinden ürktü, güveyi bırakıp kaçtı!' : 'Kuş güveyi kaçırdı.';
+    guveSay();
+  } else if (k.faz === 'tepki' && k.t >= 0.45) { k.faz = 'git'; k.t = 0; }
+  else if (k.faz === 'git' && k.t >= 0.8) { guve.kus = null; guve.bekle = 0.25; if (guve.kalanSaldiri <= 0) guveBitir(); }
+  guve.liste.forEach(function (g) { if (!g.var_ && g.sol > 0) g.sol = Math.max(0, g.sol - dt * 2); });
+}
+var kanatZ = 0;
+function guveCiz() {
+  var g = KABUK;
+  guve.liste.forEach(function (m) { if (m.var_) g += guveSvg(m.x, m.y, m.tip, 1, m.aci); else if (m.sol > 0) g += guveSvg(m.x, m.y - (1 - m.sol) * 30, m.tip, m.sol, m.aci, 1 - (1 - m.sol) * 0.4); });
+  var k = guve.kus;
+  if (k) {
+    var hx = k.h.x, hy = k.h.y - 26, x, y, yon = hx > k.x0 ? 1 : -1, kan = 0.5 + 0.5 * Math.sin(kanatZ * 18);
+    if (k.faz === 'gel') { var t = ease(k.t / 1.0); x = lerp(k.x0, hx - yon * 40, t); y = lerp(k.y0, hy, t) - Math.sin(t * Math.PI) * 30; }
+    else if (k.faz === 'tepki') { x = hx - yon * 40; y = hy; kan = 0.25; if (!k.yer && k.h.tip === 'desen') { x -= yon * 18 * (k.t / 0.45); y -= 10 * (k.t / 0.45); } }
+    else {
+      var t2 = ease(k.t / 0.8), sx = hx - yon * 40 - (!k.yer && k.h.tip === 'desen' ? yon * 18 : 0);
+      var hedefX = k.yer ? (yon > 0 ? 760 : -80) : k.x0; // yiyen kuş yoluna devam eder, ürken kuş geldiği yöne kaçar
+      x = lerp(sx, hedefX, t2); y = lerp(hy - (!k.yer && k.h.tip === 'desen' ? 10 : 0), -60, t2); yon = hedefX > sx ? 1 : -1;
+    }
+    g += kusSvg(x, y, yon, kan, 1);
+    if (k.faz !== 'gel') {
+      var etk = k.yer ? 'yenildi' : (k.h.tip === 'desen' ? 'ürktü!' : 'kaçırdı');
+      var renk = k.yer ? '#C0392B' : '#2E7D3A';
+      g += '<g><rect x="' + f(hx - 44) + '" y="' + f(hy - 66) + '" width="88" height="28" rx="8" fill="#fff" stroke="' + renk + '" stroke-width="2"/>' + yazi(hx, hy - 47, etk, { b: 15, k: 1, r: renk }) + '</g>';
+    }
+  }
+  g += '<rect x="0" y="388" width="680" height="32" fill="rgba(255,255,255,.85)"/>' + yazi(12, 409, guve.calisiyor ? 'Kalan kuş saldırısı: ' + guve.kalanSaldiri : (guve.bitti ? 'Deney bitti.' : 'Deney hazır: ' + guve.n + ' göz desenli + ' + guve.n + ' desensiz güve'), { b: 15, k: 1, h: 'start', r: '#16211C' });
+  $('#svg-guve').innerHTML = g;
+  $('#guve-altyazi').textContent = guve.olay || 'Göz desenli (turuncu, halkalı) ve desensiz (kahverengi) güveler aynı ağaç gövdesinde.';
+}
+$('#guve-n').addEventListener('input', function () { $('#guve-n-o').textContent = this.value; guveKur(); });
+$('#guve-s').addEventListener('input', function () { $('#guve-s-o').textContent = this.value; if (!guve.calisiyor) guveKur(); });
+seritBagla('#guve-senaryo', function (k) { guve.senaryo = k; guveKur(); });
+$('#guve-basla').addEventListener('click', function () {
+  if (guve.bitti) guveKur();
+  guve.calisiyor = true; guve.bekle = 0.2; this.disabled = true; this.textContent = 'Deney sürüyor…';
+});
+$('#guve-hiz').addEventListener('click', function () { guve.hiz = guve.hiz === 1 ? 2 : guve.hiz === 2 ? 4 : 1; this.textContent = 'Hız: ' + guve.hiz + '×'; });
+$('#guve-kur').addEventListener('click', guveKur);
+guveKur();
+
+var GUVE_SORU = [
+  { s: 'Bir öğrenci aynı hamurdan eşit parçaları farklı sıcaklıklarda bekletiyor ve bir saat sonra her parçanın ne kadar kabardığını ölçüyor. Bu deneyde bağımlı değişken hangisidir?', c: ['Hamurun bekletildiği sıcaklık', 'Hamurun kabarma miktarı', 'Hamur parçalarının büyüklüğü', 'Bekletme süresi'], d: 1,
+    a: 'Öğrencinin değiştirdiği sıcaklık bağımsız değişkendir; sıcaklığa bağlı olarak değişen kabarma miktarı bağımlı değişkendir. Hamur parçalarının büyüklüğü ve bekletme süresi sabit tutulur.' },
+  { s: 'Deneyin başında iki gruptan neden eşit sayıda güve kullanılır?', c: ['Kuşların daha çok acıkması için', 'Kalan sayıları adil biçimde karşılaştırabilmek için', 'Güvelerin birbirine eş olması için', 'Deneyi kısaltmak için'], d: 1,
+    a: 'Başlangıç sayıları eşit olmazsa kalan sayılardaki fark desenden değil, başlangıçtaki farktan kaynaklanabilir. Desen dışındaki koşullar aynı tutulmalıdır.' },
+  { s: '“Desen işe yaramasaydı” senaryosunda kalan sayılar birbirine yakın çıkıyor. Bu durumda ne yapılmalıdır?', c: ['Sonuçlar gizlenmeli', 'Veriler hipoteze uyacak şekilde düzeltilmeli', 'Hipotez gözden geçirilmeli, yeni gözlem ve deneyler yapılmalı', 'Deneyden vazgeçilmeli'], d: 2,
+    a: 'Veriler hipotezi desteklemezse hipotez gözden geçirilir; gerekirse değiştirilir ve yeni verilerle sınanır. Verileri değiştirmek ya da gizlemek etiğe aykırıdır.' }
+]; sikKaristir(GUVE_SORU);
+GUVE_SORU.forEach(function (q, i) { soruKur($('#guve-sorular'), q, i + 1); });
+
+/* =====================================================================
+   7. SÖĞÜT VAKASI
+   ===================================================================== */
+var SOGUT_SORU = [
+  { s: 'Güney kıyısındaki 80 söğütten 60\'ı hastalıklı. Hastalıklı ağaçların oranı yüzde kaçtır?', c: ['%60', '%75', '%80', '%25'], d: 1, a: '60 ÷ 80 = 0,75 → <b>%75</b>. Kuzeydeki 400 ağacın ise hiçbiri hastalıklı değil (%0).' },
+  { s: '“Drenaj hattına yakın söğütler, otoparktan sızan atık suları kökleriyle alır ve hastalanır.” Bu cümle bilimsel yöntemin hangi basamağıdır?', c: ['Gözlem', 'Veri', 'Hipotez', 'Sonuç'], d: 2, a: 'Bu, problemin çözümü için geliştirilen ve deneyle sınanabilecek bir varsayımdır: <b>hipotez</b>.' }
+]; sikKaristir(SOGUT_SORU);
+SOGUT_SORU.forEach(function (q, i) { soruKur($('#sogut-hesap'), q, i + 1); });
+
+var fidanSen = 'destek';
+function fidanCiz() {
+  var gun = +$('#fidan-gun').value, oran = fidanSen === 'destek' ? gun / 30 : 0, g = '';
+  g += '<rect x="0" y="0" width="680" height="330" fill="#F7F9F6"/><rect x="0" y="270" width="680" height="60" fill="#E4E0D6"/>';
+  g += '<line x1="340" y1="18" x2="340" y2="320" stroke="#C9CFC9" stroke-width="2" stroke-dasharray="6 6"/>';
+  g += yazi(170, 30, 'Kontrol grubu', { b: 17, k: 1, r: '#1D5FA8' }) + yazi(170, 50, 'normal göl suyu', { b: 14, r: '#55605A' });
+  g += yazi(510, 30, 'Deney grubu', { b: 17, k: 1, r: '#8A2A1A' }) + yazi(510, 50, 'atık su karışımlı göl suyu', { b: 14, r: '#55605A' });
+  [0, 1].forEach(function (grp) {
+    var hast = grp === 1 ? oran : 0;
+    [0, 1, 2].forEach(function (p) {
+      var cx = 70 + grp * 340 + p * 100, cy = 268;
+      // saksı
+      g += '<path d="M' + (cx - 28) + ',' + cy + ' L' + (cx + 28) + ',' + cy + ' L' + (cx + 22) + ',' + (cy + 34) + ' L' + (cx - 22) + ',' + (cy + 34) + ' Z" fill="#B5643C" stroke="#7E3F22" stroke-width="2"/>';
+      g += '<rect x="' + (cx - 31) + '" y="' + (cy - 6) + '" width="62" height="10" rx="3" fill="#C9774D" stroke="#7E3F22" stroke-width="1.5"/>';
+      // gövde
+      g += '<path d="M' + cx + ',' + (cy - 6) + ' Q' + (cx - 4) + ',' + (cy - 80) + ' ' + cx + ',' + (cy - 170) + '" stroke="#6B4F2C" stroke-width="5" fill="none" stroke-linecap="round"/>';
+      // sarkık söğüt yaprakları
+      for (var d = 0; d < 9; d++) {
+        var yx = cx + (d - 4) * 9, yy = cy - 168 + Math.abs(d - 4) * 6, uz = 60 - Math.abs(d - 4) * 5;
+        var dus = hast > 0.6 && (d % 3 === (p % 3)) ? cl((hast - 0.6) / 0.4, 0, 1) : 0;
+        var renk = renkKar('#5E9E3A', '#D9B53C', cl(hast * (0.75 + (d % 3) * 0.12), 0, 1));
+        g += '<path d="M' + yx + ',' + yy + ' q' + ((d - 4) * 4) + ',' + (uz * 0.5) + ' ' + ((d - 4) * 5) + ',' + uz + '" stroke="' + renk + '" stroke-width="6" fill="none" stroke-linecap="round" opacity="' + f(1 - dus) + '"/>';
+        if (dus > 0) g += elips(yx + (d - 4) * 5, cy - 4 - (1 - dus) * 20, 6, 3, renk, null, 0, 30, dus);
+      }
+    });
+    // klorofil çubuğu
+    var kl = 1 - hast * 0.7, bx = 20 + grp * 340;
+    g += yazi(bx, 82, 'Yapraktaki klorofil', { b: 13, h: 'start', r: '#55605A' });
+    g += '<rect x="' + bx + '" y="88" width="300" height="12" rx="6" fill="#E5EAE5"/><rect x="' + bx + '" y="88" width="' + f(300 * kl) + '" height="12" rx="6" fill="' + renkKar('#5E9E3A', '#D9B53C', hast) + '"/>';
+  });
+  $('#svg-fidan').innerHTML = g;
+  $('#fidan-gun-o').textContent = $('#fidan-gun').value + '. gün';
+  $('#fidan-metin').innerHTML = fidanSen === 'destek'
+    ? 'Deney grubundaki fidanların yaprakları sararır, klorofil azalır; kontrol grubu sağlıklı kalır. Fark yalnızca <b>sulama suyunun türünde</b> olduğundan sonuç hipotezi <b>destekler</b>. Yine de bilim insanı tek kanıtla yetinmez.'
+    : 'İki gruptaki fidanlar da sağlıklı kalır. Atık su tek başına hastalığa yol açmıyor olabilir: hipotez <b>desteklenmez</b>. Bilim insanı başka nedenleri (ör. bölgeye özgü bir mantar enfeksiyonu, taban suyu seviyesinin farkı) sınayan yeni hipotezler ve deneyler tasarlar.';
+}
+$('#fidan-gun').addEventListener('input', fidanCiz);
+seritBagla('#fidan-senaryo', function (k) { fidanSen = k; fidanCiz(); });
+fidanCiz();
+siniflayici('#sinif-degisken', '#sinif-degisken-puan', [
+  ['Sulamada kullanılan su (göl suyu / atık su karışımlı göl suyu)', 'bag', 'Araştırmacının değiştirdiği değişken: bağımsız değişken.'],
+  ['Yapraklardaki klorofil miktarı', 'bagli', 'Suyun türüne bağlı olarak değişip değişmediği ölçülür: bağımlı değişken.'],
+  ['Fidanların türü, yaşı ve büyüklüğü', 'sabit', 'Fidanlar özdeştir; aynı tutulmazsa fark fidanlardan kaynaklanabilir.'],
+  ['Fidanların aldığı ışık ve ortam sıcaklığı', 'sabit', 'Her iki grupta aynı tutulur; böylece fark yalnızca suyun türünden kaynaklanır.'],
+  ['Yapraklarda sararma ve dökülme', 'bagli', 'Sulama suyuna bağlı olarak gözlenen sonuç: bağımlı değişken.']
+], [['bag', 'Bağımsız'], ['bagli', 'Bağımlı'], ['sabit', 'Sabit tutulan']]);
+
+/* =====================================================================
+   8. BİLİM ETİĞİ
+   ===================================================================== */
+siniflayici('#sinif-etik', '#sinif-etik-puan', [
+  ['1. rapor: her grup üyesinin yaptığı iş açıkça yazılmış.', 'uy', 'Kimin ne yaptığının açıkça yazılması emeğe saygıdır ve şeffaflık sağlar.'],
+  ['2. ve 3. raporlarda iş bölümünden hiç söz edilmemiş.', 'ay', 'Kimin hangi işi yaptığı belirsizdir; katkıların açıkça belirtilmesi gerekir.'],
+  ['2. rapordaki hayvan fotoğrafları 3. rapordakilerle aynı.', 'ay', 'Başka bir grubun ürününü kendi ürünü gibi sunmak bilim etiğine aykırıdır.'],
+  ['3. raporda hiç kaynakça yok.', 'ay', 'Bilimsel kaynaklardan derlenen bilgiler için mutlaka kaynak gösterilmelidir.'],
+  ['2. raporda ankete katılanların tamamı “kapatılması doğru”, 3. raporda tamamı “yanlış” demiş.', 'ay', 'Aynı tür ziyaretçilerde bu kadar kesin ve zıt sonuçlar, verilerin değiştirilmiş olabileceğini düşündürür. Anket verilerinin doğruluğu ve güvenilirliği önemlidir.'],
+  ['2. gruptaki iki üye hiçbir aşamada görev almamış ama adları raporda.', 'ay', 'Raporda yalnızca çalışmaya katkısı olanların adı yer alır.']
+], [['uy', '✓ Etiğe uygun'], ['ay', '✗ Etiğe aykırı']]);
+siniflayici('#sinif-dy', '#sinif-dy-puan', [
+  ['Bilimsel araştırmalarda anket verilerinin doğruluğu ve güvenilirliği oldukça önemlidir.', 'd', 'Doğru.'],
+  ['Bilimsel araştırmalarda araştırma sonuçlarını desteklemeyen veriler yayımlanmayabilir.', 'y', 'Yanlış. Desteklemeyen veriler de gizlenmeden paylaşılmalıdır.'],
+  ['Bilimsel araştırmalarda anket sonuçları istenildiği gibi değiştirilebilir.', 'y', 'Yanlış. Veriler hiçbir koşulda değiştirilemez.'],
+  ['Bilimsel kaynaklardan derlenen bilgiler için mutlaka kaynak gösterilmelidir.', 'd', 'Doğru.'],
+  ['Bilimsel bir yayın veya raporda çalışmaya katkısı olmayanların ismi de yer alabilir.', 'y', 'Yanlış. Yalnızca katkısı olanların adı yer alır.'],
+  ['Bilimsel bir çalışmada bir başkasının bulguları veya verileri kullanılmamalıdır.', 'y', 'Yanlış. Başkasının bulguları <b>kaynak gösterilerek</b> kullanılabilir; bilim önceki çalışmaların üzerine kurulur.']
+], [['d', 'D · Doğru'], ['y', 'Y · Yanlış']]);
+
+/* =====================================================================
+   9. SONUÇ
+   ===================================================================== */
+$('#ozet-yontem').innerHTML = YONTEM.map(function (y, i) { return '<tr><th>' + (i + 1) + '. ' + y.ad + '</th><td>' + y.ne + '</td><td>' + y.g + '</td></tr>'; }).join('');
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   10. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'Hipotez için hangisi doğrudur?',
+    c: ['Deneyden sonra elde edilen kesin sonuçtur', 'Test edilebilen, doğruluğu ya da yanlışlığı gösterilebilen bir önermedir', 'Bir kez kurulduktan sonra değiştirilemez', 'Yalnızca gözlem basamağında kullanılır'], d: 1,
+    a: 'Hipotez; bir olayın nedeninin, bağlantısının ya da sonucunun açıklanması için sunulan, deney ya da gözlemle test edilebilen bir önermedir.' },
+  { s: 'Kanun ve teori ile ilgili hangisi doğrudur?',
+    c: ['Teoriler yeterince kanıtlanınca kanun olur', 'Kanunlar teorilerden daha değerlidir', 'Kanun “nasıl”, teori “neden” sorusuna cevap arar; aralarında hiyerarşi yoktur', 'Teori ve kanun aynı anlama gelir'], d: 2,
+    a: 'Teori ve kanun birbirinden bağımsızdır; biri diğerine dönüşmez. Kanunlar olayların nasıl, teoriler neden gerçekleştiğini açıklar.' },
+  { s: 'Söğüt fidanlarıyla yapılan deneyde kontrol grubu hangisidir?',
+    c: ['Atık su karışımlı göl suyuyla sulanan fidanlar', 'Gölün güney kıyısındaki hastalıklı söğütler', 'Normal göl suyuyla sulanan fidanlar', 'Otopark drenajından alınan su'], d: 2,
+    a: 'Kontrol grubu, etkisi araştırılan koşulun (atık su) uygulanmadığı gruptur: normal göl suyuyla sulanan fidanlar.' },
+  { s: 'Belirli bir DNA dizisini milyonlarca kez çoğaltmaya yarayan ve moleküler biyolojide köklü değişim sayılan dönüm noktası hangisidir?',
+    c: ['CRISPR-Cas sistemi', 'Polimeraz zincir reaksiyonu (PCR)', 'Canlı klonlanması', 'Hücre teorisi'], d: 1,
+    a: 'PCR, 1985\'te Kary Mullis tarafından keşfedildi.' },
+  { s: 'Schleiden, Schwann ve Virchow\'un adıyla anılan dönüm noktası hangisidir?',
+    c: ['Hücre teorisinin oluşturulması', 'Kalıtım kurallarının belirlenmesi', 'Antibiyotiğin keşfi', 'Mikroskobun keşfi'], d: 0,
+    a: 'Hücre teorisi (1838) ile organizmaların yapı taşı olan hücreler tanımlandı.' },
+  { s: 'Hangisi bilim etiğine uygundur?',
+    c: ['Hipotezi desteklemeyen verileri yayımlamamak', 'Anket sonuçlarını beklentiye göre düzeltmek', 'Katkısı olmayan bir arkadaşın adını rapora eklemek', 'Başka bir araştırmacının bulgularını kaynak göstererek kullanmak'], d: 3,
+    a: 'Başkasının bulguları kaynak gösterilerek kullanılabilir. Verileri gizlemek, değiştirmek ve katkısı olmayanı rapora yazmak etiğe aykırıdır.' },
+  { s: 'Bir deneyde elde edilen veriler hipotezi desteklemiyorsa ne yapılır?',
+    c: ['Hipotez gözden geçirilir, gerekirse değiştirilir ve yeni verilerle sınanır', 'Veriler hipoteze uyacak şekilde düzeltilir', 'Sonuçlar raporlanmadan çalışma bırakılır', 'Hipotez kanun olarak kabul edilir'], d: 0,
+    a: 'Bulgular hipotezle çelişirse hipotez tekrar gözden geçirilir; veriler yetersizse yeni gözlem ya da deneyler yapılır.' },
+  { s: 'Genetik bilgiyi hangi molekülün taşıdığının uzun süre tartışılması, sonra yeni verilerle DNA olduğunun gösterilmesi bilimin doğasının hangi özelliğine örnektir?',
+    c: ['Bilimsel bilginin değişebilir olması', 'Teori ve kanunların farklı yapısı', 'Bilimsel yöntem algısı', 'Bilimsel bilginin kültürden bağımsız olması'], d: 0,
+    a: 'Bilimsel bilgi kesin ve değişmez değildir; yeni teknolojiler ve verilerle değişebilir.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function cevrim(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z;
+  if (aktifBolum === 'guve' && (guve.calisiyor || guve.kus || guve.liste.some(function (g) { return !g.var_ && g.sol > 0; }))) { kanatZ += dt; guveAdim(dt); guveCiz(); }
+  requestAnimationFrame(cevrim);
+}
+// Kontrol için: #bolum=guve
+(function () {
+  var h = location.hash, b = h.match(/bolum=(\w+)/);
+  if (b) adimaGit(b[1]);
+})();
+requestAnimationFrame(cevrim);
+</script>
+</body>
+</html>
