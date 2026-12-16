@@ -49,8 +49,7 @@ const SIMULASYONLAR = [
   { id: "canlilarin-ortak-ozellikleri", baslik: "Canlıların Ortak Özellikleri", aciklama: "Canlı mı, cansız mı? Hücresel yapı, organizasyon, beslenme, metabolizma, boşaltım, büyüme, üreme, tepki, homeostazi, varyasyon, adaptasyon ve virüsler.", sinif: 9, tema: "yasam", tur: "Model", durum: "yayinda" },
   { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "hazirlaniyor" },
   { id: "nukleik-asitlerin-kesfi", baslik: "Nükleik Asitlerin Keşfi", aciklama: "Miescher'den Watson–Crick'e: DNA'nın kalıtım maddesi olduğu hangi deneylerle anlaşıldı?", sinif: 12, tema: "gen", tur: "Klasik deney", durum: "hazirlaniyor" },
-  { id: "hucresel-solunum", baslik: "Hücresel Solunum", aciklama: "Glikoliz, Krebs döngüsü ve ETS; oksijenli ve oksijensiz solunumda ATP kazancını karşılaştır.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "hazirlaniyor" },
-  { id: "fermantasyon", baslik: "Fermantasyon", aciklama: "Laktik asit ve alkol fermantasyonunu karşılaştır; mayalı balon deneyi.", sinif: 10, tema: "enerji", tur: "Deney", durum: "hazirlaniyor" },
+  { id: "hucresel-solunum", baslik: "Hücresel Solunum ve Fermantasyon", aciklama: "Glikozun karbonlarını mitokondriye kadar izle, ETS’de oksijeni kes, besinlerin solunuma giriş basamaklarını bul; etil alkol ve laktik asit fermantasyonu, mayalı balon deneyi.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "yayinda" },
   { id: "hayvanlarda-sindirim", baslik: "Hayvanlarda Sindirim Yapıları", aciklama: "İnsan, kuş, etçil ve otçul memelilerde sindirim yapılarını ve görevlerini karşılaştır: kursak, taşlık, işkembe, sekum.", sinif: 10, tema: "enerji", tur: "Karşılaştırma", durum: "yayinda" },
 
   // ---- Planlanan ----

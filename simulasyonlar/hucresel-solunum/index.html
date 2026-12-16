@@ -1,0 +1,1751 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hücresel Solunum ve Fermantasyon</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s10-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s10-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.kitapdisi a{color:var(--s10-yazi);font-weight:700}
+.yonlendir{background:var(--s10-acik);border-left:4px solid var(--s10);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.kitapdisi{background:#E2F5F5;border-left:4px solid #0F7C80;border-radius:10px;padding:8px 12px;font-size:14.5px;color:#0B4A4D;margin:12px 0 0;max-width:900px}
+.kitapdisi a{color:#0B6266}
+/* kitap dışı alan: başta etiket, boyunca turkuaz çizgi, sonda açıklama kutusu */
+.kd-aciklama{display:flex;gap:10px;align-items:flex-start;background:#E2F5F5;border-radius:12px;padding:9px 14px;margin:0 0 12px;font-size:15px;color:#0B4A4D;max-width:900px}
+.kd-ornek{flex:0 0 auto;width:6px;align-self:stretch;min-height:22px;background:#0F7C80;border-radius:3px}
+.kd-alan{border-left:4px solid #0F7C80;padding:0 0 0 12px;margin:12px 0 0}
+.kd-alan > .kitapdisi{border-left:0;margin-top:10px}
+.kd-bas{display:inline-block;background:#0F7C80;color:#fff;font-weight:700;font-size:13.5px;line-height:1.35;border-radius:999px;padding:5px 12px;margin:0 0 8px}
+.kd-etiket{display:inline-block;background:#E2F5F5;color:#0B6266;border:1px solid #9FD6D8;font-weight:700;font-size:12.5px;line-height:1.3;border-radius:999px;padding:2px 9px;vertical-align:middle}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.adimlar button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s10)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s10-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.iki-esit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters,.iki-esit{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+.denklem{font-family:var(--yazi-baslik);font-size:clamp(15px,1.9vw,19px);font-weight:700;color:var(--s10-yazi);background:#fff;border:2px solid var(--s10-acik);border-radius:12px;padding:8px 12px;margin:8px 0;text-align:center}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s10);background:var(--s10-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.sorular-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media (max-width:860px){.sorular-iki{grid-template-columns:1fr}}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme.ana{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);touch-action:manipulation}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+.foto{margin:0}
+.foto img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s10-yazi)}
+
+/* etiketli görsel */
+.etiketli{position:relative;line-height:0}
+.etiketli img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.etiketli .gb-hareket{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.etiketli .et{position:absolute;transform:translate(-50%,-50%);line-height:1.2;background:rgba(255,255,255,.93);color:#12301A;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:3px 8px;font-size:clamp(10.5px,1.2vw,14.5px);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15);white-space:nowrap}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.siniflar.orta{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+@media (max-width:520px){.siniflar.orta{grid-template-columns:1fr}}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:90px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* adım listesi (animasyon) */
+.adim-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.adim-liste li{border:1px solid var(--cizgi);border-radius:10px;padding:7px 10px;font-size:15px;color:var(--metin-3);background:#fff}
+.adim-liste li.gecti{color:var(--metin-2)}
+.adim-liste li.su-an{border-color:var(--s10);background:var(--s10-acik);color:var(--s10-yazi);font-weight:600}
+.adim-liste.tikla li{padding:0}
+.adim-liste.tikla button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;padding:10px 12px;cursor:pointer;border-radius:10px}
+.adim-liste.tikla button:hover{background:var(--s10-acik)}
+.adim-liste.tikla button:focus-visible{outline:3px solid var(--s10);outline-offset:2px}
+.os-alt-izgara{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+#os-sayac th{white-space:nowrap}
+@media (max-width:860px){.os-alt-izgara{grid-template-columns:minmax(0,1fr)}}
+#os-sayac td,#os-sayac th{vertical-align:middle}
+@media (max-width:600px){#os-sayac th{white-space:normal}#os-sayac th,#os-sayac td{padding:6px 3px;font-size:13px}.os-alt-izgara thead th{padding:6px 2px;font-size:13px}}
+.adim-not{font-size:13px;color:var(--metin-3);margin:0 0 6px}
+
+/* kavram kutuları */
+.kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.kutu{border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:10px 12px;font-size:15px;color:var(--metin-2)}
+.kutu b.bas{display:block;font-family:var(--yazi-baslik);font-size:16.5px;color:var(--s10-yazi);margin-bottom:3px}
+.kutu.oks{border-top:5px solid #2E7D3A}.kutu.oksz{border-top:5px solid #3E6FB0}.kutu.fer{border-top:5px solid #C9831C}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 12px;padding:1px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:7px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{text-align:center;vertical-align:middle;font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s10-acik);color:var(--s10-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+table.ozet td.say{text-align:center;font-weight:700}
+table.ozet tr.top td,table.ozet tr.top th{background:#FFF7E0}
+table.genis{min-width:680px}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+
+/* besin yolları */
+.hedefler{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
+.hedefler button{min-height:48px;border-radius:12px;border:2px solid var(--cizgi-2);background:#fff;font-weight:700;font-size:15px;color:var(--metin-2);cursor:pointer;padding:4px 8px}
+.hedefler button.yanlis{border-color:#C0392B;background:#FBE9E7}
+.hedefler button.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.sira-kart{border:2px solid var(--s10);background:var(--s10-acik);border-radius:12px;padding:10px 14px;font-size:17px;color:var(--s10-yazi)}
+.sira-kart b{font-size:19px}
+
+/* grid etkinliği */
+.grid12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+@media (max-width:620px){.grid12{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid12 button{min-height:52px;border-radius:10px;border:2px solid var(--cizgi);background:#fff;font-size:14.5px;font-weight:600;color:var(--metin-2);cursor:pointer;text-align:left;padding:4px 10px;line-height:1.2}
+.grid12 button .n{display:inline-block;min-width:22px;font-weight:800;color:var(--s10-yazi)}
+.grid12 button.sec{border-color:var(--s10);background:var(--s10-acik)}
+.grid12 button.dogru{border-color:#2E7D3A;background:#DDF0DD}
+.grid12 button.eksik{border-color:#D9A21B;background:#FFF4D6}
+.grid12 button.fazla{border-color:#C0392B;background:#FBE9E7}
+
+/* dallanmış ağaç */
+.ifade{font-size:clamp(17px,2vw,21px);font-weight:700;color:var(--metin);background:#fff;border:2px solid var(--s10);border-radius:14px;padding:14px 16px;margin:8px 0}
+.dy{display:flex;gap:10px}
+.dy button{flex:1;min-height:56px;border-radius:12px;font-size:20px;font-weight:800;cursor:pointer;border:2px solid var(--cizgi-2);background:#fff}
+.dy button.d{color:#1B5326}.dy button.y{color:#8A2A1A}
+.yol-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.yol-liste li{border:1px solid var(--cizgi);border-radius:10px;padding:7px 10px;font-size:15px;background:#fff}
+.yol-liste li.iyi{border-color:#2E7D3A;background:#F1F9F1}
+.yol-liste li.kotu{border-color:#C0392B;background:#FDF3F1}
+
+/* balon deneyi */
+.sise-ayar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:760px){.sise-ayar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sise{border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:8px}
+.sise h4{margin:0 0 6px;font-size:15.5px;color:var(--s10-yazi)}
+.sise .grup{display:flex;gap:4px;margin-bottom:6px}
+.sise .grup button{flex:1 1 0;min-height:44px;border-radius:8px;border:1px solid var(--cizgi-2);background:#fff;font-size:13.5px;font-weight:600;color:var(--metin-2);cursor:pointer;padding:0 2px;line-height:1.1}
+.sise .grup button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.sise .eti{font-size:12.5px;color:var(--metin-3);font-weight:700;margin:2px 0}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">10. sınıf · Enerji</span>
+    <h1>Hücresel Solunum ve Fermantasyon</h1>
+    <p class="giris">Yediğin besindeki enerji hücrede nasıl ATP’ye dönüşür? Oksijen olmazsa ne olur? Glikozun karbonlarını mitokondriye kadar izle, yağların ve proteinlerin solunuma hangi kapıdan girdiğini bul, mayalı balon deneyini kendin kur.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../organik-bilesikler/">Organik Bileşikler</a> (karbohidrat, yağ, protein ve yapı birimleri) · <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></span>
+    <span>🍽️ Besinler nerede, neye sindirilir: <a href="../insanda-sindirim-sistemi/">İnsanda Sindirim Sistemi</a> · <a href="../emilim-ve-tasinma/">Emilim ve Taşınma</a></span>
+    <span>🌿 Enerjinin kaynağı: <a href="../fotosentez/">Fotosentez</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="nefes"><span class="no">2</span>Hücresel solunum nedir?</button>
+    <button data-adim="oks"><span class="no">3</span>Oksijenli solunum</button>
+    <button data-adim="ets"><span class="no">4</span>ETS ve oksijen</button>
+    <button data-adim="oksz"><span class="no">5</span>Oksijensiz solunum</button>
+    <button data-adim="besin"><span class="no">6</span>Besinler solunuma nereden girer?</button>
+    <button data-adim="agac"><span class="no">7</span>Dallanmış ağaç</button>
+    <button data-adim="ferm"><span class="no">8</span>Fermantasyon</button>
+    <button data-adim="balon"><span class="no">9</span>Mayalı balon deneyi</button>
+    <button data-adim="gunluk"><span class="no">10</span>Kaslar ve fermente besinler</button>
+    <button data-adim="sonuc"><span class="no">11</span>Sonuç</button>
+    <button data-adim="test"><span class="no">12</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="nefes">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HÜCRESEL SOLUNUM NEDİR -->
+  <section class="bolum" id="b-nefes">
+    <div class="kart">
+      <h2>Nefes alıp verme ile hücresel solunum aynı şey değil</h2>
+      <figure class="etiketli" style="margin:8px 0 0">
+        <img src="solunum-yolculuk.webp" alt="Yüzücü, akciğer ve alveolde gaz değişimi, kan damarında alyuvarlar ve mitokondrili vücut hücresi" width="1600" height="556">
+        <span class="et" style="left:12.5%;top:30%">Nefes alıp verme</span>
+        <span class="et" style="left:37%;top:92%">Akciğer</span>
+        <span class="et" style="left:51%;top:5%">Alveolde gaz değişimi</span>
+        <span class="et" style="left:63%;top:90%">Kan damarı</span>
+        <span class="et" style="left:89%;top:94%">Hücre</span>
+        <span class="et" style="left:88%;top:20%">Mitokondri</span>
+      </figure>
+      <p class="ince" style="margin:6px 0 0">Mavi küreler oksijeni, gri küreler karbondioksiti temsil eder. Oksijen akciğerden kana, kandan hücreye ve mitokondriye ulaşır; hücrede oluşan CO₂ ters yoldan dışarı atılır.</p>
+      <div class="iki" style="margin-top:12px">
+        <div class="kitap-metin" style="margin:0">
+          <span class="etiket">KİTAPTA <span class="sayfa-no">(s. 58)</span></span>
+          <p><b>Nefes alıp verme</b>, solunum organlarındaki gaz değişimini ifade eder.</p>
+          <p><b>Hücresel solunum</b> ise organizmaların yaşamını sürdürebilmesi için organik besin moleküllerinin hücre içinde parçalanarak enerji elde edilmesidir.</p>
+          <p>Vücudun ihtiyaç duyduğu enerji, uyurken bile, besinlerin hücrelerde hücresel solunum ile parçalanmasıyla elde edilir. <span class="sayfa-no">(s. 56)</span></p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Nefes alıp verme mi, hücresel solunum mu?</h3>
+          <div class="siniflar" id="sinif-nefes" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-nefes-puan" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Hücre enerjiyi üç yoldan elde edebilir</h2>
+      <p class="metin" style="margin-top:0">Üç yolun da ilk basamağı aynıdır: <b>glikoliz</b>. Glikolizden sonra ne olacağını oksijen ve canlının enzimleri belirler.</p>
+      <div class="kutular">
+        <div class="kutu oks"><b class="bas">Oksijenli solunum</b>Organik moleküller enzimler ve ETS yardımıyla CO₂ ve suya kadar parçalanır. Son elektron alıcısı <b>oksijendir</b>. En çok ATP bu yolla üretilir. Tüm ökaryotlarda ve bazı prokaryotlarda.</div>
+        <div class="kutu oksz"><b class="bas">Oksijensiz solunum</b>ETS görev yapar ama son elektron alıcısı oksijen değil; <b>nitrat, sülfat, CO₂</b> gibi inorganik maddelerdir. Oksijenli solunumdan daha az ATP. Çoğunlukla bazı bakteri ve arkelerde.</div>
+        <div class="kutu fer"><b class="bas">Fermantasyon</b>Glikolizde oluşan piruvat oksijen ve ETS kullanılmadan farklı son ürünlere (etil alkol, laktik asit) dönüştürülür. Sitoplazmada gerçekleşir.</div>
+      </div>
+      <p class="yonlendir">Oksijenli solunumun genel denklemi <span class="sayfa-no">(s. 58)</span>:</p>
+      <p class="denklem">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP + ısı</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="oks">Oksijenli solunuma geç →</button></div>
+  </section>
+
+  <!-- 3. OKSİJENLİ SOLUNUM -->
+  <section class="bolum" id="b-oks">
+    <div class="kart">
+      <h2>Bir glikozun yolculuğu</h2>
+      <p class="metin" style="margin-top:0">Mavi toplar glikozun <b>karbon atomlarıdır</b>. “Sonraki evre”ye bas; karbonların nereye gittiğini ve her evrede neler üretildiğini izle. <span class="sayfa-no">(s. 58–61)</span></p>
+      <div class="sahne" style="background:#FDF1E2"><svg id="svg-oks" viewBox="0 0 1400 788" role="img" aria-label="Oksijenli solunumun evreleri: sitoplazmada glikoliz, mitokondride piruvatın oksidasyonu, Krebs döngüsü ve ETS"></svg></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme" id="os-geri">◀ Geri</button>
+        <button class="dugme ana" id="os-ileri">Sonraki evre ▶</button>
+        <button class="dugme" id="os-bas">↺ Baştan</button>
+      </div>
+      <p class="altyazi" id="os-alt"></p>
+      <p style="margin:2px 0 0"><span class="kd-etiket">Kitapta yok: Krebs’teki üretim sırası ve ETS’deki O₂ sayacı · ayrıntı bu bölümün altındaki turkuaz kutuda</span></p>
+      <div class="iki-esit os-alt-izgara" style="margin-top:8px">
+        <div><p class="adim-not">Bir evreye dokun, o evreye git.</p>
+        <ol class="adim-liste tikla" id="os-liste" style="margin-top:0"></ol></div>
+        <div class="tablo-kap" style="margin-top:0">
+          <table class="ozet">
+            <thead><tr><th>Evre</th><th>ATP</th><th>NADH</th><th>FADH₂</th><th>CO₂</th></tr></thead>
+            <tbody id="os-sayac"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Kitap, ETS’de kaç ATP üretildiğini sayı olarak vermez; yalnızca “ATP’lerin büyük kısmı ETS’de üretilir” der. Kaynaklarda bir glikozdan oksijenli solunumla toplam yaklaşık 30–38 ATP elde edildiği yazar.<br>Bazı kaynaklarda 1 NADH ≈ 3 ATP, 1 FADH₂ ≈ 2 ATP alınır (toplam 38); güncel kaynaklarda 2,5 ve 1,5 (toplam 30–32). FADH₂ elektronlarını zincire daha geride verdiği için daha az ATP üretir. Kitabımız sayı vermez.<br>Kitap Krebs döngüsünün iki turda toplam 4 CO₂, 6 NADH, 2 FADH₂ ve 2 ATP verdiğini yazar (s. 60). Animasyondaki <b>sıra</b> (her turda karbonların CO₂ olarak tek tek çıkması, ardından ATP, FADH₂ ve son NADH) ile ETS’de her elektron çiftinin ½ O₂ kullanması kitapta yok; kaynaklara göre çizilmiştir.</div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <figure class="etiketli" style="margin:0">
+          <img src="mitokondri.webp" alt="Mitokondrinin boyuna kesiti: dış zar, kıvrımlı iç zar ve matriks" width="1200" height="799">
+          <span class="et" style="left:17%;top:86%">Dış zar</span>
+          <span class="et" style="left:62%;top:9%">Krista (iç zarın kıvrımları): ETS</span>
+          <span class="et" style="left:44%;top:57%">Matriks: Krebs döngüsü</span>
+        </figure>
+        <div class="kutular" style="grid-template-columns:1fr;margin-top:0">
+        <div class="kutu"><b class="bas">NAD⁺ ve NADH</b>NAD⁺ elektron taşıyan bir koenzimdir. Glikoliz sırasında bir çift hidrojen alarak indirgenir ve NADH’ye dönüşür. <span class="sayfa-no">(s. 59)</span></div>
+        <div class="kutu"><b class="bas">FAD ve FADH₂</b>FAD de elektron taşıyan bir koenzimdir; iki elektron ve iki proton alarak indirgenir ve FADH₂’ye dönüşür. <span class="sayfa-no">(s. 61)</span></div>
+        <div class="kutu"><b class="bas">Mitokondri</b>Hücrenin enerji santrali. Çift katlı zarla çevrilidir; iç zarın kıvrımları (<b>krista</b>) yüzey alanını artırarak ATP üretimini destekler. Krebs döngüsü <b>matrikste</b> gerçekleşir. <span class="sayfa-no">(s. 60)</span></div>
+        <div class="kutu"><b class="bas">Prokaryotlarda</b>Mitokondri yoktur. Oksijenli solunum sitoplazmada ve hücre zarının iç yüzeyinde gerçekleşir. <span class="sayfa-no">(s. 58)</span></div>
+        </div>
+      </div>
+      <p class="biliyor">🧪 Krebs döngüsü tepkimeleri Alman bilim insanı <b>Hans Krebs</b> tarafından 1937’de açıklanmıştır; tepkimelerin döngü şeklinde tekrarlandığını göstermiştir. <span class="sayfa-no">(s. 60)</span></p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="oks-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="ets">ETS ve oksijene geç →</button></div>
+  </section>
+
+  <!-- 4. ETS -->
+  <section class="bolum" id="b-ets">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Elektronlar merdivenden iniyor</h2>
+          <div class="serit" id="ets-o2">
+            <button data-k="var" class="on">🫁 Oksijen var</button>
+            <button data-k="yok">🚫 Oksijeni kes</button>
+          </div>
+          <div class="sahne"><svg id="svg-ets" viewBox="0 0 760 400" role="img" aria-label="Elektron taşıma sisteminde elektronların enerji kaybederek oksijene aktarılması"></svg></div>
+          <p class="altyazi" id="ets-alt"></p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">NADH ve FADH₂ ile taşınan <b>elektronlar</b>, indirgenme ve yükseltgenme tepkimeleriyle ETS boyunca oksijene kadar taşınır. Her basamakta açığa çıkan enerjiyle ATP üretilir; enerjinin bir kısmı ısı olarak ortama verilir. <span class="sayfa-no">(s. 60–61)</span></p>
+          <div class="tablo-kap">
+            <table class="ozet">
+              <tbody>
+                <tr><th>Üretilen ATP</th><td class="say" id="ets-atp">0</td></tr>
+                <tr><th>Oluşan su (H₂O)</th><td class="say" id="ets-su">0</td></tr>
+                <tr><th>Yeniden oluşan NAD⁺</th><td class="say" id="ets-nad">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="durum" id="ets-durum">Oksijen elektronları zincirin son basamağında alıyor; zincir akıyor.</p>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA <span class="sayfa-no">(s. 60–61)</span></span>
+        <p>ETS prokaryotlarda hücre zarının iç yüzeyinde, ökaryotlarda mitokondrinin <b>krista</b> adı verilen kıvrımlı iç zarlarında gerçekleşir. Elektron taşıyıcı moleküllerin çoğu protein yapılıdır ve zar üzerinde konumlanmıştır.</p>
+        <p><b>Oksijen</b>, enerji seviyesi düşmüş elektronları zincirin son basamağında alarak elektron akışının ve ATP sentezinin devamını sağlar. Elektron kazanan oksijen, protonlarla birleşerek <b>suyu</b> oluşturur.</p>
+        <p>Oksijenli solunum enzim kontrolünde gerçekleştiği için <b>sıcaklık değişimlerinden etkilenir</b>.</p>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Fotosentezdeki ETS ile karşılaştır</h2>
+      <p class="metin" style="margin-top:0">Merdiven <a href="../fotosentez/">Fotosentez</a> sayfasındakiyle aynı görünüyor; elektronlar basamaklardan inerken açığa çıkan enerjiyle iki süreçte de ATP üretilir. Ama elektronların geldiği ve gittiği yer farklıdır:</p>
+      <div class="tablo-kap">
+        <table class="ozet genis">
+          <thead><tr><th></th><th>Fotosentezde ETS</th><th>Hücresel solunumda ETS</th></tr></thead>
+          <tbody>
+            <tr><th>Nerede?</th><td>Kloroplastın tilakoit zarı (granum)</td><td>Mitokondrinin kristaları</td></tr>
+            <tr><th>Elektronlar nereden gelir?</th><td>Işıkla uyarılan klorofil elektron verir. Klorofilin kaybettiği elektron, suyun fotolizinden (suyun ışıkla parçalanması) karşılanır.</td><td>Elektronlar aslında <b>besinin (glikozun) kendisinden</b> gelir. Glikoz parçalanırken hidrojenleri (elektron + proton) koparılır ve NAD⁺ ile FAD’a yüklenir; böylece NADH ve FADH₂ oluşur. Bir glikozdan:<br>· Glikoliz: 2 NADH<br>· Piruvatın oksidasyonu: 2 NADH<br>· Krebs döngüsü: 6 NADH + 2 FADH₂<br>Toplam <b>10 NADH + 2 FADH₂</b> bu elektronları ETS’ye taşır, sonra NAD⁺ ve FAD olarak geri döner.</td></tr>
+            <tr><th>Son elektron alıcısı</th><td>NADP⁺ → NADPH</td><td>O₂ → H₂O</td></tr>
+            <tr><th>Oksijen</th><td>Üretilir (atmosfere verilir)</td><td>Kullanılır</td></tr>
+            <tr><th>Üretilen ATP nereye gider?</th><td>NADPH ile birlikte Calvin döngüsüne (besin sentezi)</td><td>Hücrenin canlılık faaliyetlerine: kas faaliyetleri, biyosentez, sinirsel iletim, aktif taşıma <span class="sayfa-no">(s. 73)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ince" style="margin:8px 0 0">Bu tablo kitapta tablo olarak yok, ama içindeki bilgiler kitapta var; bunları öğrenmen gerekir. Bilgiler kitabın fotosentez (s. 25–26) ve hücresel solunum (s. 58–61) sayfalarından alınıp yan yana konmuştur. “Elektronlar aslında besinin kendisinden gelir” cümlesi kitaptaki bilginin açıklamasıdır: kitap, glikoliz sırasında ara ürünlerden ayrılan hidrojenlerin elektron ve protonlarının NAD⁺’ya aktarıldığını yazar (s. 59).</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="oksz">Oksijensiz solunuma geç →</button></div>
+  </section>
+
+  <!-- 5. OKSİJENSİZ SOLUNUM -->
+  <section class="bolum" id="b-oksz">
+    <div class="kart">
+      <h2>Oksijen yoksa ETS başka bir alıcı kullanır</h2>
+      <div class="iki">
+        <div class="kitap-metin" style="margin:0">
+          <span class="etiket">KİTAPTA <span class="sayfa-no">(s. 61)</span></span>
+          <p>Son elektron alıcısı olarak oksijenin kullanılmadığı hücresel solunum şekline <b>oksijensiz solunum (anaerobik solunum)</b> denir.</p>
+          <p>Çoğunlukla bazı <b>bakteri ve arkelerde</b> görülür. ETS’nin son basamağında oksijen yerine <b>nitrat (NO₃⁻), sülfat (SO₄²⁻), karbondioksit (CO₂)</b> gibi inorganik maddeler kullanılabilir.</p>
+          <p>Bu canlılar genellikle bataklık, dip çamuru, derin toprak katmanları, bağırsak gibi oksijenin az bulunduğu ortamlarda yaşar.</p>
+          <p>Fermantasyondan farklı olarak bu süreçte <b>ETS görev yapar</b>. Ancak son elektron alıcısı oksijen olmadığı için oksijenli solunuma göre <b>daha az ATP</b> üretilir.</p>
+        </div>
+        <div>
+          <div class="tablo-kap" style="margin-top:0">
+            <table class="ozet">
+              <thead><tr><th></th><th>Oksijenli solunum</th><th>Oksijensiz solunum</th></tr></thead>
+              <tbody>
+                <tr><th>Glikoliz</th><td>Var</td><td>Var</td></tr>
+                <tr><th>ETS</th><td>Var</td><td>Var</td></tr>
+                <tr><th>Son elektron alıcısı</th><td>O₂</td><td>NO₃⁻, SO₄²⁻, CO₂ gibi inorganik maddeler</td></tr>
+                <tr><th>ATP</th><td>Daha fazla</td><td>Daha az</td></tr>
+                <tr><th>Görüldüğü canlılar</th><td>Tüm ökaryotlar, bazı prokaryotlar</td><td>Çoğunlukla bazı bakteri ve arkeler</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Son elektron alıcısı hangisi?</h3>
+          <div class="siniflar" id="sinif-alici" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-alici-puan" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+      <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> CO₂’yi son elektron alıcısı olarak kullanan <b>metanojen arkeler</b> bataklıklarda ve geviş getirenlerin midesinde metan gazı üretir. Kitap bu canlılara “metanojenik arkeler” der (s. 62).</p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="oksz-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="besin">Besinlerin solunuma katılma yollarına geç →</button></div>
+  </section>
+
+  <!-- 6. BESİNLERİN SOLUNUMA KATILMA YOLLARI -->
+  <section class="bolum" id="b-besin">
+    <div class="kart">
+      <h2>Aylarca aç kalan canlılar enerjiyi nereden bulur?</h2>
+      <div class="iki" style="align-items:start">
+        <figure class="etiketli" style="margin:0">
+          <img src="ac-kalan-canlilar.webp" alt="Fırtınada sokulmuş imparator penguenler, yavrusuyla yüzen balina ve okyanus üstünde uçan kıyı çamur çulluğu" width="1600" height="900">
+          <span class="et" style="left:16.5%;top:7%">İmparator penguen</span>
+          <span class="et" style="left:50%;top:7%">Balina</span>
+          <span class="et" style="left:83.5%;top:7%">Kıyı çamur çulluğu</span>
+        </figure>
+        <figure class="etiketli" style="margin:0">
+          <img src="kahvalti.webp" alt="Bir bardak portakal suyu, haşlanmış yumurta ve tereyağı" width="1400" height="685">
+          <span class="et" style="left:20%;top:91%">Karbohidrat: portakal suyu</span>
+          <span class="et" style="left:50%;top:91%">Protein: yumurta</span>
+          <span class="et" style="left:84%;top:91%">Yağ: tereyağı</span>
+        </figure>
+      </div>
+      <p class="metin">İmparator penguenler dört ay boyunca ağızlarına tek lokma koymadan kuluçkaya yatar. Bazı balinalar beslenmeden binlerce kilometre yol alır. Kıyı çamur çulluğu Alaska’dan Yeni Zelanda’ya mola vermeden on iki bin kilometre uçar. <span class="sayfa-no">(s. 63)</span> Bu canlılar vücutlarında depoladıkları <b>yağları</b> ve gerekirse <b>proteinleri</b> de solunumda kullanır. Bir kahvaltıda bile üç besin grubu birlikte alınır: portakal suyunda karbohidrat, yumurtada protein, tereyağında yağ ağırlıktadır (Görsel 1.28).</p>
+      <p class="kitap-metin">Canlılar metabolik faaliyetleri için gerekli enerjiyi üç temel besin grubundan sağlar: <b>karbohidratlar, yağlar ve proteinler</b>. Ancak bu besin gruplarının kimyasal yapılarındaki (özellikle <b>karbon iskeletleri</b>) farklılıklar nedeniyle her bir besin türü hücresel solunumun <b>farklı basamaklarına</b> katılır. <span class="sayfa-no">(s. 63, 65)</span></p>
+    </div>
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Hangi kapıdan girer?</h2>
+          <div class="sahne"><svg id="svg-bes" viewBox="0 0 760 560" role="img" aria-label="Besinlerin hücresel solunum tepkimelerine katılım basamakları"></svg></div>
+        </div>
+        <div>
+          <div class="sira-kart" id="bes-soru"></div>
+          <div class="hedefler" id="bes-hedef"></div>
+          <p class="durum" id="bes-geri">Molekülün solunuma girdiği basamağı seç.</p>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme" id="bes-goster">Hepsini göster</button>
+            <button class="dugme" id="bes-bas">↺ Baştan</button>
+          </div>
+        </div>
+      </div>
+      <div class="kutular" style="margin-top:14px">
+        <div class="kutu"><b class="bas" style="color:#1F7A6A">Karbohidratlar</b>Yapı taşı <b>glikoz</b>, glikoliz evresinden girer; piruvata kadar parçalanır. Piruvat Asetil-CoA’ya dönüşür; Krebs ve ETS evrelerinden geçer.</div>
+        <div class="kutu"><b class="bas" style="color:#2370B8">Yağlar</b>Sindirim ürünleri yağ asitleri ve gliseroldür. <b>Yağ asitleri</b> Asetil-CoA’dan girer (Asetil-CoA’ya dönüştürülür, sonra Krebs döngüsüne geçer). <b>Gliserol (3C)</b> glikolizin ara basamaklarından girer.</div>
+        <div class="kutu"><b class="bas" style="color:#C06A12">Proteinler</b>Yapı taşı amino asitlerden önce <b>amino grubu uzaklaştırılır</b>. Sonra karbon sayısına göre: <b>2C</b> → Asetil-CoA, <b>3C</b> → piruvat, <b>4C ve fazlası</b> → Krebs döngüsü.</div>
+      </div>
+      <p class="yonlendir">Oksijenli koşullarda üç besin grubunun yıkımından ortak olarak <b>CO₂, H₂O, ATP ve ısı</b> açığa çıkar. Amino asitlerin yıkımında bunlara ek olarak <b>azot içeren atık maddeler</b> (NH₃) de oluşur. <span class="sayfa-no">(s. 66)</span></p>
+    </div>
+    <div class="kart">
+      <h2>8. Etkinlik: Yapılandırılmış grid <span class="sayfa-no">(s. 64–65)</span></h2>
+      <p class="ince" style="margin:0">Soruyu seç, cevap olan kutuların hepsini işaretle. Her soruyu ayrı ayrı kontrol edebilir ya da hepsini cevaplayıp “Tümünü kontrol et”e basabilirsin. İşaretlerin sorular arasında geçince silinmez. Aynı kutu birden fazla sorunun cevabı olabilir.</p>
+      <div class="serit" id="grid-soru" style="margin-top:10px"></div>
+      <p class="metin" id="grid-metin" style="font-weight:700;margin:4px 0"></p>
+      <div class="grid12" id="grid12"></div>
+      <div class="satir">
+        <button class="dugme ana" id="grid-kontrol">Bu soruyu kontrol et</button>
+        <button class="dugme ana" id="grid-hepsi">Tümünü kontrol et</button>
+        <button class="dugme" id="grid-temizle">Bu soruyu temizle</button>
+        <button class="dugme" id="grid-sifir">↺ Hepsini sıfırla</button>
+      </div>
+      <p class="durum" id="grid-geri" hidden></p>
+      <p class="durum" id="grid-ozet" hidden></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="agac">Dallanmış ağaca geç →</button></div>
+  </section>
+
+  <!-- 7. DALLANMIŞ AĞAÇ -->
+  <section class="bolum" id="b-agac">
+    <div class="kart">
+      <h2>Tanılayıcı dallanmış ağaç <span class="sayfa-no">(s. 66, Kontrol Noktası)</span></h2>
+      <p class="ince" style="margin:0">Soldaki ilk ifadeden başla. Her ifade doğruysa <b>D</b>, yanlışsa <b>Y</b> seç; seçimin seni bir sonraki ifadeye götürür. Sonunda 16 çıkıştan birine ulaşırsın.</p>
+      <div class="iki-ters" style="margin-top:10px">
+        <div>
+          <div class="sahne"><svg id="svg-agac" viewBox="0 0 760 380" role="img" aria-label="Dallanmış ağaçta izlenen yol"></svg></div>
+        </div>
+        <div>
+          <p class="ince" id="agac-sira" style="margin:0"></p>
+          <div class="ifade" id="agac-ifade"></div>
+          <div class="dy" id="agac-dy">
+            <button class="d" data-v="1">D (Doğru)</button>
+            <button class="y" data-v="0">Y (Yanlış)</button>
+          </div>
+          <div id="agac-sonuc" hidden></div>
+          <button class="dugme" id="agac-bas" style="margin-top:10px">↺ Baştan</button>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="ferm">Fermantasyona geç →</button></div>
+  </section>
+
+  <!-- 8. FERMANTASYON -->
+  <section class="bolum" id="b-ferm">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Oksijen kullanılmadan ATP üretimi</h2>
+          <div class="serit" id="fer-tur">
+            <button data-k="etil" class="on">🍞 Etil alkol fermantasyonu</button>
+            <button data-k="laktik">🥛 Laktik asit fermantasyonu</button>
+          </div>
+          <div class="sahne"><svg id="svg-fer" viewBox="0 0 760 460" role="img" aria-label="Fermantasyonda glikozdan son ürüne karbon atomlarının yolu"></svg></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme" id="fer-geri">◀ Geri</button>
+            <button class="dugme ana" id="fer-ileri">Sonraki basamak ▶</button>
+            <button class="dugme" id="fer-bas">↺ Baştan</button>
+          </div>
+          <p class="altyazi" id="fer-alt"></p>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA <span class="sayfa-no">(s. 69)</span></span>
+            <p>Glikoliz reaksiyonları sonucunda oluşan piruvatın farklı son ürünlere dönüştürüldüğü tepkimelere <b>fermantasyon</b> denir. Ökaryot ve prokaryot hücrelerin <b>sitoplazmasında</b>, <b>oksijen ve ETS kullanılmadan</b> gerçekleşir.</p>
+            <p>Glikolizde oluşan NADH’deki elektron ve hidrojenler farklı alıcılara aktarılır; böylece yeniden <b>NAD⁺</b> oluşur ve <b>glikoliz ile ATP üretiminin devamlılığı</b> sağlanır.</p>
+          </div>
+          <p class="denklem" id="fer-denklem"></p>
+          <p class="adim-not" style="margin-top:10px">Bir basamağa dokun, o basamağa git.</p>
+          <ol class="adim-liste tikla" id="fer-liste" style="margin-top:0"></ol>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Kontrol Noktası: iki fermantasyonu karşılaştır <span class="sayfa-no">(s. 70)</span></h2>
+      <div class="siniflar orta" id="sinif-fer"></div>
+      <p class="puan" id="sinif-fer-puan" style="margin:10px 0 0"></p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="ferm-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="balon">Mayalı balon deneyine geç →</button></div>
+  </section>
+
+  <!-- 9. BALON DENEYİ -->
+  <section class="bolum" id="b-balon">
+    <div class="kart">
+      <h2>9. Etkinlik: Fermantasyon deneyi tasarla <span class="sayfa-no">(s. 68)</span></h2>
+      <p class="metin" style="margin-top:0">Şişelerin içine su, maya ve şeker koyup ağızlarına balon geçiriyoruz. Etil alkol fermantasyonunda açığa çıkan <b>CO₂</b> balonu şişirir. Her şişeyi aşağıdan ayarla, sonra deneyi başlat. Kontrollü bir deney için şişeler arasında <b>yalnızca bir</b> değişken farklı olmalı.</p>
+      <div class="serit" id="bal-hazir">
+        <button data-k="sicaklik">Hazır deney: sıcaklık</button>
+        <button data-k="seker">Hazır deney: şeker</button>
+        <button data-k="maya">Hazır deney: maya</button>
+      </div>
+      <div class="kd-alan">
+      <span class="kd-bas">▼ Şişelerdeki sıcaklık ve şişme değerleri bir model · kitapta yok, ezberlenmez</span>
+      <div class="sahne"><svg id="svg-bal" viewBox="0 0 760 350" role="img" aria-label="Dört şişede maya ve şekerle fermantasyon, balonların şişmesi"></svg></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="bal-basla">▶ Deneyi başlat</button>
+        <button class="dugme" id="bal-sifirla">↺ Sıfırla</button>
+        <span class="puan" id="bal-sure" style="font-size:18px">0 dk</span>
+      </div>
+      <div class="sise-ayar" id="bal-ayar"></div>
+      <div class="durum" id="bal-analiz"></div>
+      <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Şişelerdeki sıcaklık değerleri ve balonların şişme hızı bir modeldir. Gerçek deneyde mayanın en iyi çalıştığı sıcaklık yaklaşık 30–35 °C’dir; çok yüksek sıcaklıkta maya hücreleri ve enzimleri bozulur. Kitaptaki etkinlikte deney düzeneğini sınıfça siz tasarlıyorsunuz.</p>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="gunluk">Kaslar ve fermente besinlere geç →</button></div>
+  </section>
+
+  <!-- 10. KASLAR VE FERMENTE BESİNLER -->
+  <section class="bolum" id="b-gunluk">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Sprint atan bir kas hücresi</h2>
+          <figure class="etiketli" style="margin:0 0 10px">
+            <img src="kosucu.webp" alt="Sprint yapan koşucu ve yan yana iki kas hücresi: birinde çok, diğerinde az oksijen" width="1600" height="810">
+            <span class="et" style="left:13%;top:50%">Çalışan bacak kasları</span>
+            <span class="et" style="left:62%;top:86%">Bol oksijen</span>
+            <span class="et" style="left:80%;top:86%">Az oksijen</span>
+          </figure>
+          <div class="serit" id="kos-tur">
+            <button data-k="dinlen" class="on">🪑 Dinlenme</button>
+            <button data-k="yuru">🚶 Yürüyüş</button>
+            <button data-k="sprint">🏃 Isınmadan ani sprint</button>
+            <button data-k="isin">🔥 Isınarak sprint</button>
+          </div>
+          <div class="kd-alan">
+          <span class="kd-bas">▼ Çubuk uzunlukları ölçüm değil · kitapta yok</span>
+          <div class="sahne"><svg id="svg-kos" viewBox="0 0 760 300" role="img" aria-label="Kas hücresinin oksijen ihtiyacı, kandan gelen oksijen ve laktik asit fermantasyonu"></svg></div>
+          <p class="altyazi" id="kos-alt"></p>
+          <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Grafikteki çubukların uzunlukları yalnızca karşılaştırma içindir, ölçülmüş değerler değildir. Kitaptaki bilgi (s. 70): yoğun egzersizin başında kas hem oksijenli solunum hem laktik asit fermantasyonu yapar.</p>
+          </div>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA <span class="sayfa-no">(s. 70)</span></span>
+            <p>Yoğun kas aktivitesinin başlangıcında ATP üretmek için glikoz yıkım hızı, kasın kandan <b>oksijen alma hızını aşar</b>. Bu koşullarda hücrelerde <b>oksijenli solunum ve fermantasyon birlikte</b> gerçekleştirilir.</p>
+            <p>Ani bir performans sonrasında ortamda oksijen olsa bile hızlı ancak enerji olarak verimsiz ATP üretimi sağlanır.</p>
+            <p>Yeterli oksijen sağlandığında üretilen az miktardaki laktik asitle kasların daha iyi çalışması sağlanır. Bunun için yoğun kas egzersizlerinden önce yapılan <b>ısınma hareketleri</b> oldukça faydalıdır.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Fermente besinler <span class="sayfa-no">(s. 67)</span></h2>
+      <div class="iki">
+        <div>
+          <figure class="etiketli" style="margin:0">
+            <img src="fermente-besinler.webp" alt="Ahşap masada şalgam suyu ve siyah havuç, yoğurt, kefir, beyaz peynir, turşu, kabarmış ekmek hamuru ve boza" width="1400" height="1050">
+            <span class="et" style="left:17%;top:41%">Şalgam suyu</span>
+            <span class="et" style="left:12%;top:68%">Siyah havuç</span>
+            <span class="et" style="left:39%;top:6%">Yoğurt</span>
+            <span class="et" style="left:65%;top:42%">Turşu</span>
+            <span class="et" style="left:52%;top:52%">Peynir</span>
+            <span class="et" style="left:88%;top:55%">Ekmek hamuru</span>
+            <span class="et" style="left:33%;top:91%">Kefir</span>
+            <span class="et" style="left:72%;top:91%">Boza</span>
+          </figure>
+          <p class="metin">Fermente besinler bakteri, mantar, maya gibi mikroorganizmaların kullanıldığı ve kontrollü olarak büyümesinin sağlandığı, enzimatik işlemlerle üretilen yiyecek ve içeceklerdir: kefir, yoğurt, kımız, peynir, kurut; sucuk, pastırma, tarhana, boza, turşu. Adana’nın coğrafi işaretli <b>şalgam suyu</b> da bulgur unu, ekşi maya, siyah havuç, şalgam ve pancarın fermente edilmesiyle yapılır.</p>
+          <p class="yonlendir">Probiyotik özellikleri sayesinde fermente besinler <b>bağırsak sağlığını</b> geliştirir; sağlıklı bağırsak mikrobiyotası ile ilişkilidir ve bağışıklık sistemini güçlendirici etkileri bildirilmiştir. <span class="sayfa-no">(s. 67)</span></p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Hangi fermantasyon?</h3>
+          <div class="siniflar" id="sinif-urun" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-urun-puan" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 11. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve öğrendiklerin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Oksijenli solunum bir bakışta <span class="sayfa-no">(kitapta Görsel 1.23)</span></h2>
+      <figure class="etiketli" style="margin:8px 0 0">
+        <img src="genel-bakis.webp" alt="Sitoplazmada glikozun iki piruvata ayrılması, piruvatların mitokondriye girip CO₂ kaybederek Asetil-CoA olması, Krebs döngüsü ve kristadaki ETS" width="1600" height="900">
+        <svg class="gb-hareket" id="gb-hareket" viewBox="0 0 2576 1449" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="gb-parla" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle r="20" fill="#7FE3F0" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite" path="M300,340 C318,470 330,560 345,640"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.6s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="20" fill="#7FE3F0" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.6s" begin="0.87s" repeatCount="indefinite" path="M300,340 C318,470 330,560 345,640"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.6s" begin="0.87s" repeatCount="indefinite"/></circle><circle r="20" fill="#7FE3F0" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.6s" begin="1.73s" repeatCount="indefinite" path="M300,340 C318,470 330,560 345,640"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.6s" begin="1.73s" repeatCount="indefinite"/></circle><circle r="22" fill="#FFD27A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.4s" begin="0.00s" repeatCount="indefinite" path="M760,880 C880,850 960,820 1045,800"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="22" fill="#FFD27A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.4s" begin="0.80s" repeatCount="indefinite" path="M760,880 C880,850 960,820 1045,800"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.4s" begin="0.80s" repeatCount="indefinite"/></circle><circle r="22" fill="#FFD27A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.4s" begin="1.60s" repeatCount="indefinite" path="M760,880 C880,850 960,820 1045,800"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.4s" begin="1.60s" repeatCount="indefinite"/></circle><circle r="22" fill="#FFD27A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.4s" begin="0.60s" repeatCount="indefinite" path="M760,890 C880,925 985,960 1095,985"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.4s" begin="0.60s" repeatCount="indefinite"/></circle><circle r="22" fill="#FFD27A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.4s" begin="1.40s" repeatCount="indefinite" path="M760,890 C880,925 985,960 1095,985"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.4s" begin="1.40s" repeatCount="indefinite"/></circle><circle r="22" fill="#FFD27A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.4s" begin="2.20s" repeatCount="indefinite" path="M760,890 C880,925 985,960 1095,985"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.4s" begin="2.20s" repeatCount="indefinite"/></circle><circle r="17" fill="#FFE9A8" filter="url(#gb-parla)" opacity="0"><animateMotion dur="1.8s" begin="0.00s" repeatCount="indefinite" path="M1350,740 C1420,705 1460,690 1505,690"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="1.8s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="17" fill="#FFE9A8" filter="url(#gb-parla)" opacity="0"><animateMotion dur="1.8s" begin="0.90s" repeatCount="indefinite" path="M1350,740 C1420,705 1460,690 1505,690"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="1.8s" begin="0.90s" repeatCount="indefinite"/></circle><circle r="17" fill="#FFE9A8" filter="url(#gb-parla)" opacity="0"><animateMotion dur="1.8s" begin="0.50s" repeatCount="indefinite" path="M1400,870 C1450,850 1480,845 1510,840"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="1.8s" begin="0.50s" repeatCount="indefinite"/></circle><circle r="17" fill="#FFE9A8" filter="url(#gb-parla)" opacity="0"><animateMotion dur="1.8s" begin="1.40s" repeatCount="indefinite" path="M1400,870 C1450,850 1480,845 1510,840"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="1.8s" begin="1.40s" repeatCount="indefinite"/></circle><circle r="26" fill="#9AA0A6" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.8s" begin="0.00s" repeatCount="indefinite" path="M1150,610 C1140,520 1140,460 1150,390"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.8s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="26" fill="#9AA0A6" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.8s" begin="0.93s" repeatCount="indefinite" path="M1150,610 C1140,520 1140,460 1150,390"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.8s" begin="0.93s" repeatCount="indefinite"/></circle><circle r="26" fill="#9AA0A6" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.8s" begin="1.87s" repeatCount="indefinite" path="M1150,610 C1140,520 1140,460 1150,390"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.8s" begin="1.87s" repeatCount="indefinite"/></circle><circle r="26" fill="#9AA0A6" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.8s" begin="1.00s" repeatCount="indefinite" path="M1690,570 C1680,460 1680,380 1690,300"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.8s" begin="1.00s" repeatCount="indefinite"/></circle><circle r="26" fill="#9AA0A6" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.8s" begin="1.93s" repeatCount="indefinite" path="M1690,570 C1680,460 1680,380 1690,300"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.8s" begin="1.93s" repeatCount="indefinite"/></circle><circle r="26" fill="#9AA0A6" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.8s" begin="2.87s" repeatCount="indefinite" path="M1690,570 C1680,460 1680,380 1690,300"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.8s" begin="2.87s" repeatCount="indefinite"/></circle><circle r="17" fill="#B58CF0" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.2s" begin="0.00s" repeatCount="indefinite" path="M560,640 C610,610 650,585 700,560"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.2s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="17" fill="#B58CF0" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.2s" begin="1.10s" repeatCount="indefinite" path="M560,640 C610,610 650,585 700,560"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.2s" begin="1.10s" repeatCount="indefinite"/></circle><circle r="17" fill="#B58CF0" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.2s" begin="0.70s" repeatCount="indefinite" path="M1720,610 C1745,575 1770,550 1800,530"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.2s" begin="0.70s" repeatCount="indefinite"/></circle><circle r="17" fill="#B58CF0" filter="url(#gb-parla)" opacity="0"><animateMotion dur="2.2s" begin="1.80s" repeatCount="indefinite" path="M1720,610 C1745,575 1770,550 1800,530"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="2.2s" begin="1.80s" repeatCount="indefinite"/></circle><circle cx="1640" cy="760" r="165" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-dasharray="110 150" opacity="0.9" filter="url(#gb-parla)"><animateTransform attributeName="transform" type="rotate" from="0 1640 760" to="360 1640 760" dur="6s" repeatCount="indefinite"/></circle><circle r="15" fill="#FFF06A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="3.2s" begin="0.00s" repeatCount="indefinite" path="M1880,445 C1950,385 2020,372 2085,382 C2150,392 2200,432 2230,520 C2258,600 2250,680 2240,745"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="0.00s" repeatCount="indefinite"/></circle><circle r="15" fill="#FFF06A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="3.2s" begin="0.64s" repeatCount="indefinite" path="M1880,445 C1950,385 2020,372 2085,382 C2150,392 2200,432 2230,520 C2258,600 2250,680 2240,745"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="0.64s" repeatCount="indefinite"/></circle><circle r="15" fill="#FFF06A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="3.2s" begin="1.28s" repeatCount="indefinite" path="M1880,445 C1950,385 2020,372 2085,382 C2150,392 2200,432 2230,520 C2258,600 2250,680 2240,745"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="1.28s" repeatCount="indefinite"/></circle><circle r="15" fill="#FFF06A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="3.2s" begin="1.92s" repeatCount="indefinite" path="M1880,445 C1950,385 2020,372 2085,382 C2150,392 2200,432 2230,520 C2258,600 2250,680 2240,745"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="1.92s" repeatCount="indefinite"/></circle><circle r="15" fill="#FFF06A" filter="url(#gb-parla)" opacity="0"><animateMotion dur="3.2s" begin="2.56s" repeatCount="indefinite" path="M1880,445 C1950,385 2020,372 2085,382 C2150,392 2200,432 2230,520 C2258,600 2250,680 2240,745"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.2s" begin="2.56s" repeatCount="indefinite"/></circle><circle cx="560" cy="455" r="40" fill="#FFE45C" opacity="0" filter="url(#gb-parla)"><animate attributeName="opacity" values="0;0.55;0" dur="1.8s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="r" values="26;52;26" dur="1.8s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="205" cy="935" r="40" fill="#FFE45C" opacity="0" filter="url(#gb-parla)"><animate attributeName="opacity" values="0;0.55;0" dur="1.8s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="r" values="26;52;26" dur="1.8s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="1950" cy="842" r="40" fill="#FFE45C" opacity="0" filter="url(#gb-parla)"><animate attributeName="opacity" values="0;0.55;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="r" values="26;52;26" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="1895" cy="965" r="40" fill="#FFE45C" opacity="0" filter="url(#gb-parla)"><animate attributeName="opacity" values="0;0.55;0" dur="1.8s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="r" values="26;52;26" dur="1.8s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="2030" cy="565" r="40" fill="#FFE45C" opacity="0" filter="url(#gb-parla)"><animate attributeName="opacity" values="0;0.55;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="r" values="26;52;26" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="2110" cy="600" r="40" fill="#FFE45C" opacity="0" filter="url(#gb-parla)"><animate attributeName="opacity" values="0;0.55;0" dur="1.8s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="r" values="26;52;26" dur="1.8s" begin="1.5s" repeatCount="indefinite"/></circle></svg>
+        <span class="et" style="left:12%;top:13%">Glikoz (6C)</span>
+        <span class="et" style="left:24%;top:74%">Sitoplazma: glikoliz</span>
+        <span class="et" style="left:25%;top:27%">ATP</span>
+        <span class="et" style="left:31%;top:35%">NADH</span>
+        <span class="et" style="left:30%;top:64%">2 Piruvat (3C)</span>
+        <span class="et" style="left:46%;top:31%">CO₂</span>
+        <span class="et" style="left:50%;top:43%">Asetil-CoA</span>
+        <span class="et" style="left:63.7%;top:52.5%">Krebs döngüsü</span>
+        <span class="et" style="left:74%;top:15%">Mitokondri</span>
+        <span class="et" style="left:85%;top:20%">ETS (kristada)</span>
+        <span class="et" style="left:82%;top:64%">ATP’lerin büyük kısmı</span>
+      </figure>
+      <button class="dugme" id="gb-dur" style="margin-top:8px">⏸ Hareketi durdur</button>
+      <p class="ince" style="margin:6px 0 0">Mavi toplar karbon iskeletini, gri toplar CO₂’yi, mor kapsüller NADH’yi, sarı yıldızlar ATP’yi temsil eder. Glikolizde harcanan 2 ATP görselde yoktur; 3. adımdaki canlandırmada gösterilir. Hücrenin içi tek bir sitoplazmadır; görseldeki açık renkli alan glikolizin gerçekleştiği yeri vurgular.</p>
+    </div>
+    <div class="kart">
+      <h2>Üç yol bir bakışta</h2>
+      <div class="tablo-kap">
+        <table class="ozet genis">
+          <thead><tr><th></th><th>Oksijenli solunum</th><th>Oksijensiz solunum</th><th>Fermantasyon</th></tr></thead>
+          <tbody>
+            <tr><th>Glikoliz</th><td>Var</td><td>Var</td><td>Var</td></tr>
+            <tr><th>ETS</th><td>Var</td><td>Var</td><td>Yok</td></tr>
+            <tr><th>Oksijen</th><td>Kullanılır (son elektron alıcısı)</td><td>Kullanılmaz</td><td>Kullanılmaz</td></tr>
+            <tr><th>Son elektron / hidrojen alıcısı</th><td>O₂</td><td>NO₃⁻, SO₄²⁻, CO₂ gibi inorganik maddeler</td><td>Organik bir molekül (asetaldehit ya da piruvat)</td></tr>
+            <tr><th>Nerede? (ökaryotta)</th><td>Sitoplazmada başlar, mitokondride tamamlanır</td><td>Bakteri ve arkelerde, hücre zarı ve sitoplazmada</td><td>Sitoplazma</td></tr>
+            <tr><th>Son ürünler</th><td>CO₂, H₂O, ATP, ısı</td><td>İnorganik ürünler, ATP</td><td>Etil alkol + CO₂ ya da laktik asit; ATP</td></tr>
+            <tr><th>ATP</th><td>En fazla</td><td>Oksijenliden az</td><td>En az (yalnızca glikolizde, net 2 ATP)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Hangi yolla enerji elde ediyor?</h3>
+      <div class="siniflar orta" id="sinif-yol"></div>
+      <p class="puan" id="sinif-yol-puan" style="margin:10px 0 0"></p>
+      <h3 style="margin-top:14px">Özetle</h3>
+      <ul>
+        <li>Nefes alıp verme gaz değişimidir; <b>hücresel solunum</b> besinlerin hücre içinde parçalanıp ATP üretilmesidir.</li>
+        <li>Oksijenli solunum <b>glikoliz → piruvatın oksidasyonu → Krebs döngüsü → ETS</b> sırasıyla ilerler; ATP’lerin büyük kısmı ETS’de üretilir.</li>
+        <li>Glikozun 6 karbonu, piruvatın oksidasyonunda 2, Krebs döngüsünde 4 CO₂ olarak çıkar.</li>
+        <li>Glikoz glikolizden, gliserol glikolizin ara basamaklarından, yağ asitleri ve 2C amino asitler Asetil-CoA’dan, 3C amino asitler piruvattan, 4C ve fazlası Krebs’ten girer.</li>
+        <li>Fermantasyonun amacı NADH’yi yeniden <b>NAD⁺</b>’ya çevirip glikolizin sürmesini sağlamaktır. Etil alkol fermantasyonunda CO₂ çıkar, laktik asitte çıkmaz.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 12. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.7 Hücresel Solunum, 1.8 Besinlerin Solunuma Katılma Yolları, 1.9 Fermantasyon. Kavramlar ve sayfa numaraları MEB 10. sınıf Biyoloji ders kitabına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function cl(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ease(t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }
+function f(v) { return Math.round(v * 10) / 10; }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+
+/* ---------- ortak çizim parçaları ---------- */
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + (o.i ? ' font-style="italic"' : '') + FONT + '>' + t + '</text>';
+}
+function ok(x1, y1, x2, y2, renk, k, op) {
+  k = k || 4; var a = Math.atan2(y2 - y1, x2 - x1), u = Math.max(12, k * 3.6), xb = x2 - u * 0.8 * Math.cos(a), yb = y2 - u * 0.8 * Math.sin(a);
+  var o = op != null ? ' opacity="' + f(op) + '"' : '';
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(xb) + '" y2="' + f(yb) + '" stroke="' + renk + '" stroke-width="' + k + '" stroke-linecap="round"' + o + '/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - 0.45)) + ',' + f(y2 - u * Math.sin(a - 0.45)) + ' ' + f(x2 - u * Math.cos(a + 0.45)) + ',' + f(y2 - u * Math.sin(a + 0.45)) + '" fill="' + renk + '"' + o + '/>';
+}
+function daire(x, y, r, dolgu, kenar, k, op) {
+  return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+function kutuR(x, y, w, h, rx, dolgu, kenar, k, op) {
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - h / 2) + '" width="' + f(w) + '" height="' + f(h) + '" rx="' + f(rx) + '" fill="' + dolgu + '"' + (kenar ? ' stroke="' + kenar + '" stroke-width="' + (k || 2) + '"' : '') + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>';
+}
+// renkli molekül hapı
+function hap(x, y, t, dolgu, yr, op, b) {
+  b = b || 15; var w = t.replace(/<[^>]+>/g, '').length * b * 0.6 + 18;
+  return kutuR(x, y, w, b + 12, (b + 12) / 2, dolgu, null, 0, op) + yazi(x, y + b * 0.36, t, { b: b, k: 1, r: yr || '#fff', op: op });
+}
+var R = { atp: '#F2B705', nadh: '#7A4FB5', nad: '#B9A0DC', fad: '#E07A3C', co2: '#8A949C', c: '#2B2B2B', su: '#3D8FD1' };
+function karbon(x, y, op) { return daire(x, y, 8.5, R.c, '#000', 1, op) + yazi(x, y + 4, 'C', { b: 11, k: 1, r: '#fff', op: op }); }
+function co2Top(x, y, op, r) { r = r || 16; return daire(x, y, r, R.co2, '#5E676E', 1.5, op) + yazi(x, y + r * 0.28, 'CO₂', { b: r * 0.75, k: 1, r: '#fff', op: op }); }
+function polyNokta(p, t) { var n = p.length - 1; if (n < 1) return p[0]; var s = Math.min(n - 1, Math.floor(t * n)), u = t * n - s; return [lerp(p[s][0], p[s + 1][0], u), lerp(p[s][1], p[s + 1][1], u)]; }
+function karistirBasit(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+/* ---------- şerit (sekme) düğmeleri ---------- */
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+
+/* ---------- sınıflandırma kutuları ---------- */
+// maddeler: [ad, doğru anahtar, açıklama]; secenekler: [[anahtar, etiket], ...]
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+/* ---------- tek soru (anında geri bildirim) ---------- */
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function sorulariKur(sel, liste) { sikKaristir(liste); liste.forEach(function (q, i) { soruKur($(sel), q, i + 1); }); }
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Nefes alıp verme ile hücresel solunum arasındaki ilişki nedir?',
+    c: ['İkisi aynı olaydır', 'Nefes alma gaz değişimidir; hücresel solunum besinlerin hücrede parçalanıp ATP üretilmesidir', 'Hücresel solunum yalnızca akciğer hücrelerinde olur', 'Hücresel solunum yalnızca uyurken olur'], d: 1,
+    a: 'Nefes alıp verme solunum organlarındaki gaz değişimidir. Hücresel solunum ise organik besinlerin hücre içinde parçalanarak enerji (ATP) elde edilmesidir.', git: 'nefes' },
+  { s: 'Bir hücrede oksijen tamamen biterse oksijenli solunumun hangi evresi doğrudan durur?',
+    c: ['Glikoliz', 'ETS (elektronları alacak son alıcı kalmaz)', 'Hiçbiri, oksijen gerekmez', 'Yalnızca CO₂ çıkışı durur'], d: 1,
+    a: 'Oksijen ETS’nin son elektron alıcısıdır. Oksijen yoksa elektron akışı durur; NADH yeniden NAD⁺’ya dönüşemez.', git: 'ets' },
+  { s: 'Yağların sindirim ürünü olan yağ asitleri hücresel solunuma hangi basamaktan katılır?',
+    c: ['Glikolizin ilk basamağından, glikoz gibi', 'Asetil-CoA’dan', 'Doğrudan Krebs döngüsünden', 'Yağ asitleri solunumda kullanılamaz'], d: 1,
+    a: 'Yağ asitleri <b>Asetil-CoA’dan</b> katılır: önce Asetil-CoA’ya dönüştürülür, Asetil-CoA da Krebs döngüsüne girer. Doğrudan Krebs döngüsünden giren ise 4C ve daha fazla karbonlu amino asitlerdir. Gliserol ise glikolizin ara basamaklarından girer.', git: 'besin' },
+  { s: 'Mayalı ekmek hamuru bir süre bekleyince neden kabarır?',
+    c: ['Maya, etil alkol fermantasyonunda CO₂ gazı üretir', 'Maya oksijen gazı üretir', 'Hamurdaki su buharlaşır', 'Laktik asit hamuru şişirir'], d: 0,
+    a: 'Ekmek mayası etil alkol fermantasyonu yapar; açığa çıkan CO₂ gazı hamurun kabarmasını sağlar.', git: 'ferm' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('nefes'); });
+
+/* =====================================================================
+   2. HÜCRESEL SOLUNUM NEDİR
+   ===================================================================== */
+siniflayici('#sinif-nefes', '#sinif-nefes-puan', [
+  ['Alveolde oksijenin kana geçmesi, karbondioksitin kandan alveole geçmesi', 'n', 'Solunum organlarındaki gaz değişimi nefes alıp vermenin konusudur.'],
+  ['Kas hücresinin mitokondrisinde glikozun CO₂ ve suya kadar parçalanması', 'h', 'Besinin hücre içinde parçalanıp ATP üretilmesi hücresel solunumdur.'],
+  ['Bir bakterinin sitoplazmasında glikozun parçalanarak ATP üretilmesi', 'h', 'Hücresel solunum her canlı hücrede gerçekleşir; bakteride de vardır.'],
+  ['Balığın solungaçlarında sudaki oksijenin kana alınması', 'n', 'Solungaç bir solunum organıdır; burada gaz değişimi olur.'],
+  ['Uyurken beyin hücrelerinin ihtiyaç duyduğu ATP’nin üretilmesi', 'h', 'Uyurken bile hücreler enerjiye ihtiyaç duyar; bu enerji hücresel solunumla elde edilir.']
+], [['n', 'Nefes alıp verme'], ['h', 'Hücresel solunum']]);
+
+// genel bakış görselinin üstündeki hareket katmanı
+(function () {
+  var g = $('#gb-hareket'), b = $('#gb-dur'), dur = false;
+  try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { g.pauseAnimations(); dur = true; b.textContent = '▶ Hareketi başlat'; } } catch (e) {}
+  b.addEventListener('click', function () { dur = !dur; if (dur) g.pauseAnimations(); else g.unpauseAnimations(); b.textContent = dur ? '▶ Hareketi başlat' : '⏸ Hareketi durdur'; });
+})();
+/* =====================================================================
+   3. OKSİJENLİ SOLUNUM
+   ===================================================================== */
+var OS_ADIM = [
+  { b: 'Başlangıç', t: 'Sitoplazmada 6 karbonlu bir glikoz var. Ökaryot hücrede oksijenli solunum sitoplazmada başlar, mitokondride tamamlanır.' },
+  { b: '1. Glikoliz (sitoplazma)', t: 'Glikozu aktifleştirmek için 2 ATP harcanır. Glikoz 3 karbonlu 2 piruvata parçalanır; 4 ATP ve 2 NADH oluşur. Net kazanç 2 ATP’dir.' },
+  { b: '2. Piruvatın oksidasyonu', t: 'Piruvatlar mitokondriye taşınır. Her piruvattan bir CO₂ çıkar, bir NADH oluşur ve 2 karbonlu Asetil-CoA meydana gelir.' },
+  { b: '3. Krebs döngüsü (matriks)', t: 'Her Asetil-CoA için döngü bir kez döner; bir glikoz için iki tur. Her turda 2 karbon ayrı ayrı CO₂ olarak çıkar; 3 NADH, 1 FADH₂ ve 1 ATP oluşur. İki turda toplam 4 CO₂, 6 NADH, 2 FADH₂ ve 2 ATP.' },
+  { b: '4. ETS (krista)', t: 'NADH ve FADH₂’nin taşıdığı elektronlar ETS boyunca oksijene aktarılır. ATP’lerin büyük kısmı burada üretilir; oksijen elektronları ve protonları alarak su oluşturur. Taşınacak elektron bitince akış durur: NADH ve FADH₂ yeniden NAD⁺ ve FAD’a dönmüştür.' }
+];
+var OS_SAYAC = [
+  null,
+  ['Glikoliz', '−2, +4<br>(net +2)', '2', '–', '–'],
+  ['Piruvatın oksidasyonu', '–', '2', '–', '2'],
+  ['Krebs döngüsü (2 tur)', '2', '6', '2', '4'],
+  ['ETS', 'Büyük kısmı', 'NAD⁺’ya döner', 'FAD’a döner', '–']
+];
+var os = { a: 0, t: 1, z: 0 };
+// Arka plan: Gemini'nin boş akış görseli (akis-bos.webp); moleküller kodla çizilir. Koordinatlar 1400x788.
+var OS_CO2 = [0, 1, 2, 3, 4, 5].map(function (i) { return [600 + i * 62, 58]; });
+var OS_CO2SIRA = { 0: 0, 3: 1, 1: 2, 2: 3, 4: 4, 5: 5 };
+function osKonum(a, i) {
+  if (a <= 0) return [95 + 24 * i, 158];
+  if (a === 1) return i < 3 ? [330 + 24 * i, 430] : [295 + 24 * (i - 3), 530];
+  if (i === 0 || i === 3) return OS_CO2[OS_CO2SIRA[i]];
+  if (a === 2) return i < 3 ? [722 + 24 * (i - 1.5), 425] : [736 + 24 * (i - 4.5), 508];
+  return OS_CO2[OS_CO2SIRA[i]];
+}
+function osYol(a, i) {
+  var p0 = osKonum(a - 1, i), p1 = osKonum(a, i);
+  if (a === 1) return [p0, [175, 300], [230, 420], p1];
+  if (a === 2) {
+    var ust = i < 3, giris = ust ? [560, 455] : [598, 540];
+    if (i === 0 || i === 3) return [p0, [470, ust ? 470 : 520], giris, [622, 390], [630, 255], p1];
+    return [p0, [470, ust ? 470 : 520], giris, p1];
+  }
+  if (a === 3) { var bas = i < 3 ? [810, 395] : [815, 470]; return [p0, bas, [895, 340], [960, 400], [892, 300], [895, 175], p1]; }
+  return [p0, p1];
+}
+// Krebs: 2 tur (her Asetil-CoA için bir tur). Tur içi zaman u: 0–0.2 halkaya giriş; karbonlar birlikte döner,
+// 1. karbon halkanın tepesinden CO₂ olarak çıkar (0.35), 2. karbon bir tur daha dönüp çıkar (~0.86);
+// ATP 0.9, FADH₂ 0.94, son NADH 0.98. NADH: her CO₂ çıkışında 1 + tur sonunda 1 = 3/tur.
+var KR = { m: [895, 415], r: 76, bas: 160, hiz: 110 / 0.15, ara: 14 };
+KR.cik = [0.35, 0.2 + (110 + KR.ara + 360) / KR.hiz];
+function krTur(t, n) { return Math.max(0, Math.min(1, (t - n * 0.5) / 0.5)); }
+function krHalka(aci) { var rad = aci * Math.PI / 180; return [KR.m[0] + KR.r * Math.cos(rad), KR.m[1] + KR.r * Math.sin(rad)]; }
+function krKonum(i, t) {
+  var n = i < 3 ? 0 : 1, j = (i === 1 || i === 4) ? 0 : 1, u = krTur(t, n), p0 = osKonum(2, i), cik = KR.cik[j];
+  var aciOf = function (uu) { return KR.bas - j * KR.ara + (uu - 0.2) * KR.hiz; };
+  if (u <= 0) return p0;
+  if (u < 0.2) { var g = krHalka(KR.bas - j * KR.ara); return polyNokta([p0, [p0[0] + 50, p0[1] + 10], g], u / 0.2); }
+  if (u < cik) return krHalka(aciOf(u));
+  var son = krHalka(270), hedef = OS_CO2[OS_CO2SIRA[i]], v = Math.min(1, (u - cik) / 0.12);
+  return polyNokta([son, [895, 250], [895, 175], hedef], ease(v));
+}
+function krCO2mu(i, t) { var n = i < 3 ? 0 : 1, j = (i === 1 || i === 4) ? 0 : 1; return krTur(t, n) >= KR.cik[j]; }
+function krSay(t) {
+  var atp = 0, nadh = 0, fad = 0;
+  for (var n = 0; n < 2; n++) { var u = krTur(t, n); if (u >= KR.cik[0]) nadh++; if (u >= KR.cik[1]) nadh++; if (u >= 0.9) atp++; if (u >= 0.94) fad++; if (u >= 0.98) nadh++; }
+  return { atp: atp, nadh: nadh, fad: fad };
+}
+function osCO2mu(a, i) { return (a >= 2 && (i === 0 || i === 3)) || a >= 3; }
+function osCiz() {
+  var a = os.a, t = os.t, e = ease(t), s = '';
+  var go = function (k) { return a > k ? 1 : a === k ? ease(t * 1.6 - 0.6) : 0; };
+  s += '<image href="akis-bos.webp" x="0" y="0" width="1400" height="788" preserveAspectRatio="none"/>';
+  // soluklaştırma: henüz gelinmemiş bölgeler
+  if (a < 2) s += '<rect x="500" y="100" width="900" height="620" fill="#FFF6EA" opacity="' + (a === 1 ? 0.35 : 0.5) + '"/>';
+  // etiketler
+  s += hap(230, 645, 'Sitoplazma · glikoliz', '#fff', '#5E3A14', 0.95, 20);
+  s += hap(1230, 86, 'Mitokondri', '#fff', '#7A2E12', 0.95, 20);
+  s += yazi(500, 65, 'CO₂ çıkışı:', { b: 19, k: 1, r: '#5E676E' });
+  OS_CO2.forEach(function (p) { s += daire(p[0], p[1], 22, '#fff', '#C9CFC9', 1.5, 0.6); });
+  s += hap(155, 118, 'Glikoz (6C)', '#fff', '#2E3A40', 0.95, 20);
+  if (a >= 1) s += hap(345, 590, '2 Piruvat (3C)', '#fff', '#2E3A40', go(1), 18);
+  // glikoliz ürünleri
+  var g1 = go(1);
+  s += hap(440, 190, '−2 ATP', '#FBE3A0', '#6A4A00', g1, 18) + hap(440, 228, '+4 ATP', R.atp, '#3E2C00', g1, 18) + hap(440, 266, '+2 NADH', R.nadh, '#fff', g1, 18);
+  // piruvatın oksidasyonu
+  var g2 = go(2);
+  s += hap(705, 362, '+2 NADH', R.nadh, '#fff', g2, 18);
+  if (a >= 2) s += hap(740, 566, '2 Asetil-CoA (2C)', '#fff', '#2E3A40', g2, 18);
+  // Krebs
+  var g3 = go(3);
+  if (a >= 3) {
+    var ka = os.z * 1.3;
+    s += '<circle cx="895" cy="415" r="76" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="70 100" opacity="0.8" transform="rotate(' + f(ka * 57.3) + ' 895 415)"/>';
+  }
+  var kc = (a === 3 && t < 1) ? krSay(t) : (a >= 3 ? { atp: 2, nadh: 6, fad: 2 } : null);
+  if (kc) {
+    s += hap(895, 381, '+' + kc.atp + ' ATP', R.atp, '#3E2C00', kc.atp ? 1 : 0.35, 15) + hap(895, 414, '+' + kc.nadh + ' NADH', R.nadh, '#fff', kc.nadh ? 1 : 0.35, 15) + hap(895, 447, '+' + kc.fad + ' FADH₂', R.fad, '#fff', kc.fad ? 1 : 0.35, 15);
+    if (a === 3 && t < 1) s += hap(895, 515, (t < 0.5 ? '1.' : '2.') + ' tur (' + (t < 0.5 ? '1.' : '2.') + ' Asetil-CoA)', '#fff', '#7A2E12', 0.95, 15);
+  }
+  s += hap(780, 300, 'Krebs döngüsü', '#fff', '#7A2E12', a >= 3 ? 0.95 : 0.5, 18);
+  // ETS
+  s += hap(1010, 172, 'ETS (kristada)', '#fff', '#2E4F7A', a >= 4 ? 0.95 : 0.5, 18);
+  if (a >= 4) {
+    var g4 = go(4);
+    s += '<path d="M 950 360 Q 985 280 1020 238" fill="none" stroke="' + R.nadh + '" stroke-width="4" stroke-dasharray="8 6" opacity="' + f(g4) + '"/>';
+    var yol = [[1015, 238], [1050, 212], [1110, 205], [1155, 212], [1200, 215], [1232, 252], [1246, 300], [1240, 325]];
+    // 12 elektron çifti: 10 NADH + 2 FADH₂; her biri bir kez geçer, bitince akış durur
+    var et = a === 4 ? t : 1, yolda = 0, biten = 0, baslayan = 0, yolT = [[950, 360], [985, 290], [1015, 238]].concat(yol.slice(1));
+    for (var k = 0; k < 12; k++) {
+      var sk = k / 12 * 0.82, u4 = (et - sk) / 0.16;
+      if (u4 >= 0) baslayan++;
+      if (u4 >= 1) { biten++; continue; }
+      if (u4 < 0) continue;
+      yolda++;
+      var p = polyNokta(yolT, u4), renk = k < 10 ? R.nadh : R.fad;
+      s += daire(p[0], p[1] - 9, 10, '#FFE14D', renk, 2.5) + yazi(p[0], p[1] - 5, 'e⁻', { b: 11, k: 1 });
+      s += daire(p[0] + 4, p[1] + 11, 10, '#FFE14D', renk, 2.5) + yazi(p[0] + 4, p[1] + 15, 'e⁻', { b: 11, k: 1 });
+    }
+    var bitti = et >= 1 && yolda === 0;
+    [[1090, 300], [1150, 330], [1100, 380]].forEach(function (q, j) { s += hap(q[0], q[1], 'ATP', R.atp, '#3E2C00', g4 * (yolda ? 0.55 + 0.45 * Math.abs(Math.sin(os.z * 3 + j)) : 1), 17); });
+    s += hap(1160, 470, '½O₂ + 2H⁺ → H₂O', '#fff', R.su, g4, 16);
+    var kalNADH = 10 - Math.min(10, baslayan), kalFAD = 2 - Math.max(0, baslayan - 10), o2 = (biten / 2).toString().replace('.', ',');
+    s += hap(1160, 515, 'NADH: ' + kalNADH + ' · FADH₂: ' + kalFAD + ' · Kullanılan O₂: ' + o2, '#fff', '#2E3A40', g4, 15);
+    if (bitti) s += hap(1130, 562, '✔ Bitti: elektronlar tükendi, ETS durdu', '#E6F4E6', '#1B5326', 1, 16) + hap(1130, 602, '10 NADH → NAD⁺ · 2 FADH₂ → FAD · 6 O₂ kullanıldı', '#fff', '#1B5326', 1, 14);
+  }
+  // karbonlar
+  for (var i = 0; i < 6; i++) {
+    var kr = a === 3 && t < 1 && i !== 0 && i !== 3;
+    var sabit = a >= 3 && (i === 0 || i === 3);
+    var p0 = kr ? krKonum(i, t) : (a > 0 && t < 1 && !sabit) ? polyNokta(osYol(a, i), e) : osKonum(a, i);
+    var vardi = a > 0 ? osCO2mu(a - 1, i) : false;
+    if (kr ? krCO2mu(i, t) : (osCO2mu(a, i) && (vardi || t >= 1))) s += co2Top(p0[0], p0[1], 1, 21);
+    else s += daire(p0[0], p0[1], 13, '#4FC3D9', '#1E6F80', 2.5) + yazi(p0[0], p0[1] + 5, 'C', { b: 14, k: 1, r: '#0E3A44' });
+  }
+  $('#svg-oks').innerHTML = s;
+}
+function osSatir(r, sinif) { return '<tr' + (sinif ? ' class="' + sinif + '"' : '') + '><th>' + r[0] + '</th><td class="say">' + r[1] + '</td><td class="say">' + r[2] + '</td><td class="say">' + r[3] + '</td><td class="say">' + r[4] + '</td></tr>'; }
+function osGuncelle() {
+  $('#os-alt').innerHTML = '<b>' + OS_ADIM[os.a].b + ':</b> ' + OS_ADIM[os.a].t;
+  $('#os-liste').innerHTML = OS_ADIM.slice(1).map(function (x, i) { var k = i + 1; return '<li class="' + (k < os.a ? 'gecti' : k === os.a ? 'su-an' : '') + '"><button type="button" data-k="' + k + '"' + (k === os.a ? ' aria-current="step"' : '') + '>' + x.b + '</button></li>'; }).join('');
+  var sat = '';
+  for (var k = 1; k <= Math.min(os.a, 3); k++) sat += osSatir(OS_SAYAC[k], '');
+  if (os.a >= 3) sat += osSatir(['Toplam (ETS öncesi)', 'net 4', '10', '2', '6'], 'top');
+  if (os.a >= 4) sat += osSatir(OS_SAYAC[4], '');
+  $('#os-sayac').innerHTML = sat || '<tr><td colspan="5" class="ince">“Sonraki evre”ye bas.</td></tr>';
+  $('#os-geri').disabled = os.a === 0; $('#os-ileri').disabled = os.a === OS_ADIM.length - 1;
+  osCiz();
+}
+$('#os-ileri').addEventListener('click', function () { if (os.a < OS_ADIM.length - 1) { os.a++; os.t = 0; osGuncelle(); } });
+$('#os-geri').addEventListener('click', function () { if (os.a > 0) { os.a--; os.t = 1; osGuncelle(); } });
+$('#os-bas').addEventListener('click', function () { os.a = 0; os.t = 1; osGuncelle(); });
+$('#os-liste').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-k]'); if (!b) return; var k = +b.dataset.k; if (k === os.a) { os.t = 0; } else { os.t = k > os.a ? 0 : 1; os.a = k; } osGuncelle(); });
+osGuncelle();
+
+sorulariKur('#oks-sorular', [
+  { s: 'Glikoliz ökaryot hücrenin neresinde gerçekleşir?',
+    c: ['Mitokondri matriksinde', 'Sitoplazmada', 'Kristalarda', 'Çekirdekte'], d: 1,
+    a: 'Glikoliz glikozun sitoplazmada 2 piruvata kadar parçalandığı tepkime dizisidir.' },
+  { s: 'Glikolizde 2 ATP harcanıp 4 ATP üretilir. Net ATP kazancı kaçtır?',
+    c: ['2', '4', '6', '0'], d: 0,
+    a: 'Başlangıçta 2 ATP harcandığı için net kazanç 2 ATP’dir.' },
+  { s: 'Glikoz ile Krebs döngüsü arasındaki bağlantıyı kuran, her piruvattan bir CO₂ çıkıp Asetil-CoA oluştuğu olay hangisidir?',
+    c: ['Glikoliz', 'ETS', 'Piruvatın oksidasyonu', 'Fermantasyon'], d: 2,
+    a: 'Piruvat doğrudan Krebs döngüsüne katılamaz; piruvatın oksidasyonuyla Asetil-CoA’ya dönüşür.' },
+  { s: 'Bir glikozun oksijenli solunumla yıkımında ATP’lerin büyük kısmı hangi evrede üretilir?',
+    c: ['Glikoliz', 'Krebs döngüsü', 'Piruvatın oksidasyonu', 'ETS'], d: 3,
+    a: 'ATP’lerin büyük kısmı ETS evresinde, mitokondrinin kristalarında üretilir.' }
+]);
+
+/* =====================================================================
+   4. ETS
+   ===================================================================== */
+// Fotosentez sayfasındaki ETS merdiveniyle aynı görünüm: kırmızı basamaklı elektron yolu,
+// her basamağın altında mavi taşıyıcı, inişlerde ATP yıldızına giden enerji okları
+var ETS_Q = [[120, 64], [175, 100], [285, 150], [395, 200], [505, 250], [605, 300], [660, 352]]; // 0 NADH, 1-5 taşıyıcı, 6 oksijen
+var ETS_DUS = [null, 230, 340, 450, 560, 650];   // k → k+1 inişinin x'i
+var ETS_ATP = [690, 120];
+var ets = { o2: true, e: [], zaman: 0, atp: 0, su: 0, nad: 0, pop: [], uc: [], tikali: false, z: 0 };
+function etsYol(k) {
+  var a = ETS_Q[k], b = ETS_Q[k + 1];
+  if (k === 0) return [a, [120, 100], b];
+  return [a, [ETS_DUS[k], a[1]], [ETS_DUS[k], b[1]], b];
+}
+function yildiz(x, y, dis, ic, n) {
+  var p = [];
+  for (var i = 0; i < n * 2; i++) { var a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? ic : dis; p.push(f(x + Math.cos(a) * r) + ',' + f(y + Math.sin(a) * r)); }
+  return p.join(' ');
+}
+function etsCiz() {
+  var s = '<defs><marker id="ets-uc" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#f0603a"/></marker>' +
+    '<marker id="ets-en" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1f8fd6"/></marker></defs>';
+  s += '<rect width="760" height="400" fill="#F7FAFD"/>';
+  s += ok(34, 385, 34, 40, '#9AA6B2', 3) + '<text x="22" y="220" transform="rotate(-90 22 220)" text-anchor="middle" font-size="15" font-weight="700" fill="#55605A"' + FONT + '>Elektronun enerjisi</text>';
+  // taşıyıcılar (mavi elips, basamağın altında)
+  for (var i = 1; i <= 5; i++) {
+    var q = ETS_Q[i], dolu = !ets.o2 && ets.e.some(function (x) { return Math.abs(x.p - i) < 0.05; });
+    s += '<ellipse cx="' + q[0] + '" cy="' + (q[1] + 17) + '" rx="34" ry="12" fill="' + (dolu ? '#F2B6B0' : '#9fd9e3') + '"' + (dolu ? ' stroke="#C0392B" stroke-width="2"' : '') + '/>';
+  }
+  // kırmızı basamaklı elektron yolu
+  s += '<polyline points="120,64 120,100 230,100 230,150 340,150 340,200 450,200 450,250 560,250 560,300 650,300 650,352 ' + (ets.o2 ? '660,352' : '651,352') + '" fill="none" stroke="#f0603a" stroke-width="6" stroke-linejoin="miter" marker-end="url(#ets-uc)" opacity="' + (ets.o2 ? 1 : 0.75) + '"/>';
+  // inişlerde açığa çıkan enerji
+  for (var k = 1; k <= 4; k++) {
+    var x = ETS_DUS[k], y = ETS_Q[k][1];
+    s += '<path d="M' + (x + 12) + ',' + (y - 10) + ' q14,-18 32,-10" fill="none" stroke="#1f8fd6" stroke-width="2.5" marker-end="url(#ets-en)"/>';
+    s += yazi(x + 8, y + 24, '2e⁻', { h: 'start', b: 14 });
+  }
+  s += yazi(ETS_DUS[1] + 48, ETS_Q[1][1] - 24, 'enerji', { h: 'start', b: 12, i: 1, r: '#1f6fa6' });
+  s += '<text x="400" y="268" transform="rotate(25 400 268)" text-anchor="middle" font-size="14" font-style="italic" font-weight="600" fill="#2E4F7A"' + FONT + '>Elektron Taşıma Sistemi (ETS)</text>';
+  s += yazi(470, 40, 'Elektron taşıyıcıların çoğu protein yapılıdır (kristada)', { b: 13.5, r: '#2E4F7A' });
+  // ATP yıldızı
+  var nab = 1 + 0.06 * Math.sin(ets.z * 5);
+  s += '<polygon points="' + yildiz(ETS_ATP[0], ETS_ATP[1], 34 * nab, 23 * nab, 12) + '" fill="#fff200" stroke="#b5a800" stroke-width="2"/>' + yazi(ETS_ATP[0], ETS_ATP[1] + 5, 'ATP', { b: 15, k: 1, r: '#3E2C00' });
+  s += '<ellipse cx="722" cy="52" rx="25" ry="13" fill="#EE8FA8" stroke="#B5486A" stroke-width="1.5"/>' + yazi(722, 56.5, 'ADP', { b: 12, k: 1, r: '#5A1028' });
+  s += daire(722, 29, 11, '#F4E04D', '#A8960B', 1.5) + yazi(722, 33.5, 'Pᵢ', { b: 12, k: 1 });
+  s += yazi(ETS_ATP[0], ETS_ATP[1] + 54, 'ADP + Pᵢ → ATP', { b: 13, k: 1, r: '#6A5A00' });
+  // NADH ve FADH2
+  s += hap(72, 64, 'NADH', R.nadh, '#fff', 1, 15) + yazi(72, 36, '2e⁻ verir', { b: 12.5, r: '#55605A' });
+  s += hap(205, 222, 'FADH₂', R.fad, '#fff', 1, 13) + '<path d="M 228 208 Q 250 190 262 175" fill="none" stroke="' + R.fad + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
+  // oksijen
+  s += hap(712, 352, ets.o2 ? '½O₂ + 2H⁺' : 'O₂ yok', ets.o2 ? R.su : '#B0B7BD', '#fff', 1, 13);
+  if (!ets.o2) s += yazi(700, 384, 'son alıcı yok', { b: 13, k: 1, r: '#A33' });
+  // enerji uçuşları
+  ets.uc.forEach(function (u) { var t = ease(1 - u.life / 0.7); s += daire(lerp(u.x, ETS_ATP[0], t), lerp(u.y, ETS_ATP[1], t), 5, '#1f8fd6', null, 0, 0.9); });
+  // elektronlar
+  ets.e.forEach(function (x) {
+    var k = Math.min(5, Math.floor(x.p)), p = k >= 6 ? ETS_Q[6] : polyNokta(etsYol(k), x.p - k);
+    [-5, 5].forEach(function (o) { s += daire(p[0] + o, p[1] - 3 + o * 0.6, 7, '#FFD23F', '#B8960B', 1.5); });
+    s += yazi(p[0] + 14, p[1] - 10, 'e⁻', { h: 'start', b: 11, k: 1, r: '#8A2A1A' });
+  });
+  ets.pop.forEach(function (q) { var op = cl(q.life / 0.6, 0, 1); s += hap(q.x, q.y - (1.2 - q.life) * 22, q.t, q.r, q.yr, op, 14); });
+  $('#svg-ets').innerHTML = s;
+}
+function etsAdim(dt) {
+  ets.z += dt; ets.zaman -= dt;
+  var hiz = 1.3;
+  ets.e.forEach(function (x, k) {
+    var lim = ets.o2 ? 6 : 5 - k, once = Math.floor(x.p);
+    x.p = Math.min(lim, x.p + dt * hiz);
+    var simdi = Math.floor(x.p);
+    if (simdi > once && simdi >= 2 && simdi <= 5) { var dx = ETS_DUS[simdi - 1], dy = ETS_Q[simdi - 1][1]; ets.uc.push({ x: dx + 40, y: dy - 22, life: 0.7, sayildi: false }); }
+    if (x.p >= 6) { x.bitti = true; ets.su++; ets.pop.push({ x: 712, y: 326, t: 'H₂O', r: R.su, yr: '#fff', life: 1.2 }); }
+  });
+  ets.e = ets.e.filter(function (x) { return !x.bitti; });
+  ets.uc.forEach(function (u) { u.life -= dt; if (u.life <= 0 && !u.sayildi) { u.sayildi = true; ets.atp++; ets.pop.push({ x: ETS_ATP[0] - 62, y: ETS_ATP[1] - 20, t: '+ATP', r: R.atp, yr: '#3E2C00', life: 1.2 }); } });
+  ets.uc = ets.uc.filter(function (u) { return u.life > 0; });
+  ets.pop.forEach(function (q) { q.life -= dt; }); ets.pop = ets.pop.filter(function (q) { return q.life > 0; });
+  var bos = ets.e.every(function (x) { return x.p >= 1; });
+  ets.tikali = !ets.o2 && ets.e.length >= 5;
+  if (ets.zaman <= 0 && bos && !ets.tikali) { ets.e.push({ p: 0 }); ets.nad++; ets.zaman = 0.95; }
+  $('#ets-atp').textContent = ets.atp; $('#ets-su').textContent = ets.su; $('#ets-nad').textContent = ets.nad;
+  var d = $('#ets-durum');
+  if (ets.o2) { d.className = 'durum iyi'; d.innerHTML = 'Oksijen elektronları zincirin son basamağında alıyor; zincir akıyor, ATP ve su oluşuyor. NADH elektronlarını verip <b>NAD⁺</b>’ya dönüşüyor.'; }
+  else if (ets.tikali) { d.className = 'durum kotu'; d.innerHTML = '<b>Zincir tıkandı!</b> Son alıcı olmadığı için taşıyıcılar elektronla doldu. NADH elektronlarını veremiyor, <b>NAD⁺ yenilenmiyor</b>. NAD⁺ biterse glikoliz de durur. Hücre ya oksijensiz solunum ya da <b>fermantasyon</b> ile NAD⁺ yeniler.'; }
+  else { d.className = 'durum kotu'; d.textContent = 'Oksijen kesildi… Elektronlar son taşıyıcıdan ileri gidemiyor, zincir dolmaya başladı.'; }
+  $('#ets-alt').innerHTML = ets.o2 ? 'Elektron her basamakta biraz enerji kaybeder; açığa çıkan enerjiyle <b>ADP + Pi → ATP</b> üretilir.' : 'Oksijen yok: elektronların son durağı kapandı.';
+  etsCiz();
+}
+seritBagla('#ets-o2', function (k) { ets.o2 = k === 'var'; });
+etsCiz();
+
+/* =====================================================================
+   5. OKSİJENSİZ SOLUNUM
+   ===================================================================== */
+siniflayici('#sinif-alici', '#sinif-alici-puan', [
+  ['İnsanın karaciğer hücresi', 'o', 'Ökaryot hücrelerde oksijenli solunumda son elektron alıcısı oksijendir.'],
+  ['Bataklık çamurunda nitrat (NO₃⁻) kullanan bir bakteri', 'i', 'Oksijensiz solunumda son elektron alıcısı nitrat gibi inorganik bir maddedir.'],
+  ['Derin toprakta sülfat (SO₄²⁻) kullanan bir bakteri', 'i', 'Sülfat da oksijensiz solunumda son elektron alıcısı olabilir.'],
+  ['Dip çamurunda CO₂’yi son elektron alıcısı yapan bir arke', 'i', 'Metanojenik arkelerde son elektron alıcısı CO₂ olabilir.'],
+  ['Bir bitkinin kök hücresi', 'o', 'Tüm ökaryotlar oksijenli solunum yapar.']
+], [['o', 'O₂'], ['i', 'O₂ dışında inorganik madde']]);
+sorulariKur('#oksz-sorular', [
+  { s: 'Oksijensiz solunum için hangisi yanlıştır?',
+    c: ['ETS görev yapar', 'Son elektron alıcısı oksijen değildir', 'Oksijenli solunumdan daha fazla ATP üretilir', 'Çoğunlukla bazı bakteri ve arkelerde görülür'], d: 2,
+    a: 'Son elektron alıcısı oksijen olmadığı için oksijenli solunuma göre daha az ATP üretilir.' },
+  { s: 'Oksijensiz solunumu fermantasyondan ayıran özellik hangisidir?',
+    c: ['Glikolizin bulunması', 'ETS’nin görev yapması', 'Oksijen kullanılmaması', 'ATP üretilmesi'], d: 1,
+    a: 'Fermantasyondan farklı olarak oksijensiz solunumda elektron taşıma sistemi (ETS) görev yapar.' },
+  { s: 'Oksijensiz solunum yapan canlılar en çok hangi ortamlarda yaşar?',
+    c: ['Bol oksijenli yüzey sularında', 'Bataklık, dip çamuru, derin toprak, bağırsak gibi oksijeni az ortamlarda', 'Yalnızca kaplıcalarda', 'Atmosferin üst katmanlarında'], d: 1,
+    a: 'Bu canlılar genellikle oksijenin az bulunduğu bataklık, dip çamuru, derin toprak katmanları ve bağırsakta yaşar.' }
+]);
+
+/* =====================================================================
+   6. BESİNLERİN SOLUNUMA KATILMA YOLLARI
+   ===================================================================== */
+var BH = {
+  bas: { ad: 'Glikolizin başı (glikoz olarak)', x: 350, y: 150 },
+  ara: { ad: 'Glikolizin ara basamakları', x: 440, y: 205 },
+  pir: { ad: 'Piruvat', x: 350, y: 262 },
+  ase: { ad: 'Asetil-CoA', x: 350, y: 322 },
+  kre: { ad: 'Krebs döngüsü', x: 350, y: 410 }
+};
+var BM = [
+  { k: 'glikoz', ad: 'Glikoz', grup: 'Karbohidrat', h: 'bas', renk: '#1F8C7A', yol: [[350, 58], [350, 150]], a: 'Karbohidratların yapı taşı glikoz, glikoliz evresinden girer ve piruvata kadar parçalanır.' },
+  { k: 'gliserol', ad: 'Gliserol (3C)', grup: 'Yağ', h: 'ara', renk: '#2E8FD6', yol: [[520, 92], [520, 205], [452, 205]], a: 'Gliserol glikolizin ara basamaklarından tepkimeye girer.' },
+  { k: 'yag', ad: 'Yağ asitleri', grup: 'Yağ', h: 'ase', renk: '#2E8FD6', yol: [[640, 92], [640, 322], [437, 322]], a: 'Yağ asitleri Asetil-CoA’dan girer: önce Asetil-CoA’ya dönüştürülür, sonra Krebs döngüsüne geçer.' },
+  { k: 'aa2', ad: '2 karbonlu amino asitler', grup: 'Protein', h: 'ase', renk: '#E8962E', yol: [[130, 92], [130, 316], [262, 316]], a: 'Amino grubu uzaklaştırıldıktan sonra 2C amino asitler Asetil-CoA’dan girer (yağ asitleriyle aynı basamak).' },
+  { k: 'aa3', ad: '3 karbonlu amino asitler', grup: 'Protein', h: 'pir', renk: '#E8962E', yol: [[122, 92], [122, 262], [282, 262]], a: 'Amino grubu uzaklaştırıldıktan sonra 3C amino asitler piruvattan girer.' },
+  { k: 'aa4', ad: '4 ve daha fazla karbonlu amino asitler', grup: 'Protein', h: 'kre', renk: '#E8962E', yol: [[138, 92], [138, 410], [303, 410]], a: 'Amino grubu uzaklaştırıldıktan sonra 4C ve daha fazla karbonlu amino asitler Krebs döngüsünden girer.' }
+];
+var bes = { sira: [], i: 0, bulunan: {}, cizim: {}, z: 0 };
+function besCiz() {
+  var s = '<rect width="760" height="560" fill="#F4F6F4"/>';
+  // kaynaklar
+  s += kutuR(130, 34, 150, 30, 6, '#E8962E', null, 0) + yazi(130, 40, 'Proteinler', { b: 16, k: 1, r: '#fff' });
+  s += kutuR(350, 34, 170, 30, 6, '#1F8C7A', null, 0) + yazi(350, 40, 'Karbohidratlar', { b: 16, k: 1, r: '#fff' });
+  s += kutuR(580, 34, 150, 30, 6, '#2E8FD6', null, 0) + yazi(580, 40, 'Yağlar', { b: 16, k: 1, r: '#fff' });
+  s += yazi(130, 76, 'Amino asitler', { b: 14, i: 1, r: '#8A5410' });
+  s += yazi(520, 76, 'Gliserol', { b: 14, i: 1, r: '#1D5E8F' }) + yazi(640, 76, 'Yağ asitleri', { b: 14, i: 1, r: '#1D5E8F' });
+  // ana yol
+  s += kutuR(350, 205, 190, 150, 6, '#9ACDC1', null, 0);
+  s += yazi(436, 148, 'Glikoliz', { h: 'end', b: 15, k: 1, r: '#14463C' });
+  s += yazi(330, 168, 'Glikoz', { b: 14, i: 1, r: '#14463C' }) + ok(350, 178, 350, 240, '#fff', 4);
+  s += yazi(350, 268, '(3C) Piruvat', { b: 14, i: 1, r: '#14463C' });
+  s += ok(350, 282, 350, 306, '#9AA0A6', 4);
+  s += kutuR(350, 322, 176, 28, 4, '#F6B79A', null, 0) + yazi(350, 328, '(2C) Asetil-CoA', { b: 14, i: 1, r: '#6A2E10' });
+  s += ok(350, 337, 350, 362, '#9AA0A6', 4);
+  s += daire(350, 410, 46, '#F08A4B', '#9AA0A6', 4) + yazi(350, 406, 'Krebs', { b: 14, k: 1, r: '#4A1A00' }) + yazi(350, 423, 'Döngüsü', { b: 13, k: 1, r: '#4A1A00' });
+  s += ok(370, 452, 400, 468, '#9AA0A6', 3) + yazi(418, 478, 'CO₂', { b: 13, i: 1 });
+  s += ok(350, 457, 350, 478, '#9AA0A6', 4);
+  s += kutuR(350, 494, 110, 30, 0, '#5F86C9', null, 0) + yazi(350, 500, 'ETS', { b: 14, i: 1, r: '#fff' });
+  s += ok(350, 510, 350, 528, '#9AA0A6', 4);
+  s += kutuR(350, 542, 100, 22, 0, '#CFE5B8', null, 0) + yazi(350, 547, 'H₂O', { b: 13, i: 1 });
+  s += ok(298, 542, 210, 542, '#9AA0A6', 4) + yazi(186, 547, 'ISI', { b: 14, k: 1 });
+  s += ok(402, 542, 486, 542, '#9AA0A6', 4) + hap(512, 542, 'ATP', R.atp, '#3E2C00', 1, 13);
+  // amino grubu (NH3)
+  var aaVar = bes.bulunan.aa2 || bes.bulunan.aa3 || bes.bulunan.aa4;
+  s += ok(118, 180, 62, 180, '#7A68B8', 4, aaVar ? 1 : 0.3) + yazi(42, 185, 'NH₃', { b: 14, k: 1, r: '#4B3B8F', op: aaVar ? 1 : 0.4 });
+  // yollar (soluk)
+  BM.forEach(function (m) {
+    var d = 'M ' + m.yol.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L ');
+    s += '<path d="' + d + '" fill="none" stroke="#C9CFC9" stroke-width="3" stroke-dasharray="6 6"/>';
+  });
+  // bulunan yollar
+  BM.forEach(function (m) {
+    var c = bes.cizim[m.k]; if (c == null) return;
+    var u = ease(c), n = m.yol.length - 1, top = 0, uz = [];
+    for (var i = 0; i < n; i++) { var L = Math.hypot(m.yol[i + 1][0] - m.yol[i][0], m.yol[i + 1][1] - m.yol[i][1]); uz.push(L); top += L; }
+    var kalan = top * u, pts = [m.yol[0]];
+    for (var j = 0; j < n && kalan > 0; j++) { var r = Math.min(1, kalan / uz[j]); pts.push([lerp(m.yol[j][0], m.yol[j + 1][0], r), lerp(m.yol[j][1], m.yol[j + 1][1], r)]); kalan -= uz[j]; }
+    s += '<path d="M ' + pts.map(function (p) { return f(p[0]) + ' ' + f(p[1]); }).join(' L ') + '" fill="none" stroke="' + m.renk + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (u >= 1) { var son = m.yol[m.yol.length - 1]; s += daire(son[0], son[1], 6, m.renk); }
+  });
+  // hedef noktaları (dokunulabilir)
+  Object.keys(BH).forEach(function (k) {
+    var h = BH[k], nab = 0.5 + 0.5 * Math.sin(bes.z * 4);
+    s += '<g class="bh" data-h="' + k + '" style="cursor:pointer"><circle cx="' + h.x + '" cy="' + h.y + '" r="22" fill="#fff" fill-opacity="0.01" stroke="' + (bes.i < bes.sira.length ? '#1B5326' : 'none') + '" stroke-width="2.5" stroke-dasharray="4 3" opacity="' + f(0.35 + 0.5 * nab) + '"/></g>';
+  });
+  // amino asit etiketleri
+  if (bes.bulunan.aa2) s += yazi(200, 309, '2C', { b: 13, k: 1, r: '#8A5410' });
+  if (bes.bulunan.aa3) s += yazi(200, 255, '3C', { b: 13, k: 1, r: '#8A5410' });
+  if (bes.bulunan.aa4) s += yazi(220, 403, '4C ve fazlası', { b: 13, k: 1, r: '#8A5410' });
+  $('#svg-bes').innerHTML = s;
+  $('#svg-bes').querySelectorAll('.bh').forEach(function (g) { g.addEventListener('click', function () { besSec(g.dataset.h); }); });
+}
+function besSoruYaz() {
+  var kap = $('#bes-soru');
+  if (bes.i >= bes.sira.length) { kap.innerHTML = '✓ Bütün moleküllerin giriş basamağını buldun!'; return; }
+  var m = BM[bes.sira[bes.i]];
+  kap.innerHTML = '<span class="ince">' + (bes.i + 1) + ' / ' + BM.length + ' · ' + m.grup + '</span><br><b>' + m.ad + '</b> solunuma hangi basamaktan girer?';
+}
+function besSec(h) {
+  if (bes.i >= bes.sira.length) return;
+  var m = BM[bes.sira[bes.i]], g = $('#bes-geri');
+  var btn = $('#bes-hedef').querySelector('[data-h="' + h + '"]');
+  if (h === m.h) {
+    bes.bulunan[m.k] = true; bes.cizim[m.k] = 0;
+    g.className = 'durum iyi'; g.innerHTML = '✓ ' + m.a;
+    bes.i++; besSoruYaz();
+    if (btn) { btn.classList.add('dogru'); setTimeout(function () { btn.classList.remove('dogru'); }, 700); }
+  } else {
+    g.className = 'durum kotu'; g.innerHTML = '✗ ' + m.ad + ' buradan girmez. ' + (m.grup === 'Protein' ? 'İpucu: amino asidin karbon sayısına bak; 2C Asetil-CoA, 3C piruvat ile aynı karbon sayısına sahiptir.' : m.k === 'gliserol' ? 'İpucu: gliserol 3 karbonludur, glikozun yarısı gibi düşün.' : 'İpucu: karbon iskeletinin uzunluğunu düşün.');
+    if (btn) { btn.classList.add('yanlis'); setTimeout(function () { btn.classList.remove('yanlis'); }, 700); }
+  }
+}
+function besBaslat() { bes.sira = karistirBasit(BM.map(function (m, i) { return i; })); bes.i = 0; bes.bulunan = {}; bes.cizim = {}; $('#bes-geri').className = 'durum'; $('#bes-geri').textContent = 'Molekülün solunuma girdiği basamağı seç: aşağıdaki düğmeden ya da şemadaki kesik çizgili halkadan.'; besSoruYaz(); besCiz(); }
+$('#bes-hedef').innerHTML = Object.keys(BH).map(function (k) { return '<button data-h="' + k + '">' + BH[k].ad + '</button>'; }).join('');
+$('#bes-hedef').querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { besSec(b.dataset.h); }); });
+$('#bes-goster').addEventListener('click', function () { BM.forEach(function (m) { if (!bes.bulunan[m.k]) { bes.bulunan[m.k] = true; bes.cizim[m.k] = 0; } }); bes.i = bes.sira.length; besSoruYaz(); $('#bes-geri').className = 'durum'; $('#bes-geri').textContent = 'Bütün yollar çizildi. Kitaptaki Görsel 1.29 ile karşılaştır.'; });
+$('#bes-bas').addEventListener('click', besBaslat);
+besBaslat();
+function besAdim(dt) { bes.z += dt; Object.keys(bes.cizim).forEach(function (k) { if (bes.cizim[k] < 1) bes.cizim[k] = Math.min(1, bes.cizim[k] + dt / 1.1); }); besCiz(); }
+
+/* 8. Etkinlik grid */
+var GRID = ['Glikoliz', 'Krebs döngüsü', 'Asetil-CoA', 'Glikolizin ara basamakları', '2 karbonlu amino asitler', 'Yağ asitleri', 'Glikoz', '4 ve daha fazla karbonlu amino asitler', '3 karbonlu amino asitler', 'Piruvat', 'Gliserol', 'ETS'];
+var GSORU = [
+  { h: 'a', s: 'Hangileri hücresel solunum tepkimelerine aynı basamaktan katılabilir?', c: [5, 6], a: '2 karbonlu amino asitler ve yağ asitleri aynı basamaktan, Asetil-CoA’dan katılır.' },
+  { h: 'b', s: 'Hangisi/hangileri hücresel solunum tepkimelerine glikoliz evresinden girer?', c: [7], a: 'Glikoz glikoliz evresinden girer. (Gliserol de glikolize katılır ama ara basamaklarından; o d sorusunun cevabı.)' },
+  { h: 'c', s: 'Hangisi/hangileri Krebs döngüsünden hücresel solunum tepkimelerine katılır?', c: [8], a: '4 ve daha fazla karbonlu amino asitler Krebs döngüsünden katılır.' },
+  { h: 'ç', s: 'Hangileri hücresel solunum tepkimelerine piruvattan katılır?', c: [9], a: '3 karbonlu amino asitler piruvattan katılır.' },
+  { h: 'd', s: 'Hangileri hücresel solunum tepkimelerine glikolizin ara basamaklarından katılır?', c: [11], a: 'Gliserol glikolizin ara basamaklarından katılır.' },
+  { h: 'e', s: 'Hangileri glikozun hücresel solunumda yıkıldığı basamaklardır?', c: [1, 2, 12], a: 'Glikoz glikoliz, Krebs döngüsü ve ETS basamaklarında yıkılır. Piruvat ve Asetil-CoA bu yolda oluşan moleküllerdir.' }
+];
+var grid = { s: 0, sec: GSORU.map(function () { return {}; }), kon: GSORU.map(function () { return false; }) };
+$('#grid-soru').innerHTML = GSORU.map(function (q, i) { return '<button data-k="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + q.h + ')</button>'; }).join('');
+$('#grid12').innerHTML = GRID.map(function (g, i) { return '<button data-n="' + (i + 1) + '"><span class="n">' + (i + 1) + '.</span> ' + g + '</button>'; }).join('');
+function gridSonuc(k) {
+  var q = GSORU[k], sec = grid.sec[k], eksik = 0, fazla = 0;
+  for (var n = 1; n <= GRID.length; n++) { var dg = q.c.indexOf(n) >= 0, sc = !!sec[n]; if (dg && !sc) eksik++; if (!dg && sc) fazla++; }
+  return { eksik: eksik, fazla: fazla, tam: !eksik && !fazla };
+}
+function gridBos(k) { for (var n in grid.sec[k]) if (grid.sec[k][n]) return false; return true; }
+function gridYaz() {
+  var k = grid.s, q = GSORU[k], sec = grid.sec[k], kon = grid.kon[k];
+  $('#grid-soru').querySelectorAll('button').forEach(function (b, i) {
+    var isaret = grid.kon[i] ? (gridSonuc(i).tam ? ' ✓' : ' ✗') : (gridBos(i) ? '' : ' •');
+    b.textContent = GSORU[i].h + ')' + isaret;
+    b.classList.toggle('on', i === k);
+    b.style.color = (grid.kon[i] && i !== k) ? (gridSonuc(i).tam ? '#1B5326' : '#A3281B') : '';
+    b.setAttribute('aria-label', GSORU[i].h + ' sorusu' + (grid.kon[i] ? (gridSonuc(i).tam ? ', doğru' : ', yanlış') : gridBos(i) ? '' : ', cevaplandı'));
+  });
+  $('#grid-metin').textContent = q.h + ') ' + q.s;
+  $('#grid12').querySelectorAll('button').forEach(function (b) {
+    var n = +b.dataset.n, sc = !!sec[n], dg = q.c.indexOf(n) >= 0;
+    b.className = kon ? (dg && sc ? 'dogru' : dg ? 'eksik' : sc ? 'fazla' : '') : (sc ? 'sec' : '');
+  });
+  var g = $('#grid-geri');
+  if (kon) {
+    var r = gridSonuc(k); g.hidden = false;
+    if (r.tam) { g.className = 'durum iyi'; g.innerHTML = '✓ Doğru: ' + q.c.join(', ') + '. ' + q.a; }
+    else { g.className = 'durum kotu'; g.innerHTML = (gridBos(k) ? 'Bu soruyu boş bıraktın. ' : '') + (r.fazla ? 'Kırmızı kutular cevap değil. ' : '') + (r.eksik ? 'Sarı kutular da cevaptı. ' : '') + '<b>Doğrusu: ' + q.c.join(', ') + '.</b> ' + q.a; }
+  } else g.hidden = true;
+  var kontrolSay = grid.kon.filter(Boolean).length, o = $('#grid-ozet');
+  if (kontrolSay === GSORU.length) {
+    var dogru = GSORU.filter(function (x, i) { return gridSonuc(i).tam; }).length;
+    o.hidden = false; o.className = 'durum ' + (dogru === GSORU.length ? 'iyi' : '');
+    o.innerHTML = '<b>' + GSORU.length + ' sorudan ' + dogru + '’i doğru.</b>' + (dogru < GSORU.length ? ' ✗ işaretli soruya dokunup doğrusunu gör.' : ' Tebrikler!');
+  } else o.hidden = true;
+}
+seritBagla('#grid-soru', function (k) { grid.s = +k; gridYaz(); });
+$('#grid12').querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { var k = grid.s; grid.sec[k][b.dataset.n] = !grid.sec[k][b.dataset.n]; grid.kon[k] = false; gridYaz(); }); });
+$('#grid-temizle').addEventListener('click', function () { grid.sec[grid.s] = {}; grid.kon[grid.s] = false; gridYaz(); });
+$('#grid-sifir').addEventListener('click', function () { grid.sec = GSORU.map(function () { return {}; }); grid.kon = GSORU.map(function () { return false; }); grid.s = 0; gridYaz(); });
+$('#grid-kontrol').addEventListener('click', function () { grid.kon[grid.s] = true; gridYaz(); });
+$('#grid-hepsi').addEventListener('click', function () {
+  grid.kon = GSORU.map(function () { return true; });
+  var ilkYanlis = GSORU.findIndex(function (x, i) { return !gridSonuc(i).tam; });
+  if (ilkYanlis >= 0) grid.s = ilkYanlis;
+  gridYaz();
+});
+gridYaz();
+
+/* =====================================================================
+   7. DALLANMIŞ AĞAÇ (s. 66)
+   ===================================================================== */
+// yığın düzeni: düğüm n'in D çocuğu 2n, Y çocuğu 2n+1; 16-31 çıkışlar (çıkış no = n - 15)
+var AGAC = {
+  1: ['Enerji verici besinler karbohidratlar, yağlar ve proteinlerdir.', 1],
+  2: ['Farklı besinler solunum tepkimelerine farklı basamaktan girer.', 1],
+  3: ['Tüm besinlerin solunum tepkimeleri aynı şekilde gerçekleşir.', 0],
+  4: ['Yağların yapı taşı yalnızca gliseroldür.', 0],
+  5: ['Proteinlerin yapı taşı amino asittir.', 1],
+  6: ['Yağ asidi bir karbohidrat çeşididir.', 0],
+  7: ['Glikoz bir karbohidrat yapı taşıdır.', 1],
+  8: ['Glikoz, glikoliz evresinden solunum tepkimelerine katılır.', 1],
+  9: ['2C’lu amino asitler piruvattan solunum tepkimelerine katılır.', 0],
+  10: ['3C’lu amino asitler Asetil-CoA’dan solunum tepkimelerine katılır.', 0],
+  11: ['Gliserol, glikolizin ara basamaklarından solunum tepkimelerine katılır.', 1],
+  12: ['Yağ asitleri Asetil-CoA’dan solunum tepkimelerine katılır.', 1],
+  13: ['Tüm amino asit çeşitleri aynı basamaktan solunum tepkimelerine katılır.', 0],
+  14: ['4C’lu amino asitler Krebs döngüsünden solunum tepkimelerine katılır.', 1],
+  15: ['Yağ asidi ve gliserolün enerji eldesi süreçleri aynıdır.', 0]
+};
+var AG_ACIKLAMA = {
+  1: 'Karbohidratlar, yağlar ve proteinler enerji verici besinlerdir.',
+  2: 'Karbon iskeletleri farklı olduğu için her besin farklı basamaktan girer.',
+  3: 'Besinler farklı basamaklardan girer; aynı şekilde gerçekleşmez.',
+  4: 'Yağların sindirim ürünleri yağ asitleri ve gliseroldür; yalnızca gliserol değil.',
+  5: 'Proteinlerin yapı taşı amino asittir.',
+  6: 'Yağ asidi yağların yapı taşıdır, karbohidrat değildir.',
+  7: 'Glikoz karbohidratların yapı taşıdır.',
+  8: 'Glikoz glikoliz evresinden girer.',
+  9: '2C amino asitler Asetil-CoA’dan girer; piruvattan giren 3C amino asitlerdir.',
+  10: '3C amino asitler piruvattan girer; Asetil-CoA’dan giren 2C amino asitlerdir.',
+  11: 'Gliserol glikolizin ara basamaklarından girer.',
+  12: 'Yağ asitleri Asetil-CoA’dan girer.',
+  13: 'Amino asitler karbon sayısına göre farklı basamaklardan girer.',
+  14: '4C ve daha fazla karbonlu amino asitler Krebs döngüsünden girer.',
+  15: 'Yağ asitleri Asetil-CoA’dan, gliserol glikolizin ara basamaklarından girer; süreçleri farklıdır.'
+};
+var AG_DOGRU_CIKIS = 4;
+var agac = { n: 1, yol: [] };
+function agKonum(n) {
+  var d = Math.floor(Math.log2(n)), i = n - Math.pow(2, d), adet = Math.pow(2, d);
+  var X = [80, 235, 400, 565, 705][d], h = 360 / adet;
+  return [X, 12 + h * (i + 0.5)];
+}
+function agacCiz() {
+  var s = '<rect width="760" height="380" fill="#FBFCFA"/>', yolSet = {};
+  var ziyaret = [1].concat(agac.yol.map(function (x) { return x.sonra; }));
+  ziyaret.forEach(function (n) { yolSet[n] = true; });
+  for (var n = 2; n <= 31; n++) {
+    var p = agKonum(Math.floor(n / 2)), c = agKonum(n), yolda = yolSet[n] && yolSet[Math.floor(n / 2)];
+    var mx = (p[0] + c[0]) / 2;
+    s += '<path d="M ' + (p[0] + 34) + ' ' + p[1] + ' L ' + mx + ' ' + p[1] + ' L ' + mx + ' ' + c[1] + ' L ' + (c[0] - (n >= 16 ? 18 : 34)) + ' ' + c[1] + '" fill="none" stroke="' + (yolda ? '#2E7D3A' : '#D5DAD5') + '" stroke-width="' + (yolda ? 4 : 1.5) + '"/>';
+    if (yolda) s += yazi(mx + 10, c[1] + (n % 2 ? 14 : -6), n % 2 ? 'Y' : 'D', { b: 12, k: 1, r: '#1B5326' });
+  }
+  for (n = 1; n <= 15; n++) {
+    var q = agKonum(n), su = n === agac.n && agac.n <= 15;
+    s += kutuR(q[0], q[1], 68, n >= 8 ? 16 : 26, 6, su ? '#2E7D3A' : yolSet[n] ? '#CFE8CF' : '#EEF1EE', su ? '#1B5326' : '#B9C2B9', 1.5);
+    if (n < 8) s += yazi(q[0], q[1] + 4.5, su ? 'şu an' : n === 1 ? 'Başla' : 'İfade', { b: 11.5, k: 1, r: su ? '#fff' : '#55605A' });
+  }
+  for (n = 16; n <= 31; n++) {
+    var e = agKonum(n), son = agac.n === n;
+    s += kutuR(e[0] + 8, e[1], 44, 15, 4, son ? '#F2B705' : '#fff', son ? '#8A6D00' : '#C9CFC9', 1.2);
+    s += yazi(e[0] + 8, e[1] + 4, String(n - 15), { b: 11, k: 1, r: son ? '#3E2C00' : '#55605A' });
+  }
+  s += yazi(740, 376, 'çıkışlar', { h: 'end', b: 11, r: '#55605A' });
+  $('#svg-agac').innerHTML = s;
+}
+function agacYaz() {
+  var bitti = agac.n > 15;
+  $('#agac-dy').hidden = bitti;
+  $('#agac-ifade').hidden = bitti;
+  $('#agac-sira').textContent = bitti ? '' : (agac.yol.length + 1) + '. ifade (4 ifadeden)';
+  if (!bitti) $('#agac-ifade').textContent = AGAC[agac.n][0];
+  var so = $('#agac-sonuc');
+  if (bitti) {
+    var cikis = agac.n - 15, iyi = cikis === AG_DOGRU_CIKIS;
+    so.hidden = false;
+    so.innerHTML = '<p class="durum ' + (iyi ? 'iyi' : 'kotu') + '">' + (iyi ? '✓ <b>' + cikis + '. çıkış</b>: doğru çıkışa ulaştın!' : 'Sen <b>' + cikis + '. çıkışa</b> ulaştın. Doğru çıkış <b>' + AG_DOGRU_CIKIS + '. çıkış</b>.') + '</p>' +
+      '<ul class="yol-liste">' + agac.yol.map(function (x) { var dg = AGAC[x.n][1] === x.v; return '<li class="' + (dg ? 'iyi' : 'kotu') + '">' + (dg ? '✓ ' : '✗ ') + AGAC[x.n][0] + ' <b>(' + (AGAC[x.n][1] ? 'D' : 'Y') + ')</b><br><span class="ince">' + AG_ACIKLAMA[x.n] + '</span></li>'; }).join('') + '</ul>';
+  } else so.hidden = true;
+  agacCiz();
+}
+$('#agac-dy').querySelectorAll('button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    if (agac.n > 15) return;
+    var v = +b.dataset.v, sonra = agac.n * 2 + (v ? 0 : 1);
+    agac.yol.push({ n: agac.n, v: v, sonra: sonra }); agac.n = sonra; agacYaz();
+  });
+});
+$('#agac-bas').addEventListener('click', function () { agac.n = 1; agac.yol = []; agacYaz(); });
+agacYaz();
+
+/* =====================================================================
+   8. FERMANTASYON
+   ===================================================================== */
+var FER = {
+  etil: {
+    adim: [
+      { b: 'Başlangıç', t: 'Sitoplazmada 6 karbonlu bir glikoz var. Ortamda oksijen yok ya da canlı fermantasyon yapıyor.' },
+      { b: '1. Glikoliz', t: 'Glikoz 2 piruvata parçalanır. 2 ATP harcanır, 4 ATP oluşur (net 2 ATP); 2 NADH oluşur.' },
+      { b: '2. CO₂ çıkışı', t: 'Her piruvattan bir CO₂ uzaklaştırılır; 2 karbonlu asetaldehit oluşur. Hamuru kabartan gaz bu CO₂’dir.' },
+      { b: '3. Etil alkol oluşumu', t: 'Her asetaldehit, glikolizde oluşan NADH’lerden birinin hidrojenlerini alarak etil alkole indirgenir. 2 asetaldehit, 2 NADH kullanır; NADH’yi yeni üretmeye gerek yoktur, glikolizde oluşanlar kullanılır.' },
+      { b: '4. NAD⁺ yenilendi', t: 'Hidrojenini veren NADH yeniden NAD⁺ olur ve glikolize döner. Böylece glikoliz ve ATP üretimi devam eder.' }
+    ],
+    denklem: 'Glikoz + 2ATP → 2 Etil alkol + 2 CO₂ + 4 ATP'
+  },
+  laktik: {
+    adim: [
+      { b: 'Başlangıç', t: 'Sitoplazmada 6 karbonlu bir glikoz var. Örneğin oksijeni yetmeyen bir çizgili kas hücresi.' },
+      { b: '1. Glikoliz', t: 'Glikoz 2 piruvata parçalanır. 2 NADH, 2 ATP (net) ve 2 piruvat oluşur.' },
+      { b: '2. Laktik asit oluşumu', t: 'Her piruvat, glikolizde oluşan NADH’lerden birinin hidrojenlerini alarak doğrudan laktik aside dönüşür. 2 piruvat, 2 NADH kullanır. CO₂ çıkışı görülmez.' },
+      { b: '3. NAD⁺ yenilendi', t: 'Yeniden oluşan NAD⁺ glikolize döner ve glikolizin devamı sağlanır.' }
+    ],
+    denklem: 'Glikoz → 2 Laktik asit + 2 ATP'
+  }
+};
+var fer = { tur: 'etil', a: 0, t: 1 };
+function ferKonum(tur, a, i) {
+  if (a <= 0) return [65 + 18 * i, 78];
+  var y = i < 3 ? 308 : 332;
+  if (a === 1) return [92 + 18 * (i % 3), y];
+  if (tur === 'laktik') return [462 + 18 * (i % 3), y];
+  if (i === 0) return [330, 222];
+  if (i === 3) return [392, 222];
+  var x = a === 2 ? 360 : 600;
+  return [x + ((i % 3) === 1 ? -9 : 9), y];
+}
+function ferCO2mu(tur, a, i) { return tur === 'etil' && a >= 2 && (i === 0 || i === 3); }
+function ferNadh(tur, a) {
+  // [x, y, etiket]
+  var urun = tur === 'etil' ? 3 : 2, don = tur === 'etil' ? 4 : 3, hx = tur === 'etil' ? 480 : 300;
+  // iki ayrı NADH: her piruvat/asetaldehit molekülü birini kullanır
+  if (a < 1) return null;
+  if (a < urun) return [[270, 148, 'NADH'], [270, 186, 'NADH']];
+  if (a < don) return [[hx - 42, 262, 'NAD⁺'], [hx + 42, 262, 'NAD⁺']];
+  return [[270, 148, 'NAD⁺'], [270, 186, 'NAD⁺']];
+}
+function ferCiz() {
+  var tur = fer.tur, a = fer.a, e = ease(fer.t), s = '<rect width="760" height="460" fill="#FFFBF2"/>';
+  s += '<line x1="215" y1="12" x2="215" y2="445" stroke="#D9CBB0" stroke-width="2" stroke-dasharray="7 6"/>';
+  s += yazi(110, 26, 'Glikoliz evresi', { b: 15, k: 1, r: '#8A6D1F' }) + yazi(480, 26, 'Son ürün evresi', { b: 15, k: 1, r: '#8A6D1F' });
+  s += yazi(110, 56, 'Glikoz (6C)', { b: 15, k: 1 });
+  s += ok(110, 92, 110, 136, '#B9A66E', 3);
+  s += kutuR(110, 192, 150, 104, 14, '#F7EBC8', '#B8962E', 2.5) + yazi(110, 160, 'Glikoliz', { b: 16, k: 1, r: '#6A5210' });
+  s += ok(110, 246, 110, 292, '#B9A66E', 3);
+  s += yazi(110, 368, '2 Piruvat (3C)', { b: 14, k: 1, op: a >= 1 ? 1 : 0.4 });
+  var g1 = a > 1 ? 1 : a === 1 ? e : 0;
+  s += hap(110, 402, '+2 ATP (net)', R.atp, '#3E2C00', g1, 14);
+  if (tur === 'etil') {
+    var a2 = a >= 2 ? 1 : 0.35, a3 = a >= 3 ? 1 : 0.35;
+    s += ok(145, 320, 328, 320, '#B9A66E', 3, a2) + yazi(236, 300, 'CO₂ çıkar', { b: 13, k: 1, r: '#5E676E', op: a2 });
+    s += yazi(360, 368, '2 Asetaldehit (2C)', { b: 14, k: 1, op: a2 });
+    s += ok(392, 320, 568, 320, '#B9A66E', 3, a3) + yazi(480, 345, '+2H (NADH’den)', { b: 13, k: 1, r: R.nadh, op: a3 });
+    s += yazi(600, 368, '2 Etil alkol (2C)', { b: 14, k: 1, op: a3 });
+  } else {
+    var b2 = a >= 2 ? 1 : 0.35;
+    s += ok(145, 320, 430, 320, '#B9A66E', 3, b2) + yazi(300, 345, '+2H (NADH’den)', { b: 13, k: 1, r: R.nadh, op: b2 });
+    s += yazi(480, 368, '2 Laktik asit (3C)', { b: 14, k: 1, op: b2 });
+  }
+  // NAD döngüsü
+  var n1 = ferNadh(tur, a), n0 = a > 0 ? ferNadh(tur, a - 1) : null;
+  if (n1) {
+    var urunAdim = tur === 'etil' ? 3 : 2, hx2 = tur === 'etil' ? 480 : 300;
+    for (var m = 0; m < 2; m++) {
+      var q1 = n1[m], q0 = n0 ? n0[m] : null, x = q1[0], y = q1[1];
+      if (q0 && fer.t < 1) { x = lerp(q0[0], q1[0], e); y = lerp(q0[1], q1[1], e) - Math.sin(e * Math.PI) * 50; }
+      var nadMi = q1[2].indexOf('⁺') >= 0 && (fer.t >= 1 || (q0 && q0[2].indexOf('⁺') >= 0));
+      var etk = !q0 ? q1[2] : (nadMi ? q1[2] : q0[2]);
+      s += hap(x, y, (m + 1) + '. ' + etk, etk.indexOf('⁺') >= 0 ? R.nad : R.nadh, etk.indexOf('⁺') >= 0 ? '#2E1A55' : '#fff', a === 1 ? e : 1, 14);
+      // ürün basamağında her NADH kendi molekülüne bağlanır
+      if (a === urunAdim && fer.t >= 1) { var mx = tur === 'etil' ? 585 : 450; s += '<path d="M ' + (hx2 + (m ? 42 : -42)) + ' 275 Q ' + (mx - 40) + ' ' + (m ? 330 : 290) + ' ' + mx + ' ' + (m ? 332 : 308) + '" fill="none" stroke="' + R.nadh + '" stroke-width="2" stroke-dasharray="4 4"/>'; }
+    }
+    if (a === urunAdim && fer.t >= 1) s += yazi(480, 400, 'Her molekül bir NADH’nin hidrojenlerini alır: 1. NADH → 1. molekül, 2. NADH → 2. molekül', { b: 12.5, k: 1, r: R.nadh });
+    if (a >= (tur === 'etil' ? 4 : 3)) s += '<path d="M 228 170 Q 205 172 188 182" fill="none" stroke="' + R.nadh + '" stroke-width="3"/>' + ok(196, 178, 186, 184, R.nadh, 3) + yazi(320, 116, 'glikolize döner, glikoliz sürer', { b: 13, k: 1, r: R.nadh });
+  }
+  for (var i = 0; i < 6; i++) {
+    var p0 = ferKonum(tur, Math.max(0, a - 1), i), p1 = ferKonum(tur, a, i);
+    var p = (a > 0 && fer.t < 1) ? [lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e) - (ferCO2mu(tur, a, i) && !ferCO2mu(tur, a - 1, i) ? Math.sin(e * Math.PI) * 40 : 0)] : p1;
+    if (ferCO2mu(tur, a, i) && (fer.t >= 1 || ferCO2mu(tur, a - 1, i))) s += co2Top(p[0], p[1]);
+    else s += karbon(p[0], p[1]);
+  }
+  $('#svg-fer').innerHTML = s;
+}
+function ferGuncelle() {
+  var T = FER[fer.tur];
+  $('#fer-alt').innerHTML = '<b>' + T.adim[fer.a].b + ':</b> ' + T.adim[fer.a].t;
+  $('#fer-liste').innerHTML = T.adim.slice(1).map(function (x, i) { var k = i + 1; return '<li class="' + (k < fer.a ? 'gecti' : k === fer.a ? 'su-an' : '') + '"><button type="button" data-k="' + k + '"' + (k === fer.a ? ' aria-current="step"' : '') + '>' + x.b + '</button></li>'; }).join('');
+  $('#fer-denklem').textContent = T.denklem;
+  $('#fer-geri').disabled = fer.a === 0; $('#fer-ileri').disabled = fer.a === T.adim.length - 1;
+  ferCiz();
+}
+seritBagla('#fer-tur', function (k) { fer.tur = k; fer.a = 0; fer.t = 1; ferGuncelle(); });
+$('#fer-ileri').addEventListener('click', function () { if (fer.a < FER[fer.tur].adim.length - 1) { fer.a++; fer.t = 0; ferGuncelle(); } });
+$('#fer-geri').addEventListener('click', function () { if (fer.a > 0) { fer.a--; fer.t = 1; ferGuncelle(); } });
+$('#fer-bas').addEventListener('click', function () { fer.a = 0; fer.t = 1; ferGuncelle(); });
+$('#fer-liste').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-k]'); if (!b) return; var k = +b.dataset.k; if (k === fer.a) { fer.t = 0; } else { fer.t = k > fer.a ? 0 : 1; fer.a = k; } ferGuncelle(); });
+ferGuncelle();
+
+siniflayici('#sinif-fer', '#sinif-fer-puan', [
+  ['Glikoliz gerçekleşir.', 'iki', 'Her iki fermantasyon da glikolizle başlar.'],
+  ['CO₂ çıkışı gözlenir.', 'etil', 'Etil alkol fermantasyonunda piruvattan CO₂ uzaklaştırılır; laktik asit fermantasyonunda CO₂ çıkışı görülmez.'],
+  ['ATP sentezi gerçekleşir (glikolizde, net 2 ATP).', 'iki', 'İkisinde de ATP yalnızca glikolizde üretilir.'],
+  ['Son ürün etil alkol ve CO₂’dir.', 'etil', 'Asetaldehit NADH ile etil alkole indirgenir.'],
+  ['Son ürün laktik asittir.', 'laktik', 'Piruvat NADH’nin hidrojenlerini alarak laktik aside dönüşür.'],
+  ['ETS görev alır.', 'hic', 'Fermantasyonda ETS kullanılmaz.'],
+  ['Mayalar ve bazı bitkilerin tohumlarında görülür.', 'etil', 'Mayalar, birçok bakteri ve bazı bitki tohumları etil alkol fermantasyonu yapar.'],
+  ['Memelilerin olgun alyuvarlarında ve omurgalıların çizgili kas hücrelerinde görülür.', 'laktik', 'Laktik asit fermantasyonu bazı bakteri ve mantarlarda, olgun alyuvarlarda ve çizgili kaslarda görülür.'],
+  ['NADH’nin hidrojenleri bir organik moleküle verilir, NAD⁺ yenilenir.', 'iki', 'İki fermantasyonun da amacı NAD⁺’yı yenileyip glikolizi sürdürmektir.']
+], [['etil', 'Etil alkol'], ['laktik', 'Laktik asit'], ['iki', 'İkisinde de'], ['hic', 'Hiçbirinde']]);
+
+sorulariKur('#ferm-sorular', [
+  { s: 'Fermantasyonda piruvatın son ürüne dönüştürülmesinin hücre için önemi nedir?',
+    c: ['Fazla ATP üretmek', 'NAD⁺’yı yenileyip glikolizin devamını sağlamak', 'Oksijen üretmek', 'ETS’yi çalıştırmak'], d: 1,
+    a: 'NADH’nin hidrojenleri son ürüne aktarılır; yeniden oluşan NAD⁺ glikolizin ve ATP üretiminin devamını sağlar.' },
+  { s: 'Fermantasyon ökaryot hücrenin neresinde gerçekleşir?',
+    c: ['Mitokondride', 'Sitoplazmada', 'Kristalarda', 'Kloroplastta'], d: 1,
+    a: 'Fermantasyon ökaryot ve prokaryot hücrelerin sitoplazmasında, oksijen ve ETS kullanılmadan gerçekleşir.' },
+  { s: 'Etil alkol fermantasyonunda piruvattan CO₂ uzaklaştırılınca oluşan 2 karbonlu bileşik hangisidir?',
+    c: ['Laktik asit', 'Asetil-CoA', 'Asetaldehit', 'Gliserol'], d: 2,
+    a: 'İlk basamakta piruvattan CO₂ uzaklaştırılır ve asetaldehit oluşur; ikinci basamakta asetaldehit NADH ile etil alkole indirgenir.' }
+]);
+
+/* =====================================================================
+   9. MAYALI BALON DENEYİ
+   ===================================================================== */
+var SICAK = [['5', '5 °C'], ['35', '35 °C'], ['70', '70 °C']];
+var bal = { s: [], dk: 0, calis: false };
+function balVarsayilan() { return [{ maya: 1, seker: 1, T: '35' }, { maya: 1, seker: 0, T: '35' }, { maya: 0, seker: 1, T: '35' }, { maya: 1, seker: 1, T: '5' }]; }
+var HAZIR = {
+  sicaklik: [{ maya: 1, seker: 1, T: '5' }, { maya: 1, seker: 1, T: '35' }, { maya: 1, seker: 1, T: '70' }, { maya: 1, seker: 1, T: '35' }],
+  seker: [{ maya: 1, seker: 1, T: '35' }, { maya: 1, seker: 0, T: '35' }, { maya: 1, seker: 1, T: '35' }, { maya: 1, seker: 0, T: '35' }],
+  maya: [{ maya: 1, seker: 1, T: '35' }, { maya: 0, seker: 1, T: '35' }, { maya: 1, seker: 1, T: '35' }, { maya: 0, seker: 1, T: '35' }]
+};
+function balHiz(s) { if (!s.maya || !s.seker) return 0; return s.T === '35' ? 1 : s.T === '5' ? 0.18 : 0; }
+function balCiz() {
+  var s = '<rect width="760" height="350" fill="#FAFCFF"/>';
+  s += '<rect x="0" y="292" width="760" height="58" fill="#E7DCC8"/>';
+  bal.s.forEach(function (o, i) {
+    var x = 95 + i * 190, hiz = balHiz(o), dol = cl(hiz * bal.dk / 60, 0, 1);
+    var sv = o.T === '5' ? '#CFE6FA' : o.T === '70' ? '#FAD4C2' : '#E9F5E1';
+    // balon
+    var br = 14 + 40 * dol, by = 116 - br * 0.9;
+    s += '<path d="M ' + (x - 9) + ' 128 Q ' + (x - 6) + ' 118 ' + (x - br * 0.45) + ' ' + f(by + br * 0.7) + ' A ' + f(br) + ' ' + f(br * 1.05) + ' 0 1 1 ' + (x + br * 0.45) + ' ' + f(by + br * 0.7) + ' Q ' + (x + 6) + ' 118 ' + (x + 9) + ' 128 Z" fill="#E8505B" stroke="#A3263E" stroke-width="2" opacity="0.92"/>';
+    // şişe
+    s += '<path d="M ' + (x - 12) + ' 128 L ' + (x - 12) + ' 170 L ' + (x - 60) + ' 282 Q ' + (x - 62) + ' 290 ' + (x - 52) + ' 290 L ' + (x + 52) + ' 290 Q ' + (x + 62) + ' 290 ' + (x + 60) + ' 282 L ' + (x + 12) + ' 170 L ' + (x + 12) + ' 128 Z" fill="' + sv + '" fill-opacity="0.45" stroke="#7A8A99" stroke-width="2.5"/>';
+    s += '<path d="M ' + (x - 41) + ' 236 L ' + (x + 41) + ' 236 L ' + (x + 59) + ' 280 Q ' + (x + 60) + ' 288 ' + (x + 52) + ' 288 L ' + (x - 52) + ' 288 Q ' + (x - 60) + ' 288 ' + (x - 59) + ' 280 Z" fill="' + (o.maya ? '#E8D9A8' : '#D8ECF6') + '"/>';
+    // kabarcıklar
+    if (hiz > 0 && bal.dk > 0 && bal.dk < 60.5) for (var k = 0; k < 6; k++) { var ph = (bal.z * (0.6 + hiz) + k / 6) % 1; s += daire(x - 30 + k * 12, 284 - ph * 44, 2.5 + (k % 2), '#fff', '#B8A36A', 1, 0.9 * (1 - ph)); }
+    s += yazi(x, 312, (i + 1) + '. şişe', { b: 14, k: 1, r: '#5A4A2A' });
+    s += yazi(x, 336, (o.maya ? 'maya' : 'mayasız') + ' · ' + (o.seker ? 'şeker' : 'şekersiz') + ' · ' + o.T + ' °C', { b: 13, k: 1, r: '#3A4540' });
+  });
+  $('#svg-bal').innerHTML = s;
+}
+function balAyarYaz() {
+  $('#bal-ayar').innerHTML = bal.s.map(function (o, i) {
+    return '<div class="sise" data-i="' + i + '"><h4>' + (i + 1) + '. şişe</h4>' +
+      '<div class="eti">Maya</div><div class="grup" data-k="maya"><button data-v="1"' + (o.maya ? ' class="on"' : '') + '>Var</button><button data-v="0"' + (!o.maya ? ' class="on"' : '') + '>Yok</button></div>' +
+      '<div class="eti">Şeker</div><div class="grup" data-k="seker"><button data-v="1"' + (o.seker ? ' class="on"' : '') + '>Var</button><button data-v="0"' + (!o.seker ? ' class="on"' : '') + '>Yok</button></div>' +
+      '<div class="eti">Sıcaklık</div><div class="grup" data-k="T">' + SICAK.map(function (s) { return '<button data-v="' + s[0] + '"' + (o.T === s[0] ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+  $('#bal-ayar').querySelectorAll('.grup button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.closest('.sise').dataset.i, k = b.parentNode.dataset.k;
+      bal.s[i][k] = k === 'T' ? b.dataset.v : +b.dataset.v;
+      bal.dk = 0; bal.calis = false; balAyarYaz(); balAnaliz(); balCiz(); $('#bal-sure').textContent = '0 dk';
+    });
+  });
+}
+function balAnaliz() {
+  var ad = { maya: 'maya', seker: 'şeker', T: 'sıcaklık' }, farkli = [], sabit = [];
+  ['maya', 'seker', 'T'].forEach(function (k) { var v = bal.s.map(function (o) { return o[k]; }); (v.every(function (x) { return x === v[0]; }) ? sabit : farkli).push(ad[k]); });
+  var d = $('#bal-analiz'), sonuc = '';
+  if (bal.dk >= 60) {
+    sonuc = '<br><b>Sonuç (60 dk):</b> ' + bal.s.map(function (o, i) { var h = balHiz(o); return (i + 1) + '. şişe ' + (h >= 1 ? 'çok şişti' : h > 0 ? 'az şişti' : 'şişmedi'); }).join(' · ') + '. ';
+    sonuc += 'Mayanın fermantasyon yapabilmesi için <b>şeker (besin)</b> gerekir; fermantasyon enzim kontrolünde olduğu için <b>sıcaklıktan</b> etkilenir: soğukta yavaşlar, çok sıcakta maya ölür.';
+  }
+  if (farkli.length === 1) { d.className = 'durum iyi'; d.innerHTML = '✓ <b>Kontrollü deney.</b> Bağımsız değişken: <b>' + farkli[0] + '</b>. Bağımlı değişken: <b>balonun şişme miktarı</b> (açığa çıkan CO₂). Sabit tutulanlar: ' + sabit.join(', ') + '.' + sonuc; }
+  else if (farkli.length === 0) { d.className = 'durum kotu'; d.innerHTML = 'Bütün şişeler aynı: hiçbir değişkeni test etmiyorsun. Bir değişkeni farklı yap.' + sonuc; }
+  else { d.className = 'durum kotu'; d.innerHTML = '⚠ Şişeler arasında <b>' + farkli.join(' ve ') + '</b> aynı anda değişiyor. Balonlar farklı şişerse bunun hangi değişkenden kaynaklandığını bilemezsin. Kontrollü deneyde yalnızca bir değişken değişir.' + sonuc; }
+}
+seritBagla('#bal-hazir', function (k) { bal.s = HAZIR[k].map(function (o) { return { maya: o.maya, seker: o.seker, T: o.T }; }); bal.dk = 0; bal.calis = false; balAyarYaz(); balAnaliz(); balCiz(); $('#bal-sure').textContent = '0 dk'; });
+$('#bal-basla').addEventListener('click', function () { if (bal.dk >= 60) bal.dk = 0; bal.calis = true; });
+$('#bal-sifirla').addEventListener('click', function () { bal.dk = 0; bal.calis = false; balAnaliz(); balCiz(); $('#bal-sure').textContent = '0 dk'; });
+bal.s = balVarsayilan(); bal.z = 0; balAyarYaz(); balAnaliz(); balCiz();
+function balAdim(dt) {
+  bal.z += dt;
+  if (bal.calis) { bal.dk = Math.min(60, bal.dk + dt * 7.5); $('#bal-sure').textContent = Math.round(bal.dk) + ' dk'; if (bal.dk >= 60) { bal.calis = false; balAnaliz(); } }
+  balCiz();
+}
+
+/* =====================================================================
+   10. KASLAR VE FERMENTE BESİNLER
+   ===================================================================== */
+var KOS = {
+  dinlen: { ih: 18, ok: 18, alt: 'Dinlenirken kasın ATP ihtiyacı az; kandan gelen oksijen yeterli. ATP oksijenli solunumla üretilir.' },
+  yuru: { ih: 42, ok: 42, alt: 'Yürüyüşte ihtiyaç artar ama kan oksijeni yetiştirebilir. Laktik asit birikmez.' },
+  sprint: { ih: 100, ok: 52, alt: 'Ani sprintin başında glikoz yıkım hızı, kasın kandan oksijen alma hızını aşar. Oksijenli solunum sürerken eksik kalan ATP laktik asit fermantasyonuyla, hızlı ama verimsiz biçimde üretilir; laktik asit birikir.' },
+  isin: { ih: 100, ok: 78, alt: 'Isınma hareketleriyle kaslara daha çok oksijen ulaşır; yeterli oksijen sağlandığında fermantasyon payı ve oluşan laktik asit azdır, kaslar daha iyi çalışır.' }
+};
+var kos = { tur: 'dinlen', ih: 18, ok: 18, lak: 0 };
+function kosCiz() {
+  var s = '<rect width="760" height="300" fill="#FBFAFF"/>', x0 = 230, W = 470;
+  var fe = Math.max(0, kos.ih - kos.ok);
+  s += yazi(215, 64, 'Kasın ATP ihtiyacı', { h: 'end', b: 15, k: 1 });
+  s += kutuR(x0 + W / 2, 58, W, 26, 6, '#EEF0F2', null, 0) + '<rect x="' + x0 + '" y="45" width="' + f(W * kos.ih / 100) + '" height="26" rx="6" fill="#C0392B"/>';
+  s += yazi(215, 124, 'Oksijenli solunum', { h: 'end', b: 15, k: 1 }) + yazi(215, 142, '(kandan gelen O₂ ile)', { h: 'end', b: 12, r: '#55605A' });
+  s += kutuR(x0 + W / 2, 126, W, 26, 6, '#EEF0F2', null, 0) + '<rect x="' + x0 + '" y="113" width="' + f(W * kos.ok / 100) + '" height="26" rx="6" fill="#2E7D3A"/>';
+  s += yazi(215, 194, 'Laktik asit', { h: 'end', b: 15, k: 1 }) + yazi(215, 212, 'fermantasyonu', { h: 'end', b: 15, k: 1 });
+  s += kutuR(x0 + W / 2, 196, W, 26, 6, '#EEF0F2', null, 0) + '<rect x="' + f(x0 + W * kos.ok / 100) + '" y="183" width="' + f(W * fe / 100) + '" height="26" rx="6" fill="#C9831C"/>';
+  if (fe > 2) s += '<line x1="' + f(x0 + W * kos.ok / 100) + '" y1="40" x2="' + f(x0 + W * kos.ok / 100) + '" y2="214" stroke="#2E7D3A" stroke-width="2" stroke-dasharray="5 4"/>' + yazi(x0 + W * kos.ok / 100 + 6, 100, 'O₂ burada yetmiyor', { h: 'start', b: 12.5, k: 1, r: '#1B5326' });
+  // laktik asit göstergesi
+  s += yazi(215, 266, 'Biriken laktik asit', { h: 'end', b: 15, k: 1 });
+  s += kutuR(x0 + W / 2, 261, W, 18, 9, '#F4EBDD', null, 0) + '<rect x="' + x0 + '" y="252" width="' + f(W * kos.lak / 100) + '" height="18" rx="9" fill="#E0A23A"/>';
+  $('#svg-kos').innerHTML = s;
+}
+function kosAdim(dt) {
+  var h = KOS[kos.tur], k = Math.min(1, dt * 3);
+  kos.ih = lerp(kos.ih, h.ih, k); kos.ok = lerp(kos.ok, h.ok, k);
+  var hedefLak = Math.max(0, h.ih - h.ok) * 1.4;
+  kos.lak = lerp(kos.lak, Math.min(100, hedefLak), Math.min(1, dt * 0.9));
+  kosCiz();
+}
+seritBagla('#kos-tur', function (k) { kos.tur = k; $('#kos-alt').innerHTML = KOS[k].alt; });
+$('#kos-alt').innerHTML = KOS.dinlen.alt; kosCiz();
+
+siniflayici('#sinif-urun', '#sinif-urun-puan', [
+  ['Ekmek hamurunun kabarması', 'etil', 'Ekmek mayası etil alkol fermantasyonu yapar; oluşan CO₂ hamuru kabartır.'],
+  ['Sütten yoğurt yapılması', 'laktik', 'Yoğurt üretiminde laktik asit fermantasyonu kullanılır.'],
+  ['Peynir yapımı', 'laktik', 'Peynir üretiminde laktik asit fermantasyonu kullanılır.'],
+  ['Turşu yapımı', 'laktik', 'Turşu üretiminde laktik asit fermantasyonu kullanılır.'],
+  ['Koşu sonunda bacak kaslarında oluşan ürün', 'laktik', 'Oksijen yetmeyen çizgili kas hücreleri laktik asit fermantasyonu yapar.'],
+  ['Çimlenen bazı bitki tohumlarında ATP üretimi', 'etil', 'Bazı bitkilerin tohumları etil alkol fermantasyonu yapar.']
+], [['etil', 'Etil alkol fermantasyonu'], ['laktik', 'Laktik asit fermantasyonu']]);
+
+/* =====================================================================
+   11. SONUÇ
+   ===================================================================== */
+siniflayici('#sinif-yol', '#sinif-yol-puan', [
+  ['Bir yaprak hücresinin mitokondrisinde glikozun CO₂ ve suya parçalanması', 'oks', 'Son elektron alıcısı oksijen; oksijenli solunum.'],
+  ['Bataklıkta nitratı son elektron alıcısı yapan bir bakteri', 'oksz', 'ETS var ama son alıcı O₂ değil; oksijensiz solunum.'],
+  ['Hamurdaki mayanın CO₂ ve etil alkol üretmesi', 'fer', 'ETS kullanılmadan piruvat etil alkole dönüşür; fermantasyon.'],
+  ['Memelinin olgun alyuvarında ATP üretimi', 'fer', 'Olgun alyuvarlar laktik asit fermantasyonu yapar.'],
+  ['CO₂’yi son elektron alıcısı olarak kullanan metanojenik arke', 'oksz', 'Son alıcı CO₂ gibi inorganik bir madde; oksijensiz solunum.'],
+  ['Yürüyen birinin bacak kası hücresi', 'oks', 'Oksijen yeterliyse kaslar oksijenli solunum yapar.']
+], [['oks', 'Oksijenli solunum'], ['oksz', 'Oksijensiz solunum'], ['fer', 'Fermantasyon']]);
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   12. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'Hücresel solunum için hangisi doğrudur?',
+    c: ['Solunum organlarındaki gaz değişimidir', 'Organik besin moleküllerinin hücre içinde parçalanarak enerji elde edilmesidir', 'Yalnızca hayvan hücrelerinde gerçekleşir', 'Yalnızca oksijenli ortamda gerçekleşir'], d: 1,
+    a: 'Hücresel solunum besinlerin hücre içinde parçalanıp ATP üretilmesidir; oksijenli ve oksijensiz olmak üzere iki şekilde gerçekleşir.' },
+  { s: 'Oksijenli solunumda son elektron alıcısı hangisidir?',
+    c: ['NAD⁺', 'Oksijen', 'Karbondioksit', 'Piruvat'], d: 1,
+    a: 'Oksijen, enerji seviyesi düşmüş elektronları ETS’nin son basamağında alır ve protonlarla birleşerek su oluşturur.' },
+  { s: 'Ökaryot hücrede Krebs döngüsü nerede gerçekleşir?',
+    c: ['Sitoplazmada', 'Mitokondri matriksinde', 'Kristalarda', 'Hücre zarında'], d: 1,
+    a: 'Krebs döngüsü mitokondrinin matriksinde; ETS ise kristalarda gerçekleşir.' },
+  { s: 'Bir glikozun oksijenli solunumla yıkımında Krebs döngüsü kaç kez gerçekleşir?',
+    c: ['1', '2', '4', '6'], d: 1,
+    a: 'Bir glikozdan 2 piruvat, 2 piruvattan 2 Asetil-CoA oluşur; her Asetil-CoA için döngü bir kez döner.' },
+  { s: 'Glikozun 6 karbonunun tamamı oksijenli solunumda hangi molekül hâlinde hücreden atılır?',
+    c: ['H₂O', 'CO₂', 'NADH', 'ATP'], d: 1,
+    a: 'Piruvatın oksidasyonunda 2, Krebs döngüsünde 4 olmak üzere 6 karbonun tamamı CO₂ olarak çıkar.' },
+  { s: 'Oksijensiz solunumla ilgili hangisi doğrudur?',
+    c: ['ETS görev almaz', 'Son elektron alıcısı nitrat, sülfat gibi inorganik maddeler olabilir', 'Oksijenli solunumdan fazla ATP üretilir', 'Yalnızca ökaryotlarda görülür'], d: 1,
+    a: 'Oksijensiz solunumda ETS görev yapar; son elektron alıcısı oksijen dışında inorganik maddelerdir ve daha az ATP üretilir.' },
+  { s: 'Yağ asitleri hücresel solunuma hangi basamaktan katılır?',
+    c: ['Glikolizin başından', 'Glikolizin ara basamaklarından', 'Asetil-CoA’dan', 'Doğrudan Krebs döngüsünden'], d: 2,
+    a: 'Yağ asitleri <b>Asetil-CoA’dan</b> katılır: önce Asetil-CoA’ya dönüştürülür, Asetil-CoA da Krebs döngüsüne girer. Doğrudan Krebs döngüsünden giren ise 4C ve daha fazla karbonlu amino asitlerdir.' },
+  { s: '4 ve daha fazla karbonlu amino asitler hücresel solunuma hangi basamaktan katılır?',
+    c: ['Piruvattan', 'Asetil-CoA’dan', 'Krebs döngüsünden', 'Glikolizin başından'], d: 2,
+    a: 'Amino grubu uzaklaştırıldıktan sonra 2C Asetil-CoA’dan, 3C piruvattan, 4C ve fazlası Krebs döngüsünden girer.' },
+  { s: 'Proteinlerin hücresel solunumda yıkımında karbohidrat ve yağlardan farklı olarak ne oluşur?',
+    c: ['CO₂', 'Isı', 'Azot içeren atık maddeler', 'ATP'], d: 2,
+    a: 'Amino asitlerin yıkımında CO₂, H₂O, ATP ve ısıya ek olarak azot içeren atık maddeler (NH₃) de oluşur.' },
+  { s: 'Etil alkol fermantasyonu için hangisi doğrudur?',
+    c: ['CO₂ çıkışı görülmez', 'ETS görev alır', 'Ekmek hamurunu CO₂ kabartır', 'Çizgili kas hücrelerinde görülür'], d: 2,
+    a: 'Etil alkol fermantasyonunda piruvattan CO₂ uzaklaştırılır; ekmek yapımında oluşan CO₂ hamurun kabarmasını sağlar.' },
+  { s: 'Hangisinde laktik asit fermantasyonu görülmez?',
+    c: ['Yoğurt bakterisi', 'Memelinin olgun alyuvarı', 'Omurgalının çizgili kas hücresi', 'Ekmek mayası'], d: 3,
+    a: 'Ekmek mayası etil alkol fermantasyonu yapar.' },
+  { s: 'Yoğun kas aktivitesinin başında kaslarda laktik asit fermantasyonu yapılmasının nedeni hangisidir?',
+    c: ['Kaslarda mitokondri bulunmaması', 'Glikoz yıkım hızının kasın kandan oksijen alma hızını aşması', 'Kasların ETS’sinin hiç çalışmaması', 'Kaslarda glikoliz olmaması'], d: 1,
+    a: 'Başlangıçta glikoz yıkım hızı oksijen alma hızını aşar; oksijenli solunum ve fermantasyon birlikte gerçekleştirilir.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+/* =====================================================================
+   DÖNGÜ
+   ===================================================================== */
+var once = 0;
+function cevrim(z) {
+  var dt = once ? Math.min(0.05, (z - once) / 1000) : 0; once = z;
+  if (aktifBolum === 'oks') { os.z += dt; if (os.t < 1) os.t = Math.min(1, os.t + dt / (os.a === 3 ? 9 : os.a === 4 ? 10 : 2)); osCiz(); }
+  if (aktifBolum === 'ets') etsAdim(dt);
+  if (aktifBolum === 'besin') besAdim(dt);
+  if (aktifBolum === 'ferm') { if (fer.t < 1) { fer.t = Math.min(1, fer.t + dt / 1.8); ferCiz(); } }
+  if (aktifBolum === 'balon') balAdim(dt);
+  if (aktifBolum === 'gunluk') kosAdim(dt);
+  requestAnimationFrame(cevrim);
+}
+// Kontrol için: #bolum=oks
+(function () {
+  var h = location.hash, b = h.match(/bolum=(\w+)/);
+  if (b) adimaGit(b[1]);
+})();
+requestAnimationFrame(cevrim);
+</script>
+</body>
+</html>
