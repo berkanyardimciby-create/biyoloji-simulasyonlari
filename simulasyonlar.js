@@ -26,7 +26,7 @@ const SIMULASYONLAR = [
   // ---- 9. sınıf — 2. Tema: Organizasyon ----
   { id: "hucre-organeller", baslik: "Hücre ve Organeller", aciklama: "Prokaryot ve ökaryot hücre; sanal mikroskopta hücreleri incele, hayvan ve bitki hücresinde organelleri ve görevlerini keşfet.", sinif: 9, tema: "organizasyon", tur: "Model", durum: "planlanan" },
   { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "hazirlaniyor" },
-  { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "İki canlının hangi basamakta ayrıldığını gör, 6 alemden alt gruplara inerek ayırıcı özellikleri keşfet, canlıları doğru gruplara yerleştir.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "yayinda" },
+  { id: "uc-domain-siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "Sınıflandırma kategorileri, ikili adlandırma, üç üst âlem (domain) ve ökaryotların dört âlemi; kitaba göre sade.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "planlanan" },
   { id: "biyocesitlilik", baslik: "Biyoçeşitlilik", aciklama: "Türkiye'nin biyoçeşitliliği ve endemik türler, biyoçeşitliliği etkileyen etmenler, canlıların biyolojik ve ekonomik önemi.", sinif: 9, tema: "organizasyon", tur: "Model", durum: "planlanan" },
 
   // ---- 10. sınıf — 1. Tema: Enerji ----
@@ -87,5 +87,6 @@ const SIMULASYONLAR = [
   { id: "dogal-secilim", baslik: "Doğal Seçilim", aciklama: "Ortamın rengini değiştir, kuşaklar boyunca fenotip oranlarını izle.", sinif: null, tema: "ek", tur: "Model", durum: "planlanan" },
   { id: "pasteur", baslik: "Pasteur'ün Kuğu Boyunlu Şişesi", aciklama: "Kendiliğinden oluş görüşünün deneyle çürütülmesi.", sinif: null, tema: "ek", tur: "Klasik deney", durum: "planlanan" },
   { id: "terleme-stoma", baslik: "Terleme ve Stoma", aciklama: "Işık, nem ve rüzgârın bitkideki su kaybına etkisi.", sinif: null, tema: "ek", tur: "Deney", durum: "planlanan" },
+  { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması (Ayrıntılı)", aciklama: "6 alemden familyalara kadar inen ayrıntılı ağaç, yüzlerce canlıyla arama ve gruba yerleştirme. Kitaptakinden ayrıntılı.", sinif: null, tema: "ek", tur: "Sınıflandırma", durum: "yayinda" },
   { id: "arthropoda-anahtari", baslik: "Arthropoda Tayin Anahtarı", aciklama: "Eklem bacaklıları sorularla adım adım tanımla. (Omurgasızların kendi içindeki sınıflandırması programda yok.)", sinif: null, tema: "ek", tur: "Tayin anahtarı", durum: "yayinda" }
 ];
