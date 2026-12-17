@@ -1,0 +1,392 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biyoloji Sözlüğü</title>
+<link rel="stylesheet" href="../ortak/stil.css">
+<link rel="icon" type="image/png" href="../ortak/favicon.png">
+<!--
+  TAM SAYFA BİYOLOJİ SÖZLÜĞÜ
+  Veri: ../ortak/sozluk-veri.js (simülasyon sayfalarındaki köşe sözlüğüyle AYNI veri).
+  Ana sayfa kapağındaki kitaptan ve menüden açılır; ✕ ana sayfaya döner.
+  Adres: sozluk/#Fosforilasyon (terime git) · sozluk/#harf=K (harfe git)
+-->
+<style>
+:root{
+  --deri:#6B3A1E; --deri-k:#3E200E; --deri-a:#8A4E2A; --altin:#F3D58A; --altin-k:#C9A24A;
+  --parsomen:#FBF3DC; --parsomen-k:#EBD9AA; --murekkep:#3E200E; --murekkep-2:#5A3A22;
+  --serif:Georgia,"Times New Roman",serif;
+  --ust-h:60px;
+}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#2A3A47 0%,#16222C 55%,#0C141B 100%);color:var(--murekkep);font-family:var(--serif)}
+
+/* üst şerit */
+.ust{height:var(--ust-h);display:flex;align-items:center;gap:12px;padding:0 14px;box-sizing:border-box}
+.cikis{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--altin-k);background:linear-gradient(var(--deri-a),var(--deri));color:var(--altin);font:700 16px var(--serif);text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.cikis:hover{color:#fff}
+.ust h1{margin:0;flex:1;text-align:center;font:italic 700 clamp(20px,2.4vw,30px) var(--serif);color:var(--altin);text-shadow:0 2px 6px rgba(0,0,0,.7);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ara-kap{position:relative}
+.ara-kap input{width:min(280px,36vw);min-height:44px;box-sizing:border-box;padding:0 14px 0 38px;border-radius:999px;border:2px solid var(--altin-k);background:#FBF3DC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235A3A22' stroke-width='2.4'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5'/%3E%3Cpath d='M12 12l5 5'/%3E%3C/svg%3E") no-repeat 13px 50%;font:16px var(--serif);color:var(--murekkep)}
+.ara-sonuc{position:absolute;right:0;top:50px;width:min(360px,90vw);max-height:60vh;overflow:auto;background:var(--parsomen);border:2px solid var(--altin-k);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:50;padding:4px}
+.ara-sonuc button{display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-bottom:1px solid #E6D6AE;background:transparent;font:16px var(--serif);color:var(--murekkep);cursor:pointer}
+.ara-sonuc button:hover,.ara-sonuc button:focus-visible{background:#F3E4BC}
+.ara-sonuc p{margin:10px 12px;font-size:15px;color:var(--murekkep-2)}
+
+/* sahne ve kitap */
+.sahne{position:relative;height:calc(100vh - var(--ust-h));height:calc(100dvh - var(--ust-h));display:flex;align-items:center;justify-content:center;padding:6px 0 18px;box-sizing:border-box}
+.kitap{position:relative;width:min(calc(96vw - 70px),calc((100vh - var(--ust-h) - 40px) * 1.46));height:min(calc(100vh - var(--ust-h) - 40px),calc((96vw - 70px) / 1.46));
+  border-radius:14px;background:linear-gradient(var(--deri-a),var(--deri) 30%,var(--deri-k));padding:14px 14px 18px;box-sizing:border-box;
+  box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px var(--deri-k),inset 0 0 0 6px var(--deri),inset 0 0 0 7px var(--altin-k)}
+.sayfalar{position:relative;display:flex;height:100%;perspective:2200px}
+/* kalın kitap: sayfa yığını (kenarlarda ince çizgiler) */
+.sayfalar::before,.sayfalar::after{content:"";position:absolute;top:6px;bottom:-6px;width:50%;z-index:0;border-radius:6px;
+  background:repeating-linear-gradient(to bottom,#E9D7A6 0 2px,#CDB57C 2px 3px)}
+.sayfalar::before{left:-5px;transform:skewY(.6deg)}
+.sayfalar::after{right:-5px;transform:skewY(-.6deg)}
+.sayfa{position:relative;z-index:1;flex:1 1 50%;overflow:hidden;color:var(--murekkep)}
+/* sayfa kavisi: dış kenar düz, cilde doğru içe kıvrılan üst/alt kenar ve gölge */
+.sayfa.sol{border-radius:6px 0 0 6px;border-top-right-radius:46% 26px;border-bottom-right-radius:46% 18px;
+  background:linear-gradient(to right,#F1E2B8 0%,var(--parsomen) 9%,var(--parsomen) 72%,#EFDFB2 88%,#D7BE84 97%,#B89A5E 100%)}
+.sayfa.sag{border-radius:0 6px 6px 0;border-top-left-radius:46% 26px;border-bottom-left-radius:46% 18px;
+  background:linear-gradient(to left,#F1E2B8 0%,var(--parsomen) 9%,var(--parsomen) 72%,#EFDFB2 88%,#D7BE84 97%,#B89A5E 100%)}
+.cilt{position:absolute;left:50%;top:-4px;bottom:-4px;width:18px;margin-left:-9px;z-index:2;pointer-events:none;
+  background:linear-gradient(to right,rgba(90,58,34,0) 0%,rgba(90,58,34,.45) 45%,rgba(40,20,8,.7) 50%,rgba(90,58,34,.45) 55%,rgba(90,58,34,0) 100%)}
+/* yazı alanı: sayfa kavisine uyması için hafif perspektif */
+.ic{position:absolute;inset:6% 9% 11% 9%;overflow:hidden;font-size:clamp(15px,1.25vw,19px);line-height:1.5}
+.sol .ic{left:8%;right:10%;transform:perspective(1400px) rotateY(4deg);transform-origin:100% 50%}
+.sag .ic{left:10%;right:8%;transform:perspective(1400px) rotateY(-4deg);transform-origin:0% 50%}
+.ust-baslik{position:absolute;top:2.2%;left:10%;right:10%;display:flex;justify-content:space-between;font:italic 13px var(--serif);color:#8C6B45;letter-spacing:.5px}
+.sayfa-no{position:absolute;bottom:3%;left:0;right:0;text-align:center;font:italic 14px var(--serif);color:#8C6B45}
+
+/* sayfa içerikleri */
+.ic h2{margin:0 0 .5em;font:italic 700 1.55em var(--serif);color:var(--deri);border-bottom:2px solid #D9C08A;padding-bottom:.2em}
+.ic h3{margin:.9em 0 .25em;font:700 1.05em var(--serif);color:var(--deri)}
+.ic p{margin:0 0 .55em}
+.ic ul{margin:0 0 .6em;padding-left:1.2em}
+.ic li{margin:0 0 .35em}
+.ic .kucuk{font-size:.85em;color:var(--murekkep-2)}
+.renk{display:inline-block;padding:0 .4em;border-radius:6px;font-weight:700}
+.harf-bas{display:flex;align-items:center;gap:.4em;margin:0 0 .4em;font:700 3.2em/1 var(--serif);color:#8B1E1E;border-bottom:2px double #C9A24A}
+.harf-bas small{font:italic .3em var(--serif);color:#8C6B45}
+.terim{padding:.35em .2em .45em;border-bottom:1px solid #E6D6AE;border-radius:6px;transition:background .8s}
+.terim.parla{background:#FFE9A8}
+.terim b{font-size:1.08em;color:var(--murekkep)}
+.terim .kay{font-size:.78em;color:#8C6B45;margin-left:.3em}
+.terim p{margin:.15em 0 .3em;color:#2F2A24;font-family:var(--yazi-govde,system-ui,sans-serif);font-size:.93em}
+.terim .git{color:#8A4B1E;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.syf{display:flex;flex-wrap:wrap;gap:5px}
+.syf a{display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;border-radius:12px;font:600 .78em var(--yazi-govde,system-ui,sans-serif);text-decoration:none;line-height:1.25}
+
+/* harf sekmeleri (gerçek sözlükteki gibi kitabın kenarında) */
+.sekmeler{position:absolute;right:-50px;top:18px;bottom:22px;width:48px;display:flex;flex-direction:column;gap:2px;z-index:0}
+.sekmeler button{flex:1 1 0;min-height:0;border:1px solid var(--deri-k);border-left:0;border-radius:0 9px 9px 0;background:linear-gradient(to right,#5A2E12,var(--deri-a));color:var(--altin);font:700 clamp(11px,1.6vh,17px) var(--serif);cursor:pointer;padding:0 0 0 6px;text-align:left;box-shadow:2px 1px 3px rgba(0,0,0,.35)}
+.sekmeler button.giris-sekme{font-size:clamp(11px,1.5vh,15px)}
+.sekmeler button:disabled{background:linear-gradient(to right,#4A3426,#5E4636);color:rgba(243,213,138,.3);cursor:default}
+.sekmeler button.on{background:linear-gradient(to right,#E8C46E,#F8E3A8);color:var(--deri-k);transform:translateX(6px)}
+.sekmeler button:not(:disabled):hover{transform:translateX(4px)}
+
+/* sayfa çevirme okları */
+/* oklar sayfa köşelerinde (sekmelerle çakışmasın) */
+.ok-btn{position:absolute;bottom:24px;z-index:6;width:48px;height:48px;border-radius:50%;border:2px solid var(--altin-k);background:rgba(62,32,14,.88);color:var(--altin);font:700 21px var(--serif);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.ok-btn:disabled{opacity:.2;cursor:default}
+.ok-btn.geri{left:22px}
+.ok-btn.ileri{right:22px}
+
+/* sayfa çevrilme animasyonu */
+.cevir{position:absolute;top:0;bottom:0;width:50%;z-index:5;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.3,1)}
+.cevir.ileri{left:50%;transform-origin:0 50%}
+.cevir.geri{left:0;transform-origin:100% 50%}
+.cevir .yuz{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cevir .yuz .sayfa{position:absolute;inset:0}
+.cevir .arka{transform:rotateY(180deg)}
+
+/* ölçü kutusu (sayfalama için görünmez) */
+#olcu-sayfa{position:absolute;left:-9999px;top:0;visibility:hidden}
+
+/* telefon: tek sayfa, sekmeler altta */
+@media (max-width:760px){
+  :root{--ust-h:56px}
+  .ust{gap:8px;padding:0 8px}
+  .ust h1{font-size:18px}
+  .cikis{padding:0 12px;font-size:14px}
+  .ara-kap input{width:44px;padding:0;background-position:50% 50%;color:transparent;cursor:pointer}
+  .ara-kap input:not(:focus)::placeholder{color:transparent}
+  .ara-kap input:focus{width:min(220px,52vw);padding:0 10px 0 36px;background-position:11px 50%;color:var(--murekkep);position:relative;z-index:60}
+  .sahne{padding:4px 0 60px;align-items:stretch}
+  .kitap{width:calc(100vw - 16px);height:auto;padding:8px 8px 12px}
+  .sayfalar::before{display:none}
+  .sayfalar::after{left:auto;right:-4px;width:100%}
+  .sayfa.sol{display:none}
+  .sayfa.sag{border-radius:6px;border-top-left-radius:30% 14px;border-bottom-left-radius:30% 10px}
+  .cilt{left:0;margin-left:0;width:14px;background:linear-gradient(to right,rgba(40,20,8,.55),rgba(90,58,34,0))}
+  .sag .ic{left:9%;right:7%;transform:none;font-size:16px}
+  .sekmeler{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;height:54px;flex-direction:row;gap:3px;overflow-x:auto;padding:5px 6px;background:#0C141B;box-sizing:border-box}
+  .sekmeler button{flex:0 0 44px;min-height:44px;border-radius:8px;border-left:1px solid var(--deri-k);padding:0;text-align:center;font-size:17px}
+  .sekmeler button.giris-sekme{flex-basis:64px;font-size:14px}
+  .sekmeler button.on,.sekmeler button:not(:disabled):hover{transform:translateY(-3px)}
+  .ok-btn{width:46px;height:46px;bottom:16px;font-size:19px}
+  .ok-btn.geri{left:12px}.ok-btn.ileri{right:12px}
+}
+@media (prefers-reduced-motion:reduce){.cevir{transition:none}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="cikis" href="../" title="Simülasyonlar ana sayfasına dön">✕ <span>Ana sayfa</span></a>
+  <h1>📖 Biyoloji Sözlüğü</h1>
+  <div class="ara-kap">
+    <input id="ara" type="search" placeholder="Terim ara…" aria-label="Sözlükte terim ara" autocomplete="off">
+    <div class="ara-sonuc" id="ara-sonuc" hidden></div>
+  </div>
+</header>
+<main class="sahne">
+  <div class="kitap" id="kitap">
+    <nav class="sekmeler" id="sekmeler" aria-label="Harfler"></nav>
+    <div class="sayfalar" id="sayfalar">
+      <section class="sayfa sol" id="sol" aria-live="polite"></section>
+      <section class="sayfa sag" id="sag" aria-live="polite"></section>
+      <div class="cilt"></div>
+    </div>
+    <button class="ok-btn geri" id="geri" aria-label="Önceki sayfa">◀</button>
+    <button class="ok-btn ileri" id="ileri" aria-label="Sonraki sayfa">▶</button>
+  </div>
+</main>
+<div id="olcu-sayfa" class="sayfa sag"><div class="ic" id="olcu"></div></div>
+
+<script src="../simulasyonlar.js"></script>
+<script src="../ortak/sozluk-veri.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var ALFABE = "A B C Ç D E F G Ğ H I İ J K L M N O Ö P R S Ş T U Ü V Y Z".split(" ");
+  var RENK = { 9: ["#E3F0FB", "#123F66"], 10: ["#E6F4E6", "#1B5326"], 11: ["#F3E8FB", "#4E2368"], 12: ["#FDE8F0", "#7A1A43"], x: ["#ECEEF0", "#3D4650"] };
+  var sayfalarSim = {};
+  if (typeof SIMULASYONLAR !== "undefined") SIMULASYONLAR.forEach(function (s) { sayfalarSim[s.id] = s; });
+  function kucuk(s) { return String(s).toLocaleLowerCase("tr"); }
+  function kacis(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function harfi(t) { return t.charAt(0).toLocaleUpperCase("tr"); }
+
+  /* ---------- veri ---------- */
+  var veri = SOZLUK_VERI.slice().sort(function (a, b) { return a.t.localeCompare(b.t, "tr", { sensitivity: "base" }); });
+  veri.forEach(function (x, i) {
+    var m = x.t.match(/^(.*?)\s*\((.*)\)\s*$/);
+    x._k = m ? [kucuk(m[1]), kucuk(m[2])] : [kucuk(x.t)];
+    x._id = "t" + i;
+    x._r = (x.s || []).map(function (r) { var j = r.indexOf("#"); return j < 0 ? { id: r, adim: "" } : { id: r.slice(0, j), adim: r.slice(j + 1) }; });
+  });
+  function bul(ad) {
+    var a = kucuk(ad).trim();
+    for (var i = 0; i < veri.length; i++) if (veri[i]._k.indexOf(a) >= 0) return veri[i];
+    return null;
+  }
+  var gruplar = {};
+  veri.forEach(function (x) { (gruplar[harfi(x.t)] = gruplar[harfi(x.t)] || []).push(x); });
+
+  /* ---------- sayfa içerikleri ---------- */
+  var GIRIS = [
+    { bas: "Bu site nasıl kullanılır?", bloklar: [
+      '<h2>Bu site nasıl kullanılır?</h2>',
+      '<p>Lise biyolojisi (9–12. sınıf) için etkileşimli simülasyonlar. Akıllı tahtada, bilgisayarda ve telefonda çalışır.</p>',
+      '<h3>Simülasyonu bul</h3><ul><li>Ana sayfada <b>sınıfını</b> ve <b>temanı</b> seç ya da arama kutusuna konunu yaz.</li><li>Kartta <b>“Simülasyonu aç”</b> düğmesine dokun.</li></ul>',
+      '<h3>Her simülasyon aynı yolu izler</h3><ul><li><b>Tahmin:</b> önce “sence ne olacak?” sorularını yanıtla. Seçimine hemen doğru ya da yanlış denmez; bu bir sınav değil, kendi fikrini yazıyorsun. <b>Doğru cevapları en sonda, Sonuç bölümünde görürsün.</b></li><li><b>Adımlar:</b> üstteki numaralı düğmelerle ilerle; değişkenleri değiştir, sonucu kendi gözünle gör.</li><li><b>Sonuç:</b> tahminini sonuçla karşılaştır.</li><li><b>Kontrol testi:</b> anında geri bildirimli kısa test.</li></ul>',
+      '<h3>Renklerin anlamı</h3><ul><li><span class="renk" style="background:#DDF4F1;color:#0B5E57">Turkuaz</span> bölümler ders kitabında yoktur; anlamana yardım için eklendi, ezberlemen gerekmez.</li><li><span class="renk" style="background:#FDE8F0;color:#7A1A43">12. sınıf</span> etiketli kısımlar üst sınıfın konusudur.</li><li><span class="kucuk">(s. 17)</span> gibi numaralar <b>ders kitabındaki sayfayı</b> gösterir.</li></ul>' ] },
+    { bas: "Bu sözlük nasıl kullanılır?", bloklar: [
+      '<h2>Bu sözlük nasıl kullanılır?</h2>',
+      '<ul><li>Kitabın kenarındaki <b>harf sekmelerine</b> dokunarak o harfe git. Soluk sekmelerde henüz terim yok.</li><li>Sayfa çevirmek için <b>◀ ▶</b> oklarına dokun, ekranı kaydır ya da klavyede yön tuşlarını kullan.</li><li>Aradığın terimi üstteki <b>🔍 arama</b> kutusuna yazabilirsin.</li></ul>',
+      '<h3>Her terimde</h3><ul><li>Tanım ve <b>ders kitabındaki sayfası</b>,</li><li>altı noktalı terimler: dokununca o terime gidersin,</li><li>renkli düğmeler: konunun anlatıldığı <b>simülasyonun ilgili adımı</b> açılır (renk sınıfı gösterir).</li></ul>',
+      '<h3>Konu içinden sözlük</h3><ul><li>Simülasyon sayfalarında sağ alt köşedeki <b>kitaba</b> dokun; sözlük yan tarafta açılır.</li><li>Metinde altı noktalı ve 📖 işaretli kelimeler doğrudan sözlüğe götürür.</li></ul>',
+      '<p class="kucuk">Sözlükte şu an <b>' + veri.length + '</b> terim var; yeni simülasyonlarla birlikte büyüyor. Çıkmak için sol üstteki <b>✕ Ana sayfa</b>.</p>' ] }
+  ];
+  function adAl(id, adim) { return (typeof SOZLUK_ADIM_ADI !== "undefined" && SOZLUK_ADIM_ADI[id + "#" + adim]) || ""; }
+  function sayfaBag(r) {
+    var s = sayfalarSim[r.id]; if (s && s.durum !== "yayinda" && s.durum !== "hazir") return "";
+    var c = RENK[s && s.sinif] || RENK.x, an = r.adim ? adAl(r.id, r.adim) : "";
+    return '<a href="../simulasyonlar/' + r.id + "/" + (r.adim ? "#bolum=" + kacis(r.adim) : "") + '" style="background:' + c[0] + ";color:" + c[1] + '">→ ' + kacis(s ? s.baslik : r.id) + (an ? " › " + kacis(an) : "") + "</a>";
+  }
+  function terimHtml(x) {
+    var d = kacis(x.d).replace(/\[\[(.+?)\]\]/g, function (_, a) { return '<a class="git" href="#" data-ad="' + a + '">' + a + "</a>"; });
+    return '<div class="terim" id="' + x._id + '"><b>' + kacis(x.t) + "</b>" + (x.k ? '<span class="kay">(' + kacis(x.k) + ")</span>" : "") +
+      "<p>" + d + '</p><div class="syf">' + x._r.map(sayfaBag).join("") + "</div></div>";
+  }
+
+  /* ---------- sayfalama ---------- */
+  var SAYFALAR = [], harfIlk = {}, terimSayfa = {}, genis = true, simdiki = 0, anim = false;
+  function sayfala() {
+    genis = !matchMedia("(max-width:760px)").matches;
+    var ornek = $("#sag .ic") || null;
+    var olcK = $("#olcu-sayfa"), olc = $("#olcu");
+    var r = $("#sag").getBoundingClientRect();
+    olcK.style.width = r.width + "px"; olcK.style.height = r.height + "px";
+    SAYFALAR = []; harfIlk = {}; terimSayfa = {};
+    var cur = null;
+    function yeni(h, devam, bas) { cur = { harf: h, bas: bas || (h + (devam ? " (devam)" : "")), html: "" }; SAYFALAR.push(cur); olc.innerHTML = ""; }
+    // giriş sayfaları: bloklar sayfaya sığmazsa sonraki sayfaya akar
+    GIRIS.forEach(function (g) {
+      yeni("", false, g.bas);
+      g.bloklar.forEach(function (bl) {
+        var b = "<div>" + bl + "</div>";
+        olc.insertAdjacentHTML("beforeend", b);
+        if (olc.scrollHeight > olc.clientHeight + 1 && olc.children.length > 1) {
+          olc.lastElementChild.remove();
+          yeni("", false, g.bas + " (devam)"); olc.innerHTML = b; cur.html = b;
+        } else cur.html += b;
+      });
+    });
+    ALFABE.forEach(function (h) {
+      var l = gruplar[h]; if (!l) return;
+      // geniş ekranda her harf sol sayfadan başlasın (çift sayfa düzeni)
+      if (genis && SAYFALAR.length % 2 === 1) SAYFALAR.push({ harf: SAYFALAR[SAYFALAR.length - 1].harf, bas: "", html: "", bos: true });
+      yeni(h); harfIlk[h] = SAYFALAR.length - 1;
+      var bas = '<div class="harf-bas">' + h + "<small>" + l.length + " terim</small></div>";
+      olc.innerHTML = bas; cur.html = bas;
+      l.forEach(function (x) {
+        var b = terimHtml(x);
+        olc.insertAdjacentHTML("beforeend", b);
+        if (olc.scrollHeight > olc.clientHeight + 1 && olc.children.length > 1) {
+          olc.lastElementChild.remove();
+          yeni(h, true); olc.innerHTML = b; cur.html = b;
+        } else cur.html += b;
+        terimSayfa[x._id] = SAYFALAR.length - 1;
+      });
+    });
+    if (genis && SAYFALAR.length % 2 === 1) SAYFALAR.push({ harf: "", bas: "", html: "", bos: true });
+  }
+  function adim() { return genis ? 2 : 1; }
+  function sayfaHtml(i, taraf) {
+    var p = SAYFALAR[i];
+    if (!p) return "";
+    var ub = p.bos ? "" : '<div class="ust-baslik"><span>' + (taraf === "sol" ? kacis(p.bas) : "") + "</span><span>" + (taraf === "sag" ? kacis(p.bas) : "") + "</span></div>";
+    return ub + '<div class="ic">' + (p.bos ? '<p class="kucuk" style="text-align:center;margin-top:40%;opacity:.5">❦</p>' : p.html) + "</div>" + '<div class="sayfa-no">— ' + (i + 1) + " —</div>";
+  }
+  function ciz() {
+    if (genis) { $("#sol").innerHTML = sayfaHtml(simdiki, "sol"); $("#sag").innerHTML = sayfaHtml(simdiki + 1, "sag"); }
+    else { $("#sag").innerHTML = sayfaHtml(simdiki, "sag"); }
+    $("#geri").disabled = simdiki <= 0;
+    $("#ileri").disabled = simdiki + adim() >= SAYFALAR.length;
+    var h = (SAYFALAR[simdiki] && SAYFALAR[simdiki].harf) || (SAYFALAR[simdiki + 1] && genis && SAYFALAR[simdiki + 1].harf) || "";
+    document.querySelectorAll("#sekmeler button").forEach(function (b) { b.classList.toggle("on", b.dataset.harf === (h || "giris")); });
+  }
+  function git(i, yon) {
+    i = Math.max(0, Math.min(i, SAYFALAR.length - 1));
+    if (genis) i -= i % 2;
+    if (i === simdiki || anim) { ciz(); return; }
+    yon = yon || (i > simdiki ? 1 : -1);
+    var hareketAzalt = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if (!genis || hareketAzalt) { simdiki = i; ciz(); return; }
+    // çift sayfa: çevrilen yaprak animasyonu
+    anim = true;
+    var eskiSol = simdiki, eskiSag = simdiki + 1, yeniSol = i, yeniSag = i + 1;
+    var cv = document.createElement("div");
+    cv.className = "cevir " + (yon > 0 ? "ileri" : "geri");
+    var onYuz = yon > 0 ? '<section class="sayfa sag">' + sayfaHtml(eskiSag, "sag") + "</section>" : '<section class="sayfa sol">' + sayfaHtml(eskiSol, "sol") + "</section>";
+    var arkaYuz = yon > 0 ? '<section class="sayfa sol">' + sayfaHtml(yeniSol, "sol") + "</section>" : '<section class="sayfa sag">' + sayfaHtml(yeniSag, "sag") + "</section>";
+    // İki aşama: yaprak dikleşene (90°) kadar ön yüz, sonra arka yüz gösterilir.
+    // Arka yüzün görünmezliğine (backface-visibility) güvenilmez: Firefox'ta yaprak kısa süre ayna görüntüsü gibi ters görünüyordu.
+    var isaret = yon > 0 ? -1 : 1;
+    cv.innerHTML = '<div class="yuz on">' + onYuz + "</div>";
+    $("#sayfalar").appendChild(cv);
+    if (yon > 0) $("#sag").innerHTML = sayfaHtml(yeniSag, "sag"); else $("#sol").innerHTML = sayfaHtml(yeniSol, "sol");
+    cv.style.transition = "transform .28s cubic-bezier(.5,0,.9,.6)";
+    cv.getBoundingClientRect();
+    cv.style.transform = "rotateY(" + (90 * isaret) + "deg)";
+    var asama = 1, bitti = false;
+    function son() { if (bitti) return; bitti = true; cv.remove(); simdiki = i; anim = false; ciz(); }
+    function ikinci() {
+      if (asama !== 1) return; asama = 2;
+      cv.innerHTML = '<div class="yuz arka">' + arkaYuz + "</div>";
+      cv.getBoundingClientRect();
+      cv.style.transition = "transform .3s cubic-bezier(.1,.4,.5,1)";
+      cv.style.transform = "rotateY(" + (180 * isaret) + "deg)";
+      setTimeout(son, 420);
+    }
+    cv.addEventListener("transitionend", function () { if (asama === 1) ikinci(); else son(); });
+    setTimeout(ikinci, 380);
+  }
+  function terimeGit(x) {
+    var p = terimSayfa[x._id]; if (p == null) return;
+    git(p);
+    setTimeout(function () {
+      var el = document.getElementById(x._id); if (!el) return;
+      el.classList.add("parla"); setTimeout(function () { el.classList.remove("parla"); }, 1800);
+    }, anim ? 650 : 60);
+  }
+
+  /* ---------- sekmeler ---------- */
+  function sekmeKur() {
+    var h = '<button type="button" class="giris-sekme" data-harf="giris" title="Giriş: siteyi ve sözlüğü kullanma">' + (genis ? "✦" : "Giriş") + "</button>";
+    ALFABE.forEach(function (a) { var v = harfIlk[a] != null; h += '<button type="button" data-harf="' + a + '"' + (v ? "" : " disabled") + ' aria-label="' + a + " harfi" + (v ? "" : " (terim yok)") + '">' + a + "</button>"; });
+    $("#sekmeler").innerHTML = h;
+  }
+  $("#sekmeler").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.disabled) return;
+    git(b.dataset.harf === "giris" ? 0 : harfIlk[b.dataset.harf]);
+  });
+  $("#geri").addEventListener("click", function () { git(simdiki - adim(), -1); });
+  $("#ileri").addEventListener("click", function () { git(simdiki + adim(), 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT") { if (e.key === "Escape") { e.target.value = ""; aramaCiz(); e.target.blur(); } return; }
+    if (e.key === "ArrowRight" || e.key === "PageDown") git(simdiki + adim(), 1);
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") git(simdiki - adim(), -1);
+    else if (e.key === "Home") git(0);
+    else if (e.key === "Escape") location.href = "../";
+    else if (e.key.length === 1) { var h = e.key.toLocaleUpperCase("tr"); if (harfIlk[h] != null) git(harfIlk[h]); }
+  });
+  // kaydırma (telefon/tahta)
+  var dx0 = null;
+  $("#kitap").addEventListener("touchstart", function (e) { dx0 = e.touches[0].clientX; }, { passive: true });
+  $("#kitap").addEventListener("touchend", function (e) {
+    if (dx0 == null) return; var d = e.changedTouches[0].clientX - dx0; dx0 = null;
+    if (Math.abs(d) > 60) git(simdiki + (d < 0 ? adim() : -adim()), d < 0 ? 1 : -1);
+  });
+  // sayfa içi terim bağlantıları
+  $("#sayfalar").addEventListener("click", function (e) {
+    var a = e.target.closest(".git"); if (!a) return;
+    e.preventDefault(); var x = bul(a.dataset.ad); if (x) terimeGit(x);
+  });
+
+  /* ---------- arama ---------- */
+  function aramaCiz() {
+    var q = kucuk($("#ara").value.trim()), k = $("#ara-sonuc");
+    if (!q) { k.hidden = true; return; }
+    var l = veri.filter(function (x) { return kucuk(x.t).indexOf(q) >= 0; }).concat(veri.filter(function (x) { return kucuk(x.t).indexOf(q) < 0 && kucuk(x.d).indexOf(q) >= 0; })).slice(0, 12);
+    k.innerHTML = l.length ? l.map(function (x) { return '<button type="button" data-id="' + x._id + '">' + kacis(x.t) + "</button>"; }).join("") : "<p>Bulunamadı. Bu terim henüz sözlükte olmayabilir.</p>";
+    k.hidden = false;
+  }
+  $("#ara").addEventListener("input", aramaCiz);
+  $("#ara-sonuc").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-id]"); if (!b) return;
+    var x = veri.filter(function (v) { return v._id === b.dataset.id; })[0];
+    $("#ara").value = ""; $("#ara-sonuc").hidden = true; $("#ara").blur();
+    if (x) terimeGit(x);
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".ara-kap")) $("#ara-sonuc").hidden = true; });
+
+  /* ---------- başlat ---------- */
+  function kur(korunacakTerim) {
+    var ilkPHarf = SAYFALAR[simdiki] && SAYFALAR[simdiki].harf;
+    sayfala(); sekmeKur();
+    if (korunacakTerim) return;
+    simdiki = ilkPHarf ? harfIlk[ilkPHarf] || 0 : 0;
+    if (genis) simdiki -= simdiki % 2;
+    ciz();
+  }
+  function adrestenGit() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return;
+    var m = h.match(/^harf=(.+)$/);
+    if (m && harfIlk[m[1].toLocaleUpperCase("tr")] != null) { git(harfIlk[m[1].toLocaleUpperCase("tr")]); return; }
+    var x = bul(h); if (x) { simdiki = terimSayfa[x._id] || 0; if (genis) simdiki -= simdiki % 2; ciz(); terimeGit(x); }
+  }
+  var rz;
+  window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { kur(); }, 200); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { kur(); adrestenGit(); });
+  window.addEventListener("hashchange", adrestenGit);
+  window.sozlukSayfa = { git: git, sayfaSayisi: function () { return SAYFALAR.length; }, harfIlk: function () { return harfIlk; } };
+})();
+</script>
+<script async src="../ortak/goatcounter.js" data-goatcounter="https://berkanyardimci.goatcounter.com/count"></script>
+</body>
+</html>

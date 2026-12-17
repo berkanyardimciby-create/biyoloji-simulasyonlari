@@ -4,6 +4,7 @@
 // Veri: ortak/sozluk-veri.js (ilk açılışta yüklenir). Sayfa adları: simulasyonlar.js.
 //
 // Sayfadan atıf:  <a data-sozluk="Fosforilasyon">fosforilasyon</a>  → sözlük o terimde açılır.
+// Düz açıcı:      <a href="#" data-sozluk-ac>Sözlük</a>  (ana sayfa menüsü)
 // Adres ile:      sayfa.html#sozluk  ya da  #sozluk=Fosforilasyon
 
 (function () {
@@ -288,6 +289,9 @@
 
     // Sayfadaki atıflar: <a data-sozluk="Terim">
     document.addEventListener("click", function (e) {
+      // Menü bağlantısı gibi düz açıcılar: <a href="#" data-sozluk-ac>
+      var ac0 = e.target.closest && e.target.closest("[data-sozluk-ac]");
+      if (ac0) { e.preventDefault(); if (acikMi()) kapat(); else ac(); return; }
       var a = e.target.closest && e.target.closest("[data-sozluk]");
       if (a && !panel.contains(a)) { e.preventDefault(); ac(a.getAttribute("data-sozluk") || a.textContent); return; }
       if (acikMi() && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) kapat();

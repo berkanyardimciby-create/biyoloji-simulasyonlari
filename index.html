@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -82,25 +82,39 @@ button { font: inherit; }
     header.ust .logo { order: 1; } .imza { order: 2; } nav.menu { order: 3; width: 100%; }
   }
 
-  .giris { padding-top: 48px; padding-bottom: 40px; }
-  .ust-etiket { margin: 0 0 24px; font-weight: 600; color: var(--vurgu); letter-spacing: .04em; text-transform: uppercase; font-size: 13px; text-align: center; }
-  .giris-orta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px) minmax(0, 1fr); gap: 40px; align-items: center; }
-  .giris h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.08; letter-spacing: -.02em; text-align: right; }
-  .pars-kutu { margin: 0; text-align: center; }
-  .pars { width: 100%; height: auto; display: block; border-radius: 16px; }
-  .pars-kutu figcaption { margin-top: 4px; font-size: 13px; color: var(--metin-3); }
-  .giris-sag p.alt { margin: 0 0 24px; font-size: 19px; color: var(--metin-2); max-width: 420px; }
-  .giris-butonlar { display: flex; flex-wrap: wrap; gap: 12px; }
-  .sayilar { margin-top: 36px; background: #fff; border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; }
+  /* Kapak: sayfa genişliğine yayılan görsel; yazı sağ alttaki koyu boşlukta (dar ekranda görselin altında) */
+  .kapak { position: relative; background: #111C26; color: #fff; }
+  .kapak-gorsel { display: block; width: 100%; height: auto; max-height: calc(100vh - 72px); object-fit: cover; object-position: 50% 50%; }
+  .kapak-yazi { position: absolute; right: 2.5%; bottom: 4%; width: min(40vw, 700px); text-align: center; }
+  .kapak .ust-etiket { margin: 0 0 14px; font-weight: 600; color: #9FE3C1; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+  .kapak h1 { margin: 0 0 14px; white-space: nowrap; font-size: clamp(26px, 3.3vw, 48px); line-height: 1.05; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+  .kapak p.alt { margin: 0; font-size: clamp(14px, 1.12vw, 17px); line-height: 1.5; color: rgba(255,255,255,.88); text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  /* görseldeki açık kitap = sözlük bağlantısı (konumu betikle görselin gerçek çizim alanına göre ayarlanır) */
+  .kapak-kitap { position: absolute; display: none; border-radius: 18px 18px 26px 26px; cursor: pointer; text-decoration: none; transition: box-shadow .25s, background .25s; }
+  .kapak-kitap span { position: absolute; left: 50%; top: -14px; transform: translate(-50%, -100%); white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: rgba(62,32,14,.92); border: 2px solid #C9A24A; color: #F3D58A; font: italic 700 17px Georgia, serif; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: .0; transition: opacity .25s; pointer-events: none; }
+  .kapak-kitap:hover { background: rgba(255,220,140,.03); box-shadow: 0 0 0 1px rgba(243,213,138,.14), 0 0 30px 6px rgba(255,210,120,.07); outline: none; }
+  .kapak-kitap:focus-visible { box-shadow: 0 0 0 2px rgba(243,213,138,.6); outline: none; }
+  /* yalnız ana sayfa kapağı: okul logosu + ad, başlığın üstünde büyük */
+  .kapak-imza { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 0 18px; }
+  .kapak-imza img { width: clamp(72px, 7vw, 112px); height: auto; aspect-ratio: 1; border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.45); flex: none; }
+  .kapak-imza span { display: flex; flex-direction: column; align-items: center; line-height: 1.25; white-space: nowrap; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .kapak-imza b { font-size: clamp(22px, 2.1vw, 32px); color: #fff; }
+  .kapak-imza small { font-size: clamp(14px, 1.2vw, 18px); color: rgba(255,255,255,.85); }
+  .kapak-kitap:hover span, .kapak-kitap:focus-visible span { opacity: 1; }
+  @media (hover: none) { .kapak-kitap span { opacity: .92; font-size: 14px; padding: 5px 12px; } }
+  .kapak-not { position: absolute; left: 12px; bottom: 6px; margin: 0; font-size: 12px; color: rgba(255,255,255,.6); }
+  .giris { padding-top: 24px; padding-bottom: 40px; }
+  /* Kapak ekrandayken köşedeki sözlük kitabı yazının üstüne binmesin (menüdeki “Sözlük” her zaman açar) */
+  @media (min-width: 1001px) { body.kapak-gorunur #osz-btn { opacity: 0; pointer-events: none; transform: translateY(24px); transition: opacity .3s, transform .3s; } }
+  .sayilar { margin-top: 0; background: #fff; border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; }
   .sayi-satir { display: flex; align-items: baseline; gap: 12px; color: var(--metin-2); }
   .sayi-satir strong { font-family: var(--yazi-baslik); font-size: 32px; }
   .sayilar p { margin: 0 0 0 auto; font-size: 14px; color: var(--metin-3); }
+  @media (max-width: 1000px) {
+    .kapak-yazi { position: static; width: auto; padding: 22px 20px 30px; text-align: center; }
+    .kapak-not { position: static; padding: 0 12px 10px; text-align: center; }
+  }
   @media (max-width: 900px) {
-    .giris-orta { grid-template-columns: 1fr; gap: 20px; text-align: center; }
-    .pars-kutu { order: -1; max-width: 260px; margin: 0 auto; }
-    .giris h1 { text-align: center; }
-    .giris-sag p.alt { margin-left: auto; margin-right: auto; }
-    .giris-butonlar { justify-content: center; }
     .sayilar p { margin-left: 0; }
   }
 
@@ -163,6 +177,7 @@ button { font: inherit; }
         <a href="#liste">Simülasyonlar</a>
         <a href="#seriler">Seriler</a>
         <a href="#ogretmen">Öğretmen köşesi</a>
+        <a href="sozluk/">📖 Sözlük</a>
       </nav>
       <div class="imza">
         <span class="imza-yazi"><span class="imza-ad">Mustafa Berkan Yardımcı</span><span class="imza-okul">Mezitli 100. Yıl Anadolu Lisesi</span></span>
@@ -173,22 +188,22 @@ button { font: inherit; }
 </header>
 
 <main>
-  <section class="kap giris">
-    <p class="ust-etiket">Lise biyolojisi · 9–12. sınıf · TYMM programına göre</p>
-    <div class="giris-orta">
-      <h1>Biyolojiyi izleme,<br>dene.</h1>
-      <figure class="pars-kutu">
-        <img class="pars" src="ortak/anadolu-parsi.webp" width="680" height="723" alt="Anadolu parsı (Panthera pardus tulliana) yüz portresi">
-        <figcaption>Anadolu parsı · <i>Panthera pardus tulliana</i><br>Görsel yapay zekâ ile üretilmiştir</figcaption>
-      </figure>
-      <div class="giris-sag">
-        <p class="alt">Değişkeni değiştir, önce tahmin et, sonra sonucu kendi gözünle gör. Akıllı tahtada, bilgisayarda ve telefonda çalışan etkileşimli simülasyonlar.</p>
-        <div class="giris-butonlar">
-          <a class="btn btn-ana" href="#liste">Simülasyonlara göz at</a>
-          <a class="btn btn-ikincil" href="#ogretmen">Öğretmenler için</a>
-        </div>
+  <section class="kapak" aria-label="Kapak">
+    <img class="kapak-gorsel" src="ortak/kapak.webp" srcset="ortak/kapak-1200.webp 1200w, ortak/kapak.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Mikroskobun ışığında atomdan molekül, organel, hücre, doku, organ ve bitkiye uzanan organizasyon basamakları; masada açık, eski bir bilim kitabı">
+    <div class="kapak-yazi">
+      <div class="kapak-imza">
+        <img src="ortak/okul-logo.jpg" width="112" height="112" alt="Mezitli 100. Yıl Anadolu Lisesi logosu">
+        <span><b>Mustafa Berkan Yardımcı</b><small>Mezitli 100. Yıl Anadolu Lisesi</small></span>
       </div>
+      <p class="ust-etiket">Lise biyolojisi · 9–12. sınıf · TYMM programına göre</p>
+      <h1>Biyolojiyi izleme, dene.</h1>
+      <p class="alt">Değişkeni değiştir, önce tahmin et, sonra sonucu kendi gözünle gör. Akıllı tahtada, bilgisayarda ve telefonda çalışan etkileşimli simülasyonlar.</p>
     </div>
+    <a class="kapak-kitap" href="sozluk/" aria-label="Biyoloji Sözlüğünü aç"><span>📖 Sözlüğü aç</span></a>
+    <p class="kapak-not">Görsel yapay zekâ ile üretilmiştir</p>
+  </section>
+
+  <section class="kap giris">
     <div class="sayilar" aria-label="Simülasyon sayıları">
       <div class="sayi-satir"><span id="etiket-acik">Hazır</span><strong id="sayi-acik" style="color:#14532D">0</strong></div>
       <div class="sayi-satir"><span>Hazırlanıyor</span><strong id="sayi-hazirlaniyor" style="color:#7A4A00">0</strong></div>
@@ -278,6 +293,30 @@ button { font: inherit; }
 
 <script src="simulasyonlar.js"></script>
 <script src="ortak/sozluk.js" defer></script>
+<script>
+// Kapak görünürken köşedeki sözlük düğmesini gizle (büyük ekranda yazının üstüne biniyordu)
+(function () {
+  var k = document.querySelector('.kapak');
+  if (!k || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) { document.body.classList.toggle('kapak-gorunur', e[0].intersectionRatio > 0.35); }, { threshold: [0, 0.35, 1] }).observe(k);
+})();
+// Görseldeki açık kitabı tıklanabilir yap → tam sayfa sözlük.
+// Kitabın görseldeki yeri (doğal boyuta göre %): x 25–57, y 57–82. object-fit: cover kırpmasını hesaba katar.
+(function () {
+  var img = document.querySelector('.kapak-gorsel'), a = document.querySelector('.kapak-kitap');
+  if (!img || !a) return;
+  var KX0 = .25, KX1 = .57, KY0 = .57, KY1 = .82, OW = 2400, OH = 1350;
+  function yerlestir() {
+    var w = img.clientWidth, h = img.clientHeight; if (!w || !h) return;
+    var s = Math.max(w / OW, h / OH), cw = OW * s, ch = OH * s, ox = (w - cw) / 2, oy = (h - ch) / 2;
+    a.style.left = (ox + KX0 * cw) + 'px'; a.style.top = (img.offsetTop + oy + KY0 * ch) + 'px';
+    a.style.width = ((KX1 - KX0) * cw) + 'px'; a.style.height = ((KY1 - KY0) * ch) + 'px';
+    a.style.display = 'block';
+  }
+  if (img.complete) yerlestir(); img.addEventListener('load', yerlestir);
+  window.addEventListener('resize', yerlestir);
+})();
+</script>
 <script>
 (function () {
   // ---- Ayarlar ----
