@@ -99,6 +99,25 @@
 @media (max-width:760px){.vit-tablo{grid-template-columns:1fr}}
 .vit-tablo div{border-radius:12px;padding:10px 12px;background:var(--kart-acik);border:1px solid var(--cizgi);font-size:16px}
 .vit-tablo div b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.3px;color:var(--metin-3);margin-bottom:3px}
+.d-akis{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.d-akis span{border-radius:999px;padding:6px 12px;background:#FFF4DC;border:1px solid #E9C98A;font-size:14.5px;font-weight:600;color:#6B4A0E}
+.d-akis i{font-style:normal;color:var(--metin-3);font-weight:700}
+.kn-harita{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.kn-merkez{grid-column:1/-1;justify-self:center;border-radius:999px;background:#1F9BD6;color:#fff;font-family:var(--yazi-baslik);font-weight:700;font-size:20px;padding:12px 28px;box-shadow:0 0 0 4px #fff,0 0 0 6px #1F9BD6}
+.kn-sira.uclu{flex-wrap:nowrap}
+@media (max-width:520px){.kn-sec{font-size:13.5px;padding:4px 2px}}
+@media (min-width:760px){.kn-dal.genis{grid-column:span 2}}
+.kn-dal{border:2px solid #9ED3EE;border-radius:16px;padding:12px;background:#F4FAFE}
+.kn-dal .kd-bas2{font-weight:700;color:#0B5F8A;margin:0 0 6px;font-size:17px}
+.kn-ilk{display:flex;justify-content:center}
+.kn-ok{text-align:center;color:#5BA9D0;font-weight:700;line-height:1;margin:4px 0}
+.kn-etk{text-align:center;font-size:14px;color:var(--metin-2);border:1px dashed #9ED3EE;border-radius:999px;padding:4px 10px;margin:0 auto;width:max-content;max-width:100%;background:#fff}
+.kn-sira{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.kn-kol{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 120px;min-width:0}
+.kn-sec{width:100%;min-height:44px;border:2px solid #9ED3EE;border-radius:999px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--metin);padding:6px 10px;text-align:center;text-align-last:center}
+.kn-sec.ok{border-color:#2E7D3A;background:#E6F4E6}
+.kn-sec.yok{border-color:#C0392B;background:#FBE9E7}
+.kn-sabit{min-height:44px;display:flex;align-items:center;justify-content:center;border:2px solid #1F9BD6;border-radius:999px;background:#fff;font-weight:700;color:#0B5F8A;padding:6px 14px}
 .lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--metin-2);margin:0 0 10px}
 .lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
 
@@ -172,8 +191,9 @@ table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:
     <button data-adim="hormon"><span class="no">7</span>Hormonlar</button>
     <button data-adim="nukleik"><span class="no">8</span>Nükleik asitler</button>
     <button data-adim="vitamin"><span class="no">9</span>Vitaminler</button>
-    <button data-adim="sonuc"><span class="no">10</span>Sonuç</button>
-    <button data-adim="test"><span class="no">11</span>Kontrol testi</button>
+    <button data-adim="kn"><span class="no">10</span>Kontrol noktası</button>
+    <button data-adim="sonuc"><span class="no">11</span>Sonuç</button>
+    <button data-adim="test"><span class="no">12</span>Kontrol testi</button>
   </nav>
 
   <!-- 1. TAHMİN -->
@@ -397,9 +417,11 @@ table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:
         <div class="oz"><b>Sindirilmez, enerji vermez</b><span>Doğrudan emilir. Enerji vermez ama enerji üreten tepkimelere aracılık eder.</span></div>
         <div class="oz"><b>Az miktarda gerekir</b><span>Diğer organik moleküllere göre çok daha az miktarda ihtiyaç duyulur.</span></div>
         <div class="oz"><b>Düzenleyicidir</b><span>Birçoğu enzimlerin <b>koenzimi</b> ya da koenziminin öncülüdür.</span></div>
-        <div class="oz"><b>Bazıları vücutta üretilir</b><span>K vitamini ve bazı B vitaminleri bağırsak bakterilerince, D vitamini güneş ışığıyla deride üretilir.</span></div>
+        <div class="oz"><b>Bazıları vücutta üretilir</b><span>K vitamini ve bazı B vitaminleri <b>bağırsak mikrobiyotası</b> (bağırsakta yaşayan mikroorganizma topluluğu) tarafından, D vitamini güneş ışığı yardımıyla deride üretilir.</span></div>
         <div class="oz"><b>Kolay bozunur</b><span>Çoğu yüksek sıcaklık, ışık, oksijen, asit ve bazdan etkilenerek bozulur.</span></div>
         <div class="oz"><b>İhtiyaç canlıya göre değişir</b><span>İnsan C vitaminini üretemez; diğer canlıların çoğu ise üretebilir.</span></div>
+        <div class="oz"><b>Öncül olarak alınır (provitamin)</b><span>Vitaminler genellikle öncül molekül (<b>provitamin</b>) olarak alınır; vücutta enzimlerle değişikliğe uğrayarak aktif hâle geçer.</span></div>
+        <div class="oz"><b>Nasıl adlandırılır?</b><span>Genellikle harflerle (A, B, C…) adlandırılır; niasin, folik asit gibi kimyasal adları da vardır. Bir vitamin adı bir grup bileşiği kapsayabilir: A vitamini dört farklı karotenoid bileşik grubunu, B vitamini birçok koenzimi içerir.</span></div>
       </div>
     </div>
     <div class="kart">
@@ -415,10 +437,26 @@ table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:
       <div class="siniflar" id="vit-siniflar"></div>
       <p class="puan" id="vit-puan" style="margin:12px 0 0"></p>
     </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kn">Kontrol noktasına geç →</button></div>
+  </section>
+
+  <!-- 10. KONTROL NOKTASI (kitap s.73) -->
+  <section class="bolum" id="b-kn">
+    <div class="kart">
+      <h2>Kontrol noktası: Organik moleküller kavram haritası</h2>
+      <p class="metin">Kavram haritasındaki boş kutuları uygun ifadelerle doldur. Her kutuya dokun ve listeden seç. Bitirince <b>Kontrol et</b>'e bas. <span class="sayfa-no">(s. 73)</span></p>
+      <div class="kn-harita" id="kn-harita"></div>
+      <div class="satir" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <button class="btn btn-ana" id="kn-kontrol">Kontrol et</button>
+        <button class="btn btn-ikincil" id="kn-goster">Cevapları göster</button>
+        <button class="btn btn-ikincil" id="kn-sifirla">Temizle</button>
+        <span class="puan" id="kn-puan"></span>
+      </div>
+    </div>
     <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
   </section>
 
-  <!-- 10. SONUÇ -->
+  <!-- 11. SONUÇ -->
   <section class="bolum" id="b-sonuc">
     <div class="kart">
       <h2>Tahminin ve gözlemin</h2>
@@ -475,7 +513,7 @@ table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:
     </div>
   </section>
 
-  <!-- 11. TEST -->
+  <!-- 12. TEST -->
   <section class="bolum" id="b-test">
     <div class="kart">
       <h2>Kontrol testi</h2>
@@ -1569,9 +1607,9 @@ KONU.eslesme = {
    9. VİTAMİNLER
    ===================================================================== */
 var VIT = [
-  ['A', 'yag', 'Görme (ışığın gözde algılanması), bağışıklık, cilt hücrelerinin büyümesi ve bölünmesi', 'Tereyağı, yumurta sarısı, bal kabağı, havuç, tatlı patates, ıspanak, lahana, kuru kayısı', 'Gece körlüğü (karanlıkta görme zorluğu), bağışıklık zayıflığı, cilt hastalıkları'],
-  ['D', 'yag', 'Kalsiyum ve fosfor emilimini artırarak kemik ve diş sağlığını korur; bağışıklığı düzenler. Steroit yapılıdır; güneş ışığıyla (UVB) deride üretilir.', 'Yumurta sarısı, karaciğer, süt ve süt ürünleri; güneş ışığı', 'Kemik ve dişlerin zayıflaması; çocuklarda kemiklerin yumuşayıp eğrilmesi (raşitizm)'],
-  ['E', 'yag', 'Güçlü antioksidan: hücre zarını ve yağ yapılı bileşenleri zararlı maddelere karşı korur', 'Ay çekirdeği, badem, yer fıstığı, avokado, kivi, mango, badem yağı', 'Nadir görülür; hücre zarları zarar görebilir, kas ve sinir sorunları oluşabilir'],
+  ['A', 'yag', '<strong>Retinoidler</strong> ve <strong>karotenoidler</strong> olarak bilinen bileşiklerden oluşur. Gözdeki görme pigmenti olan retinoidler ışığın algılanmasında görev alır. Bağışıklık yanıtını, cilt hücrelerinin büyümesini ve bölünmesini düzenler; vücudu dış etkenlere karşı koruyan mukozal sistemlerin korunmasında görev yapar.', 'Tereyağı, yumurta sarısı, bal kabağı, havuç, tatlı patates, ıspanak, lahana, kuru kayısı', 'Gece körlüğü (karanlıkta görme zorluğu), bağışıklık zayıflığı, cilt hastalıkları'],
+  ['D', 'yag', 'Steroit yapılıdır. Güneş ışığındaki ultraviyole B (UVB) sayesinde deride <strong>inaktif</strong> olarak sentezlenir; önce karaciğerde, sonra böbrekte tepkimelerden geçerek <strong>aktif</strong> D vitaminine dönüşür. Kalsiyum ve fosfor emilimini artırarak kemik ve diş sağlığını korur; bağışıklığı düzenler.', 'Yumurta sarısı, karaciğer, süt ve süt ürünleri; güneş ışığı', 'Kemik ve dişlerin zayıflaması; çocuklarda kemiklerin yumuşayıp eğrilmesi (raşitizm)'],
+  ['E', 'yag', 'Sekiz farklı bileşikten oluşan güçlü bir <strong>antioksidandır</strong> (serbest radikallerin hücreye vereceği zararı önler). Hücre zarını ve yağ yapılı bileşenleri zararlı maddelere karşı korur.', 'Ay çekirdeği, badem, yer fıstığı, avokado, kivi, mango, badem yağı', 'Nadir görülür; hücre zarları zarar görebilir, kas ve sinir sorunları oluşabilir'],
   ['K', 'yag', 'Kanın pıhtılaşmasını sağlayarak kan kaybını önler; kalsiyumun kemiğe bağlanmasına yardım eder. Bağırsak bakterileri de üretir.', 'Yeşil yapraklı sebzeler, bitkisel yağlar, kuru yemişler, yumurta sarısı, süt ürünleri, fermente gıdalar', 'Kanın geç pıhtılaşması, kanamaların zor durması'],
   ['B', 'su', 'Enerji veren tepkimelerde görevli enzimlerin koenzimidir. Büyüme, sağlıklı cilt, sinirlerin ve kalbin çalışması, alyuvar oluşumu için gereklidir. B grubu birçok vitaminden oluşur.', 'Kırmızı et, karaciğer, somon, yumurta, süt, kabuklu deniz ürünleri, yeşil yapraklı sebzeler, fındık, badem, ayçiçeği tohumu', 'Enerji metabolizmasının aksaması, sinir sistemi sorunları, kansızlık, cilt sorunları'],
   ['C', 'su', 'Güçlü antioksidan (askorbik asit). Cilt, bağ doku, kemik ve dişin yapısal proteini kolajenin üretiminde görev alır; enfeksiyonlara karşı savunmayı güçlendirir.', 'Limon, portakal, greyfurt, kırmızı ve yeşil biber, brokoli', 'Diş eti kanaması ve yaraların geç iyileşmesi (skorbüt), bağışıklık zayıflığı']
@@ -1583,11 +1621,96 @@ VIT.forEach(function (v, i) {
   b.addEventListener('click', function () { vitSec(i); });
   $('#vitler').appendChild(b);
 });
+var VIT_EKS_KITAPTA = { A: true }; // eksiklik bilgisi kitapta yalnız A vitamini için var
+/* ---------- Kontrol noktası: kavram haritası (kitap s.73) ----------
+   Grup içindeki kutuların sırası serbesttir; "örnek" kutuları üstündeki kutuya göre denetlenir. */
+var KN_DAL = [
+  { bas: { cevap: 'Karbohidratlar' }, etk: 'Monomer sayısına göre',
+    grup: ['Monosakkaritler', 'Disakkaritler', 'Polisakkaritler'],
+    ornekEtk: 'Örnek', ornekYer: [1, 2],
+    ornek: { 'Monosakkaritler': ['Glikoz', 'Fruktoz', 'Galaktoz', 'Riboz', 'Deoksiriboz'], 'Disakkaritler': ['Sükroz', 'Maltoz', 'Laktoz'], 'Polisakkaritler': ['Nişasta', 'Glikojen', 'Selüloz', 'Kitin'] } },
+  { bas: { cevap: 'Lipitler', sabit: true }, etk: 'Çeşitleri',
+    grup: ['Yağ asitleri', 'Trigliseritler', 'Fosfolipitler', 'Steroitler'] },
+  { bas: { cevap: 'Nükleik asitler' }, etk: 'Yapısındaki şekerin türüne göre',
+    grup: ['DNA', 'RNA'] },
+  { bas: { cevap: 'Enzimler', sabit: true }, etk: 'Yapılarına göre',
+    grup: ['Basit enzim', 'Bileşik enzim'],
+    ornekEtk: 'İki kısımdan oluşur', ikiKisim: ['Apoenzim', 'Kofaktör (koenzim)'] },
+  { bas: { cevap: 'Vitaminler' }, etk: 'Çözündüğü maddeye göre',
+    grup: ['Yağda çözünenler', 'Suda çözünenler'],
+    ornekEtk: 'Örnek', ornekYer: [0, 1],
+    ornek: { 'Yağda çözünenler': ['A vitamini', 'D vitamini', 'E vitamini', 'K vitamini'], 'Suda çözünenler': ['B vitamini', 'C vitamini'] } }
+];
+var KN_HAVUZ_BAS = ['Karbohidratlar', 'Nükleik asitler', 'Vitaminler', 'Proteinler', 'Mineraller'];
+function knKaristir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function knSecim(secenekler, veri) {
+  var s = document.createElement('select'); s.className = 'kn-sec'; s.setAttribute('aria-label', 'Boş kutu');
+  s.innerHTML = '<option value="">?</option>' + knKaristir(secenekler).map(function (x) { return '<option>' + x + '</option>'; }).join('');
+  Object.keys(veri || {}).forEach(function (k) { s.dataset[k] = veri[k]; });
+  s.addEventListener('change', function () { s.classList.remove('ok', 'yok'); $('#kn-puan').textContent = ''; });
+  return s;
+}
+function knKur() {
+  var kap = $('#kn-harita'); kap.innerHTML = '<div class="kn-merkez">ORGANİK MOLEKÜLLER</div>';
+  var tumOrnek = [].concat.apply([], KN_DAL.filter(function (d) { return d.ornek; }).map(function (d) { return [].concat.apply([], Object.keys(d.ornek).map(function (k) { return d.ornek[k]; })); }));
+  KN_DAL.forEach(function (d, di) {
+    var dal = document.createElement('div'); dal.className = 'kn-dal' + (di === 0 ? ' genis' : '');
+    var ilk = document.createElement('div'); ilk.className = 'kn-ilk';
+    if (d.bas.sabit) ilk.innerHTML = '<div class="kn-sabit">' + d.bas.cevap + '</div>';
+    else { var sb = knSecim(KN_HAVUZ_BAS, { tur: 'bas', dal: di }); sb.style.maxWidth = '240px'; ilk.appendChild(sb); }
+    dal.appendChild(ilk);
+    dal.insertAdjacentHTML('beforeend', '<div class="kn-ok">│</div><div class="kn-etk">' + d.etk + '</div><div class="kn-ok">│</div>');
+    var sira = document.createElement('div'); sira.className = 'kn-sira' + (d.grup.length === 3 ? ' uclu' : '');
+    var grupHavuz = d.grup.concat(di === 0 ? ['Trigliseritler'] : di === 1 ? ['Disakkaritler'] : di === 2 ? ['ATP'] : di === 3 ? ['Substrat'] : ['Mineraller']);
+    d.grup.forEach(function (g, gi) {
+      var kol = document.createElement('div'); kol.className = 'kn-kol';
+      kol.appendChild(knSecim(grupHavuz, { tur: 'grup', dal: di, sira: gi }));
+      if (d.ornek && d.ornekYer.indexOf(gi) >= 0) {
+        kol.insertAdjacentHTML('beforeend', '<div class="kn-ok">│</div><div class="kn-etk">' + d.ornekEtk + '</div><div class="kn-ok">│</div>');
+        kol.appendChild(knSecim(tumOrnek.filter(function (x, k, a) { return a.indexOf(x) === k; }), { tur: 'ornek', dal: di, sira: gi }));
+      }
+      if (d.ikiKisim && gi === 1) {
+        kol.insertAdjacentHTML('beforeend', '<div class="kn-ok">│</div><div class="kn-etk">' + d.ornekEtk + '</div><div class="kn-ok">│</div>');
+        var iki = document.createElement('div'); iki.className = 'kn-sira'; iki.style.width = '100%';
+        d.ikiKisim.forEach(function (x, xi) { var k2 = document.createElement('div'); k2.className = 'kn-kol'; k2.appendChild(knSecim(d.ikiKisim.concat(['Aktif bölge', 'İnhibitör']), { tur: 'iki', dal: di, sira: xi })); iki.appendChild(k2); });
+        kol.appendChild(iki);
+      }
+      sira.appendChild(kol);
+    });
+    dal.appendChild(sira);
+    kap.appendChild(dal);
+  });
+}
+function knDenetle(goster) {
+  var dogru = 0, toplam = 0;
+  KN_DAL.forEach(function (d, di) {
+    var q = function (sel) { return [].slice.call(document.querySelectorAll('#kn-harita select' + sel)); };
+    var bas = q('[data-tur="bas"][data-dal="' + di + '"]')[0];
+    if (bas) { toplam++; if (goster) bas.value = d.bas.cevap; var ok = bas.value === d.bas.cevap; bas.classList.toggle('ok', ok); bas.classList.toggle('yok', !ok); if (ok) dogru++; }
+    var grup = q('[data-tur="grup"][data-dal="' + di + '"]'), kullanilan = {};
+    grup.forEach(function (s, gi) {
+      toplam++; if (goster) s.value = d.grup[gi];
+      var ok = d.grup.indexOf(s.value) >= 0 && !kullanilan[s.value]; if (ok) kullanilan[s.value] = true;
+      s.classList.toggle('ok', ok); s.classList.toggle('yok', !ok); if (ok) dogru++;
+      var orn = q('[data-tur="ornek"][data-dal="' + di + '"][data-sira="' + gi + '"]')[0];
+      if (orn) { toplam++; if (goster) orn.value = d.ornek[d.grup[gi]][0]; var ok2 = ok && (d.ornek[s.value] || []).indexOf(orn.value) >= 0; orn.classList.toggle('ok', ok2); orn.classList.toggle('yok', !ok2); if (ok2) dogru++; }
+    });
+    var iki = q('[data-tur="iki"][data-dal="' + di + '"]'), k2 = {};
+    iki.forEach(function (s, xi) { toplam++; if (goster) s.value = d.ikiKisim[xi]; var ok = d.ikiKisim.indexOf(s.value) >= 0 && !k2[s.value]; if (ok) k2[s.value] = true; s.classList.toggle('ok', ok); s.classList.toggle('yok', !ok); if (ok) dogru++; });
+  });
+  $('#kn-puan').textContent = goster ? 'Cevaplar gösterildi. Aynı gruptaki kutuların sırası önemli değildir.' : dogru + ' / ' + toplam + ' doğru' + (dogru === toplam ? ' 🎉' : ' · kırmızı kutuları yeniden düşün');
+}
+knKur();
+$('#kn-kontrol').addEventListener('click', function () { knDenetle(false); });
+$('#kn-goster').addEventListener('click', function () { knDenetle(true); });
+$('#kn-sifirla').addEventListener('click', function () { knKur(); $('#kn-puan').textContent = ''; });
+
 function vitSec(i) {
   var v = VIT[i];
   document.querySelectorAll('.vit').forEach(function (b, k) { b.classList.toggle('sec', k === i); });
   $('#vit-detay').innerHTML = '<h3><span class="sb" style="background:' + VR[v[1]] + '">' + v[0] + '</span>' + v[0] + ' vitamini <small style="font-size:14px;color:var(--metin-3);font-weight:600">' + (v[1] === 'yag' ? 'yağda çözünür' : 'suda çözünür') + '</small></h3>' +
-    '<div class="vit-tablo"><div><b>Görevleri</b>' + v[2] + '</div><div><b>Bulunduğu besinler</b>' + v[3] + '</div><div><b>Eksikliğinde</b>' + v[4] + '</div></div>';
+    '<div class="vit-tablo"><div><b>Görevleri</b>' + v[2] + '</div><div><b>Bulunduğu besinler</b>' + v[3] + '</div><div' + (VIT_EKS_KITAPTA[v[0]] ? '' : ' style="background:var(--kd-acik);border-color:var(--kd-kenar);color:var(--kd-yazi)"') + '><b>Eksikliğinde</b>' + (VIT_EKS_KITAPTA[v[0]] ? '' : '<span class="kd-etiket">kitapta yok · ezberlenmez</span> ') + v[4] + '</div></div>' +
+    (v[0] === 'D' ? '<div class="d-akis" aria-label="D vitamininin aktif hâle gelmesi"><span>☀️ Güneş ışığı (UVB)</span><i>→</i><span>Deri: inaktif D vitamini</span><i>→</i><span>Karaciğer</span><i>→</i><span>Böbrek: aktif D vitamini</span><i>→</i><span>Bağırsak: kalsiyum ve fosfat emilimi artar</span></div>' : '');
 }
 vitSec(0);
 var vitCevap = VIT.map(function () { return null; });

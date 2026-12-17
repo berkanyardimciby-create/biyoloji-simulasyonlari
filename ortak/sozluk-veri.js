@@ -116,6 +116,8 @@ var SOZLUK_VERI = [
   { t: 'Sismonasti', d: 'Sarsıntı veya dokunma gibi uyarılarla gerçekleşen [[nasti]] hareketi. Küstüm otu yapraklarının ve Venüs sinekkapan yapraklarının kapanması.', k: '11. sınıf s. 33', s: ['tropizma-nasti#nasti'] },
   { t: 'Termonasti', d: 'Sıcaklığın etkisiyle oluşan [[nasti]] hareketi. Lale taç yaprakları 5-10 °C’ta kapalıyken 15-20 °C’ta açılır.', k: '11. sınıf s. 33', s: ['tropizma-nasti#nasti'] },
 
+  { t: 'Provitamin', d: 'Vitaminin öncül molekülü; vücutta enzimlerle değişikliğe uğrayarak aktif vitamine dönüşür.', k: '9. sınıf s. 71', s: ['organik-bilesikler#vitamin'] },
+  { t: 'Mikrobiyota', d: 'Belirli bir ortamda (ör. bağırsakta) yaşayan mikroorganizma topluluklarının tamamı. Bağırsak mikrobiyotası K vitamini ve bazı B vitaminlerini üretir.', k: '9. sınıf s. 71', s: ['organik-bilesikler#vitamin'] },
   // ---- Ders kitaplarının sonundaki sözlükler (9-12. sınıf) ----
   // Kitap sözlüğündeki tanımlar olduğu gibi alındı. Sayfalarda anlatılan terimler yukarıda.
   { t: 'Anaerobik', d: 'Oksijensiz ortamda yaşayabilen, yetişebilen.', k: '9. sınıf sözlük' },
