@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nükleik Asitlerin Keşfi</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s12-yazi)}
+.onbilgi a,.yonlendir a,.metin a{color:var(--s12-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{background:var(--s12-acik);border-left:4px solid var(--s12);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0;max-width:900px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.sorular-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media (max-width:860px){.sorular-iki{grid-template-columns:1fr}}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.dugme.ana{background:var(--s12);border-color:var(--s12);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto}
+.altyazi{font-size:15.5px;color:var(--metin-2);margin:8px 2px 0;min-height:1.5em}
+.foto{margin:0}
+.foto img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.ana-foto img{width:100%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s12-yazi)}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:80px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* sıralama */
+.sira-liste{display:grid;gap:8px;margin-top:10px}
+.sira-b{display:flex;align-items:center;gap:10px;min-height:48px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.sira-b .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sek-acik);color:var(--metin-3);font-weight:700}
+.sira-b.dogru{border-color:#2E7D3A;background:#F1F9F1;cursor:default}
+.sira-b.dogru .n{background:#2E7D3A;color:#fff}
+.sira-b.yanlis{border-color:#C0392B;background:#FBE9E7}
+
+/* kavram kutuları */
+.kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.kutu{border:1px solid var(--cizgi);border-radius:12px;background:#fff;padding:10px 12px;font-size:15px;color:var(--metin-2)}
+.kutu b.bas{display:block;font-family:var(--yazi-baslik);font-size:16.5px;color:var(--s12-yazi);margin-bottom:3px}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 12px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s12-acik);color:var(--s12-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+table.genis{min-width:600px}
+
+details.acil{margin-top:12px;border:1px solid var(--cizgi);border-radius:12px;background:#fff}
+details.acil summary{min-height:44px;display:flex;align-items:center;padding:0 14px;cursor:pointer;font-weight:700;color:var(--s12-yazi)}
+details.acil > div{padding:0 14px 12px}
+
+/* zaman çizelgesi kartları */
+.zkartlar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media (max-width:980px){.zkartlar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.zkartlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zk{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;border:2px solid var(--cizgi);border-radius:12px;background:#fff;cursor:pointer;overflow:hidden;color:var(--metin);font:inherit}
+.zk img{display:block;width:100%;height:auto;aspect-ratio:268/300;object-fit:cover;object-position:top}
+.zk .y{font-family:var(--yazi-baslik);font-weight:700;font-size:17px;color:var(--s12-yazi);padding:6px 8px 0}
+.zk .k{font-size:13.5px;font-weight:600;padding:0 8px 8px;line-height:1.25}
+.zk.on{border-color:var(--s12);box-shadow:0 0 0 3px var(--s12-acik)}
+.zk.gor .y::after{content:" ✓";color:#2E7D3A}
+.zdetay{margin-top:12px;border-left:4px solid var(--s12);background:var(--s12-acik);border-radius:10px;padding:10px 14px;font-size:16px;color:var(--metin-2);min-height:3em}
+.zdetay h3{margin:0 0 4px;color:var(--s12-yazi)}
+
+/* Griffith */
+.gr-kap{position:relative;line-height:0;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;background:#fff}
+.gr-kap img{display:block;width:100%;height:auto}
+.gr-sut{position:absolute;top:0;bottom:0;width:25%;transition:background .25s}
+.gr-sut.soluk{background:rgba(255,255,255,.72)}
+.gr-ort{position:absolute;top:67%;height:31%;width:23%;margin-left:1%;background:#F3F1EC;border:2px dashed #C9C2B3;border-radius:12px;display:grid;place-items:center;font:700 clamp(18px,4vw,40px)/1 var(--yazi-baslik);color:#9A917F;transition:opacity .25s}
+.gr-ort.ac{opacity:0;pointer-events:none}
+.gr-sonuc{position:absolute;bottom:3%;width:23%;margin-left:1%;text-align:center;line-height:1.1}
+.gr-sonuc span{display:inline-block;font-weight:700;font-size:clamp(10px,1.5vw,15px);border-radius:999px;padding:3px 8px;background:#fff;border:2px solid}
+.gr-sonuc .olu{color:#A61E1E;border-color:#E3A3A3}
+.gr-sonuc .canli{color:#1B5326;border-color:#9CCB9F}
+.gr-sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.gr-sec button{min-height:64px;border:2px solid var(--cizgi);border-radius:10px;background:#fff;padding:6px;font-size:clamp(12px,1.5vw,15px);font-weight:600;color:var(--metin-2);cursor:pointer;line-height:1.2;text-align:center}
+.gr-sec button b{display:block;color:var(--s12-yazi);font-size:16px}
+.gr-sec button.on{border-color:var(--s12);background:var(--s12-acik)}
+.gr-sec button.bitti b::after{content:" ✓";color:#2E7D3A}
+.gr-tahmin{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+/* Avery tüpleri */
+.tupler{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:640px){.tupler{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tup{display:flex;flex-direction:column;justify-content:flex-start;border:2px solid var(--cizgi);border-radius:12px;background:#fff;padding:6px 6px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--metin);overflow-wrap:anywhere}
+.tup svg{display:block;width:100%;max-width:120px;margin:0 auto;height:auto}
+.tup .en{font-weight:700;font-size:14.5px;color:var(--s12-yazi);line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.tup .pr{font-size:14px;color:var(--metin-2);line-height:1.25;margin-top:2px}
+.tup .an{display:block;font-weight:500;font-size:13.5px;color:var(--metin-2);margin-top:4px;border-top:1px solid var(--cizgi);padding-top:4px}
+.tup .so{font-size:13px;font-weight:700;margin-top:4px;min-height:2.4em;line-height:1.2}
+.tup.tahmin{border-color:#D9A21B;background:#FFF9E8}
+.tup.dnaz-son{border-color:#2E7D3A}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin-top:8px}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+
+/* Chargaff */
+.cg-cubuk{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:10px;font-weight:700}
+.cg-cubuk .bar{height:26px;border-radius:6px;transition:width .2s}
+.cg-cubuk .yuz{font-family:var(--yazi-baslik);min-width:3.2em;text-align:right}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--s12)}
+
+/* nükleotit kurucu */
+.kutu.halkali{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.halka{flex:none;width:78px;height:auto}
+.halka polygon{fill:var(--s12-acik);stroke:var(--s12-yazi);stroke-width:2.2;stroke-linejoin:round}
+.nk-sahne svg{max-height:320px}
+
+/* DNA tamamlama */
+.dz-kap{overflow-x:auto}
+.palet{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.palet button{width:56px;height:56px;border-radius:12px;border:2px solid var(--cizgi-2);background:#fff;font:700 24px/1 var(--yazi-baslik);cursor:pointer}
+.palet button.sall{animation:sall .35s}
+@keyframes sall{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* RNA */
+.rna-oran{display:flex;height:40px;border-radius:10px;overflow:hidden;margin-top:10px;font-weight:700;font-size:14px;color:#fff}
+.rna-oran div{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.kodon{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;margin-top:10px;font-size:16px}
+.kodon .harf{font-family:Consolas,"Courier New",monospace;font-size:26px;font-weight:700;letter-spacing:.25em}
+.kodon .gizli{color:var(--metin-3);letter-spacing:.1em;font-size:18px}
+
+/* organizasyon */
+.org-alt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.org-alt div{border:1px solid var(--cizgi);border-radius:10px;padding:6px 8px;background:#fff;font-size:clamp(12.5px,1.5vw,15px);color:var(--metin-2);line-height:1.25}
+.org-alt b{display:block;color:var(--s12-yazi)}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Genden proteine</span>
+    <h1>Nükleik Asitlerin Keşfi</h1>
+    <p class="giris">Kalıtım maddesinin DNA olduğu nasıl anlaşıldı? Miescher’in nükleininden Watson ve Crick’in ikili sarmalına uzanan yolu izle; Griffith’in ve Avery’nin deneylerini kendin yap, nükleotit kur, DNA’nın karşı zincirini yaz.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../organik-bilesikler/">Organik Bileşikler</a> (9. sınıf: nükleik asitler)</span>
+    <span>➡️ <b>Sonraki konu:</b> <a href="../dna-replikasyonu/">DNA Replikasyonu</a> <span class="yakinda">sayfası henüz yok</span></span>
+    <span>🧬 Genden proteine: <a href="../protein-sentezi/">Protein Sentezi</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="zaman"><span class="no">2</span>Keşfin zaman çizelgesi</button>
+    <button data-adim="griffith"><span class="no">3</span>Griffith deneyi</button>
+    <button data-adim="avery"><span class="no">4</span>Avery ve arkadaşları</button>
+    <button data-adim="sarmal"><span class="no">5</span>Chargaff ve ikili sarmal</button>
+    <button data-adim="nukleotit"><span class="no">6</span>Nükleotidin yapısı</button>
+    <button data-adim="dna"><span class="no">7</span>DNA’nın yapısı</button>
+    <button data-adim="izolasyon"><span class="no">8</span>DNA izolasyonu</button>
+    <button data-adim="rna"><span class="no">9</span>RNA ve çeşitleri</button>
+    <button data-adim="organizasyon"><span class="no">10</span>Genetik materyalin organizasyonu</button>
+    <button data-adim="sonuc"><span class="no">11</span>Sonuç</button>
+    <button data-adim="test"><span class="no">12</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="zaman">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ZAMAN ÇİZELGESİ -->
+  <section class="bolum" id="b-zaman">
+    <div class="kart">
+      <h2>Kalıtım maddesinin peşinde</h2>
+      <p class="metin" style="margin-top:0">Hücrenin keşfinden sonra birçok bilim insanının yıllar süren çalışmalarıyla yaşamın en önemli anahtarlarından biri olan nükleik asitlere ulaşıldı. Bir karta dokun: kim, ne zaman, ne buldu? <span class="sayfa-no">(s. 15–18)</span></p>
+      <div class="zkartlar" id="zkartlar"></div>
+      <div class="zdetay" id="zdetay">Bir karta dokun.</div>
+      <p class="ince" style="margin:8px 0 0">Kart görselleri yapay zekâ ile üretilmiş canlandırmalardır; bilim insanlarının gerçek fotoğrafları değildir.</p>
+    </div>
+    <div class="kart">
+      <h3>Doğru sıraya koy</h3>
+      <p class="ince" style="margin:0">Keşifleri zaman sırasına göre diz: en eskiden başla.</p>
+      <div class="sira-liste" id="sira-zaman"></div>
+      <p class="durum" id="sira-zaman-durum">Önce en eski keşfi bul.</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="griffith">Griffith deneyine geç →</button></div>
+  </section>
+
+  <!-- 3. GRIFFITH -->
+  <section class="bolum" id="b-griffith">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Griffith’in deneyi (1928)</h2>
+          <div class="gr-kap" id="gr-kap">
+            <img src="griffith.webp" alt="Griffith deneyi: dört sütunda bakteriler, enjektör ve fare" width="1600" height="900">
+          </div>
+          <div class="gr-sec" id="gr-sec"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Yeşil: kapsüllü bakteri · mavi: kapsülsüz bakteri.</p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Zatürre hastalığına neden olan <i>Streptococcus pneumoniae</i> bakterilerinin <b>kapsüllü</b> ve <b>kapsülsüz</b> olmak üzere iki formu vardır. Kapsüllü bakteri zatürreye yol açar, kapsülsüz bakteri bu hastalığa neden olmaz. <span class="sayfa-no">(s. 15–16)</span></p>
+          <div class="durum" id="gr-durum">Soldan bir enjeksiyon seç. Fareye ne olacağını tahmin et, sonra sonucu gör.</div>
+          <div class="gr-tahmin" id="gr-tahmin" hidden>
+            <button class="dugme" data-t="canli">🐭 Fare yaşar</button>
+            <button class="dugme" data-t="olu">☠️ Fare ölür</button>
+          </div>
+          <div id="gr-son" hidden>
+            <div class="kitap-metin">
+              <span class="etiket">KİTAPTA</span>
+              <p>Dördüncü aşamada ölen fareden alınan kan örneğinde <b>kapsüllü bakteriler</b> tespit edilmiştir. Öyleyse kapsüllü bakterilerden kapsülsüz bakterilere geçen ve onlara kapsül yapma, yani zatürreye neden olma özelliği kazandıran bir madde olmalıdır.</p>
+              <p>Canlı bakterilerin yaşadıkları ortamdan ölü bakterilere ait maddeleri almasına <b>transformasyon</b> denir. Griffith bu maddenin ne olduğunu <b>açıklayamamıştır</b>. <span class="sayfa-no">(s. 16)</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="griffith-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="avery">Avery ve arkadaşlarına geç →</button></div>
+  </section>
+
+  <!-- 4. AVERY -->
+  <section class="bolum" id="b-avery">
+    <div class="kart">
+      <h2>Transformasyonu yapan madde hangisi? (1944)</h2>
+      <p class="metin" style="margin-top:0">Oswald Theodore Avery, Colin MacLeod ve Maclyn McCarty, Griffith’in deneylerini tekrarlayıp geliştirdi. Isıtılarak kapsül yapısı bozulmuş bakterilerden elde edilen maddeleri (<b>özüt</b>) kapsülsüz canlı bakterilerle birlikte kültüre aldılar. Her tüpe farklı bir maddeyi parçalayan bir enzim eklediler. <span class="sayfa-no">(s. 17, Görsel 1.8)</span></p>
+      <p class="metin"><b>Her tüpte:</b> ısıtılarak öldürülmüş kapsüllü (S tipi) bakteriler + canlı kapsülsüz (R tipi) bakteriler + bir enzim.</p>
+      <div class="durum" id="av-durum">Tahminin: kapsülsüz bakterilerin kapsüllüye <b>dönüşmeyeceği</b> tüp hangisi? Bir tüpe dokun.</div>
+      <div class="tupler" id="tupler"></div>
+      <div class="lejant"><span><i style="background:#3B7DD8"></i>Kapsülsüz (R) canlı bakteri</span><span><i style="background:#3FA34D;box-shadow:0 0 0 3px #CDEBD0"></i>Kapsüllü (S) bakteri</span><span><i style="background:#C9D9C2"></i>Isıyla öldürülmüş kapsüllü bakteri parçaları</span></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="av-buyut" disabled>Kültürleri büyüt ▶</button>
+        <button class="dugme" id="av-bas">↺ Baştan</button>
+      </div>
+      <div id="av-son" hidden>
+        <div class="kitap-metin">
+          <span class="etiket">KİTAPTA</span>
+          <p>Kapsülsüz canlı bakterilerin kapsül yapabilme özelliği kazanması ancak <b>DNA içeren özütte</b> olmuştur. Araştırmacılar 1944’te şöyle açıkladı: Kapsülsüz hücrelerin kalıtımının değişmesine sebep olan etken <b>DNA molekülüdür</b>. Yabancı DNA, kapsülsüz bakterinin DNA’sının bir parçası hâline gelerek onun yapısını değiştirmiştir. Böylece Griffith’in açıklayamadığı transformasyona neden olan maddenin DNA olduğu bulunmuştur. <span class="sayfa-no">(s. 17)</span></p>
+          <p>Dönüşen bakterilerden oluşan yeni bakteriler de kapsüllüydü ve hastalık yapabiliyordu: bu bakteriler yeni biyolojik bilgiyi almıştı. Bir organizmanın kendinden öncekilerden aldığı ve kendinden sonrakilere aktardığı bu bilgiler onun <b>kalıtımsal özelliğidir</b>.</p>
+        </div>
+      </div>
+      <p class="biliyor">💡 Avery bu fikri öne sürdüğünde 67 yaşında, emekli olmuş bir profesördü. <span class="sayfa-no">(s. 15)</span></p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="avery-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sarmal">Chargaff ve ikili sarmala geç →</button></div>
+  </section>
+
+  <!-- 5. CHARGAFF VE İKİLİ SARMAL -->
+  <section class="bolum" id="b-sarmal">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h2>Chargaff’ın kuralları (1947)</h2>
+          <p class="metin" style="margin-top:0">Erwin Chargaff birçok organizmayı inceleyerek DNA’daki baz dizisinin <b>türden türe farklı</b> olduğunu, aynı türdeki canlıların değişik dokularından elde edilen DNA’ların ise <b>aynı baz bileşimine</b> sahip olduğunu açıkladı. <span class="sayfa-no">(s. 18)</span></p>
+          <p class="metin">DNA’da adenin sayısı timine (<b>A = T</b>), guanin sayısı sitozine (<b>G = C</b>) eşittir. Bu yüzden pürin sayısı pirimidin sayısına eşittir: <b>A + G = T + C</b>. <span class="sayfa-no">(s. 22)</span></p>
+          <label for="cg-a" style="font-weight:700;display:block;margin-top:10px">Adenin oranını değiştir: <span id="cg-a-yaz"></span></label>
+          <input type="range" id="cg-a" min="10" max="40" step="1" value="30">
+          <div class="cg-cubuk" id="cg-cubuk"></div>
+          <p class="durum" id="cg-ozet"></p>
+        </div>
+        <div>
+          <h3>Hesapla</h3>
+          <div id="cg-soru"></div>
+          <button class="dugme" id="cg-yeni" style="margin-top:6px">Yeni soru</button>
+          <div class="kitap-metin" style="margin-top:14px">
+            <span class="etiket">KİTAPTA</span>
+            <p>(A + G) / (T + C) oranı tüm canlılarda <b>1</b>’e eşittir.</p>
+            <p>(A + T) / (G + C) oranı bir türün bireyleri için hemen hemen <b>sabittir</b>.</p>
+            <p>(G + C) / (A + T) oranı fazla olan DNA’nın iki ipliğini ayırmak için gereken ısı <b>daha yüksektir</b>. <span class="sayfa-no">(s. 22)</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h2>İkili sarmalın keşfi</h2>
+          <p class="metin" style="margin-top:0"><b>Rosalind Franklin</b> ve <b>Maurice Wilkins</b> 1951’de X ışınları ile DNA’nın kırınımlı yapı fotoğrafını elde ettiler. Fotoğraf, DNA’nın <b>ikili sarmal</b> yapıda olabileceğini gösteriyordu; ancak Franklin bu fikre sıcak bakmadı. <span class="sayfa-no">(s. 18)</span></p>
+          <p class="metin">Wilkins fotoğrafı <b>James Watson</b> ve <b>Francis Crick</b> ekibine gösterdi. Watson ve Crick bu fotoğraftan yararlanarak fosfat, şeker, adenin, timin, sitozin ve guanin moleküllerinin <b>ölçekli modelleriyle</b> ikili sarmal şeklini elde ettiler <span class="kd-etiket">1953 · kitapta yok</span>. Adenin ile timin, sitozin ile guanin eşit sayıda ise karşı karşıya ve birbirine bağlı olmalıydı.</p>
+          <p class="metin">Watson ve Crick’in geliştirdiği model hâlâ geçerliliğini korumaktadır. <span class="sayfa-no">(s. 20)</span></p>
+        </div>
+        <div>
+          <h3>DNA bir fermuar gibi</h3>
+          <p class="metin" style="margin-top:0">Hücre bölünürken DNA bir “fermuar” gibi bir uçtan açılıyordu. Bir yarıdaki adeninin karşısına timin, timinin karşısına adenin gelmeliydi. Sıralama AGCCCTTTG ise karşısına her bölünmede TCGGGAAAC gelecek ve şifre nesiller boyu aynı kalacaktı. <span class="sayfa-no">(s. 18)</span></p>
+          <div class="sahne"><svg id="svg-fermuar" viewBox="0 0 700 250" role="img" aria-label="AGCCCTTTG dizisinin karşısına TCGGGAAAC dizisi gelir"></svg></div>
+          <div class="satir" style="margin-top:8px"><button class="dugme ana" id="fm-oynat">Fermuarı aç ve yeniden kapat ▶</button></div>
+          <p class="yonlendir">İkili sarmal yapı, genetik şifrenin <b>sürekliliğini</b> sağlıyordu. DNA’nın kendini nasıl eşlediği <a href="../dna-replikasyonu/">DNA Replikasyonu</a> sayfasında.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="sarmal-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="nukleotit">Nükleotidin yapısına geç →</button></div>
+  </section>
+
+  <!-- 6. NÜKLEOTİT -->
+  <section class="bolum" id="b-nukleotit">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Bir nükleotit kur</h2>
+          <p class="ince" style="margin:0 0 6px">Bir baz ve bir şeker seç. Fosfat grubu tüm nükleotitlerde aynıdır.</p>
+          <div class="serit" id="nk-baz">
+            <button data-k="A" class="on">Adenin (A)</button><button data-k="G">Guanin (G)</button><button data-k="C">Sitozin (C)</button><button data-k="T">Timin (T)</button><button data-k="U">Urasil (U)</button>
+          </div>
+          <div class="serit" id="nk-seker">
+            <button data-k="d" class="on">Deoksiriboz</button><button data-k="r">Riboz</button>
+          </div>
+          <div class="sahne nk-sahne"><svg id="svg-nk" viewBox="0 0 700 330" role="img" aria-label="Seçilen nükleotidin şeması: fosfat, şeker ve azotlu organik baz"></svg></div>
+          <div class="durum" id="nk-ad"></div>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Nükleik asitler C, H, O, N ve P atomlarından oluşan büyük organik moleküllerdir. Yapı birimlerine <b>nükleotit</b> denir. Bir nükleotitte <b>azotlu organik baz</b>, <b>beş karbonlu şeker</b> ve <b>fosfat grubu</b> bulunur. <span class="sayfa-no">(s. 19–20)</span></p>
+          <div class="kutular" style="grid-template-columns:1fr">
+            <div class="kutu halkali"><div><b class="bas">Pürinler (çift halkalı)</b>Adenin (A), guanin (G)</div><svg class="halka" viewBox="0 0 62 36" aria-hidden="true"><polygon points="16,2 30,10 30,26 16,34 2,26 2,10" /><polygon points="30,10 44,5.5 52.5,18 44,30.5 30,26" /></svg></div>
+            <div class="kutu halkali"><div><b class="bas">Pirimidinler (tek halkalı)</b>Sitozin (C), timin (T), urasil (U)</div><svg class="halka" viewBox="0 0 62 36" aria-hidden="true"><polygon points="16,2 30,10 30,26 16,34 2,26 2,10" transform="translate(14 0)"/></svg></div>
+            <div class="kutu"><b class="bas">Şekerler</b>DNA’da <b>deoksiriboz</b> (C₅H₁₀O₄), RNA’da <b>riboz</b> (C₅H₁₀O₅). Riboz halkasından bir oksijenin eksilmesiyle deoksiriboz oluşur; iki şeker arasındaki tek fark budur.</div>
+            <div class="kutu"><b class="bas">Bağlar</b>Baz + şeker <b>glikozit bağıyla</b> bağlanır → <b>nükleozit</b>. Nükleozit fosfata <b>fosfoester bağıyla</b> bağlanır → <b>nükleotit</b>. Nükleotitler birbirine <b>fosfodiester bağıyla</b> bağlanır → nükleik asit zinciri.</div>
+          </div>
+          <p class="biliyor">💡 Toplam <b>sekiz</b> çeşit nükleotit vardır: DNA’da adenin, guanin, sitozin ve timin deoksiribonükleotit; RNA’da adenin, guanin, sitozin ve urasil ribonükleotit. <span class="sayfa-no">(s. 19)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Pürin mi, pirimidin mi?</h3>
+      <div class="siniflar" id="sinif-baz"></div>
+      <p class="puan" id="sinif-baz-puan"></p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="nukleotit-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="dna">DNA’nın yapısına geç →</button></div>
+  </section>
+
+  <!-- 7. DNA'NIN YAPISI -->
+  <section class="bolum" id="b-dna">
+    <div class="kart">
+      <h2>Karşı zinciri sen yaz</h2>
+      <p class="metin" style="margin-top:0">DNA çift zincirlidir. Adenin timinle, guanin sitozinle eşleşir. A ile T arasında <b>iki</b>, G ile C arasında <b>üç</b> zayıf hidrojen bağı bulunur. Zincirler birbirine <b>zıt yönlüdür (antiparalel)</b> ve birbirinin tamamlayıcısıdır. <span class="sayfa-no">(s. 20–21)</span></p>
+      <div class="sahne dz-kap"><svg id="svg-dz" viewBox="0 0 900 330" role="img" aria-label="Üst zinciri verilmiş DNA parçası; alt zinciri tamamla"></svg></div>
+      <div class="palet" id="dz-palet">
+        <button data-b="A" style="color:#C92A2A">A</button><button data-b="T" style="color:#D9480F">T</button><button data-b="G" style="color:#2B8A3E">G</button><button data-b="C" style="color:#1C7ED6">C</button>
+        <button class="dugme" id="dz-yeni" style="width:auto;height:56px;font-size:15px">Yeni dizi</button>
+      </div>
+      <p class="durum" id="dz-durum">Soldan başlayarak alt zincirin bazlarını sırayla seç.</p>
+    </div>
+    <div class="kart">
+      <div class="kutular">
+        <div class="kutu"><b class="bas">Omurga dışta, bazlar içte</b>Fosfodiester bağıyla bağlı şeker ve fosfattan oluşan omurga sarmalın dışında, azotlu organik bazlar iç kısmında yer alır. <span class="sayfa-no">(s. 21)</span></div>
+        <div class="kutu"><b class="bas">5′ ve 3′ uçları</b>Bir ipliğin bir ucundaki şekerin 5. karbonuna fosfat grubu, diğer ucundaki şekerin 3. karbonuna hidroksil grubu bağlıdır. Karşı ipliğin uçları zıt yönlüdür. <span class="sayfa-no">(s. 20–21)</span></div>
+        <div class="kutu"><b class="bas">Nerede bulunur?</b>Prokaryotlarda <b>sitoplazmada</b>, <b>halkasal</b>. Ökaryotlarda <b>çekirdekte</b>, <b>mitokondride</b> ve <b>kloroplastta</b>; çekirdekteki DNA <b>doğrusal</b>. <span class="sayfa-no">(s. 20)</span></div>
+        <div class="kutu"><b class="bas">Görevi</b>Kalıtsal karakterlerle ilgili şifreleri taşır, hücre bölünmesiyle kopyasını oluşturarak bunları gelecek nesillere aktarır; solunum, sindirim, protein sentezi gibi yaşamsal faaliyetleri yönetir. <span class="sayfa-no">(s. 22)</span></div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="dna-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="izolasyon">DNA izolasyonuna geç →</button></div>
+  </section>
+
+  <!-- 8. DNA İZOLASYONU -->
+  <section class="bolum" id="b-izolasyon">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto"><img src="dna-izolasyonu.webp" alt="Beherde mavi sıvının üstündeki alkol katmanında beyaz ipliksi DNA kürdana sarılıyor; yanda tuz, bulaşık deterjanı ve damlalık" width="1600" height="900"><figcaption>Görsel yapay zekâ ile üretilmiştir.</figcaption></figure>
+        </div>
+        <div>
+          <h2>Etkinlik: Kendi DNA’nı gör</h2>
+          <p class="metin" style="margin-top:0"><b>Amaç:</b> Kendine ait bir dokunun hücrelerinden DNA’yı izole edip gözlemlemek. <span class="sayfa-no">(s. 22–23)</span></p>
+          <p class="metin"><b>Araç ve gereçler:</b> kaynamış içme suyu, sıvı bulaşık deterjanı, sofra tuzu, gıda boyası (koyu renk), %70 izopropil alkol, saat, kürdan ya da pipet.</p>
+          <h3>Basamakları sıraya koy</h3>
+          <div class="sira-liste" id="sira-izo"></div>
+          <p class="durum" id="sira-izo-durum">Önce 1. basamağı bul.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hangi malzeme ne işe yarar?</h3>
+      <div class="siniflar" id="sinif-izo"></div>
+      <p class="puan" id="sinif-izo-puan"></p>
+      <p class="kitap-metin"><span class="etiket">SONUÇ (KİTAPTA)</span>Gördüğün, sana ait DNA zincirlerinin bulunduğu <b>ipliksi jel kitlesidir</b>. Çubuktaki örneği mikroskopta inceleyebilirsin.</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="rna">RNA ve çeşitlerine geç →</button></div>
+  </section>
+
+  <!-- 9. RNA -->
+  <section class="bolum" id="b-rna">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h2>RNA: DNA’nın yardımcısı</h2>
+          <p class="metin" style="margin-top:0">DNA büyük olduğundan çekirdekten çıkamaz. Sentezlenecek proteinle ilgili şifreleri <b>mRNA</b> aracılığıyla ribozoma aktarır. RNA tek zincirlidir, kendini eşleyemez; bütün RNA çeşitleri DNA üzerinden <b>RNA polimeraz</b> enzimiyle (transkripsiyon) sentezlenir, <b>RNaz</b> enzimiyle yıkılır. RNA bazı virüslerde kalıtsal bilginin aktarımını sağlar. <span class="sayfa-no">(s. 23)</span></p>
+          <h3>Toplam RNA’daki payları</h3>
+          <div class="rna-oran" aria-label="mRNA yüzde 5, tRNA yüzde 15, rRNA yüzde 80">
+            <div style="width:5%;background:#C92A2A" title="mRNA %5"></div><div style="width:15%;background:#D9480F">%15</div><div style="width:80%;background:#5F3DC4">rRNA %80</div>
+          </div>
+          <p class="ince" style="margin:4px 0 0">Kırmızı: mRNA %5 · turuncu: tRNA %15 · mor: rRNA %80 <span class="sayfa-no">(s. 24–25)</span></p>
+          <div class="kutular" style="grid-template-columns:1fr">
+            <div class="kutu"><b class="bas">Mesajcı RNA (mRNA)</b>Genetik bilgiyi DNA’dan alıp ribozoma iletir. Üçlü baz dizilerinden oluşan <b>kodonları</b> vardır; nükleotit dizilimi proteindeki amino asitlerin sayısını, sırasını ve çeşidini belirler.</div>
+            <div class="kutu"><b class="bas">Taşıyıcı RNA (tRNA)</b>Amino asitleri sitoplazmadan ribozoma taşır. Bir ucunda mRNA ile bağ yapan üçlü dizi, diğer ucunda amino asidin bağlandığı bölüm vardır. Bir tRNA tek çeşit amino asit taşır; en az 20 çeşit tRNA vardır.</div>
+            <div class="kutu"><b class="bas">Ribozomal RNA (rRNA)</b>Ribozomun yapısına katılır (ribozomun yaklaşık %65’i). Enzim gibi davranarak amino asitleri birbirine bağlar; peptit bağı ribozomda kurulur.</div>
+          </div>
+        </div>
+        <div>
+          <h3>DNA → mRNA → tRNA</h3>
+          <p class="metin" style="margin-top:0">mRNA sentezlenirken adeninin karşısına <b>urasil</b>, timinin karşısına adenin, guaninin karşısına sitozin, sitozinin karşısına guanin gelir. Kitaptaki örnek: DNA’da <b>AGT</b> → mRNA’da <b>UCA</b> → tRNA’da <b>AGU</b>. <span class="sayfa-no">(s. 24–25)</span></p>
+          <div class="kodon" id="kodon"></div>
+          <div class="satir" style="margin-top:10px">
+            <button class="dugme ana" id="kd-ileri">mRNA’yı göster</button>
+            <button class="dugme" id="kd-yeni">Başka bir üçlü</button>
+          </div>
+          <p class="yonlendir">Bu üçlülerin proteine nasıl dönüştüğü <a href="../protein-sentezi/">Protein Sentezi</a> sayfasında.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>DNA mı, RNA mı?</h2>
+      <p class="ince" style="margin:0">Kitaptaki karşılaştırma tablosunun (Tablo 1.3) maddeleri. Her özellik hangisine ait? <span class="sayfa-no">(s. 25)</span></p>
+      <div class="siniflar" id="sinif-dr"></div>
+      <p class="puan" id="sinif-dr-puan"></p>
+      <details class="acil"><summary>Tablo 1.3’ün tamamını göster</summary><div>
+        <div class="tablo-kap"><table class="ozet genis">
+          <thead><tr><th>DNA</th><th>RNA</th></tr></thead>
+          <tbody>
+            <tr><td>İki zincirden oluşur.</td><td>Tek zincirden oluşur.</td></tr>
+            <tr><td>Deoksiriboz şekeri bulundurur.</td><td>Riboz şekeri bulundurur.</td></tr>
+            <tr><td>Kendini eşleyebilir.</td><td>Kendini eşleyemez.</td></tr>
+            <tr><td>DNA polimeraz enzimi ile sentezlenir.</td><td>RNA polimeraz enzimi ile DNA üzerinden transkripsiyonla sentezlenir.</td></tr>
+            <tr><td>Genetik bilgiyi taşır ve protein sentezinde rol alır.</td><td>Protein sentezinde görevlidir. Bazı virüslerde kalıtsal bilginin nesillere aktarılmasını sağlar.</td></tr>
+            <tr><td>Özel bazı timindir.</td><td>Özel bazı urasildir.</td></tr>
+            <tr><td>A = T, G = C eşitliği vardır.</td><td>Böyle bir eşitlik aranmaz.</td></tr>
+            <tr><td>Prokaryot hücrede sitoplazmada bulunur.</td><td>Prokaryot hücrede sitoplazmada ve ribozomda bulunur.</td></tr>
+            <tr><td>Ökaryot hücrede çekirdek, mitokondri ve kloroplastta bulunur.</td><td>Ökaryot hücrede sitoplazma, çekirdek, mitokondri, kloroplast ve ribozomda bulunur.</td></tr>
+          </tbody>
+        </table></div>
+      </div></details>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="rna-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="organizasyon">Genetik materyalin organizasyonuna geç →</button></div>
+  </section>
+
+  <!-- 10. ORGANİZASYON -->
+  <section class="bolum" id="b-organizasyon">
+    <div class="kart">
+      <h2>DNA’dan kromozoma</h2>
+      <figure class="foto ana-foto"><img src="organizasyon.webp" alt="Soldan sağa: çift sarmal DNA, histon proteinlerine sarılmış DNA, kromatin iplik ve gen bölgesi işaretli kromozom" width="1600" height="900"></figure>
+      <div class="org-alt">
+        <div><b>1. Çift iplikli DNA sarmalı</b></div>
+        <div><b>2. Histon proteinleri</b>DNA bunlara sarılır</div>
+        <div><b>3. Kromatin iplik</b>ince, uzun</div>
+        <div><b>4. Kromozom</b>yeşil bant: <b style="display:inline">gen</b></div>
+      </div>
+      <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir.</p>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p>DNA molekülü <b>histon</b> adı verilen proteinlere sarılarak <b>kromatin</b> iplik yapısını oluşturur. Hücre bölünme evresinde değilken kromatin çekirdekte ince, uzun ve ağ şeklindedir (<b>kromatin ağı</b>). Bölünmeye hazırlanırken DNA kendini eşler; hücre bölünürken kromatin iplikler kısalıp kalınlaşarak <b>kromozomları</b> oluşturur. DNA kendini eşlediği için bir kromozom birbirinin kopyası <b>iki kromatit</b> içerir. <span class="sayfa-no">(s. 26)</span></p>
+        <p>Ökaryot hücrelerde her kromozom ayrı bir DNA molekülü bulundurur; prokaryot hücrelerde tek bir kromozom bulunur ve tüm DNA bu kromozomdadır.</p>
+        <p><b>Gen</b>: belirli bir özelliği ifade eden, çeşitli proteinleri kodlayan ve bir karakterin oluşumunda görev yapan, anlamlı şifreler veren DNA parçası. Genler çok sayıda nükleotitten oluşur.</p>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h3>Kromozom sayısı aynı, canlı aynı mı?</h3>
+          <div class="tablo-kap"><table class="ozet">
+            <thead><tr><th>Canlı</th><th>Kromozom sayısı</th></tr></thead>
+            <tbody><tr><td>İnsan</td><td>46</td></tr><tr><td>Kurtbağrı (bitki)</td><td>46</td></tr><tr><td>Tavuk</td><td>78</td></tr><tr><td>Köpek</td><td>78</td></tr><tr><td>Eğrelti otu</td><td>500</td></tr></tbody>
+          </table></div>
+          <p class="ince" style="margin:0">Kaynak: kitap s. 26</p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Bir türün tüm sağlıklı bireylerinin kromozom sayısı aynıdır. Farklı türlerin kromozom sayıları aynı olabilir; ama bu canlılar kalıtsal olarak birbirinden farklıdır. Farkı oluşturan, kromozomlarındaki <b>genlerin</b> farklı olmasıdır. <span class="sayfa-no">(s. 26)</span></p>
+          <div id="org-sorular"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 11. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve öğrendiklerin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Özetle</h2>
+      <ul class="metin">
+        <li><b>Miescher</b> (1869) çekirdekteki asit özellikli maddeye nüklein dedi; <b>Hertwig</b> (1884) bu maddenin kalıtımı aktardığını öne sürdü.</li>
+        <li><b>Griffith</b> (1928) transformasyonu keşfetti ama maddenin ne olduğunu açıklayamadı; <b>Avery ve arkadaşları</b> (1944) bu maddenin <b>DNA</b> olduğunu gösterdi.</li>
+        <li><b>Chargaff</b> (1947): A = T, G = C; baz dizisi türden türe farklı. <b>Franklin ve Wilkins</b> (1951): X ışını kırınım fotoğrafı. <b>Watson ve Crick</b>: ikili sarmal model.</li>
+        <li>Nükleotit = azotlu organik baz + beş karbonlu şeker + fosfat. Baz–şeker <b>glikozit</b>, şeker–fosfat <b>fosfoester</b>, nükleotit–nükleotit <b>fosfodiester</b> bağı.</li>
+        <li>A–T arasında 2, G–C arasında 3 zayıf hidrojen bağı; zincirler antiparalel ve tamamlayıcıdır.</li>
+        <li>RNA tek zincirli; riboz ve urasil taşır. mRNA %5, tRNA %15, rRNA %80.</li>
+        <li>DNA + histon → kromatin → kromozom. Canlıları farklı kılan kromozom sayısı değil <b>genlerdir</b>.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 12. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">12. Sınıf Biyoloji · 1. Ünite: Genden Proteine · 1.1.1 Nükleik Asitlerin Keşfi, 1.1.2 Nükleik Asitlerin Çeşitleri ve Görevleri, 1.1.3 Hücredeki Genetik Materyalin Organizasyonu. Kavramlar ve sayfa numaraları MEB 12. sınıf Biyoloji ders kitabına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; şemalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function f(v) { return Math.round(v * 10) / 10; }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + FONT + '>' + t + '</text>';
+}
+function karistirBasit(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var BAZ_RENK = { A: '#C92A2A', T: '#D9480F', G: '#2B8A3E', C: '#1C7ED6', U: '#9C36B5' };
+var BAZ_AD = { A: 'Adenin', T: 'Timin', G: 'Guanin', C: 'Sitozin', U: 'Urasil' };
+var ESI = { A: 'T', T: 'A', G: 'C', C: 'G' };
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function siralayici(kapSel, durumSel, adimlar, adlar) {
+  var kap = $(kapSel), sira = 0, hata = 0, dizi;
+  adlar = adlar || 'basamak';
+  do { dizi = karistirBasit(adimlar.map(function (x, i) { return i; })); } while (dizi.every(function (x, i) { return x === i; }));
+  dizi.forEach(function (i) {
+    var b = document.createElement('button'); b.className = 'sira-b';
+    b.innerHTML = '<span class="n">?</span><span>' + adimlar[i] + '</span>';
+    b.addEventListener('click', function () {
+      if (b.classList.contains('dogru')) return;
+      var d = $(durumSel);
+      if (i === sira) {
+        sira++; b.classList.add('dogru'); b.querySelector('.n').textContent = sira;
+        if (sira === adimlar.length) { d.className = 'durum iyi'; d.textContent = '✓ Tamamlandı! ' + (hata ? hata + ' yanlış denemeyle bitirdin.' : 'Hiç yanlış yapmadın.'); }
+        else { d.className = 'durum'; d.textContent = sira + ' ' + adlar + ' yerinde. Sıradaki: ' + (sira + 1) + '.'; }
+      } else {
+        hata++; b.classList.add('yanlis'); setTimeout(function () { b.classList.remove('yanlis'); }, 650);
+        d.className = 'durum kotu'; d.textContent = 'Bu şimdi değil. ' + (sira + 1) + '. ' + adlar + ' ara.';
+      }
+    });
+    kap.appendChild(b);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function sorulariKur(sel, liste) { sikKaristir(liste); liste.forEach(function (q, i) { soruKur($(sel), q, i + 1); }); }
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Isıtılarak öldürülmüş kapsüllü (hastalık yapan) bakteriler ile canlı kapsülsüz (hastalık yapmayan) bakteriler karıştırılıp fareye enjekte ediliyor. Fareye ne olur?',
+    c: ['Fare yaşar; iki bakteri de hastalık yapamaz', 'Fare zatürreye yakalanıp ölür', 'Fare hasta olur ama iyileşir', 'Bakteriler birbirini yok eder'], d: 1,
+    a: 'Fare ölür; kanında kapsüllü bakteriler bulunur. Kapsülsüz bakteriler ölü bakterilerden aldıkları bir maddeyle kapsül yapma özelliği kazanmıştır (transformasyon).', git: 'griffith' },
+  { s: 'Ölü kapsüllü bakteri özütü ve canlı kapsülsüz bakteriler içeren tüplerin her birine farklı bir enzim ekleniyor. Hangi enzimin bulunduğu tüpte kapsülsüz bakteriler kapsüllüye dönüşmez?',
+    c: ['Proteini parçalayan enzim (proteaz)', 'Yağı parçalayan enzim (lipaz)', 'DNA’yı parçalayan enzim (DNaz)', 'RNA’yı parçalayan enzim (RNaz)'], d: 2,
+    a: 'Dönüşüm yalnızca DNA’nın parçalandığı tüpte olmaz; transformasyonu yapan madde DNA’dır.', git: 'avery' },
+  { s: 'Bir DNA molekülündeki bazların %30’u adenin ise guanin oranı yüzde kaçtır?',
+    c: ['%30', '%20', '%40', '%70'], d: 1,
+    a: 'A = T = %30; geriye kalan %40 G ve C arasında eşit paylaşılır: G = C = %20.', git: 'sarmal' },
+  { s: 'İnsanda da kurtbağrı bitkisinde de 46 kromozom bulunur. Bu iki canlı için ne söylenebilir?',
+    c: ['Kalıtsal özellikleri aynıdır', 'Kromozom sayısı aynı ama genleri farklı olduğu için kalıtsal olarak farklıdırlar', 'Aynı türün bireyleridir', 'Kromozomları aynı büyüklüktedir'], d: 1,
+    a: 'Farklı türlerin kromozom sayısı aynı olabilir; kalıtsal farklılığı kromozomlarda yer alan genlerin farklı olması sağlar.', git: 'organizasyon' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('zaman'); });
+
+/* =====================================================================
+   2. ZAMAN ÇİZELGESİ
+   ===================================================================== */
+var ZAMAN = [
+  { y: '1869', k: 'Friedrich Miescher', g: 'kart-miescher.webp',
+    t: 'İsviçreli bilim insanı. Balık spermlerinin ve akyuvarların çekirdeklerini ayrıştırdı; çekirdekteki bazı maddelerin <b>asit özelliği</b> gösterdiğini gözlemledi ve bunlara <b>nüklein</b> adını verdi. Günümüzde “çekirdekte bulunan asit” anlamında <b>nükleik asit</b> denir. Nükleik asitlerin C, H, O, N ve P elementlerinden oluştuğunu belirtti. <span class="sayfa-no">(s. 15)</span>' },
+  { y: '1884', k: 'Oscar Hertwig', g: 'kart-hertwig.webp',
+    t: 'Zoolog. Nükleik asitlerin <b>kalıtımın aktarılmasından sorumlu kimyasal</b> olduğunu öne sürdü. Ancak nükleik asitlerin karmaşık yapısı yıllar sonra anlaşıldı. <span class="sayfa-no">(s. 15)</span>' },
+  { y: '1928', k: 'Frederick Griffith', g: 'kart-griffith.webp', git: 'griffith',
+    t: '<i>Streptococcus pneumoniae</i> bakterileri ve farelerle deneyler yaptı. Canlı bakterilerin ortamdaki ölü bakterilere ait maddeleri alması olayını (<b>transformasyon</b>) keşfetti; ama bu maddenin ne olduğunu açıklayamadı. <span class="sayfa-no">(s. 15–16)</span>' },
+  { y: '1944', k: 'Avery, MacLeod ve McCarty', g: 'kart-avery.webp', git: 'avery',
+    t: 'Griffith’in deneylerini tekrarlayıp geliştirdiler. Transformasyona neden olan maddenin <b>DNA</b> olduğunu gösterdiler; DNA’nın genlerin özünü oluşturan kalıtımsal madde olduğunu öne sürdüler. O zamana kadar DNA pek önemsenmiyordu. <span class="sayfa-no">(s. 15, 17)</span>' },
+  { y: '1947', k: 'Erwin Chargaff', g: 'kart-chargaff.webp', git: 'sarmal',
+    t: 'Birçok organizmanın DNA’sını inceledi: baz dizisi <b>türden türe farklıdır</b>; aynı türün farklı dokularından alınan DNA’lar <b>aynı baz bileşimine</b> sahiptir. <span class="sayfa-no">(s. 18)</span>' },
+  { y: '1951', k: 'Rosalind Franklin ve Maurice Wilkins', g: 'kart-franklin.webp', git: 'sarmal',
+    t: 'X ışınlarıyla DNA’nın <b>kırınımlı yapı fotoğrafını</b> elde ettiler. Fotoğraf DNA’nın ikili sarmal olabileceğini gösteriyordu; Franklin bu fikre sıcak bakmadı. Wilkins fotoğrafı Watson ve Crick’e gösterdi. <span class="sayfa-no">(s. 18)</span>' },
+  { y: '1953', yk: true, k: 'James Watson ve Francis Crick', g: 'kart-watson-crick.webp', git: 'sarmal',
+    t: 'X ışını fotoğrafından ve ölçekli modellerden yararlanarak DNA’nın <b>ikili sarmal</b> yapıda olduğunu ortaya koydular. Geliştirdikleri model hâlâ geçerlidir. <span class="kd-etiket">1953 yılı kitapta yok</span> <span class="sayfa-no">(s. 18, 20)</span>' }
+];
+ZAMAN.forEach(function (z, i) {
+  var b = document.createElement('button'); b.className = 'zk';
+  b.innerHTML = '<img src="' + z.g + '" alt="' + z.k + ' (canlandırma)" width="268" height="428" loading="lazy"><span class="y">' + z.y + '</span><span class="k">' + z.k + '</span>';
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.zk').forEach(function (x) { x.classList.toggle('on', x === b); });
+    b.classList.add('gor');
+    $('#zdetay').innerHTML = '<h3>' + z.y + ' · ' + z.k + '</h3>' + z.t + (z.git ? ' <a href="#" data-zgit="' + z.git + '" style="font-weight:700;color:var(--s12-yazi)">Bu adıma git →</a>' : '');
+    var a = $('#zdetay [data-zgit]'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); adimaGit(a.dataset.zgit); });
+    if (window.innerWidth < 980) $('#zdetay').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  $('#zkartlar').appendChild(b);
+});
+siralayici('#sira-zaman', '#sira-zaman-durum', [
+  'Miescher çekirdekten “nüklein”i ayırdı',
+  'Hertwig nükleik asitlerin kalıtımı aktardığını öne sürdü',
+  'Griffith transformasyonu keşfetti',
+  'Avery ve arkadaşları transformasyonu yapan maddenin DNA olduğunu gösterdi',
+  'Chargaff DNA’nın baz bileşimini açıkladı',
+  'Franklin ve Wilkins X ışını kırınım fotoğrafını elde etti',
+  'Watson ve Crick ikili sarmal modeli ortaya koydu'
+], 'keşif');
+
+/* =====================================================================
+   3. GRIFFITH
+   ===================================================================== */
+var GR = [
+  { k: 'Canlı kapsüllü', s: 'olu', t: '1. Canlı kapsüllü bakteriler enjekte edildi: fare <b>zatürreye yakalanarak öldü</b>.' },
+  { k: 'Canlı kapsülsüz', s: 'canli', t: '2. Canlı kapsülsüz bakteriler enjekte edildi: fare <b>yaşamaya devam etti</b>.' },
+  { k: 'Isıyla öldürülmüş kapsüllü', s: 'canli', t: '3. Isıtılarak öldürülen kapsüllü bakteriler enjekte edildi: fare zatürreye yakalanmadı, <b>yaşamaya devam etti</b>.' },
+  { k: 'Ölü kapsüllü + canlı kapsülsüz', s: 'olu', t: '4. Isıtılarak kapsül yapısı bozulmuş ölü bakteriler ile canlı kapsülsüz bakteriler karıştırıldı: fare <b>zatürreye yakalanarak öldü</b>. Kanında <b>kapsüllü bakteriler</b> bulundu!' }
+];
+var grSecili = -1, grAcik = [false, false, false, false];
+(function () {
+  var kap = $('#gr-kap'), sec = $('#gr-sec');
+  GR.forEach(function (g, i) {
+    var s = document.createElement('div'); s.className = 'gr-sut'; s.style.left = (i * 25) + '%'; kap.appendChild(s);
+    var o = document.createElement('div'); o.className = 'gr-ort'; o.style.left = (i * 25) + '%'; o.textContent = '?'; kap.appendChild(o);
+    var r = document.createElement('div'); r.className = 'gr-sonuc'; r.style.left = (i * 25) + '%'; r.hidden = true;
+    r.innerHTML = g.s === 'olu' ? '<span class="olu">Fare ölür</span>' : '<span class="canli">Fare yaşar</span>'; kap.appendChild(r);
+    var b = document.createElement('button'); b.innerHTML = '<b>' + (i + 1) + '</b>' + g.k;
+    b.addEventListener('click', function () { grSec(i); }); sec.appendChild(b);
+  });
+})();
+function grSec(i) {
+  grSecili = i;
+  document.querySelectorAll('#gr-sec button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+  document.querySelectorAll('.gr-sut').forEach(function (s, k) { s.classList.toggle('soluk', k !== i); });
+  if (grAcik[i]) { $('#gr-durum').className = 'durum'; $('#gr-durum').innerHTML = GR[i].t; $('#gr-tahmin').hidden = true; }
+  else { $('#gr-durum').className = 'durum'; $('#gr-durum').innerHTML = '<b>' + (i + 1) + '. enjeksiyon:</b> ' + GR[i].k.toLowerCase() + ' bakteriler. Sence fareye ne olur?'; $('#gr-tahmin').hidden = false; }
+}
+document.querySelectorAll('#gr-tahmin button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var i = grSecili; if (i < 0) return;
+    var dm = b.dataset.t === GR[i].s;
+    grAcik[i] = true;
+    var ort = document.querySelectorAll('.gr-ort')[i]; ort.textContent = ''; ort.classList.add('ac');
+    document.querySelectorAll('.gr-sonuc')[i].hidden = false;
+    document.querySelectorAll('#gr-sec button')[i].classList.add('bitti');
+    $('#gr-tahmin').hidden = true;
+    var d = $('#gr-durum'); d.className = 'durum ' + (dm ? 'iyi' : 'kotu');
+    d.innerHTML = (dm ? '✓ Tahminin doğru. ' : '✗ Tahminin tutmadı. ') + GR[i].t;
+    if (grAcik.every(Boolean)) { $('#gr-son').hidden = false; document.querySelectorAll('.gr-sut').forEach(function (s) { s.classList.remove('soluk'); }); }
+    else d.innerHTML += ' <br><span class="ince">Sıradaki enjeksiyonu seç.</span>';
+  });
+});
+sorulariKur('#griffith-sorular', [
+  { s: 'Griffith’in deneyinde 3. aşamada fare neden ölmemiştir?',
+    c: ['Kapsüllü bakteriler ısıyla öldürüldüğü için', 'Fare bağışık olduğu için', 'Bakteriler kapsülsüz olduğu için', 'Enjeksiyon yapılmadığı için'], d: 0,
+    a: 'Isıtılarak öldürülen kapsüllü bakteriler hastalık yapamaz; fare yaşar.' },
+  { s: 'Canlı bakterilerin yaşadıkları ortamdan ölü bakterilere ait maddeleri almasına ne ad verilir?',
+    c: ['Mutasyon', 'Transformasyon', 'Replikasyon', 'Transkripsiyon'], d: 1,
+    a: 'Griffith’in keşfettiği bu olaya transformasyon adı verilir.' },
+  { s: 'Griffith’in deneyinin sonucu için hangisi doğrudur?',
+    c: ['Kalıtım maddesinin DNA olduğunu kanıtlamıştır', 'Kalıtım maddesinin protein olduğunu göstermiştir', 'Kapsülsüz bakterilere kapsül yapma özelliği kazandıran bir madde olduğunu göstermiş, ama maddenin ne olduğunu açıklayamamıştır', 'Bakterilerin ısıya dayanıklı olduğunu göstermiştir'], d: 2,
+    a: 'Griffith transformasyona neden olan maddenin ne olduğunu açıklayamamıştır; bunu Avery ve arkadaşları gösterdi.' },
+  { s: '4. aşamada ölen farenin kanında hangi bakteriler bulunmuştur?',
+    c: ['Yalnızca ölü bakteriler', 'Kapsüllü canlı bakteriler', 'Hiç bakteri bulunmamıştır', 'Yalnızca virüsler'], d: 1,
+    a: 'Kanda kapsüllü bakteriler tespit edilmiştir: kapsülsüz bakteriler kapsüllüye dönüşmüştür.' }
+]);
+
+/* =====================================================================
+   4. AVERY
+   ===================================================================== */
+var TUP = [
+  { e: 'Proteaz', p: 'Proteaz <b>proteinleri</b> parçalar.', m: 'Proteinler', z: 'protein' },
+  { e: 'Karbonhidrat parçalayan enzim', p: 'Bu enzim <b>karbonhidratları</b> parçalar.', m: 'Karbonhidratlar', z: 'karbonhidrat' },
+  { e: 'Lipaz', p: 'Lipaz <b>lipitleri (yağları)</b> parçalar.', m: 'Lipitler', z: 'lipit' },
+  { e: 'DNaz', p: 'DNaz <b>DNA’yı</b> parçalar.', m: 'DNA', z: 'DNA', dnaz: true },
+  { e: 'RNaz', p: 'RNaz <b>RNA’yı</b> parçalar.', m: 'RNA', z: 'RNA' }
+];
+var avTahmin = -1, avBuyudu = false, avT = 0, avAnim = null;
+function tupSvg(i, t) {
+  // t: 0 başlangıç, 1 büyümüş
+  var s = '<path d="M30 20 L30 150 Q30 176 60 176 Q90 176 90 150 L90 20" fill="#F4F8FB" stroke="#7C8A96" stroke-width="3"/>';
+  s += '<rect x="24" y="14" width="72" height="10" rx="4" fill="#ADB5BD"/>';
+  s += '<path d="M32 70 L32 150 Q32 174 60 174 Q88 174 88 150 L88 70 Z" fill="#E7F0F6"/>';
+  var r = function (k) { var x = Math.sin(k * 12.9898 + i * 78.233) * 43758.5453; return x - Math.floor(x); };
+  var nR = 4 + Math.round(t * 4), nS = TUP[i].dnaz ? 0 : Math.round(t * 5);
+  for (var k = 0; k < 4; k++) s += '<path d="M' + f(40 + r(k) * 40) + ' ' + f(90 + r(k + 9) * 70) + ' l6 -4 l5 5 l-7 4 z" fill="#C9D9C2"/>';
+  for (var a = 0; a < nR; a++) s += '<circle cx="' + f(40 + r(a + 20) * 40) + '" cy="' + f(85 + r(a + 30) * 80) + '" r="5" fill="#3B7DD8"/>';
+  for (var b = 0; b < nS; b++) { var x = 40 + r(b + 50) * 40, y = 88 + r(b + 60) * 76; s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="8.5" fill="#CDEBD0"/><circle cx="' + f(x) + '" cy="' + f(y) + '" r="5.5" fill="#3FA34D"/>'; }
+  return '<svg viewBox="0 0 120 186" aria-hidden="true">' + s + '</svg>';
+}
+function tupleriCiz() {
+  var kap = $('#tupler'); kap.innerHTML = '';
+  TUP.forEach(function (tp, i) {
+    var b = document.createElement('button'); b.className = 'tup' + (avTahmin === i ? ' tahmin' : '') + (avBuyudu && tp.dnaz ? ' dnaz-son' : '');
+    var so = '';
+    if (avBuyudu) so = tp.dnaz ? '<span style="color:#1C4F9C">Yalnız kapsülsüz</span>' + (avT >= 1 ? '<span class="an">DNA parçalandı, dönüşüm <b>olmadı</b> → kalıtım maddesi DNA’dır.</span>' : '') : '<span style="color:#1B5326">Kapsüllü + kapsülsüz</span>' + (avT >= 1 ? '<span class="an">' + tp.m + ' parçalandı, yine de dönüşüm oldu → kalıtım maddesi ' + tp.z + ' değil.</span>' : '');
+    else if (avTahmin === i) so = '<span style="color:#8A6100">Tahminin</span>';
+    b.innerHTML = '<div class="en">' + tp.e + '</div>' + tupSvg(i, avBuyudu ? avT : 0) + '<div class="pr">' + tp.p + '</div><div class="so">' + so + '</div>';
+    b.addEventListener('click', function () {
+      if (avBuyudu) return;
+      avTahmin = i; $('#av-buyut').disabled = false;
+      $('#av-durum').innerHTML = 'Tahminin: <b>' + tp.e + '</b> eklenen tüp. Şimdi kültürleri büyüt.';
+      tupleriCiz();
+    });
+    kap.appendChild(b);
+  });
+}
+$('#av-buyut').addEventListener('click', function () {
+  if (avTahmin < 0 || avBuyudu) return;
+  avBuyudu = true; avT = 0; $('#av-buyut').disabled = true;
+  var t0 = performance.now();
+  (function adim(z) {
+    avT = Math.min(1, (z - t0) / 1600); tupleriCiz();
+    if (avT < 1) avAnim = requestAnimationFrame(adim);
+    else {
+      var dm = TUP[avTahmin].dnaz, d = $('#av-durum');
+      d.className = 'durum ' + (dm ? 'iyi' : 'kotu');
+      d.innerHTML = (dm ? '✓ Tahminin doğru. ' : '✗ Tahminin tutmadı. ') + 'Dört tüpte kapsülsüz bakterilerin bir kısmı kapsüllüye dönüştü. Yalnızca <b>DNaz</b> eklenen tüpte dönüşüm olmadı: DNA parçalanınca transformasyon gerçekleşmez.';
+      $('#av-son').hidden = false;
+    }
+  })(t0);
+});
+$('#av-bas').addEventListener('click', function () {
+  if (avAnim) cancelAnimationFrame(avAnim);
+  avTahmin = -1; avBuyudu = false; avT = 0; $('#av-buyut').disabled = true; $('#av-son').hidden = true;
+  var d = $('#av-durum'); d.className = 'durum'; d.innerHTML = 'Tahminin: kapsülsüz bakterilerin kapsüllüye <b>dönüşmeyeceği</b> tüp hangisi? Bir tüpe dokun.';
+  tupleriCiz();
+});
+tupleriCiz();
+sorulariKur('#avery-sorular', [
+  { s: 'Avery ve arkadaşlarının deneyinde proteaz eklenen tüpte kapsülsüz bakterilerin kapsüllüye dönüşmesi neyi gösterir?',
+    c: ['Transformasyonu yapan madde protein değildir', 'Transformasyonu yapan madde proteindir', 'Proteaz bakterileri öldürür', 'Proteaz DNA’yı parçalar'], d: 0,
+    a: 'Proteinler parçalandığı hâlde dönüşüm olduysa transformasyonu yapan madde protein olamaz.' },
+  { s: 'Bilim insanlarının, bakterilerin yapısındaki maddeleri içeren saflaştırılmış çözeltilere verdikleri ad nedir?',
+    c: ['Kültür', 'Özüt', 'Enzim', 'Plazma'], d: 1,
+    a: 'Bakterilerin yapısındaki maddeleri içeren bu çözeltilere özüt denir.' },
+  { s: 'Dönüşen kapsüllü bakterilerden oluşan yeni bakteriler de kapsüllüydü. Bu gözlem neyi gösterir?',
+    c: ['Kazanılan özelliğin kalıtsal olduğunu', 'Özütün sürekli eklenmesi gerektiğini', 'Bakterilerin bölünemediğini', 'Kapsülün ısıyla oluştuğunu'], d: 0,
+    a: 'Özütün yokluğunda bile kapsüllü bakteriler oluşmaya devam etti: yeni biyolojik bilgi kalıtsal hâle gelmişti.' }
+]);
+
+/* =====================================================================
+   5. CHARGAFF VE FERMUAR
+   ===================================================================== */
+function cgCiz() {
+  var a = +$('#cg-a').value, g = (100 - 2 * a) / 2;
+  $('#cg-a-yaz').textContent = '%' + a;
+  var sat = [['A', 'Adenin', a], ['T', 'Timin', a], ['G', 'Guanin', g], ['C', 'Sitozin', g]];
+  $('#cg-cubuk').innerHTML = sat.map(function (s) { return '<span style="color:' + BAZ_RENK[s[0]] + '">' + s[1] + ' (' + s[0] + ')</span><div><div class="bar" style="width:' + (s[2] * 2.2) + '%;background:' + BAZ_RENK[s[0]] + '"></div></div><span class="yuz">%' + f(s[2]) + '</span>'; }).join('');
+  $('#cg-ozet').innerHTML = 'A + G = ' + a + ' + ' + f(g) + ' = <b>%' + f(a + g) + '</b> · T + C = ' + a + ' + ' + f(g) + ' = <b>%' + f(a + g) + '</b> → (A + G) / (T + C) = <b>1</b>';
+}
+$('#cg-a').addEventListener('input', cgCiz); cgCiz();
+function cgSoru() {
+  var kap = $('#cg-soru'); kap.innerHTML = '';
+  var tip = Math.floor(Math.random() * 3), v = 5 * (3 + Math.floor(Math.random() * 6)), q;
+  if (tip === 0) { var g = (100 - 2 * v) / 2; q = { s: 'Bir DNA molekülündeki bazların %' + v + '’i adenin ise sitozin oranı yüzde kaçtır?', c: ['%' + g, '%' + v, '%' + (100 - v), '%' + (2 * v)], a: 'A = T = %' + v + '. Kalan %' + (100 - 2 * v) + ' G ve C arasında eşit: C = %' + g + '.' }; }
+  else if (tip === 1) { var a2 = (100 - 2 * v) / 2; q = { s: 'Bir DNA molekülündeki bazların %' + v + '’i guanin ise timin oranı yüzde kaçtır?', c: ['%' + a2, '%' + v, '%' + (100 - v), '%' + (2 * v)], a: 'G = C = %' + v + '. Kalan %' + (100 - 2 * v) + ' A ve T arasında eşit: T = %' + a2 + '.' }; }
+  else { var n = 20 * (2 + Math.floor(Math.random() * 4)); q = { s: 'Çift zincirli bir DNA parçasında ' + n + ' adenin varsa kaç timin vardır?', c: [String(n), String(n / 2), String(2 * n), 'Hesaplanamaz'], a: 'DNA’da A = T olduğundan timin sayısı da ' + n + '’dir.' }; }
+  var dogru = q.c[0]; var c = karistirBasit(q.c.filter(function (x, i, d) { return d.indexOf(x) === i; }));
+  q.c = c; q.d = c.indexOf(dogru);
+  soruKur(kap, q);
+}
+$('#cg-yeni').addEventListener('click', cgSoru); cgSoru();
+
+var FM_UST = 'AGCCCTTTG'.split(''), fmT = 1, fmAnim = null;
+function fmCiz(t) {
+  // t: 0 kapalı → 0.5 açık → 1 yeni zincir kapalı
+  var s = '', n = FM_UST.length, W = 66, x0 = 350 - (n - 1) * W / 2;
+  var acik = t < 0.5 ? t / 0.5 : 1, dol = t < 0.5 ? 0 : (t - 0.5) / 0.5;
+  s += '<rect x="' + (x0 - 30) + '" y="40" width="' + ((n - 1) * W + 60) + '" height="12" rx="6" fill="#7C6BAF"/>';
+  s += yazi(x0 - 46, 52, '5′', { b: 16, k: 1, r: '#5F3DC4' }) + yazi(x0 + (n - 1) * W + 46, 52, '3′', { b: 16, k: 1, r: '#5F3DC4' });
+  var yAlt = 200 + acik * 0;
+  s += '<rect x="' + (x0 - 30) + '" y="' + (yAlt) + '" width="' + ((n - 1) * W + 60) + '" height="12" rx="6" fill="#7C6BAF" opacity="' + f(1 - acik * 0.75 + dol * 0.75) + '"/>';
+  s += yazi(x0 - 46, yAlt + 12, '3′', { b: 16, k: 1, r: '#5F3DC4' }) + yazi(x0 + (n - 1) * W + 46, yAlt + 12, '5′', { b: 16, k: 1, r: '#5F3DC4' });
+  FM_UST.forEach(function (b, i) {
+    var x = x0 + i * W, e = ESI[b];
+    var kay = Math.min(1, Math.max(0, acik * n - i)); // sırayla açılır
+    var gel = Math.min(1, Math.max(0, dol * n - i));
+    var ust = 52, altU = 100 - kay * 26;
+    s += '<rect x="' + (x - 22) + '" y="' + ust + '" width="44" height="' + f(altU - ust + 26) + '" rx="6" fill="' + BAZ_RENK[b] + '"/>';
+    s += yazi(x, ust + 34, b, { b: 24, k: 1, r: '#fff' });
+    var gor = t < 0.5 ? 1 - kay : gel;
+    var altY = 200 - (128 - kay * 26 + (gel ? 0 : 0));
+    if (gor > 0.02) {
+      s += '<g opacity="' + f(gor) + '"><rect x="' + (x - 22) + '" y="' + f(126 + (1 - gor) * 30) + '" width="44" height="' + f(74 - (1 - gor) * 30) + '" rx="6" fill="' + BAZ_RENK[e] + '"/>' + yazi(x, f(176 + (1 - gor) * 15), e, { b: 24, k: 1, r: '#fff' }) + '</g>';
+      if (gor > 0.9 && (t >= 1 || t === 0 || (t < 0.5 && kay === 0))) for (var h = 0; h < (b === 'A' || b === 'T' ? 2 : 3); h++) s += '<line x1="' + (x - 10 + h * 10) + '" y1="114" x2="' + (x - 10 + h * 10) + '" y2="124" stroke="#555" stroke-width="2" stroke-dasharray="3 2"/>';
+    }
+  });
+  var mesaj = t === 0 || t >= 1 ? (t >= 1 ? 'Yeni zincir: TCGGGAAAC — şifre aynı kaldı' : 'Kapalı fermuar: AGCCCTTTG / TCGGGAAAC') : (t < 0.5 ? 'Hidrojen bağları kopuyor, fermuar açılıyor…' : 'Karşıya tamamlayıcı bazlar geliyor…');
+  s += yazi(350, 240, mesaj, { b: 17, k: 1, r: '#3B2A6B' });
+  $('#svg-fermuar').innerHTML = s;
+}
+fmCiz(1);
+$('#fm-oynat').addEventListener('click', function () {
+  if (fmAnim) cancelAnimationFrame(fmAnim);
+  var t0 = performance.now();
+  (function a(z) { var t = Math.min(1, (z - t0) / 5200); fmCiz(t); if (t < 1) fmAnim = requestAnimationFrame(a); })(t0);
+});
+sorulariKur('#sarmal-sorular', [
+  { s: 'Bir DNA molekülünde hangi eşitlik her zaman doğrudur?',
+    c: ['A + T = G + C', 'A + G = T + C', 'A = G', 'T = C'], d: 1,
+    a: 'A = T ve G = C olduğundan pürin sayısı pirimidin sayısına eşittir: A + G = T + C.' },
+  { s: 'Hangi DNA’nın iki ipliğini birbirinden ayırmak için daha fazla ısı gerekir?',
+    c: ['(A + T) / (G + C) oranı fazla olan', '(G + C) / (A + T) oranı fazla olan', 'Adenin sayısı fazla olan', 'Kısa olan'], d: 1,
+    a: 'G–C arasında üç hidrojen bağı vardır; G + C oranı fazla olan DNA’yı ayırmak için daha yüksek ısı gerekir.' },
+  { s: 'DNA’nın X ışını kırınım fotoğrafını elde eden bilim insanları kimlerdir?',
+    c: ['Watson ve Crick', 'Rosalind Franklin ve Maurice Wilkins', 'Avery ve MacLeod', 'Miescher ve Hertwig'], d: 1,
+    a: 'Franklin ve Wilkins 1951’de X ışınlarıyla DNA’nın kırınımlı yapı fotoğrafını elde ettiler.' },
+  { s: 'DNA’nın bir zincirinde ATGCC dizisi varsa karşı zincirde hangi dizi bulunur?',
+    c: ['TACGG', 'ATGCC', 'UACGG', 'GCATT'], d: 0,
+    a: 'A’nın karşısına T, T’nin karşısına A, G’nin karşısına C, C’nin karşısına G gelir: TACGG.' }
+]);
+
+/* =====================================================================
+   6. NÜKLEOTİT KURUCU
+   ===================================================================== */
+var nkBaz = 'A', nkSeker = 'd';
+function poli(noktalar, dolgu, kenar) { return '<polygon points="' + noktalar.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" fill="' + dolgu + '" stroke="' + kenar + '" stroke-width="3" stroke-linejoin="round"/>'; }
+function nkCiz() {
+  var s = '', b = nkBaz, r = nkSeker === 'r', renk = BAZ_RENK[b];
+  var purin = b === 'A' || b === 'G';
+  // fosfat
+  s += '<circle cx="90" cy="170" r="42" fill="#F2C14E" stroke="#B8860B" stroke-width="3"/>' + yazi(90, 180, 'P', { b: 30, k: 1, r: '#5C4400' }) + yazi(90, 240, 'Fosfat grubu', { b: 17, k: 1 });
+  // fosfoester bağı
+  s += '<line x1="132" y1="170" x2="208" y2="170" stroke="#444" stroke-width="5"/>' + yazi(170, 156, 'fosfoester', { b: 14, k: 1, r: '#555' }) + yazi(170, 196, 'bağı', { b: 14, k: 1, r: '#555' });
+  // şeker beşgen
+  var cx = 280, cy = 170, R = 62, pt = [];
+  for (var i = 0; i < 5; i++) { var a = (-90 + i * 72) * Math.PI / 180; pt.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  s += poli(pt, r ? '#FBE3EA' : '#DCEBFA', r ? '#C2255C' : '#1971C2');
+  s += yazi(cx, cy + 4, r ? 'Riboz' : 'Deoksiriboz', { b: r ? 20 : 17, k: 1, r: r ? '#A61E4D' : '#1864AB' });
+  s += yazi(cx, cy + 24, r ? 'C₅H₁₀O₅' : 'C₅H₁₀O₄', { b: 14, r: '#555' });
+  // 2. karbon: alt sağ köşe (pt[2])
+  var k2 = pt[2];
+  s += '<line x1="' + f(k2[0]) + '" y1="' + f(k2[1]) + '" x2="' + f(k2[0]) + '" y2="' + f(k2[1] + 40) + '" stroke="#444" stroke-width="3"/>';
+  s += '<rect x="' + f(k2[0] - 26) + '" y="' + f(k2[1] + 40) + '" width="52" height="30" rx="8" fill="' + (r ? '#FFE3E3' : '#F1F3F5') + '" stroke="' + (r ? '#E03131' : '#ADB5BD') + '" stroke-width="2"/>';
+  s += yazi(k2[0], k2[1] + 61, r ? 'OH' : 'H', { b: 18, k: 1, r: r ? '#C92A2A' : '#495057' });
+  s += yazi(k2[0] + 34, k2[1] + 52, r ? '2. karbonda OH' : '2. karbonda H', { b: 14, h: 'start', k: 1, r: r ? '#C92A2A' : '#495057' }) + yazi(k2[0] + 34, k2[1] + 70, r ? '(oksijen var)' : '(bir oksijen eksik)', { b: 13, h: 'start', r: '#555' });
+  // glikozit bağı: sağ üst köşe pt[1]
+  var k1 = pt[1];
+  var bx = 470, by = 130;
+  s += '<line x1="' + f(k1[0]) + '" y1="' + f(k1[1]) + '" x2="' + (bx - 46) + '" y2="' + by + '" stroke="#444" stroke-width="5"/>';
+  s += yazi((k1[0] + bx - 46) / 2, by - 22, 'glikozit bağı', { b: 14, k: 1, r: '#555' });
+  // baz
+  var hr = 46, hx = [];
+  for (var j = 0; j < 6; j++) { var a2 = (-90 + j * 60) * Math.PI / 180; hx.push([bx + hr * Math.cos(a2), by + hr * Math.sin(a2)]); }
+  s += poli(hx, renk, '#222');
+  if (purin) {
+    var ex = bx + hr * Math.cos(Math.PI / 6), sN = hr, pc = [ex + 0.688 * sN, by], pr = 0.8507 * sN, pp = [];
+    for (var m = 0; m < 5; m++) { var a3 = (216 + m * 72) * Math.PI / 180; pp.push([pc[0] + pr * Math.cos(a3), pc[1] + pr * Math.sin(a3)]); }
+    s += poli(pp, renk, '#222');
+  }
+  s += yazi(bx, by + 10, b, { b: 30, k: 1, r: '#fff' });
+  s += yazi(purin ? bx + 30 : bx, by + 80, BAZ_AD[b] + ' (' + (purin ? 'pürin, çift halka' : 'pirimidin, tek halka') + ')', { b: 16, k: 1, r: renk });
+  // nükleozit ayracı
+  s += '<path d="M218 285 Q218 300 232 300 L' + (bx + (purin ? 75 : 40)) + ' 300 Q' + (bx + (purin ? 89 : 54)) + ' 300 ' + (bx + (purin ? 89 : 54)) + ' 285" fill="none" stroke="#868E96" stroke-width="2"/>';
+  s += yazi((218 + bx + (purin ? 89 : 54)) / 2, 322, 'Baz + şeker = nükleozit', { b: 15, k: 1, r: '#495057' });
+  $('#svg-nk').innerHTML = s;
+  var d = $('#nk-ad');
+  if (b === 'T' && r) { d.className = 'durum kotu'; d.innerHTML = '<b>Timin + riboz:</b> kitaptaki sekiz nükleotitten biri değil. Timin DNA’ya özgüdür; DNA’da riboz değil deoksiriboz bulunur.'; }
+  else if (b === 'U' && !r) { d.className = 'durum kotu'; d.innerHTML = '<b>Urasil + deoksiriboz:</b> kitaptaki sekiz nükleotitten biri değil. Urasil RNA’ya özgüdür; RNA’da deoksiriboz değil riboz bulunur.'; }
+  else { d.className = 'durum iyi'; d.innerHTML = '<b>' + BAZ_AD[b] + ' ' + (r ? 'ribonükleotit' : 'deoksiribonükleotit') + '</b> · ' + (r ? 'RNA’nın' : 'DNA’nın') + ' yapı birimi.'; }
+}
+seritBagla('#nk-baz', function (k) { nkBaz = k; nkCiz(); });
+seritBagla('#nk-seker', function (k) { nkSeker = k; nkCiz(); });
+nkCiz();
+siniflayici('#sinif-baz', '#sinif-baz-puan', [
+  ['Adenin (A)', 'pu', 'Adenin çift halkalı bir pürindir.'],
+  ['Sitozin (C)', 'pi', 'Sitozin tek halkalı bir pirimidindir.'],
+  ['Guanin (G)', 'pu', 'Guanin çift halkalı bir pürindir.'],
+  ['Urasil (U)', 'pi', 'Urasil tek halkalı bir pirimidindir; yalnızca RNA’da bulunur.'],
+  ['Timin (T)', 'pi', 'Timin tek halkalı bir pirimidindir; yalnızca DNA’da bulunur.']
+], [['pu', 'Pürin'], ['pi', 'Pirimidin']]);
+sorulariKur('#nukleotit-sorular', [
+  { s: 'Azotlu organik baz ile beş karbonlu şekerin glikozit bağıyla bağlanmasıyla oluşan moleküle ne denir?',
+    c: ['Nükleotit', 'Nükleozit', 'Nüklein', 'Fosfat grubu'], d: 1,
+    a: 'Baz + şeker = nükleozit; nükleozit fosfata fosfoester bağıyla bağlanınca nükleotit oluşur.' },
+  { s: 'Nükleotitleri birbirine bağlayarak nükleik asit zincirini oluşturan bağ hangisidir?',
+    c: ['Glikozit bağı', 'Peptit bağı', 'Fosfodiester bağı', 'Hidrojen bağı'], d: 2,
+    a: 'Nükleotitler birbirine fosfodiester bağıyla bağlanır.' },
+  { s: 'Riboz ile deoksiriboz arasındaki tek fark nedir?',
+    c: ['Karbon sayısı', 'Deoksiribozda bir oksijen eksik olması', 'Ribozun azot içermesi', 'Deoksiribozun halkasız olması'], d: 1,
+    a: 'Riboz halkasından bir oksijenin eksilmesiyle deoksiriboz oluşur: C₅H₁₀O₅ → C₅H₁₀O₄.' },
+  { s: 'Toplam kaç çeşit nükleotit vardır?',
+    c: ['4', '5', '8', '20'], d: 2,
+    a: 'DNA’da dört deoksiribonükleotit, RNA’da dört ribonükleotit: toplam sekiz.' }
+]);
+
+/* =====================================================================
+   7. DNA: KARŞI ZİNCİRİ YAZ
+   ===================================================================== */
+var DZ_N = 8, dzUst = [], dzAlt = [], dzHata = 0;
+function dzYeni() {
+  dzUst = []; for (var i = 0; i < DZ_N; i++) dzUst.push('ATGC'[Math.floor(Math.random() * 4)]);
+  dzAlt = []; dzHata = 0; dzCiz();
+  var d = $('#dz-durum'); d.className = 'durum'; d.textContent = 'Soldan başlayarak alt zincirin bazlarını sırayla seç.';
+}
+function dzCiz() {
+  var s = '', W = 96, x0 = 450 - (DZ_N - 1) * W / 2;
+  s += '<rect x="' + (x0 - 40) + '" y="46" width="' + ((DZ_N - 1) * W + 80) + '" height="14" rx="7" fill="#7C6BAF"/>';
+  s += '<rect x="' + (x0 - 40) + '" y="270" width="' + ((DZ_N - 1) * W + 80) + '" height="14" rx="7" fill="#7C6BAF"/>';
+  s += yazi(x0 - 62, 60, '5′', { b: 18, k: 1, r: '#5F3DC4' }) + yazi(x0 + (DZ_N - 1) * W + 62, 60, '3′', { b: 18, k: 1, r: '#5F3DC4' });
+  s += yazi(x0 - 62, 284, '3′', { b: 18, k: 1, r: '#5F3DC4' }) + yazi(x0 + (DZ_N - 1) * W + 62, 284, '5′', { b: 18, k: 1, r: '#5F3DC4' });
+  s += yazi(450, 30, 'şeker–fosfat omurgası (dışta)', { b: 15, r: '#5F3DC4' });
+  var hTop = 0, at = 0, gc = 0;
+  dzUst.forEach(function (b, i) {
+    var x = x0 + i * W;
+    s += '<rect x="' + (x - 28) + '" y="60" width="56" height="88" rx="8" fill="' + BAZ_RENK[b] + '"/>' + yazi(x, 116, b, { b: 30, k: 1, r: '#fff' });
+    var a = dzAlt[i];
+    if (a) {
+      s += '<rect x="' + (x - 28) + '" y="182" width="56" height="88" rx="8" fill="' + BAZ_RENK[a] + '"/>' + yazi(x, 238, a, { b: 30, k: 1, r: '#fff' });
+      var n = (b === 'A' || b === 'T') ? 2 : 3; hTop += n; if (n === 2) at++; else gc++;
+      for (var h = 0; h < n; h++) { var hx = x - (n - 1) * 9 + h * 18; s += '<line x1="' + hx + '" y1="152" x2="' + hx + '" y2="178" stroke="#333" stroke-width="3" stroke-dasharray="4 3"/>'; }
+    } else {
+      s += '<rect x="' + (x - 28) + '" y="182" width="56" height="88" rx="8" fill="#fff" stroke="' + (i === dzAlt.length ? '#5F3DC4' : '#ADB5BD') + '" stroke-width="' + (i === dzAlt.length ? 4 : 2) + '" stroke-dasharray="6 5"/>' + yazi(x, 238, '?', { b: 28, k: 1, r: '#ADB5BD' });
+    }
+  });
+  s += yazi(450, 318, 'Hidrojen bağı: ' + hTop + (dzAlt.length ? '  (A–T: ' + at + ' × 2, G–C: ' + gc + ' × 3)' : ''), { b: 16, k: 1, r: '#333' });
+  $('#svg-dz').innerHTML = s;
+}
+document.querySelectorAll('#dz-palet button[data-b]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var i = dzAlt.length; if (i >= DZ_N) return;
+    var dogru = ESI[dzUst[i]], d = $('#dz-durum');
+    if (b.dataset.b === dogru) {
+      dzAlt.push(dogru); dzCiz();
+      if (dzAlt.length === DZ_N) {
+        var at = dzUst.filter(function (x) { return x === 'A' || x === 'T'; }).length, gc = DZ_N - at;
+        d.className = 'durum iyi';
+        d.innerHTML = '✓ Tamamlandı' + (dzHata ? ' (' + dzHata + ' yanlış deneme)' : ', hiç yanlış yok') + '. Bu parçada ' + at + ' A–T ve ' + gc + ' G–C çifti var: ' + at + ' × 2 + ' + gc + ' × 3 = <b>' + (at * 2 + gc * 3) + ' hidrojen bağı</b>. A = T = ' + dzUst.concat(dzAlt).filter(function (x) { return x === 'A'; }).length + ', G = C = ' + dzUst.concat(dzAlt).filter(function (x) { return x === 'G'; }).length + '.';
+      } else { d.className = 'durum'; d.textContent = 'Doğru. Sıradaki: ' + (i + 2) + '. baz.'; }
+    } else {
+      dzHata++; b.classList.remove('sall'); void b.offsetWidth; b.classList.add('sall');
+      d.className = 'durum kotu'; d.innerHTML = BAZ_AD[dzUst[i]] + ' (' + dzUst[i] + ') karşısına ' + BAZ_AD[b.dataset.b].toLowerCase() + ' gelmez. Eşleşme kuralı: A–T, G–C.';
+    }
+  });
+});
+$('#dz-yeni').addEventListener('click', dzYeni);
+dzYeni();
+sorulariKur('#dna-sorular', [
+  { s: '10 A–T ve 6 G–C baz çifti içeren bir DNA parçasında toplam kaç hidrojen bağı vardır?',
+    c: ['32', '38', '48', '16'], d: 1,
+    a: '10 × 2 + 6 × 3 = 20 + 18 = 38.' },
+  { s: 'DNA’nın şeker–fosfat omurgası ve azotlu organik bazları için hangisi doğrudur?',
+    c: ['Omurga sarmalın içinde, bazlar dışında', 'Omurga sarmalın dışında, bazlar iç kısmında', 'İkisi de dışta', 'Bazlar omurgaya hidrojen bağıyla bağlıdır'], d: 1,
+    a: 'Şeker–fosfat omurga sarmalın dışında, azotlu organik bazlar iç kısmında yer alır; karşılıklı bazlar zayıf hidrojen bağlarıyla bağlıdır.' },
+  { s: 'Prokaryot ve ökaryot hücrelerdeki DNA için hangisi doğrudur?',
+    c: ['Prokaryotta doğrusal, ökaryotta halkasal', 'Prokaryotta halkasal ve sitoplazmada; ökaryotta çekirdekteki DNA doğrusal', 'İkisinde de yalnızca çekirdekte', 'Ökaryotta yalnızca mitokondride'], d: 1,
+    a: 'DNA prokaryotlarda sitoplazmada ve halkasal; ökaryotlarda çekirdek, mitokondri ve kloroplastta bulunur, çekirdekteki DNA doğrusaldır.' }
+]);
+
+/* =====================================================================
+   8. DNA İZOLASYONU
+   ===================================================================== */
+siralayici('#sira-izo', '#sira-izo-durum', [
+  'Suya tuz ekleyip çözelti hazırla; 45 mL’siyle 1 dakika gargara yap, boş bir kaba boşalt',
+  'Doku örneğine bir damla bulaşık deterjanı ekleyip yavaşça karıştır',
+  '3 damla gıda boyası ekleyip karıştır',
+  'Boyalı çözeltiyi %70’lik alkolün üzerine katman oluşturacak şekilde yavaşça ekle, 2–3 dakika beklet',
+  'Kürdanı dairesel çevirip DNA’yı sar, yukarı kaldırıp gözlemle'
+]);
+siniflayici('#sinif-izo', '#sinif-izo-puan', [
+  ['Tuzlu suyla gargara', 'doku', 'Ağızdaki çözeltiyle kendine ait doku örneğini elde edersin.'],
+  ['Bulaşık deterjanı', 'zar', 'Deterjan hücredeki fosfolipit zarları uzaklaştırıp DNA’yı açığa çıkarır.'],
+  ['%70 izopropil alkol', 'ayir', 'Karışımın alkole eklenmesi DNA’nın sıvı karışımdan ayrılmasını sağlar.']
+], [['doku', 'Doku örneği alınır'], ['zar', 'Zarlar çözülür'], ['ayir', 'DNA sıvıdan ayrılır']]);
+
+/* =====================================================================
+   9. RNA
+   ===================================================================== */
+var RNA_ESI = { A: 'U', T: 'A', G: 'C', C: 'G' }, TRNA_ESI = { A: 'U', U: 'A', G: 'C', C: 'G' };
+var kd = { dna: 'AGT', adim: 0 };
+function kdCiz() {
+  var m = kd.dna.split('').map(function (b) { return RNA_ESI[b]; }).join('');
+  var t = m.split('').map(function (b) { return TRNA_ESI[b]; }).join('');
+  var renkli = function (s) { return s.split('').map(function (b) { return '<span style="color:' + BAZ_RENK[b] + '">' + b + '</span>'; }).join(''); };
+  $('#kodon').innerHTML =
+    '<b>DNA</b><span class="harf">' + renkli(kd.dna) + '</span>' +
+    '<b>mRNA</b>' + (kd.adim >= 1 ? '<span class="harf">' + renkli(m) + '</span>' : '<span class="gizli">? ? ?  (kodon)</span>') +
+    '<b>tRNA</b>' + (kd.adim >= 2 ? '<span class="harf">' + renkli(t) + '</span>' : '<span class="gizli">? ? ?</span>');
+  $('#kd-ileri').textContent = kd.adim === 0 ? 'mRNA’yı göster' : kd.adim === 1 ? 'tRNA’yı göster' : 'Tamam ✓';
+  $('#kd-ileri').disabled = kd.adim >= 2;
+}
+$('#kd-ileri').addEventListener('click', function () { kd.adim = Math.min(2, kd.adim + 1); kdCiz(); });
+$('#kd-yeni').addEventListener('click', function () { var s = ''; for (var i = 0; i < 3; i++) s += 'ATGC'[Math.floor(Math.random() * 4)]; kd.dna = s; kd.adim = 0; kdCiz(); });
+kdCiz();
+siniflayici('#sinif-dr', '#sinif-dr-puan', [
+  ['İki zincirden oluşur', 'd', 'DNA çift zincirli, RNA tek zincirlidir.'],
+  ['Riboz şekeri bulundurur', 'r', 'RNA’da riboz, DNA’da deoksiriboz bulunur.'],
+  ['Kendini eşleyebilir', 'd', 'DNA kendini eşleyebilir; RNA eşleyemez.'],
+  ['Özel bazı urasildir', 'r', 'Urasil RNA’ya, timin DNA’ya özgüdür.'],
+  ['A = T, G = C eşitliği vardır', 'd', 'Tek zincirli RNA’da böyle bir eşitlik aranmaz.'],
+  ['Prokaryot hücrede ribozomda da bulunur', 'r', 'RNA prokaryotlarda sitoplazma ve ribozomda bulunur.'],
+  ['Protein sentezinde görev alır', 'h', 'Kitaba göre ikisi de: DNA genetik bilgiyi taşır ve protein sentezinde rol alır; RNA protein sentezinde görevlidir.'],
+  ['Fosfat grubu bulundurur', 'h', 'Fosfat grubu tüm nükleotitlerde ortaktır.']
+], [['d', 'DNA'], ['r', 'RNA'], ['h', 'İkisi de']]);
+sorulariKur('#rna-sorular', [
+  { s: 'Toplam RNA’nın en büyük kısmını oluşturan ve ribozomun yapısına katılan RNA çeşidi hangisidir?',
+    c: ['mRNA', 'tRNA', 'rRNA', 'Hepsi eşit'], d: 2,
+    a: 'rRNA toplam RNA’nın %80’ini oluşturur; ribozomun yaklaşık %65’i rRNA’dır.' },
+  { s: 'DNA’daki şifre AGT ise mRNA’daki dizilim hangisidir?',
+    c: ['TCA', 'UCA', 'AGU', 'UGA'], d: 1,
+    a: 'A karşısına U, G karşısına C, T karşısına A gelir: UCA.' },
+  { s: 'Amino asitleri sitoplazmadan ribozoma taşıyan RNA hangisidir?',
+    c: ['mRNA', 'tRNA', 'rRNA', 'DNA'], d: 1,
+    a: 'Taşıyıcı RNA (tRNA) mRNA’daki şifrelere göre amino asitleri ribozoma taşır.' },
+  { s: 'En az 20 çeşit tRNA bulunmasının nedeni nedir?',
+    c: ['20 çeşit amino asidin her biri için en az bir tRNA görev yapması', '20 çeşit ribozom bulunması', 'Bir tRNA’nın 20 amino asit taşıması', 'mRNA’da 20 kodon bulunması'], d: 0,
+    a: 'Bir tRNA yalnızca bir çeşit amino asit taşır; 20 amino asit için en az 20 çeşit tRNA gerekir.' }
+]);
+
+/* =====================================================================
+   10. ORGANİZASYON
+   ===================================================================== */
+sorulariKur('#org-sorular', [
+  { s: 'Tavuğun ve köpeğin kromozom sayısı 78’dir. Buna göre hangisi doğrudur?',
+    c: ['Kalıtsal özellikleri aynıdır', 'Aynı türdendirler', 'Kromozom sayıları aynı ama genleri farklıdır', 'Genleri aynı, kromozom sayıları farklıdır'], d: 2,
+    a: 'Farklı türlerin kromozom sayısı aynı olabilir; kalıtsal farkı genler oluşturur.' },
+  { s: 'Bir kromozomun birbirinin kopyası iki kromatit içermesinin nedeni nedir?',
+    c: ['Bölünmeye hazırlanırken DNA’nın kendini eşlemesi', 'Histonların ikiye ayrılması', 'İki ayrı türden DNA gelmesi', 'RNA’nın DNA’ya dönüşmesi'], d: 0,
+    a: 'Bölünmeye hazırlanma aşamasında DNA kendini eşler; bu yüzden kromozomda iki kardeş kromatit bulunur.' },
+  { s: 'DNA molekülünün sarıldığı ve kromatin ipliği oluşturan proteinler hangisidir?',
+    c: ['Enzimler', 'Histonlar', 'Ribozomlar', 'Kapsül proteinleri'], d: 1,
+    a: 'DNA histon proteinlerine sarılarak kromatin iplik yapısını oluşturur.' }
+]);
+
+/* =====================================================================
+   11. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   12. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'Çekirdekteki asit özellikli maddelere ilk kez “nüklein” adını veren bilim insanı kimdir?',
+    c: ['Oscar Hertwig', 'Friedrich Miescher', 'Frederick Griffith', 'Erwin Chargaff'], d: 1,
+    a: 'Miescher 1869’da balık spermleri ve akyuvarların çekirdeklerinden bu maddeyi ayırıp nüklein adını verdi.' },
+  { s: 'Griffith’in deneyinde hangi enjeksiyon sonucunda fare ölmüştür?',
+    c: ['Yalnız canlı kapsülsüz bakteriler', 'Yalnız ısıyla öldürülmüş kapsüllü bakteriler', 'Isıyla öldürülmüş kapsüllü + canlı kapsülsüz bakteriler', 'Hiçbiri'], d: 2,
+    a: 'Fare 1. (canlı kapsüllü) ve 4. (ölü kapsüllü + canlı kapsülsüz) enjeksiyonlarda ölür.' },
+  { s: 'Transformasyona neden olan maddenin DNA olduğunu gösteren bilim insanları kimlerdir?',
+    c: ['Watson ve Crick', 'Franklin ve Wilkins', 'Avery, MacLeod ve McCarty', 'Miescher ve Hertwig'], d: 2,
+    a: 'Avery ve arkadaşları 1944’te transformasyona neden olan maddenin DNA olduğunu gösterdi.' },
+  { s: 'Avery ve arkadaşlarının deneyinde hangi enzimin eklendiği tüpte kapsülsüz bakteriler kapsüllüye dönüşmemiştir?',
+    c: ['Proteaz', 'Lipaz', 'RNaz', 'DNaz'], d: 3,
+    a: 'DNaz DNA’yı parçaladığından transformasyon olmaz.' },
+  { s: 'DNA’daki baz dizisinin türden türe farklı, aynı türün farklı dokularında aynı olduğunu açıklayan bilim insanı kimdir?',
+    c: ['Chargaff', 'Griffith', 'Wilkins', 'Crick'], d: 0,
+    a: 'Erwin Chargaff (1947).' },
+  { s: 'Bir DNA molekülündeki bazların %35’i timin ise guanin oranı yüzde kaçtır?',
+    c: ['%35', '%15', '%30', '%65'], d: 1,
+    a: 'T = A = %35; kalan %30 G ve C arasında eşit: G = %15.' },
+  { s: 'Nükleotidin yapısında bulunmayan hangisidir?',
+    c: ['Azotlu organik baz', 'Beş karbonlu şeker', 'Fosfat grubu', 'Amino asit'], d: 3,
+    a: 'Nükleotit = azotlu organik baz + beş karbonlu şeker + fosfat grubu.' },
+  { s: 'Çift halkalı pürin bazları hangileridir?',
+    c: ['Adenin ve guanin', 'Sitozin ve timin', 'Timin ve urasil', 'Adenin ve timin'], d: 0,
+    a: 'Adenin ve guanin pürin; sitozin, timin ve urasil pirimidindir.' },
+  { s: 'DNA’da adenin ile timin, guanin ile sitozin arasındaki zayıf hidrojen bağı sayıları sırasıyla hangisidir?',
+    c: ['3 ve 2', '2 ve 3', '2 ve 2', '1 ve 3'], d: 1,
+    a: 'A–T arasında iki, G–C arasında üç zayıf hidrojen bağı bulunur.' },
+  { s: 'RNA için hangisi yanlıştır?',
+    c: ['Tek zincirlidir', 'Riboz şekeri bulundurur', 'Kendini eşleyebilir', 'Urasil bazı bulundurur'], d: 2,
+    a: 'RNA kendini eşleyemez; DNA üzerinden RNA polimerazla sentezlenir.' },
+  { s: 'mRNA’da UCA kodonunun karşısına tRNA’da hangi üçlü gelir?',
+    c: ['AGT', 'AGU', 'UCA', 'TCA'], d: 1,
+    a: 'U–A, C–G, A–U eşleşir: AGU.' },
+  { s: 'DNA’nın histon proteinlerine sarılmasıyla oluşan, hücre bölünürken kısalıp kalınlaşarak kromozomu oluşturan yapı hangisidir?',
+    c: ['Gen', 'Nükleotit', 'Kromatin', 'Ribozom'], d: 2,
+    a: 'DNA histonlara sarılarak kromatini oluşturur; bölünmede kromatin kısalıp kalınlaşarak kromozom olur.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+// Kontrol için: #bolum=griffith
+(function () {
+  var b = location.hash.match(/bolum=(\w+)/);
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1]);
+})();
+</script>
+</body>
+</html>
