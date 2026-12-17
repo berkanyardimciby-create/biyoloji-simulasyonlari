@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA Replikasyonu</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s12-yazi)}
+.onbilgi a,.yonlendir a,.metin a{color:var(--s12-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{background:var(--s12-acik);border-left:4px solid var(--s12);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0;max-width:900px}
+.uyari{background:#FBE9E7;border-left:4px solid #C0392B;border-radius:10px;padding:8px 12px;font-size:15px;color:#7A1F14;margin:12px 0 0;max-width:900px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin ul{margin:4px 0 0;padding-left:20px}
+.kitap-metin li{margin-bottom:4px}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.sorular-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media (max-width:860px){.sorular-iki{grid-template-columns:1fr}}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.serit button.bitti::after{content:" ✓";color:#2E7D3A}
+.serit button.on.bitti::after{color:#fff}
+.dugme.ana{background:var(--s12);border-color:var(--s12);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 2px 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px}
+.altyazi h3{margin:0 0 4px;color:var(--s12-yazi)}
+.foto{margin:0}
+.foto img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.ana-foto img{width:100%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s12-yazi)}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--metin-2);margin-top:8px}
+.lejant i{display:inline-block;width:22px;height:8px;border-radius:4px;vertical-align:2px;margin-right:6px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--s12)}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:74px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* sıralama */
+.sira-liste{display:grid;gap:8px;margin-top:10px}
+.sira-b{display:flex;align-items:center;gap:10px;min-height:48px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.sira-b .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sek-acik);color:var(--metin-3);font-weight:700}
+.sira-b.dogru{border-color:#2E7D3A;background:#F1F9F1;cursor:default}
+.sira-b.dogru .n{background:#2E7D3A;color:#fff}
+.sira-b.yanlis{border-color:#C0392B;background:#FBE9E7}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 12px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s12-acik);color:var(--s12-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+table.ozet td.ok{color:#1B5326;font-weight:700}
+table.ozet td.red{color:#8A2A1A;font-weight:700}
+table.ozet td.bekle{color:var(--metin-3)}
+
+/* enzim görseli */
+.en-kap{position:relative;line-height:0;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;background:#fff}
+.en-kap img{display:block;width:100%;height:auto}
+.halkaci{position:absolute;width:13%;aspect-ratio:1;border:4px solid #C0392B;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.8);animation:nabiz 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes nabiz{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.en-detay{margin-top:12px;border-left:4px solid var(--s12);background:var(--s12-acik);border-radius:10px;padding:10px 14px;font-size:16px;color:var(--metin-2);min-height:3em}
+.en-detay h3{margin:0 0 4px;color:var(--s12-yazi)}
+
+/* palet */
+.palet{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.palet button{width:56px;height:56px;border-radius:12px;border:2px solid var(--cizgi-2);background:#fff;font:700 24px/1 var(--yazi-baslik);cursor:pointer}
+.palet button.sall{animation:sall .35s}
+@keyframes sall{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.esle-kap{overflow-x:auto}
+.esle-kap svg{max-width:780px;margin:0 auto}
+
+/* Meselson */
+.ms-tahmin{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ms-adim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.ms-adim button{min-height:56px;border:2px solid var(--cizgi);border-radius:10px;background:#fff;padding:4px 6px;font-size:14.5px;font-weight:600;color:var(--metin-2);cursor:pointer;line-height:1.2}
+.ms-adim button b{display:block;color:var(--s12-yazi);font-size:15.5px}
+.ms-adim button.on{border-color:var(--s12);background:var(--s12-acik)}
+.ms-adim button.bitti b::after{content:" ✓";color:#2E7D3A}
+.ms-adim button:disabled{opacity:.45;cursor:default}
+
+/* hesap */
+.hs-soru{font-size:17px;font-weight:600;margin:6px 0 8px}
+.hs-sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.hs-sec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Genden proteine</span>
+    <h1>DNA Replikasyonu</h1>
+    <p class="giris">Hücre bölünmeden önce DNA kendini nasıl eşler? Replikasyon çatalında helikaz, DNA polimeraz ve DNA ligazın işini izle, yeni zincirleri kendin diz; Meselson ve Stahl’ın deneyiyle eşlenmenin yarı korunumlu olduğunu gör.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../nukleik-asitlerin-kesfi/">Nükleik Asitlerin Keşfi</a> (DNA’nın yapısı, A–T ve G–C eşleşmesi)</span>
+    <span>🔬 Eşlenmenin ardından bölünme: <a href="../mitoz/">Mitoz Bölünme</a></span>
+    <span>➡️ <b>Sonraki konu:</b> <a href="../protein-sentezi/">Protein Sentezi</a></span>
+    <span>🧪 Uygulama: <a href="../biyoteknoloji/">Biyoteknoloji</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="orijin"><span class="no">2</span>Orijin ve çatal</button>
+    <button data-adim="enzim"><span class="no">3</span>Görevli enzimler</button>
+    <button data-adim="catal"><span class="no">4</span>Replikasyon çatalı</button>
+    <button data-adim="esle"><span class="no">5</span>Sen eşle</button>
+    <button data-adim="modeller"><span class="no">6</span>Üç eşlenme modeli</button>
+    <button data-adim="meselson"><span class="no">7</span>Meselson–Stahl deneyi</button>
+    <button data-adim="hesap"><span class="no">8</span>Melezlik hesabı</button>
+    <button data-adim="sancar"><span class="no">9</span>Aziz Sancar ve DNA onarımı</button>
+    <button data-adim="sonuc"><span class="no">10</span>Sonuç</button>
+    <button data-adim="test"><span class="no">11</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="orijin">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ORİJİN -->
+  <section class="bolum" id="b-orijin">
+    <div class="kart">
+      <h2>DNA neden ve nereden eşlenir?</h2>
+      <p class="metin" style="margin-top:0">DNA, genetik bilgiyi hücrelere ve nesillere hücre bölüneceği zaman <b>kendini eşleyerek</b> aktarır. Bu eşlenmeye <b>replikasyon</b> denir. DNA’nın hem miktarı hem de özelliği ata hücreden oluşan yeni hücrelere bu şekilde aktarılır. Replikasyon tüm DNA’larda <b>replikasyon orijini</b> denilen başlangıç noktasından başlar. <span class="sayfa-no">(s. 27)</span></p>
+      <div class="iki" style="margin-top:12px">
+        <div>
+          <div class="sahne"><svg id="svg-orijin" viewBox="0 0 1000 430" role="img" aria-label="Prokaryotta halkasal DNA tek orijinden, ökaryotta doğrusal DNA çok sayıda orijinden eşlenir"></svg></div>
+          <div class="lejant"><span><i style="background:#1E3A8A"></i>Eşlenmemiş DNA</span><span><i style="background:#E8590C"></i>Eşlenmiş bölge</span><span><i style="background:#C92A2A;width:12px;height:12px;border-radius:50%;vertical-align:-1px"></i>Replikasyon orijini</span></div>
+        </div>
+        <div>
+          <div class="kd-alan">
+            <span class="kd-bas">Kitapta yok: orijin sayısı deneyi</span>
+            <label for="or-m" style="font-weight:700;display:block">Ökaryot DNA’sındaki orijin sayısı: <span id="or-m-yaz">1</span></label>
+            <input type="range" id="or-m" min="1" max="10" step="1" value="1">
+            <div class="satir"><button class="dugme ana" id="or-bas">▶ Eşlemeyi başlat</button></div>
+            <p class="durum" id="or-durum">Orijin sayısını seç ve eşlemeyi başlat. İki DNA da aynı anda eşlenmeye başlayacak.</p>
+            <p class="kitapdisi">Süreler temsilîdir, ezberlenmez. Ökaryot DNA’sı şekilde kısa çizildi; gerçekte prokaryot DNA’sından çok daha uzundur.</p>
+          </div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><b>Prokaryot</b> hücrelerde DNA <b>halkasal</b> olduğundan replikasyon bir noktadan (replikasyon orijini) başlayıp <b>iki yönde</b> ilerler ve DNA tamamen kopyalanıncaya kadar sürer.</p>
+        <p><b>Ökaryot</b> hücrelerde DNA’lar <b>doğrusaldır</b>. Ökaryotlardaki DNA molekülleri çok uzun olduğundan ve DNA polimerazların nükleotit ekleme hızı prokaryotlardakinden daha yavaş olduğundan ökaryot hücrelerde <b>fazla sayıda replikasyon orijini</b> oluşur. Bu nedenle DNA’nın replikasyonu kısa zamanda gerçekleşir. <span class="sayfa-no">(s. 27, Görsel 1.19)</span></p>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Prokaryot mu, ökaryot mu?</h3>
+      <p class="ince" style="margin:0">Her özellik hangi hücrenin DNA’sı için geçerli?</p>
+      <div class="siniflar" id="sinif-or"></div>
+      <p class="puan" id="sinif-or-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="enzim">Görevli enzimlere geç →</button></div>
+  </section>
+
+  <!-- 3. ENZİMLER -->
+  <section class="bolum" id="b-enzim">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Replikasyonda görevli enzimler</h2>
+          <div class="en-kap" id="en-kap">
+            <img src="catal.webp" alt="Replikasyon çatalı: sarmalı açan halka biçimli enzim, iki yeni zinciri ören enzimler, alttaki zincirde parçalar ve parçaları birleştiren enzim" width="1600" height="900">
+          </div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Lacivert: eski (kalıp) zincir · turuncu: yeni zincir.</p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Görseldeki parçaları sırayla seç. Her birinin replikasyondaki görevini oku. <span class="sayfa-no">(s. 27–28)</span></p>
+          <div class="serit" id="en-sec"></div>
+          <div class="en-detay" id="en-detay">Yukarıdan bir parça seç.</div>
+          <p class="uyari"><b>Karıştırma:</b> Helikaz DNA’yı yıkmaz, yalnızca iki zinciri birbirinden ayırır. DNA’nın <b>yıkımında</b> görev yapan enzim <b>DNaz</b>dır. <span class="sayfa-no">(s. 27)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Görev hangi enzimin?</h3>
+      <div class="siniflar" id="sinif-en"></div>
+      <p class="puan" id="sinif-en-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="catal">Replikasyon çatalını izle →</button></div>
+  </section>
+
+  <!-- 4. ÇATAL -->
+  <section class="bolum" id="b-catal">
+    <div class="kart">
+      <h2>Replikasyon çatalında neler olur?</h2>
+      <div class="serit" id="ct-serit"></div>
+      <div class="sahne"><svg id="svg-catal" viewBox="0 0 1000 500" role="img" aria-label="Replikasyon çatalı animasyonu"></svg></div>
+      <div class="lejant"><span><i style="background:#1E3A8A"></i>Eski (kalıp) zincir</span><span><i style="background:#E8590C"></i>Yeni zincir</span><span><i style="background:#3BB2B8"></i>Helikaz</span><span><i style="background:#9C6ADE"></i>DNA polimeraz</span><span><i style="background:#E8B730"></i>DNA ligaz</span></div>
+      <div class="altyazi" id="ct-yazi"></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme" id="ct-geri">◀ Geri</button>
+        <button class="dugme ana" id="ct-oynat">▶ Tekrar oynat</button>
+        <button class="dugme" id="ct-ileri">İleri ▶</button>
+      </div>
+      <p class="biliyor">💡 <b>Biliyor musunuz?</b> DNA’nın eşlenmesinin parçalı olarak gerçekleştiğini 1968 yılında Reiji Okazaki ve Tsuneko Okazaki bulmuştur. Buldukları parçalı yapılara “Okazaki parçaları” adını vermişlerdir. <span class="sayfa-no">(s. 28)</span></p>
+      <p class="biliyor">💡 <b>Bilgi kutusu:</b> DNA polimeraz enziminin aktivitesi için <b>Mg</b> elementi gereklidir. <span class="sayfa-no">(s. 28)</span> (Mg²⁺ iyonu burada DNA polimerazın <b>kofaktörüdür</b>, yani inorganik yardımcısıdır <span class="kd-etiket">kitapta yok</span>; kofaktör için <a href="../organik-bilesikler/" style="color:inherit;font-weight:700">Organik Bileşikler</a> sayfasındaki enzimler bölümüne bak.)</p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="catal-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="esle">Kendin eşle →</button></div>
+  </section>
+
+  <!-- 5. SEN EŞLE -->
+  <section class="bolum" id="b-esle">
+    <div class="kart">
+      <h2>DNA polimeraz sensin</h2>
+      <p class="metin" style="margin-top:0">Helikaz ana DNA’yı açtı. Ayrılan her iplik artık bir <b>kalıp</b>. Her kalıbın karşısına uygun nükleotidi getir: önce üstteki kalıp, sonra alttaki. <span class="sayfa-no">(s. 28)</span></p>
+      <div class="sahne esle-kap"><svg id="svg-esle" viewBox="0 0 900 420" role="img" aria-label="İki kalıp zincirin karşısına nükleotit dizme etkinliği" style="min-width:560px"></svg></div>
+      <div class="palet" id="es-palet">
+        <button data-b="A" style="color:#C92A2A">A</button>
+        <button data-b="T" style="color:#D9480F">T</button>
+        <button data-b="G" style="color:#2B8A3E">G</button>
+        <button data-b="C" style="color:#1C7ED6">C</button>
+        <button data-b="U" style="color:#9C36B5">U</button>
+        <button class="dugme" id="es-yeni" style="width:auto;font-size:15px">Yeni DNA</button>
+      </div>
+      <p class="durum" id="es-durum"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="modeller">Üç eşlenme modeline geç →</button></div>
+  </section>
+
+  <!-- 6. MODELLER -->
+  <section class="bolum" id="b-modeller">
+    <div class="kart">
+      <h2>DNA nasıl eşleniyor olabilir?</h2>
+      <div class="kd-alan">
+        <span class="kd-bas">Kitapta yok: korunumlu ve dağınık model</span>
+        <p class="metin" style="margin-top:0">1950’lerde DNA’nın eşlenme mekanizmasını açıklamaya çalışan <b>üç eşlenme modeli</b> (hipotez) vardı: <b>korunumlu</b>, <b>yarı korunumlu</b> ve <b>dağınık</b>. Kitap bunlardan yalnızca <b>yarı korunumlu</b> modeli anlatır. Diğer ikisini, Meselson ve Stahl’ın deneyinin neyi çürüttüğünü görmek için ekledik.</p>
+        <div class="serit" id="md-serit">
+          <button data-k="0" class="on">Ana DNA</button>
+          <button data-k="1">1. eşlenme</button>
+          <button data-k="2">2. eşlenme</button>
+        </div>
+        <div class="sahne"><svg id="svg-model" viewBox="0 0 1000 380" role="img" aria-label="Korunumlu, yarı korunumlu ve dağınık eşlenme modelleri"></svg></div>
+        <div class="lejant"><span><i style="background:#1E3A8A"></i>Ana DNA’dan gelen (eski) zincir</span><span><i style="background:#E8590C"></i>Yeni sentezlenen zincir</span></div>
+        <div class="tablo-kap">
+          <table class="ozet">
+            <thead><tr><th>Model</th><th>Fikri</th></tr></thead>
+            <tbody>
+              <tr><th>Korunumlu</th><td>Ana DNA hiç bozulmadan kalır; yeni DNA’nın iki zinciri de tamamen yenidir.</td></tr>
+              <tr><th>Yarı korunumlu</th><td>Her yeni DNA, ana DNA’nın zincirlerinden <b>birini</b> taşır, diğer zinciri yenidir.</td></tr>
+              <tr><th>Dağınık</th><td>Eski ve yeni parçalar her iki zincire de karışık olarak dağılır.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="kitapdisi">Kitapta yok, ezberlenmez: korunumlu ve dağınık modellerin adları. Sınavda bilmen gereken: DNA <b>yarı korunumlu</b> eşlenir.</p>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p>DNA kendini <b>yarı korunumlu</b> olarak eşler. DNA’nın her bir ipliğinin kalıp görevi yaparak yeni bir DNA ipliği oluşturmasına <b>yarı korunumlu eşlenme (semikonservatif)</b> denir. Bu eşlenme modeline göre oluşan DNA molekülleri DNA’nın ana zincirinden birini taşır. <span class="sayfa-no">(s. 28)</span></p>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="model-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="meselson">Meselson–Stahl deneyine geç →</button></div>
+  </section>
+
+  <!-- 7. MESELSON–STAHL -->
+  <section class="bolum" id="b-meselson">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Meselson ve Stahl’ın deneyi (1958)</h2>
+          <figure class="foto ana-foto">
+            <img src="meselson.webp" alt="Laboratuvar masasında bakteri kültürü şişeleri, santrifüj cihazı ve bantlı üç santrifüj tüpü" width="1600" height="900">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir. Bakteri kültürleri, santrifüj ve santrifüj tüpleri.</figcaption>
+          </figure>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Bakteriler normal azot (¹⁴N) ya da ağır azot (¹⁵N) içeren ortamlarda üretilebilir. Bakterilerin azot kaynağı yalnızca azot iyonlarıysa bu azot, yapısında azot bulunan moleküllere, özellikle de <b>DNA bazlarına</b> geçer.</p>
+            <p>¹⁵N ortamında üreyen bakterilerin DNA’sının yoğunluğu ¹⁴N ortamında üreyenlerinkinden fazladır. Bu yoğunluk farkı iki tip DNA’yı <b>santrifüjde ayırmayı</b> mümkün kılar: ağır DNA’nın çökelme hızı daha fazladır. <span class="sayfa-no">(s. 29–30)</span></p>
+            <p style="font-size:14.5px">İzotop: atom (proton) numaraları aynı, kütle numaraları farklı elementler. ¹⁴N ve ¹⁵N birbirinin izotopudur.</p>
+          </div>
+        </div>
+        <div>
+          <div class="ms-adim" id="ms-adim">
+            <button data-k="0" class="on"><b>Başlangıç</b>¹⁵N ortamı</button>
+            <button data-k="1" disabled><b>1. bölünme</b>20 dk · ¹⁴N</button>
+            <button data-k="2" disabled><b>2. bölünme</b>40 dk · ¹⁴N</button>
+          </div>
+          <div class="sahne"><svg id="svg-ms" viewBox="0 0 600 470" role="img" aria-label="Santrifüj tüplerinde DNA bantları"></svg></div>
+          <div class="lejant"><span><i style="background:#1E3A8A"></i>¹⁵N zincir (ağır)</span><span><i style="background:#E8590C"></i>¹⁴N zincir (hafif)</span><span><i style="background:#3B6FD8"></i>DNA bandı</span></div>
+          <div class="durum" id="ms-durum"></div>
+          <div class="ms-tahmin" id="ms-tahmin" hidden>
+            <button class="dugme" data-t="alt">Altta</button>
+            <button class="dugme" data-t="orta">Ortada</button>
+            <button class="dugme" data-t="ust">Üstte</button>
+            <button class="dugme" data-t="orta-ust">Ortada ve üstte</button>
+            <button class="dugme" data-t="alt-ust">Altta ve üstte</button>
+          </div>
+          <div class="satir" style="margin-top:10px"><button class="dugme ana" id="ms-sonraki">Bakterileri ¹⁴N ortamına al →</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="kd-alan" style="margin-top:0">
+        <span class="kd-bas">Kitapta yok: hangi model elendi?</span>
+        <div class="tablo-kap">
+          <table class="ozet" id="ms-tablo">
+            <thead><tr><th>Model</th><th>Deneyle</th><th>1. bölünmede beklenen</th><th>2. bölünmede beklenen</th></tr></thead>
+            <tbody>
+              <tr><th>Korunumlu</th><td class="bekle" data-m="k">?</td><td>Altta ve üstte (%50 – %50)</td><td>Altta %25, üstte %75</td></tr>
+              <tr><th>Yarı korunumlu</th><td class="bekle" data-m="y">?</td><td>Ortada (%100 melez)</td><td>Ortada %50, üstte %50</td></tr>
+              <tr><th>Dağınık</th><td class="bekle" data-m="d">?</td><td>Ortada (tek bant)</td><td>Orta ile üst arasında tek bant</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="kitap-metin" id="ms-kitap" hidden>
+        <span class="etiket">KİTAPTA</span>
+        <p>Meselson ve Stahl, bakteriler bir kez bölündüğünde DNA’ların tüpün <b>ortasında</b> bantlaştığını (%100 melez), iki kez bölündüğünde DNA’ların <b>%50’sinin ortada, %50’sinin üstte</b> bantlaştığını gördü. Böylece DNA eşlenirken bir zincirin <b>kalıp olarak kaldığını</b>, diğer zincirin ise ortamdaki nükleotitlerden <b>yeniden yapıldığını</b> gösterdiler. <span class="sayfa-no">(s. 30, Görsel 1.21–1.22)</span></p>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="hesap">Melezlik hesabına geç →</button></div>
+  </section>
+
+  <!-- 8. HESAP -->
+  <section class="bolum" id="b-hesap">
+    <div class="kart">
+      <h2>Kaç DNA melez olur?</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTAKİ ÖRNEK</span>
+        <p>Normal azotlu (¹⁴N) DNA içeren bir bakteri ağır azot (¹⁵N) içeren ortamda eşlenmeye bırakılıyor. Meydana gelen bakterilerde melezlik oranı nedir?</p>
+        <p><b>Cevap:</b> ¹⁴N iplikleri ¹⁵N ortamında bir kere eşlenirse <b>%100 melez</b> olur. <span class="sayfa-no">(s. 30)</span></p>
+      </div>
+      <p class="metin">İpucu: Ana DNA’nın iki eski zinciri hiç kaybolmaz; her bölünmede bu iki zincir ayrı iki DNA’ya gider. Bu yüzden kaç kez bölünürse bölünsün <b>yalnızca 2 DNA melezdir</b>.</p>
+      <div class="iki">
+        <div>
+          <div class="hs-soru" id="hs-soru"></div>
+          <div class="hs-sec" id="hs-sec"></div>
+          <div class="durum" id="hs-durum" hidden></div>
+          <div class="satir" style="margin-top:10px"><button class="dugme ana" id="hs-yeni">Yeni soru</button><span class="ince" id="hs-sayac"></span></div>
+        </div>
+        <div>
+          <div class="sahne"><svg id="svg-hs" viewBox="0 0 560 330" role="img" aria-label="Bölünmeler sonunda oluşan DNA'lar"></svg></div>
+          <div class="lejant"><span><i style="background:#1E3A8A"></i>¹⁵N zincir</span><span><i style="background:#E8590C"></i>¹⁴N zincir</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sancar">Aziz Sancar’a geç →</button></div>
+  </section>
+
+  <!-- 9. AZİZ SANCAR -->
+  <section class="bolum" id="b-sancar">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Aziz Sancar ve DNA onarımı</h2>
+          <figure class="foto ana-foto">
+            <img src="uv-onarim.webp" alt="Ultraviyole ışınlarının DNA'da hasar oluşturması ve bir enzimin hasarlı bölgeyi kesip çıkarması" width="1600" height="900">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir. Solda UV ışınlarının DNA’da oluşturduğu hasar, ortada hasarlı bölgeyi kesip çıkaran onarım enzimi.</figcaption>
+          </figure>
+          <p class="yonlendir">DNA polimeraz da eşlenme sırasında DNA ipliğinde oluşan <b>hataların onarılmasında</b> görev yapar. <span class="sayfa-no">(s. 28)</span></p>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA · OKUMA METNİ</span>
+            <p>Aziz Sancar 1946’da Mardin’in Savur ilçesinde doğdu. İstanbul Üniversitesi Tıp Fakültesinden birincilikle mezun oldu, bir süre Savur’da hekimlik yaptı. Teksas Üniversitesinde moleküler biyoloji doktorası yaptı, Yale’de ve North Carolina Üniversitesinde çalıştı. <b>DNA onarım mekanizmaları</b> konusundaki buluşlarıyla <b>2015 Nobel Kimya Ödülü</b>’ne layık görüldü.</p>
+            <p><b>Bilime katkılarından:</b></p>
+            <ul>
+              <li>UV ışınlarından hasar görmüş DNA’yı onaran <b>fotoliyaz</b> enziminin genini klonladı.</li>
+              <li>Bu enzimin hasarlı nükleotitleri çıkarırken çevresindeki <b>12 nükleotidi</b> de kesip attığını keşfetti.</li>
+              <li>Bakteri kromozomunun UV ile yok edilip plazmidin hücrede tek başına bırakıldığı <b>Maxicell</b> yöntemini geliştirdi.</li>
+              <li>Transkripsiyona bağlı DNA onarımını başlatan enzimi saflaştırıp mekanizmasını çözdü.</li>
+            </ul>
+            <p style="font-size:14.5px">“Memleketine faydalı olan, tüm dünyaya faydalı olur.” <span class="sayfa-no">(s. 31)</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hayatını sıraya koy</h3>
+      <div class="sira-liste" id="sira-sancar"></div>
+      <p class="durum" id="sira-sancar-durum">İlk olayı bul.</p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="sancar-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 10. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve öğrendiklerin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Özetle</h2>
+      <ul class="metin">
+        <li>Hücre bölüneceği zaman DNA kendini eşler (<b>replikasyon</b>); böylece DNA’nın miktarı ve özelliği yeni hücrelere aktarılır.</li>
+        <li>Replikasyon <b>replikasyon orijininden</b> başlar. Prokaryotta halkasal DNA’da <b>bir</b> orijin vardır, iki yönde ilerler. Ökaryotta DNA doğrusal ve çok uzun, DNA polimeraz daha yavaş olduğundan <b>çok sayıda</b> orijin oluşur.</li>
+        <li><b>Helikaz</b> hidrojen bağlarını fermuar gibi yıkar (ATP harcanır), <b>replikasyon çatalı</b> oluşur. DNA’yı yıkan enzim ise <b>DNaz</b>dır.</li>
+        <li><b>DNA polimeraz</b> kalıba uygun nükleotitleri ekler (Mg gerekir), hataları onarır. Yeni zincirlerden biri <b>kesintisiz</b>, diğeri <b>kesintili</b> sentezlenir (<b>Okazaki parçaları</b>).</li>
+        <li><b>DNA ligaz</b> Okazaki parçalarını fosfodiester bağlarıyla birleştirir (ATP harcanır).</li>
+        <li>Eşlenme <b>yarı korunumludur</b>: her yeni DNA bir eski, bir yeni zincir taşır. <b>Meselson ve Stahl</b> (1958) bunu ¹⁵N / ¹⁴N ve santrifüjle gösterdi: 1. bölünme %100 melez, 2. bölünme %50 melez, %50 hafif.</li>
+        <li><b>Aziz Sancar</b>: DNA onarım mekanizmaları, 2015 Nobel Kimya Ödülü.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 11. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">12. Sınıf Biyoloji · 1. Ünite: Genden Proteine · 1.1.4 DNA’nın Replikasyonu (DNA’nın Eşlenmesi), s. 27–31. Kavramlar ve sayfa numaraları MEB 12. sınıf Biyoloji ders kitabına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; şemalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function f(v) { return Math.round(v * 10) / 10; }
+function cl(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); }
+function yum(t) { t = cl(t); return t * t * (3 - 2 * t); }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function karistirBasit(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var BAZ_RENK = { A: '#C92A2A', T: '#D9480F', G: '#2B8A3E', C: '#1C7ED6', U: '#9C36B5' };
+var BAZ_AD = { A: 'Adenin', T: 'Timin', G: 'Guanin', C: 'Sitozin', U: 'Urasil' };
+var ESI = { A: 'T', T: 'A', G: 'C', C: 'G' };
+var ESKI = '#1E3A8A', YENI = '#E8590C';
+function rastgeleDizi(n) { var s = []; for (var i = 0; i < n; i++) s.push('ATGC'[Math.floor(Math.random() * 4)]); return s; }
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function siralayici(kapSel, durumSel, adimlar, adlar) {
+  var kap = $(kapSel), sira = 0, hata = 0, dizi;
+  adlar = adlar || 'basamak';
+  do { dizi = karistirBasit(adimlar.map(function (x, i) { return i; })); } while (dizi.every(function (x, i) { return x === i; }));
+  dizi.forEach(function (i) {
+    var b = document.createElement('button'); b.className = 'sira-b';
+    b.innerHTML = '<span class="n">?</span><span>' + adimlar[i] + '</span>';
+    b.addEventListener('click', function () {
+      if (b.classList.contains('dogru')) return;
+      var d = $(durumSel);
+      if (i === sira) {
+        sira++; b.classList.add('dogru'); b.querySelector('.n').textContent = sira;
+        if (sira === adimlar.length) { d.className = 'durum iyi'; d.textContent = '✓ Tamamlandı! ' + (hata ? hata + ' yanlış denemeyle bitirdin.' : 'Hiç yanlış yapmadın.'); }
+        else { d.className = 'durum'; d.textContent = sira + ' ' + adlar + ' yerinde. Sıradaki: ' + (sira + 1) + '.'; }
+      } else {
+        hata++; b.classList.add('yanlis'); setTimeout(function () { b.classList.remove('yanlis'); }, 650);
+        d.className = 'durum kotu'; d.textContent = 'Bu şimdi değil. ' + (sira + 1) + '. ' + adlar + ' ara.';
+      }
+    });
+    kap.appendChild(b);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function sorulariKur(sel, liste) { sikKaristir(liste); liste.forEach(function (q, i) { soruKur($(sel), q, i + 1); }); }
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin', catalGoruldu = false;
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (ad === 'catal' && !catalGoruldu) { catalGoruldu = true; ctOynat(0, true); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Bir DNA molekülü kendini eşlediğinde oluşan iki DNA’nın zincirleri için hangisi doğrudur?',
+    c: ['Biri tamamen eski, diğeri tamamen yeni zincirlerden oluşur', 'Her biri bir eski, bir yeni zincir taşır', 'Her zincirde eski ve yeni parçalar karışık bulunur', 'İkisinin de zincirleri tamamen yenidir'], d: 1,
+    a: 'DNA yarı korunumlu eşlenir: her yeni DNA, ana DNA’nın zincirlerinden birini taşır.', git: 'modeller' },
+  { s: 'Ökaryot hücrelerde DNA’nın eşlenmesi çok sayıda başlangıç noktasından (replikasyon orijini) başlar. Bunun nedeni nedir?',
+    c: ['Ökaryot DNA’sının halkasal olması', 'DNA’nın çok uzun ve DNA polimerazın daha yavaş olması; eşlenmenin kısa sürede bitmesi', 'Ökaryotlarda helikaz enziminin bulunmaması', 'Her orijinden farklı bir DNA çeşidi oluşması'], d: 1,
+    a: 'Ökaryot DNA’sı doğrusal ve çok uzundur, DNA polimeraz prokaryotlardakinden yavaştır; çok sayıda orijin replikasyonun kısa zamanda bitmesini sağlar.', git: 'orijin' },
+  { s: 'Kesintili sentezlenen yeni zincirdeki parçaları birbirine bağlayan enzim hangisidir?',
+    c: ['Helikaz', 'DNA polimeraz', 'DNA ligaz', 'DNaz'], d: 2,
+    a: 'Okazaki parçaları DNA ligaz tarafından fosfodiester bağlarıyla birleştirilir; bu sırada ATP harcanır.', git: 'catal' },
+  { s: 'DNA’sı ağır azot (¹⁵N) içeren bakteriler normal azotlu (¹⁴N) ortamda bir kez bölünüyor. DNA’lar santrifüj edilince bant tüpün neresinde oluşur?',
+    c: ['Tüpün altında', 'Tüpün ortasında', 'Tüpün üstünde', 'Altta ve üstte iki bant'], d: 1,
+    a: 'Her DNA bir ¹⁵N (eski) ve bir ¹⁴N (yeni) zincir taşır, yani %100 melezdir; bant tüpün ortasında oluşur.', git: 'meselson' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('orijin'); });
+
+/* =====================================================================
+   2. ORİJİN VE ÇATAL
+   ===================================================================== */
+var orM = 1, orAnim = null, orT = 0;
+var OR_PRO_SURE = 2.2;                       // prokaryot: tek orijin, hızlı polimeraz
+function orEuSure(m) { return 8 / m; }        // ökaryot: yavaş polimeraz, orijin sayısına bölünür
+function orCiz(t) {
+  var s = '';
+  // prokaryot
+  var cx = 230, cy = 230, r = 120;
+  s += yazi(cx, 40, 'Prokaryot', { b: 32, k: 1, r: '#16211C' }) + yazi(cx, 74, 'halkasal DNA · 1 orijin', { b: 23, r: '#5b6577' });
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + ESKI + '" stroke-width="14"/>';
+  var th = Math.PI * cl(t / OR_PRO_SURE);
+  if (th > 0.001) {
+    var x1 = cx + r * Math.sin(-th), y1 = cy - r * Math.cos(-th), x2 = cx + r * Math.sin(th), y2 = cy - r * Math.cos(th);
+    var buyuk = th > Math.PI / 2 ? 1 : 0;
+    if (th >= Math.PI - 0.001) s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + YENI + '" stroke-width="14"/>';
+    else s += '<path d="M' + f(x1) + ',' + f(y1) + ' A' + r + ',' + r + ' 0 ' + buyuk + ' 1 ' + f(x2) + ',' + f(y2) + '" fill="none" stroke="' + YENI + '" stroke-width="14" stroke-linecap="round"/>';
+    if (th < Math.PI - 0.001) s += '<circle cx="' + f(x1) + '" cy="' + f(y1) + '" r="9" fill="#fff" stroke="#16211C" stroke-width="3"/><circle cx="' + f(x2) + '" cy="' + f(y2) + '" r="9" fill="#fff" stroke="#16211C" stroke-width="3"/>';
+  }
+  s += '<circle cx="' + cx + '" cy="' + (cy - r) + '" r="10" fill="#C92A2A"/>';
+  s += yazi(cx, cy + 8, th > 0.001 && th < Math.PI - 0.001 ? 'iki yönde' : '', { b: 23, r: '#5b6577' });
+  s += yazi(cx, 400, th >= Math.PI - 0.001 ? '✓ Bitti: ' + OR_PRO_SURE.toFixed(1).replace('.', ',') + ' birim' : '', { b: 24, k: 1, r: '#2E7D3A' });
+  // ökaryot
+  var x0 = 500, x1e = 960, L = x1e - x0, y = 230;
+  s += yazi((x0 + x1e) / 2, 40, 'Ökaryot', { b: 32, k: 1 }) + yazi((x0 + x1e) / 2, 74, 'doğrusal DNA · ' + orM + ' orijin', { b: 23, r: '#5b6577' });
+  s += '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1e + '" y2="' + y + '" stroke="' + ESKI + '" stroke-width="14" stroke-linecap="round"/>';
+  var yari = (L / orM / 2) * cl(t / orEuSure(orM));
+  for (var j = 0; j < orM; j++) {
+    var ox = x0 + (j + 0.5) * L / orM, a = Math.max(x0, ox - yari), b = Math.min(x1e, ox + yari);
+    if (b - a > 1) {
+      var h = Math.min(26, (b - a) / 2.5);
+      s += '<path d="M' + f(a) + ',' + y + ' Q' + f((a + b) / 2) + ',' + f(y - h * 2) + ' ' + f(b) + ',' + y + ' Q' + f((a + b) / 2) + ',' + f(y + h * 2) + ' ' + f(a) + ',' + y + 'Z" fill="none" stroke="' + YENI + '" stroke-width="8"/>';
+    }
+    s += '<circle cx="' + f(ox) + '" cy="' + y + '" r="9" fill="#C92A2A"/>';
+  }
+  var bitti = t >= orEuSure(orM);
+  s += yazi((x0 + x1e) / 2, 330, orM > 1 ? 'Her orijinden iki yöne açılır' : 'Tek orijinden iki yöne', { b: 23, r: '#5b6577' });
+  s += yazi((x0 + x1e) / 2, 400, bitti ? '✓ Bitti: ' + orEuSure(orM).toFixed(1).replace('.', ',') + ' birim' : (t > 0 ? 'Geçen süre: ' + t.toFixed(1).replace('.', ',') + ' birim' : ''), { b: 24, k: 1, r: bitti ? '#2E7D3A' : '#16211C' });
+  s += '<line x1="460" y1="30" x2="460" y2="410" stroke="#DEE2E6" stroke-width="2"/>';
+  $('#svg-orijin').innerHTML = s;
+}
+function orBaslat() {
+  if (orAnim) cancelAnimationFrame(orAnim);
+  var t0 = performance.now(), son = Math.max(OR_PRO_SURE, orEuSure(orM));
+  var d = $('#or-durum'); d.className = 'durum'; d.textContent = 'Eşleniyor…';
+  (function a(z) {
+    orT = Math.min(son, (z - t0) / 1000); orCiz(orT);
+    if (orT < son) orAnim = requestAnimationFrame(a);
+    else {
+      var eu = orEuSure(orM);
+      d.className = 'durum iyi';
+      d.innerHTML = orM === 1 ? 'Tek orijinle ökaryot DNA’sı <b>' + eu.toFixed(1).replace('.', ',') + ' birimde</b> eşlendi. Prokaryottan çok daha uzun sürdü: DNA uzun, DNA polimeraz yavaş. Orijin sayısını artırıp tekrar dene.'
+        : orM + ' orijinle ökaryot DNA’sı <b>' + eu.toFixed(1).replace('.', ',') + ' birimde</b> eşlendi. Orijin sayısı arttıkça eşlenme süresi kısalır.' + (eu <= OR_PRO_SURE ? ' Artık prokaryotla yarışabiliyor!' : '');
+    }
+  })(t0);
+}
+$('#or-m').addEventListener('input', function () { orM = +this.value; $('#or-m-yaz').textContent = orM; orT = 0; if (orAnim) cancelAnimationFrame(orAnim); orCiz(0); var d = $('#or-durum'); d.className = 'durum'; d.textContent = 'Eşlemeyi başlat.'; });
+$('#or-bas').addEventListener('click', orBaslat);
+orCiz(0);
+siniflayici('#sinif-or', '#sinif-or-puan', [
+  ['DNA halkasaldır', 'p', 'Prokaryot hücrelerde DNA halkasaldır.'],
+  ['DNA doğrusaldır', 'o', 'Ökaryot hücrelerde DNA’lar doğrusaldır.'],
+  ['Tek replikasyon orijini vardır', 'p', 'Halkasal DNA’da replikasyon bir noktadan başlar.'],
+  ['Çok sayıda replikasyon orijini oluşur', 'o', 'Uzun DNA ve yavaş DNA polimeraz nedeniyle ökaryotlarda çok sayıda orijin oluşur.'],
+  ['DNA polimeraz daha hızlı nükleotit dizer', 'p', 'Prokaryotlardaki DNA polimeraz ökaryotlardakinden daha hızlıdır.'],
+  ['Replikasyon orijininden başlar', 'h', 'Replikasyon tüm DNA’larda replikasyon orijininden başlar.']
+], [['p', 'Prokaryot'], ['o', 'Ökaryot'], ['h', 'İkisi de']]);
+
+/* =====================================================================
+   3. ENZİMLER (görsel üzerinde işaretleme)
+   ===================================================================== */
+var ENZIM = [
+  { ad: 'Helikaz', x: 39.2, y: 50, m: 'DNA zincirinin karşılıklı iki ipliğini bir arada tutan <b>hidrojen bağlarını</b> fermuar gibi yıkar. Bu sırada <b>ATP harcanır</b>. Açılan bölgede <b>replikasyon çatalı</b> oluşur; ayrılan iplikler kalıp hâline gelir.', s: 's. 27–28' },
+  { ad: 'DNA polimeraz', x: 52.8, y: 33, x2: 54.7, y2: 70, m: 'Kalıp DNA zincirine <b>uygun nükleotitleri</b> ekleyerek yeni zinciri sentezler (A karşısına T, G karşısına C). Aktivitesi için <b>Mg</b> gerekir (Mg²⁺ iyonu enzimin kofaktörüdür <span class="kd-etiket">kitapta yok</span>). DNA ipliğinde oluşan <b>hataların onarılmasında</b> da görev yapar. İlk kez 1956’da <i>E. coli</i> bakterisinde tanımlandı.', s: 's. 28' },
+  { ad: 'Okazaki parçası', x: 68.3, y: 67, w: 9.5, h: 13, m: 'Çataldan uzaklaşan yönde sentezlenen yeni zincir <b>kesintili</b>, yani parçalar hâlinde sentezlenir. Bu parçalara <b>Okazaki parçaları</b> denir.', s: 's. 28' },
+  { ad: 'DNA ligaz', x: 75.3, y: 70, m: 'Okazaki parçalarını <b>fosfodiester bağlarıyla</b> birleştirir. Bu sırada <b>ATP harcanır</b>.', s: 's. 28' },
+  { ad: 'Eski (kalıp) zincir', x: 15, y: 50, w: 22, h: 22, m: 'Lacivert iplikler ana DNA’dan gelen zincirlerdir. Helikaz onları ayırınca her biri <b>kalıp</b> olur; karşısına yeni zincir sentezlenir.', s: 's. 28' },
+  { ad: 'Yeni zincir', x: 70, y: 35.3, w: 18, h: 6, m: 'Turuncu iplikler kalıba göre yeni sentezlenen zincirlerdir. Her yeni DNA bir eski, bir yeni zincir taşır: <b>yarı korunumlu eşlenme</b>.', s: 's. 28' }
+];
+(function () {
+  var sec = $('#en-sec');
+  ENZIM.forEach(function (e, i) {
+    var b = document.createElement('button'); b.textContent = e.ad;
+    b.addEventListener('click', function () {
+      sec.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      b.classList.add('bitti');
+      var kap = $('#en-kap'); kap.querySelectorAll('.halkaci').forEach(function (h) { h.remove(); });
+      [[e.x, e.y], [e.x2, e.y2]].forEach(function (p) {
+        if (p[0] == null) return;
+        var h = document.createElement('span'); h.className = 'halkaci'; h.style.left = p[0] + '%'; h.style.top = p[1] + '%';
+        if (e.w) { h.style.width = e.w + '%'; h.style.height = e.h + '%'; h.style.aspectRatio = 'auto'; h.style.borderRadius = '50%'; }
+        kap.appendChild(h);
+      });
+      $('#en-detay').innerHTML = '<h3>' + e.ad + '</h3>' + e.m + ' <span class="sayfa-no">(' + e.s + ')</span>';
+    });
+    sec.appendChild(b);
+  });
+})();
+siniflayici('#sinif-en', '#sinif-en-puan', [
+  ['Hidrojen bağlarını fermuar gibi yıkar, ATP harcar', 'h', 'Helikaz iki ipliği ayırır; bu sırada ATP harcanır.'],
+  ['Kalıp zincire uygun nükleotitleri ekler', 'p', 'DNA polimeraz yeni zinciri sentezler.'],
+  ['Okazaki parçalarını fosfodiester bağlarıyla birleştirir', 'l', 'DNA ligaz parçaları birleştirir; ATP harcanır.'],
+  ['DNA’yı yıkar (parçalar)', 'd', 'DNA’nın yıkımında DNaz enzimi görev yapar.'],
+  ['DNA ipliğindeki hataların onarılmasında görev yapar', 'p', 'DNA polimeraz hata onarımında da görev yapar.'],
+  ['Aktivitesi için Mg elementi gerekir', 'p', 'Kitaptaki bilgi kutusu: DNA polimeraz için Mg gereklidir.']
+], [['h', 'Helikaz'], ['p', 'DNA polimeraz'], ['l', 'DNA ligaz'], ['d', 'DNaz']]);
+
+/* =====================================================================
+   4. REPLİKASYON ÇATALI ANİMASYONU
+   ===================================================================== */
+var CT_N = 12, CT_W = 64, CT_X0 = 148, CT_PAR = 4;
+var ctUst = rastgeleDizi(CT_N), ctAlt = ctUst.map(function (b) { return ESI[b]; });
+var ctSira = [];   // kesintili zincirde nükleotitlerin eklenme sırası (sağdaki parça önce; parça içinde soldan sağa)
+for (var pj = CT_N / CT_PAR - 1; pj >= 0; pj--) for (var pi = pj * CT_PAR; pi < (pj + 1) * CT_PAR; pi++) ctSira.push(pi);
+var CT_FAZ = [
+  { ad: '1. Helikaz açar', sure: 4500, sy: 's. 27–28', m: '<b>Helikaz</b> enzimi DNA’nın iki ipliğini bir arada tutan zayıf <b>hidrojen bağlarını</b> fermuar gibi yıkar; bu sırada <b>ATP harcanır</b>. Açılma, her iki zincirde eşlerinden ayrılan bazların uçlarını açıkta bırakır. Ayrılan iplikler <b>kalıp</b> hâline gelir; ayrılan bölgeye <b>replikasyon çatalı</b> denir.' },
+  { ad: '2. Kesintisiz sentez', sure: 4500, sy: 's. 28', m: '<b>DNA polimeraz</b> kalıp zincire uygun nükleotitleri ekler. Yeni zincir yalnızca <b>5′ → 3′</b> yönünde uzayabilir. Üstteki yeni zincir çatalla <b>aynı yönde</b> ilerlediği için <b>kesintisiz</b> sentezlenir.' },
+  { ad: '3. Kesintili sentez', sure: 6000, sy: 's. 28', m: 'DNA’nın iki ipliği <b>antiparalel</b> olduğundan alttaki yeni zincir de 5′ → 3′ yönünde, yani <b>çataldan uzaklaşacak</b> şekilde sentezlenir. Bu zincir <b>kesintili</b>, parçalar hâlinde sentezlenir: <b>Okazaki parçaları</b>.' },
+  { ad: '4. Ligaz birleştirir', sure: 3500, sy: 's. 28', m: 'Okazaki parçaları <b>DNA ligaz</b> enzimi tarafından <b>fosfodiester bağlarıyla</b> birleştirilir. Bu sırada <b>ATP harcanır</b>.' },
+  { ad: '5. İki yeni DNA', sure: 1800, sy: 's. 28', m: 'Ayrılan zincirlerin her biri, kaybettiği eşinin yerine yeni bir zincir oluşturur. Birbirinin aynı iki DNA oluşur ve her biri ana DNA’nın zincirlerinden <b>birini</b> taşır: <b>yarı korunumlu eşlenme</b>.' }
+];
+var ctFaz = 0, ctT = 0, ctAnim = null, ctZincir = false;
+function ctDurum(faz, t) {
+  var st = { k: 0, nL: 0, nG: 0, lig: 0, son: 0 };
+  if (faz > 0) st.k = CT_N + 1; else st.k = t * (CT_N + 1);
+  if (faz > 1) st.nL = CT_N; else if (faz === 1) st.nL = t * CT_N;
+  if (faz > 2) st.nG = CT_N; else if (faz === 2) st.nG = t * CT_N;
+  if (faz > 3) st.lig = 2; else if (faz === 3) st.lig = t * 2.2;
+  if (faz === 4) st.son = t;
+  return st;
+}
+function cX(i) { return CT_X0 + i * CT_W; }
+function nukCiz(x, y1, y2, b, op) {
+  var h = y2 - y1, ust = Math.min(y1, y2);
+  return '<g' + (op != null && op < 1 ? ' opacity="' + f(op) + '"' : '') + '><rect x="' + f(x - 19) + '" y="' + f(ust) + '" width="38" height="' + f(Math.abs(h)) + '" rx="7" fill="' + BAZ_RENK[b] + '"/>' + yazi(x, ust + Math.abs(h) / 2 + 8, b, { b: 22, k: 1, r: '#fff' }) + '</g>';
+}
+function blob(x, y, rx, ry, renk, ad, ly) {
+  return '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="' + rx + '" ry="' + ry + '" fill="' + renk + '" fill-opacity=".55" stroke="' + renk + '" stroke-width="3"/>' + (ad ? yazi(x, ly, ad, { b: 17, k: 1, r: '#16211C' }) : '');
+}
+function ctCiz(faz, t) {
+  var st = ctDurum(faz, t), s = '', D = 118;
+  // açılma: sağdan sola. i. çiftin açıklığı
+  var ac = function (i) { return yum(cl(st.k - (CT_N - 1 - i))); };
+  var yU = function (i) { return 200 - D * ac(i); }, yA = function (i) { return 300 + D * ac(i); };
+  // eski omurgalar
+  var pU = [], pA = [], i;
+  for (i = 0; i < CT_N; i++) { pU.push([cX(i), yU(i)]); pA.push([cX(i), yA(i)]); }
+  var yolC = function (p, renk) { var d = 'M' + f(p[0][0] - CT_W / 2) + ',' + f(p[0][1]); p.forEach(function (q) { d += ' L' + f(q[0]) + ',' + f(q[1]); }); d += ' L' + f(p[p.length - 1][0] + CT_W / 2) + ',' + f(p[p.length - 1][1]); return '<path d="' + d + '" fill="none" stroke="' + renk + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'; };
+  s += yolC(pU, ESKI) + yolC(pA, ESKI);
+  for (i = 0; i < CT_N; i++) {
+    var a = ac(i), x = cX(i);
+    s += nukCiz(x, yU(i) + 4, yU(i) + 46, ctUst[i]) + nukCiz(x, yA(i) - 46, yA(i) - 4, ctAlt[i]);
+    if (a < 0.25) { var n = (ctUst[i] === 'A' || ctUst[i] === 'T') ? 2 : 3; for (var hb = 0; hb < n; hb++) { var hx = x - (n - 1) * 7 + hb * 14; s += '<line x1="' + hx + '" y1="' + f(yU(i) + 46) + '" x2="' + hx + '" y2="' + f(yA(i) - 46) + '" stroke="#333" stroke-width="2.5" stroke-dasharray="3 2" opacity="' + f(1 - a * 4) + '"/>'; } }
+  }
+  // 5'/3' uçları (eski)
+  var u = ac(0) > .5;
+  s += yazi(CT_X0 - CT_W / 2 - 24, yU(0) + 6, '5′', { b: 20, k: 1, r: ESKI }) + yazi(cX(CT_N - 1) + CT_W / 2 + 24, yU(CT_N - 1) + 6, '3′', { b: 20, k: 1, r: ESKI });
+  s += yazi(CT_X0 - CT_W / 2 - 24, yA(0) + 6, '3′', { b: 20, k: 1, r: ESKI }) + yazi(cX(CT_N - 1) + CT_W / 2 + 24, yA(CT_N - 1) + 6, '5′', { b: 20, k: 1, r: ESKI });
+  // yeni kesintisiz zincir (üst kalıbın altında): sağdan sola eklenir
+  var YLu = 200 - D + 46 + 52, YLa = 300 + D - 46 - 52;   // yeni omurga konumları: 180 / 320
+  var nL = Math.floor(st.nL), kL = st.nL - nL;
+  if (nL > 0) s += '<line x1="' + f(cX(CT_N - nL) - (nL === CT_N ? CT_W / 2 : 22)) + '" y1="' + YLu + '" x2="' + f(cX(CT_N - 1) + CT_W / 2) + '" y2="' + YLu + '" stroke="' + YENI + '" stroke-width="9" stroke-linecap="round"/>';
+  for (i = 0; i < Math.min(CT_N, nL + 1); i++) {
+    var ix = CT_N - 1 - i, op = 1, dy = 0;
+    if (i === nL) { if (kL <= 0) continue; op = kL; dy = (1 - kL) * 50; }
+    s += nukCiz(cX(ix), YLu - 46 + 4 + dy, YLu - 4 + dy, ESI[ctUst[ix]], op);
+  }
+  // yeni kesintili zincir (alt kalıbın üstünde)
+  var nG = Math.floor(st.nG), kG = st.nG - nG, kur = {};
+  ctSira.slice(0, nG).forEach(function (q) { kur[q] = 1; });
+  var lig = Math.floor(st.lig);
+  for (var pj2 = 0; pj2 < CT_N / CT_PAR; pj2++) {
+    var ids = []; for (i = pj2 * CT_PAR; i < (pj2 + 1) * CT_PAR; i++) if (kur[i]) ids.push(i);
+    if (!ids.length) continue;
+    var parcaNo = CT_N / CT_PAR - 1 - pj2;                 // 0: sağdaki (ilk) parça
+    var solBag = pj2 > 0 && (CT_N / CT_PAR - pj2) <= lig;  // soldaki boşluk ligazla kapandı mı
+    var sagBag = pj2 < CT_N / CT_PAR - 1 && (CT_N / CT_PAR - 1 - pj2) <= lig;
+    var x1 = cX(ids[0]) - (ids[0] === 0 ? CT_W / 2 : (solBag ? CT_W / 2 : 22));
+    var x2 = cX(ids[ids.length - 1]) + (ids[ids.length - 1] === CT_N - 1 ? CT_W / 2 : (sagBag ? CT_W / 2 : 22));
+    s += '<line x1="' + f(x1) + '" y1="' + YLa + '" x2="' + f(x2) + '" y2="' + YLa + '" stroke="' + YENI + '" stroke-width="9" stroke-linecap="round"/>';
+  }
+  ctSira.slice(0, Math.min(CT_N, nG + 1)).forEach(function (ix, sn) {
+    var op = 1, dy = 0;
+    if (sn === nG) { if (kG <= 0) return; op = kG; dy = -(1 - kG) * 50; }
+    s += nukCiz(cX(ix), YLa + 4 + dy, YLa + 46 + dy, ESI[ctAlt[ix]], op);
+  });
+  // yön okları ve uç etiketleri (yeni zincirler)
+  if (st.nL > 0) {
+    s += yazi(cX(CT_N - 1) + CT_W / 2 + 24, YLu + 6, '5′', { b: 20, k: 1, r: YENI });
+    if (st.nL >= CT_N) s += yazi(CT_X0 - CT_W / 2 - 24, YLu + 6, '3′', { b: 20, k: 1, r: YENI });
+    if (faz === 1) s += ok(cX(7), 222, cX(3), 222, YENI) + yazi(cX(5), 248, 'sentez yönü: kesintisiz', { b: 16, k: 1, r: YENI });
+  }
+  if (st.nG > 0) {
+    if (st.nG >= CT_N) s += yazi(CT_X0 - CT_W / 2 - 24, YLa + 6, '5′', { b: 20, k: 1, r: YENI }) + yazi(cX(CT_N - 1) + CT_W / 2 + 24, YLa + 6, '3′', { b: 20, k: 1, r: YENI });
+    if (faz === 2) { for (var pk = 0; pk < CT_N / CT_PAR; pk++) s += ok(cX(pk * CT_PAR) - 10, 284, cX(pk * CT_PAR + 3) + 10, 284, YENI); s += yazi(cX(5.5), 262, 'sentez yönü: kesintili (Okazaki parçaları)', { b: 16, k: 1, r: YENI }); }
+  }
+  // enzimler
+  if (faz === 0 && st.k > 0.2 && st.k < CT_N + 0.9) {
+    var hx2 = CT_X0 + (CT_N - 1 - st.k + 0.7) * CT_W;
+    hx2 = cl(hx2, CT_X0 - CT_W / 2, cX(CT_N - 1) + CT_W / 2);
+    s += blob(hx2, 250, 24, 74, '#3BB2B8', 'Helikaz', 470);
+  }
+  if (faz === 1 && st.nL < CT_N) { var px = cX(CT_N - 1 - Math.min(CT_N - 1, Math.floor(st.nL))); s += blob(px, YLu - 22, 36, 44, '#9C6ADE', 'DNA polimeraz', 40); }
+  if (faz === 2 && st.nG < CT_N) { var gx = cX(ctSira[Math.min(CT_N - 1, Math.floor(st.nG))]); s += blob(gx, YLa + 22, 36, 44, '#9C6ADE', 'DNA polimeraz', 470); }
+  if (faz === 3 && st.lig < 2) { var gi = Math.min(1, Math.floor(st.lig)); var lx = CT_X0 + ((CT_N / CT_PAR - 1 - gi) * CT_PAR - 0.5) * CT_W; s += blob(lx, YLa, 30, 30, '#E8B730', 'DNA ligaz', 262); }
+  if ((faz === 0 && t < 0.97) || (faz === 3 && t < 0.97)) s += '<g><rect x="820" y="10" width="170" height="40" rx="20" fill="#FFF4E6" stroke="#E8590C" stroke-width="2"/>' + yazi(905, 37, 'ATP harcanır', { b: 18, k: 1, r: '#A63E00' }) + '</g>';
+  if (faz === 4) {
+    var o = yum(t);
+    s += '<g opacity="' + f(o) + '"><rect x="300" y="222" width="400" height="56" rx="14" fill="#FFF5F5" stroke="#FFA8A8" stroke-width="2"/>' + yazi(500, 258, 'Her DNA = 1 eski + 1 yeni zincir', { b: 22, k: 1, r: '#C92A2A' });
+    s += yazi(20, 136, '1. DNA', { b: 16, k: 1, h: 'start', r: '#495057' }) + yazi(20, 372, '2. DNA', { b: 16, k: 1, h: 'start', r: '#495057' }) + '</g>';
+  }
+  $('#svg-catal').innerHTML = s;
+}
+function ok(x1, y1, x2, y2, renk) {
+  var a = Math.atan2(y2 - y1, x2 - x1), u = 12;
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2 - Math.cos(a) * 6) + '" y2="' + f(y2 - Math.sin(a) * 6) + '" stroke="' + renk + '" stroke-width="3.5"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - .45)) + ',' + f(y2 - u * Math.sin(a - .45)) + ' ' + f(x2 - u * Math.cos(a + .45)) + ',' + f(y2 - u * Math.sin(a + .45)) + '" fill="' + renk + '"/>';
+}
+function ctYazi() {
+  var z = CT_FAZ[ctFaz];
+  $('#ct-yazi').innerHTML = '<h3>' + z.ad + '</h3>' + z.m + ' <span class="sayfa-no">(' + z.sy + ')</span>';
+  document.querySelectorAll('#ct-serit button').forEach(function (b, k) { b.classList.toggle('on', k === ctFaz); });
+  $('#ct-geri').disabled = ctFaz === 0; $('#ct-ileri').disabled = ctFaz === CT_FAZ.length - 1;
+}
+function ctOynat(faz, zincir) {
+  if (ctAnim) cancelAnimationFrame(ctAnim);
+  ctFaz = faz; ctZincir = !!zincir; ctYazi();
+  var t0 = performance.now(), sure = CT_FAZ[faz].sure;
+  (function a(z) {
+    ctT = Math.min(1, (z - t0) / sure); ctCiz(ctFaz, ctT);
+    if (ctT < 1) ctAnim = requestAnimationFrame(a);
+    else {
+      ctAnim = null;
+      document.querySelectorAll('#ct-serit button')[ctFaz].classList.add('bitti');
+      if (ctZincir && ctFaz < CT_FAZ.length - 1) setTimeout(function () { if (ctZincir && aktifBolum === 'catal') ctOynat(ctFaz + 1, true); }, 900);
+    }
+  })(t0);
+}
+CT_FAZ.forEach(function (z, k) {
+  var b = document.createElement('button'); b.textContent = z.ad;
+  b.addEventListener('click', function () { ctOynat(k, false); });
+  $('#ct-serit').appendChild(b);
+});
+$('#ct-geri').addEventListener('click', function () { if (ctFaz > 0) ctOynat(ctFaz - 1, false); });
+$('#ct-ileri').addEventListener('click', function () { if (ctFaz < CT_FAZ.length - 1) ctOynat(ctFaz + 1, false); });
+$('#ct-oynat').addEventListener('click', function () { ctUst = rastgeleDizi(CT_N); ctAlt = ctUst.map(function (b) { return ESI[b]; }); document.querySelectorAll('#ct-serit button').forEach(function (b) { b.classList.remove('bitti'); }); ctOynat(0, true); });
+ctYazi(); ctCiz(0, 0);
+sorulariKur('#catal-sorular', [
+  { s: 'Yeni zincirlerden birinin kesintili (parçalı) sentezlenmesinin nedeni nedir?',
+    c: ['Helikazın zinciri parça parça açması', 'İki ipliğin antiparalel olması ve yeni zincirin yalnızca 5′ → 3′ yönünde uzayabilmesi', 'Ligazın zinciri kesmesi', 'Kalıp zincirin kısa olması'], d: 1,
+    a: 'DNA polimeraz yalnızca 5′ → 3′ yönünde ekleme yapar; antiparalel ipliklerden birinde bu yön çataldan uzaklaşır, sentez kesintili olur.' },
+  { s: 'Replikasyon sırasında ATP harcanan olaylar hangileridir?',
+    c: ['Helikazın hidrojen bağlarını yıkması ve ligazın parçaları birleştirmesi', 'Yalnızca DNaz’ın DNA’yı yıkması', 'Yalnızca kalıp zincirin ayrılmasından sonraki bekleme', 'Hiçbir aşamada ATP harcanmaz'], d: 0,
+    a: 'Kitapta: helikaz hidrojen bağlarını yıkarken ve DNA ligaz Okazaki parçalarını birleştirirken ATP harcanır.' },
+  { s: 'Kalıp zincirde 5′-ATGC-3′ dizisi varsa karşısına sentezlenen yeni zincir hangisidir?',
+    c: ['3′-TACG-5′', '3′-UACG-5′', '5′-ATGC-3′', '3′-GCAT-5′'], d: 0,
+    a: 'A–T, G–C eşleşir ve yeni zincir antiparaleldir: 3′-TACG-5′. Urasil DNA’da bulunmaz.' },
+  { s: 'Okazaki parçalarını birleştiren bağ ve enzim hangisidir?',
+    c: ['Hidrojen bağı – helikaz', 'Fosfodiester bağı – DNA ligaz', 'Peptit bağı – DNA polimeraz', 'Glikozit bağı – DNaz'], d: 1,
+    a: 'Okazaki parçaları DNA ligaz tarafından fosfodiester bağlarıyla birleştirilir.' }
+]);
+
+/* =====================================================================
+   5. SEN EŞLE
+   ===================================================================== */
+var ES_N = 6, esUst = [], esYeniU = [], esYeniA = [], esHata = 0;
+function esYeni() {
+  esUst = rastgeleDizi(ES_N); esYeniU = []; esYeniA = []; esHata = 0; esCiz();
+  var d = $('#es-durum'); d.className = 'durum'; d.textContent = 'Üstteki kalıbın karşısına soldan başlayarak nükleotit getir.';
+}
+function esAlt() { return esUst.map(function (b) { return ESI[b]; }); }
+function esCiz() {
+  var s = '', W = 100, x0 = 450 - (ES_N - 1) * W / 2, alt = esAlt();
+  var kut = function (x, y, b, bos, aktif) {
+    if (bos) return '<rect x="' + (x - 30) + '" y="' + y + '" width="60" height="64" rx="8" fill="#fff" stroke="' + (aktif ? '#5F3DC4' : '#ADB5BD') + '" stroke-width="' + (aktif ? 4 : 2) + '" stroke-dasharray="6 5"/>' + yazi(x, y + 42, '?', { b: 26, k: 1, r: '#ADB5BD' });
+    return '<rect x="' + (x - 30) + '" y="' + y + '" width="60" height="64" rx="8" fill="' + BAZ_RENK[b] + '"/>' + yazi(x, y + 43, b, { b: 28, k: 1, r: '#fff' });
+  };
+  var sir = function (y, renk) { return '<rect x="' + (x0 - 50) + '" y="' + (y - 6) + '" width="' + ((ES_N - 1) * W + 100) + '" height="12" rx="6" fill="' + renk + '"/>'; };
+  var uc = function (y, sol, sag, renk) { return yazi(x0 - 72, y + 7, sol, { b: 19, k: 1, r: renk }) + yazi(x0 + (ES_N - 1) * W + 72, y + 7, sag, { b: 19, k: 1, r: renk }); };
+  var tamU = esYeniU.length === ES_N, tamA = esYeniA.length === ES_N;
+  // 1. DNA: eski üst + yeni
+  s += yazi(20, 24, '1. kalıp', { b: 16, k: 1, h: 'start', r: '#495057' });
+  s += sir(40, ESKI) + uc(40, '5′', '3′', ESKI);
+  esUst.forEach(function (b, i) { var x = x0 + i * W; s += kut(x, 48, b) + kut(x, 122, esYeniU[i], !esYeniU[i], esYeniU.length === i); });
+  s += esYeniU.length ? sir(194, YENI) + uc(194, '3′', '5′', YENI) : sir(194, '#E9ECEF');
+  // 2. DNA: yeni + eski alt
+  s += yazi(20, 404, '2. kalıp', { b: 16, k: 1, h: 'start', r: '#495057' });
+  s += esYeniA.length ? sir(226, YENI) + uc(226, '5′', '3′', YENI) : sir(226, '#E9ECEF');
+  alt.forEach(function (b, i) { var x = x0 + i * W; s += kut(x, 234, esYeniA[i], !esYeniA[i], tamU && esYeniA.length === i) + kut(x, 308, b); });
+  s += sir(380, ESKI) + uc(380, '3′', '5′', ESKI);
+  if (tamU && tamA) s += '<rect x="330" y="200" width="240" height="20" rx="10" fill="#E6F4E6" stroke="#2E7D3A"/>' + yazi(450, 215, '✓ İki DNA birbirinin aynı', { b: 14, k: 1, r: '#1B5326' });
+  $('#svg-esle').innerHTML = s;
+}
+document.querySelectorAll('#es-palet button[data-b]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var ust = esYeniU.length < ES_N, i = ust ? esYeniU.length : esYeniA.length;
+    if (!ust && i >= ES_N) return;
+    var kalip = ust ? esUst[i] : esAlt()[i], dogru = ESI[kalip], d = $('#es-durum');
+    if (b.dataset.b === dogru) {
+      (ust ? esYeniU : esYeniA).push(dogru); esCiz();
+      if (esYeniA.length === ES_N) {
+        d.className = 'durum iyi';
+        d.innerHTML = '✓ Tamamlandı' + (esHata ? ' (' + esHata + ' yanlış deneme)' : ', hiç yanlış yok') + '. İki yeni DNA’nın da baz dizisi ana DNA ile aynı: <b>5′-' + esUst.join('') + '-3′</b>. Bak: her DNA’da bir <b style="color:' + ESKI + '">lacivert (eski)</b> ve bir <b style="color:' + YENI + '">turuncu (yeni)</b> zincir var. Her iplik kalıp görevi yaparak kendine yeni bir eş oluşturdu.';
+      } else if (esYeniU.length === ES_N && esYeniA.length === 0) { d.className = 'durum'; d.textContent = 'Üst kalıp tamam. Şimdi alttaki kalıbın karşısını doldur.'; }
+      else { d.className = 'durum'; d.textContent = 'Doğru. Sıradaki nükleotit.'; }
+    } else {
+      esHata++; b.classList.remove('sall'); void b.offsetWidth; b.classList.add('sall');
+      d.className = 'durum kotu';
+      d.innerHTML = b.dataset.b === 'U' ? 'Urasil (U) DNA’nın yapısında bulunmaz; yalnızca RNA’da bulunur.' : BAZ_AD[kalip] + ' (' + kalip + ') karşısına ' + BAZ_AD[b.dataset.b].toLowerCase() + ' gelmez. Eşleşme kuralı: A–T, G–C.';
+    }
+  });
+});
+$('#es-yeni').addEventListener('click', esYeni);
+esYeni();
+
+/* =====================================================================
+   6. ÜÇ MODEL
+   ===================================================================== */
+var mdNesil = 0;
+// zincir: dizi parçalar (0 eski, 1 yeni), 4 parça
+var MD = {
+  k: [[[[0, 0, 0, 0], [0, 0, 0, 0]]], [[[0, 0, 0, 0], [0, 0, 0, 0]], [[1, 1, 1, 1], [1, 1, 1, 1]]], [[[0, 0, 0, 0], [0, 0, 0, 0]], [[1, 1, 1, 1], [1, 1, 1, 1]], [[1, 1, 1, 1], [1, 1, 1, 1]], [[1, 1, 1, 1], [1, 1, 1, 1]]]],
+  y: [[[[0, 0, 0, 0], [0, 0, 0, 0]]], [[[0, 0, 0, 0], [1, 1, 1, 1]], [[1, 1, 1, 1], [0, 0, 0, 0]]], [[[0, 0, 0, 0], [1, 1, 1, 1]], [[1, 1, 1, 1], [1, 1, 1, 1]], [[1, 1, 1, 1], [1, 1, 1, 1]], [[1, 1, 1, 1], [0, 0, 0, 0]]]],
+  d: [[[[0, 0, 0, 0], [0, 0, 0, 0]]], [[[0, 1, 0, 1], [1, 0, 1, 0]], [[1, 0, 1, 0], [0, 1, 0, 1]]], [[[0, 1, 1, 1], [1, 1, 0, 1]], [[1, 0, 1, 1], [1, 1, 1, 0]], [[1, 1, 0, 1], [0, 1, 1, 1]], [[1, 1, 1, 0], [1, 0, 1, 1]]]]
+};
+function mdCiz() {
+  var s = '', SUT = [['k', 'Korunumlu', 330], ['y', 'Yarı korunumlu', 590], ['d', 'Dağınık', 850]];
+  var SAT = ['Ana DNA', '1. eşlenme', '2. eşlenme'];
+  SUT.forEach(function (c) { s += yazi(c[2], 34, c[1], { b: 22, k: 1, r: c[0] === 'y' ? '#2E7D3A' : '#16211C' }); });
+  for (var g = 0; g <= 2; g++) {
+    var y = 62 + g * 105;
+    s += yazi(20, y + 50, SAT[g], { b: 17, k: 1, h: 'start', r: g <= mdNesil ? '#495057' : '#CED4DA' });
+    if (g > 0) s += '<line x1="200" y1="' + (y - 12) + '" x2="980" y2="' + (y - 12) + '" stroke="#F1F3F5" stroke-width="2"/>';
+    if (g > mdNesil) continue;
+    SUT.forEach(function (c) {
+      var dnalar = MD[c[0]][g], n = dnalar.length, bas = c[2] - (n - 1) * 27;
+      dnalar.forEach(function (dna, k) {
+        var x = bas + k * 54;
+        dna.forEach(function (zin, z) {
+          zin.forEach(function (p, pi) { s += '<rect x="' + (x - 17 + z * 20) + '" y="' + (y + pi * 21) + '" width="14" height="21" fill="' + (p ? YENI : ESKI) + '"/>'; });
+        });
+        s += '<line x1="' + x + '" y1="' + (y + 6) + '" x2="' + x + '" y2="' + (y + 78) + '" stroke="#ADB5BD" stroke-width="4" stroke-dasharray="3 6"/>';
+      });
+    });
+  }
+  $('#svg-model').innerHTML = s;
+}
+seritBagla('#md-serit', function (k) { mdNesil = +k; mdCiz(); });
+mdCiz();
+sorulariKur('#model-sorular', [
+  { s: 'Yarı korunumlu modele göre bir DNA iki kez eşlenirse oluşan 4 DNA’dan kaçı ana DNA’ya ait bir zincir taşır?',
+    c: ['1', '2', '3', '4'], d: 1,
+    a: 'Ana DNA’nın iki zinciri hiç kaybolmaz; her biri bir DNA’da kalır: 2 DNA eski zincir taşır.' },
+  { s: '“Yarı korunumlu” adındaki “yarı” neyi anlatır?',
+    c: ['DNA’nın yarısının eşlenmesini', 'Her yeni DNA’da zincirlerden birinin (yarısının) ana DNA’dan korunmasını', 'Eşlenmenin yarıda kalmasını', 'Bazların yarısının değişmesini'], d: 1,
+    a: 'Her yeni DNA ana DNA’nın zincirlerinden birini taşır; DNA’nın yarısı korunmuş olur.' }
+]);
+
+/* =====================================================================
+   7. MESELSON–STAHL
+   ===================================================================== */
+var MS = [
+  { ad: 'Başlangıç', bant: ['alt'], dna: [[0, 0]], yuz: '%100 ağır', t: null,
+    m: 'Meselson ve Stahl <i>E. coli</i> bakterilerini DNA’ları ağır azot içerinceye kadar birçok nesil <b>¹⁵N</b> ortamında ürettiler. Bu DNA santrifüj edildiğinde tüpün <b>alt</b> kısmında bant oluşturur.' },
+  { ad: '1. bölünme', bant: ['orta'], dna: [[0, 1], [1, 0]], yuz: '%100 melez', t: 'orta',
+    m: 'Bakteriler ¹⁴N ortamında bir kez bölündü (20 dk). DNA’nın ¹⁵N taşıyan iki zinciri açıldı, karşılarına ortamdaki <b>¹⁴N</b> nükleotitlerden yeni zincir yapıldı. DNA’ların <b>%100’ü melez</b>: bant tüpün <b>ortasında</b>.' },
+  { ad: '2. bölünme', bant: ['orta', 'ust'], dna: [[0, 1], [1, 1], [1, 1], [1, 0]], yuz: '%50 melez, %50 hafif', t: 'orta-ust',
+    m: 'Melez DNA’lı bakteriler ¹⁴N ortamında bir kez daha bölündü (40 dk). DNA’ların <b>%50’si melez</b> (ortada), <b>%50’si ¹⁴N</b> (hafif, üstte) bant oluşturdu.' }
+];
+var msAsama = 0, msGoster = 0, msTahminAcik = false;
+function msCiz() {
+  var s = '', YB = { ust: 214, orta: 290, alt: 366 };
+  s += '<line x1="40" y1="' + YB.ust + '" x2="500" y2="' + YB.ust + '" stroke="#DEE2E6" stroke-dasharray="6 6"/><line x1="40" y1="' + YB.orta + '" x2="500" y2="' + YB.orta + '" stroke="#DEE2E6" stroke-dasharray="6 6"/><line x1="40" y1="' + YB.alt + '" x2="500" y2="' + YB.alt + '" stroke="#DEE2E6" stroke-dasharray="6 6"/>';
+  s += yazi(500, YB.ust + 7, 'hafif', { b: 20, k: 1, h: 'start', r: '#495057' }) + yazi(500, YB.orta + 7, 'melez', { b: 20, k: 1, h: 'start', r: '#495057' }) + yazi(500, YB.alt + 7, 'ağır', { b: 20, k: 1, h: 'start', r: '#495057' });
+  MS.forEach(function (a, k) {
+    var x = 110 + k * 150, gor = k < msGoster || (k === msGoster && !msTahminAcik), aktif = k === msAsama;
+    s += yazi(x, 30, a.ad, { b: 21, k: 1, r: k <= msAsama ? '#16211C' : '#CED4DA' });
+    // DNA ikonları
+    if (gor) {
+      var n = a.dna.length, bas = x - (n - 1) * 15;
+      a.dna.forEach(function (d, i) { var dx = bas + i * 30; s += '<rect x="' + (dx - 10) + '" y="48" width="9" height="56" rx="3" fill="' + (d[0] ? YENI : ESKI) + '"/><rect x="' + (dx + 1) + '" y="48" width="9" height="56" rx="3" fill="' + (d[1] ? YENI : ESKI) + '"/>'; });
+    }
+    // tüp
+    s += '<path d="M' + (x - 34) + ',130 L' + (x - 34) + ',390 Q' + (x - 34) + ',424 ' + x + ',424 Q' + (x + 34) + ',424 ' + (x + 34) + ',390 L' + (x + 34) + ',130" fill="' + (aktif ? '#F3F8FF' : '#F8F9FA') + '" stroke="' + (aktif ? '#3B6FD8' : '#868E96') + '" stroke-width="' + (aktif ? 4 : 3) + '"/>';
+    s += '<rect x="' + (x - 31) + '" y="160" width="62" height="250" fill="#EAF2FB" opacity=".6"/>';
+    if (gor) a.bant.forEach(function (b) { s += '<rect x="' + (x - 30) + '" y="' + (YB[b] - 8) + '" width="60" height="16" rx="5" fill="#3B6FD8"/>'; });
+    else if (k <= msAsama) s += yazi(x, 300, '?', { b: 40, k: 1, r: '#ADB5BD' });
+    if (gor) s += yazi(x, 454, a.yuz, { b: a.yuz.length > 12 ? 15 : 18, k: 1, r: '#16211C' });
+  });
+  $('#svg-ms').innerHTML = s;
+}
+function msYaz() {
+  var a = MS[msAsama], d = $('#ms-durum');
+  document.querySelectorAll('#ms-adim button').forEach(function (b, k) { b.disabled = k > msGoster; b.classList.toggle('on', k === msAsama); b.classList.toggle('bitti', k < msGoster || (k === msGoster && !msTahminAcik)); });
+  $('#ms-tahmin').hidden = !(msTahminAcik && msAsama === msGoster);
+  if (msTahminAcik && msAsama === msGoster) { d.className = 'durum'; d.innerHTML = '<b>Tahmin et:</b> ' + (msAsama === 1 ? '¹⁵N’li bakteriler ¹⁴N ortamında bir kez bölündü.' : 'Bakteriler ¹⁴N ortamında ikinci kez bölündü.') + ' Santrifüjde DNA bandı tüpün neresinde oluşur?'; }
+  else { d.className = 'durum'; d.innerHTML = a.m + ' <span class="sayfa-no">(s. 29–30)</span>'; }
+  var sn = $('#ms-sonraki');
+  sn.hidden = msTahminAcik || msGoster >= 2 || msAsama !== msGoster;
+  sn.textContent = msGoster === 0 ? 'Bakterileri ¹⁴N ortamına al, bir kez böl →' : 'Bir kez daha böl (40 dk) →';
+  msCiz();
+}
+function msTablo() {
+  var td = function (m) { return document.querySelector('#ms-tablo td[data-m="' + m + '"]'); };
+  if (msGoster >= 1 && !(msGoster === 1 && msTahminAcik)) { td('k').className = 'red'; td('k').textContent = '✗ 1. bölünmede elendi (ortada tek bant çıktı)'; }
+  var ikinci = msGoster >= 2 && !msTahminAcik;
+  if (ikinci) { td('d').className = 'red'; td('d').textContent = '✗ 2. bölünmede elendi (iki ayrı bant çıktı)'; td('y').className = 'ok'; td('y').textContent = '✓ Sonuçlarla uyumlu'; $('#ms-kitap').hidden = false; }
+  else if (msGoster >= 1 && !(msGoster === 1 && msTahminAcik)) { td('y').className = 'bekle'; td('y').textContent = 'Hâlâ olası'; td('d').className = 'bekle'; td('d').textContent = 'Hâlâ olası'; }
+}
+$('#ms-sonraki').addEventListener('click', function () { msGoster++; msAsama = msGoster; msTahminAcik = true; msYaz(); });
+document.querySelectorAll('#ms-adim button').forEach(function (b) { b.addEventListener('click', function () { var k = +b.dataset.k; if (k > msGoster) return; msAsama = k; msYaz(); }); });
+document.querySelectorAll('#ms-tahmin button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var a = MS[msAsama], dm = b.dataset.t === a.t;
+    msTahminAcik = false; msYaz(); msTablo();
+    var d = $('#ms-durum'); d.className = 'durum ' + (dm ? 'iyi' : 'kotu');
+    d.innerHTML = (dm ? '✓ Tahminin doğru. ' : '✗ Tahminin: ' + b.textContent.toLowerCase() + '. ') + a.m + ' <span class="sayfa-no">(s. 29–30)</span>';
+  });
+});
+msYaz();
+
+/* =====================================================================
+   8. MELEZLİK HESABI
+   ===================================================================== */
+var hsSay = 0, hsDogru = 0;
+function hsDnaCiz(n, agirdan) {
+  // agirdan: başlangıç ¹⁵N DNA (eski = ¹⁵N lacivert), yoksa başlangıç ¹⁴N (eski = ¹⁴N turuncu, yeni = ¹⁵N lacivert)
+  var top = Math.pow(2, n), s = '', eskiR = agirdan ? ESKI : YENI, yeniR = agirdan ? YENI : ESKI;
+  var kolon = Math.min(8, top), satir = Math.ceil(top / kolon), w = 54, bas = 280 - (kolon - 1) * w / 2;
+  s += yazi(280, 30, n + ' bölünme sonunda ' + top + ' DNA', { b: 19, k: 1 });
+  for (var i = 0; i < top; i++) {
+    var c = i % kolon, r = Math.floor(i / kolon), x = bas + c * w, y = 60 + r * 120;
+    var melez = i === 0 || i === top - 1;
+    var z1 = i === 0 ? eskiR : yeniR, z2 = i === top - 1 ? eskiR : yeniR;
+    s += '<rect x="' + (x - 13) + '" y="' + y + '" width="11" height="80" rx="3" fill="' + z1 + '"/><rect x="' + (x + 2) + '" y="' + y + '" width="11" height="80" rx="3" fill="' + z2 + '"/>';
+    s += yazi(x, y + 100, melez ? 'melez' : (agirdan ? 'hafif' : 'ağır'), { b: 13.5, k: melez, r: melez ? '#C92A2A' : '#495057' });
+  }
+  $('#svg-hs').setAttribute('viewBox', '0 0 560 ' + (70 + satir * 120));
+  $('#svg-hs').innerHTML = s;
+}
+function hsSoru() {
+  var n = 1 + Math.floor(Math.random() * 3), agirdan = Math.random() < 0.6, top = Math.pow(2, n);
+  var ortam = agirdan ? '¹⁴N' : '¹⁵N', bas = agirdan ? '¹⁵N' : '¹⁴N', saf = agirdan ? 'yalnız ¹⁴N içeren (hafif)' : 'yalnız ¹⁵N içeren (ağır)';
+  var tur = Math.floor(Math.random() * 4), soru, dogru, sec, aciklama;
+  var yuz = function (v) { return '%' + String(Math.round(v * 1000) / 10).replace('.', ','); };
+  var giris = 'DNA’sı yalnızca <b>' + bas + '</b> içeren bir bakteri <b>' + ortam + '</b> ortamına alınıyor ve <b>' + n + ' kez</b> bölünüyor (DNA ' + n + ' kez eşleniyor). ';
+  if (tur === 0) { soru = giris + 'Toplam kaç DNA molekülü oluşur?'; dogru = String(top); sec = [top, top * 2, n * 2, top + 1].map(String); aciklama = 'Her eşlenmede DNA sayısı iki katına çıkar: 2<sup>' + n + '</sup> = ' + top + '.'; }
+  else if (tur === 1) { soru = giris + 'Oluşan DNA’ların yüzde kaçı melezdir?'; dogru = yuz(2 / top); sec = [yuz(2 / top), yuz(1 / top), yuz(1 - 2 / top || 0.5), '%100']; aciklama = 'Ana DNA’nın 2 eski zinciri 2 ayrı DNA’da kalır: ' + top + ' DNA’dan 2’si melez → ' + yuz(2 / top) + '.'; }
+  else if (tur === 2) { soru = giris + 'Oluşan DNA’ların yüzde kaçı ' + saf + ' DNA’dır?'; dogru = yuz(1 - 2 / top); sec = [yuz(1 - 2 / top), yuz(2 / top), yuz(1 / top), '%100']; aciklama = top + ' DNA’dan 2’si melez, geri kalan ' + (top - 2) + ' DNA’nın iki zinciri de ortamdaki ' + ortam + ' ile yapıldı → ' + yuz(1 - 2 / top) + '.'; }
+  else { soru = giris + 'Oluşan DNA’lardaki toplam ' + (top * 2) + ' zincirden kaçı <b>' + bas + '</b> içerir?'; dogru = '2'; sec = ['2', String(top), '1', String(top * 2 - 2)]; aciklama = 'Başlangıçtaki iki zincir hiç kaybolmaz ve yeniden yapılmaz; ' + bas + ' içeren zincir sayısı her zaman 2’dir.'; }
+  sec = sec.filter(function (x, i, d) { return d.indexOf(x) === i; });
+  var ek = (tur === 1 || tur === 2) ? ['%0', '%50', '%75', '%12,5', '%25', '%87,5'] : ['3', '4', '6', '8', '16'];
+  while (sec.length < 4) { var e = ek[Math.floor(Math.random() * ek.length)]; if (sec.indexOf(e) < 0) sec.push(e); }
+  sec = karistirBasit(sec.slice(0, 4)); if (sec.indexOf(dogru) < 0) sec[0] = dogru;
+  $('#hs-soru').innerHTML = soru + (n === 3 ? ' <span class="kd-etiket">3. bölünme kitapta yok; mantık aynı</span>' : '');
+  var kap = $('#hs-sec'); kap.innerHTML = '';
+  $('#hs-durum').hidden = true; $('#svg-hs').setAttribute('viewBox', '0 0 560 190'); $('#svg-hs').innerHTML = yazi(280, 100, 'Cevabını seç, DNA’lar burada görünecek.', { b: 18, r: '#868E96' });
+  sec.forEach(function (c) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.style.textAlign = 'center'; b.textContent = c;
+    b.addEventListener('click', function () {
+      if (kap.dataset.bitti) return; kap.dataset.bitti = '1';
+      var dm = c === dogru; hsSay++; if (dm) hsDogru++;
+      kap.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.textContent === dogru) x.classList.add('dogru'); });
+      if (!dm) b.classList.add('yanlis');
+      var d = $('#hs-durum'); d.hidden = false; d.className = 'durum ' + (dm ? 'iyi' : 'kotu'); d.innerHTML = (dm ? '✓ Doğru. ' : '✗ Doğrusu: <b>' + dogru + '</b>. ') + aciklama;
+      $('#hs-sayac').textContent = hsDogru + ' / ' + hsSay + ' doğru';
+      hsDnaCiz(n, agirdan);
+    });
+    kap.appendChild(b);
+  });
+  delete kap.dataset.bitti;
+}
+$('#hs-yeni').addEventListener('click', hsSoru);
+hsSoru();
+
+/* =====================================================================
+   9. AZİZ SANCAR
+   ===================================================================== */
+siralayici('#sira-sancar', '#sira-sancar-durum', [
+  '1946: Mardin’in Savur ilçesinde doğdu',
+  'İstanbul Üniversitesi Tıp Fakültesinden birincilikle mezun oldu',
+  'Savur’da bir süre hekimlik yaptı',
+  'Teksas Üniversitesinde moleküler biyoloji doktorasına başladı',
+  'Yale Üniversitesinde araştırmalarını sürdürdü',
+  'North Carolina Üniversitesinde çalışmaya başladı',
+  '2015: DNA onarım mekanizmalarıyla Nobel Kimya Ödülü’nü aldı'
+], 'olay');
+sorulariKur('#sancar-sorular', [
+  { s: 'Aziz Sancar 2015 Nobel Kimya Ödülü’nü hangi konudaki buluşlarıyla almıştır?',
+    c: ['DNA’nın ikili sarmal yapısı', 'DNA onarım mekanizmaları', 'Protein sentezi', 'Transformasyon'], d: 1,
+    a: 'Aziz Sancar DNA onarım mekanizmaları konusundaki buluşlarıyla 2015 Nobel Kimya Ödülü’ne layık görüldü.' },
+  { s: 'Aziz Sancar’ın genini klonladığı fotoliyaz enzimi ne yapar?',
+    c: ['DNA’yı eşler', 'UV ışınlarından hasar görmüş DNA’yı onarır', 'Okazaki parçalarını birleştirir', 'DNA’yı yıkar'], d: 1,
+    a: 'Fotoliyaz, bakterilerde UV (morötesi) ışımadan hasar görmüş DNA’yı onaran enzimdir.' }
+]);
+
+/* =====================================================================
+   10. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   11. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'DNA’nın eşlenmesinin başladığı noktaya ne denir?',
+    c: ['Replikasyon çatalı', 'Replikasyon orijini', 'Okazaki parçası', 'Sentromer'], d: 1,
+    a: 'Replikasyon tüm DNA’larda replikasyon orijini denilen başlangıç noktasından başlar.' },
+  { s: 'Prokaryot ve ökaryot hücrelerdeki replikasyon için hangisi doğrudur?',
+    c: ['Prokaryotta doğrusal DNA’da çok sayıda orijin vardır', 'Prokaryotta halkasal DNA’da tek orijinden başlar, iki yönde ilerler', 'Ökaryotta DNA polimeraz daha hızlıdır', 'Ökaryotta replikasyon tek orijinden başlar'], d: 1,
+    a: 'Prokaryotta DNA halkasaldır, tek orijinden iki yönde ilerler; ökaryotta doğrusal ve uzun DNA’da çok sayıda orijin oluşur.' },
+  { s: 'Helikaz enzimi için hangisi doğrudur?',
+    c: ['DNA’yı parçalayarak yıkar', 'Hidrojen bağlarını yıkarak iki ipliği ayırır, ATP harcar', 'Okazaki parçalarını birleştirir', 'Yeni zincire nükleotit ekler'], d: 1,
+    a: 'Helikaz hidrojen bağlarını fermuar gibi yıkar; ATP harcanır. DNA’yı yıkan enzim DNaz’dır.' },
+  { s: 'DNA eşlenmesinde görev alan üç enzim hangileridir? (kitap, bölüm sonu C.5)',
+    c: ['Helikaz, DNA polimeraz, DNA ligaz', 'RNA polimeraz, helikaz, DNaz', 'DNaz, ligaz, proteaz', 'DNA polimeraz, RNA polimeraz, lipaz'], d: 0,
+    a: 'DNA eşlenmesinde helikaz, DNA polimeraz ve DNA ligaz enzimleri görev alır.' },
+  { s: 'DNA polimeraz için hangisi <u>yanlıştır</u>?',
+    c: ['Kalıp zincire uygun nükleotitleri ekler', 'Aktivitesi için Mg gerekir', 'DNA ipliğindeki hataların onarımında görev yapar', 'Hidrojen bağlarını yıkarak çatalı oluşturur'], d: 3,
+    a: 'Hidrojen bağlarını yıkıp çatalı oluşturan enzim helikazdır.' },
+  { s: 'Kesintili sentezlenen yeni zincirdeki parçalara ne ad verilir?',
+    c: ['Nükleozit', 'Okazaki parçaları', 'Plazmit', 'Kodon'], d: 1,
+    a: '1968’de Reiji ve Tsuneko Okazaki bu parçalı yapılara Okazaki parçaları adını verdi.' },
+  { s: 'Okazaki parçaları hangi enzimle ve hangi bağla birleştirilir?',
+    c: ['Helikaz – hidrojen bağı', 'DNA ligaz – fosfodiester bağı', 'DNA polimeraz – peptit bağı', 'DNaz – glikozit bağı'], d: 1,
+    a: 'DNA ligaz parçaları fosfodiester bağlarıyla birleştirir; ATP harcanır.' },
+  { s: 'DNA molekülü kendini ………… olarak eşler. Boşluğa ne gelir? (kitap, bölüm sonu C.7)',
+    c: ['korunumlu', 'yarı korunumlu', 'dağınık', 'kesintisiz'], d: 1,
+    a: 'Her iplik kalıp görevi yaparak yeni bir iplik oluşturur: yarı korunumlu eşlenme.' },
+  { s: 'Meselson ve Stahl, ¹⁵N’li DNA taşıyan bakterileri ¹⁴N ortamında iki kez böldürdü. Santrifüj sonucu hangisidir?',
+    c: ['%100 ortada', '%50 ortada, %50 üstte', '%50 altta, %50 üstte', '%100 üstte'], d: 1,
+    a: 'İkinci bölünmede DNA’ların %50’si melez (ortada), %50’si hafif ¹⁴N (üstte) bant oluşturur.' },
+  { s: 'Normal azotlu (¹⁴N) DNA içeren bir bakteri ¹⁵N ortamında bir kez eşleniyor. Oluşan DNA’lar için hangisi doğrudur?',
+    c: ['%100 ağır', '%100 melez', '%50 melez, %50 hafif', '%100 hafif'], d: 1,
+    a: 'Kitaptaki örnek: ¹⁴N iplikleri ¹⁵N ortamında bir kez eşlenirse %100 melez olur.' },
+  { s: '¹⁵N’li bir DNA, ¹⁴N ortamında 3 kez eşleniyor. Oluşan DNA’lardan kaçı melezdir?',
+    c: ['1', '2', '4', '8'], d: 1,
+    a: '2³ = 8 DNA oluşur; ana DNA’nın 2 eski zinciri 2 ayrı DNA’da kalır: 2 melez, 6 hafif.' },
+  { s: 'Meselson–Stahl deneyinde ¹⁴N ve ¹⁵N’li DNA’ların santrifüjle ayrılabilmesini sağlayan nedir?',
+    c: ['Renklerinin farklı olması', 'Yoğunluklarının farklı olması', 'Baz dizilerinin farklı olması', 'Uzunluklarının farklı olması'], d: 1,
+    a: '¹⁵N’li DNA daha yoğundur; çökelme hızı farkı iki tip DNA’yı santrifüjde ayırır.' },
+  { s: 'DNA onarım mekanizmaları üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü’nü alan Türk bilim insanı kimdir?',
+    c: ['Aziz Sancar', 'Cahit Arf', 'Gazi Yaşargil', 'Ali Kuşçu'], d: 0,
+    a: 'Aziz Sancar (Savur, 1946), DNA onarım mekanizmaları konusundaki buluşlarıyla 2015 Nobel Kimya Ödülü’nü aldı.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+// Kontrol için: #bolum=catal  ·  #catal=3,1 (faz, t)
+(function () {
+  var b = location.hash.match(/bolum=(\w+)/);
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1]);
+  var c = location.hash.match(/catal=(\d),([\d.]+)/);
+  if (c) { if (ctAnim) cancelAnimationFrame(ctAnim); ctZincir = false; ctFaz = +c[1]; ctYazi(); ctCiz(ctFaz, +c[2]); }
+})();
+</script>
+</body>
+</html>

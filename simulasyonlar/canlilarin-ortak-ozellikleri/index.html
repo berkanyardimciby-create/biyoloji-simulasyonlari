@@ -777,7 +777,7 @@ var TAHMIN = [
   { s: 'Ateş büyür, yayılır, oksijen kullanır ve duman çıkarır. Ateş canlı mıdır?',
     c: ['Evet; büyüyüp oksijen kullandığı için canlıdır', 'Hayır; hücresel yapısı, metabolizması ve iç dengesi yoktur', 'Yalnızca yanarken canlıdır', 'Evet; çünkü hareket eder'], d: 1,
     a: 'Canlı sayılmak için ortak özelliklerin hepsi gerekir. Ateş bazı özelliklere benziyor gibi görünür; ama hücrelerden oluşmaz, metabolizması ve homeostazisi yoktur.', git: 'canli' },
-  { s: 'Bir canlının kendi yaşamını sürdürmesi için hangisi zorunlu değildir?',
+  { s: 'Bir canlının kendi yaşamını sürdürmesi için hangisi zorunlu <u>değildir</u>?',
     c: ['Beslenme', 'Boşaltım', 'Enerji üretimi', 'Üreme'], d: 3,
     a: 'Üreme neslin devamı için zorunludur ama canlının kendi yaşamını sürdürmesi için zorunlu değildir.', git: 'ureme' },
   { s: 'Bir çam ağacı ile bir kedi yaşamları boyunca nasıl büyür?',
@@ -1380,7 +1380,7 @@ var UREME_YAZI = {
 };
 seritBagla('#ureme-serit', function (k) { $('#ureme-ikili').dataset.k = k; $('#ureme-metin').innerHTML = UREME_YAZI[k]; });
 $('#ureme-metin').innerHTML = UREME_YAZI.eseysiz;
-soruKur($('#ureme-soru'), sikKaristir([{ s: 'Aşağıdakilerden hangisi bir canlının kendi yaşamını sürdürebilmesi için zorunlu değildir?',
+soruKur($('#ureme-soru'), sikKaristir([{ s: 'Aşağıdakilerden hangisi bir canlının kendi yaşamını sürdürebilmesi için zorunlu <u>değildir</u>?',
   c: ['Beslenme', 'Üreme', 'Boşaltım', 'Enerji üretimi'], d: 1,
   a: 'Üreme neslin devamı için zorunludur; ama canlı üremeden de yaşamını sürdürebilir. Beslenme, boşaltım ve enerji üretimi olmadan canlı yaşayamaz. (Kitap s. 33, Konuya Başlarken)' }])[0]);
 
@@ -1708,7 +1708,7 @@ var TEST = [
   { s: 'Kas kasılması, protein sentezi ve sinirsel iletim için gereken enerji doğrudan hangi molekülden sağlanır?',
     c: ['Su', 'ATP', 'Glikojen', 'Karbondioksit'], d: 1,
     a: 'Besinlerin yıkımıyla açığa çıkan enerjinin bir kısmı ATP\'de tutulur; hücresel işlevler ATP\'nin enerjisiyle gerçekleşir.' },
-  { s: 'Hangisi bitkilerde görülen bir boşaltım şekli değildir?',
+  { s: 'Hangisi bitkilerde görülen bir boşaltım şekli <u>değildir</u>?',
     c: ['Terleme', 'Damlama', 'Fotosentez', 'Yaprak dökülmesi'], d: 2,
     a: 'Bitkilerde boşaltım terleme, damlama ve yaprak dökülmesi şeklinde olur. Fotosentez bir beslenme olayıdır.' },
   { s: 'Hayvanlarda ve bitkilerde büyüme için hangisi doğrudur?',

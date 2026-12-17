@@ -31,7 +31,7 @@ const SIMULASYONLAR = [
   { id: "gametogenez", baslik: "Spermatogenez ve Oogenez", aciklama: "Sperm ve yumurta oluşumunu yan yana izle; eşit olmayan sitoplazma bölünmesini, kutup hücrelerini ve oositin Profaz I'de yıllarca beklemesini yaş kaydırıcısıyla gör.", sinif: 12, tema: "ureme", tur: "Karşılaştırma", durum: "yayinda" },
 
   // ---- Hazırlanıyor ----
-  { id: "dna-replikasyonu", baslik: "DNA Replikasyonu", aciklama: "DNA kendini nasıl eşler? Üç modeli Meselson–Stahl deneyiyle sına.", sinif: 12, tema: "gen", tur: "Model", durum: "hazirlaniyor" },
+  { id: "dna-replikasyonu", baslik: "DNA Replikasyonu", aciklama: "DNA kendini nasıl eşler? Helikaz, DNA polimeraz ve ligazı çatalda izle; üç modeli Meselson–Stahl deneyiyle sına, melezlik hesapla.", sinif: 12, tema: "gen", tur: "Model", durum: "yayinda" },
   { id: "sinirsel-iletim", baslik: "Sinirsel İletim", aciklama: "Nöronun yapısı, eşik değer ve ya hep ya hiç yasası, aksiyon potansiyeli, miyelinle atlamalı iletim ve sinapsta nörotransmitterin yolculuğu.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "refleks", baslik: "Refleks Mekanizması", aciklama: "Refleks yayındaki yapılar; parmak ucundan kasa uyartının yolculuğu, elin acıdan önce çekilmesi; diz kapağı refleksinde kasılan ve gevşeyen kas.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "hayvanlarda-sinir-sistemi", baslik: "Hayvanlarda Sinir Sistemi Farklılıkları", aciklama: "Süngerden memeliye: uyarının sinir ağında ve ip merdivende yayılışını izle; sinir şeridinin yeri, omurgalı beyinlerinin karşılaştırılması ve karşılaştırma tablosu.", sinif: 11, tema: "tepki", tur: "Karşılaştırma", durum: "yayinda" },
