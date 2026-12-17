@@ -20,12 +20,14 @@ const SIMULASYONLAR = [
   { id: "canlilarin-ortak-ozellikleri", baslik: "Canlıların Ortak Özellikleri", aciklama: "Canlı mı, cansız mı? Hücresel yapı, organizasyon, beslenme, metabolizma, boşaltım, büyüme, üreme, tepki, homeostazi, varyasyon, adaptasyon ve virüsler.", sinif: 9, tema: "yasam", tur: "Model", durum: "yayinda" },
   { id: "inorganik-bilesikler", baslik: "İnorganik Bileşikler", aciklama: "Su ve mineraller: suyun polar yapısı, adezyon, kohezyon, yüzey gerilimi, çözücülük, ısı kapasitesi ve minerallerin görevleri.", sinif: 9, tema: "yasam", tur: "Model", durum: "yayinda" },
   { id: "organik-bilesikler", baslik: "Organik Bileşikler", aciklama: "Karbohidratlar, lipitler, proteinler, enzimler, hormonlar, nükleik asitler ve vitaminler: yapı birimleri, görevleri ve ayıraçları.", sinif: 9, tema: "yasam", tur: "Model", durum: "yayinda" },
+  { id: "organik-molekul-tayini", baslik: "Besinlerde Organik Molekül Tayini", aciklama: "Sanal laboratuvar: elma, süt, yumurta, ceviz gibi besinlere Lugol, Benedict, biüret, Sudan III ve diğer ayıraçları ekle; renk değişiminden karbohidrat, protein ve yağı belirle.", sinif: 9, tema: "yasam", tur: "Deney", durum: "planlanan" },
   { id: "enzim-aktivitesi", baslik: "Enzim Aktivitesi", aciklama: "Aktivasyon enerjisi ve metabolik yol; sıcaklık, pH, enzim-substrat miktarı, su ve yüzey alanının etkisi. Kitaptaki katalaz, nişasta, katekol oksidaz ve lipaz deneyleri.", sinif: 9, tema: "yasam", tur: "Deney", durum: "yayinda" },
 
   // ---- 9. sınıf — 2. Tema: Organizasyon ----
+  { id: "hucre-organeller", baslik: "Hücre ve Organeller", aciklama: "Prokaryot ve ökaryot hücre; sanal mikroskopta hücreleri incele, hayvan ve bitki hücresinde organelleri ve görevlerini keşfet.", sinif: 9, tema: "organizasyon", tur: "Model", durum: "planlanan" },
   { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "hazirlaniyor" },
   { id: "siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "İki canlının hangi basamakta ayrıldığını gör, 6 alemden alt gruplara inerek ayırıcı özellikleri keşfet, canlıları doğru gruplara yerleştir.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "yayinda" },
-  { id: "arthropoda-anahtari", baslik: "Arthropoda Tayin Anahtarı", aciklama: "Eklem bacaklıları sorularla adım adım tanımla.", sinif: 9, tema: "organizasyon", tur: "Tayin anahtarı", durum: "yayinda" },
+  { id: "biyocesitlilik", baslik: "Biyoçeşitlilik", aciklama: "Türkiye'nin biyoçeşitliliği ve endemik türler, biyoçeşitliliği etkileyen etmenler, canlıların biyolojik ve ekonomik önemi.", sinif: 9, tema: "organizasyon", tur: "Model", durum: "planlanan" },
 
   // ---- 10. sınıf — 1. Tema: Enerji ----
   { id: "atp", baslik: "ATP ve Enerji", aciklama: "ATP’yi adenin, riboz ve fosfatlardan kendin kur; fosfat bağını kopar, enerjinin yolunu izle. Ekzergonik-endergonik tepkimeler, ATP-ADP döngüsü ve fosforilasyon çeşitleri (12. sınıf eki).", sinif: 10, tema: "enerji", tur: "Model", durum: "yayinda" },
@@ -57,8 +59,11 @@ const SIMULASYONLAR = [
   { id: "bagisiklik-salgin", baslik: "Bağışıklık ve Salgın", aciklama: "Aktif ve pasif bağışıklık; aşılanma oranını değiştir, salgını izle.", sinif: 11, tema: "tepki", tur: "Model", durum: "planlanan" },
 
   // ---- 11. sınıf — 2. Tema: Homeostazi ----
-  { id: "kalp-dongusu", baslik: "Kalp Döngüsü", aciklama: "Kapakçıklar, basınç değişimi ve EKG eşzamanlı.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
-  { id: "bobrekte-suzulme", baslik: "Böbrekte Süzülme ve Geri Emilim", aciklama: "Kan nefronda nasıl süzülür, hangi maddeler geri emilir, idrar nasıl oluşur? Böbreğin iç dengeyi korumadaki rolünü izle.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
+  { id: "endokrin-sistem", baslik: "Endokrin Sistem ve Homeostazi", aciklama: "Hormon salgılayan bezler ve hormonların vücudun iç dengesini korumadaki görevleri.", sinif: 11, tema: "homeostazi", tur: "Model", durum: "planlanan" },
+  { id: "dolasim-sistemi", baslik: "Dolaşım Sistemi ve Homeostazi", aciklama: "Kalp, damarlar, kan ve lenf; kılcal damarda madde alışverişi ve dolaşımın iç dengeyi korumadaki rolü.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
+  { id: "solunum-sistemi", baslik: "Solunum Sistemi ve Homeostazi", aciklama: "Solunum yolları, alveollerde gaz alışverişi ve solunumun iç dengeyi korumadaki rolü.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
+  { id: "bosaltim-sistemi", baslik: "Boşaltım Sistemi ve Homeostazi", aciklama: "Kan nefronda nasıl süzülür, hangi maddeler geri emilir, idrar nasıl oluşur? Böbreğin iç dengeyi korumadaki rolünü izle.", sinif: 11, tema: "homeostazi", tur: "Süreç", durum: "planlanan" },
+  { id: "sistemlerin-esgudumu", baslik: "Homeostazide Sistemlerin Eş Güdümü", aciklama: "Sinir, endokrin, dolaşım, solunum ve boşaltım sistemleri iç dengeyi korumak için birlikte nasıl çalışır?", sinif: 11, tema: "homeostazi", tur: "Model", durum: "planlanan" },
   { id: "seker-metabolizmasi", baslik: "İnsanda Şeker Metabolizması", aciklama: "İnsülin-glukagon dengesi; tip 1 ve tip 2 diyabet senaryoları.", sinif: 11, tema: "homeostazi", tur: "Model", durum: "planlanan" },
 
   // ---- 12. sınıf — eski kitap: Genden Proteine, Bitki Biyolojisi ----
@@ -81,5 +86,6 @@ const SIMULASYONLAR = [
   // ---- Program dışı (Meraklısına) ----
   { id: "dogal-secilim", baslik: "Doğal Seçilim", aciklama: "Ortamın rengini değiştir, kuşaklar boyunca fenotip oranlarını izle.", sinif: null, tema: "ek", tur: "Model", durum: "planlanan" },
   { id: "pasteur", baslik: "Pasteur'ün Kuğu Boyunlu Şişesi", aciklama: "Kendiliğinden oluş görüşünün deneyle çürütülmesi.", sinif: null, tema: "ek", tur: "Klasik deney", durum: "planlanan" },
-  { id: "terleme-stoma", baslik: "Terleme ve Stoma", aciklama: "Işık, nem ve rüzgârın bitkideki su kaybına etkisi.", sinif: null, tema: "ek", tur: "Deney", durum: "planlanan" }
+  { id: "terleme-stoma", baslik: "Terleme ve Stoma", aciklama: "Işık, nem ve rüzgârın bitkideki su kaybına etkisi.", sinif: null, tema: "ek", tur: "Deney", durum: "planlanan" },
+  { id: "arthropoda-anahtari", baslik: "Arthropoda Tayin Anahtarı", aciklama: "Eklem bacaklıları sorularla adım adım tanımla. (Omurgasızların kendi içindeki sınıflandırması programda yok.)", sinif: null, tema: "ek", tur: "Tayin anahtarı", durum: "yayinda" }
 ];

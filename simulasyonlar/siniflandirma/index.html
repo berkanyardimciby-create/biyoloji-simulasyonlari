@@ -195,6 +195,7 @@ table.ozet td.r0{background:#DCEBFA}table.ozet td.r1{background:#E1F2E1}table.oz
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
     <div class="kart">
+      <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; simülasyonu inceledikten sonra karşılaştıracağız.</p>
       <div id="tahminler"></div>
@@ -887,7 +888,7 @@ var AGAC = { id: 'tum', ad: 'Tüm canlılar', alt: [
             oz: ['Çiçek oluşturur; tohumlar meyve içinde (yumurtalıkta) gelişir.', 'Çift döllenme görülür; tohumdaki besin dokusu (endosperm) triploittir.', 'Tozlaşma rüzgârla, böceklerle ya da başka hayvanlarla olur.', 'Bitkiler aleminde en çok türe sahip gruptur.'],
             ay: ['Çiçek ve meyve var', 'Tohum meyvenin içinde'],
             alt: [
-              { id: 'tekcenek', ad: 'Tek çenekliler', la: 'Monocotyledonae', w: 'Monocotyledon', f: { sn: 'Liliopsida' },
+              { id: 'tekcenek', ad: 'Tek çenekliler', la: 'Monocotyledonae', w: 'Monocotyledon', f: { sn: 'Liliopsida' }, kd: 'Tek çenekli / çift çenekli ayrımı ders kitabında ve öğretim programında yoktur; merak edenler için eklendi, ezberlenmez. Kitapta bitkiler damarlı-damarsız, tohumlu-tohumsuz, açık tohumlu-kapalı tohumlu olarak gruplanır.', 
                 oz: ['Tohumda tek çenek (kotiledon) vardır.', 'Yaprak damarları paralel uzanır.', 'Saçak kök sistemi vardır.', 'Gövdede iletim demetleri dağınıktır; kambiyum bulunmadığından enine büyüme (kalınlaşma) genellikle görülmez.', 'Çiçek parçaları 3 ya da 3’ün katlarıdır.'],
                 ay: ['Tek çenek, paralel damarlı yaprak', 'Saçak kök, çiçek parçaları 3’lü'],
                 alt: [
@@ -898,7 +899,7 @@ var AGAC = { id: 'tum', ad: 'Tüm canlılar', alt: [
                   { id: 'zambakgil', ad: 'Zambakgiller', la: 'Liliaceae', w: 'Liliaceae', f: { fam: 'Liliaceae' },
                     oz: ['Lale ve zambak bu familyadadır.', 'Gösterişli çiçekleri 6 parçalıdır.'], ay: ['Gösterişli, 6 parçalı çiçek'] }
                 ] },
-              { id: 'cifcenek', ad: 'Çift çenekliler', la: 'Dicotyledonae', w: 'Dicotyledon', f: { sn: 'Magnoliopsida' },
+              { id: 'cifcenek', ad: 'Çift çenekliler', la: 'Dicotyledonae', w: 'Dicotyledon', f: { sn: 'Magnoliopsida' }, kd: 'Tek çenekli / çift çenekli ayrımı ders kitabında ve öğretim programında yoktur; merak edenler için eklendi, ezberlenmez. Kitapta bitkiler damarlı-damarsız, tohumlu-tohumsuz, açık tohumlu-kapalı tohumlu olarak gruplanır.', 
                 oz: ['Tohumda iki çenek vardır.', 'Yaprak damarları ağ gibi dallanır.', 'Kazık kök sistemi vardır.', 'Gövdede iletim demetleri halka şeklinde dizilir; kambiyum sayesinde enine büyür (ağaçlar kalınlaşır).', 'Çiçek parçaları 4, 5 ya da bunların katlarıdır.'],
                 ay: ['İki çenek, ağsı damarlı yaprak', 'Kazık kök, enine büyüme'],
                 alt: [
@@ -1292,6 +1293,7 @@ ciftSec(canliBul('kedi'), canliBul('aslan'));
    7. KEŞİF (iç içe inen)
    ===================================================================== */
 var kesifSecili = AGAC, kesifNo = 0;
+function kdNot(n) { for (var x = n; x; x = x.ust) if (x.kd) return x.kd; return ''; }
 function kesifAc(n) { kesifSecili = n; kesifCiz(); }
 function kesifCiz() {
     var n = kesifSecili, no = ++kesifNo;
@@ -1308,10 +1310,11 @@ function kesifCiz() {
         h += '<div class="notkutu">Lise programında canlılar <b>6 alemde</b> incelenir. Alemlerin de üstünde, hücre yapısına göre <b>3 domain (üst alem)</b> vardır: Bakteriler, Arkeler ve Ökaryotlar. Protistler, mantarlar, bitkiler ve hayvanlar ökaryotlar domainindedir.</div>';
     } else {
         h += '<div class="dugum" id="dugum-ic"><div class="resimkap" id="d-resim" hidden><img id="d-img" alt=""><a class="kaynak" id="d-kaynak" target="_blank" rel="noopener" hidden></a></div><div>' +
-            '<h3>' + esc(n.ad) + '</h3><p class="lat">' + esc(n.la || '') + '</p>' +
+            '<h3>' + esc(n.ad) + (kdNot(n) ? ' <span class="kd-etiket">kitapta yok</span>' : '') + '</h3><p class="lat">' + esc(n.la || '') + '</p>' +
             '<b>Temel özellikleri</b><ul>' + n.oz.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
             '<div class="ayirici"><b>' + (n.ust === AGAC ? 'Diğer alemlerden ayıran' : 'Kardeş gruplarından (' + esc(kardesler(n)) + ') ayıran') + ':</b><ul>' + n.ay.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
             (n.not ? '<div class="notkutu">' + esc(n.not) + '</div>' : '') +
+            (kdNot(n) ? '<p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> ' + esc(kdNot(n)) + '</p>' : '') +
             '<div style="margin-top:12px"><b>Örnekler</b> <span class="ince">(dokun, bütün basamaklarını gör)</span><div class="ornekler" id="d-ornek"></div></div>' +
             '</div></div>';
     }
@@ -1336,7 +1339,7 @@ function kesifCiz() {
         var kap = $('#d-altlar');
         n.alt.forEach(function (c) {
             var b = document.createElement('button'); b.className = 'altkart';
-            b.innerHTML = '<div class="kres" hidden><img alt=""><a target="_blank" rel="noopener" title="Görselin kaynağı ve lisansı">ⓘ</a></div><div class="ki"><div class="ka">' + esc(c.ad) + '</div><div class="kl">' + esc(c.la || '') + '</div>' +
+            b.innerHTML = '<div class="kres" hidden><img alt=""><a target="_blank" rel="noopener" title="Görselin kaynağı ve lisansı">ⓘ</a></div><div class="ki"><div class="ka">' + esc(c.ad) + (kdNot(c) ? ' <span class="kd-etiket">kitapta yok</span>' : '') + '</div><div class="kl">' + esc(c.la || '') + '</div>' +
                 '<div class="kay"><b>Ayırıcı:</b> ' + esc(c.ay.join(' · ')) + '</div><div class="ks">Veritabanında ' + tekilUyeler(c).length + ' canlı' + (c.alt ? ' · ' + c.alt.length + ' alt grup' : '') + '</div></div>';
             b.addEventListener('click', function (e) { if (e.target.closest('a')) return; kesifAc(c); });
             b.dataset.w = c.w || '';
@@ -1888,7 +1891,7 @@ function oyunCiz() {
     var kap = $('#o-kutular');
     ebeveyn.alt.forEach(function (c) {
         var bt = document.createElement('button');
-        bt.innerHTML = esc(c.ad) + '<small>' + esc(c.la || '') + '</small>';
+        bt.innerHTML = esc(c.ad) + (kdNot(c) ? ' <span class="kd-etiket">kitapta yok</span>' : '') + '<small>' + esc(c.la || '') + '</small>';
         bt.addEventListener('click', function () {
             if (c === soruNode) {
                 if (!oyun.hata) oyun.ilk++;
@@ -2062,9 +2065,9 @@ var TEST = [
   { s: 'İletim demetleri olan ama tohum oluşturmayan, sporla çoğalan bitki hangisidir?',
     c: ['Karayosunu', 'Eğrelti otu', 'Kızılçam', 'Buğday'], d: 1,
     a: 'Eğreltiler damarlı tohumsuz bitkilerdir. Karayosununda iletim demeti yoktur; çam ve buğday tohumludur.' },
-  { s: 'Yaprak damarları paralel, kökleri saçak, çiçek parçaları 3 ve 3’ün katları olan bir bitki hangi gruptadır?',
-    c: ['Açık tohumlular', 'Tek çenekliler', 'Çift çenekliler', 'Damarsız bitkiler'], d: 1,
-    a: 'Bunlar tek çeneklilerin ayırıcı özellikleridir (ör. buğday, mısır, lale). Çift çeneklilerde ağsı damar, kazık kök ve 4-5’li çiçek görülür.' }
+  { s: 'Çiçek oluşturan ve tohumları meyvenin içinde gelişen elma ağacı hangi gruptadır?',
+    c: ['Açık tohumlular', 'Kapalı tohumlular', 'Damarsız bitkiler', 'Damarlı tohumsuz bitkiler'], d: 1,
+    a: 'Tohumu meyvenin içinde gelişen çiçekli bitkiler kapalı tohumludur. Açık tohumlularda (ör. çam, göknar) tohum kozalak pulları üzerinde açıktadır.' }
 ]; sikKaristir(TEST);
 soruKur(TEST, '#test', '#test-puan', TEST.map(function () { return null; }));
 
