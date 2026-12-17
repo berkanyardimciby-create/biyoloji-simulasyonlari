@@ -465,8 +465,7 @@ button { font: inherit; }
              (durum.durum === "all" || d.durum === durum.durum) &&
              (!q || (d.baslik + " " + d.aciklama).toLocaleLowerCase("tr").indexOf(q) !== -1);
     });
-    var sira = { yayinda: 0, hazir: 0, hazirlaniyor: 1, planlanan: 2 };
-    liste.sort(function (a, b) { return (sira[a.durum] || 0) - (sira[b.durum] || 0); });
+    // Sıralama yok: kartlar simulasyonlar.js'teki KİTAP SIRASIYLA gösterilir (planlananlar da yerinde).
 
     document.getElementById("sonuc-sayi").textContent = liste.length;
     document.getElementById("bos").hidden = liste.length !== 0;
