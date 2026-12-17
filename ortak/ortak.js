@@ -130,7 +130,8 @@
       donus = { el: soruEl, no: no || '', ad: aktifAdim() };
       adimAc(gor[0]);
       // gor[2]: hedef görünmeden önce tıklanacak öğe (ör. deney sekmesi), isteğe bağlı
-      if (gor[2]) { var sek = document.querySelector(gor[2]); if (sek) sek.click(); }
+      // birden çok öğe sırayla tıklanacaksa dizi verilir: ['#a', '#b']
+      if (gor[2]) [].concat(gor[2]).forEach(function (sec) { var sek = document.querySelector(sec); if (sek) sek.click(); });
       var hedef = gor[1] ? document.querySelector(gor[1]) : null;
       var kart = hedef ? (hedef.closest('.kart, .card') || hedef) : null;
       if (!kart) { var bol = document.getElementById('b-' + gor[0]); kart = bol ? (bol.querySelector('.kart') || bol) : null; }

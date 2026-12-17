@@ -220,7 +220,7 @@ table.kars-tablo td:first-child{width:30%}
             <button id="krossing" class="dolu">Krossing over: açık</button>
           </div>
           <div class="d">
-            <p><b>Deney 2 · Bağımsız dağılım:</b> Metafaz I'de homolog çiftlerin hangi kutba bakacağı rastgeledir. Çiftleri yeniden diz, oluşan hücreleri karşılaştır.</p>
+            <p><b>Deney 2 · Bağımsız dağılım:</b> Metafaz I'de her çiftten hangi homoloğun hangi kutba gideceği rastgeledir. Çiftleri yeniden diz, oluşan hücreleri karşılaştır.</p>
             <button id="dagit">Homologları yeniden diz</button>
           </div>
           <div class="d">
@@ -431,7 +431,7 @@ function aciklama(id, kros, ayr) {
     case 'pro1': return 'Kromozomlar kısalıp kalınlaşır. Homolog kromozomlar yan yana gelerek eşleşir (<b>sinapsis</b>) ve dört kromatitli <b>tetratları</b> oluşturur. ' +
       (kros ? 'Homologların kardeş olmayan kromatitleri arasında parça değişimi olur: <b>krossing over</b>. Değişimin olduğu noktaya <b>kiazma</b> denir. ' : '<b>Bu deneyde krossing over kapalı</b>: parça değişimi olmuyor. ') +
       'Çekirdek zarı ve çekirdekçik kaybolur, iğ iplikleri oluşur.';
-    case 'meta1': return 'Tetratlar ekvatoral düzlemde <b>çiftler hâlinde</b> dizilir. Her çiftten hangi homoloğun hangi kutba bakacağı <b>rastgeledir</b> (bağımsız dağılım). Bu da kalıtsal çeşitlilik sağlar.';
+    case 'meta1': return 'Tetratlar ekvatoral düzlemde <b>çiftler hâlinde</b> dizilir. Her çiftten hangi homoloğun hangi kutba gideceği <b>rastgeledir</b> (bağımsız dağılım). Bu da kalıtsal çeşitlilik sağlar.';
     case 'ana1': return '<b>Homolog kromozomlar</b> birbirinden ayrılarak zıt kutuplara çekilir. <b>Kardeş kromatitler ayrılmaz</b>, birlikte gider. Bu yüzden her kutba n kromozom gider: kromozom sayısı yarıya iner.';
     case 'telo1': return 'Kutuplarda çekirdek zarı oluşur, sitoplazma boğumlanarak bölünür. <b>n kromozomlu</b> ama kromozomları hâlâ <b>iki kromatitli</b> iki hücre oluşur.';
     case 'ink': return '<b>İnterkinez</b>: Mayoz I ile Mayoz II arasındaki kısa ara evre. Bu evrede <b>DNA eşlenmez</b>.';
@@ -995,6 +995,12 @@ function ayrAyarla(v) {
   document.querySelectorAll('#ayr button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
   kirli = true;
 }
+// Testten "tekrar gör" ile gelinip "Teste dön"e basılınca Deney 3 eski seçimine (genelde Yok) döner
+let ayrOnce = null;
+document.addEventListener('click', ev => {
+  if (ev.target.closest('.tekrar-gor-ortak')) { if (ayrOnce === null) ayrOnce = st.ayr; }
+  else if (ev.target.closest('.teste-don-ortak') && ayrOnce !== null) { if (st.ayr !== ayrOnce) { durdur(); ayrAyarla(ayrOnce); st.T = 0; } ayrOnce = null; }
+}, true);
 $('#ayr').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
   ayrAyarla(b.dataset.v);
@@ -1693,10 +1699,10 @@ const TEST = [
   { gor:['sonuc','#b-sonuc ul'], s: 'Mayozun canlılar için önemi aşağıdakilerden hangisidir?',
     c: ['Vücut hücrelerinin sayısını artırarak büyümeyi sağlar', 'Yaraların onarılmasını sağlar', 'Eşeyli üremede kromozom sayısının kuşaklar boyunca sabit kalmasını ve kalıtsal çeşitliliği sağlar', 'Oluşan hücreleri ana hücrenin tıpatıp aynısı yapar'], d: 2,
     a: 'Gametler n kromozomlu olduğu için döllenmede yeniden 2n oluşur; krossing over ve bağımsız dağılım da çeşitlilik sağlar. Büyüme ve onarım mitozun görevidir.' },
-  { gor:['deney','#ayr','#ayr button[data-v="1"]'], s: 'Mayoz I\'de bir homolog kromozom çifti birbirinden ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
+  { gor:['deney','#tuval',['#ayr button[data-v="1"]','#basa','#oynat']], s: 'Mayoz I\'de bir homolog kromozom çifti birbirinden ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
     c: ['İkisi n+1, ikisi n−1', 'Biri n+1, biri n−1, ikisi n', 'Dördü de n', 'Dördü de n+1'], d: 0,
     a: 'Homologların ikisi de aynı hücreye gider: bir hücre n+1, diğeri n−1 olur. Mayoz II bu hücreleri normal böldüğü için hata dört hücrenin hepsine taşınır.' },
-  { gor:['deney','#ayr','#ayr button[data-v="2"]'], s: 'Mayoz II\'de hücrelerden yalnızca birinde kardeş kromatitler ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
+  { gor:['deney','#tuval',['#ayr button[data-v="2"]','#basa','#oynat']], s: 'Mayoz II\'de hücrelerden yalnızca birinde kardeş kromatitler ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
     c: ['İkisi n+1, ikisi n−1', 'Biri n+1, biri n−1, ikisi n', 'Dördü de n', 'Dördü de n−1'], d: 1,
     a: 'Hata yalnızca bir hücrenin bölünmesinde olur: o hücreden n+1 ve n−1 iki hücre çıkar; diğer hücre normal bölünüp iki n hücre verir. n+1 bir gamet normal bir gametle döllenirse trizomi (ör. Down sendromu) görülür.' },
   { gor:['sonuc','#b-sonuc .kars-tablo'], s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Profaz I\'de bu hücrede kaç tetrat bulunur? Metafaz II\'deki bir hücrede kaç homolog çift bulunur?',
