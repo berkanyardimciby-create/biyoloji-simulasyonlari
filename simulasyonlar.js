@@ -42,7 +42,7 @@ const SIMULASYONLAR = [
 
   // ---- 11. sınıf — 1. Tema: Tepki ----
   { id: "bitkisel-hormonlar", baslik: "Bitkisel Hormonlar", aciklama: "Oksin, sitokinin, giberellin, absisik asit ve etilen: çilekteki akenler, makasla kesilen tomurcuk, kuraklıkta kapanan stomalar ve kese kâğıdında olgunlaşan muz.", sinif: 11, tema: "tepki", tur: "Deney", durum: "yayinda" },
-  { id: "tropizma-nasti", baslik: "Bitkilerde Tropizma ve Nasti Hareketleri", aciklama: "Uyaranın yönüne bağlı yönelimler (ışık, yer çekimi, dokunma, su, kimyasal) ile yönden bağımsız nasti hareketleri: küstüm otu, çiçeklerin açılıp kapanması.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "tropizma-nasti", baslik: "Bitkilerde Tropizma ve Nasti Hareketleri", aciklama: "Işığın yönünü değiştir, fideyi yan yatır, kökü suya ve gübreye yönelt, küstüm otuna dokun, laleyi ısıt: tropizma (yönelim) ve nasti (ırganım) hareketleri.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "koleoptil", baslik: "Koleoptil Yönelme Deneyi", aciklama: "Işığın yönünü değiştir, oksinin bitkiyi nasıl büktüğünü izle.", sinif: 11, tema: "tepki", tur: "Klasik deney", durum: "yayinda" },
   { id: "sinirsel-iletim", baslik: "Sinirsel İletim", aciklama: "Nöronun yapısı, eşik değer ve ya hep ya hiç yasası, aksiyon potansiyeli, miyelinle atlamalı iletim ve sinapsta nörotransmitterin yolculuğu.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "goz", baslik: "Göz ve Görme", aciklama: "Gözün katmanları, görüntünün oluşumu, uyum ve 10 göz kusurunun düzeltilmesi; renk görme ön taraması.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },

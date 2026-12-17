@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitkilerde Tropizma ve Nasti Hareketleri</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.kitap-metin a{color:var(--s11-yazi);font-weight:700}
+.yonlendir{background:var(--s11-acik);border-left:4px solid var(--s11);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0;max-width:900px}
+.uyari{background:#FBE9E7;border-left:4px solid #C0392B;border-radius:10px;padding:8px 12px;font-size:15px;color:#7A1F14;margin:12px 0 0;max-width:900px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin ul{margin:4px 0 0;padding-left:20px}
+.kitap-metin li{margin-bottom:4px}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.tekrar-gor{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--s11);background:#fff;color:var(--s11-yazi);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.tekrar-gor:hover{background:var(--s11-acik)}
+.teste-don{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:var(--s11);color:#fff;font:inherit;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:none;max-width:calc(100vw - 24px)}
+.teste-don.acik{display:block}
+.teste-don{white-space:nowrap}
+@media (max-width:600px){.teste-don{left:12px;transform:none;font-size:15px;padding:10px 16px;max-width:calc(100vw - 96px)}}
+@keyframes kartVurgu{0%,100%{box-shadow:0 0 0 0 rgba(95,61,196,0)}30%,70%{box-shadow:0 0 0 5px var(--s11)}}
+.kart-vurgu{animation:kartVurgu 1.4s ease 2}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.serit button.bitti::after{content:" ✓";color:#2E7D3A}
+.serit button.on.bitti::after{color:#fff}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:440px}
+#svg-yon{max-height:330px}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 2px 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px}
+.foto{margin:0}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--metin-2);margin-top:8px}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--s11)}
+.kaydir-ad{display:flex;justify-content:space-between;font-size:14.5px;color:var(--metin-3);margin-top:-4px}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:74px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* görsel üzerinde işaretleme */
+.en-kap{position:relative;line-height:0;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;background:#fff}
+.en-kap img{display:block;width:100%;height:auto}
+.halkaci{position:absolute;width:9%;aspect-ratio:1;border:4px solid #C0392B;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.8);animation:nabiz 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes nabiz{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.halka-ad{position:absolute;transform:translate(-50%,6px);background:#fff;border:2px solid #C0392B;color:#7A1F14;font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:2px 9px;white-space:nowrap;pointer-events:none}
+.sabit-ad{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.93);border:2px solid var(--s11);color:var(--s11-yazi);font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:2px 9px;white-space:pre-line;text-align:center;pointer-events:none}
+@media (max-width:600px){.sabit-ad,.halka-ad{font-size:10.5px;padding:1px 5px;border-width:1.5px}.sabit-ad{font-size:9.5px;padding:1px 4px;line-height:1.2}}
+.ust-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.buyuk-yon{display:flex;align-items:center;gap:16px;margin-top:16px;background:var(--s11);color:#fff;text-decoration:none;border-radius:16px;padding:18px 22px;font-size:17px;line-height:1.45;box-shadow:0 4px 14px rgba(78,35,104,.25)}
+.buyuk-yon b{display:block;font-size:clamp(18px,2.2vw,22px);margin-bottom:4px}
+.buyuk-yon:hover{filter:brightness(1.08)}
+.by-simge{font-size:42px;flex:none}.by-ok{font-size:36px;font-weight:800;flex:none;margin-left:auto}
+@media (max-width:560px){.buyuk-yon{padding:14px;gap:10px;font-size:15.5px}.by-simge{font-size:30px}.by-ok{font-size:26px}}
+.dusun-soru{margin:0 0 18px}
+.dusun-soru p.s{font-weight:600;margin:0 0 6px}
+.dusun-soru textarea{width:100%;min-height:96px;box-sizing:border-box;border:2px solid var(--cizgi);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--metin);resize:vertical;background:#fff}
+.dusun-soru textarea:focus{outline:none;border-color:var(--s11)}
+.ornek{background:#E6F4E6;border-left:4px solid #2E7D3A;border-radius:10px;padding:8px 12px;font-size:15.5px;color:#1B3D22;margin-top:8px}
+.ornek ul{margin:4px 0 0;padding-left:20px}.ornek li{margin-bottom:3px}
+.dk{background:#fff;border:1px solid #B2DFB2;border-radius:10px;padding:8px 12px;margin-top:10px}
+.dk-bas{margin:0 0 4px;font-weight:700;color:#1B5326}
+.dk-m{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15.5px;color:var(--metin-2)}
+.dk-m input{width:22px;height:22px;flex:none;accent-color:#2E7D3A;cursor:pointer}
+.dk-puan{margin:4px 0 0;font-weight:700;color:#1B5326;min-height:1.2em}
+.ogr-cevap{background:#fff;border:1px dashed var(--cizgi-2);border-radius:10px;padding:8px 12px;white-space:pre-wrap;font-size:15.5px;color:var(--metin-2);margin:4px 0 0}
+.en-detay{margin-top:12px;border-left:4px solid var(--s11);background:var(--s11-acik);border-radius:10px;padding:10px 14px;font-size:16px;color:var(--metin-2);min-height:3em}
+.en-detay h3{margin:0 0 4px;color:var(--s11-yazi)}
+
+/* hormon kartları */
+.hormon-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.hk{border:2px solid var(--cizgi);border-left:9px solid var(--r);border-radius:12px;background:#fff;padding:8px 12px;text-align:left;cursor:pointer;min-height:44px;font-size:14.5px;color:var(--metin-2);line-height:1.35}
+.hk b{display:block;font-size:17px;color:var(--metin);margin-bottom:2px}
+.hk:hover{border-color:var(--r)}
+
+/* kontrol tablosu */
+.tablo-kap{overflow-x:auto;margin:8px 0 10px}
+table.kt{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+table.kt th,table.kt td{border:1px solid var(--cizgi);padding:0;text-align:center}
+table.kt thead th{font-family:var(--yazi-baslik);font-size:15px;padding:8px 4px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.kt td.gorev{text-align:left;font-weight:600;padding:6px 10px;background:var(--kart-acik)}
+table.kt button{width:100%;min-height:44px;border:0;background:transparent;font-size:22px;font-weight:800;color:var(--s11-yazi);cursor:pointer}
+table.kt td.dogru{background:#D3F0D3}
+table.kt td.kabul{background:#EEF7EE}
+table.kt td.kabul button{color:#5C7A5C}
+table.kt td.eksik{background:#FFE8CC}
+table.kt td.eksik button{color:#D9480F;opacity:.75}
+table.kt td.yanlis{background:#FBE0DC}
+table.kt td.yanlis button{color:#C0392B}
+table.kt td.gorev.satir-eksik{background:#FFE8CC;box-shadow:inset 5px 0 0 #D9480F}
+table.kt td.gorev.satir-ok{background:#E6F4E6;box-shadow:inset 5px 0 0 #2E7D3A}
+table.kt td.gorev.satir-ok::after{content:" ✓";color:#2E7D3A}
+.kt-not{font-size:15px;color:var(--metin-2);margin:6px 0 0;padding-left:20px}
+.kt-not li{margin-bottom:4px}
+
+/* karşılaştırma */
+table.ozet{border-collapse:collapse;width:100%;font-size:15.5px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);white-space:nowrap}
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+/* Kontrol Noktası kavram gridi */
+.kn-soru{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--cizgi)}
+.kn-soru p.s{font-weight:600;margin:0 0 8px}
+.kn-grid{display:flex;flex-wrap:wrap;gap:6px}
+.kn-c{min-height:44px;border:2px solid var(--cizgi);border-radius:999px;background:#fff;padding:4px 12px 4px 5px;display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.kn-c .h{width:28px;height:28px;border-radius:50%;background:var(--s11-acik);display:grid;place-items:center;color:var(--s11-yazi);font-weight:800;font-size:14px}
+.kn-c.sec{border-color:var(--s11);background:var(--s11-acik)}
+.kn-c.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.kn-c.eksik{border-color:#D9480F;background:#FFE8CC}
+.kn-c.yanlis{border-color:#C0392B;background:#FBE9E7}
+#sinif-ad{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+@media (max-width:420px){#sinif-ad{grid-template-columns:minmax(0,1fr)}}
+#sinif-ad .sec2 button{flex:1 1 40%}
+.sahne svg{max-height:420px}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Bitkilerde Tropizma ve Nasti Hareketleri</h1>
+    <p class="giris">Bitkiler yer değiştiremez; peki ışığa, suya, yer çekimine ve dokunmaya nasıl tepki verir? Uyaranın yönünü değiştir, fideyi yan yatır, küstüm otuna dokun, laleyi ısıt: hangi hareketin uyaranın yönüne bağlı olduğunu kendin keşfet.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>🌱 <b>Ön bilgi:</b> <a href="../bitkisel-hormonlar/#bolum=oksin">Bitkisel Hormonlar</a> (oksin, kitap 1.2)</span>
+    <span>🔬 <b>Bu konunun devamı:</b> <a href="../koleoptil/">Koleoptil Yönelme Deneyi</a> (bitkilerde yönelme hareketleri, kitap 1.4)</span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="ayrim"><span class="no">2</span>Tropizma mı, nasti mi?</button>
+    <button data-adim="foto"><span class="no">3</span>Fototropizma</button>
+    <button data-adim="geo"><span class="no">4</span>Geotropizma</button>
+    <button data-adim="sukimya"><span class="no">5</span>Su ve kimyasallar</button>
+    <button data-adim="hapto"><span class="no">6</span>Haptotropizma</button>
+    <button data-adim="nasti"><span class="no">7</span>Nasti hareketleri</button>
+    <button data-adim="sinifla"><span class="no">8</span>Sınıflandır</button>
+    <button data-adim="sonuc"><span class="no">9</span>Sonuç</button>
+    <button data-adim="test"><span class="no">10</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
+    <div class="kart">
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="cam-kenari.webp" alt="Pencere kenarındaki saksılarda sardunya ve Afrika menekşesi; gövde ve çiçekler pencereye doğru eğilmiş" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.1 gibi: cam kenarındaki sardunya ve Afrika menekşesi ışığa yönelir.</figcaption>
+        </figure>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · KONUYA BAŞLARKEN</span>
+          <p>Bitkiler yaşamsal ihtiyaçlarını karşılamak için uyaranlara karşı çeşitli tepkiler verir. Örneğin bitkilerin büyük çoğunluğu besin üretmek için güneş ışığına ihtiyaç duyar ve daha çok ışık alabilmek için bitkinin <b>sürgünleri güneşe doğru yönelir</b>.</p>
+          <p><b>Akşamsefası</b> bitkisinin çiçekleri gündüzleri kapalı olmasına rağmen hava kararmaya başladığında <b>ışık şiddetinin azalmasıyla açılır</b>. <span class="sayfa-no">(s. 29)</span></p>
+          <p style="margin-top:8px">Sen de evindeki ya da bahçendeki bitkilerin güneşe yöneldiğini gözlemle. Çevrende gördüğün başka bitki hareketleri var mı?</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="ayrim">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TROPİZMA MI, NASTİ Mİ? -->
+  <section class="bolum" id="b-ayrim">
+    <div class="kart">
+      <h2>Uyaranın yönü önemli mi?</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA</span>
+        <p>Bitkiler, kökleriyle toprağa bağlı olarak yaşadıklarından çevredeki değişimler sonucunda <b>aktif yer değiştirme hareketi yapamaz</b>. Bu nedenle dış uyaranlara tepki verebilmek için çeşitli hareketler gerçekleştirilir. Bu sayede bitkiler, içinde bulunduğu ortam koşullarından en verimli şekilde yararlanır.</p>
+        <p>Bitkilerde görülen bu hareketler, <b>uyaranın yönüne bağlı ise <a data-sozluk="Tropizma">tropizma</a> (yönelim)</b>; <b>uyaranın yönüne bağlı değil ise <a data-sozluk="Nasti">nasti</a> (ırganım)</b> adını alır. <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+      <p class="ince" style="margin:12px 0 6px">Uyaranın geldiği yönü seç; iki bitkinin tepkisini karşılaştır.</p>
+      <div class="serit" id="ay-sec">
+        <button data-v="-1" class="on">⬅ Uyaran soldan</button>
+        <button data-v="0">⬇ Uyaran üstten</button>
+        <button data-v="1">➡ Uyaran sağdan</button>
+      </div>
+      <div class="sahne"><svg id="svg-ayrim" viewBox="0 0 760 380" aria-label="Solda ışığa yönelen bir fide, sağda dokunulunca kapanan küstüm otu yaprağı"></svg></div>
+      <div class="altyazi" id="ay-yazi"></div>
+    </div>
+    <div class="kart">
+      <h2>Pozitif (+) ve negatif (−)</h2>
+      <div class="iki">
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · TROPİZMA</span>
+          <p>Tropizma hareketleri, uyaranın yönüne bağlı gerçekleşen hareketlerdir. Bu hareketler çevresel uyaranların etkisiyle salgılanan <b>hormonlar tarafından kontrol edilir</b>. Işık, yer çekimi, su, kimyasal maddeler, dokunma vb. unsurlar tropizma hareketlerine neden olan çevresel uyaranlardır.</p>
+          <p>Tropizma hareketleri, <b>uyaranın yönüne doğru</b> ise <b>pozitif (+) tropizma</b>; <b>uyaranın tersi yönde</b> ise <b>negatif (−) tropizma</b> olarak adlandırılır. <span class="sayfa-no">(s. 32)</span></p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · NASTİ</span>
+          <p>Nasti hareketleri, uyaranın yönüne bağlı olmaksızın meydana gelen hareketlerdir. Bu hareketler hücrelerde <b>ani turgor değişimi</b> ve <b>hızlı hücre büyüme asimetrisi</b> sonucunda meydana gelir.</p>
+          <p>Nasti hareketinde uyaran hangi taraftan gelirse gelsin bitkinin tepkisinin yönünü etkilemez. Bu yüzden hareketler tropizmada olduğu gibi <b>pozitif ve negatif yönde gerçekleşmez</b>. <span class="sayfa-no">(s. 32)</span></p>
+        </div>
+      </div>
+      <div class="yonlendir">🌱 Tropizmayı kontrol eden hormonlardan <b>oksin</b>i hatırla: <a href="../bitkisel-hormonlar/#bolum=oksin">Bitkisel Hormonlar → Oksin</a></div>
+    </div>
+    <div class="kart">
+      <h3>Tropizma mı, nasti mi?</h3>
+      <div class="siniflar" id="sinif-ayrim"></div>
+      <p class="puan" id="sinif-ayrim-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="foto">Fototropizmaya geç →</button></div>
+  </section>
+
+  <!-- 3. FOTOTROPİZMA -->
+  <section class="bolum" id="b-foto">
+    <div class="kart">
+      <h2>Fototropizma: ışığa yönelme</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="fototropizma.webp" alt="Masa lambasının yandan aydınlattığı, şeffaf su kabında büyüyen fide; gövde lambaya doğru eğilmiş, kökler suyun içinde görünüyor" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.3 gibi: bitkinin ışığa yönelmesi.</figcaption>
+        </figure>
+        <div>
+          <div class="serit" id="ft-sec">
+            <button data-v="-1" class="on">☀ Işık soldan</button>
+            <button data-v="0">☀ Işık üstten</button>
+            <button data-v="1">☀ Işık sağdan</button>
+          </div>
+          <div class="sahne"><svg id="svg-foto" viewBox="0 0 420 400" aria-label="Işığın yönüne göre gövdenin ışığa, kökün ışığın tersine kıvrılması"></svg></div>
+          <div class="durum" id="ft-durum"></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Fototropizma">Fototropizma</a>, bitkilerde <b>ışığın etkisi</b> ile görülen yönelim hareketidir. Bir bitkinin <b>gövde ve yapraklarının</b> zamanla ışığa doğru yönelmesi <b>pozitif fototropizmadır</b>. Bitki <b>köklerinin ışıktan kaçması</b> <b>negatif fototropizmadır</b>. <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+      <a class="buyuk-yon" href="../koleoptil/">
+        <span class="by-simge" aria-hidden="true">🌱</span>
+        <span><b>Işığa yönelmenin nasıl gerçekleştiği Koleoptil Yönelme Deneyi sayfasında ayrıntılı anlatılmaktadır.</b>
+        Oksinin gölge tarafa geçişini, gölge taraftaki hücrelerin boyca uzamasını ve klasik koleoptil deneylerini orada adım adım incele.</span>
+        <span class="by-ok" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="geo">Geotropizmaya geç →</button></div>
+  </section>
+
+  <!-- 4. GEOTROPİZMA -->
+  <section class="bolum" id="b-geo">
+    <div class="kart">
+      <h2>Geotropizma: yer çekimine yönelme</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="geotropizma.webp" alt="Şeffaf kutuda nemli pamuk üzerine yan yatırılmış fasulye; gövde yukarı doğru kıvrılmış, kök pamuğun üzerinde uzanıyor" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Nemli pamuk üzerine yan yatırılmış fasulye fidesi.</figcaption>
+        </figure>
+        <div>
+          <div class="sahne"><svg id="svg-geo" viewBox="0 0 420 330" aria-label="Yan yatırılan fidede kökün aşağı, gövdenin yukarı kıvrılması"></svg></div>
+          <div class="satir" style="margin-top:10px"><button class="dugme ana" id="geo-oynat">▶ Yan yatır, zamanı ilerlet</button><button class="dugme" id="geo-sifir">↺ Baştan</button></div>
+          <input type="range" id="geo-zaman" min="0" max="1000" value="0" aria-label="Zaman">
+          <div class="kaydir-ad"><span>yeni yatırıldı</span><span>zaman →</span><span>birkaç gün sonra</span></div>
+          <div class="durum" id="geo-durum"></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Geotropizma">Geotropizma</a>, bitkilerde <b>yer çekimi</b> etkisiyle görülen yönelme hareketidir. Bitki <b>köklerinin</b> yer çekiminin etkisiyle toprağın derinliklerine doğru yönelmesi <b>pozitif geotropizmadır</b>. Bitki <b>gövdesinin ve sürgünlerin</b> yer çekiminin tersi yönde, yukarı doğru büyümesi <b>negatif geotropizmadır</b>. <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+      <div class="yonlendir">🌱 <b>Oksin</b> yer çekimi etkisiyle kökün toprağın içine doğru yönelimini düzenler <span class="sayfa-no">(s. 24)</span>: <a href="../bitkisel-hormonlar/#bolum=oksin">Bitkisel Hormonlar → Oksin</a></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sukimya">Su ve kimyasallara geç →</button></div>
+  </section>
+
+  <!-- 5. HİDROTROPİZMA VE KEMOTROPİZMA -->
+  <section class="bolum" id="b-sukimya">
+    <div class="kart">
+      <h2>Hidrotropizma: suya yönelme</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap" id="hd-kap"><img src="hidrotropizma.webp" alt="Toprak kesiti: solda kuru çatlak toprak, sağda sızdıran su borusunun ıslattığı koyu toprak; kökler sağa, ıslak bölgeye doğru uzanmış" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.4 b gibi: bitki kökünün suya yönelmesi.</figcaption>
+        </figure>
+        <div>
+          <div class="serit" id="hd-sec">
+            <button data-v="yok" class="on">Su yok</button>
+            <button data-v="sol">💧 Su solda</button>
+            <button data-v="sag">💧 Su sağda</button>
+          </div>
+          <div class="sahne"><svg id="svg-hidro" viewBox="0 0 420 320" aria-label="Toprakta suyun yerine göre kökün yönelmesi"></svg></div>
+          <div class="durum" id="hd-durum"></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Hidrotropizma">Hidrotropizma</a>, bitkilerde <b>suyun etkisiyle</b> görülen yönelim hareketidir. Kökün suya yönelerek ilerlemesi hidrotropizma örneğidir. <b>Köklerin suya yönelimi yer çekimine yöneliminden daha güçlüdür.</b> <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Kemotropizma: kimyasallara yönelme</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap" id="km-kap"><img src="kemotropizma.webp" alt="Toprak kesiti: solda koyu renkli gübre topakları, sağda beyaz kireç ve tuz birikintileri; kökler gübreye doğru uzanmış, kireç ve tuzdan uzak durmuş" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.5 a gibi: bitki kökünün yararlı bileşiklere yönelmesi.</figcaption>
+        </figure>
+        <div>
+          <div class="serit" id="km-sec">
+            <button data-v="yok" class="on">Yalnız toprak</button>
+            <button data-v="gsol">Gübre solda, kireç sağda</button>
+            <button data-v="gsag">Gübre sağda, kireç solda</button>
+          </div>
+          <div class="sahne"><svg id="svg-kimya" viewBox="0 0 420 320" aria-label="Gübre ve kirecin yerine göre köklerin yönelmesi"></svg></div>
+          <div class="durum" id="km-durum"></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Kemotropizma">Kemotropizma</a>, bitkilerde <b>kimyasal maddelerin etkisiyle</b> görülen yönelim hareketidir. Bitki köklerinin <b>gübre gibi yararlı bileşiklere doğru</b> yönelmesine <b>pozitif kemotropizma</b>; <b>kireç, aşırı tuz ve zararlı kimyasal bileşiklerden uzaklaşmasına</b> ise <b>negatif kemotropizma</b> denir. <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="hapto">Haptotropizmaya geç →</button></div>
+  </section>
+
+  <!-- 6. HAPTOTROPİZMA -->
+  <section class="bolum" id="b-hapto">
+    <div class="kart">
+      <h2>Haptotropizma: dokunmaya yönelme</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="haptotropizma.webp" alt="Asma dalı; ipliksi uzantılar tahta çubuğa ve gergin bir tele spiral biçiminde sarılmış" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.5 b gibi: asmanın ipliksi uzantılarıyla sarılması.</figcaption>
+        </figure>
+        <div>
+          <div class="sahne"><svg id="svg-hapto" viewBox="0 0 420 320" aria-label="Asmanın ipliksi uzantısının çubuğa değince sarılması"></svg></div>
+          <div class="satir" style="margin-top:10px"><button class="dugme ana" id="hp-oynat">▶ Uzantı çubuğa değsin</button><button class="dugme" id="hp-sifir">↺ Baştan</button></div>
+          <div class="durum" id="hp-durum"></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Haptotropizma">Haptotropizma</a>, bitkilerde <b>dokunma etkisiyle</b> görülen yönelme hareketidir. <b>Asma, sarmaşık</b> gibi sarılıcı ve tırmanıcı bitkiler özel <b>ipliksi uzantılarıyla</b> bulundukları bir yere sarılır. Bu sarılma olayı haptotropizmaya örnektir. <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+      <div class="biliyor"><b>Dikkat:</b> Dokunma hem <b>haptotropizma</b>nın hem de <b>sismonasti</b>nin uyaranıdır. Fark yönde: asmanın uzantısı dokunulan yere <b>doğru</b> sarılır (yöne bağlı); küstüm otu ise nereden dokunulursa dokunulsun <b>aynı şekilde</b> kapanır (yöne bağlı değil, 7. adım).</div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="nasti">Nasti hareketlerine geç →</button></div>
+  </section>
+
+  <!-- 7. NASTİ -->
+  <section class="bolum" id="b-nasti">
+    <div class="kart">
+      <h2>Nasti hareketleri</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA</span>
+        <p>Nasti (ırganım, irkilme) hareketleri, uyaranın yönüne bağlı olmaksızın meydana gelen hareketlerdir; hücrelerde <b>ani turgor değişimi</b> ve <b>hızlı hücre büyüme asimetrisi</b> sonucunda meydana gelir. Nasti hareketleri <b>ışık, sarsıntı, dokunma ve sıcaklığa</b> bağlı olarak gerçekleşir. <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+    </div>
+    <div class="kart" id="k-fotonasti">
+      <h2>Fotonasti: akşamsefası</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="fotonasti.webp" alt="Aynı akşamsefası bitkisi iki sahnede: solda gündüz ışığında çiçekler kapalı, sağda akşam alacakaranlığında çiçekler açık" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.2 ve 1.3.6 gibi: a) yüksek ışık şiddetinde kapalı, b) düşük ışık şiddetinde açık.</figcaption>
+        </figure>
+        <div>
+          <div class="sahne"><svg id="svg-fotonasti" viewBox="0 0 420 300" aria-label="Işık şiddetine göre akşamsefası çiçeklerinin açılıp kapanması"></svg></div>
+          <label class="ince" for="fn-isik" style="display:block;margin-top:8px">Işık şiddeti</label>
+          <input type="range" id="fn-isik" min="0" max="100" value="90">
+          <div class="kaydir-ad"><span>düşük (akşam)</span><span>yüksek (gündüz)</span></div>
+          <div class="durum" id="fn-durum"></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Fotonasti">Fotonasti</a>, <b>ışığın uyarısıyla</b> oluşan nasti hareketidir. Akşamsefası bitkisinin çiçeklerinin <b>az ışıkta açılması, çok ışıkta kapanması</b> fotonasti hareketine örnektir. <span class="sayfa-no">(s. 32)</span></p>
+      </div>
+    </div>
+    <div class="kart" id="k-sismonasti">
+      <h2>Sismonasti: küstüm otu ve Venüs sinekkapan</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="kustum-otu.webp" alt="Aynı küstüm otu dalı iki sahnede: solda yaprakçıklar açık, sağda parmakla dokunulmuş ve yaprakçıklar kapanıp sarkmış" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.7 gibi: küstüm otu yapraklarının a) uyarılmamış, b) uyarılmış hâli.</figcaption>
+        </figure>
+        <div>
+          <div class="sahne"><svg id="svg-kus" viewBox="0 0 420 300" aria-label="Dokunulan küstüm otu yaprağının kapanması"></svg></div>
+          <div class="satir" style="margin-top:10px"><button class="dugme ana" id="kus-dokun">👆 Yaprağa dokun</button></div>
+          <div class="durum" id="kus-durum"></div>
+          <p class="ince" style="margin:8px 0 0"><span class="kd-etiket">kitapta yok</span> Yaprakların bir süre sonra kendiliğinden yeniden açılması ve canlandırmadaki süreler temsilîdir.</p>
+        </div>
+      </div>
+      <div class="iki-ters" style="margin-top:14px">
+        <figure class="foto">
+          <div class="en-kap"><img src="sinekkapan.webp" alt="Venüs sinekkapan yaprağı iki sahnede: solda açık ve içinde bir sinek, sağda kapanmış ve sinek içeride" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Venüs sinekkapan yaprağının böcek dokununca kapanması.</figcaption>
+        </figure>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p><a data-sozluk="Sismonasti">Sismonasti</a>, <b>sarsıntı veya dokunma</b> gibi uyarılar sonucunda gerçekleşen nasti hareketidir. <b>Küstüm otu</b> bitkisinin yapraklarının kapanması ile <b>Venüs sinekkapan</b> bitkisinin yapraklarının bir böceğin dokunması sonucu kapanması buna örnektir. <span class="sayfa-no">(s. 33)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart" id="k-termonasti">
+      <h2>Termonasti: lale</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="termonasti.webp" alt="Aynı kırmızı lale iki sahnede: solda serin sabahta çiğli yapraklar ve kapalı çiçek, sağda ılık öğlede açılmış çiçek" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.3.8 gibi: lale çiçeğinin a) 5-10 °C'ta kapalı, b) 15-20 °C'ta açık hâli.</figcaption>
+        </figure>
+        <div>
+          <div class="sahne"><svg id="svg-lale" viewBox="0 0 420 300" aria-label="Sıcaklığa göre lale taç yapraklarının açılıp kapanması"></svg></div>
+          <label class="ince" for="ln-sic" style="display:block;margin-top:8px">Sıcaklık</label>
+          <input type="range" id="ln-sic" min="5" max="20" step="1" value="7">
+          <div class="kaydir-ad"><span>5 °C</span><span>20 °C</span></div>
+          <div class="durum" id="ln-durum"></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Termonasti">Termonasti</a>, <b>sıcaklığın etkisi</b> ile oluşan nasti hareketidir. <b>Lale</b> bitkisi sıcaklık değişimlerinden etkilenerek termonasti hareketi yapar. Bitkinin çiçeklerindeki taç yapraklar <b>5-10 °C'ta kapalıyken 15-20 °C'ta açılır</b>. Sıcaklık tekrar düştüğünde ise açılan yapraklar yine kapanır. <span class="sayfa-no">(s. 33)</span></p>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sinifla">Sınıflandırmaya geç →</button></div>
+  </section>
+
+  <!-- 8. SINIFLANDIR -->
+  <section class="bolum" id="b-sinifla">
+    <div class="kart">
+      <h2>Hareketin adı ne?</h2>
+      <p class="ince">Kitaptaki örneklerin her biri için hareketin adını seç.</p>
+      <div class="siniflar" id="sinif-ad"></div>
+      <p class="puan" id="sinif-ad-puan"></p>
+    </div>
+    <div class="kart">
+      <h2>Pozitif mi, negatif mi?</h2>
+      <p class="ince">Uyarana doğru mu, uyaranın tersine mi? Nastide yön yoktur.</p>
+      <div class="siniflar" id="sinif-yon"></div>
+      <p class="puan" id="sinif-yon-puan"></p>
+    </div>
+    <div class="kart" id="k-kn">
+      <h2>Kontrol Noktası</h2>
+      <p class="ince">Kitaptaki Kontrol Noktası (s. 33): her soru için uygun kavramları seç (birden fazla olabilir; aynı kavram birden fazla sorunun cevabı olabilir), sonra kontrol et.</p>
+      <div id="kn"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 9. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve öğrendiklerin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Bitki hareketleri tablosu</h2>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Hareket</th><th>Uyaran</th><th>Kitaptaki örnek</th><th>Yön</th></tr></thead>
+          <tbody>
+            <tr><th>Fototropizma</th><td>Işık</td><td>Gövde ve yapraklar ışığa yönelir; kök ışıktan kaçar.</td><td>Gövde +, kök −</td></tr>
+            <tr><th>Geotropizma</th><td>Yer çekimi</td><td>Kök toprağın derinliklerine yönelir; gövde ve sürgünler yukarı büyür.</td><td>Kök +, gövde −</td></tr>
+            <tr><th>Hidrotropizma</th><td>Su</td><td>Kök suya yönelir (yer çekimine yöneliminden güçlü).</td><td>Kök +</td></tr>
+            <tr><th>Kemotropizma</th><td>Kimyasal maddeler</td><td>Kök gübreye yönelir; kireç, aşırı tuz ve zararlı bileşiklerden uzaklaşır.</td><td>Gübre +, kireç/tuz −</td></tr>
+            <tr><th>Haptotropizma</th><td>Dokunma</td><td>Asma, sarmaşık ipliksi uzantılarıyla sarılır.</td><td>Dokunulan yere doğru</td></tr>
+            <tr><th>Fotonasti</th><td>Işık</td><td>Akşamsefası çiçekleri az ışıkta açılır, çok ışıkta kapanır.</td><td>Yön yok</td></tr>
+            <tr><th>Sismonasti</th><td>Sarsıntı, dokunma</td><td>Küstüm otu ve Venüs sinekkapan yaprakları kapanır.</td><td>Yön yok</td></tr>
+            <tr><th>Termonasti</th><td>Sıcaklık</td><td>Lale taç yaprakları 5-10 °C'ta kapalı, 15-20 °C'ta açık.</td><td>Yön yok</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Özetle</h2>
+      <ul class="metin">
+        <li>Bitkiler yer değiştiremez; uyaranlara <b>hareketlerle</b> tepki verir ve ortam koşullarından en verimli şekilde yararlanır.</li>
+        <li><b>Tropizma (yönelim):</b> uyaranın yönüne bağlıdır, <b>hormonlarla</b> kontrol edilir; uyarana doğru <b>pozitif (+)</b>, tersine <b>negatif (−)</b>.</li>
+        <li><b>Nasti (ırganım, irkilme):</b> uyaranın yönüne bağlı değildir; <b>ani turgor değişimi</b> ve hızlı hücre büyüme asimetrisiyle olur; pozitif ya da negatif değildir.</li>
+        <li>Tropizma uyaranları: ışık, yer çekimi, su, kimyasal maddeler, dokunma. Nasti uyaranları: ışık, sarsıntı, dokunma, sıcaklık.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 10. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji (TYMM) · 1. Tema: Tepki · B) Bitkilerde Tepki · 1.3 Bitkilerdeki Tepki Mekanizmaları, s. 28–33. Kavramlar ve sayfa numaraları MEB ders kitabına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function f(v) { return Math.round(v * 10) / 10; }
+function cl(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); }
+function yum(t) { t = cl(t); return t * t * (3 - 2 * t); }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function ok(x1, y1, x2, y2, renk, kal, uc) {
+  var a = Math.atan2(y2 - y1, x2 - x1), u = uc || 14;
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2 - Math.cos(a) * 8) + '" y2="' + f(y2 - Math.sin(a) * 8) + '" stroke="' + renk + '" stroke-width="' + (kal || 4) + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - .45)) + ',' + f(y2 - u * Math.sin(a - .45)) + ' ' + f(x2 - u * Math.cos(a + .45)) + ',' + f(y2 - u * Math.sin(a + .45)) + '" fill="' + renk + '"/>';
+}
+function hex2(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+function mix(a, b, t) { t = cl(t); var x = hex2(a), y = hex2(b); return 'rgb(' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t); }).join(',') + ')'; }
+function nokta(x, y, r, renk, op) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + renk + '" stroke="#fff" stroke-width="' + f(r * .35) + '"' + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>'; }
+function yaprak(x, y, aci, boy, dolgu, kenar) {
+  var r = aci * Math.PI / 180, cx = x + Math.cos(r) * boy / 2, cy = y + Math.sin(r) * boy / 2, k = kenar || '#2B8A3E';
+  return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(boy / 2) + '" ry="' + f(boy / 4.4) + '" transform="rotate(' + f(aci) + ' ' + f(cx) + ' ' + f(cy) + ')" fill="' + dolgu + '" stroke="' + k + '" stroke-width="2.5"/>' +
+    '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + Math.cos(r) * boy * .9) + '" y2="' + f(y + Math.sin(r) * boy * .9) + '" stroke="' + k + '" stroke-width="1.5" opacity=".55"/>';
+}
+var OKS = '#E8590C', SIT = '#1971C2', GIB = '#D6336C', ABA = '#5F3DC4', ETI = '#B08900';
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor) tekrarGorDugmesi(d, q.gor, no);
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+
+/* Görsel üzerinde halka işaretleri: [x, y, w, h, ad] (yüzde); w=0 → varsayılan boy */
+function halkaKoy(kapSel, noktalar) {
+  var kap = $(kapSel); kap.querySelectorAll('.halkaci,.halka-ad').forEach(function (h) { h.remove(); });
+  noktalar.forEach(function (p) {
+    var h = document.createElement('span'); h.className = 'halkaci'; h.style.left = p[0] + '%'; h.style.top = p[1] + '%';
+    if (p[2]) { h.style.width = p[2] + '%'; h.style.height = p[3] + '%'; h.style.aspectRatio = 'auto'; }
+    kap.appendChild(h);
+    if (p[4]) { var e = document.createElement('span'); e.className = 'halka-ad'; e.textContent = p[4]; e.style.left = p[0] + '%'; e.style.top = (p[1] + (p[3] || 9) / 2) + '%'; kap.appendChild(e); }
+  });
+}
+/* Görsel üzerinde sabit etiketler: [x, y, ad] (yüzde) */
+function etiketKoy(kapSel, liste) {
+  var kap = $(kapSel);
+  liste.forEach(function (p) { var e = document.createElement('span'); e.className = 'sabit-ad'; e.textContent = p[2]; e.style.left = p[0] + '%'; e.style.top = p[1] + '%'; kap.appendChild(e); });
+}
+/* Düğme şeridi + görselde halka + açıklama */
+function secimKur(seritSel, kapSel, detaySel, liste, cb) {
+  var serit = $(seritSel);
+  liste.forEach(function (x, i) {
+    var b = document.createElement('button'); b.textContent = x.ad;
+    b.addEventListener('click', function () {
+      serit.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); }); b.classList.add('bitti');
+      halkaKoy(kapSel, x.n);
+      $(detaySel).innerHTML = '<h3>' + x.ad + '</h3>' + x.m;
+      if (cb) cb(i);
+    });
+    serit.appendChild(b);
+  });
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  donusGuncelle();
+}
+
+/* Yanlış cevaptan konunun anlatıldığı karta git, sonra teste dön */
+var testeDonus = null; // { el: soru kutusu, no: soru numarası, ad: dönülecek adım }
+function adimAdi(ad) { var b = document.querySelector('.adimlar button[data-adim="' + ad + '"]'); return b ? b.textContent.replace(/^\s*\d+\s*/, '').trim() : ad; }
+function kartaKay(el, kayEl) {
+  if (!el) return;
+  document.querySelectorAll('.kart-vurgu').forEach(function (x) { x.classList.remove('kart-vurgu'); });
+  setTimeout(function () {
+    (kayEl || el).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    void el.offsetWidth; el.classList.add('kart-vurgu');
+    el.addEventListener('animationend', function () { el.classList.remove('kart-vurgu'); }, { once: true });
+  }, 80);
+}
+function tekrarGorDugmesi(soruEl, gor, no) {
+  var b = document.createElement('button'); b.className = 'tekrar-gor'; b.type = 'button';
+  b.innerHTML = '📖 Bu konuyu tekrar gör: ' + adimAdi(gor[0]);
+  b.addEventListener('click', function () {
+    testeDonus = { el: soruEl, no: no, ad: aktifBolum };
+    adimaGit(gor[0]);
+    var hedef = gor[1] ? document.querySelector(gor[1]) : null;
+    kartaKay(hedef ? hedef.closest('.kart') : null, hedef);
+  });
+  soruEl.querySelector('.geri-yer').appendChild(b);
+}
+function donusGuncelle() {
+  var b = document.getElementById('teste-don'); if (!b) return;
+  var goster = testeDonus && aktifBolum !== testeDonus.ad;
+  b.classList.toggle('acik', !!goster);
+  if (goster) b.textContent = '← Teste dön (' + testeDonus.no + '. soru)';
+}
+(function () {
+  var b = document.createElement('button'); b.id = 'teste-don'; b.className = 'teste-don'; b.type = 'button';
+  b.addEventListener('click', function () { if (!testeDonus) return; var t = testeDonus; adimaGit(t.ad); kartaKay(t.el); });
+  document.body.appendChild(b);
+})();
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* Sürekli çizim döngüsü: yalnız açık bölümün animasyonu çizilir */
+var CANLI = {};
+(function dongu() { var fn = CANLI[aktifBolum]; if (fn) fn(); requestAnimationFrame(dongu); })();
+
+/* =====================================================================
+   ORTAK ÇİZİM
+   ===================================================================== */
+var PI = Math.PI;
+var YESIL = '#40A04F', KOYU = '#2B8A3E', KOK = '#A47C55', KOKK = '#7A5A3A', ISIK = '#F2B705';
+function egri(x, y, a0, L, bk, n, us) {
+  n = n || 24; us = us || 1.6;
+  var d = 'M' + f(x) + ' ' + f(y), a = a0, p = [[x, y, a0]];
+  for (var i = 1; i <= n; i++) { var s = i / n; a = a0 + bk * Math.pow(s, us); x += Math.cos(a) * L / n; y += Math.sin(a) * L / n; d += ' L' + f(x) + ' ' + f(y); p.push([x, y, a]); }
+  return { d: d, x: x, y: y, a: a, p: p };
+}
+function cizgi(d, renk, kal, op) { return '<path d="' + d + '" fill="none" stroke="' + renk + '" stroke-width="' + kal + '" stroke-linecap="round" stroke-linejoin="round"' + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>'; }
+function yaklas(v, h, k) { return v + (h - v) * (k || .06); }
+function der(r) { return r * 180 / PI; }
+function etk(x, y, t, renk, zemin) {
+  var w = t.length * 7.4 + 18;
+  return '<rect x="' + f(x - w / 2) + '" y="' + f(y - 13) + '" width="' + f(w) + '" height="26" rx="13" fill="' + (zemin || '#fff') + '" stroke="' + (renk || '#5F3DC4') + '" stroke-width="2"/>' + yazi(x, y + 5, t, { b: 14, k: 1, r: renk || '#4A2A99' });
+}
+function gunes(x, y, r) {
+  var s = '';
+  for (var i = 0; i < 10; i++) { var a = i * PI / 5; s += '<line x1="' + f(x + Math.cos(a) * (r + 5)) + '" y1="' + f(y + Math.sin(a) * (r + 5)) + '" x2="' + f(x + Math.cos(a) * (r + 13)) + '" y2="' + f(y + Math.sin(a) * (r + 13)) + '" stroke="' + ISIK + '" stroke-width="3" stroke-linecap="round"/>'; }
+  return s + '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" fill="#FFD43B" stroke="' + ISIK + '" stroke-width="2"/>';
+}
+function saksi(x, y, w) {
+  return '<polygon points="' + f(x - w / 2) + ',' + f(y) + ' ' + f(x + w / 2) + ',' + f(y) + ' ' + f(x + w * .38) + ',' + f(y + w * .62) + ' ' + f(x - w * .38) + ',' + f(y + w * .62) + '" fill="#C8693C" stroke="#9A4A26" stroke-width="2"/>' +
+    '<rect x="' + f(x - w / 2 - 5) + '" y="' + f(y - 6) + '" width="' + f(w + 10) + '" height="12" rx="3" fill="#D57A4A" stroke="#9A4A26" stroke-width="2"/>';
+}
+/* gövde ucuna iki yaprak */
+function uctaYaprak(g, boy) {
+  var a = der(g.a);
+  return yaprak(g.x, g.y, a - 42, boy, '#8CD07A', KOYU) + yaprak(g.x, g.y, a + 42, boy, '#8CD07A', KOYU);
+}
+function zaman() { return performance.now(); }
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Pencere kenarındaki bir saksı bitkisi bir süre aynı yerde kalırsa gövdesine ne olur?',
+    c: ['Pencereye, yani ışığa doğru eğilir', 'Pencerenin tersine eğilir', 'Dimdik kalır, hiç eğilmez', 'Yere doğru sarkar'], d: 0,
+    a: 'Gövde ve yapraklar zamanla ışığa doğru yönelir: pozitif fototropizma.', git: 'foto' },
+  { s: 'Çimlenmiş bir fasulye fidesi yan yatırılırsa birkaç gün sonra kökü ne yapar?',
+    c: ['Yukarı doğru kıvrılır', 'Aşağıya, yer çekimi yönüne doğru kıvrılır', 'Yatay büyümeye devam eder', 'Büyümeyi durdurur'], d: 1,
+    a: 'Kök yer çekimi yönüne (pozitif geotropizma), gövde yer çekiminin tersine (negatif geotropizma) kıvrılır.', git: 'geo' },
+  { s: 'Küstüm otunun yaprağına bir kez soldan, bir kez sağdan dokunulursa ne olur?',
+    c: ['Soldan dokununca sola, sağdan dokununca sağa kapanır', 'Yalnız bir taraftan dokunulursa kapanır', 'Hangi yönden dokunulursa dokunulsun aynı şekilde kapanır', 'Hiç kapanmaz'], d: 2,
+    a: 'Küstüm otunun kapanması sismonastidir. Nastide uyaran hangi taraftan gelirse gelsin tepkinin yönü değişmez.', git: 'nasti' },
+  { s: 'Bir kökün hemen yan tarafında ıslak toprak, altında kuru toprak varsa kök hangi yöne büyür?',
+    c: ['Düz aşağı, yer çekimi yönüne', 'Yan taraftaki suya doğru', 'Yukarı, toprak yüzeyine doğru', 'Hiçbir yöne büyümez'], d: 1,
+    a: 'Köklerin suya yönelimi (hidrotropizma) yer çekimine yöneliminden daha güçlüdür.', git: 'sukimya' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('ayrim'); });
+
+/* şerit düğmeleri: tek seçim */
+function seritSecim(sel, cb) {
+  document.querySelectorAll(sel + ' button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll(sel + ' button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      cb(b.dataset.v);
+    });
+  });
+}
+
+/* küstüm otu yaprağı: f = kapanma (0 açık, 1 kapalı) */
+function kustumYaprak(x, y, a0, L, f, olcek, ciftSay) {
+  var s = '', sap = a0 + f * .6;               // yaprak sapı aşağı sarkar
+  var g = egri(x, y, sap, L * .45, f * .25, 10, 1.2);
+  s += cizgi(g.d, '#6B8F3A', 3.2 * olcek);
+  var acilar = [-.75, -.25, .25, .75].map(function (k) { return g.a + k * (1 - f * .75); }); // ana dallar birbirine yaklaşır
+  acilar.forEach(function (aa) {
+    var r = egri(g.x, g.y, aa, L * .55, f * .15, 12, 1);
+    s += cizgi(r.d, '#6B8F3A', 2 * olcek);
+    for (var k = 2; k <= 12; k++) {
+      var p = r.p[k], ac = (78 * (1 - f) + 8 * f), boy = 11 * olcek * (1 - Math.abs(k - 7) / 14);
+      s += yaprak(p[0], p[1], der(p[2]) - ac, boy, '#7BC46A', '#3F7F2E') + yaprak(p[0], p[1], der(p[2]) + ac, boy, '#7BC46A', '#3F7F2E');
+    }
+  });
+  return s;
+}
+function kusF(t0) {
+  var dt = (zaman() - t0) / 1000;
+  if (dt < 0) return 0;
+  if (dt < .6) return yum(dt / .6);
+  if (dt < 3.6) return 1;
+  if (dt < 7.6) return 1 - yum((dt - 3.6) / 4);
+  return 0;
+}
+
+/* =====================================================================
+   2. TROPİZMA MI, NASTİ Mİ?
+   ===================================================================== */
+var ayYon = -1, ayBk = 0, ayT = -1e9;
+CANLI.ayrim = function () {
+  ayBk = yaklas(ayBk, ayYon * .8, .05);
+  var s = '<line x1="380" y1="10" x2="380" y2="370" stroke="#D6DDD8" stroke-width="2" stroke-dasharray="6 6"/>';
+  s += yazi(190, 26, 'Tropizma · ışık', { b: 17, k: 1, r: '#2B6A35' }) + yazi(570, 26, 'Nasti · dokunma', { b: 17, k: 1, r: '#8A3A12' });
+  // sol: fide ve güneş
+  var gx = ayYon < 0 ? 52 : ayYon > 0 ? 328 : 190, gy = ayYon === 0 ? 70 : 120;
+  s += gunes(gx, gy, 18);
+  s += saksi(190, 300, 90);
+  var g = egri(190, 296, -PI / 2, 160, ayBk, 24, 1.5);
+  s += cizgi(g.d, YESIL, 7);
+  var o = g.p[11]; s += yaprak(o[0], o[1], der(o[2]) - 60, 32, '#8CD07A', KOYU) + yaprak(o[0], o[1], der(o[2]) + 60, 32, '#8CD07A', KOYU);
+  s += uctaYaprak(g, 30);
+  if (ayYon !== 0) s += ok(gx + (ayYon < 0 ? 30 : -30), gy + 8, gx + (ayYon < 0 ? 80 : -80), gy + 26, ISIK, 3, 12);
+  else s += ok(190, gy + 30, 190, gy + 52, ISIK, 3, 12);
+  // sağ: küstüm otu
+  var f2 = kusF(ayT);
+  s += cizgi('M570 350 L570 110', '#7A6A3A', 7);
+  s += kustumYaprak(570, 230, -PI / 4, 170, f2, 1, 12) + kustumYaprak(570, 190, -PI * 3 / 4, 150, f2 * 1, .9, 12);
+  var dx = ayYon < 0 ? [400, 200, 462, 150] : ayYon > 0 ? [745, 215, 685, 165] : [600, 48, 600, 92];
+  s += ok(dx[0], dx[1], dx[2], dx[3], '#C0392B', 4, 14);
+  s += yazi(dx[0] + (ayYon < 0 ? 26 : ayYon > 0 ? -26 : 0), dx[1] - 12, '👆', { b: 22 });
+  $('#svg-ayrim').innerHTML = s;
+};
+function ayYaz() {
+  var y = ayYon < 0 ? 'soldan' : ayYon > 0 ? 'sağdan' : 'üstten';
+  var k = ayYon < 0 ? 'sola' : ayYon > 0 ? 'sağa' : 'yukarı';
+  $('#ay-yazi').innerHTML = 'Uyaran <b>' + y + '</b> geliyor. <b>Tropizma:</b> fidenin gövdesi ışığa doğru, <b>' + k + '</b> yöneldi; hareketin yönü uyaranın yönüne bağlı. <b>Nasti:</b> küstüm otu yaprağı, dokunma hangi yönden gelirse gelsin <b>aynı şekilde</b> kapandı; hareketin yönü uyaranın yönüne bağlı değil.';
+}
+seritSecim('#ay-sec', function (v) { ayYon = +v; ayT = zaman(); ayYaz(); });
+ayYaz();
+
+siniflayici('#sinif-ayrim', '#sinif-ayrim-puan', [
+  ['Sardunyanın cam kenarında ışığa yönelmesi', 't', 'Işığın geldiği yöne doğru: tropizma (fototropizma).'],
+  ['Akşamsefası çiçeklerinin hava kararınca açılması', 'n', 'Işık şiddetinin azalmasıyla olur, yönü yoktur: nasti (fotonasti).'],
+  ['Kökün toprağın derinliklerine doğru büyümesi', 't', 'Yer çekimi yönünde: tropizma (geotropizma).'],
+  ['Küstüm otu yapraklarının dokununca kapanması', 'n', 'Dokunmanın yönü önemli değil: nasti (sismonasti).'],
+  ['Asmanın ipliksi uzantılarıyla tele sarılması', 't', 'Dokunulan yere doğru sarılır: tropizma (haptotropizma).'],
+  ['Lale çiçeğinin ılık havada açılması', 'n', 'Sıcaklığın etkisiyle, yönden bağımsız: nasti (termonasti).']
+], [['t', 'Tropizma'], ['n', 'Nasti']]);
+
+/* =====================================================================
+   3. FOTOTROPİZMA
+   ===================================================================== */
+var ftYon = -1, ftG = 0, ftK = 0;
+CANLI.foto = function () {
+  ftG = yaklas(ftG, ftYon * .8, .05); ftK = yaklas(ftK, ftYon * .5, .05);
+  var s = '';
+  var lx = ftYon < 0 ? 46 : ftYon > 0 ? 374 : 210, ly = ftYon === 0 ? 42 : 110;
+  s += gunes(lx, ly, 18);
+  if (ftYon !== 0) for (var i = -1; i <= 1; i++) s += ok(lx - ftYon * 30, ly + i * 22, lx - ftYon * 78, ly + i * 30 + 10, ISIK, 2.5, 10);
+  else for (var j = -1; j <= 1; j++) s += ok(210 + j * 40, 70, 210 + j * 40, 100, ISIK, 2.5, 10);
+  // cam kap ve su
+  s += '<rect x="130" y="200" width="160" height="10" fill="none"/>';
+  s += '<rect x="140" y="230" width="140" height="140" rx="8" fill="#D8ECF7" opacity=".7"/>';
+  s += '<path d="M130 196 L130 366 Q130 378 142 378 L278 378 Q290 378 290 366 L290 196" fill="none" stroke="#8AA9B8" stroke-width="3"/>';
+  // gövde
+  var g = egri(210, 232, -PI / 2, 130, ftG, 24, 1.5);
+  s += cizgi(g.d, YESIL, 6);
+  var o = g.p[10]; s += yaprak(o[0], o[1], der(o[2]) - 60, 28, '#8CD07A', KOYU) + yaprak(o[0], o[1], der(o[2]) + 60, 28, '#8CD07A', KOYU);
+  s += uctaYaprak(g, 28);
+  // kökler
+  var k = egri(210, 236, PI / 2, 118, ftK, 20, 1.3);
+  [6, 10, 14].forEach(function (n, m) {
+    var p = k.p[n];
+    s += cizgi(egri(p[0], p[1], p[2] + .95, 30 - m * 4, ftK * .7, 8).d, KOK, 2.2);
+    s += cizgi(egri(p[0], p[1], p[2] - .95, 30 - m * 4, ftK * .7, 8).d, KOK, 2.2);
+  });
+  s += cizgi(k.d, KOK, 3.6);
+  if (ftYon !== 0) {
+    s += etk(g.x + ftYon * 22, g.y - 26, 'gövde: pozitif (+)', '#2B6A35');
+    s += etk(k.x - ftYon * 10, 390 - 4, 'kök: negatif (−)', '#7A4A1A');
+  }
+  $('#svg-foto').innerHTML = s;
+};
+function ftYaz() {
+  var d = $('#ft-durum');
+  if (ftYon === 0) { d.className = 'durum'; d.innerHTML = 'Işık <b>üstten</b> geliyor: gövde dik yukarı büyür, kök aşağı iner. Hiçbir yana kıvrılma yok.'; return; }
+  var y = ftYon < 0 ? 'soldan' : 'sağdan', g = ftYon < 0 ? 'sola' : 'sağa', k = ftYon < 0 ? 'sağa' : 'sola';
+  d.className = 'durum iyi';
+  d.innerHTML = 'Işık <b>' + y + '</b>: gövde ışığa doğru <b>' + g + '</b> kıvrıldı (<b>pozitif fototropizma</b>); kök ışıktan kaçıp <b>' + k + '</b> kıvrıldı (<b>negatif fototropizma</b>).';
+}
+seritSecim('#ft-sec', function (v) { ftYon = +v; ftYaz(); });
+ftYaz();
+
+/* =====================================================================
+   4. GEOTROPİZMA
+   ===================================================================== */
+var geoT = 0, geoAnim = null, geoG = 0;
+CANLI.geo = function () {
+  geoG = yaklas(geoG, geoT, .12);
+  var t = geoG, s = '';
+  s += '<rect x="40" y="130" width="300" height="170" rx="6" fill="#EEF6F8" stroke="#8AA9B8" stroke-width="3"/>';
+  s += '<path d="M44 236 Q80 222 120 232 T200 230 T280 234 T336 228 L336 296 L44 296 Z" fill="#fff" stroke="#D0D6D3" stroke-width="2"/>';
+  // gövde (sağa yatırılmış başlangıç → yukarı)
+  var g = egri(205, 226, 0, 46 + 80 * t, -1.5 * t, 22, 2);
+  s += cizgi(g.d, YESIL, 6);
+  if (t > .25) s += uctaYaprak(g, 14 + 16 * yum((t - .25) / .5));
+  // kök (sola yatırılmış başlangıç → aşağı)
+  var k = egri(168, 232, PI, 40 + 74 * t, -1.45 * t, 22, 2);
+  [8, 13, 18].forEach(function (n) { var p = k.p[n]; if (t > .3) s += cizgi(egri(p[0], p[1], p[2] - 1, 14 * t, .3, 6).d, KOK, 1.8) + cizgi(egri(p[0], p[1], p[2] + 1, 14 * t, -.3, 6).d, KOK, 1.8); });
+  s += cizgi(k.d, KOK, 3.6);
+  s += '<ellipse cx="186" cy="230" rx="24" ry="15" fill="#E9D8A6" stroke="#B59A5B" stroke-width="2"/>';
+  // yer çekimi oku
+  s += ok(380, 150, 380, 250, '#5A6B63', 4, 14) + yazi(380, 276, 'yer', { b: 14, r: '#5A6B63', k: 1 }) + yazi(380, 292, 'çekimi', { b: 14, r: '#5A6B63', k: 1 });
+  if (t > .55) {
+    var op = cl((t - .55) / .2);
+    s += '<g opacity="' + f(op) + '">' + etk(Math.min(g.x + 40, 290), 60, 'gövde: negatif (−)', '#2B6A35') + etk(Math.max(k.x - 20, 100), 318, 'kök: pozitif (+)', '#7A4A1A') + '</g>';
+  }
+  $('#svg-geo').innerHTML = s;
+};
+function geoKur(t) {
+  geoT = cl(t); $('#geo-zaman').value = Math.round(geoT * 1000);
+  var d = $('#geo-durum');
+  if (geoT < .2) { d.className = 'durum'; d.innerHTML = 'Fide <b>yan yatırıldı</b>: gövde sağa, kök sola bakıyor. Zamanı ilerlet.'; }
+  else if (geoT < .7) { d.className = 'durum'; d.innerHTML = 'Kökün ucu <b>aşağıya</b>, gövdenin ucu <b>yukarıya</b> kıvrılmaya başladı.'; }
+  else { d.className = 'durum iyi'; d.innerHTML = 'Kök yer çekimi yönüne büyüdü: <b>pozitif geotropizma</b>. Gövde yer çekiminin tersine, yukarı büyüdü: <b>negatif geotropizma</b>.'; }
+}
+$('#geo-zaman').addEventListener('input', function () { if (geoAnim) { cancelAnimationFrame(geoAnim); geoAnim = null; } geoKur(this.value / 1000); });
+$('#geo-oynat').addEventListener('click', function () {
+  if (geoAnim) cancelAnimationFrame(geoAnim);
+  var bas = geoT >= 1 ? 0 : geoT, t0 = zaman() - bas * 7000;
+  (function a() { geoKur((zaman() - t0) / 7000); if (geoT < 1) geoAnim = requestAnimationFrame(a); else geoAnim = null; })();
+});
+$('#geo-sifir').addEventListener('click', function () { if (geoAnim) { cancelAnimationFrame(geoAnim); geoAnim = null; } geoKur(0); geoG = 0; });
+geoKur(0);
+
+/* =====================================================================
+   5. HİDROTROPİZMA VE KEMOTROPİZMA: ortak kök sahnesi
+   ===================================================================== */
+function kokSahne(o) {
+  // o: { bk, pl, pr, bolge: [{x,y,rx,ry,tip}] }
+  var s = '<rect x="10" y="70" width="400" height="245" rx="8" fill="#D9B98F"/>';
+  s += '<rect x="10" y="66" width="400" height="8" rx="3" fill="#B58B5E"/>';
+  o.bolge.forEach(function (b) {
+    if (b.tip === 'su') {
+      s += '<ellipse cx="' + b.x + '" cy="' + b.y + '" rx="' + b.rx + '" ry="' + b.ry + '" fill="#6A8CA8" opacity=".55"/>';
+      for (var i = 0; i < 9; i++) s += '<circle cx="' + f(b.x - b.rx * .6 + (i * 37) % (b.rx * 1.2)) + '" cy="' + f(b.y - b.ry * .5 + (i * 23) % (b.ry)) + '" r="4" fill="#4D7EA8"/>';
+      s += yazi(b.x, b.y - b.ry - 8, 'ıslak toprak', { b: 14, k: 1, r: '#1D4F7A' });
+    } else if (b.tip === 'gubre') {
+      for (var j = 0; j < 7; j++) s += '<ellipse cx="' + f(b.x - 30 + (j * 29) % 64) + '" cy="' + f(b.y - 34 + (j * 41) % 90) + '" rx="15" ry="11" fill="#5C3B1E"/>';
+      s += yazi(b.x, b.y - 60, 'gübre', { b: 14, k: 1, r: '#3E2810' });
+    } else {
+      for (var m = 0; m < 16; m++) s += '<rect x="' + f(b.x - 34 + (m * 23) % 70) + '" y="' + f(b.y - 36 + (m * 37) % 86) + '" width="8" height="8" rx="2" fill="#F8F9FA" stroke="#ADB5BD"/>';
+      s += yazi(b.x, b.y - 60, 'kireç, tuz', { b: 14, k: 1, r: '#495057' });
+    }
+  });
+  // gövde
+  var g = egri(210, 66, -PI / 2, 46, 0, 8); s += cizgi(g.d, YESIL, 5) + uctaYaprak(g, 22);
+  // kök
+  var k = egri(210, 72, PI / 2, 210, o.bk, 24, 1.25);
+  [5, 9, 13, 17].forEach(function (n, m) {
+    var p = k.p[n], taban = 48 - m * 6;
+    s += cizgi(egri(p[0], p[1], p[2] + .95, taban * (1 + o.pl), -.35, 8).d, KOK, 2.2);
+    s += cizgi(egri(p[0], p[1], p[2] - .95, taban * (1 + o.pr), .35, 8).d, KOK, 2.2);
+  });
+  s += cizgi(k.d, KOK, 3.8);
+  return s;
+}
+var HD = { yok: { bk: 0, pl: 0, pr: 0, b: [] }, sol: { bk: .8, pl: .9, pr: -.5, b: [{ x: 75, y: 230, rx: 62, ry: 58, tip: 'su' }] }, sag: { bk: -.8, pl: -.5, pr: .9, b: [{ x: 345, y: 230, rx: 62, ry: 58, tip: 'su' }] } };
+var KM = { yok: { bk: 0, pl: 0, pr: 0, b: [] }, gsol: { bk: .45, pl: .9, pr: -.7, b: [{ x: 70, y: 200, tip: 'gubre' }, { x: 350, y: 200, tip: 'kirec' }] }, gsag: { bk: -.45, pl: -.7, pr: .9, b: [{ x: 350, y: 200, tip: 'gubre' }, { x: 70, y: 200, tip: 'kirec' }] } };
+var hdS = 'yok', kmS = 'yok', hdC = { bk: 0, pl: 0, pr: 0 }, kmC = { bk: 0, pl: 0, pr: 0 };
+function yumusat(c, h) { c.bk = yaklas(c.bk, h.bk, .05); c.pl = yaklas(c.pl, h.pl, .05); c.pr = yaklas(c.pr, h.pr, .05); }
+CANLI.sukimya = function () {
+  yumusat(hdC, HD[hdS]); yumusat(kmC, KM[kmS]);
+  $('#svg-hidro').innerHTML = kokSahne({ bk: hdC.bk, pl: hdC.pl, pr: hdC.pr, bolge: HD[hdS].b });
+  $('#svg-kimya').innerHTML = kokSahne({ bk: kmC.bk, pl: kmC.pl, pr: kmC.pr, bolge: KM[kmS].b });
+};
+function hdYaz() {
+  var d = $('#hd-durum');
+  if (hdS === 'yok') { d.className = 'durum'; d.innerHTML = 'Toprağın nemi her yerde aynı: kök yer çekimi yönünde, <b>düz aşağı</b> iner (pozitif geotropizma).'; }
+  else { d.className = 'durum iyi'; d.innerHTML = 'Su <b>' + (hdS === 'sol' ? 'solda' : 'sağda') + '</b>: kök düz aşağı inmek yerine <b>suya doğru</b> yöneldi (<b>hidrotropizma</b>). Köklerin suya yönelimi yer çekimine yöneliminden daha güçlüdür.'; }
+}
+function kmYaz() {
+  var d = $('#km-durum');
+  if (kmS === 'yok') { d.className = 'durum'; d.innerHTML = 'Toprakta gübre ya da kireç yok: kökler her yöne eşit yayılır.'; }
+  else { var gy = kmS === 'gsol' ? 'sola' : 'sağa', ky = kmS === 'gsol' ? 'sağdaki' : 'soldaki'; d.className = 'durum iyi'; d.innerHTML = 'Kökler gübreye doğru, <b>' + gy + '</b> yöneldi: <b>pozitif kemotropizma</b>. ' + ky.charAt(0).toUpperCase() + ky.slice(1) + ' kireç ve tuzdan uzak durdu: <b>negatif kemotropizma</b>.'; }
+}
+seritSecim('#hd-sec', function (v) { hdS = v; hdYaz(); });
+seritSecim('#km-sec', function (v) { kmS = v; kmYaz(); });
+hdYaz(); kmYaz();
+etiketKoy('#hd-kap', [[17, 47, 'kuru toprak'], [80, 85, 'ıslak toprak'], [80, 44, 'su borusu']]);
+etiketKoy('#km-kap', [[17, 36, 'gübre'], [80, 34, 'kireç ve tuz']]);
+
+/* =====================================================================
+   6. HAPTOTROPİZMA
+   ===================================================================== */
+var hpT = 0, hpAnim = null;
+CANLI.hapto = function () {
+  var t = hpT, s = '';
+  var CX = 286, Y0 = 150;
+  // asma gövdesi
+  var g = egri(70, 310, -PI / 2 + .15, 250, -.25, 20, 1.2);
+  s += cizgi(g.d, '#8B6B4A', 9);
+  var dg = g.p[11];
+  s += yaprak(g.p[6][0], g.p[6][1], 200, 62, '#8CD07A', KOYU) + yaprak(g.p[16][0], g.p[16][1], -30, 56, '#8CD07A', KOYU) + yaprak(g.x, g.y, -110, 48, '#8CD07A', KOYU);
+  // serbest uzantı (hiçbir yere değmiyor)
+  var sp = 'M' + f(g.p[16][0]) + ' ' + f(g.p[16][1]);
+  for (var u = 0; u <= 1; u += .05) sp += ' L' + f(g.p[16][0] - 30 * u - 6 * Math.sin(u * 9)) + ' ' + f(g.p[16][1] - 24 * u + 6 * Math.cos(u * 9));
+  s += cizgi(sp, '#7CB342', 3);
+  // değen uzantı
+  var x0 = dg[0], y0 = dg[1], ulas = cl(t / .35), xU = x0 + (CX - 12 - x0) * ulas;
+  var duz = 'M' + f(x0) + ' ' + f(y0);
+  for (var q = 0; q <= 1.0001; q += .1) { var xx = x0 + (xU - x0) * q; duz += ' L' + f(xx) + ' ' + f(y0 + (Y0 - y0) * q - Math.sin(q * PI) * 10); }
+  var arka = '', on = '';
+  if (t > .35) {
+    var tur = (t - .35) / .65 * 3.2 * 2 * PI, px = CX - 12, py = Y0;
+    for (var v = 0; v <= tur; v += .2) {
+      var nx = CX - 12 * Math.cos(v), ny = Y0 + v * 3.6 + 2 * Math.sin(v), parca = '<line x1="' + f(px) + '" y1="' + f(py) + '" x2="' + f(nx) + '" y2="' + f(ny) + '" stroke="#7CB342" stroke-width="3.2" stroke-linecap="round"/>';
+      if (Math.sin(v) < 0) arka += parca; else on += parca;
+      px = nx; py = ny;
+    }
+  }
+  s += arka;
+  s += '<rect x="' + (CX - 7) + '" y="14" width="14" height="300" rx="4" fill="#B08968" stroke="#7A5A3A" stroke-width="2"/>';
+  s += cizgi(duz, '#7CB342', 3.2) + on;
+  if (t > .5) s += '<g opacity="' + f(cl((t - .5) / .2)) + '">' + etk(CX + 2, 40, 'dokunduğu yere sarıldı', '#2B6A35') + etk(g.p[16][0] - 10, g.p[16][1] - 56, 'değmeyen uzantı', '#6C757D') + '</g>';
+  $('#svg-hapto').innerHTML = s;
+};
+function hpKur(t) {
+  hpT = cl(t);
+  var d = $('#hp-durum');
+  if (hpT < .3) { d.className = 'durum'; d.innerHTML = 'İpliksi uzantı büyüyerek çubuğa doğru ilerliyor.'; }
+  else if (hpT < .95) { d.className = 'durum'; d.innerHTML = 'Uzantı çubuğa <b>değdi</b>; dokunduğu yerin çevresinde kıvrılmaya başladı.'; }
+  else { d.className = 'durum iyi'; d.innerHTML = 'Uzantı çubuğa sarıldı: dokunma uyaranının yönüne bağlı yönelme, <b>haptotropizma</b>. Hiçbir yere değmeyen uzantı serbest kaldı.'; }
+}
+$('#hp-oynat').addEventListener('click', function () {
+  if (hpAnim) cancelAnimationFrame(hpAnim);
+  var t0 = zaman();
+  (function a() { hpKur((zaman() - t0) / 6000); if (hpT < 1) hpAnim = requestAnimationFrame(a); else hpAnim = null; })();
+});
+$('#hp-sifir').addEventListener('click', function () { if (hpAnim) { cancelAnimationFrame(hpAnim); hpAnim = null; } hpKur(0); });
+hpKur(0);
+
+/* =====================================================================
+   7. NASTİ: fotonasti, sismonasti, termonasti
+   ===================================================================== */
+var fnIsik = 90, fnA = 0, kusT = -1e9, lnSic = 7, lnA = 0;
+function aksamCicek(x, y, a, ac) {
+  // a: derece (çiçeğin baktığı yön), ac: 0 kapalı, 1 açık
+  var r = a * PI / 180, ux = Math.cos(r), uy = Math.sin(r), tx = x + ux * 30, ty = y + uy * 30, s = '';
+  s += '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(tx) + '" y2="' + f(ty) + '" stroke="#C2255C" stroke-width="' + f(5 + ac * 2) + '" stroke-linecap="round"/>';
+  if (ac < .12) return s + '<ellipse cx="' + f(tx + ux * 5) + '" cy="' + f(ty + uy * 5) + '" rx="8" ry="4.5" transform="rotate(' + f(a) + ' ' + f(tx + ux * 5) + ' ' + f(ty + uy * 5) + ')" fill="#D6336C"/>';
+  var R = 6 + 18 * ac, nokt = '';
+  for (var i = 0; i < 10; i++) { var aa = i * PI / 5 - PI / 2, rr = i % 2 ? R * .62 : R; nokt += f(tx + ux * 6 + Math.cos(aa) * rr) + ',' + f(ty + uy * 6 + Math.sin(aa) * rr) + ' '; }
+  return s + '<polygon points="' + nokt + '" fill="#E64980" stroke="#A61E4D" stroke-width="1.5"/><circle cx="' + f(tx + ux * 6) + '" cy="' + f(ty + uy * 6) + '" r="3.5" fill="#FFE066"/>';
+}
+function laleCiz(x, y, ac) {
+  var s = '', p = function (ang, renk, rx, ry) { return '<ellipse cx="' + x + '" cy="' + f(y - ry) + '" rx="' + rx + '" ry="' + ry + '" fill="' + renk + '" stroke="#A61E1E" stroke-width="1.5" transform="rotate(' + f(ang) + ' ' + x + ' ' + y + ')"/>'; };
+  s += p(-(6 + 24 * ac), '#C92A2A', 20, 44) + p(6 + 24 * ac, '#C92A2A', 20, 44);
+  if (ac > .25) {
+    var op = cl((ac - .25) / .4);
+    s += '<g opacity="' + f(op) + '">';
+    for (var i = -2; i <= 2; i++) s += '<line x1="' + x + '" y1="' + (y - 6) + '" x2="' + f(x + i * 7) + '" y2="' + (y - 36) + '" stroke="#5C4A00" stroke-width="2.5"/><ellipse cx="' + f(x + i * 7) + '" cy="' + (y - 39) + '" rx="2.6" ry="5" fill="#2B2B2B"/>';
+    s += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y - 34) + '" stroke="#94B33A" stroke-width="5"/></g>';
+  }
+  s += p(-(13 + 36 * ac), '#E03131', 19, 46) + p(13 + 36 * ac, '#E03131', 19, 46);
+  return s;
+}
+CANLI.nasti = function () {
+  // fotonasti
+  var hedef = cl((70 - fnIsik) / 40); fnA = yaklas(fnA, hedef, .06);
+  var gok = mix('#2E3A63', '#DDEEFF', fnIsik / 100), s = '<rect x="0" y="0" width="420" height="300" fill="' + gok + '"/>';
+  if (fnIsik >= 50) s += gunes(360, 52, 20 * (.6 + fnIsik / 250));
+  else s += '<circle cx="360" cy="52" r="16" fill="#F1F3F5" opacity="' + f(.4 + (50 - fnIsik) / 80) + '"/><circle cx="368" cy="46" r="14" fill="' + gok + '"/>';
+  s += '<rect x="0" y="262" width="420" height="38" fill="#B08968"/>';
+  var dallar = [egri(210, 264, -PI / 2, 180, .08, 16), egri(206, 262, -PI / 2 - .55, 140, -.25, 16), egri(214, 262, -PI / 2 + .55, 140, .25, 16)], cic = [];
+  dallar.forEach(function (g, m) {
+    s += cizgi(g.d, '#5C940D', m ? 5 : 6);
+    [5, 9, 13].forEach(function (n, z) { var pp = g.p[n], aa = der(pp[2]); s += yaprak(pp[0], pp[1], aa - 70 + z * 8, 38 - z * 4, '#69A84F', '#3D7A28') + yaprak(pp[0], pp[1], aa + 70 - z * 8, 38 - z * 4, '#69A84F', '#3D7A28'); });
+    cic.push([g.x, g.y, der(g.a)]);
+    var y2 = g.p[10]; cic.push([y2[0], y2[1], der(y2[2]) + (m === 1 ? -55 : 55)]);
+  });
+  cic.forEach(function (c) { s += aksamCicek(c[0], c[1], c[2], fnA); });
+  $('#svg-fotonasti').innerHTML = s;
+  // sismonasti
+  var fk = kusF(kusT), k = '<rect x="0" y="0" width="420" height="300" fill="#F7FAF5"/>';
+  k += cizgi('M70 300 L90 20', '#7A6A3A', 8);
+  k += kustumYaprak(79, 170, -PI / 9, 230, fk, 1.2, 12);
+  if (zaman() - kusT < 900) k += yazi(250, 90, '👆', { b: 40 });
+  $('#svg-kus').innerHTML = k;
+  // termonasti
+  var lh = cl((lnSic - 10) / 5); lnA = yaklas(lnA, lh, .06);
+  var l = '<rect x="0" y="0" width="420" height="300" fill="' + mix('#E7EEF6', '#FFF4D6', (lnSic - 5) / 15) + '"/>';
+  l += '<rect x="60" y="40" width="18" height="200" rx="9" fill="#fff" stroke="#868E96" stroke-width="2"/>';
+  var yuk = 180 * (lnSic - 5) / 15 + 10;
+  l += '<rect x="64" y="' + f(236 - yuk) + '" width="10" height="' + f(yuk) + '" rx="5" fill="#E03131"/><circle cx="69" cy="250" r="16" fill="#E03131" stroke="#868E96" stroke-width="2"/>';
+  l += yazi(69, 30, lnSic + ' °C', { b: 18, k: 1, r: '#C92A2A' });
+  l += '<rect x="120" y="274" width="260" height="26" fill="#B08968"/>';
+  l += cizgi('M250 278 L250 150', '#5C940D', 7);
+  l += '<path d="M250 276 Q200 230 190 160 Q215 210 250 250 Z" fill="#69A84F" stroke="#3D7A28" stroke-width="2"/><path d="M250 276 Q305 225 318 170 Q290 215 250 252 Z" fill="#69A84F" stroke="#3D7A28" stroke-width="2"/>';
+  l += laleCiz(250, 150, lnA);
+  $('#svg-lale').innerHTML = l;
+};
+function fnYaz() {
+  var d = $('#fn-durum');
+  if (fnIsik >= 70) { d.className = 'durum'; d.innerHTML = 'Işık şiddeti <b>yüksek</b> (gündüz): akşamsefası çiçekleri <b>kapalı</b>.'; }
+  else if (fnIsik <= 30) { d.className = 'durum iyi'; d.innerHTML = 'Işık şiddeti <b>düşük</b> (akşam): çiçekler <b>açıldı</b>. Işığın yönü değil şiddeti etkili: <b>fotonasti</b>.'; }
+  else { d.className = 'durum'; d.innerHTML = 'Hava kararıyor, ışık şiddeti azalıyor: çiçekler açılmaya başladı.'; }
+}
+function lnYaz() {
+  var d = $('#ln-durum');
+  if (lnSic <= 10) { d.className = 'durum'; d.innerHTML = '<b>' + lnSic + ' °C</b>: 5-10 °C aralığında lalenin taç yaprakları <b>kapalı</b>.'; }
+  else if (lnSic >= 15) { d.className = 'durum iyi'; d.innerHTML = '<b>' + lnSic + ' °C</b>: 15-20 °C aralığında taç yapraklar <b>açık</b>: <b>termonasti</b>. Sıcaklık tekrar düşerse yine kapanır.'; }
+  else { d.className = 'durum'; d.innerHTML = '<b>' + lnSic + ' °C</b>: taç yapraklar açılıyor. <span class="kd-etiket">kitapta yok</span> Kitap 10-15 °C arasını vermez; buradaki kısmen açık görünüm temsilîdir.'; }
+}
+$('#fn-isik').addEventListener('input', function () { fnIsik = +this.value; fnYaz(); });
+$('#ln-sic').addEventListener('input', function () { lnSic = +this.value; lnYaz(); });
+$('#kus-dokun').addEventListener('click', function () { if (kusF(kusT) < .05) kusT = zaman(); kusYaz(); });
+function kusYaz() {
+  var d = $('#kus-durum');
+  if (zaman() - kusT > 7600) { d.className = 'durum'; d.innerHTML = '<b>Uyarılmamış hâl:</b> yaprakçıklar açık. Yaprağa dokun.'; }
+  else { d.className = 'durum iyi'; d.innerHTML = '<b>Uyarılmış hâl:</b> dokunulunca yaprakçıklar kapandı ve yaprak aşağı sarktı. Dokunmanın yönü önemli değil: <b>sismonasti</b>.'; }
+}
+setInterval(function () { if (aktifBolum === 'nasti') kusYaz(); }, 500);
+fnYaz(); lnYaz(); kusYaz();
+
+/* =====================================================================
+   8. SINIFLANDIR
+   ===================================================================== */
+siniflayici('#sinif-ad', '#sinif-ad-puan', [
+  ['Sardunya ve Afrika menekşesinin cam kenarında ışığa yönelmesi', 'fot', 'Işığa yönelme: fototropizma.'],
+  ['Kökün toprağın derinliklerine yönelmesi', 'geo', 'Yer çekimi yönünde: geotropizma.'],
+  ['Kökün suya yönelerek ilerlemesi', 'hid', 'Suya yönelme: hidrotropizma.'],
+  ['Kökün gübreye doğru yönelmesi', 'kem', 'Kimyasal maddeye yönelme: kemotropizma.'],
+  ['Sarmaşığın bulunduğu yere sarılması', 'hap', 'Dokunma etkisiyle yönelme: haptotropizma.'],
+  ['Akşamsefası çiçeklerinin az ışıkta açılması', 'fna', 'Işığın uyarısıyla oluşan nasti: fotonasti.'],
+  ['Venüs sinekkapan yaprağının böcek dokununca kapanması', 'sis', 'Dokunma ile oluşan nasti: sismonasti.'],
+  ['Lale taç yapraklarının 15-20 °C\'ta açılması', 'ter', 'Sıcaklığın etkisiyle oluşan nasti: termonasti.']
+], [['fot', 'Fototropizma'], ['geo', 'Geotropizma'], ['hid', 'Hidrotropizma'], ['kem', 'Kemotropizma'], ['hap', 'Haptotropizma'], ['fna', 'Fotonasti'], ['sis', 'Sismonasti'], ['ter', 'Termonasti']]);
+
+siniflayici('#sinif-yon', '#sinif-yon-puan', [
+  ['Gövdenin ışığa doğru yönelmesi', 'p', 'Uyarana doğru: pozitif fototropizma.'],
+  ['Kökün ışıktan kaçması', 'n', 'Uyaranın tersine: negatif fototropizma.'],
+  ['Kökün yer çekimi etkisiyle toprağın derinliklerine yönelmesi', 'p', 'Uyarana doğru: pozitif geotropizma.'],
+  ['Gövdenin ve sürgünlerin yukarı doğru büyümesi', 'n', 'Yer çekiminin tersine: negatif geotropizma.'],
+  ['Kökün kireç ve aşırı tuzdan uzaklaşması', 'n', 'Uyaranın tersine: negatif kemotropizma.'],
+  ['Kökün gübreye yönelmesi', 'p', 'Uyarana doğru: pozitif kemotropizma.'],
+  ['Küstüm otu yapraklarının kapanması', 'y', 'Nastide pozitif ya da negatif yön yoktur (sismonasti).'],
+  ['Akşamsefası çiçeklerinin çok ışıkta kapanması', 'y', 'Nastide pozitif ya da negatif yön yoktur (fotonasti).']
+], [['p', 'Pozitif (+)'], ['n', 'Negatif (−)'], ['y', 'Yön yok (nasti)']]);
+
+/* Kontrol Noktası (s. 33) */
+var KN_K = [['a', 'Işık'], ['b', 'Hidrotropizma'], ['c', 'Sıcaklık'], ['ç', 'Sismonasti'], ['d', 'Geotropizma'], ['e', 'Dokunma'], ['f', 'Sarsıntı'], ['g', 'Su'], ['ğ', 'Termonasti'], ['h', 'Yer çekimi'], ['ı', 'Fototropizma'], ['i', 'Kemotropizma'], ['j', 'Fotonasti'], ['k', 'Kimyasallar'], ['l', 'Haptotropizma']];
+var KN_S = [
+  ['Bitki köklerinin su ve kimyasal uyaranlara doğru yaptığı hareketler hangileridir?', ['b', 'i'], 'Kök suya hidrotropizma, gübre gibi yararlı bileşiklere kemotropizma ile yönelir.'],
+  ['Bitkilerde tropizma hareketlerine neden olan uyaranlar hangileridir?', ['a', 'e', 'g', 'h', 'k'], 'Işık (fototropizma), yer çekimi (geotropizma), su (hidrotropizma), kimyasal maddeler (kemotropizma), dokunma (haptotropizma: asma ve sarmaşık dokunduğu yere doğru sarılır) (s. 32).'],
+  ['Bitkilerde uyaranın yönüne bağlı hareketler hangileridir?', ['b', 'd', 'ı', 'i', 'l'], 'Yöne bağlı hareketler tropizmalardır: foto-, geo-, hidro-, kemo-, haptotropizma.'],
+  ['Bitkilerde ışık uyaranının etkisiyle ortaya çıkan hareketler hangileridir?', ['ı', 'j'], 'Işık hem fototropizmaya hem fotonastiye neden olur.'],
+  ['Bitkilerde uyaranın yönüne bağlı olmayan hareketler hangileridir?', ['ç', 'ğ', 'j'], 'Yöne bağlı olmayan hareketler nastilerdir: sismo-, termo-, fotonasti.'],
+  ['Bitkilerde nasti hareketlerine neden olan uyaranlar hangileridir?', ['a', 'c', 'e', 'f'], 'Işık (fotonasti), sarsıntı ve dokunma (sismonasti), sıcaklık (termonasti) (s. 32). Dokunma hem tropizmanın hem nastinin uyaranıdır: asmanın uzantısı dokunduğu yere doğru sarılır (haptotropizma), küstüm otu ise nereden dokunulursa dokunulsun aynı şekilde kapanır (sismonasti).']
+];
+KN_S.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'kn-soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q[0] + '</p><div class="kn-grid"></div><div class="satir" style="margin-top:8px"><button class="dugme ana">Kontrol et</button><button class="dugme">Cevabı göster</button></div><div class="kn-geri"></div>';
+  var sec = {}, grid = d.querySelector('.kn-grid');
+  KN_K.forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kn-c'; b.dataset.h = k[0];
+    b.innerHTML = '<span class="h">' + k[0] + '</span>' + k[1];
+    b.addEventListener('click', function () { sec[k[0]] = !sec[k[0]]; b.classList.toggle('sec', !!sec[k[0]]); temizle(); });
+    grid.appendChild(b);
+  });
+  function temizle() { grid.querySelectorAll('.kn-c').forEach(function (b) { b.classList.remove('dogru', 'eksik', 'yanlis'); }); d.querySelector('.kn-geri').innerHTML = ''; }
+  function kontrol(goster) {
+    var dg = 0, yn = 0, ek = 0;
+    grid.querySelectorAll('.kn-c').forEach(function (b) {
+      var h = b.dataset.h, z = q[1].indexOf(h) >= 0;
+      if (goster) { sec[h] = z; b.classList.toggle('sec', z); }
+      b.classList.remove('dogru', 'eksik', 'yanlis');
+      if (z && sec[h]) { b.classList.add('dogru'); dg++; }
+      else if (z) { b.classList.add('eksik'); ek++; }
+      else if (sec[h]) { b.classList.add('yanlis'); yn++; }
+    });
+    var tam = !ek && !yn;
+    d.querySelector('.kn-geri').innerHTML = '<div class="geri ' + (tam ? 'iyi' : 'kotu') + '"><b>' + (goster ? 'Cevap:' : tam ? 'Doğru.' : (ek ? ek + ' eksik' : '') + (ek && yn ? ', ' : '') + (yn ? yn + ' yanlış' : '') + '.') + '</b> ' + (tam || goster ? q[2] : 'Turuncu: seçmen gereken, kırmızı: yanlış seçilen.') + '</div>';
+  }
+  var dg = d.querySelectorAll('.satir button');
+  dg[0].addEventListener('click', function () { kontrol(false); });
+  dg[1].addEventListener('click', function () { kontrol(true); });
+  $('#kn').appendChild(d);
+});
+
+/* =====================================================================
+   9. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   10. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { gor: ['ayrim', '#svg-ayrim'], s: 'Bitkilerde uyaranın yönüne bağlı olarak gerçekleşen hareketlere ne ad verilir?',
+    c: ['Nasti', 'Tropizma', 'Turgor', 'Irganım'], d: 1,
+    a: 'Uyaranın yönüne bağlı hareketler tropizma (yönelim), bağlı olmayanlar nasti (ırganım) adını alır.' },
+  { gor: ['ayrim', '#sinif-ayrim'], s: 'Tropizma hareketleri neyin kontrolündedir?',
+    c: ['Çevresel uyaranların etkisiyle salgılanan hormonların', 'Yalnızca ani turgor değişiminin', 'Bitkinin sinir hücrelerinin', 'Yalnızca sıcaklığın'], d: 0,
+    a: 'Tropizma hareketleri çevresel uyaranların etkisiyle salgılanan hormonlar tarafından kontrol edilir.' },
+  { gor: ['foto', '#svg-foto'], s: 'Bitki köklerinin ışıktan kaçması hangi harekete örnektir?',
+    c: ['Pozitif fototropizma', 'Fotonasti', 'Negatif fototropizma', 'Pozitif geotropizma'], d: 2,
+    a: 'Kök ışığın tersi yönde büyür: negatif fototropizma. Gövde ve yaprakların ışığa yönelmesi ise pozitif fototropizmadır.' },
+  { gor: ['geo', '#svg-geo'], s: 'Yan yatırılan bir fidenin gövdesinin yukarı doğru kıvrılması hangi harekettir?',
+    c: ['Negatif geotropizma', 'Pozitif geotropizma', 'Haptotropizma', 'Termonasti'], d: 0,
+    a: 'Gövde ve sürgünlerin yer çekiminin tersi yönde, yukarı doğru büyümesi negatif geotropizmadır.' },
+  { gor: ['sukimya', '#svg-hidro'], s: 'Bir kökün yan tarafında su, altında kuru toprak varsa kök suya doğru büyür. Bunun nedeni hangisidir?',
+    c: ['Kök ışıktan kaçar', 'Köklerin suya yönelimi yer çekimine yöneliminden daha güçlüdür', 'Kök yer çekimine tepki vermez', 'Su kökte nasti hareketine neden olur'], d: 1,
+    a: 'Kitapta: köklerin suya yönelimi (hidrotropizma) yer çekimine yöneliminden daha güçlüdür.' },
+  { gor: ['sukimya', '#svg-kimya'], s: 'Bitki köklerinin kireç ve aşırı tuzdan uzaklaşması hangi harekettir?',
+    c: ['Pozitif kemotropizma', 'Negatif kemotropizma', 'Hidrotropizma', 'Sismonasti'], d: 1,
+    a: 'Kimyasal maddenin tersi yönde: negatif kemotropizma. Gübreye yönelme pozitif kemotropizmadır.' },
+  { gor: ['hapto', '#svg-hapto'], s: 'Asma ve sarmaşığın ipliksi uzantılarıyla bulundukları yere sarılması hangi harekete örnektir?',
+    c: ['Sismonasti', 'Geotropizma', 'Haptotropizma', 'Fotonasti'], d: 2,
+    a: 'Dokunma etkisiyle görülen yönelme hareketi haptotropizmadır.' },
+  { gor: ['nasti', '#svg-fotonasti'], s: 'Akşamsefası çiçeklerinin az ışıkta açılıp çok ışıkta kapanması hangi harekettir?',
+    c: ['Fototropizma', 'Fotonasti', 'Termonasti', 'Kemotropizma'], d: 1,
+    a: 'Işığın uyarısıyla oluşan, yönden bağımsız hareket: fotonasti.' },
+  { gor: ['nasti', '#svg-kus'], s: 'Nasti hareketleri ile ilgili aşağıdakilerden hangisi <u>yanlıştır</u>?',
+    c: ['Hücrelerde ani turgor değişimi sonucu meydana gelir', 'Uyaranın yönü tepkinin yönünü etkilemez', 'Işık, sarsıntı, dokunma ve sıcaklığa bağlı gerçekleşir', 'Pozitif ve negatif yönde gerçekleşir'], d: 3,
+    a: 'Nastide uyaran hangi taraftan gelirse gelsin tepkinin yönü değişmez; bu yüzden pozitif ve negatif yönde gerçekleşmez.' },
+  { gor: ['nasti', '#svg-lale'], s: 'Lale taç yapraklarının 5-10 °C\'ta kapalıyken 15-20 °C\'ta açılması hangi harekettir?',
+    c: ['Termonasti', 'Sismonasti', 'Hidrotropizma', 'Fototropizma'], d: 0,
+    a: 'Sıcaklığın etkisiyle oluşan nasti hareketi termonastidir.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+// Kontrol için: #bolum=nasti · #isik=20 · #sic=17 · #zaman=1 · #hd=sag · #km=gsol · #hp=1 · #kus=1
+(function () {
+  var h = location.hash, m;
+  m = h.match(/bolum=(\w+)/); if (m && document.getElementById('b-' + m[1])) adimaGit(m[1]);
+  m = h.match(/isik=(\d+)/); if (m) { fnIsik = +m[1]; $('#fn-isik').value = fnIsik; fnYaz(); fnA = cl((70 - fnIsik) / 40); }
+  m = h.match(/sic=(\d+)/); if (m) { lnSic = +m[1]; $('#ln-sic').value = lnSic; lnYaz(); lnA = cl((lnSic - 10) / 5); }
+  m = h.match(/zaman=([\d.]+)/); if (m) { geoKur(+m[1]); geoG = geoT; }
+  m = h.match(/hd=(\w+)/); if (m && HD[m[1]]) { hdS = m[1]; hdC = { bk: HD[hdS].bk, pl: HD[hdS].pl, pr: HD[hdS].pr }; hdYaz(); }
+  m = h.match(/km=(\w+)/); if (m && KM[m[1]]) { kmS = m[1]; kmC = { bk: KM[kmS].bk, pl: KM[kmS].pl, pr: KM[kmS].pr }; kmYaz(); }
+  if (/hp=1/.test(h)) hpKur(1);
+  if (/kus=1/.test(h)) { kusT = zaman() - 1000; kusYaz(); }
+})();
+</script>
+</body>
+</html>

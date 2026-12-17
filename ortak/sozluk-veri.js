@@ -102,7 +102,19 @@ var SOZLUK_VERI = [
   { t: 'Absisik asit (ABA)', d: 'Stres altındaki bitkilerin bolca sentezlediği hormon. Kuraklıkta [[stoma]]ların kapanmasına etki ederek su kaybını önler; genellikle büyümeyi engeller, tomurcukları ve tohumu uykuda tutar.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#aba'] },
   { t: 'Stoma', d: 'Yaprak yüzeyindeki gözenek; iki bekçi hücresi arasında bulunur. Kuraklıkta [[absisik asit]] etkisiyle kapanır.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#aba'] },
   { t: 'Etilen', d: 'Gaz hâlindeki bitkisel hormon; tüm organlarda, en yoğun yaşlı dokularda ve olgunlaşan meyvelerde üretilir. Meyvelerin olgunlaşmasını ve tatlanmasını sağlar, difüzyonla yayılarak yakındaki meyveleri de olgunlaştırır, yaprak dökülmesini tetikler; stres koşullarında salgısı artar.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#etilen'] },
-  { t: 'Bitki gelişim düzenleyicileri (BGD)', d: 'Tarımda kullanılan, doğal ya da sentetik bitkisel hormonlar. Verimi ve kaliteyi artırmak, meyvelerin olgunlaşmasını sağlamak ya da bozulmasını engellemek için kullanılır; aşırı dozda kullanımı insan sağlığını ve ekosistemi olumsuz etkiler.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#tarim'] }
+  { t: 'Bitki gelişim düzenleyicileri (BGD)', d: 'Tarımda kullanılan, doğal ya da sentetik bitkisel hormonlar. Verimi ve kaliteyi artırmak, meyvelerin olgunlaşmasını sağlamak ya da bozulmasını engellemek için kullanılır; aşırı dozda kullanımı insan sağlığını ve ekosistemi olumsuz etkiler.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#tarim'] },
+
+  // ---- Tropizma ve nasti (11. sınıf 1.3) ----
+  { t: 'Tropizma (yönelim)', d: 'Bitkilerde uyaranın yönüne bağlı gerçekleşen hareket; çevresel uyaranların etkisiyle salgılanan hormonlarla kontrol edilir. Uyarana doğru ise pozitif (+), tersi yönde ise negatif (−) tropizma: [[fototropizma]], [[geotropizma]], [[hidrotropizma]], [[kemotropizma]], [[haptotropizma]].', k: '11. sınıf s. 32', s: ['tropizma-nasti#ayrim'] },
+  { t: 'Nasti (ırganım, irkilme)', d: 'Bitkilerde uyaranın yönüne bağlı olmaksızın gerçekleşen hareket; hücrelerde ani turgor değişimi ve hızlı hücre büyüme asimetrisiyle olur. Pozitif ya da negatif yönde gerçekleşmez. Işık, sarsıntı, dokunma ve sıcaklığa bağlıdır: [[fotonasti]], [[sismonasti]], [[termonasti]].', k: '11. sınıf s. 32', s: ['tropizma-nasti#ayrim', 'tropizma-nasti#nasti'] },
+  { t: 'Fototropizma', d: 'Işığın etkisiyle görülen yönelim. Gövde ve yaprakların ışığa yönelmesi pozitif, köklerin ışıktan kaçması negatif fototropizmadır.', k: '11. sınıf s. 32', s: ['tropizma-nasti#foto', 'koleoptil'] },
+  { t: 'Geotropizma', d: 'Yer çekimi etkisiyle görülen yönelme. Kökün toprağın derinliklerine yönelmesi pozitif, gövde ve sürgünlerin yukarı büyümesi negatif geotropizmadır.', k: '11. sınıf s. 32', s: ['tropizma-nasti#geo'] },
+  { t: 'Hidrotropizma', d: 'Suyun etkisiyle görülen yönelim; kökün suya yönelerek ilerlemesi. Köklerin suya yönelimi yer çekimine yöneliminden daha güçlüdür.', k: '11. sınıf s. 32', s: ['tropizma-nasti#sukimya'] },
+  { t: 'Kemotropizma', d: 'Kimyasal maddelerin etkisiyle görülen yönelim. Kökün gübre gibi yararlı bileşiklere yönelmesi pozitif; kireç, aşırı tuz ve zararlı bileşiklerden uzaklaşması negatif kemotropizmadır.', k: '11. sınıf s. 32', s: ['tropizma-nasti#sukimya'] },
+  { t: 'Haptotropizma', d: 'Dokunma etkisiyle görülen yönelme. Asma, sarmaşık gibi sarılıcı bitkilerin ipliksi uzantılarıyla bulundukları yere sarılması.', k: '11. sınıf s. 32', s: ['tropizma-nasti#hapto'] },
+  { t: 'Fotonasti', d: 'Işığın uyarısıyla oluşan [[nasti]] hareketi. Akşamsefası çiçeklerinin az ışıkta açılıp çok ışıkta kapanması.', k: '11. sınıf s. 32', s: ['tropizma-nasti#nasti'] },
+  { t: 'Sismonasti', d: 'Sarsıntı veya dokunma gibi uyarılarla gerçekleşen [[nasti]] hareketi. Küstüm otu yapraklarının ve Venüs sinekkapan yapraklarının kapanması.', k: '11. sınıf s. 33', s: ['tropizma-nasti#nasti'] },
+  { t: 'Termonasti', d: 'Sıcaklığın etkisiyle oluşan [[nasti]] hareketi. Lale taç yaprakları 5-10 °C’ta kapalıyken 15-20 °C’ta açılır.', k: '11. sınıf s. 33', s: ['tropizma-nasti#nasti'] }
 ];
 
 // Adım adları (sözlükteki sayfa düğmelerinde görünür). Yeni 'id#adım' eklenince buraya da yaz.
@@ -125,6 +137,12 @@ var SOZLUK_ADIM_ADI = {
   'bitkisel-hormonlar#sitokinin': 'Sitokinin',
   'bitkisel-hormonlar#tarim': 'Tarımda hormonlar',
   'bitkisel-hormonlar#yonelme': 'Işığa yönelme',
+  'tropizma-nasti#ayrim': 'Tropizma mı, nasti mi?',
+  'tropizma-nasti#foto': 'Fototropizma',
+  'tropizma-nasti#geo': 'Geotropizma',
+  'tropizma-nasti#hapto': 'Haptotropizma',
+  'tropizma-nasti#nasti': 'Nasti hareketleri',
+  'tropizma-nasti#sukimya': 'Su ve kimyasallar',
   'dna-replikasyonu#catal': 'Replikasyon çatalı',
   'dna-replikasyonu#enzim': 'Görevli enzimler',
   'dna-replikasyonu#modeller': 'Üç eşlenme modeli',
