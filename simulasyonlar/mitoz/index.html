@@ -704,6 +704,12 @@ document.querySelectorAll('.seg[data-ayar]').forEach(g => {
     kirli = true;
   });
 });
+// Testten "tekrar gör" ile gelinip "Teste dön"e basılınca hücre tipi eski seçimine (genelde Hayvan) döner
+let tipOnce = null;
+document.addEventListener('click', ev => {
+  if (ev.target.closest('.tekrar-gor-ortak')) { if (tipOnce === null) tipOnce = st.tip; }
+  else if (ev.target.closest('.teste-don-ortak') && tipOnce !== null) { if (st.tip !== tipOnce) { const b = document.querySelector('.seg[data-ayar="tip"] button[data-v="' + tipOnce + '"]'); if (b) b.click(); } tipOnce = null; }
+}, true);
 function anahtar(id, ad) {
   const b = $(id);
   b.addEventListener('click', () => { st[ad] = !st[ad]; b.setAttribute('aria-pressed', String(st[ad])); kirli = true; });
@@ -927,7 +933,7 @@ const TEST = [
   { gor: ['deney', '#c-krom-k', '#serit button[data-id="ana"]'], s: '2n = 46 kromozomlu bir insan hücresi mitoz geçiriyor. Anafaz evresinde bu hücrede kaç kromozom bulunur?',
     c: ['23', '46', '92', '184'], d: 2,
     a: 'Anafazda ayrılan her kromatit bir kromozom sayılır: 46 × 2 = 92. Sitokinezden sonra her yavru hücrede yine 46 kromozom olur.' },
-  { gor: ['deney', '#p-metin', '#serit button[data-id="sito"]'], s: 'Bitki hücresinde sitokinezin hayvan hücresinden farklı gerçekleşmesinin nedeni nedir?',
+  { gor: ['deney', '#p-metin', ['.seg[data-ayar="tip"] button[data-v="bitki"]', '#serit button[data-id="sito"]']], s: 'Bitki hücresinde sitokinezin hayvan hücresinden farklı gerçekleşmesinin nedeni nedir?',
     c: ['Bitki hücresinde sentrozom bulunması', 'Hücre çeperinin boğumlanmaya izin vermemesi; ortada ara lamel oluşması', 'Bitki hücresinde DNA eşlenmesinin olmaması', 'Bitki hücresinin mitoz yerine mayoz geçirmesi'], d: 1,
     a: 'Sert hücre çeperi boğumlanmaya izin vermez; Golgi keseciklerinden ara lamel (hücre plağı) oluşur. Bitki hücresinde sentrozom bulunmaz.' },
   { gor: ['deney', '.kolsisin'], s: 'Mitoz geçiren bir hücreye kolşisin uygulanırsa ne olur?',
