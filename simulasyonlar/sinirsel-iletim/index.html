@@ -78,10 +78,10 @@
 .oz b{display:block;color:var(--s11-yazi);margin-bottom:2px}
 .oz span{font-size:15px;color:var(--metin-2)}
 .oz span b{display:inline;color:var(--metin);margin:0}
-.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
-.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
-.ekacil{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;margin:10px 0 0;color:#3B2A63}
-.ekacil>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 12px;font-weight:700;color:#4A2C82;font-size:15px;list-style:none}
+.ekbilgi{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:var(--kd);font-size:13.5px;margin-bottom:2px}
+.ekacil{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;margin:10px 0 0;color:var(--kd-yazi)}
+.ekacil>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 12px;font-weight:700;color:var(--kd);font-size:15px;list-style:none}
 .ekacil>summary::-webkit-details-marker{display:none}
 .ekacil>summary::after{content:"▸ aç";margin-left:auto;font-size:13px;color:#6A50A0}
 .ekacil[open]>summary::after{content:"▾ kapat"}
@@ -97,7 +97,7 @@
 .dugme.alarm{background:#FDECEA;border-color:#D32F2F;color:#B71C1C;font-weight:700}
 .dugme.alarm:hover{background:#F9D4D0}
 .dugme.alarm.on{background:#D32F2F;border-color:#9A1B1B;color:#fff;box-shadow:0 0 0 3px rgba(211,47,47,.25)}
-.ekkutu-ic{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:10px;padding:8px 10px;color:#3B2A63}
+.ekkutu-ic{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:10px;padding:8px 10px;color:var(--kd-yazi)}
 .uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
 .lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0}
 .lejant i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
@@ -160,6 +160,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
@@ -245,12 +246,15 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
     </div>
     <div class="kart">
       <h2>🪡🔨 Günlük hayatta merdiven etkisi: iğne mi, çekiç mi?</h2>
+      <div class="kd-alan">
+      <span class="kd-bas">▼ Bu örnek kitapta yok · ezberlenmez</span>
       <p class="metin">Parmağına iğne ucu değmesiyle çekiçle vurulması arasındaki farkı beyin nasıl anlar? Doku hasarına duyarlı <b>ağrı reseptörlerinden</b> (nosiseptör) gelen uyartıları taşıyan sinir, eşik değerleri farklı çok sayıda aksondan oluşan bir <b>sinir demetidir</b>. Olayı seç ve demette kaç aksonun uyarıldığını izle. <span class="sayfa-no">(s. 49–50)</span></p>
       <div class="satir" id="olay-sec"><button class="dugme on" data-olay="igne">🪡 İğne ucu değdi</button><button class="dugme" data-olay="carpma">🪑 Parmağını masaya çarptın</button><button class="dugme" data-olay="cekic">🔨 Çekiçle vuruldu</button></div>
       <div class="sahne" style="margin-top:10px"><svg id="svg-olay" viewBox="0 0 910 280" role="img" aria-label="Parmağa gelen uyaran, sinir demeti ve acı hissi"></svg></div>
       <p class="gorsel-not" style="text-align:left">Parmak ve çekiç görselleri yapay zekâ (Google Gemini) ile üretilmiştir.</p>
       <p class="durum-yazi" id="olay-yazi"></p>
       <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Bu örnek ders kitabında yoktur; kitaptaki merdiven etkisinin vücuttaki karşılığını göstermek için eklendi. Gerçekte beyin uyaranın şiddetini iki yolla birlikte anlar: <b>her aksonda uyartı sıklığının artması</b> (aşağıdaki ılık/sıcak örneği) ve <b>uyarılan akson sayısının artması</b> (merdiven etkisi). Çekiç darbesinde ikisi birlikte olur. Aynı mantık kas kuvvetinde de görülür: kalem kaldırırken kastaki az sayıda motor nöron, dolu bir çanta kaldırırken çok daha fazlası devreye girer.</div>
+      </div>
     </div>
     <div class="kart">
       <h2>🌡️ Ilık mı, sıcak mı?</h2>

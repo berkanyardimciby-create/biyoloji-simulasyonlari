@@ -18,8 +18,8 @@
 .onbilgi a,.yonlendir a,.metin a,.kitapdisi a{color:var(--s12-yazi);font-weight:700}
 .yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
 .yonlendir{background:var(--s12-acik);border-left:4px solid var(--s12);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
-.kitapdisi{background:#F3EEFB;border-left:4px solid #7A5BB5;border-radius:10px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:12px 0 0;max-width:900px}
-.kitapdisi a{color:#5B3C99}
+.kitapdisi{background:var(--kd-acik);border-left:4px solid var(--kd);border-radius:10px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:12px 0 0;max-width:900px}
+.kitapdisi a{color:var(--kd-baglanti)}
 .biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0}
 
 .adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
@@ -40,7 +40,7 @@
 .iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
 .iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
 .iki-esit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-@media (max-width:860px){.iki,.iki-ters,.iki-esit{grid-template-columns:1fr}}
+@media (max-width:860px){.iki,.iki-ters,.iki-esit{grid-template-columns:minmax(0,1fr)}}
 
 .kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
 .kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
@@ -192,6 +192,7 @@ table.genis{min-width:680px}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
@@ -319,7 +320,7 @@ table.genis{min-width:680px}
             <button class="dugme ana" id="pcr-ileri">+1 döngü</button>
             <button class="dugme" id="pcr-sifir">↺ Sıfırla</button>
           </div>
-          <p class="kitapdisi">Her PCR döngüsünde DNA kopya sayısı iki katına çıkar; 30 döngüde 1 molekülden milyarlarca kopya oluşur. Bu sayılar kitapta yok, ezberlenmez.</p>
+          <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Her PCR döngüsünde DNA kopya sayısı iki katına çıkar; 30 döngüde 1 molekülden milyarlarca kopya oluşur.</p>
         </div>
       </div>
     </div>
@@ -339,7 +340,7 @@ table.genis{min-width:680px}
           <p class="durum" id="pi-soru"></p>
           <div class="gorus" id="pi-cevap"></div>
           <div id="pi-geri"></div>
-          <p class="kitapdisi">DNA eksi (−) yüklüdür; bu yüzden jelde artı (+) kutba doğru ilerler. Bu bilgi kitapta yok, ezberlenmez.</p>
+          <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> DNA eksi (−) yüklüdür; bu yüzden jelde artı (+) kutba doğru ilerler.</p>
         </div>
       </div>
     </div>
@@ -431,7 +432,7 @@ table.genis{min-width:680px}
         </div>
       </div>
       <div id="do-soru" style="margin-top:12px"></div>
-      <p class="kitapdisi">Gerçek deneyde çekirdeği veren koyun <b>beyaz yüzlü</b>, yumurtayı veren ve taşıyıcı anne olan koyunlar <b>kara yüzlü</b> ırktandı. Dolly’nin beyaz yüzlü doğması, onun çekirdeği veren koyunun ikizi olduğunu gözle de gösteriyordu. Koyunların renkleri kitapta yok, ezberlenmez.</p>
+      <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Gerçek deneyde çekirdeği veren koyun <b>beyaz yüzlü</b>, yumurtayı veren ve taşıyıcı anne olan koyunlar <b>kara yüzlü</b> ırktandı. Dolly’nin beyaz yüzlü doğması, onun çekirdeği veren koyunun ikizi olduğunu gözle de gösteriyordu.</p>
     </div>
     <div class="kart">
       <h3>Dolly’nin klonlanma basamaklarını sıraya koy <span class="sayfa-no">(s. 51)</span></h3>
@@ -1506,7 +1507,7 @@ TARTISMA.forEach(function (t, i) {
       d.querySelectorAll('.gorus button').forEach(function (x) { x.classList.toggle('sec', x === b); });
       g.hidden = false;
       g.innerHTML = '<div class="iki-esit"><div class="kutu"><b class="bas">Destekleyenlerin gerekçeleri</b><ul style="margin:4px 0 0;padding-left:20px">' + t.arti.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="kutu"><b class="bas">Karşı çıkanların gerekçeleri</b><ul style="margin:4px 0 0;padding-left:20px">' + t.eksi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
-        (t.eksi.some(function (x) { return x.indexOf('*') >= 0; }) ? '<p class="ince" style="margin:6px 0 0">* Tartışma için eklendi; kitapta yok, ezberlenmez.</p>' : '') +
+        (t.eksi.some(function (x) { return x.indexOf('*') >= 0; }) ? '<p style="margin:6px 0 0"><span class="kd-etiket">* Tartışma için eklendi · kitapta yok, ezberlenmez</span></p>' : '') +
         '<p class="ince" style="margin:6px 0 0">Bilimsel bir tartışmada görüşünü gerekçeleriyle savun; karşı görüşün gerekçelerini de dinle.</p>';
     });
   });

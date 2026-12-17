@@ -142,6 +142,7 @@ table.ozet select.yanlis{border-color:#C0392B;background:#FBE9E7}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
@@ -836,7 +837,7 @@ var DIS_G = {
       { t: 'kopek', p: [[104, 346], [188, 346], [188, 374], [104, 374]], yok: 1 },
       { t: 'azi', p: [[190, 298], [366, 294], [364, 346], [342, 374], [188, 374]] }],
     et: { kesici: [60, 418], kopek: [146, 410], azi: [278, 284] },
-    bilgi: { kesici: 'Kesici dişler bitki parçalarını koparmaya yarar. İnekte kesici dişler yalnız <b>alt çenededir</b>; üst çenenin ön ucunda diş bulunmaz, alt kesiciler buraya bastırarak otu koparır (ek bilgi).', kopek: 'İnekte <b>köpek dişi bulunmaz</b>. Bazı otçul türlerinde köpek dişleri bulunmayabilir; kesici dişlerle azı dişleri arasında boşluk vardır.', azi: 'Geniş ve çıkıntılı yüzeyli azı dişleri, sert bitkisel besinleri <b>öğütmek</b> için özelleşmiştir.' } },
+    bilgi: { kesici: 'Kesici dişler bitki parçalarını koparmaya yarar. İnekte kesici dişler yalnız <b>alt çenededir</b>; üst çenenin ön ucunda diş bulunmaz, alt kesiciler buraya bastırarak otu koparır. <span class="kd-etiket">ek bilgi · kitapta yok</span>', kopek: 'İnekte <b>köpek dişi bulunmaz</b>. Bazı otçul türlerinde köpek dişleri bulunmayabilir; kesici dişlerle azı dişleri arasında boşluk vardır.', azi: 'Geniş ve çıkıntılı yüzeyli azı dişleri, sert bitkisel besinleri <b>öğütmek</b> için özelleşmiştir.' } },
   hepcil: { img: 'dis-insan.webp', h: 515, tipler: ['kesici', 'kopek', 'azi', 'buyuk'],
     bolge: [
       { t: 'kesici', p: [[70, 352], [110, 352], [112, 414], [80, 414]] }, { t: 'kopek', p: [[110, 354], [130, 354], [130, 413], [112, 413]] },
@@ -887,7 +888,7 @@ KONU.hepcil = disKonu('hepcil', 'Hepçil (omnivor): insan',
   'İnsanın karma diş yapısı, beslenmesinin hem etçil hem otçul olmasıyla uyumludur. <span class="sayfa-no">(s. 47)</span> Görselde yalnız bir yan görünür.');
 KONU.kusdis = disKonu('kusdis', 'Kuş: diş yok',
   '<p>Omurgalıların sindirim sistemleri birbirine benzese de ağız, çene ve diş yapılarında farklılıklar bulunur. Örneğin <b>kuşlarda diş bulunmaz</b>; ağız <b>gaga</b> şeklindedir. <span class="sayfa-no">(s. 45)</span></p><p>Dişi olmayan kuşlarda besinleri fiziksel olarak parçalama işini kaslı mide (taşlık) üstlenir.</p>',
-  'Gaganın biçimi beslenmeye göre değişir: tohum yiyen kuşların gagası kısa ve kalın, et yiyen kuşlarınki kancalıdır (ek bilgi).');
+  'Gaganın biçimi beslenmeye göre değişir: tohum yiyen kuşların gagası kısa ve kalın, et yiyen kuşlarınki kancalıdır. <span class="kd-etiket">ek bilgi · kitapta yok</span>');
 
 /* =====================================================================
    5. KUŞLARDA SİNDİRİM — tohumun yolculuğu; organa dokununca görevi.
@@ -971,7 +972,7 @@ KONU.kus = {
   baslik: 'Kuşlarda sindirim sistemi', vb: function () { return KS.gorunum === 'gercek' ? '0 0 600 327' : '0 0 600 400'; },
   metin: '<p>Kuşlarda <b>diş bulunmaz</b>; ağız gaga şeklindedir. Kuşlarda ağız, yutak, yemek borusu, <b>kursak</b>, mide, <b>taşlık</b>, ince bağırsak, kalın bağırsak ve <b>kloak</b> adı verilen açıklıktan oluşan bir sindirim kanalı vardır. <span class="sayfa-no">(s. 45)</span></p>' +
     '<p>Gagayla alınan besinler yemek borusundan kursağa iletilir. Kursak besinlerin bir süre depolanmasını ve yumuşamasını sağlar. Kuşlarda mide iki bölümlüdür: <b>bezli midede</b> enzim ve asit salgılanarak kimyasal sindirim başlar; <b>kaslı mide (taşlık)</b> besinleri fiziksel olarak parçalar. Kimyasal parçalanma ve emilim <b>ince bağırsakta</b> gerçekleşir.</p>',
-  ornek: 'Kasaplarda satılan tavuk taşlığı, kuşun kaslı midesidir; kalın ve sert kas duvarı besinleri öğütmeye yarar. Birçok kuşun taşlığında yuttuğu küçük taşlar bulunur ve öğütmeye yardım eder (ek bilgi).',
+  ornek: 'Kasaplarda satılan tavuk taşlığı, kuşun kaslı midesidir; kalın ve sert kas duvarı besinleri öğütmeye yarar. Birçok kuşun taşlığında yuttuğu küçük taşlar bulunur ve öğütmeye yardım eder. <span class="kd-etiket">ek bilgi · kitapta yok</span>',
   tik: function (o) { KS.sec = KS.sec === o ? null : o; },
   kontrol: function (kap) {
     satirEkle(kap, 'Görünüm:', [{ id: 'sema', ad: '✏️ Şema' }, { id: 'gercek', ad: '🔍 Gerçek görünüm (diseksiyon)' }], function (id) { return id === KS.gorunum; }, function (id) { KS.gorunum = id; KS.sec = null; vbYenile('kus'); });
@@ -1352,7 +1353,7 @@ KONU.kor = {
   metin: '<p>Diğer hayvanlarda olduğu gibi otçullar da selülozu kendi enzimleriyle sindiremez; selülozu <b>mikroorganizmaların</b> enzimleri sindirir. <span class="sayfa-no">(s. 46)</span></p>' +
     '<p>Geviş getirenlerde bu mikroorganizmalar <b>işkembe ve börkenekte</b> bulunur. Tavşan, eşek, katır, at gibi geviş getirmeyen otçul memelilerin mideleri <b>tek bölmelidir</b>; bu hayvanların <b>kör bağırsağında</b> selülozu sindiren mikroorganizmalar bulunur.</p>' +
     '<p>İnsanlar, bazı maymun türleri ve etçil memeliler de tek bölmeli mideye sahiptir. Bu canlıların sindirim sistemlerinde selülozu sindirecek enzimleri üreten bakteriler bulunmadığından <b>selüloz sindirimi gerçekleşmez</b>.</p>',
-  ornek: 'Sebze ve meyvelerdeki selüloz (lif) insanda sindirilmeden kalın bağırsağa ulaşır ve dışkıyla atılır. Kalın bağırsaktaki bazı bakteriler liflerin <b>çok küçük bir kısmını</b> parçalayabilir; ancak bu miktar besin olarak önemsizdir, yani insanda selüloz sindirimi <b>neredeyse hiç yoktur</b> (ek bilgi). Lifler sindirilmese de bağırsak hareketlerini kolaylaştırır. Görseldeki organ boyutları şematiktir.',
+  ornek: 'Sebze ve meyvelerdeki selüloz (lif) insanda sindirilmeden kalın bağırsağa ulaşır ve dışkıyla atılır. Kalın bağırsaktaki bazı bakteriler liflerin <b>çok küçük bir kısmını</b> parçalayabilir; ancak bu miktar besin olarak önemsizdir, yani insanda selüloz sindirimi <b>neredeyse hiç yoktur</b>. <span class="kd-etiket">ek bilgi · kitapta yok</span> Lifler sindirilmese de bağırsak hareketlerini kolaylaştırır. Görseldeki organ boyutları şematiktir.',
   kontrol: function (kap) {
     satirEkle(kap, '', [{ id: 'v', ad: '🌿 Selüloz ver', ana: 1 }, { id: 's', ad: '↺ Sıfırla' }], null, function (id) {
       if (id === 'v') { for (var k = 0; k < 3; k++) for (var i = 0; i < 4; i++) KR.par.push({ k: k, u: -i * 0.05, dur: 0, sin: false, a: Math.random() * 180 }); }

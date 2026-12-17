@@ -19,7 +19,7 @@
 .onbilgi a,.yonlendir a,.metin a{color:var(--s9-yazi);font-weight:700}
 .yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
 .yonlendir{background:var(--s9-acik);border-left:4px solid var(--s9);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
-.kitapdisi{background:#F3EEFB;border-left:4px solid #7A5BB5;border-radius:10px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:12px 0 0;max-width:900px}
+.kitapdisi{background:var(--kd-acik);border-left:4px solid var(--kd);border-radius:10px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:12px 0 0;max-width:900px}
 
 .adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
 .adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -37,7 +37,7 @@
 .sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
 .satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .iki{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:860px){.iki{grid-template-columns:1fr}}
+@media (max-width:860px){.iki{grid-template-columns:minmax(0,1fr)}}
 
 /* sorular */
 .soru{margin:0 0 20px}
@@ -224,6 +224,7 @@ details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>
@@ -374,6 +375,7 @@ details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
     <div class="kart">
       <h2>Kontrollü deney: göz desenleri işe yarıyor mu?</h2>
       <p class="metin"><b>Hipotez:</b> Göz desenleri güveyi yiyebilecek avcıları uzaklaştırır. <b>Tahmin:</b> Bir güvenin kanatlarında göz desenleri varsa avcı kuşlar güveyi yemekten kaçınır. Bunu sınamak için <b>eşit sayıda</b> benekli ve beneksiz güve, avcı kuşların olduğu ortamda bir süre bekletilir; sonra kalan güveler sayılır. <span class="sayfa-no">(s. 26)</span></p>
+      <p style="margin:0 0 8px"><span class="kd-etiket">Kitapta yok: canlandırmadaki olasılıklar ve sayılar · ezberlenmez</span></p>
       <div class="iki">
         <div>
           <div class="sahne"><svg id="svg-guve" viewBox="0 0 680 420" role="img" aria-label="Ağaç gövdesindeki güveler ve avcı kuş"></svg></div>
@@ -402,7 +404,7 @@ details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
       <div class="tablo-kap">
         <table class="ozet"><thead><tr><th>Deneme</th><th>Senaryo</th><th>Başlangıç (her grup)</th><th>Kalan göz desenli</th><th>Kalan desensiz</th></tr></thead><tbody id="guve-tablo"><tr><td colspan="5" class="ince">Henüz deneme yok. Birkaç kez tekrarla: tek bir deneme şansa bağlı olabilir.</td></tr></tbody></table>
       </div>
-      <p class="kitapdisi">🟣 <b>Kitapta yok:</b> Kuşların güveyi yeme olasılıkları ve sayılar bu canlandırma için seçilmiştir; ezberlenmez. Akılda tutulacak olan: göz desenli güveler avcı kuşlar tarafından <b>daha az avlanır</b>.</p>
+      <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Kuşların güveyi yeme olasılıkları ve sayılar bu canlandırma için seçilmiştir; ezberlenmez. Akılda tutulacak olan: göz desenli güveler avcı kuşlar tarafından <b>daha az avlanır</b>.</p>
     </div>
     <div class="kart">
       <h3>Deneyin değişkenleri</h3>
@@ -440,6 +442,8 @@ details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
       </div>
       <div class="otopark">
         <h3>🚗 Bir otopark söğütlere nasıl zarar verebilir?</h3>
+        <div class="kd-alan">
+        <span class="kd-bas">▼ Bu adımların ayrıntıları kitapta yok · ezberlenmez</span>
         <div class="akis">
           <div><span class="no">1</span><b>Araçlar iz bırakır</b>Park eden araçlardan zemine motor yağı ve yakıt damlar; lastik ve fren aşınmasından ağır metal içeren tozlar dökülür.</div>
           <div><span class="no">2</span><b>Yağmur hepsini yıkar</b>Asfalt suyu toprağa geçirmez. Yağmur suyu bu kirleri toplayarak yüzeyden akar.</div>
@@ -447,9 +451,10 @@ details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
           <div><span class="no">4</span><b>Kökler zarar görür</b>Söğütler bu suyu kökleriyle alır. Kök emici tüyleri bozulur; su ve mineral alımı azalır.</div>
           <div><span class="no">5</span><b>Yapraklar sararır</b>Klorofil azalır, yapraklar sararıp erken dökülür, gelişim geriler.</div>
         </div>
-        <p class="kitapdisi" style="max-width:none">🟣 <b>Kitapta bu ayrıntılar yok:</b> Kitap yalnızca “motorlu taşıt atıkları içeren kimyasal sular”, yapraktaki “ağır metal oranı”, klorofil azalması ve kök emici tüylerindeki bozulmadan söz eder <span class="sayfa-no">(s. 27-28)</span>. Yukarıdaki adımlar bu ifadeleri anlamana yardım etmek içindir; ezberlenmez. Unutma: bu açıklama henüz <b>deneyle sınanmadı</b>.</p>
+        <p class="kitapdisi" style="max-width:none"><b>Kitapta bu ayrıntılar yok, ezberlenmez:</b> Kitap yalnızca “motorlu taşıt atıkları içeren kimyasal sular”, yapraktaki “ağır metal oranı”, klorofil azalması ve kök emici tüylerindeki bozulmadan söz eder <span class="sayfa-no">(s. 27-28)</span>. Yukarıdaki adımlar bu ifadeleri anlamana yardım etmek içindir; ezberlenmez. Unutma: bu açıklama henüz <b>deneyle sınanmadı</b>.</p>
+        </div>
       </div>
-      <div class="siniflar" id="sogut-hesap" style="grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:4px 16px;border:0"></div>
+      <div class="siniflar" id="sogut-hesap" style="grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:4px 16px;border:0"></div>
     </div>
     <div class="kart">
       <h3>Hipotezi sınayan kontrollü deney</h3>
@@ -465,7 +470,7 @@ details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
             <button data-k="destekyok">Desteklemiyorsa</button>
           </div>
           <p class="metin" id="fidan-metin" style="margin-top:0"></p>
-          <p class="kitapdisi">🟣 <b>Kitapta yok:</b> Kitap bu deneyin sonucunu vermez; çizimdeki gün sayısı ve sararma yalnızca iki olası sonucu karşılaştırmak için seçilmiştir.</p>
+          <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Kitap bu deneyin sonucunu vermez; çizimdeki gün sayısı ve sararma yalnızca iki olası sonucu karşılaştırmak için seçilmiştir.</p>
         </div>
       </div>
       <h3 style="margin-top:16px">Hangisi hangi değişken?</h3>
@@ -499,7 +504,7 @@ details.tartis div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
       <p class="ince" style="margin:0">Her bulgu bilim etiğine uygun mu, aykırı mı?</p>
       <div class="siniflar" id="sinif-etik"></div>
       <p class="puan" id="sinif-etik-puan" style="margin:12px 0 0"></p>
-      <p class="kitapdisi">🟣 <b>Kitapta bu adlarla geçmez, ezberlenmez:</b> Başkasının emeğini kaynak göstermeden kendininmiş gibi kullanmaya bilim dünyasında <i>intihal</i>, verileri değiştirmeye ya da hiç toplanmamış veri yazmaya <i>veri çarpıtma / uydurma</i> denir.</p>
+      <p class="kitapdisi"><b>Kitapta bu adlarla geçmez, ezberlenmez:</b> Başkasının emeğini kaynak göstermeden kendininmiş gibi kullanmaya bilim dünyasında <i>intihal</i>, verileri değiştirmeye ya da hiç toplanmamış veri yazmaya <i>veri çarpıtma / uydurma</i> denir.</p>
     </div>
     <div class="kart">
       <h3>Kontrol noktası: D mi, Y mi?</h3>

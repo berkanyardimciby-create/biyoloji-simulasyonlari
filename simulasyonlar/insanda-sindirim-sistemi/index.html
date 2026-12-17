@@ -74,10 +74,10 @@
 .oz b{display:block;color:var(--s10-yazi);margin-bottom:2px}
 .oz span{font-size:15px;color:var(--metin-2)}
 .oz span b{display:inline;color:var(--metin);margin:0}
-.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
-.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
-.ekacil{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;margin:8px 0 0;color:#3B2A63}
-.ekacil>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 12px;font-weight:700;color:#4A2C82;font-size:15px;list-style:none}
+.ekbilgi{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:var(--kd);font-size:13.5px;margin-bottom:2px}
+.ekacil{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;margin:8px 0 0;color:var(--kd-yazi)}
+.ekacil>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 12px;font-weight:700;color:var(--kd);font-size:15px;list-style:none}
 .ekacil>summary::-webkit-details-marker{display:none}
 .ekacil>summary::after{content:"▸ aç";margin-left:auto;font-size:13px;color:#6A50A0}
 .ekacil[open]>summary::after{content:"▾ kapat"}
@@ -86,10 +86,10 @@
 .ekacil figure{margin:0;background:#fff;border-radius:10px;padding:6px;text-align:center}
 .ekacil figure img{width:100%;height:auto;display:block}
 .ekacil.pencere>summary::after{content:"⤢ büyük aç"}
-dialog.ekpencere{width:min(1180px,94vw);max-height:92vh;border:0;border-radius:16px;padding:0;background:#F3EEFB;color:#3B2A63;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog.ekpencere{width:min(1180px,94vw);max-height:92vh;border:0;border-radius:16px;padding:0;background:var(--kd-acik);color:var(--kd-yazi);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 dialog.ekpencere::backdrop{background:rgba(11,18,32,.6)}
-.ekpencere .ust{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#EDE7F6;border-bottom:1px solid #D5C6EF;font-weight:700;color:#4A2C82;font-size:18px;z-index:1}
-.ekpencere .ust button{margin-left:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid #B9A6E0;background:#fff;font-weight:700;font-size:16px;color:#4A2C82;cursor:pointer}
+.ekpencere .ust{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#D3EEEE;border-bottom:1px solid var(--kd-kenar);font-weight:700;color:var(--kd);font-size:18px;z-index:1}
+.ekpencere .ust button{margin-left:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:10px;border:1px solid var(--kd-kenar);background:#fff;font-weight:700;font-size:16px;color:var(--kd);cursor:pointer}
 .ekpencere .ekacil{border:0;margin:0;background:none}
 .ekpencere .ekacil .ic{padding:14px 16px 16px;grid-template-columns:minmax(0,380px) minmax(0,1fr);font-size:16px}
 @media (max-width:760px){.ekpencere .ekacil .ic{grid-template-columns:1fr}}
@@ -99,7 +99,7 @@ dialog.ekpencere::backdrop{background:rgba(11,18,32,.6)}
 .ekacil figcaption{font-size:12px;color:#55605A;margin-top:4px}
 .ekacil table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
 .ekacil th,.ekacil td{border:1px solid #E2DAF2;padding:5px 7px;text-align:left;vertical-align:top}
-.ekacil thead th{background:#EDE7F6}
+.ekacil thead th{background:#D3EEEE}
 .renk-n{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
 .uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#5A4300;margin:10px 0 0}
 .etiket-tur{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 6px 4px 0}
@@ -177,6 +177,7 @@ table.ozet select.yanlis{border-color:#C0392B;background:#FBE9E7}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; besinin yolculuğunu izledikten sonra karşılaştıracağız.</p>
@@ -968,7 +969,7 @@ function yolCiz() {
   if (A.d === 'basla' && !hareket) {
     s += '<g opacity="0.55">' + akis([[600, 350], [560, 362], [500, 358]], SALGI.tukuruk.renk, T);
     for (var g = 0; g < 12; g++) { var gx = 670 + rnd(g) * 120, gy = 905 + rnd(g + 30) * 110, gf = (T * 1.2 + rnd(g + 60)) % 1; s += daire(gx, gy, 4 + gf * 5, SALGI.mide.renk, null, 0, ' opacity="' + f(0.9 * (1 - gf)) + '"'); }
-    s += '</g>' + yazi(345, 520, '👀 👃 görme, koku', { a: 'start', b: 24, r: '#4A2C82' }) + yazi(560, 430, '💧 tükürük', { a: 'start', b: 22, r: SALGI.tukuruk.renk }) + yazi(818, 1050, '🧪 mide öz suyu', { a: 'end', b: 22, r: SALGI.mide.renk });
+    s += '</g>' + yazi(345, 520, '👀 👃 görme, koku', { a: 'start', b: 24, r: '#0F7C80' }) + yazi(560, 430, '💧 tükürük', { a: 'start', b: 22, r: SALGI.tukuruk.renk }) + yazi(818, 1050, '🧪 mide öz suyu', { a: 'end', b: 22, r: SALGI.mide.renk });
   }
   // ince bağırsağın kalın bağırsağa bağlandığı nokta: ileri geri oynayan kısa ok
   var ko = f(Math.sin(T * 5) * 7);

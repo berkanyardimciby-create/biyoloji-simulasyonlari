@@ -97,10 +97,10 @@
 .min-tablo div b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.3px;color:var(--metin-3);margin-bottom:3px}
 
 /* ek bilgi kartı (TYMM dışı) */
-details.ek-bilgi{border:2px dashed #C9A227;background:#FFFDF4}
+details.ek-bilgi{border:2px dashed var(--kd);background:var(--kd-acik)}
 details.ek-bilgi summary{list-style:none;cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 details.ek-bilgi summary::-webkit-details-marker{display:none}
-.ek-rozet{background:#F6E7B0;color:#6B5200;font-weight:700;font-size:13.5px;border-radius:999px;padding:3px 10px}
+.ek-rozet{background:var(--kd);color:#fff;font-weight:700;font-size:13.5px;border-radius:999px;padding:3px 10px}
 .ek-baslik{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--metin)}
 .ek-ac{margin-left:auto;color:var(--metin-3);font-size:14px;border:1px solid var(--cizgi-2);border-radius:999px;padding:4px 12px;background:#fff}
 details.ek-bilgi[open] .ek-ac{background:var(--s9-acik);color:var(--s9-yazi)}
@@ -157,6 +157,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:18%}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu inceledikten sonra karşılaştıracağız.</p>

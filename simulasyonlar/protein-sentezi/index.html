@@ -60,7 +60,7 @@ main{display:grid;grid-template-columns:1fr clamp(300px,25vw,480px);min-height:0
 #adim-baslik{font-size:1.15rem;font-weight:800;margin:0 0 .3rem}
 #aciklama{font-size:1.02rem;line-height:1.45}
 #aciklama .sayfa{color:var(--soluk);font-size:.85rem;white-space:nowrap}
-.ek{display:inline-block;background:#fff4e0;color:#a35d00;border:1px solid #f5c26b;border-radius:8px;font-size:.72rem;padding:.05rem .4rem;font-weight:700;vertical-align:middle}
+.ek{display:inline-block;background:var(--kd-acik);color:var(--kd-baglanti);border:1px solid var(--kd-kenar);border-radius:8px;font-size:.72rem;padding:.05rem .4rem;font-weight:700;vertical-align:middle}
 #degisim{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}  /* kısa diziler yan yana; her dizi kendi içinde tek satır */
 #degisim .zincir-cip{max-width:100%}
 #degisim:empty{display:none}
@@ -341,6 +341,7 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 
 <!-- ============ 1. TAHMİN ============ -->
 <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
   <div class="dkart">
     <h2>Sence ne olacak?</h2>
     <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; simülasyonu inceledikten sonra karşılaştıracağız.</p>
@@ -1028,7 +1029,7 @@ function aaBoncuk(x,y,k,r=28,op=1){
   return `<g data-aa="${k}" style="cursor:help"${op<1?` opacity="${f(op)}"`:''}><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${dur?'#343a40':AA[k].renk}" stroke="rgba(0,0,0,.35)" stroke-width="2"/>${T(x,y,dur?'DUR':k,{b:r*.68,k:1,r:dur?'#fff':'#1f2937'})}</g>`;
 }
 function atp(x,y,op=1,yazi='ATP harcanır'){ return `<g opacity="${f(op)}"><circle cx="${f(x)}" cy="${f(y)}" r="30" fill="#fff3bf" stroke="#f08c00" stroke-width="3"/>${T(x,y,'ATP',{b:20,k:1,r:'#c25e00'})}${T(x,y+48,yazi,{b:18,r:'#c25e00',k:1})}</g>`; }
-function ekBilgiEtiket(x,y){ return `<g><rect x="${x}" y="${y}" width="200" height="34" rx="10" fill="#fff4e0" stroke="#f5c26b" stroke-width="2"/>${T(x+100,y+17,'ek bilgi (kitap dışı)',{b:18,k:1,r:'#a35d00'})}</g>`; }
+function ekBilgiEtiket(x,y){ return `<g><rect x="${x}" y="${y}" width="200" height="34" rx="10" fill="#E2F5F5" stroke="#9FD6D8" stroke-width="2"/>${T(x+100,y+17,'ek bilgi (kitap dışı)',{b:18,k:1,r:'#0B6266'})}</g>`; }
 /* Enzim/yapı şekilleri */
 function helikazCiz(x,y,op=1){ return `<g opacity="${f(op)}"><polygon points="${f(x-38)},${f(y-48)} ${f(x+42)},${f(y)} ${f(x-38)},${f(y+48)}" fill="#e8590c" stroke="#a63f00" stroke-width="3"/>${etiketKutu(x,y-80,'Helikaz',{b:22,k:1,r:'#a63f00'})}</g>`; }
 function dnaPolCiz(x,y,op=1,ust=true){ return `<g opacity="${f(op)}"><rect x="${f(x-34)}" y="${f(y-52)}" width="68" height="104" rx="16" fill="#e9c46a" stroke="#8a6d00" stroke-width="3" opacity=".9"/><rect x="${f(x-16)}" y="${f(y-30)}" width="32" height="60" rx="8" fill="#fff6d6" opacity=".7"/>${etiketKutu(x,ust?y-82:y+82,'DNA polimeraz',{b:20,k:1,r:'#6b5300'})}</g>`; }

@@ -17,8 +17,8 @@
 .onbilgi b{color:var(--s11-yazi)}
 .onbilgi a,.yonlendir a,.metin a,.ekbilgi a,.bilgikutu a,.altyazi a{color:var(--s11-yazi);font-weight:700}
 .yonlendir{background:var(--s11-acik);border-left:4px solid var(--s11);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
-.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#3B2A63;margin:12px 0 0;line-height:1.5}
-.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
+.ekbilgi{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;padding:10px 14px;font-size:15.5px;color:var(--kd-yazi);margin:12px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:var(--kd);font-size:13.5px;margin-bottom:2px}
 .bilgikutu{background:#FFF8E6;border:1px solid #EBD49A;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#4A3B12;margin:12px 0 0}
 .bilgikutu b.bk{display:block;color:#7A5A00;font-size:14px;margin-bottom:2px}
 
@@ -189,6 +189,7 @@ details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="metin">Vücuda destek olan ve hareketi sağlayan kemikler; kaslar ve eklemlerle birlikte çalışır. <span class="sayfa-no">(s. 88)</span></p>
@@ -565,7 +566,7 @@ details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
     </div>
     <div class="kart" id="kal-dene">
       <h3>Kas ne kadar kuvvet uygulamalı?</h3>
-      <p class="ince" style="margin:0">Bir tip seç; kaydırıcılarla yükü ya da uzaklığı değiştir.</p>
+      <p class="ince" style="margin:0">Bir tip seç; kaydırıcılarla yükü ya da uzaklığı değiştir. <span class="kd-etiket">Kitapta yok: buradaki sayılar (uzunluk, ağırlık, açı) · ezberlenmez</span></p>
       <div class="serit" id="kal-ser" style="margin-top:10px"><button data-k="1">1. tip: baş ve boyun</button><button data-k="2">2. tip: ayak ucunda yükselme</button><button data-k="3" class="on">3. tip: elde ağırlık</button></div>
       <div class="iki">
         <div>
@@ -1170,7 +1171,7 @@ function kalKontrolKur() {
   var d = kalDurum[kalTip];
   if (t.yuk) h += '<label>' + t.yuk.ad + ': <b id="kal-yk-d">' + kalYkYazi(t, d.yk) + '</b><input type="range" class="aralik" id="kal-yk" min="' + t.yuk.min + '" max="' + t.yuk.max + '" step="' + (t.yuk.step || 1) + '" value="' + d.yk + '"></label>';
   if (!t.agirlik.sabit) h += '<label>' + t.agirlik.ad + ': <b id="kal-w-d">' + d.w + ' kg</b><input type="range" class="aralik" id="kal-w" min="' + t.agirlik.min + '" max="' + t.agirlik.max + '" value="' + d.w + '"></label>';
-  if (t.yuk && t.yuk.aci) h += '<p class="ince" style="margin:-4px 0 0">⚠ Açıdan yük koluna geçiş yaklaşık bir modeldir, kitapta yoktur; ezberleme. Akılda kalması gereken: baş öne eğildikçe yük kolu uzar, boyun kasları daha çok kuvvet uygular.</p>';
+  if (t.yuk && t.yuk.aci) h += '<p class="kitapdisi" style="margin:-4px 0 0"><b>Kitapta yok, ezberlenmez:</b> Açıdan yük koluna geçiş yaklaşık bir modeldir. Akılda kalması gereken: baş öne eğildikçe yük kolu uzar, boyun kasları daha çok kuvvet uygular.</p>';
   $('#kal-kontrol').innerHTML = h;
   if ($('#kal-yk')) $('#kal-yk').addEventListener('input', function () { d.yk = +this.value; $('#kal-yk-d').textContent = kalYkYazi(t, d.yk); kalCiz(); });
   if ($('#kal-w')) $('#kal-w').addEventListener('input', function () { d.w = +this.value; $('#kal-w-d').textContent = d.w + ' kg'; kalCiz(); });

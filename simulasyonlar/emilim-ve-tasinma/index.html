@@ -68,9 +68,11 @@
 .oz b{display:block;color:var(--s10-yazi);margin-bottom:2px}
 .oz span{font-size:15px;color:var(--metin-2)}
 .oz span b{display:inline;color:var(--metin);margin:0}
-.ekbilgi{background:#F3EEFB;border:1px solid #D5C6EF;border-radius:12px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:8px 0 0;line-height:1.5}
-.ekbilgi .eb{display:block;font-weight:700;color:#4A2C82;font-size:13.5px;margin-bottom:2px}
-details.ekbilgi summary{cursor:pointer;font-weight:700;color:#4A2C82;font-size:14px;min-height:32px;display:flex;align-items:center}
+.ekbilgi{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:var(--kd);font-size:13.5px;margin-bottom:2px}
+.ekbilgi.kitapta{background:#F4F6F2;border-color:var(--cizgi-2);color:var(--metin-2)}
+.ekbilgi.kitapta .eb{color:var(--s11-yazi)}
+details.ekbilgi summary{cursor:pointer;font-weight:700;color:var(--kd);font-size:14px;min-height:32px;display:flex;align-items:center}
 .uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
 .lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0;align-items:center}
 .lejant svg{vertical-align:-5px;margin-right:4px}
@@ -172,6 +174,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
@@ -297,7 +300,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
           <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Yağlar suda çözünmez; kanın sıvı kısmında topaklanırlar. Protein ve kolesterol kılıf, yağın sulu ortamda taşınabilmesini sağlar. Şilomikronlar kan kılcallarının duvarından geçemeyecek kadar büyüktür; bu yüzden geçirgenliği daha fazla olan <b>lenf kılcallarına</b> girer.</div>
         </div>
       </div>
-      <div class="ekbilgi"><span class="eb">📗 Kitaptaki ek bilgi</span>Lenf dolaşımı, vücutta sıvı dengesi ve bağışıklığın korunmasında önemli rol oynayan bir sistemdir. Bu sistem, dokularda biriken fazla sıvıyı toplar ve yeniden kana kazandırır. Aynı zamanda bağışıklık hücrelerinin taşınmasında görev alarak enfeksiyonlara karşı koruma sağlar. <span class="sayfa-no">(s. 54)</span></div>
+      <div class="ekbilgi kitapta"><span class="eb">📗 Kitaptaki ek bilgi</span>Lenf dolaşımı, vücutta sıvı dengesi ve bağışıklığın korunmasında önemli rol oynayan bir sistemdir. Bu sistem, dokularda biriken fazla sıvıyı toplar ve yeniden kana kazandırır. Aynı zamanda bağışıklık hücrelerinin taşınmasında görev alarak enfeksiyonlara karşı koruma sağlar. <span class="sayfa-no">(s. 54)</span></div>
     </div>
     <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="kalin">Sonraki adım: Kalın bağırsak →</button></div>
   </section>

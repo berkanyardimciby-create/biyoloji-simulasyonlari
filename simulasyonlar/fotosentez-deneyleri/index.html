@@ -18,8 +18,8 @@
 .onbilgi a,.yonlendir a,.metin a,.kitapdisi a{color:var(--s10-yazi);font-weight:700}
 .yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
 .yonlendir{background:var(--s10-acik);border-left:4px solid var(--s10);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
-.kitapdisi{background:#F3EEFB;border-left:4px solid #7A5BB5;border-radius:10px;padding:8px 12px;font-size:14.5px;color:#3B2A63;margin:12px 0 0;max-width:900px}
-.kitapdisi a{color:#5B3C99}
+.kitapdisi{background:var(--kd-acik);border-left:4px solid var(--kd);border-radius:10px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:12px 0 0;max-width:900px}
+.kitapdisi a{color:var(--kd-baglanti)}
 
 .adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
 .adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -37,9 +37,9 @@
 .sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
 .satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
-@media (max-width:860px){.iki{grid-template-columns:1fr}}
+@media (max-width:860px){.iki{grid-template-columns:minmax(0,1fr)}}
 .iki-esit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-@media (max-width:860px){.iki-esit{grid-template-columns:1fr}}
+@media (max-width:860px){.iki-esit{grid-template-columns:minmax(0,1fr)}}
 
 /* bilim insanı */
 .kisi-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 4px}
@@ -97,15 +97,15 @@
 @media (max-width:560px){.veri{grid-template-columns:1fr 1fr}}
 
 /* sınıflandırma kutuları */
-.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:8px;margin-top:10px}
 .siniflar.orta{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
 .siniflar.genis{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
-@media (max-width:520px){.siniflar.orta{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
-.siniflar.genis{grid-template-columns:1fr}}
+@media (max-width:520px){.siniflar.orta{grid-template-columns:minmax(0,1fr)}
+.siniflar.genis{grid-template-columns:minmax(0,1fr)}}
 .madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
 .madde .ad{font-weight:700;margin-bottom:6px}
 .madde .sec2{display:flex;gap:6px}
-.madde .sec2 button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde .sec2 button{flex:1;min-width:0;overflow-wrap:anywhere;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
 .madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
 .madde.yanlis{border-color:#C0392B;background:#FDF3F1}
 .madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
@@ -193,6 +193,7 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; deneyleri yaptıktan sonra karşılaştıracağız.</p>
@@ -231,7 +232,7 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
     <div class="kart">
       <h3>Verileri yorumla</h3>
       <div class="sorular-iki" id="hel-sorular"></div>
-      <p class="kitapdisi"><b>Bugün ne biliyoruz?</b> Bitkinin kuru kütlesinin büyük kısmı havadaki <b>CO₂</b>’den gelir; CO₂ fotosentezle organik maddeye bağlanır (bkz. <a href="#" data-git="calvin">Calvin</a>). Helmont havadaki gazları hesaba katmamıştı. Bu not kitapta yok, ezberlenmez; kitapta ve kavram haritasında Helmont “kütle artışının sudan kaynaklandığını söyleyen kişi” olarak geçer.</p>
+      <p class="kitapdisi"><b>Kitapta yok, ezberlenmez · Bugün ne biliyoruz?</b> Bitkinin kuru kütlesinin büyük kısmı havadaki <b>CO₂</b>’den gelir; CO₂ fotosentezle organik maddeye bağlanır (bkz. <a href="#" data-git="calvin">Calvin</a>). Helmont havadaki gazları hesaba katmamıştı. Kitapta ve kavram haritasında Helmont “kütle artışının sudan kaynaklandığını söyleyen kişi” olarak geçer.</p>
     </div>
     <div class="kart"><button class="btn btn-ana" data-git="priestley">Priestley’e geç →</button></div>
   </section>
@@ -250,6 +251,7 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
         <div>
           <div class="kisi-bas"><h2>Joseph Priestley</h2><span class="yil">1774</span></div>
           <p class="okunus">Okunuşu: Cosıf Pristli</p>
+          <p style="margin:0 0 6px"><span class="kd-etiket">Kitapta yok: “Yalnız fare” kavanozu (C) ve “Sürekli karanlık” · ezberlenmez</span></p>
           <div class="serit" id="pr-isik"><button data-k="aydinlik" class="on">☀️ Aydınlık ortam</button><button data-k="karanlik">🌑 Sürekli karanlık</button></div>
           <div class="sahne"><svg id="svg-priestley" viewBox="0 0 640 400" role="img" aria-label="Üç kapalı kavanoz: mum ve fare, mum fare ve bitki, yalnız fare"></svg></div>
           <div class="satir" style="margin-top:8px">
@@ -257,7 +259,7 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
             <button class="dugme" id="pr-sifirla">↺ Sıfırla</button>
           </div>
           <p class="altyazi" id="pr-alt">Üç kavanoz aynı anda kapatılır. A ile B arasındaki tek fark bitki; A ile C arasındaki tek fark mum.</p>
-          <p class="kitapdisi" style="font-size:14px">“Yalnız fare” kavanozu ve “Sürekli karanlık” seçeneği kitapta yok; mumun ve ışığın etkisini düşünmen için eklendi (bkz. Ingenhousz).</p>
+          <p class="kitapdisi" style="font-size:14px"><b>Kitapta yok, ezberlenmez:</b> “Yalnız fare” kavanozu ve “Sürekli karanlık” seçeneği kitapta yok; mumun ve ışığın etkisini düşünmen için eklendi (bkz. Ingenhousz).</p>
         </div>
       </div>
     </div>
@@ -386,7 +388,7 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
           <div class="sahne"><svg id="svg-calvin" viewBox="0 0 640 330" role="img" aria-label="Işığın kullanıldığı tepkimeler ve Calvin döngüsü"></svg></div>
           <p class="altyazi">Işığın kullanıldığı tepkimelerde üretilen <b>ATP</b> ve <b>NADPH</b>, Calvin döngüsünde CO₂’nin organik moleküllere dönüştürülmesinde kullanılır. Ayrıntısı: <a href="../fotosentez/" style="color:var(--s10-yazi);font-weight:700">Fotosentez</a> sayfası, 4. adım.</p>
           <div class="kitapdisi">
-            <b>Calvin karbonun yolunu nasıl izledi?</b> (Kitapta yok, ezberlenmez.) Alglere kısa süre <b>radyoaktif karbonlu CO₂</b> verdi, sonra hücreleri hemen öldürüp içlerindeki maddeleri <b>kâğıt kromatografisiyle</b> ayırdı. Süre uzadıkça işaretli karbon daha fazla maddede görünür; bu sıralama karbonun yolunu verir.
+            <b>Kitapta yok, ezberlenmez · Calvin karbonun yolunu nasıl izledi?</b> Alglere kısa süre <b>radyoaktif karbonlu CO₂</b> verdi, sonra hücreleri hemen öldürüp içlerindeki maddeleri <b>kâğıt kromatografisiyle</b> ayırdı. Süre uzadıkça işaretli karbon daha fazla maddede görünür; bu sıralama karbonun yolunu verir.
             <div class="krom">
               <img src="kromatografi.webp" alt="Renkli lekelerle ayrılmış kâğıt kromatografi şeridi" width="450" height="600">
               <div class="sag">
