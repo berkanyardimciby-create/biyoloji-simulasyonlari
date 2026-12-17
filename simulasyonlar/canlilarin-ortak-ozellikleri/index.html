@@ -748,6 +748,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1690,49 +1691,49 @@ function sonucYaz() {
    13. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'Bir organizmanın canlı kabul edilmesi için hangisi gereklidir?',
+  { gor:['canli','#b-canli .metin'], s: 'Bir organizmanın canlı kabul edilmesi için hangisi gereklidir?',
     c: ['Hareket edebilmesi', 'Gözle görülebilir büyüklükte olması', 'Canlıların ortak özelliklerinin hepsine sahip olması', 'Yalnızca büyüyebilmesi'], d: 2,
     a: 'Bir organizmanın canlı sayılması için hücresel yapı, beslenme, metabolizma, boşaltım, büyüme, üreme, tepki, homeostazi gibi ortak özelliklerin hepsine sahip olması gerekir.' },
-  { s: 'Prokaryot hücreler için hangisi doğrudur?',
+  { gor:['hucre','#b-hucre .oz','#hucre-serit button[data-k="pro"]'], s: 'Prokaryot hücreler için hangisi doğrudur?',
     c: ['Belirgin bir çekirdekleri ve zarlı organelleri yoktur', 'Çekirdek zarıyla çevrili bir kalıtsal madde taşırlar', 'Yalnızca bitkilerde bulunurlar', 'Ökaryot hücrelerden daha büyüktürler'], d: 0,
     a: 'Prokaryot hücrelerde belirgin çekirdek ve zarla çevrili organel yoktur; nispeten küçüktürler. Bakteri ve arkeler prokaryottur.' },
-  { s: 'Çok hücreli bir canlıda benzer yapı ve işleve sahip hücrelerin bir araya gelmesiyle ne oluşur?',
+  { gor:['hucre','#org-metin','#basamaklar button:nth-of-type(5)'], s: 'Çok hücreli bir canlıda benzer yapı ve işleve sahip hücrelerin bir araya gelmesiyle ne oluşur?',
     c: ['Organ', 'Doku', 'Sistem', 'Organel'], d: 1,
     a: 'Benzer yapı ve işlevdeki hücreler dokuyu, dokular organları, organlar sistemleri oluşturur.' },
-  { s: 'Işıklı ortamda fotosentez yapıp karanlıkta besinini dış ortamdan hazır alan canlı hangisidir?',
+  { gor:['beslenme','#oglena-metin'], s: 'Işıklı ortamda fotosentez yapıp karanlıkta besinini dış ortamdan hazır alan canlı hangisidir?',
     c: ['Tavşan', 'Şapkalı mantar', 'Menekşe', 'Öglena'], d: 3,
     a: 'Öglena ışıkta ototrof, karanlıkta heterotrof beslenir.' },
-  { s: 'Hangisi anabolik (yapım) bir tepkimedir?',
+  { gor:['metabolizma','#b-metabolizma .oz'], s: 'Hangisi anabolik (yapım) bir tepkimedir?',
     c: ['Amino asitlerden protein oluşması', 'Proteinlerin sindirilerek amino asitlere ayrılması', 'Glikozun enerji üretimi için parçalanması', 'Nişastanın glikozlara ayrılması'], d: 0,
     a: 'Anabolizma küçük moleküllerden büyük moleküllerin oluşmasıdır: amino asitlerden protein, glikozdan polisakkarit.' },
-  { s: 'Kas kasılması, protein sentezi ve sinirsel iletim için gereken enerji doğrudan hangi molekülden sağlanır?',
+  { gor:['metabolizma','#atp-altyazi','#atp-is button[data-k="kas"]'], s: 'Kas kasılması, protein sentezi ve sinirsel iletim için gereken enerji doğrudan hangi molekülden sağlanır?',
     c: ['Su', 'ATP', 'Glikojen', 'Karbondioksit'], d: 1,
     a: 'Besinlerin yıkımıyla açığa çıkan enerjinin bir kısmı ATP\'de tutulur; hücresel işlevler ATP\'nin enerjisiyle gerçekleşir.' },
-  { s: 'Hangisi bitkilerde görülen bir boşaltım şekli <u>değildir</u>?',
+  { gor:['bosaltim','#bos-metin','#bos-serit button[data-k="bitki"]'], s: 'Hangisi bitkilerde görülen bir boşaltım şekli <u>değildir</u>?',
     c: ['Terleme', 'Damlama', 'Fotosentez', 'Yaprak dökülmesi'], d: 2,
     a: 'Bitkilerde boşaltım terleme, damlama ve yaprak dökülmesi şeklinde olur. Fotosentez bir beslenme olayıdır.' },
-  { s: 'Hayvanlarda ve bitkilerde büyüme için hangisi doğrudur?',
+  { gor:['buyume','#svg-buyume'], s: 'Hayvanlarda ve bitkilerde büyüme için hangisi doğrudur?',
     c: ['İkisinde de ömür boyu sürer', 'Hayvanlarda sınırlıdır; bitkiler yaşamları boyunca büyür', 'Bitkilerde sınırlıdır; hayvanlar ömür boyu büyür', 'İkisinde de yalnızca hücre hacmi artar'], d: 1,
     a: 'Hayvanlarda büyüme sınırlıyken bitkiler yaşamları boyunca büyümeye devam eder.' },
-  { s: 'Hangisi gelişmeye örnektir?',
+  { gor:['buyume','#b-buyume .oz:nth-child(2)'], s: 'Hangisi gelişmeye örnektir?',
     c: ['Bebeğin kilo alması', 'Çocuğun boyunun uzaması', 'Bebeğin emeklemeye başlaması', 'Hücre sayısının artması'], d: 2,
     a: 'Gelişme, yapıların bir görevi yapacak olgunluğa erişmesidir: emeklemeye başlamak gelişmedir. Kilo almak büyümedir.' },
-  { s: 'Eşeyli üreme için hangisi doğrudur?',
+  { gor:['ureme','#ureme-metin','#ureme-serit button[data-k="eseyli"]'], s: 'Eşeyli üreme için hangisi doğrudur?',
     c: ['Tek bir ata bireyden döllenme olmadan yavru oluşur', 'Yavrular ata bireyle tamamen aynıdır', 'Yalnızca tek hücrelilerde görülür', 'Dişi ve erkek üreme hücreleri birleşir; yavrular farklı özelliklerde olur'], d: 3,
     a: 'Eşeyli üremede döllenme olur ve farklı özelliklere sahip yavrular oluşur. Bitki ve hayvanların çoğu eşeyli ürer.' },
-  { s: 'Sıcak bir günde terleyerek vücut sıcaklığını normal seviyede tutmak hangi özelliğe örnektir?',
+  { gor:['tepki','#homeo-metin'], s: 'Sıcak bir günde terleyerek vücut sıcaklığını normal seviyede tutmak hangi özelliğe örnektir?',
     c: ['Homeostazi', 'Varyasyon', 'Üreme', 'Organizasyon'], d: 0,
     a: 'Terleme ile vücut sıcaklığının normal seviyede tutulması homeostazi (iç denge) için yapılan bir faaliyettir.' },
-  { s: 'Bakterilerin kimyasal bir maddeyi algılayarak yön değiştirmesi hangi özelliğe örnektir?',
+  { gor:['tepki','#tepki-metin','#tepki-serit button[data-k="bakteri"]'], s: 'Bakterilerin kimyasal bir maddeyi algılayarak yön değiştirmesi hangi özelliğe örnektir?',
     c: ['Boşaltım', 'Uyarılara tepki', 'Büyüme', 'Adaptasyon'], d: 1,
     a: 'Tek hücreli canlılar dış uyaranlara hücresel düzeyde tepki verir; bakterinin kimyasala yönelmesi buna örnektir.' },
-  { s: 'Aynı türe ait kelebeklerin kanat desenlerinin farklı olması neye örnektir?',
+  { gor:['varyasyon','#svg-kelebek'], s: 'Aynı türe ait kelebeklerin kanat desenlerinin farklı olması neye örnektir?',
     c: ['Adaptasyon', 'Homeostazi', 'Varyasyon', 'Metabolizma'], d: 2,
     a: 'Aynı türün bireyleri arasındaki farklılıklar varyasyondur. Genetik varyasyonun kaynağı mutasyonlar ve eşeyli üremedir.' },
-  { s: 'Su kuşlarının ayak parmaklarının perdeli olması neye örnektir?',
+  { gor:['varyasyon','#adap-metin','#adap-serit button[data-k="ordek"]'], s: 'Su kuşlarının ayak parmaklarının perdeli olması neye örnektir?',
     c: ['Varyasyon', 'Adaptasyon', 'Boşaltım', 'Gelişme'], d: 1,
     a: 'Canlının çevresinde hayatta kalmasını ve üremesini sağlayan türe özgü kalıtsal özellikler adaptasyondur.' },
-  { s: 'Virüsler için hangisi doğrudur?',
+  { gor:['virus','#b-virus .metin'], s: 'Virüsler için hangisi doğrudur?',
     c: ['Canlı ile cansız arasında kalan, hücrelerden çok daha küçük ve basit yapılardır', 'Ökaryot hücre yapısındadırlar', 'Kendi başlarına beslenip enerji üretirler', 'Bakterilerden daha büyüktürler'], d: 0,
     a: 'Virüsler canlı hücre tanımına tam uymaz; cansız ile canlı arasında kalır. Prokaryot ve ökaryot hücrelerden çok daha küçük ve basittir.' }
 ]; sikKaristir(TEST);

@@ -922,28 +922,28 @@ function turnusolAdim(z) {
 turnusolCiz();
 
 var TEST = [
-  { s: 'İnorganik bileşikler için hangisi doğrudur?',
+  { gor:['tanim','#b-tanim .ozellikler'], s: 'İnorganik bileşikler için hangisi doğrudur?',
     c: ['Canlılar tarafından üretilir', 'Canlılar tarafından üretilmez, doğada hazır bulunur', 'Hücresel solunumda enerji kaynağı olarak kullanılır', 'Hücre zarından geçebilmek için önce sindirilir'], d: 1,
     a: 'İnorganik bileşikler (su, mineraller, tuzlar) canlılar tarafından üretilmez; doğada hazır bulunur ve dışarıdan alınır.' },
-  { s: 'Hangisi inorganik bir bileşiktir?',
+  { gor:['tanim','#siniflar'], s: 'Hangisi inorganik bir bileşiktir?',
     c: ['Glikoz', 'Nişasta', 'Sofra tuzu', 'Protein'], d: 2,
     a: 'Sofra tuzu (NaCl) inorganiktir. Glikoz, nişasta ve protein canlıların ürettiği organik moleküllerdir.' },
-  { s: 'Su molekülünün polar olmasının nedeni hangisidir?',
+  { gor:['yapi','#svg-molekul'], s: 'Su molekülünün polar olmasının nedeni hangisidir?',
     c: ['Oksijenin paylaşılan elektronları kendine daha çok çekmesi', 'Hidrojen atomlarının elektron kaybetmesi', 'Molekülde karbon bulunması', 'Molekülün tek atomdan oluşması'], d: 0,
     a: 'Oksijenin elektronegatifliği fazladır; paylaşılan elektronları kendine çeker. Oksijen tarafı kısmen negatif, hidrojen tarafları kısmen pozitif olur.' },
-  { s: 'Bitkilerde suyun köklerden yapraklara taşınmasını sağlayan özellikler hangileridir?',
+  { gor:['ozellik','#svg-oz','#oz-serit button[data-oz="adkoh"]'], s: 'Bitkilerde suyun köklerden yapraklara taşınmasını sağlayan özellikler hangileridir?',
     c: ['Adezyon ve kohezyon', 'Isı kapasitesi ve yoğunluk', 'Yalnızca çözücülük', 'Yalnızca yüzey gerilimi'], d: 0,
     a: 'Su molekülleri birbirini (kohezyon) ve borunun duvarını (adezyon) çeker; böylece kesintisiz bir su sütunu yukarı taşınır.' },
-  { s: 'Deniz ve göl kenarlarında gece ile gündüz arasındaki sıcaklık farkının az olması suyun hangi özelliğiyle ilgilidir?',
+  { gor:['ozellik','#svg-oz','#oz-serit button[data-oz="isi"]'], s: 'Deniz ve göl kenarlarında gece ile gündüz arasındaki sıcaklık farkının az olması suyun hangi özelliğiyle ilgilidir?',
     c: ['Yüzey gerilimi', 'Isı kapasitesinin yüksek olması', 'Adezyon', 'Çözücülük'], d: 1,
     a: 'Suyun ısı kapasitesi yüksektir; geç ısınır, geç soğur. Bu özellik sıcaklık değişimlerini yumuşatır.' },
-  { s: 'Kışın göllerin yüzeyden donması ve alttaki canlıların yaşamaya devam etmesi suyun hangi özelliğiyle açıklanır?',
+  { gor:['ozellik','#svg-oz','#oz-serit button[data-oz="buz"]'], s: 'Kışın göllerin yüzeyden donması ve alttaki canlıların yaşamaya devam etmesi suyun hangi özelliğiyle açıklanır?',
     c: ['Buzun yoğunluğunun sıvı sudan düşük olması', 'Suyun çözücü olması', 'Adezyon', 'Suyun ısı kapasitesinin düşük olması'], d: 0,
     a: 'Buzun yoğunluğu sıvı sudan düşüktür; buz yüzer ve alttaki suyu soğuktan korur.' },
-  { s: 'Eksikliğinde basit guatr görülen, tiroksin hormonunun üretimi için gerekli mineral hangisidir?',
+  { gor:['mineral','#min-detay','#mineraller .min:nth-child(4)'], s: 'Eksikliğinde basit guatr görülen, tiroksin hormonunun üretimi için gerekli mineral hangisidir?',
     c: ['Demir', 'Kalsiyum', 'İyot', 'Flor'], d: 2,
     a: 'İyot, büyüme ve metabolizmayı kontrol eden tiroksin hormonunun üretimi için gereklidir; eksikliğinde basit guatr görülür.' },
-  { s: 'Kanda oksijenin taşınmasında görevli olan ve eksikliğinde kansızlık görülen mineral hangisidir?',
+  { gor:['mineral','#min-detay','#mineraller .min:nth-child(1)'], s: 'Kanda oksijenin taşınmasında görevli olan ve eksikliğinde kansızlık görülen mineral hangisidir?',
     c: ['Demir', 'Potasyum', 'Çinko', 'Klor'], d: 0,
     a: 'Demir kanda oksijenin taşınmasında görev alır; eksikliğinde kansızlık, çabuk yorulma görülür.' }
 ]; sikKaristir(TEST);
@@ -960,6 +960,7 @@ TEST.forEach(function (q, i) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
       var cev = testCevap.filter(function (x) { return x != null; }).length;
       var dg = testCevap.filter(function (x, k) { return x === TEST[k].d; }).length;
       $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';

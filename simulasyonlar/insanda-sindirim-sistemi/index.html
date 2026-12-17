@@ -1040,6 +1040,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -1125,25 +1126,25 @@ function sonucYaz() {
 }
 
 var TEST = [
-  { s: 'Hangisi sindirim kanalının bir bölümü <b><u>değildir</u></b>?', c: ['Yutak', 'Yemek borusu', 'Karaciğer', 'Kalın bağırsak'], d: 2,
+  { gor:['organlar','#svg-org'], s: 'Hangisi sindirim kanalının bir bölümü <b><u>değildir</u></b>?', c: ['Yutak', 'Yemek borusu', 'Karaciğer', 'Kalın bağırsak'], d: 2,
     a: 'Karaciğer yardımcı organdır; besin içinden geçmez. Salgısı (safra) kanalla ince bağırsağa gelir.' },
-  { s: 'Ağızdan mideye geçen karbohidratlar midede neden sindirilmez?', c: ['Midede karbohidrat bulunmaz', 'Midenin asidik ortamı tükürük enziminin aktivitesini durdurur', 'Safra karbohidratları korur', 'Karbohidratlar ağızda tamamen sindirilmiştir'], d: 1,
+  { gor:['yolculuk','#durum-liste','#durak-serit button[data-i="4"]'], s: 'Ağızdan mideye geçen karbohidratlar midede neden sindirilmez?', c: ['Midede karbohidrat bulunmaz', 'Midenin asidik ortamı tükürük enziminin aktivitesini durdurur', 'Safra karbohidratları korur', 'Karbohidratlar ağızda tamamen sindirilmiştir'], d: 1,
     a: 'Midenin asidik ortamı besinlerle gelen tükürük enziminin aktivitesini durdurur; karbohidrat sindirimi ince bağırsakta pankreas enzimiyle devam eder.' },
-  { s: 'Midede proteinlerin denatürasyonuna neden olan madde hangisidir?', c: ['Bikarbonat', 'Safra tuzları', 'Hidroklorik asit (HCl)', 'Mukus'], d: 2,
+  { gor:['yolculuk','#durak-metin','#durak-serit button[data-i="4"]'], s: 'Midede proteinlerin denatürasyonuna neden olan madde hangisidir?', c: ['Bikarbonat', 'Safra tuzları', 'Hidroklorik asit (HCl)', 'Mukus'], d: 2,
     a: 'HCl ortamın pH değerini düşürür ve proteinlerin üç boyutlu yapısını bozar. Ayrıca protein sindiren enzimi aktifleştirir.' },
-  { s: 'Mide, içindeki asit ve enzimlerle kendini neden sindirmez?', c: ['Mide duvarı proteinden yapılmamıştır', 'Mide iç duvarını kaplayan hücrelerin salgıladığı mukus duvarı korur', 'Midede enzim yoktur', 'Safra mideyi korur'], d: 1,
+  { gor:['yolculuk','#durak-metin','#durak-serit button[data-i="5"]'], s: 'Mide, içindeki asit ve enzimlerle kendini neden sindirmez?', c: ['Mide duvarı proteinden yapılmamıştır', 'Mide iç duvarını kaplayan hücrelerin salgıladığı mukus duvarı korur', 'Midede enzim yoktur', 'Safra mideyi korur'], d: 1,
     a: 'Mide iç duvarını kaplayan hücrelerin salgıladığı mukus, mide duvarının sindirilmesini engeller.' },
-  { s: 'Safra ile ilgili hangisi <b>doğrudur</b>?', c: ['Safra kesesinde üretilir', 'Yağları yağ asidi ve gliserole parçalayan enzim içerir', 'Yağları küçük damlacıklara ayırır; sindirim enzimi içermez', 'Proteinlerin sindiriminde görev alır'], d: 2,
+  { gor:['yolculuk','#durak-metin','#durak-serit button[data-i="6"]'], s: 'Safra ile ilgili hangisi <b>doğrudur</b>?', c: ['Safra kesesinde üretilir', 'Yağları yağ asidi ve gliserole parçalayan enzim içerir', 'Yağları küçük damlacıklara ayırır; sindirim enzimi içermez', 'Proteinlerin sindiriminde görev alır'], d: 2,
     a: 'Safra karaciğerde üretilir, safra kesesinde depolanır. Enzim içermez; yağları küçük damlacıklara ayırarak enzimlerin etki yüzeyini artırır.' },
-  { s: 'Pankreas öz suyundaki bikarbonatın görevi nedir?', c: ['Proteinleri denatüre etmek', 'Mideden gelen asitli içeriği nötralize etmek', 'Yağları damlacıklara ayırmak', 'Suyu geri emmek'], d: 1,
+  { gor:['yolculuk','#durak-metin','#durak-serit button[data-i="7"]'], s: 'Pankreas öz suyundaki bikarbonatın görevi nedir?', c: ['Proteinleri denatüre etmek', 'Mideden gelen asitli içeriği nötralize etmek', 'Yağları damlacıklara ayırmak', 'Suyu geri emmek'], d: 1,
     a: 'Bikarbonat iyonları açısından zengin pankreas salgısı, mideden ince bağırsağa geçen asitli içeriği nötralize eder.' },
-  { s: 'Yağların kimyasal sindiriminin başladığı ve tamamlandığı yer neresidir?', c: ['Ağız', 'Mide', 'İnce bağırsak', 'Kalın bağırsak'], d: 2,
+  { gor:['yolculuk','#durum-liste','#durak-serit button[data-i="7"]'], s: 'Yağların kimyasal sindiriminin başladığı ve tamamlandığı yer neresidir?', c: ['Ağız', 'Mide', 'İnce bağırsak', 'Kalın bağırsak'], d: 2,
     a: 'Yağların sindirimi ince bağırsakta safra ile başlar; pankreas enzimiyle yağ asitleri ve gliserole parçalanarak yine ince bağırsakta tamamlanır.' },
-  { s: 'Karbohidrat ve protein sindiriminin son basamağını hangi enzimler gerçekleştirir?', c: ['Tükürük enzimleri', 'Mide enzimleri', 'İnce bağırsak epitel hücrelerinin enzimleri', 'Kalın bağırsak bakterilerinin enzimleri'], d: 2,
+  { gor:['yolculuk','#durak-metin','#durak-serit button[data-i="8"]'], s: 'Karbohidrat ve protein sindiriminin son basamağını hangi enzimler gerçekleştirir?', c: ['Tükürük enzimleri', 'Mide enzimleri', 'İnce bağırsak epitel hücrelerinin enzimleri', 'Kalın bağırsak bakterilerinin enzimleri'], d: 2,
     a: 'İnce bağırsak epitel hücrelerinden salgılanan enzimler disakkaritleri monosakkaritlere, polipeptitleri amino asitlere ayırır.' },
-  { s: 'B ve K vitaminlerinin sentezlendiği, suyun büyük kısmının ve minerallerin geri emildiği yer neresidir?', c: ['Mide', 'İnce bağırsak', 'Kalın bağırsak', 'Karaciğer'], d: 2,
+  { gor:['yolculuk','#durak-metin','#durak-serit button[data-i="10"]'], s: 'B ve K vitaminlerinin sentezlendiği, suyun büyük kısmının ve minerallerin geri emildiği yer neresidir?', c: ['Mide', 'İnce bağırsak', 'Kalın bağırsak', 'Karaciğer'], d: 2,
     a: 'Kalın bağırsaktaki bakteriler B ve K vitaminlerini sentezler; bu vitaminler, suyun büyük kısmı ve mineraller kalın bağırsakta emilir.' },
-  { s: 'Hangisi <b>mekanik</b> sindirime örnektir?', c: ['Nişastanın maltoza parçalanması', 'Safranın yağları küçük damlacıklara ayırması', 'Proteinlerin amino asitlere ayrılması', 'Yağların yağ asidi ve gliserole parçalanması'], d: 1,
+  { gor:['yolculuk','#durak-metin','#durak-serit button[data-i="6"]'], s: 'Hangisi <b>mekanik</b> sindirime örnektir?', c: ['Nişastanın maltoza parçalanması', 'Safranın yağları küçük damlacıklara ayırması', 'Proteinlerin amino asitlere ayrılması', 'Yağların yağ asidi ve gliserole parçalanması'], d: 1,
     a: 'Safra enzim içermez; yağları yalnızca küçük damlacıklara ayırır. Moleküller değişmediği için bu mekanik sindirimdir.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

@@ -381,7 +381,7 @@ table.genis{min-width:680px}
             <li><b class="yil">1988</b>Kemik iliği yetmezliği olan bir çocuk ilk kez kordon kanıyla tedavi edildi.</li>
             <li><b class="yil">1998</b>ABD’li <b>James Thomson</b> (Ceymis Tamsın) ve ekibi insan embriyonik kök hücrelerini ilk kez laboratuvarda embriyodan ayrıştırıp çoğalttı.</li>
           </ul>
-          <h3 style="margin-top:12px">Tedaviyi sınırlayan etkenler</h3>
+          <h3 style="margin-top:12px" id="kok-sinir">Tedaviyi sınırlayan etkenler</h3>
           <ul>
             <li>İnsanlar üzerindeki denemeler henüz yetersizdir; bazı tedaviler insanda hiç denenmemiştir.</li>
             <li>Nakledilen kök hücreler dokuda <b>kanser oluşturma riski</b> taşıyabilir.</li>
@@ -625,7 +625,7 @@ table.genis{min-width:680px}
     <div class="kart">
       <div class="iki-esit">
         <div>
-          <h2>Biyogüvenlik</h2>
+          <h2 id="biyoguvenlik">Biyogüvenlik</h2>
           <p class="metin" style="margin-top:0">Canlıların sağlığını, çeşitliliğini ve çevreyi korumak için GDO’lu ürünlerin doğurabileceği riskleri <b>değerlendirmek ve kontrol altına almak</b>. Biyoteknolojik çalışmaların doğayı ve insan yaşamını etkilememesi için ülkelerce <b>yasal denetim</b> altına alınmasıdır. <span class="sayfa-no">(s. 52–53)</span></p>
         </div>
         <div>
@@ -823,6 +823,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1536,40 +1537,40 @@ function sonucYaz() {
    11. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'E. coli bakterisine insülin üretme özelliğinin kazandırılması hangi alanın, üretilen insülinin saflaştırılıp ilaç hâline getirilmesi hangi alanın konusudur?',
+  { gor:['kavram','#b-kavram .akis'], s: 'E. coli bakterisine insülin üretme özelliğinin kazandırılması hangi alanın, üretilen insülinin saflaştırılıp ilaç hâline getirilmesi hangi alanın konusudur?',
     c: ['Genetik mühendisliği – biyoteknoloji', 'Biyoteknoloji – genetik mühendisliği', 'İkisi de genetik mühendisliği', 'İkisi de biyoteknoloji'], d: 0,
     a: 'Genin aktarılması genetik mühendisliğinin, istenen ürünün elde edilmesi biyoteknolojinin alanıdır.' },
-  { s: 'Bakteride gen klonlamanın basamakları için hangi sıralama doğrudur?',
+  { gor:['gen','#gk-liste'], s: 'Bakteride gen klonlamanın basamakları için hangi sıralama doğrudur?',
     c: ['Kesme → izolasyon → aktarım → birleştirme → çoğaltma', 'İzolasyon → kesme → birleştirme → aktarım → çoğaltma', 'İzolasyon → birleştirme → kesme → çoğaltma → aktarım', 'Aktarım → izolasyon → kesme → birleştirme → çoğaltma'], d: 1,
     a: 'DNA ve plazmit izole edilir, aynı restriksiyon enzimiyle kesilir, DNA ligazla birleştirilir, bakteriye aktarılır ve kültürde çoğaltılır.' },
-  { s: 'Gen klonlamada restriksiyon enzimi ve DNA ligazın görevleri sırasıyla hangisidir?',
+  { gor:['gen','#b-gen .yonlendir'], s: 'Gen klonlamada restriksiyon enzimi ve DNA ligazın görevleri sırasıyla hangisidir?',
     c: ['Birleştirmek – kesmek', 'Çoğaltmak – kesmek', 'Kesmek – birleştirmek', 'Kesmek – çoğaltmak'], d: 2,
     a: 'Restriksiyon enzimi DNA’yı keser; DNA ligaz kesilen parçaları birleştirir.' },
-  { s: 'Elektroforezde jelin başlangıcından en uzağa giden bantlar için ne söylenebilir?',
+  { gor:['parmak','#svg-jel'], s: 'Elektroforezde jelin başlangıcından en uzağa giden bantlar için ne söylenebilir?',
     c: ['En uzun DNA parçalarıdır', 'En kısa DNA parçalarıdır', 'RNA parçalarıdır', 'Protein parçalarıdır'], d: 1,
     a: 'Kısa DNA parçalarının hareketi uzun olanlara göre daha hızlıdır; bu yüzden daha uzağa giderler.' },
-  { s: 'Bir babalık testinde çocuğun DNA bantlarından anneden gelmeyenlerin tamamı olası babada da bulunuyor. Bu sonuç neyi gösterir?',
+  { gor:['parmak','#svg-jel','#pi-vaka button[data-k="baba"]'], s: 'Bir babalık testinde çocuğun DNA bantlarından anneden gelmeyenlerin tamamı olası babada da bulunuyor. Bu sonuç neyi gösterir?',
     c: ['Olası babanın biyolojik baba olabileceğini', 'Annenin biyolojik anne olmadığını', 'Çocuğun tek yumurta ikizi olduğunu', 'Testin hatalı olduğunu'], d: 0,
     a: 'Çocuğun her bandı ya anneden ya babadan gelir; anneden gelmeyen bantların hepsi olası babada varsa o kişi biyolojik baba olabilir.' },
-  { s: 'Kök hücreler için hangisi <u>yanlıştır</u>?',
+  { gor:['kok','#svg-kok','#kok-tur button[data-k="emb"]'], s: 'Kök hücreler için hangisi <u>yanlıştır</u>?',
     c: ['Henüz farklılaşmamış hücrelerdir', 'Sınırsız bölünebilir ve kendini yenileyebilir', 'Organ ve dokulara dönüşebilir', 'Tüm kök hücre türleri bir organizmayı oluşturabilir'], d: 3,
     a: 'Yalnızca embriyonik kök hücreler tek başına bir organizmayı oluşturabilir.' },
-  { s: 'Kök hücre tedavisini sınırlayan etkenlerden biri hangisidir?',
+  { gor:['kok','#kok-sinir'], s: 'Kök hücre tedavisini sınırlayan etkenlerden biri hangisidir?',
     c: ['Kök hücrelerin bölünememesi', 'Nakledilen kök hücrelerin dokuda kanser oluşturma riski', 'Kordon kanının saklanamaması', 'Kök hücrelerin yalnızca bitkilerde bulunması'], d: 1,
     a: 'İnsan denemelerinin yetersizliği ve nakledilen kök hücrelerin kanser oluşturma riski tedaviyi sınırlar.' },
-  { s: 'Dolly’nin klonlanmasında meme hücresinin çekirdeği ile çekirdeği çıkarılmış yumurta nasıl kaynaştırılmıştır?',
+  { gor:['dolly','#svg-dolly'], s: 'Dolly’nin klonlanmasında meme hücresinin çekirdeği ile çekirdeği çıkarılmış yumurta nasıl kaynaştırılmıştır?',
     c: ['UV ışınıyla', 'Elektrik akımıyla', 'Restriksiyon enzimiyle', 'Sıvı azotla'], d: 1,
     a: 'Çekirdek elektrik akımıyla yumurtaya yerleştirilip kaynaştırılır; elektrik akımı bölünmeyi de başlatır.' },
-  { s: 'Kısa yaşam döngüsü, laboratuvarda yetiştirilebilme ve genom haritasının çıkarılmış olması hangi canlıların seçiminde aranan özelliklerdir?',
+  { gor:['model','#sinif-olcut'], s: 'Kısa yaşam döngüsü, laboratuvarda yetiştirilebilme ve genom haritasının çıkarılmış olması hangi canlıların seçiminde aranan özelliklerdir?',
     c: ['Transgenik canlıların', 'Klon canlıların', 'Model organizmaların', 'Melez canlıların'], d: 2,
     a: 'Bunlar model organizma seçiminde önemli olan ölçütlerdir.' },
-  { s: 'İnsanınkine benzer genlere sahip ama genomu daha küçük olduğu için kullanılan balon balığı (Fugu) hangi gruptandır?',
+  { gor:['model','#b-model table.ozet.genis'], s: 'İnsanınkine benzer genlere sahip ama genomu daha küçük olduğu için kullanılan balon balığı (Fugu) hangi gruptandır?',
     c: ['Genetik model organizma', 'Deneysel model organizma', 'Genomik model organizma', 'Transgenik organizma'], d: 2,
     a: 'Fugu rubripes genomik model organizmalara örnektir.' },
-  { s: 'Hücrelerin virüslere karşı oluşturduğu, önceleri binlerce litre kandan yalnızca birkaç gram elde edilebilen protein yapılı savunma maddesi hangisidir?',
+  { gor:['etki','#sinif-urun'], s: 'Hücrelerin virüslere karşı oluşturduğu, önceleri binlerce litre kandan yalnızca birkaç gram elde edilebilen protein yapılı savunma maddesi hangisidir?',
     c: ['İnsülin', 'Eritropoietin', 'Büyüme hormonu', 'İnterferon'], d: 3,
     a: 'İnterferon bugün DNA teknolojisiyle bakterilere üretilerek daha ucuz ve daha çok elde edilir.' },
-  { s: 'Biyoteknolojik çalışmaların doğayı ve insan yaşamını etkilememesi için ülkelerce yasal denetim altına alınmasına ne denir?',
+  { gor:['gdo','#biyoguvenlik'], s: 'Biyoteknolojik çalışmaların doğayı ve insan yaşamını etkilememesi için ülkelerce yasal denetim altına alınmasına ne denir?',
     c: ['Biyoetik', 'Biyogüvenlik', 'Gen terapisi', 'Biyolojik çeşitlilik'], d: 1,
     a: 'Biyogüvenlik risklerin değerlendirilmesi ve yasal denetimdir; biyoetik ise ahlaki ve sosyal sorunlarla ilgilenir.' }
 ]; sikKaristir(TEST);

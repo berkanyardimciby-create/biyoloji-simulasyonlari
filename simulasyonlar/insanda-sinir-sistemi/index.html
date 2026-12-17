@@ -418,7 +418,7 @@ details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
     <div class="kart">
       <div class="iki">
         <div>
-          <h3>Zarlar ve beyin omurilik sıvısı (BOS)</h3>
+          <h3 id="bos-bas">Zarlar ve beyin omurilik sıvısı (BOS)</h3>
           <ul class="metin" style="margin:0;padding-left:20px">
             <li><b>Sert zar:</b> kafatası kemiklerinin hemen altındadır.</li>
             <li><b>Örümceksi zar:</b> örümcek ağına benzer, bağ doku lifleri içerir.</li>
@@ -678,7 +678,7 @@ details.acil > div{padding:0 14px 12px;font-size:15.5px;color:var(--metin-2)}
       <div class="bilgikutu"><b class="bk">Bilgi kutusu</b>Omuriliğin beyinle bağlantısı kesilmiş olsa bile bazı basit refleksler ve yerel sinirsel düzenlemeler devam edebilir: yürüme, ağrı ya da acı uyaranlarından uzaklaşma, idrar boşaltımı, mide-bağırsak hareketleri, bazı kan damarlarının kasılıp gevşemesi ve bacak kaslarının sertleşmesi refleksleri. <span class="sayfa-no">(s. 81)</span></div>
     </div>
     <div class="kart">
-      <h2>Çevresel sinir sistemi</h2>
+      <h2 id="css-bas">Çevresel sinir sistemi</h2>
       <p class="metin">Merkezî sinir sisteminden tüm vücuda dağılan ve vücuttan merkeze gelen sinirlerden oluşur. <b>Beyinden 12 çift</b>, <b>omurilikten 31 çift</b> sinir demeti çıkar; omurilikten çıkan sinir demetlerinde duyu nöronları ve motor nöronlar bulunur. Çevresel sinir sistemi <b>duyu bölümü</b> (reseptörler ve duyu nöronları) ve <b>motor bölümü</b> (motor nöronlar) olarak ikiye ayrılır. Motor bölüm <b>somatik</b> ve <b>otonom</b> sinir sistemi olarak iki kısımda incelenir. <span class="sayfa-no">(s. 82)</span></p>
       <div class="noron3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <div class="nkart n-motor"><h3>Somatik sinir sistemi</h3>Bilinçli (istemli) kas hareketlerini kontrol eder. İskelet kaslarını merkezî sinir sistemine bağlayan tüm sinirler somatik sinirlerdir; nöron gövdeleri merkezî sinir sisteminde, aksonları iskelet kaslarındadır.</div>
@@ -822,6 +822,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1593,21 +1594,21 @@ function sonucYaz() {
    11. TEST
    ===================================================================== */
 var TEST = [
-  { s: 'Talamusa uğramadan doğrudan ilgili merkeze giden duyu hangisidir?', c: ['Görme', 'İşitme', 'Koku', 'Dokunma'], d: 2,
+  { gor:['onbeyin','#bv1','#bv1-ser button[data-k="talamus"]'], s: 'Talamusa uğramadan doğrudan ilgili merkeze giden duyu hangisidir?', c: ['Görme', 'İşitme', 'Koku', 'Dokunma'], d: 2,
     a: 'Talamus duyu organlarından gelen uyarıları beyin kabuğundaki merkezlere iletir; yalnızca koku duyusu talamusa uğramaz (s. 79).' },
-  { s: 'Beyin zarlarının dıştan içe doğru sıralaması hangisidir?', c: ['İnce zar – örümceksi zar – sert zar', 'Sert zar – örümceksi zar – ince zar', 'Örümceksi zar – sert zar – ince zar', 'Sert zar – ince zar – örümceksi zar'], d: 1,
+  { gor:['koruma','#zar-svg','#zar-hepsi'], s: 'Beyin zarlarının dıştan içe doğru sıralaması hangisidir?', c: ['İnce zar – örümceksi zar – sert zar', 'Sert zar – örümceksi zar – ince zar', 'Örümceksi zar – sert zar – ince zar', 'Sert zar – ince zar – örümceksi zar'], d: 1,
     a: 'Dıştan içe sert zar, örümceksi zar ve ince zar sıralanır; BOS örümceksi zar ile ince zar arasındadır (s. 78).' },
-  { s: 'Beyin omurilik sıvısı (BOS) ile ilgili hangisi <u>yanlıştır</u>?', c: ['Örümceksi zar ile ince zar arasını doldurur', 'Merkezî sinir sisteminin iyon dengesini sağlar', 'Darbelere karşı yastık görevi görür', 'Sert zar ile kafatası kemiği arasında bulunur'], d: 3,
+  { gor:['koruma','#bos-bas'], s: 'Beyin omurilik sıvısı (BOS) ile ilgili hangisi <u>yanlıştır</u>?', c: ['Örümceksi zar ile ince zar arasını doldurur', 'Merkezî sinir sisteminin iyon dengesini sağlar', 'Darbelere karşı yastık görevi görür', 'Sert zar ile kafatası kemiği arasında bulunur'], d: 3,
     a: 'BOS, örümceksi zar ile ince zar arasındadır; sert zar kafatası kemiğinin hemen altındadır (s. 78).' },
-  { s: 'Omuriliğin enine kesiti için hangisi doğrudur?', c: ['Gri madde dışta, ak madde içtedir', 'Dorsal kökte motor nöronlar bulunur', 'Gri madde içte, kelebek biçimindedir; dorsal kökte duyu nöronları bulunur', 'Ventral kökte duyu nöronları bulunur'], d: 2,
+  { gor:['omurilik','#om-svg'], s: 'Omuriliğin enine kesiti için hangisi doğrudur?', c: ['Gri madde dışta, ak madde içtedir', 'Dorsal kökte motor nöronlar bulunur', 'Gri madde içte, kelebek biçimindedir; dorsal kökte duyu nöronları bulunur', 'Ventral kökte duyu nöronları bulunur'], d: 2,
     a: 'Omurilikte gri madde içte (kelebek biçiminde), ak madde dıştadır; dorsal kökte duyu, ventral kökte motor nöronlar bulunur (s. 81).' },
-  { s: 'Beyin sapını oluşturan yapılar hangi seçenekte birlikte verilmiştir?', c: ['Talamus, hipotalamus, pons', 'Orta beyin, pons, omurilik soğanı', 'Beyincik, pons, omurilik soğanı', 'Uç beyin, ara beyin, orta beyin'], d: 1,
+  { gor:['ortaarka','#bv2','#bv2-ser button[data-k="sap"]'], s: 'Beyin sapını oluşturan yapılar hangi seçenekte birlikte verilmiştir?', c: ['Talamus, hipotalamus, pons', 'Orta beyin, pons, omurilik soğanı', 'Beyincik, pons, omurilik soğanı', 'Uç beyin, ara beyin, orta beyin'], d: 1,
     a: 'Orta beyin, pons ve omurilik soğanı beyin sapını oluşturur. Beyincik, pons ve omurilik soğanı ise arka beyni oluşturur (s. 80).' },
-  { s: 'Aşağıdakilerden hangisi otonom sinir sisteminin kontrolündedir?', c: ['Yürürken adım atmak', 'Uyurken nefes alıp vermenin sürmesi', 'Konuşurken dudakları hareket ettirmek', 'Spor yaparken topa vurmak'], d: 1,
+  { gor:['omurilik','#css-bas'], s: 'Aşağıdakilerden hangisi otonom sinir sisteminin kontrolündedir?', c: ['Yürürken adım atmak', 'Uyurken nefes alıp vermenin sürmesi', 'Konuşurken dudakları hareket ettirmek', 'Spor yaparken topa vurmak'], d: 1,
     a: 'Otonom sinir sistemi istemsiz çalışır; uykuda solunumun devamı bir örnektir. Diğerleri somatik sinir sistemiyle yapılan istemli hareketlerdir (s. 82).' },
-  { s: 'Hangisi hipotalamusun görevlerinden biri <u>değildir</u>?', c: ['Vücut sıcaklığını düzenlemek', 'Açlık ve susuzluk hissini düzenlemek', 'Hipofizin çalışmasını düzenlemek', 'Vücut dengesini sağlamak'], d: 3,
+  { gor:['onbeyin','#bv1','#bv1-ser button[data-k="hipotalamus"]'], s: 'Hangisi hipotalamusun görevlerinden biri <u>değildir</u>?', c: ['Vücut sıcaklığını düzenlemek', 'Açlık ve susuzluk hissini düzenlemek', 'Hipofizin çalışmasını düzenlemek', 'Vücut dengesini sağlamak'], d: 3,
     a: 'Vücut dengesini beyincik sağlar. Hipotalamus sıcaklık, açlık-susuzluk, kan basıncı gibi iç ortam koşullarını ve hipofizin çalışmasını düzenler (s. 79-80).' },
-  { s: 'Beyinden ve omurilikten çıkan sinir demeti sayıları hangisinde doğru verilmiştir?', c: ['12 çift – 31 çift', '31 çift – 12 çift', '12 çift – 33 çift', '10 çift – 31 çift'], d: 0,
+  { gor:['omurilik','#css-bas'], s: 'Beyinden ve omurilikten çıkan sinir demeti sayıları hangisinde doğru verilmiştir?', c: ['12 çift – 31 çift', '31 çift – 12 çift', '12 çift – 33 çift', '10 çift – 31 çift'], d: 0,
     a: 'Beyinden 12 çift, omurilikten 31 çift sinir demeti çıkar. 33 sayısı omurga omurlarının sayısıdır (s. 81-82).' }
 ]; sikKaristir(TEST);
 var testCevap = 0, testDogru = 0;

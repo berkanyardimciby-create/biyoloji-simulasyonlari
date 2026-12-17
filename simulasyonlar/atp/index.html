@@ -554,6 +554,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1272,34 +1273,34 @@ function sonucYaz() {
    9. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'Aşağıdakilerden hangisi ATP molekülünün yapısında <u>bulunmaz</u>?',
+  { gor:['yapi','#pr-detay','#pr-sec button:nth-of-type(2)'], s: 'Aşağıdakilerden hangisi ATP molekülünün yapısında <u>bulunmaz</u>?',
     c: ['Adenin', 'Riboz', 'Üç fosfat grubu', 'Deoksiriboz'], d: 3,
     a: 'ATP; adenin, riboz ve üç fosfat grubundan oluşur. Deoksiriboz DNA’nın şekeridir.' },
-  { s: 'ATP molekülünde adenin bazı ile riboz şekeri arasındaki bağ hangisidir?',
+  { gor:['yapi','#pr-detay','#pr-sec button:nth-of-type(4)'], s: 'ATP molekülünde adenin bazı ile riboz şekeri arasındaki bağ hangisidir?',
     c: ['Ester bağı', 'Glikozit bağı', 'Fosfat bağı', 'Peptit bağı'], d: 1,
     a: 'Adenin–riboz: glikozit bağı · riboz–fosfat: ester bağı · fosfatlar arası: fosfat bağları.' },
-  { s: 'Adenozin molekülüne bir fosfat bağlanmasıyla hangisi oluşur?',
+  { gor:['yapi','#svg-kur'], s: 'Adenozin molekülüne bir fosfat bağlanmasıyla hangisi oluşur?',
     c: ['ATP', 'ADP', 'AMP', 'Adenin'], d: 2,
     a: 'Adenozin + 1 fosfat = AMP; AMP + 1 fosfat = ADP; ADP + 1 fosfat = ATP.' },
-  { s: 'ATP’nin RNA’daki adenin nükleotidinden farkı nedir?',
+  { gor:['yapi','#svg-kur'], s: 'ATP’nin RNA’daki adenin nükleotidinden farkı nedir?',
     c: ['Şekerinin deoksiriboz olması', 'Bir yerine üç fosfat grubu bulundurması', 'Bazının timin olması', 'Azot içermemesi'], d: 1,
     a: 'ATP yapı olarak RNA’daki adenin nükleotidine benzer; farkı bir yerine üç fosfat grubu bulundurmasıdır.' },
-  { s: 'ATP için aşağıdakilerden hangisi <u>yanlıştır</u>?',
+  { gor:['dongu','#b-dongu .uyari'], s: 'ATP için aşağıdakilerden hangisi <u>yanlıştır</u>?',
     c: ['Hücrede depolanır, gerektiğinde kullanılır', 'Her hücre kendi ATP’sini sentezler', 'Anlık olarak üretilir ve tüketilir', 'Nükleotit yapıdadır'], d: 0,
     a: 'ATP depolanmaz; anlık olarak üretilir ve tüketilir.' },
-  { s: '“ADP + Pi + Enerji → ATP + H₂O” tepkimesine ne ad verilir?',
+  { gor:['dongu','#svg-dongu'], s: '“ADP + Pi + Enerji → ATP + H₂O” tepkimesine ne ad verilir?',
     c: ['Defosforilasyon', 'Fosforilasyon', 'Hidroliz', 'Fotoliz'], d: 1,
     a: 'ADP’ye enerji ve inorganik fosfat eklenerek ATP sentezlenmesi fosforilasyondur; bu sırada su açığa çıkar (dehidrasyon).' },
-  { s: 'Aşağıdaki olaylardan hangisi endergoniktir?',
+  { gor:['tepkime','#tep-detay','#tep-sec button:nth-of-type(4)'], s: 'Aşağıdaki olaylardan hangisi endergoniktir?',
     c: ['Oksijenli solunum', 'Fermantasyon', 'Protein sentezi', 'ATP’nin hidrolizi'], d: 2,
     a: 'Protein sentezi bir yapım tepkimesidir, enerji gerektirir. Solunum, fermantasyon ve ATP hidrolizi enerji açığa çıkarır.' },
-  { s: 'ATP’nin hidrolizi sırasında açığa çıkan enerji için hangisi doğrudur? <span class="k12">12. sınıf</span>',
+  { gor:['hidroliz','#b-hidroliz .k12-alan'], s: 'ATP’nin hidrolizi sırasında açığa çıkan enerji için hangisi doğrudur? <span class="k12">12. sınıf</span>',
     c: ['Tamamı fosfatla birlikte aktarıldığı moleküle geçer', 'Büyük kısmı aktarıldığı moleküle geçer, bir kısmı ısıya dönüşür', 'Tamamı ısıya dönüşür', 'Hücrede ATP olarak depolanır'], d: 1,
     a: 'Enerjinin büyük kısmı fosfatla birlikte aktarıldığı moleküle geçer, bir kısmı ısı enerjisine dönüşür.' },
-  { s: 'Kemosentez yapan bir bakteride inorganik maddelerin oksitlenmesiyle açığa çıkan enerjiden ATP üretilmesi hangi fosforilasyondur? <span class="k12">12. sınıf</span>',
+  { gor:['cesit','#fs-detay','#fs-serit button:nth-of-type(2)'], s: 'Kemosentez yapan bir bakteride inorganik maddelerin oksitlenmesiyle açığa çıkan enerjiden ATP üretilmesi hangi fosforilasyondur? <span class="k12">12. sınıf</span>',
     c: ['Fotofosforilasyon', 'Substrat düzeyinde fosforilasyon', 'Oksidatif fosforilasyon', 'Defosforilasyon'], d: 2,
     a: 'Kemosentez olayında oksidatif fosforilasyon gerçekleşir.' },
-  { s: 'Oksijenli solunum, oksijensiz solunum ve fermantasyon yapan canlıların <b>hepsinde</b> görülen fosforilasyon çeşidi hangisidir? <span class="k12">12. sınıf</span>',
+  { gor:['cesit','#fs-detay','#fs-serit button:nth-of-type(1)'], s: 'Oksijenli solunum, oksijensiz solunum ve fermantasyon yapan canlıların <b>hepsinde</b> görülen fosforilasyon çeşidi hangisidir? <span class="k12">12. sınıf</span>',
     c: ['Substrat düzeyinde fosforilasyon', 'Oksidatif fosforilasyon', 'Fotofosforilasyon', 'Hiçbiri'], d: 0,
     a: 'Substrat düzeyinde fosforilasyon bu canlıların hepsinde görülür; oksidatif fosforilasyon ETS’ye, fotofosforilasyon ışığa bağlıdır.' }
 ]; sikKaristir(TEST);

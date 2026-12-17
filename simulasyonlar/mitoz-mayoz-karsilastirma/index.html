@@ -982,22 +982,22 @@ function sonucYaz() {
 
 /* ---------- kontrol testi ---------- */
 const TEST = [
-  { s: 'Mitoz anafazı ile Anafaz I arasındaki fark nedir?',
+  { gor: ['farklar', '#kartlar .fkart:nth-child(4)'], s: 'Mitoz anafazı ile Anafaz I arasındaki fark nedir?',
     c: ['Mitozda homolog kromozomlar, Anafaz I\'de kardeş kromatitler ayrılır', 'Mitozda kardeş kromatitler, Anafaz I\'de homolog kromozomlar ayrılır', 'İkisinde de kardeş kromatitler ayrılır', 'Anafaz I\'de iğ iplikleri oluşmaz'], d: 1,
     a: 'Anafaz I\'de iki kromatitli homolog kromozomlar ayrılır; kardeş kromatitler ancak Anafaz II\'de ayrılır.' },
-  { s: 'Aşağıdakilerden hangisi yalnızca mayozda görülür?',
+  { gor: ['farklar', '#kartlar .fkart:nth-child(1)'], s: 'Aşağıdakilerden hangisi yalnızca mayozda görülür?',
     c: ['İğ ipliklerinin oluşması', 'Çekirdek zarının erimesi', 'Tetrat oluşumu', 'Kromozomların kısalıp kalınlaşması'], d: 2,
     a: 'Homologların eşleşip tetrat oluşturması yalnızca Profaz I\'de görülür. Diğerleri iki bölünmede de olur.' },
-  { s: 'G1 evresinde DNA miktarı 2 birim olan bir hücre mayoz geçiriyor. Oluşan hücrelerin her birinde DNA miktarı kaç birimdir?',
+  { gor: ['deney', '#grafik', '[data-ayar="grafik"] button[data-v="dna"]'], s: 'G1 evresinde DNA miktarı 2 birim olan bir hücre mayoz geçiriyor. Oluşan hücrelerin her birinde DNA miktarı kaç birimdir?',
     c: ['4', '2', '1', '0,5'], d: 2,
     a: 'S evresinde 2 → 4 olur; Mayoz I sonunda 2, Mayoz II sonunda 1 birim kalır.' },
-  { s: 'Telofaz I sonunda oluşan hücreler için hangisi doğrudur?',
+  { gor: ['deney', '#may-ac', '#serit button:nth-child(7)'], s: 'Telofaz I sonunda oluşan hücreler için hangisi doğrudur?',
     c: ['2n kromozomlu, kromozomlar tek kromatitli', 'n kromozomlu, kromozomlar hâlâ iki kromatitli', 'n kromozomlu, kromozomlar tek kromatitli', '2n kromozomlu, kromozomlar iki kromatitli'], d: 1,
     a: 'Mayoz I homologları ayırır, kardeş kromatitleri ayırmaz. Hücre n\'dir ama her kromozom iki kromatitlidir.' },
-  { s: 'Mayozla oluşan hücrelerin birbirinden farklı olmasını sağlayan olaylar hangileridir?',
+  { gor: ['deney', '.dagilim'], s: 'Mayozla oluşan hücrelerin birbirinden farklı olmasını sağlayan olaylar hangileridir?',
     c: ['DNA eşlenmesi ve sitokinez', 'Krossing over ve homologların kutuplara bağımsız dağılımı', 'İğ ipliklerinin oluşması ve çekirdek zarının erimesi', 'Kardeş kromatitlerin ayrılması'], d: 1,
     a: 'Profaz I\'deki krossing over ve Metafaz I\'de homolog çiftlerin rastgele dizilişi (bağımsız dağılım) kalıtsal çeşitliliği sağlar.' },
-  { s: 'Mayoz II, mitoza hangi yönüyle benzer?',
+  { gor: ['farklar', '#kartlar .fkart:nth-child(5)'], s: 'Mayoz II, mitoza hangi yönüyle benzer?',
     c: ['Öncesinde DNA eşlenmesi olur', 'Homolog kromozomlar ayrılır', 'Kardeş kromatitler ayrılır', 'Krossing over görülür'], d: 2,
     a: 'Anafaz II\'de, mitoz anafazında olduğu gibi kardeş kromatitler ayrılır. Mayoz II\'den önce DNA eşlenmez.' }
 ]; sikKaristir(TEST);
@@ -1016,6 +1016,7 @@ TEST.forEach((q, i) => {
       const dogruMu = j === q.d;
       if (!dogruMu) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dogruMu ? 'iyi' : 'kotu') + '"><b>' + (dogruMu ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dogruMu && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
       const cevaplanan = testCevap.filter(x => x != null).length;
       const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
       $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';

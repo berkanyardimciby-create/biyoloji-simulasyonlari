@@ -1202,25 +1202,25 @@ function sonucYaz() {
 }
 
 var TEST = [
-  { s: 'Ses dalgalarının mekanik titreşime dönüştüğü ilk yapı hangisidir?',
+  { gor:['yolculuk','#yol-serit','#yol-serit button[data-mod="dis"]'], s: 'Ses dalgalarının mekanik titreşime dönüştüğü ilk yapı hangisidir?',
     c: ['Kulak kepçesi', 'Kulak zarı', 'Oval pencere', 'Salyangoz'], d: 1,
     a: 'Dış kulak yolundan gelen ses dalgaları kulak zarına çarpar ve onu titreştirir. Bu titreşim kemikçiklere aktarılır.' },
-  { s: 'Titreşimin sinirsel uyarıya dönüştüğü tüy hücreleri nerede bulunur?',
+  { gor:['yolculuk','#yol-serit','#yol-serit button[data-mod="ic"]'], s: 'Titreşimin sinirsel uyarıya dönüştüğü tüy hücreleri nerede bulunur?',
     c: ['Yarım daire kanallarında', 'Orta kulak boşluğunda', 'Salyangozdaki Corti organında', 'Östaki borusunda'], d: 2,
     a: 'İşitme almaçları salyangozdaki Corti organında bulunan tüy hücreleridir. Uyarı işitme siniriyle beyne gider.' },
-  { s: 'Üzengi kemiğinin tabanı hangi yapıya oturur?',
+  { gor:['yolculuk','#yol-serit','#yol-serit button[data-mod="orta"]'], s: 'Üzengi kemiğinin tabanı hangi yapıya oturur?',
     c: ['Kulak zarına', 'Yuvarlak pencereye', 'Oval pencereye', 'Östaki borusuna'], d: 2,
     a: 'Üzengi tabanı oval pencereye oturur ve onu bir piston gibi iterek salyangozdaki sıvıyı titreştirir. Kulak zarına bağlı olan kemikçik çekiçtir.' },
-  { s: 'Östaki borusunun görevi hangisidir?',
+  { gor:['basinc','#s-durum'], s: 'Östaki borusunun görevi hangisidir?',
     c: ['Sesi güçlendirmek', 'Orta kulak basıncını dış ortam basıncına eşitlemek', 'Baş hareketlerini algılamak', 'Uyarıyı beyne iletmek'], d: 1,
     a: 'Östaki borusu orta kulağı yutağa bağlar; yutkunma ve esnemeyle açılarak kulak zarının iki yanındaki basıncı eşitler.' },
-  { s: 'Sesin kulakta izlediği yol hangisinde doğru sıralanmıştır?',
+  { gor:['yolculuk','#yol-serit','#yol-serit button[data-mod="yol"]'], s: 'Sesin kulakta izlediği yol hangisinde doğru sıralanmıştır?',
     c: ['Kulak zarı → kulak yolu → örs → çekiç → üzengi → salyangoz',
         'Kulak yolu → kulak zarı → çekiç → örs → üzengi → oval pencere → salyangoz',
         'Kulak yolu → oval pencere → çekiç → örs → üzengi → kulak zarı',
         'Kulak yolu → kulak zarı → üzengi → örs → çekiç → salyangoz'], d: 1,
     a: 'Ses kulak yolundan kulak zarına gelir; titreşim çekiç → örs → üzengi sırasıyla oval pencereye, oradan salyangoza geçer.' },
-  { s: 'Baş döndüğünde yarım daire kanallarında tüy hücrelerini uyaran olay hangisidir?',
+  { gor:['denge','#kanal-seg'], s: 'Baş döndüğünde yarım daire kanallarında tüy hücrelerini uyaran olay hangisidir?',
     c: ['Kulak zarının titreşmesi', 'Endolenfin akıp kupulayı bükmesi', 'Östaki borusunun açılması', 'Oval pencerenin itilmesi'], d: 1,
     a: 'Baş dönünce kanaldaki endolenf eylemsizlik nedeniyle geride kalır ve akar; bu akım kupulayı büker, kupuladaki tüy hücreleri uyarılır.' }
 ]; sikKaristir(TEST);
@@ -1238,6 +1238,7 @@ TEST.forEach(function (q, i) {
             var dogruMu = j === q.d;
             if (!dogruMu) b.classList.add('yanlis');
             d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dogruMu ? 'iyi' : 'kotu') + '"><b>' + (dogruMu ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+            if (!dogruMu && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
             var cevaplanan = testCevap.filter(function (x) { return x != null; }).length;
             var dogru = testCevap.filter(function (x, k) { return x === TEST[k].d; }).length;
             $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';

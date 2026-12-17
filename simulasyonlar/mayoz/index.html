@@ -1678,28 +1678,28 @@ anomaliGoster('down');
 
 /* ---------- kontrol testi ---------- */
 const TEST = [
-  { s: 'Krossing over hangi evrede ve hangi yapılar arasında gerçekleşir?',
+  { gor:['deney','#p-ad','#serit button[data-id="pro1"]'], s: 'Krossing over hangi evrede ve hangi yapılar arasında gerçekleşir?',
     c: ['Profaz I – homolog kromozomların kardeş olmayan kromatitleri arasında', 'Metafaz I – kardeş kromatitler arasında', 'Profaz II – homolog olmayan kromozomlar arasında', 'Anafaz II – sentromerler arasında'], d: 0,
     a: 'Krossing over profaz I\'de, eşleşmiş homologların kardeş olmayan kromatitleri arasında olur. Kardeş kromatitler zaten aynı olduğu için aralarındaki değişim çeşitlilik sağlamaz.' },
-  { s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Mayoz I sonunda oluşan her hücrede kaç kromozom ve kaç kromatit bulunur?',
+  { gor:['deney','#c-kromatit','#serit button[data-id="telo1"]'], s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Mayoz I sonunda oluşan her hücrede kaç kromozom ve kaç kromatit bulunur?',
     c: ['46 kromozom, 92 kromatit', '23 kromozom, 46 kromatit', '23 kromozom, 23 kromatit', '46 kromozom, 46 kromatit'], d: 1,
     a: 'Mayoz I\'de homologlar ayrılır: kromozom sayısı 23\'e iner. Ama kardeş kromatitler henüz ayrılmadığı için her kromozom iki kromatitlidir: 46 kromatit.' },
-  { s: 'Mayoz II\'den önce DNA eşlenmez. Bunun sonucu aşağıdakilerden hangisidir?',
+  { gor:['deney','#c-kromatit','#serit button[data-id="telo2"]'], s: 'Mayoz II\'den önce DNA eşlenmez. Bunun sonucu aşağıdakilerden hangisidir?',
     c: ['Mayoz II sonunda hücreler 2n olur', 'Mayoz II sonunda her hücrede n tane tek kromatitli kromozom bulunur', 'Mayoz II\'de homolog kromozomlar ayrılır', 'Mayoz II\'de DNA miktarı iki katına çıkar'], d: 1,
     a: 'DNA eşlenmeden kardeş kromatitler ayrıldığı için her hücrede n tane tek kromatitli kromozom kalır; DNA miktarı da başlangıcın yarısıdır.' },
-  { s: 'Tetrat nedir?',
+  { gor:['deney','#c-tet','#serit button[data-id="pro1"]'], s: 'Tetrat nedir?',
     c: ['Profaz I\'de eşleşen bir homolog kromozom çiftinin oluşturduğu dört kromatitli yapı', 'Dört kromozomlu bir hücre', 'Mayoz sonunda oluşan dört hücrenin tamamı', 'İki sentrozomun birleşmesiyle oluşan yapı'], d: 0,
     a: 'Her homolog iki kromatitli olduğundan, eşleşen bir çift dört kromatit içerir: tetrat.' },
-  { s: 'Mayozun canlılar için önemi aşağıdakilerden hangisidir?',
+  { gor:['sonuc','#b-sonuc ul'], s: 'Mayozun canlılar için önemi aşağıdakilerden hangisidir?',
     c: ['Vücut hücrelerinin sayısını artırarak büyümeyi sağlar', 'Yaraların onarılmasını sağlar', 'Eşeyli üremede kromozom sayısının kuşaklar boyunca sabit kalmasını ve kalıtsal çeşitliliği sağlar', 'Oluşan hücreleri ana hücrenin tıpatıp aynısı yapar'], d: 2,
     a: 'Gametler n kromozomlu olduğu için döllenmede yeniden 2n oluşur; krossing over ve bağımsız dağılım da çeşitlilik sağlar. Büyüme ve onarım mitozun görevidir.' },
-  { s: 'Mayoz I\'de bir homolog kromozom çifti birbirinden ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
+  { gor:['deney','#ayr','#ayr button[data-v="1"]'], s: 'Mayoz I\'de bir homolog kromozom çifti birbirinden ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
     c: ['İkisi n+1, ikisi n−1', 'Biri n+1, biri n−1, ikisi n', 'Dördü de n', 'Dördü de n+1'], d: 0,
     a: 'Homologların ikisi de aynı hücreye gider: bir hücre n+1, diğeri n−1 olur. Mayoz II bu hücreleri normal böldüğü için hata dört hücrenin hepsine taşınır.' },
-  { s: 'Mayoz II\'de hücrelerden yalnızca birinde kardeş kromatitler ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
+  { gor:['deney','#ayr','#ayr button[data-v="2"]'], s: 'Mayoz II\'de hücrelerden yalnızca birinde kardeş kromatitler ayrılmazsa oluşan dört hücrenin kromozom sayıları nasıl olur?',
     c: ['İkisi n+1, ikisi n−1', 'Biri n+1, biri n−1, ikisi n', 'Dördü de n', 'Dördü de n−1'], d: 1,
     a: 'Hata yalnızca bir hücrenin bölünmesinde olur: o hücreden n+1 ve n−1 iki hücre çıkar; diğer hücre normal bölünüp iki n hücre verir. n+1 bir gamet normal bir gametle döllenirse trizomi (ör. Down sendromu) görülür.' },
-  { s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Profaz I\'de bu hücrede kaç tetrat bulunur? Metafaz II\'deki bir hücrede kaç homolog çift bulunur?',
+  { gor:['sonuc','#b-sonuc .kars-tablo'], s: '2n = 46 kromozomlu bir hücre mayoz geçiriyor. Profaz I\'de bu hücrede kaç tetrat bulunur? Metafaz II\'deki bir hücrede kaç homolog çift bulunur?',
     c: ['23 tetrat · 23 homolog çift', '23 tetrat · 0 homolog çift', '46 tetrat · 23 homolog çift', '0 tetrat · 23 homolog çift'], d: 1,
     a: 'Profaz I\'de her homolog çift yan yana gelerek bir tetrat oluşturur: 23 tetrat. Homologlar Anafaz I\'de ayrıldığı için Mayoz II\'deki hücrelerde homolog çift kalmaz: 0. (Mitozda ise 23 homolog çift vardır ama tetrat oluşmaz.)' }
 ]; sikKaristir(TEST);
@@ -1718,6 +1718,7 @@ TEST.forEach((q, i) => {
       const ok = j === q.d;
       if (!ok) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!ok && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
       const cevaplanan = testCevap.filter(x => x != null).length;
       const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
       $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';

@@ -445,7 +445,7 @@ table.genis{min-width:680px}
         <div class="kutu"><b class="bas" style="color:#2370B8">Yağlar</b>Sindirim ürünleri yağ asitleri ve gliseroldür. <b>Yağ asitleri</b> Asetil-CoA’dan girer (Asetil-CoA’ya dönüştürülür, sonra Krebs döngüsüne geçer). <b>Gliserol (3C)</b> glikolizin ara basamaklarından girer.</div>
         <div class="kutu"><b class="bas" style="color:#C06A12">Proteinler</b>Yapı taşı amino asitlerden önce <b>amino grubu uzaklaştırılır</b>. Sonra karbon sayısına göre: <b>2C</b> → Asetil-CoA, <b>3C</b> → piruvat, <b>4C ve fazlası</b> → Krebs döngüsü.</div>
       </div>
-      <p class="yonlendir">Oksijenli koşullarda üç besin grubunun yıkımından ortak olarak <b>CO₂, H₂O, ATP ve ısı</b> açığa çıkar. Amino asitlerin yıkımında bunlara ek olarak <b>azot içeren atık maddeler</b> (NH₃) de oluşur. <span class="sayfa-no">(s. 66)</span></p>
+      <p class="yonlendir" id="bes-azot">Oksijenli koşullarda üç besin grubunun yıkımından ortak olarak <b>CO₂, H₂O, ATP ve ısı</b> açığa çıkar. Amino asitlerin yıkımında bunlara ek olarak <b>azot içeren atık maddeler</b> (NH₃) de oluşur. <span class="sayfa-no">(s. 66)</span></p>
     </div>
     <div class="kart">
       <h2>8. Etkinlik: Yapılandırılmış grid <span class="sayfa-no">(s. 64–65)</span></h2>
@@ -796,6 +796,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1671,40 +1672,40 @@ function sonucYaz() {
    12. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'Hücresel solunum için hangisi doğrudur?',
+  { gor:['nefes','#b-nefes .kitap-metin'], s: 'Hücresel solunum için hangisi doğrudur?',
     c: ['Solunum organlarındaki gaz değişimidir', 'Organik besin moleküllerinin hücre içinde parçalanarak enerji elde edilmesidir', 'Yalnızca hayvan hücrelerinde gerçekleşir', 'Yalnızca oksijenli ortamda gerçekleşir'], d: 1,
     a: 'Hücresel solunum besinlerin hücre içinde parçalanıp ATP üretilmesidir; oksijenli ve oksijensiz olmak üzere iki şekilde gerçekleşir.' },
-  { s: 'Oksijenli solunumda son elektron alıcısı hangisidir?',
+  { gor:['ets','#svg-ets','#ets-o2 button[data-k="var"]'], s: 'Oksijenli solunumda son elektron alıcısı hangisidir?',
     c: ['NAD⁺', 'Oksijen', 'Karbondioksit', 'Piruvat'], d: 1,
     a: 'Oksijen, enerji seviyesi düşmüş elektronları ETS’nin son basamağında alır ve protonlarla birleşerek su oluşturur.' },
-  { s: 'Ökaryot hücrede Krebs döngüsü nerede gerçekleşir?',
+  { gor:['oks','#b-oks img[src="mitokondri.webp"]'], s: 'Ökaryot hücrede Krebs döngüsü nerede gerçekleşir?',
     c: ['Sitoplazmada', 'Mitokondri matriksinde', 'Kristalarda', 'Hücre zarında'], d: 1,
     a: 'Krebs döngüsü mitokondrinin matriksinde; ETS ise kristalarda gerçekleşir.' },
-  { s: 'Bir glikozun oksijenli solunumla yıkımında Krebs döngüsü kaç kez gerçekleşir?',
+  { gor:['oks','#svg-oks'], s: 'Bir glikozun oksijenli solunumla yıkımında Krebs döngüsü kaç kez gerçekleşir?',
     c: ['1', '2', '4', '6'], d: 1,
     a: 'Bir glikozdan 2 piruvat, 2 piruvattan 2 Asetil-CoA oluşur; her Asetil-CoA için döngü bir kez döner.' },
-  { s: 'Glikozun 6 karbonunun tamamı oksijenli solunumda hangi molekül hâlinde hücreden atılır?',
+  { gor:['oks','#os-sayac'], s: 'Glikozun 6 karbonunun tamamı oksijenli solunumda hangi molekül hâlinde hücreden atılır?',
     c: ['H₂O', 'CO₂', 'NADH', 'ATP'], d: 1,
     a: 'Piruvatın oksidasyonunda 2, Krebs döngüsünde 4 olmak üzere 6 karbonun tamamı CO₂ olarak çıkar.' },
-  { s: 'Oksijensiz solunumla ilgili hangisi doğrudur?',
+  { gor:['oksz','#b-oksz .kitap-metin'], s: 'Oksijensiz solunumla ilgili hangisi doğrudur?',
     c: ['ETS görev almaz', 'Son elektron alıcısı nitrat, sülfat gibi inorganik maddeler olabilir', 'Oksijenli solunumdan fazla ATP üretilir', 'Yalnızca ökaryotlarda görülür'], d: 1,
     a: 'Oksijensiz solunumda ETS görev yapar; son elektron alıcısı oksijen dışında inorganik maddelerdir ve daha az ATP üretilir.' },
-  { s: 'Yağ asitleri hücresel solunuma hangi basamaktan katılır?',
+  { gor:['besin','#b-besin .kutular .kutu:nth-child(2)'], s: 'Yağ asitleri hücresel solunuma hangi basamaktan katılır?',
     c: ['Glikolizin başından', 'Glikolizin ara basamaklarından', 'Asetil-CoA’dan', 'Doğrudan Krebs döngüsünden'], d: 2,
     a: 'Yağ asitleri <b>Asetil-CoA’dan</b> katılır: önce Asetil-CoA’ya dönüştürülür, Asetil-CoA da Krebs döngüsüne girer. Doğrudan Krebs döngüsünden giren ise 4C ve daha fazla karbonlu amino asitlerdir.' },
-  { s: '4 ve daha fazla karbonlu amino asitler hücresel solunuma hangi basamaktan katılır?',
+  { gor:['besin','#b-besin .kutular .kutu:nth-child(3)'], s: '4 ve daha fazla karbonlu amino asitler hücresel solunuma hangi basamaktan katılır?',
     c: ['Piruvattan', 'Asetil-CoA’dan', 'Krebs döngüsünden', 'Glikolizin başından'], d: 2,
     a: 'Amino grubu uzaklaştırıldıktan sonra 2C Asetil-CoA’dan, 3C piruvattan, 4C ve fazlası Krebs döngüsünden girer.' },
-  { s: 'Proteinlerin hücresel solunumda yıkımında karbohidrat ve yağlardan farklı olarak ne oluşur?',
+  { gor:['besin','#bes-azot'], s: 'Proteinlerin hücresel solunumda yıkımında karbohidrat ve yağlardan farklı olarak ne oluşur?',
     c: ['CO₂', 'Isı', 'Azot içeren atık maddeler', 'ATP'], d: 2,
     a: 'Amino asitlerin yıkımında CO₂, H₂O, ATP ve ısıya ek olarak azot içeren atık maddeler (NH₃) de oluşur.' },
-  { s: 'Etil alkol fermantasyonu için hangisi doğrudur?',
+  { gor:['ferm','#svg-fer','#fer-tur button[data-k="etil"]'], s: 'Etil alkol fermantasyonu için hangisi doğrudur?',
     c: ['CO₂ çıkışı görülmez', 'ETS görev alır', 'Ekmek hamurunu CO₂ kabartır', 'Çizgili kas hücrelerinde görülür'], d: 2,
     a: 'Etil alkol fermantasyonunda piruvattan CO₂ uzaklaştırılır; ekmek yapımında oluşan CO₂ hamurun kabarmasını sağlar.' },
-  { s: 'Hangisinde laktik asit fermantasyonu <u>görülmez</u>?',
+  { gor:['ferm','#svg-fer','#fer-tur button[data-k="laktik"]'], s: 'Hangisinde laktik asit fermantasyonu <u>görülmez</u>?',
     c: ['Yoğurt bakterisi', 'Memelinin olgun alyuvarı', 'Omurgalının çizgili kas hücresi', 'Ekmek mayası'], d: 3,
     a: 'Ekmek mayası etil alkol fermantasyonu yapar.' },
-  { s: 'Yoğun kas aktivitesinin başında kaslarda laktik asit fermantasyonu yapılmasının nedeni hangisidir?',
+  { gor:['gunluk','#svg-kos','#kos-tur button[data-k="sprint"]'], s: 'Yoğun kas aktivitesinin başında kaslarda laktik asit fermantasyonu yapılmasının nedeni hangisidir?',
     c: ['Kaslarda mitokondri bulunmaması', 'Glikoz yıkım hızının kasın kandan oksijen alma hızını aşması', 'Kasların ETS’sinin hiç çalışmaması', 'Kaslarda glikoliz olmaması'], d: 1,
     a: 'Başlangıçta glikoz yıkım hızı oksijen alma hızını aşar; oksijenli solunum ve fermantasyon birlikte gerçekleştirilir.' }
 ]; sikKaristir(TEST);

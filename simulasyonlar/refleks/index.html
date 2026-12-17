@@ -356,7 +356,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
         <div class="oz"><b>② Gevşeme yolu (üç nöronlu)</b><span>Aynı duyu nöronunun diğer ucu bir <b>ara nörona</b> uğrar. Ara nöron, ayrı bir motor nöronla uyluğun <b>arka kasına</b> ulaşır ve bu kasın <b>gevşemesini</b> sağlar.</span></div>
         <div class="oz"><b>③ Sonuç</b><span>Ön kas kasılıp arka kas gevşediği için diz açılır ve <b>bacak ileri doğru düzleşir</b>.</span></div>
       </div>
-      <p class="metin" style="margin-top:12px">Hareket sırasında çizgili kasların çoğu <b>çift olarak ve zıt şekilde</b> çalışır: kas çiftlerinden biri kasılırken diğeri gevşer. Bu şekilde birbirine zıt çalışan kaslara <b>antagonist kaslar</b> denir. Diz kapağı refleksinde ön uyluk kası <b>açıcı kas</b>, arka uyluk kası <b>bükücü kas</b> olarak çalışır. <span class="sayfa-no">(s. 96)</span></p>
+      <p class="metin" id="antagonist-metin" style="margin-top:12px">Hareket sırasında çizgili kasların çoğu <b>çift olarak ve zıt şekilde</b> çalışır: kas çiftlerinden biri kasılırken diğeri gevşer. Bu şekilde birbirine zıt çalışan kaslara <b>antagonist kaslar</b> denir. Diz kapağı refleksinde ön uyluk kası <b>açıcı kas</b>, arka uyluk kası <b>bükücü kas</b> olarak çalışır. <span class="sayfa-no">(s. 96)</span></p>
       <p class="ince" style="margin:0">Antagonist kaslar ders kitabında 1.9 Harekete Dayalı Tepki konusunda (s. 96) ayrıntılı işlenir.</p>
     </div>
     <div class="kart">
@@ -893,6 +893,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -971,29 +972,29 @@ function sonucYaz() {
   });
 }
 var TEST = [
-  { s: 'Reflekslerin vücuttaki işlevi nedir?', c: ['Yalnızca kasları güçlendirmek', 'Vücudu tehlikeli durumlardan korumak ve homeostaziyi korumaya yardımcı olmak', 'Bilgiyi uzun süre depolamak', 'Yalnızca öğrenmeyi sağlamak'], d: 1,
+  { gor: ['nedir','#b-nedir .metin'], s: 'Reflekslerin vücuttaki işlevi nedir?', c: ['Yalnızca kasları güçlendirmek', 'Vücudu tehlikeli durumlardan korumak ve homeostaziyi korumaya yardımcı olmak', 'Bilgiyi uzun süre depolamak', 'Yalnızca öğrenmeyi sağlamak'], d: 1,
     a: 'Refleksler vücudu tehlikeli durumlardan korur ya da homeostaziyi korumaya yardımcı olur (s. 85).' },
-  { s: 'Aşağıdakilerden hangisi sık tekrarla refleks hâline gelen bir davranıştır?', c: ['Öksürme', 'Hapşırma', 'Bisiklet sürmek', 'Göz bebeğinin küçülmesi'], d: 2,
+  { gor: ['nedir','#sinif-kart'], s: 'Aşağıdakilerden hangisi sık tekrarla refleks hâline gelen bir davranıştır?', c: ['Öksürme', 'Hapşırma', 'Bisiklet sürmek', 'Göz bebeğinin küçülmesi'], d: 2,
     a: 'Yüzmek, bisiklet ve araba kullanmak sık tekrar yapılmasıyla refleks hâline gelen karmaşık davranışlardır (s. 86).' },
-  { s: 'Çok ışıklı bir ortama çıkıldığında göz bebeği ne olur?', c: ['Büyür', 'Küçülür', 'Değişmez', 'Kapanır'], d: 1,
+  { gor: ['nedir','#svg-goz'], s: 'Çok ışıklı bir ortama çıkıldığında göz bebeği ne olur?', c: ['Büyür', 'Küçülür', 'Değişmez', 'Kapanır'], d: 1,
     a: 'Çok ışıklı ortamda göz bebeği küçülür, karanlıkta büyür (s. 85).' },
-  { s: 'Öksürme refleksinin işlevi nedir?', c: ['Burnu polenden temizlemek', 'Yutağa kaçan bir parçanın soluk borusuna gitmesini engellemek', 'Besinin mideye ilerlemesini sağlamak', 'Göze giren ışığı azaltmak'], d: 1,
+  { gor: ['nedir','#ornekler'], s: 'Öksürme refleksinin işlevi nedir?', c: ['Burnu polenden temizlemek', 'Yutağa kaçan bir parçanın soluk borusuna gitmesini engellemek', 'Besinin mideye ilerlemesini sağlamak', 'Göze giren ışığı azaltmak'], d: 1,
     a: 'Öksürme refleksi sayesinde yutağa kaçan bir parçanın soluk borusuna gitmesi engellenir (s. 85).' },
-  { s: 'Elini sıcak bir nesneden çekme refleksinde uyartının izlediği doğru sıra hangisidir?', c: ['Reseptör → motor nöron → ara nöron → duyu nöronu → kas', 'Reseptör → duyu nöronu → ara nöron → motor nöron → kas', 'Kas → motor nöron → ara nöron → duyu nöronu → reseptör', 'Reseptör → ara nöron → duyu nöronu → motor nöron → kas'], d: 1,
+  { gor: ['cek','#cek-basamak'], s: 'Elini sıcak bir nesneden çekme refleksinde uyartının izlediği doğru sıra hangisidir?', c: ['Reseptör → motor nöron → ara nöron → duyu nöronu → kas', 'Reseptör → duyu nöronu → ara nöron → motor nöron → kas', 'Kas → motor nöron → ara nöron → duyu nöronu → reseptör', 'Reseptör → ara nöron → duyu nöronu → motor nöron → kas'], d: 1,
     a: 'Reseptör uyartıyı duyu nöronuna, duyu nöronu omurilikteki ara nörona, ara nöron motor nörona, motor nöron kasa iletir (s. 87).' },
-  { s: 'Refleks sürecinin tamamı nerede gerçekleşir?', c: ['Beyin kabuğunda', 'İlgili kaslar ve omurilik arasında', 'Yalnızca deride', 'Beyincikte'], d: 1,
+  { gor: ['cek','#cek-sira'], s: 'Refleks sürecinin tamamı nerede gerçekleşir?', c: ['Beyin kabuğunda', 'İlgili kaslar ve omurilik arasında', 'Yalnızca deride', 'Beyincikte'], d: 1,
     a: 'Refleks sürecinin tamamı ilgili kaslar ve omurilik arasında gerçekleşir (s. 87).' },
-  { s: 'Elde sıcaklık ve acı hissi nasıl oluşur?', c: ['Reseptörün kendisinde', 'Motor nöronda', 'Uyartının beyne iletilmesi sonucunda', 'Kasın kasılmasıyla'], d: 2,
+  { gor: ['cek','#cek-sira'], s: 'Elde sıcaklık ve acı hissi nasıl oluşur?', c: ['Reseptörün kendisinde', 'Motor nöronda', 'Uyartının beyne iletilmesi sonucunda', 'Kasın kasılmasıyla'], d: 2,
     a: 'Uyartının beyne iletilmesi sonucunda elde sıcaklık ve acı hissi meydana gelir (s. 87).' },
-  { s: 'İki nöronlu refleks yayının en iyi örneği hangisidir?', c: ['Elini sıcaktan çekme', 'Diz kapağı refleksi', 'Öğürme', 'Bisiklet sürme'], d: 1,
+  { gor: ['diz','#b-diz .metin'], s: 'İki nöronlu refleks yayının en iyi örneği hangisidir?', c: ['Elini sıcaktan çekme', 'Diz kapağı refleksi', 'Öğürme', 'Bisiklet sürme'], d: 1,
     a: 'İki nöronlu refleks yayının en iyi örneği diz kapağı refleksidir; duyu nöronu ve motor nöron görev yapar (s. 86).' },
-  { s: 'Tepkinin gözlendiği kas veya salgı bezine ne ad verilir?', c: ['Reseptör', 'Efektör organ (tepki organı)', 'Ara nöron', 'Gri madde'], d: 1,
+  { gor: ['yay','#parca-kart','#kon-yay [data-p="efektor"]'], s: 'Tepkinin gözlendiği kas veya salgı bezine ne ad verilir?', c: ['Reseptör', 'Efektör organ (tepki organı)', 'Ara nöron', 'Gri madde'], d: 1,
     a: 'Beyin ve omurilikte oluşan tepkinin gözlendiği salgı bezi, kas gibi organlara efektör organ denir (s. 77).' },
-  { s: 'Omuriliğin enine kesitiyle ilgili hangisi doğrudur?', c: ['Gri madde dışta, ak madde içtedir', 'Gri madde içte, ak madde dıştadır; duyu nöronları dorsal kökten girer', 'Motor nöronlar dorsal kökten çıkar', 'Omurilikte gri madde bulunmaz'], d: 1,
+  { gor: ['yay','#parca-kart','#kon-yay [data-p="gri"]'], s: 'Omuriliğin enine kesitiyle ilgili hangisi doğrudur?', c: ['Gri madde dışta, ak madde içtedir', 'Gri madde içte, ak madde dıştadır; duyu nöronları dorsal kökten girer', 'Motor nöronlar dorsal kökten çıkar', 'Omurilikte gri madde bulunmaz'], d: 1,
     a: 'Omurilikte gri madde içte, ak madde dıştadır. Dorsal kökte duyu, ventral kökte motor nöronlar bulunur (s. 81).' },
-  { s: 'Diz kapağına vurulduğunda ön uyluk kası kasılırken arka uyluk kası gevşer. Bu kaslara ne ad verilir?', c: ['Antagonist kaslar', 'Düz kaslar', 'Kalp kasları', 'Reseptör kaslar'], d: 0,
+  { gor: ['diz','#antagonist-metin'], s: 'Diz kapağına vurulduğunda ön uyluk kası kasılırken arka uyluk kası gevşer. Bu kaslara ne ad verilir?', c: ['Antagonist kaslar', 'Düz kaslar', 'Kalp kasları', 'Reseptör kaslar'], d: 0,
     a: 'Birbirine zıt çalışan, biri kasılırken diğeri gevşeyen kaslara antagonist kaslar denir (s. 96).' },
-  { s: 'Diz kapağı refleksinde arka uyluk kasına giden yolda hangi nöron bulunur ama ön uyluk kasına giden yolda <u>bulunmaz</u>?', c: ['Duyu nöronu', 'Motor nöron', 'Ara nöron', 'Hiçbiri; iki yol aynıdır'], d: 2,
+  { gor: ['diz','#b-diz .uc'], s: 'Diz kapağı refleksinde arka uyluk kasına giden yolda hangi nöron bulunur ama ön uyluk kasına giden yolda <u>bulunmaz</u>?', c: ['Duyu nöronu', 'Motor nöron', 'Ara nöron', 'Hiçbiri; iki yol aynıdır'], d: 2,
     a: 'Ön kasa giden yol iki nöronludur (duyu → motor). Arka kasa giden yolda duyu nöronu bir ara nörona uğrar, ayrı bir motor nöronla kası gevşetir.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

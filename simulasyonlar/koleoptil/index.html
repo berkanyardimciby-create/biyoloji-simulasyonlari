@@ -1403,22 +1403,22 @@ function sonucYaz(){
 }
 
 const TEST=[
- {s:'Darwin\'in deneyinde ucuna opak başlık geçirilen koleoptil ışığa yönelmedi, saydam başlık geçirilen yöneldi. Bu sonuç neyi gösterir?',
+ {gor:['deney','#expTitle','#expNav button[data-i="0"]'],s:'Darwin\'in deneyinde ucuna opak başlık geçirilen koleoptil ışığa yönelmedi, saydam başlık geçirilen yöneldi. Bu sonuç neyi gösterir?',
   c:['Işığı koleoptilin ucu algılar','Oksin ışıkta yok olur','Işığı koleoptilin gövdesi algılar','Başlık koleoptilin büyümesini durdurur'],d:0,
   a:'İki başlığın tek farkı ışık geçirmesidir. Işık uca ulaşınca yönelim oluyor, ulaşmayınca olmuyor; demek ki ışığı uç algılar. Saydam başlık, kapatmanın kendisinin etkisiz olduğunu gösteren kontroldür.'},
- {s:'Boysen-Jensen uç ile gövde arasına jelatin koyunca yönelim oldu, mika koyunca olmadı. Buradan ne çıkarılır?',
+ {gor:['deney','#expTitle','#expNav button[data-i="1"]'],s:'Boysen-Jensen uç ile gövde arasına jelatin koyunca yönelim oldu, mika koyunca olmadı. Buradan ne çıkarılır?',
   c:['Mika ışığı geçirmediği için yönelim olmamıştır','Uçtan gövdeye giden sinyal kimyasal bir maddedir','Jelatin oksin üretir','Sinyal ışığın kendisidir'],d:1,
   a:'Mika ışığı geçirir ama kimyasal madde geçirmez; jelatin ise kimyasal maddeyi geçirir. Sinyal jelatinden geçip mikadan geçemediğine göre kimyasal bir maddedir.'},
- {s:'Paál karanlıkta kesik ucu gövdenin yalnızca sol tarafına gelecek şekilde koydu. Koleoptil ne yapar?',
+ {gor:['deney','#expTitle','#expNav button[data-i="2"]'],s:'Paál karanlıkta kesik ucu gövdenin yalnızca sol tarafına gelecek şekilde koydu. Koleoptil ne yapar?',
   c:['Sola kıvrılır','Dik büyür','Sağa kıvrılır','Hiç büyümez'],d:2,
   a:'Uçtaki madde yalnızca sol taraftan aşağı iner ve sol taraftaki hücreler daha çok uzar. Uzun taraf dışta kalır; koleoptil ucun konduğu tarafın tersine, sağa kıvrılır.'},
- {s:'Went deneyinde ucu kesilmiş koleoptillerin bir grubuna oksinsiz agar konmasının amacı nedir?',
+ {gor:['deney','#expTitle','#expNav button[data-i="3"]'],s:'Went deneyinde ucu kesilmiş koleoptillerin bir grubuna oksinsiz agar konmasının amacı nedir?',
   c:['Oksini agardan uzaklaştırmak','Koleoptile ışık ulaşmasını engellemek','Kesik yüzeyi kurumaya karşı korumak','Etkinin agardan değil, agara geçen maddeden geldiğini göstermek (kontrol grubu)'],d:3,
   a:'Oksinsiz agar konan koleoptil büyümedi. Böylece büyümeyi agarın kendisinin değil, uçtan agara geçen maddenin (oksin) sağladığı anlaşıldı.'},
- {s:'Işık koleoptile soldan gelirse oksin hangi tarafta çoğalır ve koleoptil hangi yöne kıvrılır?',
+ {gor:['temel','.slide[data-s="4"] h2','#b-temel button[data-s="4"]'],s:'Işık koleoptile soldan gelirse oksin hangi tarafta çoğalır ve koleoptil hangi yöne kıvrılır?',
   c:['Sağ tarafta çoğalır, koleoptil sola kıvrılır','Sol tarafta çoğalır, koleoptil sola kıvrılır','Sağ tarafta çoğalır, koleoptil sağa kıvrılır','İki tarafa eşit dağılır, koleoptil dik büyür'],d:0,
   a:'Oksin ışık almayan sağ (gölge) tarafa geçer. Sağ taraftaki hücreler daha çok uzar, koleoptil ışığın geldiği sola kıvrılır.'},
- {s:'Koleoptilin ışığın geldiği yöne doğru kıvrılması hangi harekettir?',
+ {gor:['temel','.slide[data-s="3"] h2','#b-temel button[data-s="3"]'],s:'Koleoptilin ışığın geldiği yöne doğru kıvrılması hangi harekettir?',
   c:['Negatif fototropizma','Pozitif fototropizma','Pozitif geotropizma','Negatif geotropizma'],d:1,
   a:'Uyarı ışıktır (foto-) ve bitki uyarıya doğru yönelir; bu pozitif fototropizmadır.'}
 ]; sikKaristir(TEST);
@@ -1435,6 +1435,7 @@ TEST.forEach((q,i)=>{
       sk.querySelectorAll('button').forEach((x,k)=>{x.disabled=true; if(k===q.d) x.classList.add('dogru');});
       const ok=j===q.d; if(!ok) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML=`<div class="geri ${ok?'iyi':'kotu'}"><b>${ok?'Doğru.':'Yanlış.'}</b> ${q.a}</div>`;
+      if(!ok&&q.gor&&window.tekrarGor) tekrarGor(d,q.gor,i+1);
       const n=testCevap.filter(x=>x!=null).length, dg=testCevap.filter((x,k)=>x===TEST[k].d).length;
       $('#test-puan').textContent=n===TEST.length?`Sonuç: ${dg} / ${TEST.length} doğru`:'';
     };

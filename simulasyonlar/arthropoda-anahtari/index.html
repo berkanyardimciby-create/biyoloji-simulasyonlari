@@ -989,22 +989,22 @@ function sonucYaz(){
 }
 
 const TEST=[
- {s:'Anteni olmayan, dört çift yürüme bacaklı ve vücudu iki kısımdan oluşan bir eklem bacaklı hangi gruptadır?',
+ { gor:['plan','#semaAlan','#sk-5'],s:'Anteni olmayan, dört çift yürüme bacaklı ve vücudu iki kısımdan oluşan bir eklem bacaklı hangi gruptadır?',
   c:['Böcekler','Kabuklular','Keliserliler','Çok ayaklılar'],d:2,
   a:'Anten yokluğu keliserlilerin en belirgin özelliğidir. Örümcekler, akrepler ve keneler bu gruptadır.'},
- {s:'“At nalı yengeci” hangi gruptadır?',
+ { gor:['turler','#content','#btn-atnali'],s:'“At nalı yengeci” hangi gruptadır?',
   c:['Kabuklular, çünkü adı yengeçtir','Keliserliler, çünkü anteni yoktur ve keliserleri vardır','Böcekler','Çok ayaklılar'],d:1,
   a:'Adı yanıltıcıdır. At nalı yengecinin anteni yoktur, ağzının önünde keliserler vardır; örümcek ve akreplerle aynı gruptadır.'},
- {s:'Listemizde gübre böceği yok. Bu anahtarla bir gübre böceğini ararsan ne olur?',
+ { gor:['anahtar','#b-anahtar .sinir'],s:'Listemizde gübre böceği yok. Bu anahtarla bir gübre böceğini ararsan ne olur?',
   c:['Hiçbir sonuca ulaşamazsın','Kabuklulara ulaşırsın','Kın kanatlılar grubuna ulaşırsın; listemizdeki örnek olarak uğur böceği gösterilir','Zar kanatlılara ulaşırsın'],d:2,
   a:'Gübre böceğinin ön kanatları da sert bir kındır, bu yüzden anahtar onu doğru biçimde kın kanatlılara götürür. Listemizdeki tek kın kanatlı uğur böceği olduğu için örnek olarak o gösterilir; ama aradığın canlı uğur böceği değil, onunla aynı gruptaki başka bir türdür.'},
- {s:'Sivrisinek ile karasineği aynı grupta (iki kanatlılar) toplayan özellik hangisidir?',
+ { gor:['turler','#content','#btn-sivrisinek'],s:'Sivrisinek ile karasineği aynı grupta (iki kanatlılar) toplayan özellik hangisidir?',
   c:['İkisinin de kan emmesi','Tek çift uçuş kanatlarının olması; arka kanatların küçük denge organlarına dönüşmesi','İkisinin de sokucu-emici ağzının olması','İkisinin de bileşik gözünün olması'],d:1,
   a:'İki kanatlıların ayırıcı özelliği tek çift uçuş kanadıdır. Karasinek kan emmez ve ağzı sokucu değil emicidir; bileşik göz ise birçok böcekte bulunur, ayırıcı değildir.'},
- {s:'Eklem bacaklılar büyürken neden deri değiştirir?',
+ { gor:['plan','#semaAlan','#sk-3'],s:'Eklem bacaklılar büyürken neden deri değiştirir?',
   c:['Kitin yapılı dış iskeletleri esnemez, büyümeyi sınırlar','Deri hastalıklarından korunmak için','Renk değiştirerek saklanmak için','Deriden solunum yapabilmek için'],d:0,
   a:'Sert dış iskelet vücudu korur ama büyümez. Hayvan eski iskeleti atar, yenisi sertleşmeden önce büyür.'},
- {s:'Tespih böceğinin kabuklulardan olduğunu gösteren özellik hangisidir?',
+ { gor:['turler','#content','#btn-tespihbocegi'],s:'Tespih böceğinin kabuklulardan olduğunu gösteren özellik hangisidir?',
   c:['Karada yaşaması','2 çift anteninin olması','Dokununca top gibi kıvrılması','Dış iskeletinin olması'],d:1,
   a:'2 çift anten yalnızca kabuklularda görülür. Dış iskelet bütün eklem bacaklılarda vardır; kıvrılma ve karada yaşama ise grubu belirleyen özellikler değildir.'}
 ]; sikKaristir(TEST);
@@ -1021,6 +1021,7 @@ TEST.forEach((q,i)=>{
       sk.querySelectorAll('button').forEach((x,k)=>{x.disabled=true; if(k===q.d) x.classList.add('dogru');});
       const ok=j===q.d; if(!ok) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML='<div class="geri '+(ok?'iyi':'kotu')+'"><b>'+(ok?'Doğru.':'Yanlış.')+'</b> '+q.a+'</div>';
+      if(!ok&&q.gor&&window.tekrarGor) tekrarGor(d,q.gor,i+1);
       const n=testCevap.filter(x=>x!=null).length, dg=testCevap.filter((x,k)=>x===TEST[k].d).length;
       $('test-puan').textContent=n===TEST.length?'Sonuç: '+dg+' / '+TEST.length+' doğru':'';
     };

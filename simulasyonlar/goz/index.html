@@ -1842,28 +1842,28 @@ KUSUR_SIRA.slice(1).forEach(function (ad) {
 });
 
 var TEST = [
-  { s: 'Sol görme alanındaki bir cismin görüntüsü beynin hangi bölümünde işlenir?',
+  { gor: ['gorme', '#beyin-svg', '#beyin-seg button[data-v="sol"]'], s: 'Sol görme alanındaki bir cismin görüntüsü beynin hangi bölümünde işlenir?',
     c: ['Sol yarının görme merkezinde', 'Sağ yarının görme merkezinde', 'Yalnızca sol gözün bağlı olduğu tarafta', 'Optik kiazmada'], d: 1,
     a: 'Görme sinirleri optik kiazmada kısmen çaprazlaşır. Sol görme alanından gelen uyarılar beynin sağ yarısındaki görme merkezine (art kafa lobu) gider.' },
-  { s: 'Görüntünün en net oluştuğu yer neresidir?',
+  { gor: ['gorme', '#gorme-dur', '#gorme-hedef button[data-v="sari"]'], s: 'Görüntünün en net oluştuğu yer neresidir?',
     c: ['Kör nokta', 'Sarı benek', 'Kornea', 'Göz merceği'], d: 1,
     a: 'Sarı benek, merceğin tam karşısındaki ve koni hücrelerinin en yoğun olduğu bölgedir; görüntü en net burada oluşur.' },
-  { s: 'Kör noktaya düşen görüntü neden algılanmaz?',
+  { gor: ['gorme', '#gorme-dur', '#gorme-hedef button[data-v="kor"]'], s: 'Kör noktaya düşen görüntü neden algılanmaz?',
     c: ['Orada ışık kırılmadığı için', 'Orada çubuk ve koni hücresi bulunmadığı için', 'Orada damar tabaka olmadığı için', 'Orası mercekten çok uzak olduğu için'], d: 1,
     a: 'Kör nokta görme sinirinin göz küresinden çıktığı yerdir; burada ışığa duyarlı almaç hücreleri yoktur.' },
-  { s: 'Ağ tabakada oluşan görüntü için hangisi doğrudur?',
+  { gor: ['gorme', '#gorme-dur', '#gorme-hedef button[data-v="sari"]'], s: 'Ağ tabakada oluşan görüntü için hangisi doğrudur?',
     c: ['Düz ve büyük', 'Ters ve küçük', 'Düz ve küçük', 'Ters ve cisimle aynı boyda'], d: 1,
     a: 'Kornea ve mercek toplayıcı bir mercek gibi davranır; ağ tabakada ters ve küçük bir görüntü oluşur. Beyin bu görüntüyü düz algılar.' },
-  { s: 'Uzaktan yakına bakışımızı çevirdiğimizde hangisi olur?',
+  { gor: ['uyum', '#u-kas'], s: 'Uzaktan yakına bakışımızı çevirdiğimizde hangisi olur?',
     c: ['Kirpiksi kas gevşer, mercek incelir', 'Kirpiksi kas kasılır, mercek kalınlaşır', 'İris kasılır, kornea kalınlaşır', 'Askı bağları gerilir, mercek kalınlaşır'], d: 1,
     a: 'Yakına bakarken kirpiksi kas kasılır, askı bağları gevşer ve esnek mercek kalınlaşarak ışığı daha çok kırar (uyum).' },
-  { s: 'Göz küresi normalden kısa olan birinde hangi kusur görülür ve nasıl düzeltilir?',
+  { gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="hipermetropi"]'], s: 'Göz küresi normalden kısa olan birinde hangi kusur görülür ve nasıl düzeltilir?',
     c: ['Miyopi, kalın kenarlı mercekle', 'Hipermetropi, ince kenarlı mercekle', 'Astigmatizm, silindirik mercekle', 'Katarakt, ameliyatla'], d: 1,
     a: 'Kısa göz küresinde görüntü ağ tabakanın arkasında oluşur (hipermetropi). İnce kenarlı (yakınsak) mercek ışınları toplayarak odağı ağ tabakaya taşır.' },
-  { s: 'Hangi göz kusuru gözlükle düzeltilemez, ameliyat gerektirir?',
+  { gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="katarakt"]'], s: 'Hangi göz kusuru gözlükle düzeltilemez, ameliyat gerektirir?',
     c: ['Miyopi', 'Presbiyopi', 'Katarakt', 'Hipermetropi'], d: 2,
     a: 'Katarakta merceğin saydamlığını yitirmesi neden olur. Bulanık mercek ameliyatla alınır ve yerine yapay göz merceği takılır.' },
-  { s: 'Renk körlüğü olan birinin ağ tabakasında hangi hücrelerde sorun vardır?',
+  { gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="renk"]'], s: 'Renk körlüğü olan birinin ağ tabakasında hangi hücrelerde sorun vardır?',
     c: ['Çubuk hücrelerinde', 'Koni hücrelerinde', 'Görme sinirinde', 'Damar tabakada'], d: 1,
     a: 'Renkli görmeyi koni hücreleri sağlar. Bir tür koninin eksik ya da kusurlu olması renk körlüğüne neden olur; çoğunlukla X kromozomuna bağlı kalıtsaldır.' }
 ]; sikKaristir(TEST);
@@ -1881,6 +1881,7 @@ TEST.forEach(function (q, i) {
             var dogruMu = j === q.d;
             if (!dogruMu) b.classList.add('yanlis');
             d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dogruMu ? 'iyi' : 'kotu') + '"><b>' + (dogruMu ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+            if (!dogruMu && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
             var cevaplanan = testCevap.filter(function (x) { return x != null; }).length;
             var dogru = testCevap.filter(function (x, k) { return x === TEST[k].d; }).length;
             $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';

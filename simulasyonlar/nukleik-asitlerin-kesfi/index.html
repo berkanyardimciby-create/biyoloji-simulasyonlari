@@ -697,6 +697,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1233,40 +1234,40 @@ function sonucYaz() {
    12. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'Çekirdekteki asit özellikli maddelere ilk kez “nüklein” adını veren bilim insanı kimdir?',
+  { gor: ['zaman', '#zdetay', '#zkartlar .zk:nth-child(1)'], s: 'Çekirdekteki asit özellikli maddelere ilk kez “nüklein” adını veren bilim insanı kimdir?',
     c: ['Oscar Hertwig', 'Friedrich Miescher', 'Frederick Griffith', 'Erwin Chargaff'], d: 1,
     a: 'Miescher 1869’da balık spermleri ve akyuvarların çekirdeklerinden bu maddeyi ayırıp nüklein adını verdi.' },
-  { s: 'Griffith’in deneyinde hangi enjeksiyon sonucunda fare ölmüştür?',
+  { gor: ['griffith', '#gr-durum', '#gr-sec button:nth-child(4)'], s: 'Griffith’in deneyinde hangi enjeksiyon sonucunda fare ölmüştür?',
     c: ['Yalnız canlı kapsülsüz bakteriler', 'Yalnız ısıyla öldürülmüş kapsüllü bakteriler', 'Isıyla öldürülmüş kapsüllü + canlı kapsülsüz bakteriler', 'Hiçbiri'], d: 2,
     a: 'Fare 1. (canlı kapsüllü) ve 4. (ölü kapsüllü + canlı kapsülsüz) enjeksiyonlarda ölür.' },
-  { s: 'Transformasyona neden olan maddenin DNA olduğunu gösteren bilim insanları kimlerdir?',
+  { gor: ['avery', '#b-avery .kart h2'], s: 'Transformasyona neden olan maddenin DNA olduğunu gösteren bilim insanları kimlerdir?',
     c: ['Watson ve Crick', 'Franklin ve Wilkins', 'Avery, MacLeod ve McCarty', 'Miescher ve Hertwig'], d: 2,
     a: 'Avery ve arkadaşları 1944’te transformasyona neden olan maddenin DNA olduğunu gösterdi.' },
-  { s: 'Avery ve arkadaşlarının deneyinde hangi enzimin eklendiği tüpte kapsülsüz bakteriler kapsüllüye dönüşmemiştir?',
+  { gor: ['avery', '#tupler'], s: 'Avery ve arkadaşlarının deneyinde hangi enzimin eklendiği tüpte kapsülsüz bakteriler kapsüllüye dönüşmemiştir?',
     c: ['Proteaz', 'Lipaz', 'RNaz', 'DNaz'], d: 3,
     a: 'DNaz DNA’yı parçaladığından transformasyon olmaz.' },
-  { s: 'DNA’daki baz dizisinin türden türe farklı, aynı türün farklı dokularında aynı olduğunu açıklayan bilim insanı kimdir?',
+  { gor: ['sarmal', '#b-sarmal .kart h2'], s: 'DNA’daki baz dizisinin türden türe farklı, aynı türün farklı dokularında aynı olduğunu açıklayan bilim insanı kimdir?',
     c: ['Chargaff', 'Griffith', 'Wilkins', 'Crick'], d: 0,
     a: 'Erwin Chargaff (1947).' },
-  { s: 'Bir DNA molekülündeki bazların %35’i timin ise guanin oranı yüzde kaçtır?',
+  { gor: ['sarmal', '#cg-cubuk'], s: 'Bir DNA molekülündeki bazların %35’i timin ise guanin oranı yüzde kaçtır?',
     c: ['%35', '%15', '%30', '%65'], d: 1,
     a: 'T = A = %35; kalan %30 G ve C arasında eşit: G = %15.' },
-  { s: 'Nükleotidin yapısında <u>bulunmayan</u> hangisidir?',
+  { gor: ['nukleotit', '#svg-nk'], s: 'Nükleotidin yapısında <u>bulunmayan</u> hangisidir?',
     c: ['Azotlu organik baz', 'Beş karbonlu şeker', 'Fosfat grubu', 'Amino asit'], d: 3,
     a: 'Nükleotit = azotlu organik baz + beş karbonlu şeker + fosfat grubu.' },
-  { s: 'Çift halkalı pürin bazları hangileridir?',
+  { gor: ['nukleotit', '#b-nukleotit .kutu.halkali'], s: 'Çift halkalı pürin bazları hangileridir?',
     c: ['Adenin ve guanin', 'Sitozin ve timin', 'Timin ve urasil', 'Adenin ve timin'], d: 0,
     a: 'Adenin ve guanin pürin; sitozin, timin ve urasil pirimidindir.' },
-  { s: 'DNA’da adenin ile timin, guanin ile sitozin arasındaki zayıf hidrojen bağı sayıları sırasıyla hangisidir?',
+  { gor: ['dna', '#b-dna .metin'], s: 'DNA’da adenin ile timin, guanin ile sitozin arasındaki zayıf hidrojen bağı sayıları sırasıyla hangisidir?',
     c: ['3 ve 2', '2 ve 3', '2 ve 2', '1 ve 3'], d: 1,
     a: 'A–T arasında iki, G–C arasında üç zayıf hidrojen bağı bulunur.' },
-  { s: 'RNA için hangisi <u>yanlıştır</u>?',
+  { gor: ['rna', '#sinif-dr'], s: 'RNA için hangisi <u>yanlıştır</u>?',
     c: ['Tek zincirlidir', 'Riboz şekeri bulundurur', 'Kendini eşleyebilir', 'Urasil bazı bulundurur'], d: 2,
     a: 'RNA kendini eşleyemez; DNA üzerinden RNA polimerazla sentezlenir.' },
-  { s: 'mRNA’da UCA kodonunun karşısına tRNA’da hangi üçlü gelir?',
+  { gor: ['rna', '#kodon'], s: 'mRNA’da UCA kodonunun karşısına tRNA’da hangi üçlü gelir?',
     c: ['AGT', 'AGU', 'UCA', 'TCA'], d: 1,
     a: 'U–A, C–G, A–U eşleşir: AGU.' },
-  { s: 'DNA’nın histon proteinlerine sarılmasıyla oluşan, hücre bölünürken kısalıp kalınlaşarak kromozomu oluşturan yapı hangisidir?',
+  { gor: ['organizasyon', '#b-organizasyon .org-alt'], s: 'DNA’nın histon proteinlerine sarılmasıyla oluşan, hücre bölünürken kısalıp kalınlaşarak kromozomu oluşturan yapı hangisidir?',
     c: ['Gen', 'Nükleotit', 'Kromatin', 'Ribozom'], d: 2,
     a: 'DNA histonlara sarılarak kromatini oluşturur; bölünmede kromatin kısalıp kalınlaşarak kromozom olur.' }
 ]; sikKaristir(TEST);

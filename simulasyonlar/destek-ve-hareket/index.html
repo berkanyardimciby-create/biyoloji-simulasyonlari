@@ -708,6 +708,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1241,23 +1242,23 @@ function sonucYaz() {
    12. TEST
    ===================================================================== */
 var TEST = [
-  { s: 'Havers kanalı ile ilgili hangisi doğrudur?', c: ['Süngerimsi kemik dokuda bulunur', 'İçinden kan damarları ve sinirler geçer', 'Kıkırdak dokuda bulunur', 'Kan hücrelerini üretir'], d: 1,
+  { gor: ['kemikdoku', '#os-yazi', '#os-ser button[data-k="havers"]'], s: 'Havers kanalı ile ilgili hangisi doğrudur?', c: ['Süngerimsi kemik dokuda bulunur', 'İçinden kan damarları ve sinirler geçer', 'Kıkırdak dokuda bulunur', 'Kan hücrelerini üretir'], d: 1,
     a: 'Havers kanalı sert kemik dokudaki osteonların ortasındadır; içinden kan damarları ve sinirler geçer. Süngerimsi kemikte Havers kanalı yoktur (s. 91).' },
-  { s: 'Kemiğin kalınlaşmasını ve kırıldığında onarılmasını sağlayan yapı hangisidir?', c: ['Epifiz plağı', 'Periost', 'Sarı kemik iliği', 'Kıkırdak'], d: 1,
+  { gor: ['kemikcesit', '#uk-yazi', '#uk-ser button[data-k="periost"]'], s: 'Kemiğin kalınlaşmasını ve kırıldığında onarılmasını sağlayan yapı hangisidir?', c: ['Epifiz plağı', 'Periost', 'Sarı kemik iliği', 'Kıkırdak'], d: 1,
     a: 'Periost yeni kemik hücrelerinin üretimini, kemiğin kalınlaşmasını, yenilenmesini ve onarılmasını sağlar. Epifiz plağı boyca uzamayı sağlar (s. 91).' },
-  { s: 'Gelişimini tamamlamış bir insanda kemiklerin boyca uzamasının durmasının nedeni nedir?', c: ['Periostun kaybolması', 'Sarı kemik iliğinin kırmızıya dönüşmesi', 'Epifiz plağının kemikleşmesi', 'Havers kanallarının kapanması'], d: 2,
+  { gor: ['kemikcesit', '#uk-yazi', '#uk-ser button[data-k="epifiz"]'], s: 'Gelişimini tamamlamış bir insanda kemiklerin boyca uzamasının durmasının nedeni nedir?', c: ['Periostun kaybolması', 'Sarı kemik iliğinin kırmızıya dönüşmesi', 'Epifiz plağının kemikleşmesi', 'Havers kanallarının kapanması'], d: 2,
     a: 'Epifiz plağı baş ile gövde arasındaki kıkırdak büyüme bölgesidir; gelişim tamamlanınca kemikleşir ve boyca uzama durur (s. 91).' },
-  { s: 'Kulak kepçesinin bükülüp eski hâline dönebilmesini sağlayan doku hangisidir?', c: ['Hiyalin kıkırdak', 'Fibröz kıkırdak', 'Elastik kıkırdak', 'Süngerimsi kemik'], d: 2,
+  { gor: ['kikirdak', '#b-kikirdak img[src="kik-elastik.webp"]'], s: 'Kulak kepçesinin bükülüp eski hâline dönebilmesini sağlayan doku hangisidir?', c: ['Hiyalin kıkırdak', 'Fibröz kıkırdak', 'Elastik kıkırdak', 'Süngerimsi kemik'], d: 2,
     a: 'Elastik kıkırdak bol elastik lif içerdiği için esnek ve bükülebilirdir; kulak kepçesinde bulunur (s. 93).' },
-  { s: 'Eklem kapsülü ve sinovyal sıvı bulunmayan, kemikleri arasında kıkırdak disk olan eklem hangisidir?', c: ['Diz eklemi', 'Omurlar arası eklem', 'Kafatası kemikleri arası eklem', 'Omuz eklemi'], d: 1,
+  { gor: ['eklem', '#b-eklem img[src="eklem-yari.webp"]'], s: 'Eklem kapsülü ve sinovyal sıvı bulunmayan, kemikleri arasında kıkırdak disk olan eklem hangisidir?', c: ['Diz eklemi', 'Omurlar arası eklem', 'Kafatası kemikleri arası eklem', 'Omuz eklemi'], d: 1,
     a: 'Omurlar arası eklemler yarı oynar eklemdir: kapsül ve sinovyal sıvı yoktur, aradaki kıkırdak disk yastık görevi görür (s. 94).' },
-  { s: 'Kalp kası için hangisi doğrudur?', c: ['Bantlaşma görülmez', 'İstemli çalışır', 'Bantlaşma görülür ama istemsiz çalışır', 'Mekik şeklindedir, tek çekirdeği ortadadır'], d: 2,
+  { gor: ['kas', '#b-kas img[src="kas-kalp.webp"]'], s: 'Kalp kası için hangisi doğrudur?', c: ['Bantlaşma görülmez', 'İstemli çalışır', 'Bantlaşma görülür ama istemsiz çalışır', 'Mekik şeklindedir, tek çekirdeği ortadadır'], d: 2,
     a: 'Kalp kası çizgili kas gibi bantlıdır ve düzensiz dallanmalar gösterir; istemsiz çalışır, hızlı, düzenli ve uzun süreli kasılır (s. 96).' },
-  { s: 'Kol dirsekten bükülürken üst koldaki kaslarda ne olur?', c: ['Bükücü kas kasılır, açıcı kas gevşer', 'İki kas da kasılır', 'Bükücü kas gevşer, açıcı kas kasılır', 'İki kas da gevşer'], d: 0,
+  { gor: ['antagonist', '#kol-yazi', '#kol-ser button[data-k="buk"]'], s: 'Kol dirsekten bükülürken üst koldaki kaslarda ne olur?', c: ['Bükücü kas kasılır, açıcı kas gevşer', 'İki kas da kasılır', 'Bükücü kas gevşer, açıcı kas kasılır', 'İki kas da gevşer'], d: 0,
     a: 'Bükücü ve açıcı kaslar antagonisttir: kol bükülürken bükücü kas kasılır, açıcı kas gevşer (s. 96-97).' },
-  { s: 'Elde ağırlık kaldırma hareketi için hangisi doğrudur?', c: ['Destek noktası yük ile kuvvet arasındadır', 'Kuvvet kolu yük kolundan uzundur', 'Ağırlık dirseğe yaklaştıkça kasın uygulaması gereken kuvvet azalır', 'İkinci tip kaldıraç örneğidir'], d: 2,
+  { gor: ['kaldirac', '#kal-dene', '#kal-ser button[data-k="3"]'], s: 'Elde ağırlık kaldırma hareketi için hangisi doğrudur?', c: ['Destek noktası yük ile kuvvet arasındadır', 'Kuvvet kolu yük kolundan uzundur', 'Ağırlık dirseğe yaklaştıkça kasın uygulaması gereken kuvvet azalır', 'İkinci tip kaldıraç örneğidir'], d: 2,
     a: 'Elde ağırlık kaldırma 3. tip kaldıraçtır: destek dirsek, kuvvet destek ile yük arasında. Ağırlık dirseğe yaklaşınca yük kolu kısalır, gereken kuvvet azalır (s. 97).' },
-  { s: 'Kıkırdak doku besin ve oksijeni nasıl alır?', c: ['Havers kanallarındaki damarlardan', 'Kendi kan damarlarından', 'Bağ dokudan difüzyonla', 'Kırmızı kemik iliğinden'], d: 2,
+  { gor: ['kikirdak', '#b-kikirdak .metin'], s: 'Kıkırdak doku besin ve oksijeni nasıl alır?', c: ['Havers kanallarındaki damarlardan', 'Kendi kan damarlarından', 'Bağ dokudan difüzyonla', 'Kırmızı kemik iliğinden'], d: 2,
     a: 'Kıkırdak doku sinir ve kan damarı içermez; besin ve oksijeni bağ dokudan difüzyonla alır (s. 93).' }
 ]; sikKaristir(TEST);
 var testCevap = 0, testDogru = 0;

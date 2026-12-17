@@ -450,7 +450,7 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
     </div>
 
     <div class="kart">
-      <h2>Hidrojen kaynağı değişirse: mor kükürt bakterileri</h2>
+      <h2 id="mor-kukurt">Hidrojen kaynağı değişirse: mor kükürt bakterileri</h2>
       <p class="metin">CO₂, fotosentezde kullanılan <b>tek karbon kaynağıdır</b>. Ancak hidrojen kaynakları farklılık gösterebilir: bitkiler ve bazı bakteriler H₂O’yu, bazı fotosentetik bakteriler ise hidrojen sülfürü (H₂S) kullanır. <span class="sayfa-no">(s. 35)</span></p>
       <div class="iki-esit">
         <div><b>Bitkiler, öglena, algler ve siyanobakteriler</b>
@@ -1449,43 +1449,45 @@ function sonucYaz() {
    11. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'Helmont söğüt deneyinin sonunda hangi sonuca varmıştır?',
+  { gor: ['helmont', '#svg-helmont'], s: 'Helmont söğüt deneyinin sonunda hangi sonuca varmıştır?',
     c: ['Bitkilerdeki kütle artışı sudan kaynaklanır', 'Bitkiler kütlelerini topraktan alır', 'Bitkiler havaya oksijen verir', 'Fotosentez için ışık gerekir'], d: 0,
     a: 'Toprağın kütlesi neredeyse değişmediği için Helmont, kütle artışının sudan kaynaklandığı sonucuna vardı.' },
-  { s: 'Priestley’in deneylerinde bitkili kavanozdaki farenin hayatta kalması neyi göstermiştir?',
+  { gor: ['priestley', '#svg-priestley'], s: 'Priestley’in deneylerinde bitkili kavanozdaki farenin hayatta kalması neyi göstermiştir?',
     c: ['Bitkilerin karanlıkta CO₂ verdiğini', 'Kirlenen havanın bitkiler tarafından temizlendiğini', 'O₂’nin kaynağının su olduğunu', 'Farelerin bitkilerle beslendiğini'], d: 1,
     a: 'Priestley kirlenen havanın bitkiler tarafından temizlendiğini ifade etti; bitkilerin havaya oksijen verdiğini gözlemleyen ilk kişidir.' },
-  { s: 'Ingenhousz’un çalışmaları aşağıdakilerden hangisini ortaya koymuştur?',
+  { gor: ['ingenhousz', '#svg-ingenhousz'], s: 'Ingenhousz’un çalışmaları aşağıdakilerden hangisini ortaya koymuştur?',
     c: ['Klorofil en çok yeşil ışığı soğurur', 'Bitki kütlesi sudan gelir', 'Fotosentez için ışık gerekir ve yalnızca yeşil kısımlar fotosentez yapar', 'CO₂ organik bileşiklere Calvin döngüsünde dönüşür'], d: 2,
     a: 'Su bitkilerinin yeşil kısımları yalnızca ışıkta oksijen kabarcığı çıkardı.' },
-  { s: 'Engelmann deneyinde oksijenli solunum yapan bakteriler ipliksi algin hangi bölgelerinde daha fazla kümelenmiştir?',
+  { gor: ['engelmann', '#svg-engelmann'], s: 'Engelmann deneyinde oksijenli solunum yapan bakteriler ipliksi algin hangi bölgelerinde daha fazla kümelenmiştir?',
     c: ['Yeşil ve sarı ışığın düştüğü bölgelerde', 'Işık düşmeyen bölgelerde', 'Algin her yerinde eşit', 'Mor, mavi ve kırmızı ışığın düştüğü bölgelerde'], d: 3,
     a: 'Klorofil en çok mor, mavi ve kırmızı ışığı soğurur; fotosentez buralarda hızlıdır, daha çok O₂ üretilir.' },
-  { s: 'Robert Hill, ışık, su ve hidrojen yakalayıcı bulunan ama CO₂ bulunmayan ortamda izole kloroplastların O₂ oluşturduğunu gördü. Bu sonuç neyi gösterir?',
+  { gor: ['hill', '#b-hill .denklem'], s: 'Robert Hill, ışık, su ve hidrojen yakalayıcı bulunan ama CO₂ bulunmayan ortamda izole kloroplastların O₂ oluşturduğunu gördü. Bu sonuç neyi gösterir?',
     c: ['Fotosentezde oluşan O₂’nin kaynağı CO₂ değil H₂O’dur', 'Kloroplastlar CO₂ olmadan glikoz üretebilir', 'Işığın kullanılmadığı tepkimeler ışığa ihtiyaç duyar', 'O₂ hidrojen yakalayıcıdan gelir'], d: 0,
     a: 'Hill reaksiyonu: 2H₂O → O₂ + 4H⁺ + 4e⁻. O₂ ışığın kullanıldığı tepkimelerde sudan oluşur.' },
-  { s: 'Melvin Calvin ve arkadaşlarının çalışmaları ile ilgili hangisi doğrudur?',
+  { gor: ['calvin', '#svg-calvin'], s: 'Melvin Calvin ve arkadaşlarının çalışmaları ile ilgili hangisi doğrudur?',
     c: ['O₂’nin kaynağının su olduğunu ilk kez göstermişlerdir', 'Işığın kullanılmadığı tepkimelerde CO₂’nin organik bileşiklere dönüşümünü açıklamışlardır', 'Bitkilerin havaya oksijen verdiğini ilk kez gözlemlemişlerdir', 'Söğüt fidanının kütle artışını ölçmüşlerdir'], d: 1,
     a: 'Calvin 1961’de Nobel Ödülü aldı; bu tepkimeler dizisine Calvin döngüsü denir.' },
-  { s: 'Fotosentezde üretilen glikozun (C₆H₁₂O₆) yapısındaki oksijen atomları hangi molekülden gelir?',
+  { gor: ['denklem', '#svg-atom', '#atom-sec button[data-k="oc"]'], s: 'Fotosentezde üretilen glikozun (C₆H₁₂O₆) yapısındaki oksijen atomları hangi molekülden gelir?',
     c: ['Sudan (H₂O)', 'Atmosferdeki O₂’den', 'Karbondioksitten (CO₂)', 'Klorofilden'], d: 2,
     a: 'CO₂’deki O atomları glikozun ve açığa çıkan suyun yapısına katılır; sudaki O atomları O₂ olarak atmosfere verilir.' },
-  { s: 'Mor kükürt bakterilerinin fotosentezi bitkilerinkiyle karşılaştırıldığında hangisi doğrudur?',
+  { gor: ['denklem', '#mor-kukurt'], s: 'Mor kükürt bakterilerinin fotosentezi bitkilerinkiyle karşılaştırıldığında hangisi doğrudur?',
     c: ['CO₂ yerine H₂S’yi karbon kaynağı olarak kullanır', 'Glikoz üretmez', 'Işık olmadan gerçekleşir', 'Hidrojen kaynağı H₂S’dir; yan ürün olarak O₂ yerine kükürt (S) oluşur'], d: 3,
     a: 'CO₂ tek karbon kaynağıdır ve glikoz üretilir; hidrojen kaynağı değişince yan ürün değişir: 6CO₂ + 12H₂S → C₆H₁₂O₆ + 12S + 6H₂O.' },
-  { s: 'Kapalı iki fanustan birine CO₂ tutucu (KOH) konuyor, diğerine konmuyor. İki fanusa aynı türden, aynı büyüklükte birer bitki konup aynı ışık ve sıcaklıkta bekletiliyor. Bu deneyde bağımsız değişken hangisidir?',
+  { gor: ['tasarla', '#tas-soru', '#tas-soru button[data-k="co2"]'], s: 'Kapalı iki fanustan birine CO₂ tutucu (KOH) konuyor, diğerine konmuyor. İki fanusa aynı türden, aynı büyüklükte birer bitki konup aynı ışık ve sıcaklıkta bekletiliyor. Bu deneyde bağımsız değişken hangisidir?',
     c: ['Ortamda CO₂ bulunup bulunmaması', 'Işık şiddeti', 'Yapraklarda oluşan nişasta miktarı', 'Bitkinin türü'], d: 0,
     a: 'Değiştirilen tek koşul CO₂’dir. Nişasta miktarı ölçülen (bağımlı) değişkendir; ışık, sıcaklık ve bitki türü sabit tutulur.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
+  var kutu;
   q.cb = function (dm) {
     testCevap[i] = dm;
+    if (!dm && q.gor && window.tekrarGor) tekrarGor(kutu, q.gor, i + 1);
     var cev = testCevap.filter(function (x) { return x != null; }).length;
     var dg = testCevap.filter(function (x) { return x === true; }).length;
     $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
   };
-  soruKur($('#test'), q, i + 1);
+  kutu = soruKur($('#test'), q, i + 1);
 });
 
 /* =====================================================================

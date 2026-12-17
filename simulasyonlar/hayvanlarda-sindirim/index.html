@@ -1587,44 +1587,46 @@ function sonucYaz() {
 }
 
 var TEST = [
-  { s: 'Sindirim için en doğru tanım hangisidir?', c: ['Besinlerin ağızdan alınması', 'Büyük moleküllü besinlerin yapı taşlarına parçalanarak hücre zarından geçebilecek hâle gelmesi', 'Besinlerin kana geçmesi', 'Artıkların vücuttan atılması'], d: 1,
+  { gor: ['sindirim', '#b-sindirim .tanim-kutu'], s: 'Sindirim için en doğru tanım hangisidir?', c: ['Besinlerin ağızdan alınması', 'Büyük moleküllü besinlerin yapı taşlarına parçalanarak hücre zarından geçebilecek hâle gelmesi', 'Besinlerin kana geçmesi', 'Artıkların vücuttan atılması'], d: 1,
     a: 'Sindirim, büyük moleküllü besinlerin yapı taşlarına parçalanarak hücre zarından geçebilecek hâle gelmesidir. Kana geçiş emilimdir.' },
-  { s: 'Hangisi mekanik sindirime örnek <b><u>değildir</u></b>?', c: ['Dişlerle çiğneme', 'Midedeki kas hareketleriyle besinlerin ezilmesi', 'Yağların safrayla küçük damlacıklara ayrılması', 'Proteinlerin amino asitlere parçalanması'], d: 3,
+  { gor: ['sindirim', '#met-sindirim', '#serit-sindirim button[data-k="mekanik"]'], s: 'Hangisi mekanik sindirime örnek <b><u>değildir</u></b>?', c: ['Dişlerle çiğneme', 'Midedeki kas hareketleriyle besinlerin ezilmesi', 'Yağların safrayla küçük damlacıklara ayrılması', 'Proteinlerin amino asitlere parçalanması'], d: 3,
     a: 'Proteinlerin amino asitlere parçalanması enzimle gerçekleşen hidrolizdir: kimyasal sindirim.' },
-  { s: 'Kimyasal sindirimde hidroliz için hangileri gereklidir?', c: ['Su ve enzimler', 'Safra ve dişler', 'Yalnızca asit', 'Oksijen ve ATP'], d: 0,
+  { gor: ['sindirim', '#met-sindirim', '#serit-sindirim button[data-k="kimyasal"]'], s: 'Kimyasal sindirimde hidroliz için hangileri gereklidir?', c: ['Su ve enzimler', 'Safra ve dişler', 'Yalnızca asit', 'Oksijen ve ATP'], d: 0,
     a: 'Hidroliz için su ve enzimler gereklidir.' },
-  { s: 'Hücre içi sindirimde besin kofuluyla birleşerek enzimlerini aktaran organel hangisidir?', c: ['Mitokondri', 'Ribozom', 'Lizozom', 'Kloroplast'], d: 2,
+  { gor: ['hucre', '#met-hucre', '#serit-hucre button[data-k="hucreici"]'], s: 'Hücre içi sindirimde besin kofuluyla birleşerek enzimlerini aktaran organel hangisidir?', c: ['Mitokondri', 'Ribozom', 'Lizozom', 'Kloroplast'], d: 2,
     a: 'Koful ile lizozom birleşir; lizozomdaki enzimler besinleri yapı taşlarına kadar parçalar.' },
-  { s: 'Hangisi hücre içi sindirime örnektir?', c: ['Çürükçül mantarların ölü yaprağı parçalaması', 'Kupffer hücrelerinin yaşlanmış alyuvarları parçalaması', 'Kurdun midesinde etin parçalanması', 'Denizkestanesinin besinini sindirmesi'], d: 1,
+  { gor: ['hucre', '#orn-hucre', '#serit-hucre button[data-k="hucreici"]'], s: 'Hangisi hücre içi sindirime örnektir?', c: ['Çürükçül mantarların ölü yaprağı parçalaması', 'Kupffer hücrelerinin yaşlanmış alyuvarları parçalaması', 'Kurdun midesinde etin parçalanması', 'Denizkestanesinin besinini sindirmesi'], d: 1,
     a: 'Karaciğerdeki Kupffer hücrelerinin yaşlanmış alyuvarları parçalaması hücre içi sindirime örnektir.' },
-  { s: 'Hücre dışı sindirimde oluşan küçük besin molekülleri hücreye nasıl alınır?', c: ['Yalnızca endositozla', 'Aktif ya da pasif taşımayla', 'Ekzositozla', 'Hiç alınmaz'], d: 1,
+  { gor: ['hucre', '#met-hucre', '#serit-hucre button[data-k="hucredisi"]'], s: 'Hücre dışı sindirimde oluşan küçük besin molekülleri hücreye nasıl alınır?', c: ['Yalnızca endositozla', 'Aktif ya da pasif taşımayla', 'Ekzositozla', 'Hiç alınmaz'], d: 1,
     a: 'Hücre dışında sindirilerek oluşan küçük besinler aktif ya da pasif taşımayla hücre içine alınır.' },
-  { s: 'Kuşlarda kursağın görevi nedir?', c: ['Besinleri kimyasal olarak sindirmek', 'Besinlerin bir süre depolanmasını ve yumuşamasını sağlamak', 'Besinleri öğütmek', 'Besinleri emmek'], d: 1,
+  { gor: ['kus', '#met-kus'], s: 'Kuşlarda kursağın görevi nedir?', c: ['Besinleri kimyasal olarak sindirmek', 'Besinlerin bir süre depolanmasını ve yumuşamasını sağlamak', 'Besinleri öğütmek', 'Besinleri emmek'], d: 1,
     a: 'Yemek borusunun genişlemesiyle oluşan kursak, besinlerin bir süre depolanmasını ve yumuşamasını sağlar.' },
-  { s: 'Kuşlarda besinlerin kimyasal sindirimi midenin hangi bölümünde başlar?', c: ['Taşlık', 'Bezli mide', 'Kursak', 'Kloak'], d: 1,
+  { gor: ['kus', '#met-kus'], s: 'Kuşlarda besinlerin kimyasal sindirimi midenin hangi bölümünde başlar?', c: ['Taşlık', 'Bezli mide', 'Kursak', 'Kloak'], d: 1,
     a: 'Bezli midede sindirim enzimleri ve asit salgılanarak kimyasal sindirim başlatılır. Taşlık mekanik sindirim yapar.' },
-  { s: 'Geviş getirmede besin ağza hangi bölmeden geri getirilir?', c: ['Şirden', 'Kırkbayır', 'Börkenek', 'İnce bağırsak'], d: 2,
+  { gor: ['mide', '#met-mide', '#serit-mide button[data-k="dort"]'], s: 'Geviş getirmede besin ağza hangi bölmeden geri getirilir?', c: ['Şirden', 'Kırkbayır', 'Börkenek', 'İnce bağırsak'], d: 2,
     a: 'Besinler börkenekten ağza tekrar getirilerek yeniden çiğnenir.' },
-  { s: 'İnekte besinlerdeki suyun büyük bir kısmının uzaklaştırıldığı bölme hangisidir?', c: ['İşkembe', 'Börkenek', 'Kırkbayır', 'Şirden'], d: 2,
+  { gor: ['mide', '#met-mide', '#serit-mide button[data-k="dort"]'], s: 'İnekte besinlerdeki suyun büyük bir kısmının uzaklaştırıldığı bölme hangisidir?', c: ['İşkembe', 'Börkenek', 'Kırkbayır', 'Şirden'], d: 2,
     a: 'Kırkbayırda besinlerdeki suyun büyük bir kısmı uzaklaştırılır.' },
-  { s: 'İnekte sindirimin ineğin kendi enzimleriyle devam ettiği bölme hangisidir?', c: ['Şirden', 'İşkembe', 'Börkenek', 'Kırkbayır'], d: 0,
+  { gor: ['mide', '#met-mide', '#serit-mide button[data-k="dort"]'], s: 'İnekte sindirimin ineğin kendi enzimleriyle devam ettiği bölme hangisidir?', c: ['Şirden', 'İşkembe', 'Börkenek', 'Kırkbayır'], d: 0,
     a: 'Şirdende ineğin kendi enzimleriyle sindirim devam eder.' },
-  { s: 'At ve tavşanda selülozu sindiren mikroorganizmalar nerede bulunur?', c: ['İşkembede', 'Kör bağırsakta', 'Ağızda', 'Bu hayvanlarda selüloz sindirilmez'], d: 1,
+  { gor: ['bagirsak', '#met-bagirsak', '#serit-bagirsak button[data-k="kor"]'], s: 'At ve tavşanda selülozu sindiren mikroorganizmalar nerede bulunur?', c: ['İşkembede', 'Kör bağırsakta', 'Ağızda', 'Bu hayvanlarda selüloz sindirilmez'], d: 1,
     a: 'Geviş getirmeyen otçulların midesi tek bölmelidir; kör bağırsaklarında selülozu sindiren mikroorganizmalar bulunur.' },
-  { s: 'Otçullarda sindirim kanalının vücut boyuna göre uzun olmasının yararı nedir?', c: ['Besinlerin daha hızlı atılması', 'Sindirim için daha fazla zaman ve emilim için daha geniş yüzey', 'Selülozun kendi enzimleriyle sindirilmesi', 'Daha az su emilmesi'], d: 1,
+  { gor: ['bagirsak', '#met-bagirsak', '#serit-bagirsak button[data-k="uzunluk"]'], s: 'Otçullarda sindirim kanalının vücut boyuna göre uzun olmasının yararı nedir?', c: ['Besinlerin daha hızlı atılması', 'Sindirim için daha fazla zaman ve emilim için daha geniş yüzey', 'Selülozun kendi enzimleriyle sindirilmesi', 'Daha az su emilmesi'], d: 1,
     a: 'Uzun sindirim kanalı sindirim için daha fazla zaman kazandırır ve emilim için daha geniş yüzey alanı sağlar.' },
-  { s: 'Yetişkin bir insanın ağzında toplam kaç diş ve bunlardan kaçı köpek dişi bulunur?', c: ['28 diş, 2 köpek dişi', '32 diş, 4 köpek dişi', '32 diş, 8 köpek dişi', '30 diş, 4 köpek dişi'], d: 1,
+  { gor: ['dis', '#alt-dis', '#serit-dis button[data-k="hepcil"]'], s: 'Yetişkin bir insanın ağzında toplam kaç diş ve bunlardan kaçı köpek dişi bulunur?', c: ['28 diş, 2 köpek dişi', '32 diş, 4 köpek dişi', '32 diş, 8 köpek dişi', '30 diş, 4 köpek dişi'], d: 1,
     a: 'Toplam 32 diş vardır. Ağzın her iki yanında 2 köpek dişi bulunduğundan toplam 4 köpek dişi vardır.' },
-  { s: 'Midenin yüksek asidik ortamının görevlerinden biri hangisidir?', c: ['Besinlerle gelen bakterileri yok etmek', 'Selülozu sindirmek', 'Safra üretmek', 'Suyu emmek'], d: 0,
+  { gor: ['mide', '#met-mide', '#serit-mide button[data-k="tek"]'], s: 'Midenin yüksek asidik ortamının görevlerinden biri hangisidir?', c: ['Besinlerle gelen bakterileri yok etmek', 'Selülozu sindirmek', 'Safra üretmek', 'Suyu emmek'], d: 0,
     a: 'Besinlerle mideye ulaşan bakteriler midenin yüksek asidik ortamı sayesinde yok edilir.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
-  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+  var kutu = soruBlok(q, i + 1, function (dm) {
     testCevap[i] = dm;
+    if (!dm && q.gor && window.tekrarGor) tekrarGor(kutu, q.gor, i + 1);
     var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
     $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
-  }));
+  });
+  $('#test').appendChild(kutu);
 });
 
 /* =====================================================================

@@ -1096,6 +1096,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -1172,27 +1173,27 @@ function sonucYaz() {
   });
 }
 var TEST = [
-  { s: 'Korun tabakası için hangisi doğrudur?', c: ['Canlı hücrelerden oluşur ve melanin sentezler', 'Ölü hücrelerden oluşur ve keratin içerir', 'Temel bağ dokudan yapılmıştır', 'Kan damarları bakımından zengindir'], d: 1,
+  { gor: ['yapi', '#m-yapi .parca-kart', '#m-yapi .kontrol [data-p="korun"]'], s: 'Korun tabakası için hangisi doğrudur?', c: ['Canlı hücrelerden oluşur ve melanin sentezler', 'Ölü hücrelerden oluşur ve keratin içerir', 'Temel bağ dokudan yapılmıştır', 'Kan damarları bakımından zengindir'], d: 1,
     a: 'Epidermisin üst kısmındaki hücreler ölü olup bir protein çeşidi olan keratin içerir; bu tabaka korun tabakasıdır (s. 59).' },
-  { s: 'Deriye rengini veren melanin pigmenti nerede sentezlenir?', c: ['Korun tabakasındaki ölü hücrelerde', 'Malpighi tabakasındaki melanosit hücrelerinde', 'Ter bezlerinde', 'Yağ dokuda'], d: 1,
+  { gor: ['yapi', '#m-yapi .parca-kart', '#m-yapi .kontrol [data-p="malpighi"]'], s: 'Deriye rengini veren melanin pigmenti nerede sentezlenir?', c: ['Korun tabakasındaki ölü hücrelerde', 'Malpighi tabakasındaki melanosit hücrelerinde', 'Ter bezlerinde', 'Yağ dokuda'], d: 1,
     a: 'Malpighi tabakasındaki melanosit hücreleri deriye rengini veren melanin pigmentini sentezler (s. 59).' },
-  { s: 'Dökülen korun tabakasını yenileyen ve morötesi ışınları süzen tabaka hangisidir?', c: ['Yağ doku', 'Alt deri', 'Malpighi tabakası', 'Korun tabakası'], d: 2,
+  { gor: ['yapi', '#m-yapi .parca-kart', '#m-yapi .kontrol [data-p="malpighi"]'], s: 'Dökülen korun tabakasını yenileyen ve morötesi ışınları süzen tabaka hangisidir?', c: ['Yağ doku', 'Alt deri', 'Malpighi tabakası', 'Korun tabakası'], d: 2,
     a: 'Malpighi tabakası hücrelerini bölerek zamanla dökülen korun tabakasını yeniler ve morötesi ışınları süzerek zararlarını azaltır (s. 59).' },
-  { s: 'Alt deri (dermis) hangi dokudan yapılmıştır?', c: ['Çok katlı epitel', 'Temel bağ doku', 'Çizgili kas', 'Sinir doku'], d: 1,
+  { gor: ['lif', '#b-lif .kart .metin'], s: 'Alt deri (dermis) hangi dokudan yapılmıştır?', c: ['Çok katlı epitel', 'Temel bağ doku', 'Çizgili kas', 'Sinir doku'], d: 1,
     a: 'Alt deri temel bağ dokudan yapılmıştır; kan damarları aracılığıyla derinin beslenmesinde rol oynar (s. 59). Yağ doku, kıkırdak, kemik ve kan da bağ doku grubundandır; alt deriyi oluşturan ise temel bağ dokudur.' },
-  { s: 'Deride basınç reseptörü olarak bilinen yapı hangisidir?', c: ['Krause cisimciği', 'Pacini cisimciği', 'Ruffini cisimciği', 'Merkel diskleri'], d: 1,
+  { gor: ['yakin', '#m-res .parca-kart', '#m-res .kontrol [data-p="pacini"]'], s: 'Deride basınç reseptörü olarak bilinen yapı hangisidir?', c: ['Krause cisimciği', 'Pacini cisimciği', 'Ruffini cisimciği', 'Merkel diskleri'], d: 1,
     a: 'Görsel 1.5.21: basınç reseptörü Pacini cisimciğidir. Krause soğuğa, Ruffini sıcağa duyarlıdır; Merkel diskleri dokunma reseptörüdür (s. 60).' },
-  { s: 'Deride dokunma ve basıncı algılayan reseptörler hangi gruptadır?', c: ['Termoreseptör', 'Nosiseptör', 'Mekanoreseptör', 'Kemoreseptör'], d: 2,
+  { gor: ['yakin', '#b-yakin table.ozet'], s: 'Deride dokunma ve basıncı algılayan reseptörler hangi gruptadır?', c: ['Termoreseptör', 'Nosiseptör', 'Mekanoreseptör', 'Kemoreseptör'], d: 2,
     a: 'Dokunma ve basınç mekanoreseptörler, ağrı nosiseptörler tarafından algılanır; soğuk ve sıcağı algılayanlar termoreseptörlerdir (s. 60). Kemoreseptörler burun ve dildedir.' },
-  { s: 'Deride ağrı reseptörü (nosiseptör) olarak görev yapan yapı hangisidir?', c: ['Meissner cisimciği', 'Kıl kökü reseptörü', 'Serbest sinir uçları', 'Pacini cisimciği'], d: 2,
+  { gor: ['yakin', '#m-res .parca-kart', '#m-res .kontrol [data-p="sinir"]'], s: 'Deride ağrı reseptörü (nosiseptör) olarak görev yapan yapı hangisidir?', c: ['Meissner cisimciği', 'Kıl kökü reseptörü', 'Serbest sinir uçları', 'Pacini cisimciği'], d: 2,
     a: 'Deride bulunan serbest sinir uçları ağrı reseptörü (nosiseptör) olarak görev yapar; aşırı sıcağa, basınca, kimyasala, doku hasarına ve iltihaplanmaya karşı da duyarlıdır (s. 60).' },
-  { s: 'Kolajen liflerle ilgili hangisi doğrudur?', c: ['Esneme özelliği yüksektir', 'Elastin proteininden oluşur', 'Esneme özelliği olmayan, gerilmeye dayanıklı liflerdir', 'İnce ve dallanmış yapıdadır'], d: 2,
+  { gor: ['lif', '#b-lif .uc'], s: 'Kolajen liflerle ilgili hangisi doğrudur?', c: ['Esneme özelliği yüksektir', 'Elastin proteininden oluşur', 'Esneme özelliği olmayan, gerilmeye dayanıklı liflerdir', 'İnce ve dallanmış yapıdadır'], d: 2,
     a: 'Kolajen lifler kolajen proteininden oluşur, mekanik etkilere dirençlidir; esneme özelliği olmayan, gerilmeye dayanıklı liflerdir. Esneyen elastik lif, dallanmış olan ağsı liftir (s. 60).' },
-  { s: 'Dokunma duyusunu algılayan reseptörler en çok nerede bulunur?', c: ['Sırtta', 'Parmak uçlarında ve dudakta', 'Ön kolda', 'Bütün vücutta eşit sayıda'], d: 1,
+  { gor: ['yakin', '#b-yakin table.ozet'], s: 'Dokunma duyusunu algılayan reseptörler en çok nerede bulunur?', c: ['Sırtta', 'Parmak uçlarında ve dudakta', 'Ön kolda', 'Bütün vücutta eşit sayıda'], d: 1,
     a: 'Reseptörler vücuda homojen olmayan şekilde dağılmıştır; dokunma reseptörleri en fazla parmak uçlarında ve dudakta bulunur (s. 60).' },
-  { s: '“Deri, vücut sıcaklığının algılandığı ve değerlendirildiği merkezdir.” ifadesi için ne söylenebilir?', c: ['Doğrudur', 'Yanlıştır; deri sıcaklığı termoreseptörlerle algılar ama değerlendirme beyinde yapılır', 'Yanlıştır; deride sıcaklığı algılayan reseptör yoktur', 'Yalnızca soğuk için doğrudur'], d: 1,
+  { gor: ['yakin', '#b-yakin .uyari'], s: '“Deri, vücut sıcaklığının algılandığı ve değerlendirildiği merkezdir.” ifadesi için ne söylenebilir?', c: ['Doğrudur', 'Yanlıştır; deri sıcaklığı termoreseptörlerle algılar ama değerlendirme beyinde yapılır', 'Yanlıştır; deride sıcaklığı algılayan reseptör yoktur', 'Yalnızca soğuk için doğrudur'], d: 1,
     a: 'Deride soğuk ve sıcağı algılayan termoreseptörler vardır; oluşan uyartılar duyu nöronlarıyla merkezi sinir sistemine iletilir ve değerlendirme orada yapılır (s. 60-61, Kontrol Noktası).' },
-  { s: 'Aşağıdakilerden hangisi derinin görevlerinden biri <u>değildir</u>?', c: ['Vücudu morötesi ışınlarına karşı korumak', 'Ter ile atık maddeleri uzaklaştırmak', 'Fotoreseptörlerle ışığı algılamak', 'Vücut sıcaklığının ayarlanmasına yardımcı olmak'], d: 2,
+  { gor: ['yapi', '#b-yapi .dort'], s: 'Aşağıdakilerden hangisi derinin görevlerinden biri <u>değildir</u>?', c: ['Vücudu morötesi ışınlarına karşı korumak', 'Ter ile atık maddeleri uzaklaştırmak', 'Fotoreseptörlerle ışığı algılamak', 'Vücut sıcaklığının ayarlanmasına yardımcı olmak'], d: 2,
     a: 'Derinin ışık alan fotoreseptörleri yoktur. Deri canlıyı morötesi ışınlarına karşı korur; solunuma, boşaltıma ve vücut sıcaklığının ayarlanmasına yardımcı olur (s. 59, 61).' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

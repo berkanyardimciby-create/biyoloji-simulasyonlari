@@ -17,6 +17,7 @@
         light: 'isik', membrane: 'isik', calvin: 'calvin', products: 'calvin' };
     const SIRA = ['tahmin', 'kloroplast', 'isik', 'calvin', 'sonuc', 'test'];
     let adim = 'tahmin';
+    let bekleyenSahne = null; // kontrol testindeki "tekrar gör" düğmesi belirli bir sahneyi açtırmak için
 
     function dugmeleriIsaretle(ad) {
         $$('.adimlar button').forEach(b => b.classList.toggle('on', b.dataset.adim === ad));
@@ -33,10 +34,11 @@
         $$('.bolum').forEach(s => s.classList.toggle('on', simde ? s.id === 'b-sim' : s.id === 'b-' + ad));
         if (simde) {
             girisYaz(ad);
-            const hedef = sahne || SAHNE_ADIM[ad].sahne;
+            const hedef = sahne || bekleyenSahne || SAHNE_ADIM[ad].sahne;
             // bölüm görünür olduktan sonra geçiş başlasın (yakınlaşma ekran ölçüsünü kullanıyor)
             requestAnimationFrame(() => navigateTo(hedef));
         }
+        bekleyenSahne = null;
         if (ad === 'sonuc') sonucYaz();
         const nav = $('.adimlar');
         window.scrollTo({ top: simde ? nav.getBoundingClientRect().top + window.scrollY - 8 : 0, behavior: 'smooth' });
@@ -142,22 +144,22 @@ function sikKaristir(liste) {
 
     /* ---------- 6. Kontrol testi ---------- */
     const TEST = [
-        { s: 'Fotosentezde açığa çıkan O₂ hangi olayın sonucudur?',
+        { gor: ['isik', '#b-sim .app'], s: 'Fotosentezde açığa çıkan O₂ hangi olayın sonucudur?',
           c: ['CO₂’nin parçalanması', 'Suyun fotolizi', 'Glikozun yıkılması', 'ATP’nin parçalanması'], d: 1,
           a: 'Işığın kullanıldığı tepkimelerde su, ışık enerjisiyle parçalanır (fotoliz): 2H₂O → 4H⁺ + 4e⁻ + O₂. O₂ stomalardan atmosfere verilir.' },
-        { s: 'Calvin döngüsü kloroplastın hangi bölümünde gerçekleşir?',
+        { gor: ['calvin', '#b-sim .app'], s: 'Calvin döngüsü kloroplastın hangi bölümünde gerçekleşir?',
           c: ['Granumda', 'Dış zarda', 'Stromada', 'Tilakoit iç boşluğunda'], d: 2,
           a: 'Işığın kullanıldığı tepkimeler granumda (tilakoit zarında), ışığın kullanılmadığı tepkimeler (Calvin döngüsü) stromada gerçekleşir.' },
-        { s: 'Işığın kullanıldığı tepkimelerden Calvin döngüsüne hangi moleküller geçer?',
+        { gor: ['calvin', '#b-sim .app'], s: 'Işığın kullanıldığı tepkimelerden Calvin döngüsüne hangi moleküller geçer?',
           c: ['O₂ ve H₂O', 'CO₂ ve glikoz', 'ADP ve NADP⁺', 'ATP ve NADPH'], d: 3,
           a: 'ATP enerji, NADPH hidrojen (elektron) taşır; ikisi de Calvin döngüsünde CO₂’nin PGAL’ye bağlanmasında harcanır. Döngüden ADP ve NADP⁺ geri döner.' },
-        { s: 'Bir bitki yeşil ışıkta, kırmızı ışıktakinden daha yavaş fotosentez yapar. Bunun nedeni nedir?',
+        { gor: ['isik', '#b-sim .app'], s: 'Bir bitki yeşil ışıkta, kırmızı ışıktakinden daha yavaş fotosentez yapar. Bunun nedeni nedir?',
           c: ['Klorofil yeşil ışığı az soğurur, çoğunu yansıtır', 'Yeşil ışık stomaları kapatır', 'Yeşil ışık yaprağı ısıtıp enzimleri bozar', 'Yeşil ışıkta su fotolize uğramaz'], d: 0,
           a: 'Klorofil en çok kırmızı ve mavi-mor ışığı soğurur. Yeşil ışığın çoğu yansır; yaprak bu yüzden yeşil görünür ve yeşil ışıkta daha az enerji kullanılabilir.' },
-        { s: 'Işığın bol olduğu bir öğle saatinde bitkinin çevresindeki CO₂ azdır. Fotosentez hızını artırmak için ne yapılmalıdır?',
+        { gor: ['kloroplast', '#b-sim .app', null, 'graphs'], s: 'Işığın bol olduğu bir öğle saatinde bitkinin çevresindeki CO₂ azdır. Fotosentez hızını artırmak için ne yapılmalıdır?',
           c: ['Işık şiddeti daha da artırılmalı', 'CO₂ miktarı artırılmalı', 'Bitki karanlığa alınmalı', 'Yeşil ışık verilmeli'], d: 1,
           a: 'Hızı en az bulunan etken sınırlar. Işık zaten bol olduğuna göre sınırlayan etken CO₂’dir; ışığı artırmak hızı değiştirmez, CO₂’yi artırmak hızı yükseltir.' },
-        { s: 'Calvin döngüsünde oluşan PGAL’den aşağıdakilerden hangisi yapılmaz?',
+        { gor: ['calvin', '#b-sim .app', null, 'products'], s: 'Calvin döngüsünde oluşan PGAL’den aşağıdakilerden hangisi yapılmaz?',
           c: ['Glikoz ve nişasta', 'Selüloz', 'Yağ', 'Su ve oksijen'], d: 3,
           a: 'PGAL’den glikoz, nişasta, sükroz, selüloz, yağ ve kökten gelen azotla amino asit (protein) yapılır. O₂ ise ışık tepkimelerinde sudan oluşur.' }
     ]; sikKaristir(TEST);
@@ -174,6 +176,11 @@ function sikKaristir(liste) {
                 sk.querySelectorAll('button').forEach((x, k) => { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
                 const ok = j === q.d; if (!ok) b.classList.add('yanlis');
                 d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+                if (!ok && q.gor && window.tekrarGor) {
+                    const tg = tekrarGor(d, q.gor, i + 1);
+                    // gor[3]: adım açılırken gidilecek sahne (konum çubuğundaki sahne), isteğe bağlı
+                    if (tg && q.gor[3]) tg.addEventListener('click', () => { bekleyenSahne = q.gor[3]; }, true);
+                }
                 const n = testCevap.filter(x => x != null).length, dg = testCevap.filter((x, k) => x === TEST[k].d).length;
                 $('#test-puan').textContent = n === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
             };

@@ -438,7 +438,7 @@ table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:
         </table>
       </div>
 
-      <h3 style="margin-top:22px">Vücutta nasıl kullanılır?</h3>
+      <h3 id="vucutta-kullanim" style="margin-top:22px">Vücutta nasıl kullanılır?</h3>
       <div class="tablo-kap">
         <table class="ozet">
           <thead><tr><th>Molekül</th><th>Sindirime uğrar mı?</th><th>Enerji verir mi?</th><th>Yapıya katılır mı?</th><th>Düzenleyici mi?</th></tr></thead>
@@ -1684,39 +1684,39 @@ function sonucYaz() {
 }
 
 var TEST = [
-  { s: 'Beş glikoz molekülü dehidrasyonla birleşerek bir zincir oluşturursa kaç su molekülü açığa çıkar?', c: ['5', '4', '6', '10'], d: 1,
+  { gor: ['tanim', '#met-tanim'], s: 'Beş glikoz molekülü dehidrasyonla birleşerek bir zincir oluşturursa kaç su molekülü açığa çıkar?', c: ['5', '4', '6', '10'], d: 1,
     a: 'n monomer birleşirken n − 1 bağ kurulur ve n − 1 su çıkar: 5 − 1 = 4.' },
-  { s: 'Çay şekeri (sükroz) hangi monosakkaritlerin birleşmesiyle oluşur?', c: ['Glikoz + glikoz', 'Glikoz + galaktoz', 'Glikoz + fruktoz', 'Fruktoz + galaktoz'], d: 2,
+  { gor: ['karbo', '#met-karbo', '#serit-karbo button[data-k="di"]'], s: 'Çay şekeri (sükroz) hangi monosakkaritlerin birleşmesiyle oluşur?', c: ['Glikoz + glikoz', 'Glikoz + galaktoz', 'Glikoz + fruktoz', 'Fruktoz + galaktoz'], d: 2,
     a: 'Sükroz glikoz ve fruktozdan oluşur. Maltoz glikoz + glikoz, laktoz glikoz + galaktozdur.' },
-  { s: 'Aşağıdakilerden hangisi yapısal bir polisakkarittir?', c: ['Nişasta', 'Glikojen', 'Selüloz', 'Laktoz'], d: 2,
+  { gor: ['karbo', '#met-karbo', '#serit-karbo button[data-k="poli"]'], s: 'Aşağıdakilerden hangisi yapısal bir polisakkarittir?', c: ['Nişasta', 'Glikojen', 'Selüloz', 'Laktoz'], d: 2,
     a: 'Selüloz bitki hücre duvarının, kitin ise mantar hücre duvarı ve eklem bacaklıların dış iskeletinin yapısal polisakkaritidir. Nişasta ve glikojen depo polisakkaritidir.' },
-  { s: 'Hayvanlarda karaciğer ve kaslarda depolanan polisakkarit hangisidir?', c: ['Nişasta', 'Glikojen', 'Selüloz', 'Kitin'], d: 1,
+  { gor: ['karbo', '#met-karbo', '#serit-karbo button[data-k="poli"]'], s: 'Hayvanlarda karaciğer ve kaslarda depolanan polisakkarit hangisidir?', c: ['Nişasta', 'Glikojen', 'Selüloz', 'Kitin'], d: 1,
     a: 'Glikojen hayvanların depo polisakkaritidir; karaciğer ve kas hücrelerinde depolanır.' },
-  { s: 'Doymamış yağ asitleri için hangisi doğrudur?', c: ['Karbonlar arasında çift bağ yoktur', 'Karbonlar arasında en az bir çift bağ vardır', 'Oda sıcaklığında hep katıdır', 'Yalnızca hayvansal yağlarda bulunur'], d: 1,
+  { gor: ['lipit', '#met-lipit', '#serit-lipit button[data-k="yagasidi"]'], s: 'Doymamış yağ asitleri için hangisi doğrudur?', c: ['Karbonlar arasında çift bağ yoktur', 'Karbonlar arasında en az bir çift bağ vardır', 'Oda sıcaklığında hep katıdır', 'Yalnızca hayvansal yağlarda bulunur'], d: 1,
     a: 'Doymamış yağ asitlerinde karbonlar arasında bir ya da daha fazla çift bağ bulunur; bu yağlar (ör. zeytinyağı) oda sıcaklığında genellikle sıvıdır.' },
-  { s: 'Hücre zarının çift katmanlı temel yapısını oluşturan lipit hangisidir?', c: ['Trigliserit', 'Fosfolipit', 'Kolesterol', 'Yağ asidi'], d: 1,
+  { gor: ['lipit', '#met-lipit', '#serit-lipit button[data-k="fosfolipit"]'], s: 'Hücre zarının çift katmanlı temel yapısını oluşturan lipit hangisidir?', c: ['Trigliserit', 'Fosfolipit', 'Kolesterol', 'Yağ asidi'], d: 1,
     a: 'Fosfolipitlerin hidrofilik başları suya, hidrofobik kuyrukları birbirine dönük dizilerek hücre zarının çift katmanını oluşturur.' },
-  { s: 'Amino asitleri birbirinden farklı kılan kısım hangisidir?', c: ['Amino grubu', 'Karboksil grubu', 'Değişken (R) grup', 'Merkezdeki karbon atomu'], d: 2,
+  { gor: ['protein', '#met-protein', '#serit-protein button[data-k="amino"]'], s: 'Amino asitleri birbirinden farklı kılan kısım hangisidir?', c: ['Amino grubu', 'Karboksil grubu', 'Değişken (R) grup', 'Merkezdeki karbon atomu'], d: 2,
     a: 'Tüm amino asitlerde amino grubu, karboksil grubu ve hidrojen ortaktır; amino asitler R grubuyla birbirinden ayrılır.' },
-  { s: 'Sıcaklık, pH ya da tuz miktarı değişince proteinin üç boyutlu yapısının bozulup işlevini kaybetmesine ne denir?', c: ['Hidroliz', 'Dehidrasyon', 'Denatürasyon', 'Renatürasyon'], d: 2,
+  { gor: ['protein', '#met-protein', '#serit-protein button[data-k="denatur"]'], s: 'Sıcaklık, pH ya da tuz miktarı değişince proteinin üç boyutlu yapısının bozulup işlevini kaybetmesine ne denir?', c: ['Hidroliz', 'Dehidrasyon', 'Denatürasyon', 'Renatürasyon'], d: 2,
     a: 'Proteinin doğal şeklini kaybetmesine denatürasyon, koşullar düzelince eski şeklini geri kazanmasına renatürasyon denir.' },
-  { s: 'Enzimler için hangisi <u>yanlıştır</u>?', c: ['Genellikle protein yapılıdır', 'Tepkimeleri hızlandırır', 'Tepkimeden sonra yapısı değişir ve bir daha kullanılamaz', 'Genellikle substratına özgüdür'], d: 2,
+  { gor: ['enzim', '#b-enzim .ozellikler'], s: 'Enzimler için hangisi <u>yanlıştır</u>?', c: ['Genellikle protein yapılıdır', 'Tepkimeleri hızlandırır', 'Tepkimeden sonra yapısı değişir ve bir daha kullanılamaz', 'Genellikle substratına özgüdür'], d: 2,
     a: 'Enzimler tepkimeden değişmeden çıkar ve tekrar tekrar kullanılabilir.' },
-  { s: 'Bileşik bir enzimin protein kısmına ne ad verilir?', c: ['Koenzim', 'Apoenzim', 'Holoenzim', 'Substrat'], d: 1,
+  { gor: ['enzim', '#met-enzim', '#serit-enzim button[data-k="kofaktor"]'], s: 'Bileşik bir enzimin protein kısmına ne ad verilir?', c: ['Koenzim', 'Apoenzim', 'Holoenzim', 'Substrat'], d: 1,
     a: 'Protein kısım apoenzim, yardımcı kısım kofaktör (organikse koenzim), ikisinin birleşimi holoenzimdir.' },
-  { s: 'Steroit yapılı bir hormonun hedef hücreyi etkileme biçimi hangisidir?', c: ['Hücre zarından geçemez, zardaki reseptöre bağlanır', 'Hücre zarından geçer, hücre içindeki reseptöre bağlanır', 'Tüm hücreleri aynı şekilde etkiler', 'Kana verilmeden doğrudan etki eder'], d: 1,
+  { gor: ['hormon', '#met-hormon'], s: 'Steroit yapılı bir hormonun hedef hücreyi etkileme biçimi hangisidir?', c: ['Hücre zarından geçemez, zardaki reseptöre bağlanır', 'Hücre zarından geçer, hücre içindeki reseptöre bağlanır', 'Tüm hücreleri aynı şekilde etkiler', 'Kana verilmeden doğrudan etki eder'], d: 1,
     a: 'Steroit hormonlar lipittir; hücre zarından geçer ve hücre içindeki reseptöre bağlanır. Protein yapılı hormonlar zardaki reseptöre bağlanır.' },
-  { s: 'DNA’da bulunup RNA’da <u>bulunmayan</u> yapılar hangileridir?', c: ['Riboz ve urasil', 'Deoksiriboz ve timin', 'Fosfat ve adenin', 'Guanin ve sitozin'], d: 1,
+  { gor: ['nukleik', '#met-nukleik', '#serit-nukleik button[data-k="dnarna"]'], s: 'DNA’da bulunup RNA’da <u>bulunmayan</u> yapılar hangileridir?', c: ['Riboz ve urasil', 'Deoksiriboz ve timin', 'Fosfat ve adenin', 'Guanin ve sitozin'], d: 1,
     a: 'DNA’da deoksiriboz şekeri ve timin bazı bulunur; RNA’da bunların yerine riboz ve urasil vardır.' },
-  { s: 'Çift sarmal bir DNA molekülünde 30 adenin ve 20 guanin varsa kaç timin vardır?', c: ['20', '30', '50', '100'], d: 1,
+  { gor: ['nukleik', '#b-nukleik .esitlik'], s: 'Çift sarmal bir DNA molekülünde 30 adenin ve 20 guanin varsa kaç timin vardır?', c: ['20', '30', '50', '100'], d: 1,
     a: 'A daima T ile eşleşir; adenin sayısı timin sayısına eşittir: 30.' },
-  { s: 'Aşağıdaki vitaminlerden hangisi suda çözünür?', c: ['A vitamini', 'D vitamini', 'K vitamini', 'C vitamini'], d: 3,
+  { gor: ['vitamin', '#vit-siniflar'], s: 'Aşağıdaki vitaminlerden hangisi suda çözünür?', c: ['A vitamini', 'D vitamini', 'K vitamini', 'C vitamini'], d: 3,
     a: 'A, D, E ve K vitaminleri yağda; B grubu ve C vitamini suda çözünür.' },
-  { s: 'Aşağıdakilerden hangisi sindirime uğramadan doğrudan emilir?', c: ['Nişasta', 'Protein', 'Glikoz', 'Trigliserit'], d: 2,
+  { gor: ['sonuc', '#vucutta-kullanim'], s: 'Aşağıdakilerden hangisi sindirime uğramadan doğrudan emilir?', c: ['Nişasta', 'Protein', 'Glikoz', 'Trigliserit'], d: 2,
     a: 'Glikoz bir monosakkarittir; daha küçük birimlere ayrılmaz, doğrudan emilir. Nişasta, protein ve trigliserit sindirimle yapı birimlerine ayrılır.' },
-  { s: 'Aşağıdaki organik moleküllerden hangisi enerji vermez, düzenleyici olarak görev yapar?', c: ['Glikojen', 'Vitamin', 'Yağ', 'Nişasta'], d: 1,
+  { gor: ['vitamin', '#b-vitamin .ozellikler'], s: 'Aşağıdaki organik moleküllerden hangisi enerji vermez, düzenleyici olarak görev yapar?', c: ['Glikojen', 'Vitamin', 'Yağ', 'Nişasta'], d: 1,
     a: 'Vitaminler enerji vermez; koenzim olarak tepkimelerin düzenlenmesinde görev alır. Glikojen, nişasta ve yağ enerji kaynağıdır.' },
-  { s: 'Bir besine Lugol çözeltisi damlatıldığında mavi-mor renk oluşuyorsa besinde hangi molekül vardır?', c: ['Glikoz', 'Nişasta', 'Protein', 'Yağ'], d: 1,
+  { gor: ['karbo', '#ay-karbo'], s: 'Bir besine Lugol çözeltisi damlatıldığında mavi-mor renk oluşuyorsa besinde hangi molekül vardır?', c: ['Glikoz', 'Nişasta', 'Protein', 'Yağ'], d: 1,
     a: 'Lugol (iyot çözeltisi) nişastayla mavi-mor renk verir. Glikoz Benedict ile, protein biüret ile, yağ Sudan III ile belirlenir.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
@@ -1732,6 +1732,7 @@ TEST.forEach(function (q, i) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
       var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x, k) { return x === TEST[k].d; }).length;
       $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
     });

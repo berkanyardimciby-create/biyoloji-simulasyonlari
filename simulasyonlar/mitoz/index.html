@@ -918,19 +918,19 @@ $('#oyun-sonraki').addEventListener('click', () => { if (oyun.tur >= 5) oyun.tur
 
 /* ---------- kontrol testi ---------- */
 const TEST = [
-  { s: 'Kardeş kromatitlerin birbirinden ayrılarak zıt kutuplara çekildiği evre hangisidir?',
+  { gor: ['deney', '#p-metin', '#serit button[data-id="ana"]'], s: 'Kardeş kromatitlerin birbirinden ayrılarak zıt kutuplara çekildiği evre hangisidir?',
     c: ['Profaz', 'Metafaz', 'Anafaz', 'Telofaz'], d: 2,
     a: 'Anafazda sentromerler ayrılır ve kardeş kromatitler iğ iplikleriyle zıt kutuplara çekilir.' },
-  { s: 'Kromozom sayımı ve karyotip hazırlamak için en uygun evre hangisidir?',
+  { gor: ['deney', '#p-metin', '#serit button[data-id="meta"]'], s: 'Kromozom sayımı ve karyotip hazırlamak için en uygun evre hangisidir?',
     c: ['İnterfaz: kromozomlar en uzun hâldedir', 'Metafaz: kromozomlar en kısa ve kalın hâlde, ekvatorda dizilidir', 'Anafaz: kromozom sayısı iki katıdır', 'Telofaz: iki çekirdek vardır'], d: 1,
     a: 'Metafazda kromozomlar en yoğun ve belirgin hâldedir, tek sırada dizildikleri için kolayca sayılır.' },
-  { s: '2n = 46 kromozomlu bir insan hücresi mitoz geçiriyor. Anafaz evresinde bu hücrede kaç kromozom bulunur?',
+  { gor: ['deney', '#c-krom-k', '#serit button[data-id="ana"]'], s: '2n = 46 kromozomlu bir insan hücresi mitoz geçiriyor. Anafaz evresinde bu hücrede kaç kromozom bulunur?',
     c: ['23', '46', '92', '184'], d: 2,
     a: 'Anafazda ayrılan her kromatit bir kromozom sayılır: 46 × 2 = 92. Sitokinezden sonra her yavru hücrede yine 46 kromozom olur.' },
-  { s: 'Bitki hücresinde sitokinezin hayvan hücresinden farklı gerçekleşmesinin nedeni nedir?',
+  { gor: ['deney', '#p-metin', '#serit button[data-id="sito"]'], s: 'Bitki hücresinde sitokinezin hayvan hücresinden farklı gerçekleşmesinin nedeni nedir?',
     c: ['Bitki hücresinde sentrozom bulunması', 'Hücre çeperinin boğumlanmaya izin vermemesi; ortada ara lamel oluşması', 'Bitki hücresinde DNA eşlenmesinin olmaması', 'Bitki hücresinin mitoz yerine mayoz geçirmesi'], d: 1,
     a: 'Sert hücre çeperi boğumlanmaya izin vermez; Golgi keseciklerinden ara lamel (hücre plağı) oluşur. Bitki hücresinde sentrozom bulunmaz.' },
-  { s: 'Mitoz geçiren bir hücreye kolşisin uygulanırsa ne olur?',
+  { gor: ['deney', '.kolsisin'], s: 'Mitoz geçiren bir hücreye kolşisin uygulanırsa ne olur?',
     c: ['Kromozom sayısı yarıya iner', 'İğ iplikleri oluşmaz; hücre bölünmez ve kromozom sayısı iki katına çıkar', 'DNA eşlenmesi durur, hücre G1 evresinde kalır', 'Yavru hücreler normal oluşur'], d: 1,
     a: 'Kolşisin iğ ipliklerinin oluşmasını engeller; kromatitler ayrılır ama kutuplara gidemez, sitokinez olmaz. Sonuç: 4n (poliploid) hücre.' }
 ]; sikKaristir(TEST);
@@ -949,6 +949,7 @@ TEST.forEach((q, i) => {
       const ok = j === q.d;
       if (!ok) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!ok && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
       const cevaplanan = testCevap.filter(x => x != null).length;
       const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
       $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';

@@ -240,8 +240,8 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
       <p class="durum-yazi" id="esik-yazi"></p>
       <div class="satir"><button class="dugme" id="grafik-tamamla">📈 Grafiği tamamla</button><button class="dugme" id="grafik-sil">Noktaları sil</button></div>
       <div class="iki" style="margin-top:12px">
-        <div class="oz"><b>Tek nöronda: ya hep ya hiç yasası</b><span>Nöron, eşik değeri ve üzerindeki uyarılara <b>maksimum ve aynı şiddette</b> tepki verir; eşik değerin altındaki uyarılara tepki vermez. Uyaran şiddeti arttıkça uyartının hızı, şiddeti ve tepki şiddeti değişmez, <b>birim zamanda oluşan uyartı sayısı artar</b>. <span class="sayfa-no">(s. 50)</span></span></div>
-        <div class="oz"><b>Sinir demetinde: merdiven etkisi</b><span>Sinir demetindeki aksonların eşik değerleri farklıdır. Uyaran şiddeti arttıkça <b>uyarılan nöron sayısı</b> ve tepki şiddeti kademeli artar. Belli bir değerden sonra uyaran artsa bile tepki şiddeti değişmez. İletim hızı ise değişmez. <span class="sayfa-no">(s. 50)</span></span></div>
+        <div class="oz" id="ya-hep-ya-hic"><b>Tek nöronda: ya hep ya hiç yasası</b><span>Nöron, eşik değeri ve üzerindeki uyarılara <b>maksimum ve aynı şiddette</b> tepki verir; eşik değerin altındaki uyarılara tepki vermez. Uyaran şiddeti arttıkça uyartının hızı, şiddeti ve tepki şiddeti değişmez, <b>birim zamanda oluşan uyartı sayısı artar</b>. <span class="sayfa-no">(s. 50)</span></span></div>
+        <div class="oz" id="merdiven-etkisi"><b>Sinir demetinde: merdiven etkisi</b><span>Sinir demetindeki aksonların eşik değerleri farklıdır. Uyaran şiddeti arttıkça <b>uyarılan nöron sayısı</b> ve tepki şiddeti kademeli artar. Belli bir değerden sonra uyaran artsa bile tepki şiddeti değişmez. İletim hızı ise değişmez. <span class="sayfa-no">(s. 50)</span></span></div>
       </div>
     </div>
     <div class="kart">
@@ -289,7 +289,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
         <div class="oz"><b>Depolarizasyon</b><span>Nöron uyarıldığında <b>pozitif iyonlar hücre içine girer</b>; hücre içi pozitif, hücre dışı negatif olur. Bu iyon değişimi akson boyunca devam eder ve uyartı iletilir. <span class="sayfa-no">(s. 50–51)</span></span></div>
         <div class="oz"><b>Repolarizasyon</b><span>Pozitif iyonlar tekrar <b>hücre dışına çıkar</b>; zar dinlenme hâline geri döner. Repolarizasyon olmadan o bölgeden ikinci bir uyartı geçemez. <span class="sayfa-no">(s. 51)</span></span></div>
       </div>
-      <div class="oz" style="margin-top:10px"><b>Aksiyon potansiyeli</b><span>Nöronun zar potansiyelinde kısa süre içinde görülen bu değişikliklere (depolarizasyon dalgası) <b>aksiyon potansiyeli</b> denir. Nöronda uyartı iletimi iyon geçişlerine dayandığı için <b>elektriksel</b>, ATP harcanmasını gerektirdiği için <b>kimyasaldır</b>; bu nedenle <b>elektrokimyasal</b> bir süreçtir. <span class="sayfa-no">(s. 50–51)</span></span></div>
+      <div class="oz" id="aksiyon-potansiyeli" style="margin-top:10px"><b>Aksiyon potansiyeli</b><span>Nöronun zar potansiyelinde kısa süre içinde görülen bu değişikliklere (depolarizasyon dalgası) <b>aksiyon potansiyeli</b> denir. Nöronda uyartı iletimi iyon geçişlerine dayandığı için <b>elektriksel</b>, ATP harcanmasını gerektirdiği için <b>kimyasaldır</b>; bu nedenle <b>elektrokimyasal</b> bir süreçtir. <span class="sayfa-no">(s. 50–51)</span></span></div>
       <details class="ekacil">
         <summary>📘 Ek bilgi (ders kitabında yer almaz): Bu iyonlar hangileri?</summary>
         <div class="ic">
@@ -374,7 +374,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
         </div>
       </div>
     </div>
-    <div class="kart">
+    <div class="kart" id="sinaps-onemli">
       <h2>Sinapsta neler önemli?</h2>
       <div class="iki">
         <div class="oz"><b>Tek yönlü iletim</b><span>Nöronlar arasındaki uyartı iletimi genellikle bir nöronun <b>akson ucundan</b> diğer nöronun <b>dendritine</b> doğru tek yönlüdür. Beyin hücrelerindeki bazı sinapslarda iletim her iki yönde de olabilir. <span class="sayfa-no">(s. 51)</span></span></div>
@@ -1312,6 +1312,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -1392,29 +1393,29 @@ function sonucYaz() {
   });
 }
 var TEST = [
-  { s: 'Bir nöronun üç temel kısmı hangileridir?', c: ['Çekirdek, mitokondri, ribozom', 'Hücre gövdesi, dendrit, akson', 'Akson, miyelin kılıf, Ranvier boğumu', 'Dendrit, sinaps, reseptör'], d: 1,
+  { gor: ['yapi','#b-yapi .metin'], s: 'Bir nöronun üç temel kısmı hangileridir?', c: ['Çekirdek, mitokondri, ribozom', 'Hücre gövdesi, dendrit, akson', 'Akson, miyelin kılıf, Ranvier boğumu', 'Dendrit, sinaps, reseptör'], d: 1,
     a: 'Nöron hücre gövdesi, dendrit ve akson olmak üzere üç temel kısımdan oluşur (s. 49).' },
-  { s: 'Akson etrafındaki miyelin kılıfı hangi hücreler oluşturur?', c: ['Nöronlar', 'Schwann hücreleri', 'Kas hücreleri', 'Akyuvarlar'], d: 1,
+  { gor: ['yapi','#parca-kart','#kon-yapi [data-p="schwann"]'], s: 'Akson etrafındaki miyelin kılıfı hangi hücreler oluşturur?', c: ['Nöronlar', 'Schwann hücreleri', 'Kas hücreleri', 'Akyuvarlar'], d: 1,
     a: 'Schwann hücreleri akson etrafında lipoprotein yapılı bir örtü, yani miyelin kılıf oluşturur.' },
-  { s: 'Nöronlarda çok sayıda mitokondri bulunmasının nedeni nedir?', c: ['Nöronların bölünmesi gerekir', 'Nöronlarda enerji ihtiyacı fazladır', 'Mitokondri uyartıyı iletir', 'Mitokondri miyelin üretir'], d: 1,
+  { gor: ['yapi','#parca-kart','#kon-yapi [data-p="mitokondri"]'], s: 'Nöronlarda çok sayıda mitokondri bulunmasının nedeni nedir?', c: ['Nöronların bölünmesi gerekir', 'Nöronlarda enerji ihtiyacı fazladır', 'Mitokondri uyartıyı iletir', 'Mitokondri miyelin üretir'], d: 1,
     a: 'Nöronlarda enerji ihtiyacı fazladır; uyartı iletimi ATP harcanmasını gerektirir.' },
-  { s: 'Bir sinir teline (tek nöron) uygulanan uyaran şiddeti eşik değerin üzerinde artırılırsa ne değişir?', c: ['Uyartının hızı artar', 'Uyartının şiddeti artar', 'Birim zamanda oluşan uyartı sayısı artar', 'Hiçbir şey değişmez; uyartı da oluşmaz'], d: 2,
+  { gor: ['esik','#ya-hep-ya-hic','#esik-mod [data-mod="tek"]'], s: 'Bir sinir teline (tek nöron) uygulanan uyaran şiddeti eşik değerin üzerinde artırılırsa ne değişir?', c: ['Uyartının hızı artar', 'Uyartının şiddeti artar', 'Birim zamanda oluşan uyartı sayısı artar', 'Hiçbir şey değişmez; uyartı da oluşmaz'], d: 2,
     a: 'Uyartının hızı, şiddeti ve tepki şiddeti değişmez; birim zamanda oluşan uyartı sayısı artar (s. 50).' },
-  { s: 'Sinir demetinde uyaran şiddeti arttıkça tepki şiddetinin kademeli artmasının (merdiven etkisi) nedeni nedir?', c: ['Aksonların eşik değerlerinin farklı olması', 'Aksonların hızlanması', 'Uyartıların büyümesi', 'Sinapsların kapanması'], d: 0,
+  { gor: ['esik','#merdiven-etkisi','#esik-mod [data-mod="demet"]'], s: 'Sinir demetinde uyaran şiddeti arttıkça tepki şiddetinin kademeli artmasının (merdiven etkisi) nedeni nedir?', c: ['Aksonların eşik değerlerinin farklı olması', 'Aksonların hızlanması', 'Uyartıların büyümesi', 'Sinapsların kapanması'], d: 0,
     a: 'Farklı aksonlar farklı eşik değerlere sahip olduğundan uyaran arttıkça uyarılan nöron sayısı artar.' },
-  { s: 'Beyin, 45 °C\'lik bir cismin 20 °C\'lik cisimden daha sıcak olduğunu nasıl anlar?', c: ['Uyartılar daha büyük olur', 'Uyartılar daha yavaş ilerler', 'Daha sık ve daha fazla sayıda uyartı oluşur', 'Farklı bir nörotransmitter salgılanır'], d: 2,
+  { gor: ['esik','#svg-isi','#isi-sec [data-isi="45"]'], s: 'Beyin, 45 °C\'lik bir cismin 20 °C\'lik cisimden daha sıcak olduğunu nasıl anlar?', c: ['Uyartılar daha büyük olur', 'Uyartılar daha yavaş ilerler', 'Daha sık ve daha fazla sayıda uyartı oluşur', 'Farklı bir nörotransmitter salgılanır'], d: 2,
     a: 'Duyu merkezleri uyarının şiddetini gelen uyartıların sıklığına ve sayısına göre belirler.' },
-  { s: 'Depolarizasyon sırasında ne olur?', c: ['Pozitif iyonlar hücre dışına çıkar', 'Pozitif iyonlar hücre içine girer; hücre içi pozitif olur', 'Hücre içi daha da negatif olur', 'Zar dinlenme hâline döner'], d: 1,
+  { gor: ['zar','#b-zar .uc'], s: 'Depolarizasyon sırasında ne olur?', c: ['Pozitif iyonlar hücre dışına çıkar', 'Pozitif iyonlar hücre içine girer; hücre içi pozitif olur', 'Hücre içi daha da negatif olur', 'Zar dinlenme hâline döner'], d: 1,
     a: 'Nöron uyarıldığında pozitif iyonlar hücre içine girer; hücre içi pozitif, hücre dışı negatif olur.' },
-  { s: 'Akson zarının bir bölgesi repolarize olmadan ne olur?', c: ['O bölgeden ikinci bir uyartı geçemez', 'Uyartı geri döner', 'İki kat hızlı uyartı geçer', 'Miyelin kılıf açılır'], d: 0,
+  { gor: ['zar','#b-zar .uc'], s: 'Akson zarının bir bölgesi repolarize olmadan ne olur?', c: ['O bölgeden ikinci bir uyartı geçemez', 'Uyartı geri döner', 'İki kat hızlı uyartı geçer', 'Miyelin kılıf açılır'], d: 0,
     a: 'Repolarizasyon olmadan o bölgeden ikinci bir uyartı geçemez (s. 51).' },
-  { s: 'Miyelinli aksonlarda aksiyon potansiyeli nerede oluşur?', c: ['Aksonun her noktasında', 'Yalnızca Ranvier boğumlarında', 'Yalnızca miyelin kılıfın altında', 'Yalnızca hücre gövdesinde'], d: 1,
+  { gor: ['miyelin','#b-miyelin .metin'], s: 'Miyelinli aksonlarda aksiyon potansiyeli nerede oluşur?', c: ['Aksonun her noktasında', 'Yalnızca Ranvier boğumlarında', 'Yalnızca miyelin kılıfın altında', 'Yalnızca hücre gövdesinde'], d: 1,
     a: 'Miyelinli sinirlerde aksiyon potansiyeli yalnızca Ranvier boğumlarında oluşur; uyartı boğumdan boğuma atlar (atlamalı iletim).' },
-  { s: 'Nöronda uyartı iletimine neden “elektrokimyasal” denir?', c: ['Hem elektrik hem kimyasal ışık üretildiği için', 'İyon değişimine dayandığı için elektriksel, ATP harcanmasını gerektirdiği için kimyasal olduğu için', 'Yalnızca sinapslarda gerçekleştiği için', 'Kan yoluyla taşındığı için'], d: 1,
+  { gor: ['zar','#aksiyon-potansiyeli'], s: 'Nöronda uyartı iletimine neden “elektrokimyasal” denir?', c: ['Hem elektrik hem kimyasal ışık üretildiği için', 'İyon değişimine dayandığı için elektriksel, ATP harcanmasını gerektirdiği için kimyasal olduğu için', 'Yalnızca sinapslarda gerçekleştiği için', 'Kan yoluyla taşındığı için'], d: 1,
     a: 'İyon değişimine dayandığı için elektriksel, ATP harcanmasını gerektirdiği için kimyasaldır (s. 50).' },
-  { s: 'Durdurucu bir sinapsta nörotransmitter komşu hücrede ne oluşturur?', c: ['Depolarizasyon', 'Yüksek polarizasyon (hiperpolarizasyon)', 'Miyelin kılıf', 'Yeni bir sinaptik kesecik'], d: 1,
+  { gor: ['sinaps','#sinaps-onemli'], s: 'Durdurucu bir sinapsta nörotransmitter komşu hücrede ne oluşturur?', c: ['Depolarizasyon', 'Yüksek polarizasyon (hiperpolarizasyon)', 'Miyelin kılıf', 'Yeni bir sinaptik kesecik'], d: 1,
     a: 'Durdurucu sinapslarda nörotransmitter hiperpolarizasyona yol açarak uyartı iletimini engeller.' },
-  { s: 'Görevini tamamlayan nörotransmitter sinaps boşluğunda kalsaydı ne olurdu?', c: ['Komşu hücre sürekli uyarılırdı', 'Uyartı geri dönerdi', 'Miyelin kılıf bozulurdu', 'Hiçbir şey olmazdı'], d: 0,
+  { gor: ['sinaps','#svg-sinaps','#b-sinaps [data-temiz="yok"]'], s: 'Görevini tamamlayan nörotransmitter sinaps boşluğunda kalsaydı ne olurdu?', c: ['Komşu hücre sürekli uyarılırdı', 'Uyartı geri dönerdi', 'Miyelin kılıf bozulurdu', 'Hiçbir şey olmazdı'], d: 0,
     a: 'Nörotransmitter enzimlerle parçalanır ya da geri alınır; böylece komşu hücrenin sürekli uyarılması engellenir.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

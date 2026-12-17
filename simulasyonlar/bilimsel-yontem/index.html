@@ -663,6 +663,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1174,28 +1175,28 @@ function sonucYaz() {
    10. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'Hipotez için hangisi doğrudur?',
+  { gor:['yontem','#svg-dongu'], s: 'Hipotez için hangisi doğrudur?',
     c: ['Deneyden sonra elde edilen kesin sonuçtur', 'Test edilebilen, doğruluğu ya da yanlışlığı gösterilebilen bir önermedir', 'Bir kez kurulduktan sonra değiştirilemez', 'Yalnızca gözlem basamağında kullanılır'], d: 1,
     a: 'Hipotez; bir olayın nedeninin, bağlantısının ya da sonucunun açıklanması için sunulan, deney ya da gözlemle test edilebilen bir önermedir.' },
-  { s: 'Kanun ve teori ile ilgili hangisi doğrudur?',
+  { gor:['doga','#doga-kartlar .oz:nth-child(5)'], s: 'Kanun ve teori ile ilgili hangisi doğrudur?',
     c: ['Teoriler yeterince kanıtlanınca kanun olur', 'Kanunlar teorilerden daha değerlidir', 'Kanun “nasıl”, teori “neden” sorusuna cevap arar; aralarında hiyerarşi yoktur', 'Teori ve kanun aynı anlama gelir'], d: 2,
     a: 'Teori ve kanun birbirinden bağımsızdır; biri diğerine dönüşmez. Kanunlar olayların nasıl, teoriler neden gerçekleştiğini açıklar.' },
-  { s: 'Söğüt fidanlarıyla yapılan deneyde kontrol grubu hangisidir?',
+  { gor:['sogut','#svg-fidan'], s: 'Söğüt fidanlarıyla yapılan deneyde kontrol grubu hangisidir?',
     c: ['Atık su karışımlı göl suyuyla sulanan fidanlar', 'Gölün güney kıyısındaki hastalıklı söğütler', 'Normal göl suyuyla sulanan fidanlar', 'Otopark drenajından alınan su'], d: 2,
     a: 'Kontrol grubu, etkisi araştırılan koşulun (atık su) uygulanmadığı gruptur: normal göl suyuyla sulanan fidanlar.' },
-  { s: 'Belirli bir DNA dizisini milyonlarca kez çoğaltmaya yarayan ve moleküler biyolojide köklü değişim sayılan dönüm noktası hangisidir?',
+  { gor:['donum','#kesif','#zaman button:nth-child(8)'], s: 'Belirli bir DNA dizisini milyonlarca kez çoğaltmaya yarayan ve moleküler biyolojide köklü değişim sayılan dönüm noktası hangisidir?',
     c: ['CRISPR-Cas sistemi', 'Polimeraz zincir reaksiyonu (PCR)', 'Canlı klonlanması', 'Hücre teorisi'], d: 1,
     a: 'PCR, 1985\'te Kary Mullis tarafından keşfedildi.' },
-  { s: 'Schleiden, Schwann ve Virchow\'un adıyla anılan dönüm noktası hangisidir?',
+  { gor:['donum','#kesif','#zaman button:nth-child(3)'], s: 'Schleiden, Schwann ve Virchow\'un adıyla anılan dönüm noktası hangisidir?',
     c: ['Hücre teorisinin oluşturulması', 'Kalıtım kurallarının belirlenmesi', 'Antibiyotiğin keşfi', 'Mikroskobun keşfi'], d: 0,
     a: 'Hücre teorisi (1838) ile organizmaların yapı taşı olan hücreler tanımlandı.' },
-  { s: 'Hangisi bilim etiğine uygundur?',
+  { gor:['etik','#sinif-etik'], s: 'Hangisi bilim etiğine uygundur?',
     c: ['Hipotezi desteklemeyen verileri yayımlamamak', 'Anket sonuçlarını beklentiye göre düzeltmek', 'Katkısı olmayan bir arkadaşın adını rapora eklemek', 'Başka bir araştırmacının bulgularını kaynak göstererek kullanmak'], d: 3,
     a: 'Başkasının bulguları kaynak gösterilerek kullanılabilir. Verileri gizlemek, değiştirmek ve katkısı olmayanı rapora yazmak etiğe aykırıdır.' },
-  { s: 'Bir deneyde elde edilen veriler hipotezi desteklemiyorsa ne yapılır?',
+  { gor:['yontem','#dongu-metin','#dongu-serit button[data-k="destekyok"]'], s: 'Bir deneyde elde edilen veriler hipotezi desteklemiyorsa ne yapılır?',
     c: ['Hipotez gözden geçirilir, gerekirse değiştirilir ve yeni verilerle sınanır', 'Veriler hipoteze uyacak şekilde düzeltilir', 'Sonuçlar raporlanmadan çalışma bırakılır', 'Hipotez kanun olarak kabul edilir'], d: 0,
     a: 'Bulgular hipotezle çelişirse hipotez tekrar gözden geçirilir; veriler yetersizse yeni gözlem ya da deneyler yapılır.' },
-  { s: 'Genetik bilgiyi hangi molekülün taşıdığının uzun süre tartışılması, sonra yeni verilerle DNA olduğunun gösterilmesi bilimin doğasının hangi özelliğine örnektir?',
+  { gor:['doga','#dna-metin','#dna-serit button[data-k="degis"]'], s: 'Genetik bilgiyi hangi molekülün taşıdığının uzun süre tartışılması, sonra yeni verilerle DNA olduğunun gösterilmesi bilimin doğasının hangi özelliğine örnektir?',
     c: ['Bilimsel bilginin değişebilir olması', 'Teori ve kanunların farklı yapısı', 'Bilimsel yöntem algısı', 'Bilimsel bilginin kültürden bağımsız olması'], d: 0,
     a: 'Bilimsel bilgi kesin ve değişmez değildir; yeni teknolojiler ve verilerle değişebilir.' }
 ]; sikKaristir(TEST);

@@ -965,6 +965,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -1041,25 +1042,25 @@ function sonucYaz() {
   });
 }
 var TEST = [
-  { s: 'Koku duyusu hangi kimyasalları algılar?', c: ['Yalnızca suda çözünmeyen katıları', 'Uçucu ve mukusta çözünebilen kimyasalları', 'Yalnızca tükürükte çözünen maddeleri', 'Yalnızca ışık yayan maddeleri'], d: 1,
+  { gor:['yapi','#m-kesit .metin'], s: 'Koku duyusu hangi kimyasalları algılar?', c: ['Yalnızca suda çözünmeyen katıları', 'Uçucu ve mukusta çözünebilen kimyasalları', 'Yalnızca tükürükte çözünen maddeleri', 'Yalnızca ışık yayan maddeleri'], d: 1,
     a: 'Koku duyusu, uçucu ve mukusta çözünebilen kimyasalları algılar (s. 58).' },
-  { s: 'Koku reseptörleri burnun neresinde bulunur?', c: ['Burun deliklerinde', 'Burnun üst kısmının sağ ve sol tarafındaki sarı bölgede', 'Burun boşluğunun tabanında', 'Yutakta'], d: 1,
+  { gor:['yapi','#m-kesit .metin'], s: 'Koku reseptörleri burnun neresinde bulunur?', c: ['Burun deliklerinde', 'Burnun üst kısmının sağ ve sol tarafındaki sarı bölgede', 'Burun boşluğunun tabanında', 'Yutakta'], d: 1,
     a: 'Burnun üst kısmının sağ ve sol tarafında koku reseptörlerinin yer aldığı sarı bölge (koku alanı) bulunur (s. 58).' },
-  { s: 'Koku reseptörleri hangi reseptör grubundandır?', c: ['Mekanoreseptör', 'Termoreseptör', 'Kemoreseptör', 'Fotoreseptör'], d: 2,
+  { gor:['yakin','#m-epitel .metin'], s: 'Koku reseptörleri hangi reseptör grubundandır?', c: ['Mekanoreseptör', 'Termoreseptör', 'Kemoreseptör', 'Fotoreseptör'], d: 2,
     a: 'Koku reseptörleri kimyasalları algılar; kemoreseptör görevi yapar (s. 58).' },
-  { s: 'Koku reseptörleriyle ilgili hangisi <u>yanlıştır</u>?', c: ['Özelleşmiş sinir hücreleridir', 'Uç kısımlarında siller bulunur', 'Dendritleri sarı bölgede bulunur', 'Akson uçları talamustadır'], d: 3,
+  { gor:['yakin','#m-epitel .metin'], s: 'Koku reseptörleriyle ilgili hangisi <u>yanlıştır</u>?', c: ['Özelleşmiş sinir hücreleridir', 'Uç kısımlarında siller bulunur', 'Dendritleri sarı bölgede bulunur', 'Akson uçları talamustadır'], d: 3,
     a: 'Koku reseptörlerinin akson uçları talamusta değil, beyindeki koku soğancığında bulunur (s. 58).' },
-  { s: 'Koku alma olayının gerçekleşme sırası hangisidir?', c: ['Koku molekülleri → sarı bölge → burun boşluğu → beyin kabuğu → koku soğancığı', 'Koku molekülleri → burun boşluğu → sarı bölge → koku soğancığı → beyin kabuğu', 'Koku molekülleri → burun boşluğu → talamus → sarı bölge → beyin kabuğu', 'Koku molekülleri → koku soğancığı → sarı bölge → burun boşluğu → beyin kabuğu'], d: 1,
+  { gor:['yol','#yol-basamak'], s: 'Koku alma olayının gerçekleşme sırası hangisidir?', c: ['Koku molekülleri → sarı bölge → burun boşluğu → beyin kabuğu → koku soğancığı', 'Koku molekülleri → burun boşluğu → sarı bölge → koku soğancığı → beyin kabuğu', 'Koku molekülleri → burun boşluğu → talamus → sarı bölge → beyin kabuğu', 'Koku molekülleri → koku soğancığı → sarı bölge → burun boşluğu → beyin kabuğu'], d: 1,
     a: 'Şema 1.5.3: koku molekülleri → burun boşluğu → sarı bölge → koku soğancığı → beyin kabuğu (s. 58).' },
-  { s: 'Koku duyusunu diğer duyulardan ayıran özellik hangisidir?', c: ['Reseptörlerinin bulunmaması', 'Uyartıların talamusa uğramadan beyne gitmesi', 'Uyartıların omurilikten geçmesi', 'Yalnızca gündüz çalışması'], d: 1,
+  { gor:['yol','#b-yol .oz'], s: 'Koku duyusunu diğer duyulardan ayıran özellik hangisidir?', c: ['Reseptörlerinin bulunmaması', 'Uyartıların talamusa uğramadan beyne gitmesi', 'Uyartıların omurilikten geçmesi', 'Yalnızca gündüz çalışması'], d: 1,
     a: 'Koku alma olayında diğer duyulardan farklı olarak reseptörlerden gelen uyartılar talamusa uğramadan beyne gider (s. 58).' },
-  { s: 'Koku kaynağının hangi yönde olduğunu tahmin etmemizi ne sağlar?', c: ['Koku moleküllerinin renkleri', 'Moleküllerin iki burun deliğine geliş zamanları arasındaki fark', 'Kokunun tadı', 'Koku soğancığının büyüklüğü'], d: 1,
+  { gor:['deney','#svg-yon'], s: 'Koku kaynağının hangi yönde olduğunu tahmin etmemizi ne sağlar?', c: ['Koku moleküllerinin renkleri', 'Moleküllerin iki burun deliğine geliş zamanları arasındaki fark', 'Kokunun tadı', 'Koku soğancığının büyüklüğü'], d: 1,
     a: 'Koku veren madde moleküllerinin burun deliklerine geliş zamanları arasındaki fark, kaynağın yönünü tahmin etmeyi sağlar (s. 58).' },
-  { s: 'Bütün gün parfüm dükkânında çalışan biri parfüm kokusunu artık fark etmiyor. İçeri kahve getirilince ne olur?', c: ['Kahve kokusunu da fark edemez', 'Kahve kokusunu fark eder; adaptasyona uğrayan reseptörler farklı bir kokuyu algılayabilir', 'Parfüm kokusunu yeniden güçlü hisseder', 'Hiçbir koku alamaz'], d: 1,
+  { gor:['deney','#svg-adap'], s: 'Bütün gün parfüm dükkânında çalışan biri parfüm kokusunu artık fark etmiyor. İçeri kahve getirilince ne olur?', c: ['Kahve kokusunu da fark edemez', 'Kahve kokusunu fark eder; adaptasyona uğrayan reseptörler farklı bir kokuyu algılayabilir', 'Parfüm kokusunu yeniden güçlü hisseder', 'Hiçbir koku alamaz'], d: 1,
     a: 'Uzun süre aynı koku alınınca duyu adaptasyonu olur; bu durumdaki reseptörler ancak ortamdaki farklı bir kokuyu algılayabilir (s. 58).' },
-  { s: 'Köpeklerin ve boz ayıların koku alma duyusunun çok gelişmiş olmasının nedeni nedir?', c: ['Burun deliklerinin daha büyük olması', 'Çok daha fazla koku reseptörüne sahip olmaları', 'Uyartılarının talamusa uğraması', 'Koku soğancıklarının olmaması'], d: 1,
+  { gor:['yapi','#sayilar'], s: 'Köpeklerin ve boz ayıların koku alma duyusunun çok gelişmiş olmasının nedeni nedir?', c: ['Burun deliklerinin daha büyük olması', 'Çok daha fazla koku reseptörüne sahip olmaları', 'Uyartılarının talamusa uğraması', 'Koku soğancıklarının olmaması'], d: 1,
     a: 'İnsanda ortalama 25 milyon, köpekte 220 milyon, boz ayıda 1 milyarın üzerinde koku reseptörü bulunur (s. 58).' },
-  { s: 'Nezle olan biri yemeklerin tadını neden tam alamaz?', c: ['Dildeki tat tomurcukları yok olur', 'Koku alma duyusu etkilenince tat alma duyusu da azalır', 'Tükürük salgılanmaz', 'Talamus çalışmaz'], d: 1,
+  { gor:['deney','#nz-koku','#b-deney [data-nezle="1"]'], s: 'Nezle olan biri yemeklerin tadını neden tam alamaz?', c: ['Dildeki tat tomurcukları yok olur', 'Koku alma duyusu etkilenince tat alma duyusu da azalır', 'Tükürük salgılanmaz', 'Talamus çalışmaz'], d: 1,
     a: 'Kokusu alınamayan besinlerin tadı da tam algılanamaz; koku merkezi tat merkezine yakındır. Nezle, grip gibi durumlarda tat alma duyusu azalır (s. 59).' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

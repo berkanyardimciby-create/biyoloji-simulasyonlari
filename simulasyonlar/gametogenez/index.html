@@ -939,25 +939,25 @@ function sonucYaz() {
 
 /* ---------- kontrol testi ---------- */
 const TEST = [
-  { s: 'Spermatogenez ve oogenezde ortak olan özellik hangisidir?',
+  { gor: ['deney', '#serit', '#serit button:nth-child(5)'], s: 'Spermatogenez ve oogenezde ortak olan özellik hangisidir?',
     c: ['Sitoplazmanın eşit bölünmesi', 'Kutup hücresi oluşması', 'Mayozla kromozom sayısının yarıya inmesi', 'Ömür boyu sürmesi'], d: 2,
     a: 'İkisinde de mayoz sonucunda n kromozomlu hücreler oluşur. Sitoplazmanın eşit bölünmesi ve ömür boyu sürme yalnızca spermatogenezde, kutup hücresi yalnızca oogenezde görülür.' },
-  { s: 'Aşağıdaki hücrelerden hangisi diploittir (2n)?',
+  { gor: ['deney', '#oo-ac', '#serit button:nth-child(3)'], s: 'Aşağıdaki hücrelerden hangisi diploittir (2n)?',
     c: ['Sekonder spermatosit', 'Primer oosit', 'Spermatit', 'Birinci kutup hücresi'], d: 1,
     a: 'Primer oosit ve primer spermatosit henüz Mayoz I\'i tamamlamamıştır; 2n\'dir. Mayoz I\'den sonra oluşan tüm hücreler n\'dir.' },
-  { s: 'İnsanda ovulasyonla yumurtalıktan atılan hücre hangisidir?',
+  { gor: ['deney', '#oo-ac', '#serit button:nth-child(4)'], s: 'İnsanda ovulasyonla yumurtalıktan atılan hücre hangisidir?',
     c: ['Primer oosit', 'Sekonder oosit', 'Ootit', 'Oogonyum'], d: 1,
     a: 'Mayoz I ovulasyondan hemen önce tamamlanır; atılan hücre Metafaz II\'de bekleyen sekonder oosittir. Mayoz II ancak sperm girince tamamlanır.' },
-  { s: '100 primer spermatosit ve 100 primer oositten en fazla kaç sperm ve kaç yumurta oluşur?',
+  { gor: ['deney', '#serit', '#serit button:nth-child(5)'], s: '100 primer spermatosit ve 100 primer oositten en fazla kaç sperm ve kaç yumurta oluşur?',
     c: ['400 sperm, 400 yumurta', '400 sperm, 100 yumurta', '200 sperm, 100 yumurta', '100 sperm, 100 yumurta'], d: 1,
     a: 'Her primer spermatositten 4 sperm, her primer oositten 1 yumurta (ve 3 kutup hücresi) oluşur.' },
-  { s: 'Oogenezde sitoplazmanın eşit bölünmemesinin yararı nedir?',
+  { gor: ['deney', '#b-deney .neden'], s: 'Oogenezde sitoplazmanın eşit bölünmemesinin yararı nedir?',
     c: ['Kromozom sayısının yarıya inmesini sağlar', 'Embriyonun ilk gelişimi için gereken besin ve organellerin yumurtada toplanmasını sağlar', 'Kalıtsal çeşitliliği artırır', 'Kutup hücrelerinin de döllenebilmesini sağlar'], d: 1,
     a: 'Sitoplazma tek hücrede toplanır; döllenmeden sonra embriyo ilk bölünmelerini bu sitoplazmadaki besin ve organellerle yapar.' },
-  { s: 'Spermatitlerin sperme dönüşmesi (farklılaşma) sırasında aşağıdakilerden hangisi olmaz?',
+  { gor: ['deney', '#sp-ac', '#serit button:nth-child(6)'], s: 'Spermatitlerin sperme dönüşmesi (farklılaşma) sırasında aşağıdakilerden hangisi olmaz?',
     c: ['Kuyruk oluşması', 'Sitoplazmanın çoğunun atılması', 'Mitokondrilerin kuyruğun hücreye bağlandığı bölgede toplanması', 'Kromozom sayısının yarıya inmesi'], d: 3,
     a: 'Spermatitler zaten n kromozomludur; farklılaşmada bölünme olmaz, yalnızca hücrenin yapısı değişir. Diğer üçü bu sırada olur: kuyruk (kamçı) oluşur, sitoplazmanın çoğu atılır, mitokondriler kuyruğun hücreye bağlandığı bölgede toplanarak kuyruğun hareketi için gereken ATP\'yi üretir.' },
-  { s: 'Annenin yaşı ilerledikçe yumurtada ayrılmama olasılığının artmasının nedeni nedir?',
+  { gor: ['zaman', '#b-zaman .bilgi-kutu'], s: 'Annenin yaşı ilerledikçe yumurtada ayrılmama olasılığının artmasının nedeni nedir?',
     c: ['Oogonyumların ömür boyu mitozla çoğalması', 'Primer oositlerin Profaz I\'de yıllarca beklemesi', 'Kutup hücrelerinin bölünmemesi', 'Sekonder oositin Mayoz II\'yi hiç tamamlamaması'], d: 1,
     a: 'Primer oositler doğumdan önce Profaz I\'de durur ve ovulasyona kadar onlarca yıl bekleyebilir. Bu sürede homologların düzgün ayrılması zorlaşır.' }
 ]; sikKaristir(TEST);
@@ -976,6 +976,7 @@ TEST.forEach((q, i) => {
       const dogruMu = j === q.d;
       if (!dogruMu) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dogruMu ? 'iyi' : 'kotu') + '"><b>' + (dogruMu ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dogruMu && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
       const cevaplanan = testCevap.filter(x => x != null).length;
       const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
       $('#test-puan').textContent = cevaplanan === TEST.length ? 'Sonuç: ' + dogru + ' / ' + TEST.length + ' doğru' : '';

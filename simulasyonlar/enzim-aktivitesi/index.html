@@ -456,6 +456,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -1590,33 +1591,33 @@ function sonucYaz() {
 }
 
 var TEST = [
-  { s: 'Enzimler tepkimeleri nasıl hızlandırır?', c: ['Net reaksiyon enerjisini artırarak', 'Aktivasyon enerjisini düşürerek', 'Ortamın sıcaklığını yükselterek', 'Substrat miktarını artırarak'], d: 1,
+  { gor: ['aktivasyon', '#met-aktivasyon'], s: 'Enzimler tepkimeleri nasıl hızlandırır?', c: ['Net reaksiyon enerjisini artırarak', 'Aktivasyon enerjisini düşürerek', 'Ortamın sıcaklığını yükselterek', 'Substrat miktarını artırarak'], d: 1,
     a: 'Enzimler aktivasyon enerjisini düşürür; tepkime daha hızlı ve daha düşük enerjiyle gerçekleşir.' },
-  { s: 'Aynı tepkime enzimli ve enzimsiz gerçekleştirildiğinde hangisi değişmez?', c: ['Aktivasyon enerjisi', 'Tepkime hızı', 'Net reaksiyon enerjisi', 'Tepkimenin süresi'], d: 2,
+  { gor: ['aktivasyon', '#met-aktivasyon'], s: 'Aynı tepkime enzimli ve enzimsiz gerçekleştirildiğinde hangisi değişmez?', c: ['Aktivasyon enerjisi', 'Tepkime hızı', 'Net reaksiyon enerjisi', 'Tepkimenin süresi'], d: 2,
     a: 'Enzimlerin net reaksiyon enerjisi üzerine etkisi yoktur; yalnızca aktivasyon enerjisini düşürürler.' },
-  { s: 'A → B → C → D metabolik yolunda D fazla üretildiğinde genellikle ne olur?', c: ['Yolun son enzimi hızlanır', 'D, yolun ilk enzimini baskılar', 'A miktarı azalır ve yol durur', 'Tüm enzimler parçalanır'], d: 1,
+  { gor: ['yol', '#met-yol'], s: 'A → B → C → D metabolik yolunda D fazla üretildiğinde genellikle ne olur?', c: ['Yolun son enzimi hızlanır', 'D, yolun ilk enzimini baskılar', 'A miktarı azalır ve yol durur', 'Tüm enzimler parçalanır'], d: 1,
     a: 'Negatif geri bildirimde son ürünün aşırı üretimini önlemek için genellikle yolun ilk enzimi baskılanır.' },
-  { s: 'İnsanlardaki birçok enzimin optimum sıcaklığı hangi aralıktadır?', c: ['0–10 °C', '15–25 °C', '35–40 °C', '60–70 °C'], d: 2,
+  { gor: ['sicaklik', '#met-sicaklik'], s: 'İnsanlardaki birçok enzimin optimum sıcaklığı hangi aralıktadır?', c: ['0–10 °C', '15–25 °C', '35–40 °C', '60–70 °C'], d: 2,
     a: 'İnsanlardaki birçok enzimin optimum sıcaklığı 35–40 °C arasındadır.' },
-  { s: 'Optimum sıcaklığın üstünde enzim aktivitesinin düşmesinin nedeni nedir?', c: ['Substratın bitmesi', 'Enzimin denatüre olması', 'Moleküllerin yavaşlaması', 'Suyun donması'], d: 1,
+  { gor: ['sicaklik', '#met-sicaklik'], s: 'Optimum sıcaklığın üstünde enzim aktivitesinin düşmesinin nedeni nedir?', c: ['Substratın bitmesi', 'Enzimin denatüre olması', 'Moleküllerin yavaşlaması', 'Suyun donması'], d: 1,
     a: 'Optimumun üstünde protein yapılı enzimlerin üç boyutlu yapısı bozulur (denatürasyon); aktif bölge substratı bağlayamaz.' },
-  { s: 'Buzdolabından çıkarılıp ılık ortama alınan bir gıdadaki enzimler için hangisi doğrudur?', c: ['Soğukta bozuldukları için çalışmazlar', 'Soğukta yalnızca yavaşlamışlardı; yeniden çalışırlar', 'Isınınca denatüre olurlar', 'Soğuk enzimleri kalıcı olarak hızlandırır'], d: 1,
+  { gor: ['sicaklik', '#met-sicaklik'], s: 'Buzdolabından çıkarılıp ılık ortama alınan bir gıdadaki enzimler için hangisi doğrudur?', c: ['Soğukta bozuldukları için çalışmazlar', 'Soğukta yalnızca yavaşlamışlardı; yeniden çalışırlar', 'Isınınca denatüre olurlar', 'Soğuk enzimleri kalıcı olarak hızlandırır'], d: 1,
     a: 'Düşük sıcaklık enzimin yapısını bozmaz, yalnızca yavaşlatır. Sıcaklık uygun değere gelince enzim yeniden çalışır.' },
-  { s: 'Pepsin ve tripsin enzimleri için hangisi doğrudur?', c: ['İkisi de bazik ortamda çalışır', 'Pepsin asidik, tripsin bazik ortamda daha iyi çalışır', 'Pepsin bazik, tripsin asidik ortamda çalışır', 'pH ikisini de etkilemez'], d: 1,
+  { gor: ['ph', '#met-ph'], s: 'Pepsin ve tripsin enzimleri için hangisi doğrudur?', c: ['İkisi de bazik ortamda çalışır', 'Pepsin asidik, tripsin bazik ortamda daha iyi çalışır', 'Pepsin bazik, tripsin asidik ortamda çalışır', 'pH ikisini de etkilemez'], d: 1,
     a: 'Pepsin midenin asidik ortamında, tripsin ince bağırsağın bazik ortamında (pH > 7) daha iyi çalışır.' },
-  { s: 'Enzim miktarı sabit tutulan bir ortamda substrat miktarı çok artırıldığında hız artık artmıyorsa bunun nedeni nedir?', c: ['Enzimler denatüre olmuştur', 'Aktif bölgelerin hepsi substratla doludur', 'Substrat bitmiştir', 'Ortamda su kalmamıştır'], d: 1,
+  { gor: ['miktar', '#met-miktar', '#serit-miktar button[data-k="mikB"]'], s: 'Enzim miktarı sabit tutulan bir ortamda substrat miktarı çok artırıldığında hız artık artmıyorsa bunun nedeni nedir?', c: ['Enzimler denatüre olmuştur', 'Aktif bölgelerin hepsi substratla doludur', 'Substrat bitmiştir', 'Ortamda su kalmamıştır'], d: 1,
     a: 'Yüksek substrat miktarında enzimler tamamen doygun hâle gelir; tepkime en yüksek hızdadır ve substrat artışından etkilenmez.' },
-  { s: 'Substrat miktarı sabitken enzim miktarı sürekli artırılırsa tepkime hızı nasıl değişir?', c: ['Sürekli artar', 'Önce artar; substrat azalınca düşer ve substrat bitince sıfırlanır', 'Hep sabit kalır', 'Hemen sıfıra iner'], d: 1,
+  { gor: ['miktar', '#met-miktar', '#serit-miktar button[data-k="mikC"]'], s: 'Substrat miktarı sabitken enzim miktarı sürekli artırılırsa tepkime hızı nasıl değişir?', c: ['Sürekli artar', 'Önce artar; substrat azalınca düşer ve substrat bitince sıfırlanır', 'Hep sabit kalır', 'Hemen sıfıra iner'], d: 1,
     a: 'Hız, substratların hepsi enzimle etkileşene kadar artar. Sonra substrat ürüne dönüştükçe azalır ve substrat bitince sıfırlanır.' },
-  { s: 'Pekmezin ve kuru meyvelerin uzun süre bozulmadan saklanabilmesinin nedeni nedir?', c: ['Çok asidik olmaları', 'Su miktarlarının az olması; enzimlerin çalışamaması ve mikroorganizmaların çoğalamaması', 'Enzim içermemeleri', 'Yüksek sıcaklıkta saklanmaları'], d: 1,
+  { gor: ['diger', '#met-diger', '#serit-diger button[data-k="su"]'], s: 'Pekmezin ve kuru meyvelerin uzun süre bozulmadan saklanabilmesinin nedeni nedir?', c: ['Çok asidik olmaları', 'Su miktarlarının az olması; enzimlerin çalışamaması ve mikroorganizmaların çoğalamaması', 'Enzim içermemeleri', 'Yüksek sıcaklıkta saklanmaları'], d: 1,
     a: 'Su oranı azaltılmış gıdalarda enzim aktivitesi azalır ya da durur; mikroorganizmalar bu ortamlarda çoğalamaz.' },
-  { s: 'Katalaz deneyinde (maya + H₂O₂) bağımlı değişken hangisidir?', c: ['Ortamın sıcaklığı', 'Maya miktarı', 'Beş dakikada sayılan hava kabarcığı sayısı', 'Hidrojen peroksit miktarı'], d: 2,
+  { gor: ['miktar', '#dn-kat-mik'], s: 'Katalaz deneyinde (maya + H₂O₂) bağımlı değişken hangisidir?', c: ['Ortamın sıcaklığı', 'Maya miktarı', 'Beş dakikada sayılan hava kabarcığı sayısı', 'Hidrojen peroksit miktarı'], d: 2,
     a: 'Bağımlı değişken ölçülen sonuçtur: açığa çıkan oksijen, yani sayılan kabarcık sayısı.' },
-  { s: 'Nişasta sindiren enzim -4 °C, 25 °C ve 70 °C’de bekletilip oda sıcaklığına alındıktan sonra nişasta ekleniyor. Hangi tüplerde nişasta sindirilir?', c: ['Yalnız 25 °C', '-4 °C ve 25 °C', '25 °C ve 70 °C', 'Üçünde de'], d: 1,
+  { gor: ['sicaklik', '#dn-nisasta', '#b-sicaklik .dn-serit button[data-dn="dn-nisasta"]'], s: 'Nişasta sindiren enzim -4 °C, 25 °C ve 70 °C’de bekletilip oda sıcaklığına alındıktan sonra nişasta ekleniyor. Hangi tüplerde nişasta sindirilir?', c: ['Yalnız 25 °C', '-4 °C ve 25 °C', '25 °C ve 70 °C', 'Üçünde de'], d: 1,
     a: 'Soğukta bekletilen enzim bozulmamıştır; oda sıcaklığında yeniden çalışır. 70 °C’de bekletilen enzim ise kalıcı olarak denatüre olmuştur.' },
-  { s: 'Bir enzimin etkinliğini artıran moleküle ne ad verilir?', c: ['İnhibitör', 'Aktivatör', 'Substrat', 'Ürün'], d: 1,
+  { gor: ['diger', '#met-diger', '#serit-diger button[data-k="aktivator"]'], s: 'Bir enzimin etkinliğini artıran moleküle ne ad verilir?', c: ['İnhibitör', 'Aktivatör', 'Substrat', 'Ürün'], d: 1,
     a: 'Etkinliği artıran moleküle aktivatör, azaltan moleküle inhibitör denir.' },
-  { s: 'Aynı kütledeki patatesin tek parça yerine rendelenmiş hâlde H₂O₂’ye konması kabarcık sayısını neden artırır?', c: ['Rendelenince katalaz denatüre olur', 'Temas yüzeyi artar, daha çok katalaz H₂O₂ ile karşılaşır', 'Rendelenmiş patates H₂O₂’yi soğutur', 'Rendelenmiş patates daha az su içerir'], d: 1,
+  { gor: ['diger', '#dn-kat-yuz'], s: 'Aynı kütledeki patatesin tek parça yerine rendelenmiş hâlde H₂O₂’ye konması kabarcık sayısını neden artırır?', c: ['Rendelenince katalaz denatüre olur', 'Temas yüzeyi artar, daha çok katalaz H₂O₂ ile karşılaşır', 'Rendelenmiş patates H₂O₂’yi soğutur', 'Rendelenmiş patates daha az su içerir'], d: 1,
     a: 'Parçalanma temas yüzeyini artırır; daha çok enzim substratla karşılaşır ve tepkime hızlanır.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

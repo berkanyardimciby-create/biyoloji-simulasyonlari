@@ -1968,6 +1968,7 @@ function soruKur(liste, kapSec, puanSec, cevaplar) {
                 sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
                 var dm = j === q.d; if (!dm) b.classList.add('yanlis');
                 d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+                if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
                 var cv = cevaplar.filter(function (x) { return x != null; }).length, dg = cevaplar.filter(function (x, k) { return x === liste[k].d; }).length;
                 $(puanSec).textContent = cv === liste.length ? 'Sonuç: ' + dg + ' / ' + liste.length + ' doğru' : '';
             });
@@ -2042,32 +2043,40 @@ $('#alem-tablo').innerHTML = ALEM_TABLO.map(function (r, i) {
 }).join('');
 
 var TEST = [
-  { s: 'Aynı cinste bulunan iki canlı için hangisi kesinlikle doğrudur?',
+  { gor: ['basamak','#kutular-ic'], s: 'Aynı cinste bulunan iki canlı için hangisi kesinlikle doğrudur?',
     c: ['Aynı türdendirler', 'Aynı familyadandırlar', 'Birbirleriyle çiftleşip verimli yavru verirler', 'Farklı takımlardandırlar'], d: 1,
     a: 'Cins, familyanın içindedir. Aynı cinsteki canlılar aynı familya, takım, sınıf, şube ve alemdedir; ama aynı türden olmayabilirler.' },
-  { s: 'Aşağıdaki gruplardan hangisindeki canlıların ortak özellik sayısı en fazladır?',
+  { gor: ['basamak','#merdiven'], s: 'Aşağıdaki gruplardan hangisindeki canlıların ortak özellik sayısı en fazladır?',
     c: ['Alem', 'Şube', 'Takım', 'Cins'], d: 3,
     a: 'Türe yaklaştıkça ortak özellik sayısı artar. Seçenekler içinde türe en yakın basamak cinstir.' },
-  { s: 'Hücre çeperi kitin yapılı olan, fotosentez yapmayan ve besinini emerek alan ökaryot canlılar hangi alemdedir?',
+  { gor: ['kesif','#dugum-ic','#b-kesif [data-kesif="mantar"]'], s: 'Hücre çeperi kitin yapılı olan, fotosentez yapmayan ve besinini emerek alan ökaryot canlılar hangi alemdedir?',
     c: ['Bitkiler', 'Mantarlar', 'Bakteriler', 'Hayvanlar'], d: 1,
     a: 'Mantarlar sindirim enzimlerini dışarı salgılar, parçalanan besini emer; çeperleri kitin yapılıdır.' },
-  { s: 'Prokaryot olan, çok tuzlu ya da çok sıcak ortamlarda yaşayabilen ve hücre çeperinde peptidoglikan bulunmayan canlılar hangi alemdedir?',
+  { gor: ['kesif','#dugum-ic','#b-kesif [data-kesif="arke"]'], s: 'Prokaryot olan, çok tuzlu ya da çok sıcak ortamlarda yaşayabilen ve hücre çeperinde peptidoglikan bulunmayan canlılar hangi alemdedir?',
     c: ['Bakteriler', 'Arkeler', 'Protistler', 'Mantarlar'], d: 1,
     a: 'Arkeler de bakteriler gibi prokaryottur; ancak çeperlerinde peptidoglikan bulunmaz ve birçoğu aşırı koşullarda yaşar.' },
-  { s: 'Vücudu baş, göğüs ve karın olmak üzere üç kısım, 3 çift bacaklı ve 1 çift antenli bir hayvan hangi gruptadır?',
+  { gor: ['kesif','#dugum-ic','#b-kesif [data-kesif="bocek"]'], s: 'Vücudu baş, göğüs ve karın olmak üzere üç kısım, 3 çift bacaklı ve 1 çift antenli bir hayvan hangi gruptadır?',
     c: ['Örümceksiler', 'Böcekler', 'Kabuklular', 'Çok ayaklılar'], d: 1,
     a: 'Böceklerin vücudu 3 kısımdır ve 6 bacakları vardır. Örümceksilerde vücut 2 kısım, 8 bacak vardır ve anten yoktur.' },
-  { s: 'Yumurtlayarak çoğalan ama yavrusunu sütle besleyen ornitorenk hangi gruptadır?',
+  { gor: ['kesif','#dugum-ic','#b-kesif [data-kesif="gagali"]'], s: 'Yumurtlayarak çoğalan ama yavrusunu sütle besleyen ornitorenk hangi gruptadır?',
     c: ['Sürüngenler', 'Kuşlar', 'Gagalı memeliler', 'Keseli memeliler'], d: 2,
     a: 'Süt bezleri ve kılları olduğu için memelidir; yumurtlayan memeliler gagalı memeliler grubundadır.' },
-  { s: 'İletim demetleri olan ama tohum oluşturmayan, sporla çoğalan bitki hangisidir?',
+  { gor: ['kesif','#dugum-ic','#b-kesif [data-kesif="damarli-ts"]'], s: 'İletim demetleri olan ama tohum oluşturmayan, sporla çoğalan bitki hangisidir?',
     c: ['Karayosunu', 'Eğrelti otu', 'Kızılçam', 'Buğday'], d: 1,
     a: 'Eğreltiler damarlı tohumsuz bitkilerdir. Karayosununda iletim demeti yoktur; çam ve buğday tohumludur.' },
-  { s: 'Yaprak damarları paralel, kökleri saçak, çiçek parçaları 3 ve 3’ün katları olan bir bitki hangi gruptadır?',
+  { gor: ['kesif','#dugum-ic','#b-kesif [data-kesif="tekcenek"]'], s: 'Yaprak damarları paralel, kökleri saçak, çiçek parçaları 3 ve 3’ün katları olan bir bitki hangi gruptadır?',
     c: ['Açık tohumlular', 'Tek çenekliler', 'Çift çenekliler', 'Damarsız bitkiler'], d: 1,
     a: 'Bunlar tek çeneklilerin ayırıcı özellikleridir (ör. buğday, mısır, lale). Çift çeneklilerde ağsı damar, kazık kök ve 4-5’li çiçek görülür.' }
 ]; sikKaristir(TEST);
 soruKur(TEST, '#test', '#test-puan', TEST.map(function () { return null; }));
+// Yanlış cevapta "tekrar gör": keşif ağacında ilgili grubu açan gizli yardımcı düğmeler (gor[2] bunları tıklar)
+TEST.forEach(function (q) {
+    var m = q.gor && q.gor[2] && /data-kesif="([^"]+)"/.exec(q.gor[2]);
+    if (!m || !DUGUM[m[1]] || document.querySelector('[data-kesif="' + m[1] + '"]')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.hidden = true; b.dataset.kesif = m[1];
+    b.addEventListener('click', function () { kesifAc(DUGUM[m[1]]); });
+    $('#b-kesif').appendChild(b);
+});
 
 /* Başka bir sayfadan “…/siniflandirma/index.html#ara” ile gelinirse doğrudan Canlı ara bölümü açılır */
 if (location.hash === '#ara') { adimaGit('ara'); setTimeout(function () { $('#ara-girdi').focus(); }, 300); }

@@ -72,6 +72,75 @@
     document.head.appendChild(sz);
   }
 
+  // ---- Yanlış cevaptan konuya git, sonra teste dön (2026-12-17) ----
+  // Sayfadaki test, yanlış cevapta şunu çağırır:
+  //   if (!dogru && q.gor && window.tekrarGor) tekrarGor(soruKutusu, q.gor, soruNo, dugmeninEklenecegiYer);
+  // q.gor = ['adım-adı', '#hedef-öğe', '#önce-tıklanacak']  (adım-adı: .adimlar düğmesinin data-adim değeri; diğerleri isteğe bağlı)
+  // Düğme ilgili adımı açar, hedefin kartına kaydırıp vurgular; altta sabit "← Teste dön (N. soru)" çıkar.
+  var donus = null, donBtn = null;
+  function adimDugmesi(ad) { return document.querySelector('.adimlar [data-adim="' + ad + '"]'); }
+  function aktifAdim() { var b = document.querySelector('.adimlar [data-adim].on'); return b ? b.getAttribute('data-adim') : null; }
+  function adimAdi(ad) { var b = adimDugmesi(ad); return b ? b.textContent.replace(/^\s*\d+\s*/, '').trim() : ad; }
+  function renkAl() {
+    var b = document.querySelector('.adimlar [data-adim].on') || document.querySelector('.rozet');
+    if (!b) return;
+    var cs = getComputedStyle(b), r = cs.backgroundColor;
+    if (!r || r === 'rgba(0, 0, 0, 0)' || r === 'transparent' || /255, 255, 255/.test(r)) r = cs.color;
+    document.documentElement.style.setProperty('--tg-renk', r);
+  }
+  function kaydirVurgula(el, kayEl) {
+    if (!el) return;
+    document.querySelectorAll('.tg-vurgu').forEach(function (x) { x.classList.remove('tg-vurgu'); });
+    setTimeout(function () {
+      (kayEl || el).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      void el.offsetWidth; el.classList.add('tg-vurgu');
+      el.addEventListener('animationend', function () { el.classList.remove('tg-vurgu'); }, { once: true });
+    }, 150);
+  }
+  function adimAc(ad) {
+    var b = adimDugmesi(ad);
+    if (b) { if (b.disabled) b.disabled = false; b.click(); }
+  }
+  function donusGuncelle() {
+    if (!donBtn) return;
+    var goster = donus && donus.el.isConnected && donus.el.offsetParent === null;
+    donBtn.classList.toggle('acik', !!goster);
+    if (goster) donBtn.textContent = '← Teste dön (' + donus.no + '. soru)';
+  }
+  window.tekrarGor = function (soruEl, gor, no, yer) {
+    if (!soruEl || !gor) return;
+    if (typeof gor === 'string') gor = [gor];
+    renkAl();
+    if (!donBtn) {
+      donBtn = document.createElement('button'); donBtn.type = 'button'; donBtn.className = 'teste-don-ortak';
+      donBtn.addEventListener('click', function () {
+        if (!donus) return;
+        var d = donus; if (d.ad) adimAc(d.ad);
+        kaydirVurgula(d.el);
+        setTimeout(donusGuncelle, 50);
+      });
+      document.body.appendChild(donBtn);
+      document.addEventListener('click', function () { setTimeout(donusGuncelle, 60); }, true);
+      setInterval(donusGuncelle, 600);
+    }
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tekrar-gor-ortak';
+    b.textContent = '📖 Bu konuyu tekrar gör: ' + adimAdi(gor[0]);
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      donus = { el: soruEl, no: no || '', ad: aktifAdim() };
+      adimAc(gor[0]);
+      // gor[2]: hedef görünmeden önce tıklanacak öğe (ör. deney sekmesi), isteğe bağlı
+      if (gor[2]) { var sek = document.querySelector(gor[2]); if (sek) sek.click(); }
+      var hedef = gor[1] ? document.querySelector(gor[1]) : null;
+      var kart = hedef ? (hedef.closest('.kart, .card') || hedef) : null;
+      if (!kart) { var bol = document.getElementById('b-' + gor[0]); kart = bol ? (bol.querySelector('.kart') || bol) : null; }
+      kaydirVurgula(kart, hedef);
+      setTimeout(donusGuncelle, 300);
+    });
+    (yer || soruEl.querySelector('.geri-yer') || soruEl).appendChild(b);
+    return b;
+  };
+
   // Ziyaret sayacı (GoatCounter): çerez ve kişisel veri yok; sitede görünmez.
   // Betik depoda (ortak/goatcounter.js), internetten çekilmez. Panel: https://berkanyardimci.goatcounter.com
   if (!document.querySelector("script[data-goatcounter]")) {

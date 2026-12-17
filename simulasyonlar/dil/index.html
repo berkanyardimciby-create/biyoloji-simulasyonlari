@@ -328,7 +328,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
       </div>
     </div>
 
-    <div class="kart">
+    <div class="kart" id="dil-diger-reseptor">
       <h2>🌡️ Dil yalnızca tadı mı algılar?</h2>
       <p class="metin">Dilde yiyeceklerin sıcaklık farkı, sertlik oranı gibi durumlarını algılayan <b>termoreseptör</b> ve <b>mekanoreseptörler</b> de bulunur. <span class="sayfa-no">(s. 59)</span></p>
       <div class="uc">
@@ -997,6 +997,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -1073,25 +1074,25 @@ function sonucYaz() {
   });
 }
 var TEST = [
-  { s: 'Tat tomurcukları hangi hücrelerden oluşur?', c: ['Koku reseptörleri ve siller', 'Kemoreseptör ve destek hücreleri', 'Termoreseptör ve mekanoreseptörler', 'Kas ve sinir hücreleri'], d: 1,
+  { gor: ['yakin', '#m-tomurcuk .parca-kart', '#m-tomurcuk .kontrol [data-p="tomurcuk"]'], s: 'Tat tomurcukları hangi hücrelerden oluşur?', c: ['Koku reseptörleri ve siller', 'Kemoreseptör ve destek hücreleri', 'Termoreseptör ve mekanoreseptörler', 'Kas ve sinir hücreleri'], d: 1,
     a: 'Tat tomurcukları kemoreseptör ve destek hücrelerden oluşur (s. 59).' },
-  { s: 'Tat tomurcukları nerede bulunur?', c: ['Yalnızca dilin ucunda', 'Dil üzerinde ve ağız boşluğunda, papilla denilen çıkıntılarda', 'Burnun sarı bölgesinde', 'Dilin kaslarının arasında'], d: 1,
+  { gor: ['yapi', '#m-yapi .metin'], s: 'Tat tomurcukları nerede bulunur?', c: ['Yalnızca dilin ucunda', 'Dil üzerinde ve ağız boşluğunda, papilla denilen çıkıntılarda', 'Burnun sarı bölgesinde', 'Dilin kaslarının arasında'], d: 1,
     a: 'Dil üzerinde ve ağız boşluğunda papilla denilen çıkıntılarda tadın algılanmasını sağlayan tat tomurcukları yer alır (s. 58).' },
-  { s: 'Kemoreseptörler hangi tat moleküllerini algılayabilir?', c: ['Yalnızca katı hâldeki molekülleri', 'Yalnızca sıvı içinde çözünmüş tat moleküllerini', 'Yalnızca uçucu molekülleri', 'Her türlü molekülü, çözünmüş olmasa da'], d: 1,
+  { gor: ['yakin', '#m-tomurcuk .parca-kart', '#m-tomurcuk .kontrol [data-p="kemo"]'], s: 'Kemoreseptörler hangi tat moleküllerini algılayabilir?', c: ['Yalnızca katı hâldeki molekülleri', 'Yalnızca sıvı içinde çözünmüş tat moleküllerini', 'Yalnızca uçucu molekülleri', 'Her türlü molekülü, çözünmüş olmasa da'], d: 1,
     a: 'Kemoreseptörler yalnızca sıvı içinde çözünmüş tat moleküllerini algılayabilir; çiğneme sırasında tükürükte çözünen maddeler uyartıyı başlatır (s. 59).' },
-  { s: 'Tat alma olayının gerçekleşme sırası hangisidir?', c: ['Tat molekülleri → dil → papilla → tat tomurcuğu → kemoreseptör → talamus → beyin kabuğu', 'Tat molekülleri → kemoreseptör → papilla → dil → beyin kabuğu → talamus', 'Tat molekülleri → dil → tat tomurcuğu → papilla → beyin kabuğu', 'Tat molekülleri → papilla → talamus → kemoreseptör → beyin kabuğu'], d: 0,
+  { gor: ['yol', '#yol-basamak'], s: 'Tat alma olayının gerçekleşme sırası hangisidir?', c: ['Tat molekülleri → dil → papilla → tat tomurcuğu → kemoreseptör → talamus → beyin kabuğu', 'Tat molekülleri → kemoreseptör → papilla → dil → beyin kabuğu → talamus', 'Tat molekülleri → dil → tat tomurcuğu → papilla → beyin kabuğu', 'Tat molekülleri → papilla → talamus → kemoreseptör → beyin kabuğu'], d: 0,
     a: 'Şema 1.5.4: tat molekülleri → dil → papilla → tat tomurcuğu → kemoreseptör → talamus → beyin kabuğu (s. 59).' },
-  { s: 'Tat ve koku uyartılarının beyne gidişiyle ilgili hangisi doğrudur?', c: ['İkisi de talamusa uğramaz', 'İkisi de önce talamusa gider', 'Tat uyartıları talamusa uğrar, koku uyartıları uğramaz', 'Koku uyartıları talamusa uğrar, tat uyartıları uğramaz'], d: 2,
+  { gor: ['yakin', '#b-yakin table.ozet'], s: 'Tat ve koku uyartılarının beyne gidişiyle ilgili hangisi doğrudur?', c: ['İkisi de talamusa uğramaz', 'İkisi de önce talamusa gider', 'Tat uyartıları talamusa uğrar, koku uyartıları uğramaz', 'Koku uyartıları talamusa uğrar, tat uyartıları uğramaz'], d: 2,
     a: 'Tat uyartıları önce talamusa, sonra beyin kabuğuna gider; koku uyartıları ise talamusa uğramadan beyne gider (s. 58-59).' },
-  { s: 'Umami tadı hangi maddenin algılanmasıyla oluşur?', c: ['Glikoz', 'Sodyum klorür', 'Glutamat (glutamik asit)', 'Kafein'], d: 2,
+  { gor: ['sonuc', '#b-sonuc ul.metin'], s: 'Umami tadı hangi maddenin algılanmasıyla oluşur?', c: ['Glikoz', 'Sodyum klorür', 'Glutamat (glutamik asit)', 'Kafein'], d: 2,
     a: 'Japoncada “lezzetli tat” anlamına gelen umami, glutamatın (glutamik asit) algılanmasıyla oluşur (s. 59).' },
-  { s: '“Dilin ucu yalnızca tatlıyı, arkası yalnızca acıyı algılar.” ifadesi için ne söylenebilir?', c: ['Doğrudur', 'Yanlıştır; dilin her bölgesi dört temel tadı algılayabilir', 'Yalnızca çocuklarda doğrudur', 'Yalnızca umami için doğrudur'], d: 1,
+  { gor: ['deney', '#svg-tat'], s: '“Dilin ucu yalnızca tatlıyı, arkası yalnızca acıyı algılar.” ifadesi için ne söylenebilir?', c: ['Doğrudur', 'Yanlıştır; dilin her bölgesi dört temel tadı algılayabilir', 'Yalnızca çocuklarda doğrudur', 'Yalnızca umami için doğrudur'], d: 1,
     a: 'Dilin her bölgesi acı, ekşi, tatlı ve tuzlu olmak üzere dört temel tadı algılayabilir (s. 59).' },
-  { s: 'Yaşlı bireylerde tat duyusunun zayıflamasının nedeni nedir?', c: ['Tükürüğün artması', 'Dildeki tat tomurcuğu sayısının azalması', 'Talamusun büyümesi', 'Papillaların sayısının artması'], d: 1,
+  { gor: ['deney', '#yas'], s: 'Yaşlı bireylerde tat duyusunun zayıflamasının nedeni nedir?', c: ['Tükürüğün artması', 'Dildeki tat tomurcuğu sayısının azalması', 'Talamusun büyümesi', 'Papillaların sayısının artması'], d: 1,
     a: 'Yaşlanmaya bağlı olarak dildeki tat tomurcuğu sayısı azaldığı için tat duyusu zayıflar (s. 59).' },
-  { s: 'Sıcak çorbanın sıcaklığını ve fındığın sertliğini dilde hangi reseptörler algılar?', c: ['Kemoreseptör ve fotoreseptör', 'Termoreseptör ve mekanoreseptör', 'Yalnızca kemoreseptör', 'Koku reseptörleri'], d: 1,
+  { gor: ['deney', '#dil-diger-reseptor'], s: 'Sıcak çorbanın sıcaklığını ve fındığın sertliğini dilde hangi reseptörler algılar?', c: ['Kemoreseptör ve fotoreseptör', 'Termoreseptör ve mekanoreseptör', 'Yalnızca kemoreseptör', 'Koku reseptörleri'], d: 1,
     a: 'Dilde yiyeceklerin sıcaklık farkı, sertlik oranı gibi durumlarını algılayan termoreseptör ve mekanoreseptörler de bulunur (s. 59).' },
-  { s: 'Nezle olan biri yemeklerin tadını neden tam alamaz?', c: ['Dildeki tat tomurcukları yok olur', 'Koku alma duyusu etkilenince tat alma duyusu da azalır', 'Kemoreseptörler çözünmüş molekülleri algılayamaz', 'Talamus çalışmaz'], d: 1,
+  { gor: ['deney', '#nz-tat', '#b-deney [data-nezle="1"]'], s: 'Nezle olan biri yemeklerin tadını neden tam alamaz?', c: ['Dildeki tat tomurcukları yok olur', 'Koku alma duyusu etkilenince tat alma duyusu da azalır', 'Kemoreseptörler çözünmüş molekülleri algılayamaz', 'Talamus çalışmaz'], d: 1,
     a: 'Kokusu alınamayan besinlerin tadı da tam algılanamaz; koku merkezi tat merkezine yakındır. Nezle, grip gibi durumlarda tat alma duyusu azalır (s. 59).' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

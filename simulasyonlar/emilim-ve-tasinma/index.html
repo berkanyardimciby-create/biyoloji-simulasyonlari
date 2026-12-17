@@ -386,7 +386,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
         </div>
       </div>
     </div>
-    <div class="kart">
+    <div class="kart" id="karaciger-kart">
       <h2>Karaciğerin görevi ve ilaçların emilimi</h2>
       <div class="iki">
         <div class="oz"><b>🫀 Önce karaciğer</b><span>Karaciğere giden besin maddeleri vücutta dağılmadan önce birtakım değişikliklere uğratılır. Ayrıca besinlerle alınmış bazı <b>zehirli maddelerin</b> tüm vücuda dağılmadan karaciğerde dönüştürülmesi sağlanır. Böylece besin maddeleri enerji üretiminde veya yapı malzemesi olarak kullanılmak üzere hücrelere ulaştırılmış olur. <span class="sayfa-no">(s. 54)</span></span></div>
@@ -1067,6 +1067,7 @@ function soruBlok(q, no, sonucFn) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (sonucFn) sonucFn(dm);
     });
     sk.appendChild(b);
@@ -1145,29 +1146,29 @@ function sonucYaz() {
   });
 }
 var TEST = [
-  { s: 'Emilim nedir?', c: ['Besinlerin ağızda çiğnenmesi', 'Sindirilmiş besinlerin sindirim kanalından kana geçişi', 'Büyük moleküllerin enzimlerle parçalanması', 'Atıkların dışkı olarak atılması'], d: 1,
+  { gor: ['emilim', '#b-emilim .metin'], s: 'Emilim nedir?', c: ['Besinlerin ağızda çiğnenmesi', 'Sindirilmiş besinlerin sindirim kanalından kana geçişi', 'Büyük moleküllerin enzimlerle parçalanması', 'Atıkların dışkı olarak atılması'], d: 1,
     a: 'Sindirilmiş besinlerin sindirim kanalından kana geçişine emilim denir (s. 53).' },
-  { s: 'Villusları oluşturan hücrelerin bağırsak boşluğuna bakan kısmındaki fırça şeklindeki sitoplazmik uzantılara ne ad verilir?', c: ['Villus', 'Mikrovillus', 'Kıvrım', 'Lenf kılcalı'], d: 1,
+  { gor: ['yuzey', '#b-yuzey .metin'], s: 'Villusları oluşturan hücrelerin bağırsak boşluğuna bakan kısmındaki fırça şeklindeki sitoplazmik uzantılara ne ad verilir?', c: ['Villus', 'Mikrovillus', 'Kıvrım', 'Lenf kılcalı'], d: 1,
     a: 'Fırça şeklindeki sitoplazmik uzantılara mikrovillus denir (s. 53).' },
-  { s: 'İnce bağırsakta kıvrım, villus ve mikrovillusların bulunmasının en önemli yararı nedir?', c: ['Besinlerin daha hızlı ilerlemesi', 'Yüzey alanını artırarak emilimi daha verimli hâle getirmesi', 'Safra üretmesi', 'Bakterileri barındırması'], d: 1,
+  { gor: ['yuzey', '#alanlar'], s: 'İnce bağırsakta kıvrım, villus ve mikrovillusların bulunmasının en önemli yararı nedir?', c: ['Besinlerin daha hızlı ilerlemesi', 'Yüzey alanını artırarak emilimi daha verimli hâle getirmesi', 'Safra üretmesi', 'Bakterileri barındırması'], d: 1,
     a: 'Bu yapılar yüzey alanını yaklaşık 200–300 m²\'ye çıkarır ve emilimi verimli hâle getirir (s. 53).' },
-  { s: 'İnce bağırsaktan emilim hangi yolla gerçekleşir?', c: ['Yalnızca difüzyonla', 'Yalnızca aktif taşımayla', 'Yoğunluk farkına bağlı olarak pasif veya aktif taşımayla', 'Yalnızca osmozla'], d: 2,
+  { gor: ['villus', '#b-villus p.metin'], s: 'İnce bağırsaktan emilim hangi yolla gerçekleşir?', c: ['Yalnızca difüzyonla', 'Yalnızca aktif taşımayla', 'Yoğunluk farkına bağlı olarak pasif veya aktif taşımayla', 'Yalnızca osmozla'], d: 2,
     a: 'İnce bağırsaktan emilim, yoğunluk farkına bağlı olarak pasif veya aktif taşımayla gerçekleşir (s. 53).' },
-  { s: 'Aşağıdakilerden hangisi emildikten sonra villustaki kılcal kan damarlarına geçer?', c: ['Şilomikron', 'A vitamini', 'Glikoz', 'K vitamini'], d: 2,
+  { gor: ['villus', '#v-basamak', '#besinler [data-besin="glikoz"]'], s: 'Aşağıdakilerden hangisi emildikten sonra villustaki kılcal kan damarlarına geçer?', c: ['Şilomikron', 'A vitamini', 'Glikoz', 'K vitamini'], d: 2,
     a: 'Glikoz, amino asitler, B ve C vitaminleri, su ve mineraller kılcal damarlarla emilir. Şilomikron ve A, D, E, K lenf yoluyla taşınır (s. 53–54).' },
-  { s: 'Yağ asidi ve gliserol epitel hücresine geçtikten sonra ne olur?', c: ['Doğrudan kana geçer', 'Tekrar trigliserit hâline getirilir ve şilomikron oluşur', 'Glikoza dönüşür', 'Bağırsak boşluğuna geri döner'], d: 1,
+  { gor: ['villus', '#v-basamak', '#besinler [data-besin="yag"]'], s: 'Yağ asidi ve gliserol epitel hücresine geçtikten sonra ne olur?', c: ['Doğrudan kana geçer', 'Tekrar trigliserit hâline getirilir ve şilomikron oluşur', 'Glikoza dönüşür', 'Bağırsak boşluğuna geri döner'], d: 1,
     a: 'Yağ asidi ve gliserol hücrede tekrar trigliserit olur; protein ve kolesterolle kaplanarak şilomikron oluşturur (s. 54).' },
-  { s: 'Yağda çözünen vitaminler hangileridir ve nasıl taşınır?', c: ['B ve C; kan yoluyla', 'A, D, E ve K; lenf yoluyla', 'A ve C; lenf yoluyla', 'B ve K; kan yoluyla'], d: 1,
+  { gor: ['villus', '#v-basamak', '#besinler [data-besin="adek"]'], s: 'Yağda çözünen vitaminler hangileridir ve nasıl taşınır?', c: ['B ve C; kan yoluyla', 'A, D, E ve K; lenf yoluyla', 'A ve C; lenf yoluyla', 'B ve K; kan yoluyla'], d: 1,
     a: 'Yağda çözünen A, D, E ve K vitaminleri ince bağırsaktan emilerek lenf yoluyla taşınır (s. 54).' },
-  { s: 'Kalın bağırsakta suyun emilimi hangi yolla gerçekleşir?', c: ['Osmoz', 'Aktif taşıma', 'Endositoz', 'Fagositoz'], d: 0,
+  { gor: ['kalin', '#k-basamak li[data-k="su"]'], s: 'Kalın bağırsakta suyun emilimi hangi yolla gerçekleşir?', c: ['Osmoz', 'Aktif taşıma', 'Endositoz', 'Fagositoz'], d: 0,
     a: 'Suyun emilimi osmozla, minerallerin emilimi ise pasif veya aktif taşıma ile gerçekleşir (s. 54).' },
-  { s: 'Kalın bağırsakta yaşayan bakteriler hangi vitaminleri üretir?', c: ['A ve D', 'C ve E', 'K ve B', 'A ve K'], d: 2,
+  { gor: ['kalin', '#k-basamak li[data-k="bakteri"]'], s: 'Kalın bağırsakta yaşayan bakteriler hangi vitaminleri üretir?', c: ['A ve D', 'C ve E', 'K ve B', 'A ve K'], d: 2,
     a: 'Kalın bağırsakta yaşayan bakteriler tarafından üretilen K ve B vitaminleri de kalın bağırsaktan emilir (s. 54).' },
-  { s: 'Bağırsak kılcallarına emilen besinlerin vücuda dağılmadan önce karaciğere gitmesinin önemi nedir?', c: ['Besinler karaciğerde sindirilmeye başlar', 'Besinler değişikliklere uğratılır, bazı zehirli maddeler dönüştürülür', 'Karaciğer besinleri dışkıyla atar', 'Karaciğer besinleri lenfe aktarır'], d: 1,
+  { gor: ['tasinma', '#karaciger-kart'], s: 'Bağırsak kılcallarına emilen besinlerin vücuda dağılmadan önce karaciğere gitmesinin önemi nedir?', c: ['Besinler karaciğerde sindirilmeye başlar', 'Besinler değişikliklere uğratılır, bazı zehirli maddeler dönüştürülür', 'Karaciğer besinleri dışkıyla atar', 'Karaciğer besinleri lenfe aktarır'], d: 1,
     a: 'Karaciğerde besinler vücuda dağılmadan önce birtakım değişikliklere uğratılır; zehirli maddeler dönüştürülür (s. 54).' },
-  { s: 'Besin açısından zengin kan karaciğerden sonra nereye gider?', c: ['Doğrudan böbreklere', 'Kalbe; oradan tüm vücuda', 'Kalın bağırsağa', 'Lenf damarlarına'], d: 1,
+  { gor: ['tasinma', '#b-tasinma p.metin'], s: 'Besin açısından zengin kan karaciğerden sonra nereye gider?', c: ['Doğrudan böbreklere', 'Kalbe; oradan tüm vücuda', 'Kalın bağırsağa', 'Lenf damarlarına'], d: 1,
     a: 'Besin açısından zengin kan, karaciğerden sonra kalbe gider ve oradan tüm vücuda dağıtılır (s. 54).' },
-  { s: 'Hücrelerde besinlerden enerji elde edilmesiyle ilgili hangisi doğrudur?', c: ['Besinler sindirilmeden hücrelere girer', 'Hücresel solunumla ATP üretilir ve ATP metabolik olaylarda kullanılır', 'ATP yalnızca bağırsakta üretilir', 'Enerji yalnızca vitaminlerden elde edilir'], d: 1,
+  { gor: ['enerji', '#b-enerji .metin'], s: 'Hücrelerde besinlerden enerji elde edilmesiyle ilgili hangisi doğrudur?', c: ['Besinler sindirilmeden hücrelere girer', 'Hücresel solunumla ATP üretilir ve ATP metabolik olaylarda kullanılır', 'ATP yalnızca bağırsakta üretilir', 'Enerji yalnızca vitaminlerden elde edilir'], d: 1,
     a: 'Besinler hücrelerde farklı biyokimyasal süreçlerde kullanılır; bunlardan biri hücresel solunum ile ATP üretimidir (s. 55).' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });

@@ -1084,23 +1084,24 @@ function sonucYaz() {
    9. TEST
    ===================================================================== */
 var TEST = [
-  { s: 'Uyarının vücudun her bölgesine çok yavaş ve dalgalar hâlinde iletildiği sinir sistemi hangi canlıda görülür?', c: ['Planarya', 'Deniz anası', 'Toprak solucanı', 'Balık'], d: 1,
+  { gor: ['omurgasiz', '#omz-bilgi', '#omz-ser button[data-k="2"]'], s: 'Uyarının vücudun her bölgesine çok yavaş ve dalgalar hâlinde iletildiği sinir sistemi hangi canlıda görülür?', c: ['Planarya', 'Deniz anası', 'Toprak solucanı', 'Balık'], d: 1,
     a: 'Sölenterlerde (deniz anası, hidra) ağsı sinir sistemi bulunur; uyarı çok yavaş ve dalgalar hâlinde iletilir, canlı tüm vücuduyla tepki verir (s. 70).' },
-  { s: 'İp merdiven sinir sistemi için hangisi <u>yanlıştır</u>?', c: ['Baş bölgesinde beyin görevi gören iki gangliyon bulunur', 'İki sinir şeridi enine sinirlerle birbirine bağlanır', 'İletim ağsı sinir sistemine göre daha yavaştır', 'Uyaranın geldiği bölgeye özgü bir hareket yapılır'], d: 2,
+  { gor: ['omurgasiz', '#omz-bilgi', '#omz-ser button[data-k="3"]'], s: 'İp merdiven sinir sistemi için hangisi <u>yanlıştır</u>?', c: ['Baş bölgesinde beyin görevi gören iki gangliyon bulunur', 'İki sinir şeridi enine sinirlerle birbirine bağlanır', 'İletim ağsı sinir sistemine göre daha yavaştır', 'Uyaranın geldiği bölgeye özgü bir hareket yapılır'], d: 2,
     a: 'İp merdiven sinir sisteminde uyartı iletimi ağsı sinir sistemine göre daha hızlıdır ve tepkiler daha yönlendirilmiştir (s. 70).' },
-  { s: 'Omurgasız ve omurgalı hayvanlarda sinir şeridinin konumu için hangisi doğrudur?', c: ['İkisinde de sırt tarafındadır', 'Omurgasızlarda genellikle karın, omurgalılarda sırt tarafındadır', 'Omurgasızlarda sırt, omurgalılarda karın tarafındadır', 'İkisinde de karın tarafındadır'], d: 1,
+  { gor: ['sirt', '#kesit-omz'], s: 'Omurgasız ve omurgalı hayvanlarda sinir şeridinin konumu için hangisi doğrudur?', c: ['İkisinde de sırt tarafındadır', 'Omurgasızlarda genellikle karın, omurgalılarda sırt tarafındadır', 'Omurgasızlarda sırt, omurgalılarda karın tarafındadır', 'İkisinde de karın tarafındadır'], d: 1,
     a: 'Omurgasızlarda sinir şeridi genellikle sindirim kanalının önünde, karın bölgesinde; omurgalılarda sindirim kanalının arkasında, sırt tarafındadır (s. 70).' },
-  { s: 'Beyinciği en küçük olan omurgalı grubu hangisidir?', c: ['Balıklar', 'Kuşlar', 'Sürüngenler', 'Memeliler'], d: 2,
+  { gor: ['beyin', '#parca-yazi', '#parca-ser button[data-k="beyincik"]'], s: 'Beyinciği en küçük olan omurgalı grubu hangisidir?', c: ['Balıklar', 'Kuşlar', 'Sürüngenler', 'Memeliler'], d: 2,
     a: 'Beyinciğin büyüklüğü hareket yeteneğine göre değişir: balık, kuş ve memelilerde büyük; sürüngenlerde küçüktür (s. 70).' },
-  { s: 'Memelilerde öğrenme, hafıza ve problem çözmenin daha gelişmiş olmasının nedeni hangisidir?', c: ['Koklama loblarının büyük olması', 'Beyin yarım kürelerinin tam ayrılmamış olması', 'Kıvrımlı, yüzey alanı geniş bir beyne sahip olmaları', 'Sinir şeridinin karın tarafında olması'], d: 2,
+  { gor: ['beyin', '#parca-yazi', '#parca-ser button[data-k="yarimkure"]'], s: 'Memelilerde öğrenme, hafıza ve problem çözmenin daha gelişmiş olmasının nedeni hangisidir?', c: ['Koklama loblarının büyük olması', 'Beyin yarım kürelerinin tam ayrılmamış olması', 'Kıvrımlı, yüzey alanı geniş bir beyne sahip olmaları', 'Sinir şeridinin karın tarafında olması'], d: 2,
     a: 'Memeliler daha gelişmiş ve kıvrımlı (yüzey alanı geniş) bir beyne sahiptir; bu sayede üst düzey zihinsel işlevler çok daha etkilidir (s. 70).' },
-  { s: 'Meyve sineği beyin haritası çalışmasından çıkarılabilecek sonuç hangisidir?', c: ['Öğrenme yalnızca memelilerde görülür', 'Az sayıda nörona sahip basit bir beyin de karmaşık işler yapabilir', 'Meyve sineğinin beyninde hiç sinaps yoktur', 'Nöron sayısı arttıkça öğrenme kapasitesi azalır'], d: 1,
+  { gor: ['ogrenme', '#b-ogrenme h2'], s: 'Meyve sineği beyin haritası çalışmasından çıkarılabilecek sonuç hangisidir?', c: ['Öğrenme yalnızca memelilerde görülür', 'Az sayıda nörona sahip basit bir beyin de karmaşık işler yapabilir', 'Meyve sineğinin beyninde hiç sinaps yoktur', 'Nöron sayısı arttıkça öğrenme kapasitesi azalır'], d: 1,
     a: 'Yaklaşık 139 000 nörondan oluşan meyve sineği beyni nesneleri tanıyabilir, hesaplama yapıp karar verebilir; en çok sinaps oluşturan nöronların çoğu öğrenme merkezine bağlıdır (s. 65).' }
 ]; sikKaristir(TEST);
 var testCevap = 0, testDogru = 0;
 TEST.forEach(function (q, i) {
-  q.cb = function (dm) { testCevap++; if (dm) testDogru++; if (testCevap === TEST.length) $('#test-puan').textContent = testDogru + ' / ' + TEST.length + ' doğru'; };
-  soruKur($('#test-sorular'), q, i + 1);
+  var kutu;
+  q.cb = function (dm) { testCevap++; if (dm) testDogru++; if (testCevap === TEST.length) $('#test-puan').textContent = testDogru + ' / ' + TEST.length + ' doğru'; if (!dm && q.gor && window.tekrarGor) tekrarGor(kutu, q.gor, i + 1); };
+  kutu = soruKur($('#test-sorular'), q, i + 1);
 });
 
 /* başlangıç adımı: #adim veya #adim:hayvan */

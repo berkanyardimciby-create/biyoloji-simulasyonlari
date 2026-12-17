@@ -1643,25 +1643,25 @@ function sonucYaz() {
 
 /* ---------- kontrol testi ---------- */
 const TEST = [
-  { s: "Korpus luteum (sarı cisim) bol miktarda hangi hormonu salgılar?",
+  { gor: ['izle', '#t-yum', '#ana-hizli button:nth-child(5)'], s: "Korpus luteum (sarı cisim) bol miktarda hangi hormonu salgılar?",
     c: ["FSH", "LH", "Progesteron", "GnRH"], d: 2,
     a: "Korpus luteum bol progesteron, az östrojen salgılar. Progesteron rahim duvarını embriyonun tutunmasına hazırlar. FSH ve LH hipofizden, GnRH hipotalamustan salgılanır." },
-  { s: "Folikül evresinde rahim duvarının kalınlaşmasını sağlayan hormon hangisidir?",
+  { gor: ['izle', '#t-rah', '#ana-hizli button:nth-child(2)'], s: "Folikül evresinde rahim duvarının kalınlaşmasını sağlayan hormon hangisidir?",
     c: ["Östrojen", "LH", "FSH", "GnRH"], d: 0,
     a: "Büyüyen folikülün salgıladığı östrojen, rahim duvarında mitoz bölünmeleri artırarak duvarı kalınlaştırır." },
-  { s: "Ovulasyondan hemen önce LH düzeyinin birden yükselmesinin nedeni hangisidir?",
+  { gor: ['geri', '#an-metin', '#an-serit button:nth-child(3)'], s: "Ovulasyondan hemen önce LH düzeyinin birden yükselmesinin nedeni hangisidir?",
     c: ["Progesteronun yükselmesi", "Östrojenin en yüksek düzeye çıkıp hipotalamus ve hipofize pozitif geri bildirim yapması", "Korpus luteumun bozulması", "FSH salgısının tamamen durması"], d: 1,
     a: "Östrojen orta düzeydeyken negatif, en yüksek düzeye çıkıp bir süre yüksek kalınca pozitif geri bildirim yapar. Bu, LH dalgasını başlatır." },
-  { s: "Ovulasyonla yumurtalıktan atılan hücre hangisidir?",
+  { gor: ['izle', '#t-yum', '#ana-hizli button:nth-child(4)'], s: "Ovulasyonla yumurtalıktan atılan hücre hangisidir?",
     c: ["Birincil oosit", "İkincil oosit", "Oogonyum", "Zigot"], d: 1,
     a: "Ovulasyondan hemen önce Mayoz I tamamlanır; atılan ikincil oosit Mayoz II'nin metafazında bekler. Mayoz II ancak sperm girerse tamamlanır." },
-  { s: "Döllenme olursa menstruasyon neden olmaz?",
+  { gor: ['senaryo', '#sen-metin', '#sen-serit button[data-s="dollenme"]'], s: "Döllenme olursa menstruasyon neden olmaz?",
     c: ["FSH artarak yeni bir folikül geliştirir", "Embriyonun salgıladığı bir hormon korpus luteumu korur; progesteron yüksek kalır", "Her gün yeni bir LH dalgası oluşur", "Östrojen kandan tamamen kaybolur"], d: 1,
     a: "Korpus luteum dağılmadığı için progesteron yüksek kalır; rahim duvarı korunur ve dökülmez." },
-  { s: "Bir döngü boyunca kanda östrojen ve progesteron yüksek tutulursa ne olur?",
+  { gor: ['senaryo', '#sen-metin', '#sen-serit button[data-s="yuksek"]'], s: "Bir döngü boyunca kanda östrojen ve progesteron yüksek tutulursa ne olur?",
     c: ["FSH ve LH artar, birden fazla ovulasyon olur", "Negatif geri bildirimle FSH ve LH düşük kalır, ovulasyon olmaz", "Rahim duvarı hemen dökülür", "Korpus luteum daha erken oluşur"], d: 1,
     a: "Yüksek östrojen ve progesteron hipotalamus ve hipofizi baskılar. FSH düşük olduğu için folikül olgunlaşmaz; LH dalgası olmadığı için ovulasyon olmaz." },
-  { s: "Hipofizden yeterli FSH salgılanmazsa aşağıdakilerden hangisi beklenir?",
+  { gor: ['senaryo', '#sen-metin', '#sen-serit button[data-s="fshAz"]'], s: "Hipofizden yeterli FSH salgılanmazsa aşağıdakilerden hangisi beklenir?",
     c: ["Folikül büyümez, östrojen düşük kalır ve rahim duvarı kalınlaşmaz", "Ovulasyon daha erken olur", "Progesteron çok yükselir", "Korpus luteum hiç bozulmaz"], d: 0,
     a: "FSH folikülü büyütür; folikül olmadan östrojen salgılanmaz. Östrojen olmadan rahim duvarı kalınlaşmaz ve LH dalgası da oluşmaz." }
 ]; sikKaristir(TEST);
@@ -1680,6 +1680,7 @@ TEST.forEach((q, i) => {
       const dogruMu = j === q.d;
       if (!dogruMu) b.classList.add("yanlis");
       d.querySelector(".geri-yer").innerHTML = "<div class=\"geri " + (dogruMu ? "iyi" : "kotu") + "\"><b>" + (dogruMu ? "Doğru." : "Yanlış.") + "</b> " + q.a + "</div>";
+      if (!dogruMu && q.gor && window.tekrarGor) tekrarGor(d, q.gor, i + 1);
       const cevaplanan = testCevap.filter(x => x != null).length;
       const dogru = testCevap.filter((x, k) => x === TEST[k].d).length;
       $("#test-puan").textContent = cevaplanan === TEST.length ? "Sonuç: " + dogru + " / " + TEST.length + " doğru" : "";

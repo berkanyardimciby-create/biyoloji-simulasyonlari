@@ -593,22 +593,22 @@ function sonucYaz(){
 
 /* ---------- 9. Kontrol testi ---------- */
 const TEST = [
-  { s:'mRNA\'daki AUG başlatma kodonuna hangi antikodonlu tRNA gelir?',
+  { gor:['translasyon','#uygulama','#adim-noktalar button[title$="Başlatıcı tRNA (Met) gelir"]'], s:'mRNA\'daki AUG başlatma kodonuna hangi antikodonlu tRNA gelir?',
     c:['TAC','UAC','AUG','GUA'], d:1,
     a:'Antikodon, kodonun tamamlayıcısıdır: A–U, U–A, G–C. AUG kodonunun antikodonu UAC\'dir. tRNA bir RNA olduğu için T içermez; bu tRNA metiyonin getirir.' },
-  { s:'Transkripsiyonda DNA kalıp zincirindeki adenin (A) karşısına hangi nükleotit gelir?',
+  { gor:['transkripsiyon','#uygulama','#adim-noktalar button[title$="Kalıp okunuyor: 1. üçlü"]'], s:'Transkripsiyonda DNA kalıp zincirindeki adenin (A) karşısına hangi nükleotit gelir?',
     c:['Timin (T)','Urasil (U)','Guanin (G)','Sitozin (C)'], d:1,
     a:'RNA\'da timin yoktur; kalıp zincirdeki A\'nın karşısına urasil (U) gelir. T\'nin karşısına A, G\'nin karşısına C, C\'nin karşısına G gelir.' },
-  { s:'DNA kalıp zinciri TAC CGA ise bu bölgeden yazılan mRNA hangisidir?',
+  { gor:['transkripsiyon','#uygulama','#adim-noktalar button[title$="Kalıp okunuyor: 1. üçlü"]'], s:'DNA kalıp zinciri TAC CGA ise bu bölgeden yazılan mRNA hangisidir?',
     c:['ATG GCT','UAC CGA','AUG GCU','AUG GCA'], d:2,
     a:'Kalıp zincirin karşılığı yazılır: T→A, A→U, C→G, G→C. TAC → AUG (başlatma kodonu), CGA → GCU.' },
-  { s:'Ribozomda amino asitler arasındaki peptit bağını ne kurar?',
+  { gor:['translasyon','#uygulama','#adim-noktalar button[title*=" 2. kodon:"]'], s:'Ribozomda amino asitler arasındaki peptit bağını ne kurar?',
     c:['tRNA','mRNA','rRNA (enzim gibi davranır)','DNA polimeraz'], d:2,
     a:'rRNA ribozomun yapısına katılır ve enzim gibi davranarak amino asitleri birbirine bağlar. tRNA amino asidi getirir, mRNA ise sırayı belirleyen kodonları taşır.' },
-  { s:'AUG ile başlayıp durdurma kodonuyla biten bir mRNA\'da toplam 7 kodon vardır. Oluşan polipeptitte kaç amino asit ve kaç peptit bağı bulunur?',
+  { gor:['translasyon','#uygulama','#adim-noktalar button[title$="Polipeptit zinciri"]'], s:'AUG ile başlayıp durdurma kodonuyla biten bir mRNA\'da toplam 7 kodon vardır. Oluşan polipeptitte kaç amino asit ve kaç peptit bağı bulunur?',
     c:['7 amino asit, 6 peptit bağı','6 amino asit, 5 peptit bağı','6 amino asit, 6 peptit bağı','7 amino asit, 7 peptit bağı'], d:1,
     a:'Durdurma kodonu amino asit şifrelemez; 7 kodondan 6 amino asit gelir. n amino asit arasında n−1 peptit bağı kurulur: 6 − 1 = 5.' },
-  { s:'Santral dogmaya göre transkripsiyonun ürünü nedir ve bu ürün nerede okunur?',
+  { gor:['dogma','#uygulama','#adim-noktalar button[title$="Santral dogma"]'], s:'Santral dogmaya göre transkripsiyonun ürünü nedir ve bu ürün nerede okunur?',
     c:['Protein; çekirdekte okunur','mRNA; ribozomda okunur','DNA; ribozomda okunur','tRNA; çekirdekte okunur'], d:1,
     a:'Transkripsiyonda çekirdekte mRNA yazılır. mRNA sitoplazmaya geçer ve ribozomda okunarak (translasyon) protein yapılır: DNA → mRNA → Protein.' }
 ]; sikKaristir(TEST);
@@ -624,6 +624,8 @@ TEST.forEach((q,i)=>{
       sk.querySelectorAll('button').forEach((x,k)=>{ x.disabled=true; if(k===q.d) x.classList.add('dogru'); });
       const ok=j===q.d; if(!ok) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML='<div class="geri '+(ok?'iyi':'kotu')+'"><b>'+(ok?'Doğru.':'Yanlış.')+'</b> '+q.a+'</div>';
+      if(!ok&&q.gor&&window.tekrarGor){ const tb=tekrarGor(d,q.gor,i+1);  // adım noktasına gidince o alt adımı bir kez oynat
+        if(tb&&q.gor[2]) tb.addEventListener('click',()=>{ D.oynuyor=true; D.tekAdim=true; butonlar(); }); }
       const n=testCevap.filter(x=>x!=null).length, dg=testCevap.filter((x,k)=>x===TEST[k].d).length;
       document.getElementById('test-puan').textContent = n===TEST.length ? 'Sonuç: '+dg+' / '+TEST.length+' doğru' : '';
     };

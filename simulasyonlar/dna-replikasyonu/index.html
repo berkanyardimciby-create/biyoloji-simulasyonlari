@@ -602,6 +602,7 @@ function soruKur(kap, q, no) {
       sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
       var dm = j === q.d; if (!dm) b.classList.add('yanlis');
       d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
       if (q.cb) q.cb(dm);
     });
     sk.appendChild(b);
@@ -1179,43 +1180,43 @@ function sonucYaz() {
    11. KONTROL TESTİ
    ===================================================================== */
 var TEST = [
-  { s: 'DNA’nın eşlenmesinin başladığı noktaya ne denir?',
+  { gor: ['orijin', '#b-orijin .kitap-metin'], s: 'DNA’nın eşlenmesinin başladığı noktaya ne denir?',
     c: ['Replikasyon çatalı', 'Replikasyon orijini', 'Okazaki parçası', 'Sentromer'], d: 1,
     a: 'Replikasyon tüm DNA’larda replikasyon orijini denilen başlangıç noktasından başlar.' },
-  { s: 'Prokaryot ve ökaryot hücrelerdeki replikasyon için hangisi doğrudur?',
+  { gor: ['orijin', '#b-orijin .kitap-metin'], s: 'Prokaryot ve ökaryot hücrelerdeki replikasyon için hangisi doğrudur?',
     c: ['Prokaryotta doğrusal DNA’da çok sayıda orijin vardır', 'Prokaryotta halkasal DNA’da tek orijinden başlar, iki yönde ilerler', 'Ökaryotta DNA polimeraz daha hızlıdır', 'Ökaryotta replikasyon tek orijinden başlar'], d: 1,
     a: 'Prokaryotta DNA halkasaldır, tek orijinden iki yönde ilerler; ökaryotta doğrusal ve uzun DNA’da çok sayıda orijin oluşur.' },
-  { s: 'Helikaz enzimi için hangisi doğrudur?',
+  { gor: ['enzim', '#en-detay', '#en-sec button:nth-child(1)'], s: 'Helikaz enzimi için hangisi doğrudur?',
     c: ['DNA’yı parçalayarak yıkar', 'Hidrojen bağlarını yıkarak iki ipliği ayırır, ATP harcar', 'Okazaki parçalarını birleştirir', 'Yeni zincire nükleotit ekler'], d: 1,
     a: 'Helikaz hidrojen bağlarını fermuar gibi yıkar; ATP harcanır. DNA’yı yıkan enzim DNaz’dır.' },
-  { s: 'DNA eşlenmesinde görev alan üç enzim hangileridir? (kitap, bölüm sonu C.5)',
+  { gor: ['enzim', '#en-sec'], s: 'DNA eşlenmesinde görev alan üç enzim hangileridir? (kitap, bölüm sonu C.5)',
     c: ['Helikaz, DNA polimeraz, DNA ligaz', 'RNA polimeraz, helikaz, DNaz', 'DNaz, ligaz, proteaz', 'DNA polimeraz, RNA polimeraz, lipaz'], d: 0,
     a: 'DNA eşlenmesinde helikaz, DNA polimeraz ve DNA ligaz enzimleri görev alır.' },
-  { s: 'DNA polimeraz için hangisi <u>yanlıştır</u>?',
+  { gor: ['enzim', '#en-detay', '#en-sec button:nth-child(2)'], s: 'DNA polimeraz için hangisi <u>yanlıştır</u>?',
     c: ['Kalıp zincire uygun nükleotitleri ekler', 'Aktivitesi için Mg gerekir', 'DNA ipliğindeki hataların onarımında görev yapar', 'Hidrojen bağlarını yıkarak çatalı oluşturur'], d: 3,
     a: 'Hidrojen bağlarını yıkıp çatalı oluşturan enzim helikazdır.' },
-  { s: 'Kesintili sentezlenen yeni zincirdeki parçalara ne ad verilir?',
+  { gor: ['enzim', '#en-detay', '#en-sec button:nth-child(3)'], s: 'Kesintili sentezlenen yeni zincirdeki parçalara ne ad verilir?',
     c: ['Nükleozit', 'Okazaki parçaları', 'Plazmit', 'Kodon'], d: 1,
     a: '1968’de Reiji ve Tsuneko Okazaki bu parçalı yapılara Okazaki parçaları adını verdi.' },
-  { s: 'Okazaki parçaları hangi enzimle ve hangi bağla birleştirilir?',
+  { gor: ['enzim', '#en-detay', '#en-sec button:nth-child(4)'], s: 'Okazaki parçaları hangi enzimle ve hangi bağla birleştirilir?',
     c: ['Helikaz – hidrojen bağı', 'DNA ligaz – fosfodiester bağı', 'DNA polimeraz – peptit bağı', 'DNaz – glikozit bağı'], d: 1,
     a: 'DNA ligaz parçaları fosfodiester bağlarıyla birleştirir; ATP harcanır.' },
-  { s: 'DNA molekülü kendini ………… olarak eşler. Boşluğa ne gelir? (kitap, bölüm sonu C.7)',
+  { gor: ['modeller', '#b-modeller .kitap-metin'], s: 'DNA molekülü kendini ………… olarak eşler. Boşluğa ne gelir? (kitap, bölüm sonu C.7)',
     c: ['korunumlu', 'yarı korunumlu', 'dağınık', 'kesintisiz'], d: 1,
     a: 'Her iplik kalıp görevi yaparak yeni bir iplik oluşturur: yarı korunumlu eşlenme.' },
-  { s: 'Meselson ve Stahl, ¹⁵N’li DNA taşıyan bakterileri ¹⁴N ortamında iki kez böldürdü. Santrifüj sonucu hangisidir?',
+  { gor: ['meselson', '#ms-adim'], s: 'Meselson ve Stahl, ¹⁵N’li DNA taşıyan bakterileri ¹⁴N ortamında iki kez böldürdü. Santrifüj sonucu hangisidir?',
     c: ['%100 ortada', '%50 ortada, %50 üstte', '%50 altta, %50 üstte', '%100 üstte'], d: 1,
     a: 'İkinci bölünmede DNA’ların %50’si melez (ortada), %50’si hafif ¹⁴N (üstte) bant oluşturur.' },
-  { s: 'Normal azotlu (¹⁴N) DNA içeren bir bakteri ¹⁵N ortamında bir kez eşleniyor. Oluşan DNA’lar için hangisi doğrudur?',
+  { gor: ['hesap', '#b-hesap .kitap-metin'], s: 'Normal azotlu (¹⁴N) DNA içeren bir bakteri ¹⁵N ortamında bir kez eşleniyor. Oluşan DNA’lar için hangisi doğrudur?',
     c: ['%100 ağır', '%100 melez', '%50 melez, %50 hafif', '%100 hafif'], d: 1,
     a: 'Kitaptaki örnek: ¹⁴N iplikleri ¹⁵N ortamında bir kez eşlenirse %100 melez olur.' },
-  { s: '¹⁵N’li bir DNA, ¹⁴N ortamında 3 kez eşleniyor. Oluşan DNA’lardan kaçı melezdir?',
+  { gor: ['hesap', '#b-hesap p.metin'], s: '¹⁵N’li bir DNA, ¹⁴N ortamında 3 kez eşleniyor. Oluşan DNA’lardan kaçı melezdir?',
     c: ['1', '2', '4', '8'], d: 1,
     a: '2³ = 8 DNA oluşur; ana DNA’nın 2 eski zinciri 2 ayrı DNA’da kalır: 2 melez, 6 hafif.' },
-  { s: 'Meselson–Stahl deneyinde ¹⁴N ve ¹⁵N’li DNA’ların santrifüjle ayrılabilmesini sağlayan nedir?',
+  { gor: ['meselson', '#b-meselson .kitap-metin'], s: 'Meselson–Stahl deneyinde ¹⁴N ve ¹⁵N’li DNA’ların santrifüjle ayrılabilmesini sağlayan nedir?',
     c: ['Renklerinin farklı olması', 'Yoğunluklarının farklı olması', 'Baz dizilerinin farklı olması', 'Uzunluklarının farklı olması'], d: 1,
     a: '¹⁵N’li DNA daha yoğundur; çökelme hızı farkı iki tip DNA’yı santrifüjde ayırır.' },
-  { s: 'DNA onarım mekanizmaları üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü’nü alan Türk bilim insanı kimdir?',
+  { gor: ['sancar', '#b-sancar .kitap-metin'], s: 'DNA onarım mekanizmaları üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü’nü alan Türk bilim insanı kimdir?',
     c: ['Aziz Sancar', 'Cahit Arf', 'Gazi Yaşargil', 'Ali Kuşçu'], d: 0,
     a: 'Aziz Sancar (Savur, 1946), DNA onarım mekanizmaları konusundaki buluşlarıyla 2015 Nobel Kimya Ödülü’nü aldı.' }
 ]; sikKaristir(TEST);
