@@ -88,7 +88,21 @@ var SOZLUK_VERI = [
   { t: 'Protein', d: 'Amino asitlerin peptit bağlarıyla bağlanmasıyla oluşan; yapı elemanı, hormon, enzim, taşıyıcı gibi görevler yapan polimer.', k: '12. sınıf s. 221', s: ['organik-bilesikler#protein', 'protein-sentezi#amino'] },
   { t: 'Polizom (poliribozom)', d: 'Bir mRNA üzerine birden fazla ribozomun tutunmasıyla oluşan yapı.', k: '12. sınıf s. 39', s: ['protein-sentezi#translasyon'] },
   { t: 'Santral dogma', d: 'DNA’daki genetik bilginin [[replikasyon]], [[transkripsiyon]] ve [[translasyon]]la aktarımı.', k: '12. sınıf s. 39', s: ['protein-sentezi#dogma'] },
-  { t: 'Çekirdek poru', d: 'Ökaryot hücrede mRNA’nın çekirdekten sitoplazmaya geçtiği açıklık.', k: '12. sınıf s. 60', s: ['protein-sentezi#transkripsiyon'] }
+  { t: 'Çekirdek poru', d: 'Ökaryot hücrede mRNA’nın çekirdekten sitoplazmaya geçtiği açıklık.', k: '12. sınıf s. 60', s: ['protein-sentezi#transkripsiyon'] },
+
+  // ---- Bitkisel hormonlar (11. sınıf 1.2) ----
+  { t: 'Bitkisel hormon', d: 'Bitki hücreleri arasındaki iletişimi sağlayan kimyasal madde. Aktif büyüme gösteren kök ve gövde uçlarında, tomurcuklarda, tohumlarda, meyvelerde ve genç yapraklarda üretilir; iletim demetleriyle ya da difüzyonla taşınır. Hücre bölünmesini, uzamasını ve farklılaşmasını etkiler: [[oksin]], [[sitokinin]], [[giberellin]], [[absisik asit]], [[etilen]].', k: '11. sınıf s. 24', s: ['bitkisel-hormonlar#nedir'] },
+  { t: 'Oksin', d: 'Büyüme hormonu. Sürgün uçlarında, genç yapraklarda, gelişen meyve ve tohumlarda üretilir; hücre bölünmesini ve boyca uzamayı sağlar. Yan tomurcukları baskılar, ışığa yönelmede ışık almayan tarafta hücre uzamasını artırır, yan kök oluşumunu teşvik eder. Çeliklerin köklendirilmesinde kullanılır.', k: '11. sınıf s. 24', s: ['bitkisel-hormonlar#oksin', 'bitkisel-hormonlar#yonelme', 'koleoptil'] },
+  { t: 'Aken', d: 'Çileğin üzerindeki nokta şeklindeki yapılar. [[Oksin]] üreterek meyvenin normal büyümesini sağlar; akenleri alınmış çilek normal gelişemez.', k: '11. sınıf s. 24', s: ['bitkisel-hormonlar#oksin'] },
+  { t: 'Çelik', d: 'Bitkiden köklendirmek için alınan parça. Köklendirmede [[oksin]] hormonundan yararlanılır.', k: '11. sınıf s. 24', s: ['bitkisel-hormonlar#oksin'] },
+  { t: 'Sitokinin', d: 'Hücre bölünmesini (sitokinez) teşvik eden hormon. Kök, embriyo, büyüyen yaprak ve meyvede üretilir. Yan tomurcuklardan dal oluşumunu uyarır, klorofil sentezini artırır, yaprak ve çiçeklerin yaşlanmasını geciktirir.', k: '11. sınıf s. 25', s: ['bitkisel-hormonlar#sitokinin'] },
+  { t: 'Sitokinez', d: 'Sitoplazma bölünmesi. [[Sitokinin]] hormonu adını sitokinezi teşvik etmesinden alır.', k: '11. sınıf s. 25', s: ['bitkisel-hormonlar#sitokinin', 'mitoz#deney'] },
+  { t: 'Giberellin', d: 'Bitki boyu uzamasında etkili hormon; eksikliğinde bitkiler cüce kalır. Tohumun uyku durumunu ([[dormansi]]) kaldırıp çimlenmeyi başlatır, tomurcuklanma ve çiçeklenmeyi teşvik eder; iri ve çekirdeksiz meyve oluşumunda kullanılır.', k: '11. sınıf s. 25', s: ['bitkisel-hormonlar#giberellin'] },
+  { t: 'Dormansi', d: 'Tohumun uyku durumu. [[Giberellin]] dormansiyi ortadan kaldırır, [[absisik asit]] tohumun uykuda kalmasını sağlar.', k: '11. sınıf s. 25–26', s: ['bitkisel-hormonlar#giberellin'] },
+  { t: 'Absisik asit (ABA)', d: 'Stres altındaki bitkilerin bolca sentezlediği hormon. Kuraklıkta [[stoma]]ların kapanmasına etki ederek su kaybını önler; genellikle büyümeyi engeller, tomurcukları ve tohumu uykuda tutar.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#aba'] },
+  { t: 'Stoma', d: 'Yaprak yüzeyindeki gözenek; iki bekçi hücresi arasında bulunur. Kuraklıkta [[absisik asit]] etkisiyle kapanır.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#aba'] },
+  { t: 'Etilen', d: 'Gaz hâlindeki bitkisel hormon; tüm organlarda, en yoğun yaşlı dokularda ve olgunlaşan meyvelerde üretilir. Meyvelerin olgunlaşmasını ve tatlanmasını sağlar, difüzyonla yayılarak yakındaki meyveleri de olgunlaştırır, yaprak dökülmesini tetikler; stres koşullarında salgısı artar.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#etilen'] },
+  { t: 'Bitki gelişim düzenleyicileri (BGD)', d: 'Tarımda kullanılan, doğal ya da sentetik bitkisel hormonlar. Verimi ve kaliteyi artırmak, meyvelerin olgunlaşmasını sağlamak ya da bozulmasını engellemek için kullanılır; aşırı dozda kullanımı insan sağlığını ve ekosistemi olumsuz etkiler.', k: '11. sınıf s. 26', s: ['bitkisel-hormonlar#tarim'] }
 ];
 
 // Adım adları (sözlükteki sayfa düğmelerinde görünür). Yeni 'id#adım' eklenince buraya da yaz.
@@ -103,6 +117,14 @@ var SOZLUK_ADIM_ADI = {
   'atp#tepkime': 'Ekzergonik ve endergonik',
   'atp#yapi': 'ATP’nin yapısı',
   'biyoteknoloji#gen': 'Gen klonlama',
+  'bitkisel-hormonlar#aba': 'Absisik asit',
+  'bitkisel-hormonlar#etilen': 'Etilen',
+  'bitkisel-hormonlar#giberellin': 'Giberellin',
+  'bitkisel-hormonlar#nedir': 'Bitkisel hormonlar',
+  'bitkisel-hormonlar#oksin': 'Oksin',
+  'bitkisel-hormonlar#sitokinin': 'Sitokinin',
+  'bitkisel-hormonlar#tarim': 'Tarımda hormonlar',
+  'bitkisel-hormonlar#yonelme': 'Işığa yönelme',
   'dna-replikasyonu#catal': 'Replikasyon çatalı',
   'dna-replikasyonu#enzim': 'Görevli enzimler',
   'dna-replikasyonu#modeller': 'Üç eşlenme modeli',

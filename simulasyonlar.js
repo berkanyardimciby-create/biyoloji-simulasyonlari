@@ -41,6 +41,7 @@ const SIMULASYONLAR = [
   { id: "madde-donguleri", baslik: "Madde Döngüleri", aciklama: "Su, karbon ve azot döngüsünde bir halkayı kaldır, sistemin nasıl bozulduğunu gör.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "planlanan" },
 
   // ---- 11. sınıf — 1. Tema: Tepki ----
+  { id: "bitkisel-hormonlar", baslik: "Bitkisel Hormonlar", aciklama: "Oksin, sitokinin, giberellin, absisik asit ve etilen: çilekteki akenler, makasla kesilen tomurcuk, kuraklıkta kapanan stomalar ve kese kâğıdında olgunlaşan muz.", sinif: 11, tema: "tepki", tur: "Deney", durum: "yayinda" },
   { id: "tropizma-nasti", baslik: "Bitkilerde Tropizma ve Nasti Hareketleri", aciklama: "Uyaranın yönüne bağlı yönelimler (ışık, yer çekimi, dokunma, su, kimyasal) ile yönden bağımsız nasti hareketleri: küstüm otu, çiçeklerin açılıp kapanması.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "hazirlaniyor" },
   { id: "koleoptil", baslik: "Koleoptil Yönelme Deneyi", aciklama: "Işığın yönünü değiştir, oksinin bitkiyi nasıl büktüğünü izle.", sinif: 11, tema: "tepki", tur: "Klasik deney", durum: "yayinda" },
   { id: "sinirsel-iletim", baslik: "Sinirsel İletim", aciklama: "Nöronun yapısı, eşik değer ve ya hep ya hiç yasası, aksiyon potansiyeli, miyelinle atlamalı iletim ve sinapsta nörotransmitterin yolculuğu.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },

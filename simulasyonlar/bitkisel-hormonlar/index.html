@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitkisel Hormonlar</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.kitap-metin a{color:var(--s11-yazi);font-weight:700}
+.yonlendir{background:var(--s11-acik);border-left:4px solid var(--s11);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0;max-width:900px}
+.uyari{background:#FBE9E7;border-left:4px solid #C0392B;border-radius:10px;padding:8px 12px;font-size:15px;color:#7A1F14;margin:12px 0 0;max-width:900px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin ul{margin:4px 0 0;padding-left:20px}
+.kitap-metin li{margin-bottom:4px}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.tekrar-gor{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--s11);background:#fff;color:var(--s11-yazi);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.tekrar-gor:hover{background:var(--s11-acik)}
+.teste-don{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:var(--s11);color:#fff;font:inherit;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:none;max-width:calc(100vw - 24px)}
+.teste-don.acik{display:block}
+.teste-don{white-space:nowrap}
+@media (max-width:600px){.teste-don{left:12px;transform:none;font-size:15px;padding:10px 16px;max-width:calc(100vw - 96px)}}
+@keyframes kartVurgu{0%,100%{box-shadow:0 0 0 0 rgba(95,61,196,0)}30%,70%{box-shadow:0 0 0 5px var(--s11)}}
+.kart-vurgu{animation:kartVurgu 1.4s ease 2}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.serit button.bitti::after{content:" ✓";color:#2E7D3A}
+.serit button.on.bitti::after{color:#fff}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:440px}
+#svg-yon{max-height:330px}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 2px 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px}
+.foto{margin:0}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--metin-2);margin-top:8px}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--s11)}
+.kaydir-ad{display:flex;justify-content:space-between;font-size:14.5px;color:var(--metin-3);margin-top:-4px}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:74px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* görsel üzerinde işaretleme */
+.en-kap{position:relative;line-height:0;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;background:#fff}
+.en-kap img{display:block;width:100%;height:auto}
+.halkaci{position:absolute;width:9%;aspect-ratio:1;border:4px solid #C0392B;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.8);animation:nabiz 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes nabiz{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.halka-ad{position:absolute;transform:translate(-50%,6px);background:#fff;border:2px solid #C0392B;color:#7A1F14;font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:2px 9px;white-space:nowrap;pointer-events:none}
+.sabit-ad{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.93);border:2px solid var(--s11);color:var(--s11-yazi);font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:2px 9px;white-space:pre-line;text-align:center;pointer-events:none}
+@media (max-width:600px){.sabit-ad,.halka-ad{font-size:10.5px;padding:1px 5px;border-width:1.5px}.sabit-ad{font-size:9.5px;padding:1px 4px;line-height:1.2}}
+.ust-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.buyuk-yon{display:flex;align-items:center;gap:16px;margin-top:16px;background:var(--s11);color:#fff;text-decoration:none;border-radius:16px;padding:18px 22px;font-size:17px;line-height:1.45;box-shadow:0 4px 14px rgba(78,35,104,.25)}
+.buyuk-yon b{display:block;font-size:clamp(18px,2.2vw,22px);margin-bottom:4px}
+.buyuk-yon:hover{filter:brightness(1.08)}
+.by-simge{font-size:42px;flex:none}.by-ok{font-size:36px;font-weight:800;flex:none;margin-left:auto}
+@media (max-width:560px){.buyuk-yon{padding:14px;gap:10px;font-size:15.5px}.by-simge{font-size:30px}.by-ok{font-size:26px}}
+.dusun-soru{margin:0 0 18px}
+.dusun-soru p.s{font-weight:600;margin:0 0 6px}
+.dusun-soru textarea{width:100%;min-height:96px;box-sizing:border-box;border:2px solid var(--cizgi);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--metin);resize:vertical;background:#fff}
+.dusun-soru textarea:focus{outline:none;border-color:var(--s11)}
+.ornek{background:#E6F4E6;border-left:4px solid #2E7D3A;border-radius:10px;padding:8px 12px;font-size:15.5px;color:#1B3D22;margin-top:8px}
+.ornek ul{margin:4px 0 0;padding-left:20px}.ornek li{margin-bottom:3px}
+.dk{background:#fff;border:1px solid #B2DFB2;border-radius:10px;padding:8px 12px;margin-top:10px}
+.dk-bas{margin:0 0 4px;font-weight:700;color:#1B5326}
+.dk-m{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15.5px;color:var(--metin-2)}
+.dk-m input{width:22px;height:22px;flex:none;accent-color:#2E7D3A;cursor:pointer}
+.dk-puan{margin:4px 0 0;font-weight:700;color:#1B5326;min-height:1.2em}
+.ogr-cevap{background:#fff;border:1px dashed var(--cizgi-2);border-radius:10px;padding:8px 12px;white-space:pre-wrap;font-size:15.5px;color:var(--metin-2);margin:4px 0 0}
+.en-detay{margin-top:12px;border-left:4px solid var(--s11);background:var(--s11-acik);border-radius:10px;padding:10px 14px;font-size:16px;color:var(--metin-2);min-height:3em}
+.en-detay h3{margin:0 0 4px;color:var(--s11-yazi)}
+
+/* hormon kartları */
+.hormon-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.hk{border:2px solid var(--cizgi);border-left:9px solid var(--r);border-radius:12px;background:#fff;padding:8px 12px;text-align:left;cursor:pointer;min-height:44px;font-size:14.5px;color:var(--metin-2);line-height:1.35}
+.hk b{display:block;font-size:17px;color:var(--metin);margin-bottom:2px}
+.hk:hover{border-color:var(--r)}
+
+/* kontrol tablosu */
+.tablo-kap{overflow-x:auto;margin:8px 0 10px}
+table.kt{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+table.kt th,table.kt td{border:1px solid var(--cizgi);padding:0;text-align:center}
+table.kt thead th{font-family:var(--yazi-baslik);font-size:15px;padding:8px 4px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.kt td.gorev{text-align:left;font-weight:600;padding:6px 10px;background:var(--kart-acik)}
+table.kt button{width:100%;min-height:44px;border:0;background:transparent;font-size:22px;font-weight:800;color:var(--s11-yazi);cursor:pointer}
+table.kt td.dogru{background:#D3F0D3}
+table.kt td.kabul{background:#EEF7EE}
+table.kt td.kabul button{color:#5C7A5C}
+table.kt td.eksik{background:#FFE8CC}
+table.kt td.eksik button{color:#D9480F;opacity:.75}
+table.kt td.yanlis{background:#FBE0DC}
+table.kt td.yanlis button{color:#C0392B}
+table.kt td.gorev.satir-eksik{background:#FFE8CC;box-shadow:inset 5px 0 0 #D9480F}
+table.kt td.gorev.satir-ok{background:#E6F4E6;box-shadow:inset 5px 0 0 #2E7D3A}
+table.kt td.gorev.satir-ok::after{content:" ✓";color:#2E7D3A}
+.kt-not{font-size:15px;color:var(--metin-2);margin:6px 0 0;padding-left:20px}
+.kt-not li{margin-bottom:4px}
+
+/* karşılaştırma */
+table.ozet{border-collapse:collapse;width:100%;font-size:15.5px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);white-space:nowrap}
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Bitkisel Hormonlar</h1>
+    <p class="giris">Bitkiler kas ya da sinir sistemi olmadan nasıl büyür, dallanır, kuraklığa karşı kendini korur ve meyvesini olgunlaştırır? Beş bitkisel hormonu kitaptaki deneylerle tanı: çilekteki akenler, makasla kesilen tomurcuk, kapanan stomalar ve kese kâğıdındaki muz.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>🌱 <b>Bu konunun devamı:</b> <a href="../koleoptil/">Koleoptil Yönelme Deneyi</a> (oksin ve ışığa yönelme) · Tropizma ve Nasti Hareketleri <span class="ince">(sayfası hazırlanıyor)</span></span>
+    <span>🔬 <b>Ön bilgi:</b> <a href="../mitoz/">Mitoz Bölünme</a> (hücre bölünmesi ve sitokinez, 12. sınıf)</span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="nedir"><span class="no">2</span>Bitkisel hormonlar</button>
+    <button data-adim="oksin"><span class="no">3</span>Oksin</button>
+    <button data-adim="yonelme"><span class="no">4</span>Işığa yönelme</button>
+    <button data-adim="sitokinin"><span class="no">5</span>Sitokinin</button>
+    <button data-adim="giberellin"><span class="no">6</span>Giberellin</button>
+    <button data-adim="aba"><span class="no">7</span>Absisik asit</button>
+    <button data-adim="etilen"><span class="no">8</span>Etilen</button>
+    <button data-adim="tarim"><span class="no">9</span>Tarımda hormonlar</button>
+    <button data-adim="sonuc"><span class="no">10</span>Sonuç</button>
+    <button data-adim="test"><span class="no">11</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
+    <div class="kart">
+      <div class="iki-ters">
+        <figure class="foto">
+          <div class="en-kap"><img src="sonbahar.webp" alt="Sonbaharda sararmış yapraklarını döken bir ağaç" width="1600" height="900"></div>
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Sonbaharda yaprakların sararması ve dökülmesi hormonlar aracılığıyla gerçekleşir.</figcaption>
+        </figure>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · ÖN DEĞERLENDİRME</span>
+          <p>Sonbaharda ağaç yapraklarının sararması hormonlar aracılığıyla gerçekleşir. Bu hormonlardan bazıları yaprak dökümünü tetikler, bazıları ise yaşamsal faaliyetleri yavaşlatarak ağacı kış koşullarına hazırlar.</p>
+          <p>Çileklerde yeşil olan meyvelerin kırmızıya dönüşmesi hücrelerin hormonlar yoluyla iletişimi sonucu gerçekleşir.</p>
+          <p>Toprağa düşen bir tohum, uygun koşullar oluştuğunda uyarı alır ve çimlenme başlar. Bu sırada bazı hormonlar kök büyümesini desteklerken bazıları gövdenin yukarı doğru uzamasını sağlar. <span class="sayfa-no">(s. 20)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="nedir">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BİTKİSEL HORMONLAR -->
+  <section class="bolum" id="b-nedir">
+    <div class="kart">
+      <h2>Bitkisel hormonlar nerede üretilir?</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="dm-kap">
+            <img src="domates.webp" alt="Kökleri toprak kesitinde görünen, çiçekli ve meyveli bir domates bitkisi" width="1600" height="900">
+            <svg class="ust-svg" id="dm-ust" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Bitkiler sıcaklık, ışık, nem, yer çekimi, gün uzunluğu gibi birçok uyarana tepki gösterir. Bu tepkileri verebilmek ve düzenli büyüyebilmek için hücreleri arasındaki <b>iletişimde</b> <a data-sozluk="Bitkisel hormon">bitki hormonları</a> temel rol oynar. <span class="sayfa-no">(s. 24)</span></p>
+          <p class="ince" style="margin:6px 0">Üretildiği yeri seç:</p>
+          <div class="serit" id="dm-sec"></div>
+          <div class="en-detay" id="dm-detay">Bir yer seç; görselde işaretlensin.</div>
+          <div class="satir" style="margin-top:10px"><button class="dugme ana" id="dm-tasi">▶ Taşınmayı göster</button></div>
+          <div class="lejant" id="dm-lejant" hidden><span><i style="background:#E8590C"></i>iletim demetleriyle taşınan hormon</span><span><i style="background:#B08900"></i>difüzyonla yayılan gaz (etilen)</span></div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p>Bitkisel hormonlar aktif büyüme gösteren <b>kök ve gövde uçlarında, tomurcuklarda, tohumlarda, meyvelerde ve genç yapraklardaki</b> hücrelerde üretilir; <b>iletim demetleriyle veya difüzyonla</b> taşınır. Hormonların bir kısmı <b>üretildiği dokuda</b> etkili olurken bir kısmı ise etkisini <b>taşındığı doku ve organda</b> gösterir. Bitkisel hormonlar genellikle <b>hücre bölünmesini, uzamasını ve farklılaşmasını</b> etkileyerek bitkinin uyaranlara karşı tepki oluşturmasını kontrol eder. <span class="sayfa-no">(s. 24)</span></p>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Beş bitkisel hormon</h2>
+      <p class="ince">Oksin, sitokinin, giberellin, absisik asit ve etilen bitkisel hormonlardır <span class="sayfa-no">(s. 24)</span>. Bir hormona dokun, adımına git.</p>
+      <div class="hormon-kartlar" id="hormon-kartlar"></div>
+    </div>
+    <div class="kart">
+      <h3>Doğru mu, yanlış mı?</h3>
+      <div class="siniflar" id="sinif-nedir"></div>
+      <p class="puan" id="sinif-nedir-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="oksin">Oksine geç →</button></div>
+  </section>
+
+  <!-- 3. OKSİN -->
+  <section class="bolum" id="b-oksin">
+    <div class="kart">
+      <h2>Oksin: büyüme hormonu</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="ck-kap"><img src="cilek.webp" alt="Üç çilek: akenli normal çilek, akenleri alınmış küçük buruşuk çilek, akenleri alınmış ve oksin püskürtülmüş normal büyüklükte çilek" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.4 a gibi.</p>
+          <div class="serit" id="ck-sec" style="margin-top:10px"></div>
+          <div class="en-detay" id="ck-detay">Çilek deneyinin basamaklarını sırayla seç.</div>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p><a data-sozluk="Oksin">Oksin</a> bitkinin <b>sürgün uçlarında, genç yapraklarda, gelişmekte olan meyve ve tohumlarda</b> üretilir. Bu bölgelerde <b>hücre bölünmesini ve hücrelerin boyca uzamasını</b>, böylelikle büyümenin gerçekleşmesini sağlar. Bu nedenle <b>büyüme hormonu</b> olarak adlandırılır. <span class="sayfa-no">(s. 24)</span></p>
+          <ul>
+            <li>Büyüme, gelişme, yapraklanma, çiçek açma, uyarılara karşı yanıt oluşturma, meyve oluşumu gibi süreçlerde görevlidir.</li>
+            <li>Gövdede <b>yan tomurcukların gelişimini engeller</b>; böylece bitki boyuna uzayarak ışıktan en yüksek düzeyde yararlanır.</li>
+            <li>Bitkinin <b>ışığa yönelmesinde</b> etkilidir (4. adım).</li>
+            <li><b>Yan kök oluşumunu</b> teşvik eder ve yer çekimi etkisiyle kökün toprağın içine doğru yönelimini düzenler.</li>
+            <li>Oksin <b>eksikliğinde</b> yapraklar ve meyveler dökülür, <b>fazlalığında</b> ise büyüme yavaşlar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Oksin tarımda</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="kl-kap"><img src="koklendirme.webp" alt="Su dolu iki kavanozda bitki çelikleri: soldakinde kök yok, sağdakinde çok sayıda kök oluşmuş" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.4 b gibi: oksinin hücre uzaması ve büyümesindeki rolü.</p>
+        </div>
+        <div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p>Yaprak ve gövde <a data-sozluk="Çelik">çeliklerinin</a> (bitkiden köklendirmek için alınan parça) <b>köklendirilmesinde</b> ve <b>doku kültürüyle</b> bitki üretiminde oksin hormonundan yararlanılır.</p>
+          <p>Tarım uygulamalarında ticari olarak kullanılan <b>sentetik oksin</b>, <b>çekirdeksiz meyve</b> üretiminde ve <b>yabani otların yok edilmesinde</b> kullanılır. <span class="sayfa-no">(s. 24)</span></p>
+        </div>
+        <div class="kitapdisi"><b>Her çelik dışarıdan oksin ister mi?</b> Asma, kavak, söğüt ve bazı süs bitkilerinin çelikleri ortama oksin eklenmeden de köklenir. Bunun nedeni çeliğin oksinsiz olması değildir: çelikteki tomurcuklar ve genç yapraklar <b>kendi oksinini üretir</b> ve bu miktar köklenme için yeterlidir. Zeytin gibi bazı türlerde ise çeliğin kendi ürettiği oksin yetmez; bu çelikler oksin uygulanmadan çok zor köklenir, oksin uygulanınca köklenir. Fidanlıklarda bu yüzden çeliklere oksin uygulanır.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Oksinin etkisi mi?</h3>
+      <div class="siniflar" id="sinif-oksin"></div>
+      <p class="puan" id="sinif-oksin-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="yonelme">Işığa yönelmeye geç →</button></div>
+  </section>
+
+  <!-- 4. IŞIĞA YÖNELME -->
+  <section class="bolum" id="b-yonelme">
+    <div class="kart">
+      <h2>Oksin ve ışığa yönelme</h2>
+      <div class="iki">
+        <div>
+          <div class="serit" id="yon-sec">
+            <button data-v="-1">☀ Işık soldan</button>
+            <button data-v="0">☀ Işık üstten</button>
+            <button data-v="1" class="on">☀ Işık sağdan</button>
+          </div>
+          <div class="sahne"><svg id="svg-yon" viewBox="430 0 390 420" aria-label="Işığın yönüne göre fidenin ışığa yönelmesi"></svg></div>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA</span>
+            <p>Oksin bitkinin ışığa yönelmesinde etkilidir. Bunu bitkinin <b>ışık almayan tarafında hücre uzamasını ve büyümesini aktifleştirerek</b> yapar. <span class="sayfa-no">(s. 24)</span></p>
+          </div>
+          <div class="durum" id="yon-durum"></div>
+          <div class="biliyor"><b>Dikkat:</b> Işığa yönelmede oksin hücre <b>sayısını</b> değil, hücrelerin <b>boyunu</b> artırır.</div>
+          <div class="yonlendir">➡ Kökün yer çekimine, gövdenin ışığa yönelmesi gibi hareketler <b>Tropizma ve Nasti Hareketleri</b> konusunda (kitap 1.3) işlenir. <span class="ince">(sayfası hazırlanıyor)</span></div>
+        </div>
+      </div>
+      <a class="buyuk-yon" href="../koleoptil/">
+        <span class="by-simge" aria-hidden="true">🌱</span>
+        <span><b>Işığa yönelme Koleoptil Yönelme Deneyi sayfasında ayrıntılı anlatılmaktadır.</b>
+        Oksinin koleoptilin ucunda gölge tarafa geçişini, gölge taraftaki hücrelerin boyca uzamasını ve 1880–1926 arasındaki dört klasik deneyi orada adım adım incele.</span>
+        <span class="by-ok" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sitokinin">Sitokinine geç →</button></div>
+  </section>
+
+  <!-- 5. SİTOKİNİN -->
+  <section class="bolum" id="b-sitokinin">
+    <div class="kart">
+      <h2>Sitokinin: hücre bölünmesi ve dallanma</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="tk-kap"><img src="tepe-kesik.webp" alt="Saksıda iki bitki: soldakinin üst tomurcuğu yerinde ve tek gövdeli, sağdakinin üst kısmı kesilmiş ve yan dallar oluşmuş" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.5 b gibi: üst tomurcuk kesilince sitokinin hormonu etkisiyle yan tomurcuklar büyür.</p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p><a data-sozluk="Sitokinin">Sitokininler</a> bütün bitki dokularında <b>hücre bölünmesini</b> veya <a data-sozluk="Sitokinez">sitokinezi</a> (sitoplazma bölünmesi) teşvik ettiği için bu adı alır. <b>Kök, tohumdaki embriyo, büyümekte olan yaprak ve meyve</b> gibi aktif büyüyen dokularda üretilir. <span class="sayfa-no">(s. 25)</span></p>
+          <ul>
+            <li>Sürgünlerdeki <b>yan tomurcuklarda</b> hücre bölünmesini uyararak bitkinin <b>daha fazla dal</b> oluşturmasında etkisi büyüktür.</li>
+            <li>Hücre büyümesinde, <b>tohumların çimlenmesinde</b>, bazı dokuların gelişiminde ve <b>zarar gören dokuların onarılmasında</b> etkilidir.</li>
+            <li><b>Klorofil sentezi</b> ve kloroplast oluşumunu uyarır.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Üst tomurcuğu kes</h2>
+      <div class="iki">
+        <div>
+          <div class="sahne"><svg id="svg-ap" viewBox="0 0 640 430" aria-label="Üst tomurcuğu kesilen bitkide yan tomurcukların büyümesi"></svg></div>
+          <div class="satir" style="margin-top:10px"><button class="dugme ana" id="ap-kes">✂ Üst tomurcuğu kes</button><button class="dugme" id="ap-sifir">↺ Baştan</button></div>
+          <div class="lejant"><span><i style="background:#E8590C"></i>oksin</span><span><i style="background:#1971C2"></i>sitokinin</span></div>
+        </div>
+        <div>
+          <div class="durum" id="ap-durum"></div>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA</span>
+            <p>Oksin, gövdede yan tomurcukların gelişimini engeller; böylece bitki boyuna uzar. <span class="sayfa-no">(s. 24)</span></p>
+            <p>Üst tomurcuk kesilince sitokinin hormonu etkisiyle yan tomurcuklar büyür. <span class="sayfa-no">(Görsel 1.2.5 b, s. 25)</span></p>
+          </div>
+          <div class="kitapdisi">Bahçıvanlar daha gür bir bitki elde etmek için bitkinin ucunu bu yüzden keser (budama).</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Yaşlanmayı geciktirir</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="gl-kap"><img src="kesme-cicek.webp" alt="İki vazoda birer gül: soldaki solmuş ve sarkmış, sağdaki taze ve dik" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p>Sitokinin <b>yaprakların ve çiçeklerin yaşlanmasını geciktirerek</b> daha uzun süre canlı ve taze kalmalarını sağlar. Bu yüzden <b>çiçekçiler</b> kesilmiş çiçeklerin raf ömrünü uzatmak için sitokinin kullanır.</p>
+          <p>Tarımda sitokinin, <b>meyve tutulumunu artırmak</b>, meyvelerin <b>irileşmesini</b> sağlamak ve daha kaliteli ürünler elde etmek için kullanılır. <span class="sayfa-no">(s. 25)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Sitokininin etkisi mi?</h3>
+      <div class="siniflar" id="sinif-sito"></div>
+      <p class="puan" id="sinif-sito-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="giberellin">Giberelline geç →</button></div>
+  </section>
+
+  <!-- 6. GİBERELLİN -->
+  <section class="bolum" id="b-giberellin">
+    <div class="kart">
+      <h2>Giberellin: boy uzaması ve çimlenme</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="mu-kap"><img src="muz-uzum.webp" alt="Solda cüce ve uzun iki muz ağacı, sağda küçük taneli ve iri taneli iki salkım çekirdeksiz üzüm" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.6 gibi.</p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p><a data-sozluk="Giberellin">Giberellinler</a> bitki boyu uzamasında etkili büyük bir hormon grubudur. Bitkilerin <b>tohumlarında, tomurcuklarında, genç yapraklarında ve köklerinde</b> üretilir. <span class="sayfa-no">(s. 25)</span></p>
+          <ul>
+            <li>Etkileri: <b>tohum çimlenmesinin başlatılması</b>, meyvelerin gelişmesi, hücre bölünmesinin uyarılması ve <b>gövde boyunun uzaması</b>.</li>
+            <li>Giberellin <b>eksikliğinde bitkiler cüce kalır</b>.</li>
+            <li>Tohumun uyku durumunu (<a data-sozluk="Dormansi">dormansi</a>) ortadan kaldırıp çimlenmesini sağlar; <b>tomurcuklanma ve çiçeklenmeyi</b> teşvik eder.</li>
+            <li>Bazı meyvelerin büyüklüğünün artırılmasında ve <b>çekirdeksiz meyve</b> oluşumunda etkilidir. Örneğin çekirdeksiz üzüm salkımı tanelerinin seyreltilmesinde ve <b>tane büyüklüğünün artırılmasında</b> kullanılır.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Tohum uyusun mu, çimlensin mi?</h2>
+      <div class="iki">
+        <div>
+          <div class="en-kap" id="fs-kap"><img src="fasulye.webp" alt="Toprak kesitinde iki fasulye tohumu: soldaki kapalı ve uykuda, sağdaki çimlenmiş, kökü ve filizi çıkmış" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <div class="serit" id="tr-sec">
+            <button data-v="1" class="on">🌤 Uygun koşullar</button>
+            <button data-v="-1">🥶 Soğuk, kurak koşullar</button>
+          </div>
+          <div class="sahne"><svg id="svg-tr" viewBox="0 0 700 330" aria-label="Giberellin ve absisik asit terazisi: tohumun uyku ya da çimlenme durumu"></svg></div>
+          <div class="durum" id="tr-durum"></div>
+          <p class="ince" style="margin:6px 0 0"><span class="kd-etiket">kitapta yok</span> Terazi bir benzetmedir; kitap iki hormonun zıt etkisini anlatır (s. 25–27).</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Giberellinin etkisi mi?</h3>
+      <div class="siniflar" id="sinif-gib"></div>
+      <p class="puan" id="sinif-gib-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="aba">Absisik aside geç →</button></div>
+  </section>
+
+  <!-- 7. ABSİSİK ASİT -->
+  <section class="bolum" id="b-aba">
+    <div class="kart">
+      <h2>Absisik asit (ABA): stres hormonu</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="st-kap"><img src="stoma.webp" alt="Mikroskop görüntüsü gibi iki stoma: solda bekçi hücreleri arasında açık gözenek, sağda kapanmış gözenek" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.7 a gibi: absisik asit etkisi ile stomanın kapanması.</p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p><a data-sozluk="Absisik asit">Absisik asit</a>, <b>stres altındaki bitkilerin bolca sentezlediği</b> bir hormondur. Yaprak, kök, gövde ve yeşil meyveler dâhil olmak üzere <b>plastit içeren hücrelerin</b> çoğunda üretilir. <span class="sayfa-no">(s. 26)</span></p>
+          <ul>
+            <li>Absisik asitin etkisiyle bitkilerde <b>kuraklığa karşı tepki</b> oluşur. Su stresinde absisik asit miktarı büyük oranda artar.</li>
+            <li>Kuraklıkta yaprak yüzeyindeki gözeneklerin (<a data-sozluk="Stoma">stoma</a>) <b>kapanmasına</b> etki ederek su kaybının önlenmesinde rol oynar.</li>
+            <li>Genellikle <b>büyümeyi engelleyen</b> hormondur.</li>
+            <li>Uygun olmayan koşullarda <b>tomurcukların uyanmasının önüne geçer</b> ve <b>tohumun uykuda kalmasını</b> sağlayıp çimlenmeye engel olur.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Toprak kururken yaprakta ne olur?</h2>
+      <div class="iki">
+        <div>
+          <div class="sahne"><svg id="svg-aba" viewBox="0 0 860 400" aria-label="Topraktaki su azaldıkça absisik asit artar ve stoma kapanır"></svg></div>
+          <label for="aba-nem" class="ince">Topraktaki su</label>
+          <input type="range" id="aba-nem" min="0" max="100" value="85">
+          <div class="kaydir-ad"><span>kuraklık</span><span>bol su</span></div>
+        </div>
+        <div>
+          <div class="durum" id="aba-durum"></div>
+          <p class="ince" style="margin:8px 0 0"><span class="kd-etiket">kitapta yok</span> Mor gösterge bitkideki <b>absisik asit miktarını</b> gösterir: toprak kurudukça yükselir. Gösterge ve su buharı damlacıkları temsilîdir; sayısal değer ezberlenmez.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Kışın tomurcuklar neden açmaz?</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap"><img src="tomurcuk.webp" alt="Kışın kırağı tutmuş bir dalda kapalı, uykudaki tomurcuklar" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.7 b gibi: absisik asit düşük sıcaklıkta bitki tomurcuklarının uykuda kalmasını sağlar.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Giberellin ve absisik asidin zıt etkileri</h3>
+          <div class="tablo-kap"><table class="ozet">
+            <thead><tr><th></th><th>Giberellin</th><th>Absisik asit</th></tr></thead>
+            <tbody>
+              <tr><th>Tohum</th><td>Uykuyu (dormansi) kaldırır, <b>çimlenmeyi başlatır</b></td><td><b>Tohumu uykuda tutar</b>, çimlenmeyi engeller</td></tr>
+              <tr><th>Tomurcuk</th><td>Tomurcuklanma ve çiçeklenmeyi teşvik eder</td><td>Uygun olmayan koşulda <b>tomurcukların uyanmasını önler</b></td></tr>
+              <tr><th>Büyüme</th><td>Gövde boyunu uzatır</td><td>Genellikle <b>büyümeyi engeller</b></td></tr>
+            </tbody>
+          </table></div>
+          <p class="sayfa-no" style="margin-top:6px">Kitap s. 25–26; Kontrol Noktası 3. soru (s. 27)</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Giberellin mi, absisik asit mi?</h3>
+      <div class="siniflar" id="sinif-aba"></div>
+      <p class="puan" id="sinif-aba-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="etilen">Etilene geç →</button></div>
+  </section>
+
+  <!-- 8. ETİLEN -->
+  <section class="bolum" id="b-etilen">
+    <div class="kart">
+      <h2>Etilen: gaz hâlindeki hormon</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="mo-kap"><img src="muz-olgunlasma.webp" alt="Yeşilden kahverengiye beş olgunlaşma evresinde muz" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.8 a gibi: etilenin muzun olgunlaşmasına etkisi.</p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p><a data-sozluk="Etilen">Etilen</a>, <b>gaz hâlinde</b> bulunan ve <b>tüm bitki organlarında</b> sentezlenen bir hormondur. En yoğun üretimi <b>yaşlı dokularda</b> ve <b>olgunlaşmakta olan meyvelerde</b> gerçekleşir. <span class="sayfa-no">(s. 26)</span></p>
+          <ul>
+            <li>Meyvelerde <b>olgunlaşmayı ve tatlanmayı</b> sağlayan başlıca etkendir. Hücre çeperinin enzimlerle parçalanması meyvenin <b>yumuşamasını</b>, nişastanın hidrolizi ise <b>tatlanmasını</b> sağlar.</li>
+            <li>Gaz olduğundan ortama <b>difüzyonla yayılır</b> ve yakınındaki <b>diğer meyvelerin de olgunlaşmasını hızlandırır</b>.</li>
+            <li>Olgunlaşma tamamlandıktan sonra etilen üretimi devam ederse hücreler yaşlanarak ölür ve mikroorganizmaların etkisiyle meyve <b>çürümeye</b> başlar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Manavın muzları</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="km-kap"><img src="kese-muz.webp" alt="Masada açıkta duran yeşil muz salkımı ve kese kâğıdı içinde sararmış muzlar" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · KONTROL NOKTASI 2</span>
+          <p>Bir manav, yeni gelen yeşil muzları satışa çıkarmadan önce olgunlaştırmak istiyor. <b>Kese kâğıdında</b> bekletilen muzların açıkta bırakılan muzlara göre <b>daha çabuk olgunlaştıklarını</b> fark eden manav, bu yöntemle yeşil muzları daha erken satışa sunmaya başlıyor. <span class="sayfa-no">(s. 27)</span></p>
+          <p><b>Neden?</b> Aşağıdaki deneyde günleri ilerlet ve etilenin nereye gittiğini izle.</p>
+        </div>
+      </div>
+      <div class="sahne" style="margin-top:12px"><svg id="svg-eti" viewBox="0 0 920 360" aria-label="Dört düzenekte muzun olgunlaşması: açıkta, kese kâğıdında, kesede olgun elmayla, etilen engelleyici maddeyle"></svg></div>
+      <div class="satir" style="margin-top:8px"><button class="dugme ana" id="eti-oynat">▶ Günleri ilerlet</button><span class="puan" id="eti-gun" style="font-size:18px"></span></div>
+      <input type="range" id="eti-kay" min="0" max="1000" value="0" aria-label="Gün">
+      <div class="kaydir-ad"><span>1. gün</span><span>8. gün</span></div>
+      <div class="durum" id="eti-durum"></div>
+      <p class="ince" style="margin:6px 0 0"><span class="kd-etiket">kitapta yok</span> Gün sayıları ve olgunlaşma hızları temsilîdir. Kitapta olanlar: etilen difüzyonla yayılır, yakındaki meyveleri olgunlaştırır; depolarda etilen verilerek olgunlaştırma, etilen üretimini engelleyen maddelerle geciktirme (s. 26).</p>
+      <div class="lejant"><span><i style="background:#B08900"></i>etilen gazı</span></div>
+    </div>
+    <div class="kart">
+      <h2>Stres ve yaprak dökümü</h2>
+      <div class="iki-ters">
+        <div>
+          <div class="en-kap" id="sb-kap"><img src="sonbahar.webp" alt="Sonbaharda sararmış yapraklarını döken ağaç" width="1600" height="900"></div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2.8 b gibi: etilen etkisi ile yaprakların dökülmesi.</p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA</span>
+          <p>Henüz olgunlaşmamış yeşil meyveler, depolarda <b>etilen gazı verilerek</b> olgunlaştırılabilir. Buna karşılık <b>etilen üretimini engelleyen maddeler</b> kullanılarak meyvelerin olgunlaşması ve çürümesi geciktirilebilir.</p>
+          <p><b>Kuraklık, yaralanma, enfeksiyon, donma, su baskını</b> gibi stres koşulları etilen salgısını artırır. Bu durumlarda bitkide büyüme ve metabolizma hızı yavaşlar. Etilen aynı zamanda <b>yaprak dökülmesini</b> de tetikler. <span class="sayfa-no">(s. 26)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Etilenin etkisi mi?</h3>
+      <div class="siniflar" id="sinif-eti"></div>
+      <p class="puan" id="sinif-eti-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="tarim">Tarımda hormonlara geç →</button></div>
+  </section>
+
+  <!-- 9. TARIM -->
+  <section class="bolum" id="b-tarim">
+    <div class="kart">
+      <h2>Tarımda kullanılan hormonlar</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA</span>
+        <p><a data-sozluk="Bitki gelişim düzenleyicileri">Bitki gelişim düzenleyicileri (BGD)</a> olarak adlandırılan hormonlar bitkilerde hem <b>doğal olarak üretilir</b> hem de <b>sentetik yolla</b> elde edilir. Hormonlar tarımda:</p>
+        <ul>
+          <li>bitkilerin büyümesini teşvik etmek, verimi ve kaliteyi artırmak,</li>
+          <li>yetersiz koşullarda ürün elde etmek,</li>
+          <li>meyvelerin nakliye ve depolama sırasında olgunlaşmasını sağlamak ya da bozulmalarını engellemek,</li>
+          <li>bitkilerin hastalıklara ve zararlılara karşı dayanıklılığını artırmak amacıyla kullanılır.</li>
+        </ul>
+        <p class="uyari" style="margin-top:8px">Bitki gelişim düzenleyicilerinin <b>aşırı dozda kullanımı</b> gibi yanlış uygulamaların <b>insan sağlığını ve ekosistemi olumsuz etkileyeceği</b> öngörülmektedir. <span class="sayfa-no">(s. 26)</span></p>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Kim hangi hormonu kullanır?</h2>
+      <p class="ince">Her durumda kullanılacak hormonu seç.</p>
+      <div class="siniflar" id="sinif-tarim"></div>
+      <p class="puan" id="sinif-tarim-puan"></p>
+    </div>
+    <div class="kart">
+      <h3>Düşün, tartış</h3>
+      <p class="ince" style="margin:0 0 8px">Kitaptaki soruları cevapla. Yazdıkların sonuç adımında örnek cevapla yan yana gösterilir.</p>
+      <div id="dusun"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 10. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve öğrendiklerin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Düşün, tartış: senin cevabın ve örnek cevap</h2>
+      <div class="karsilastir" id="dusun-sonuc"></div>
+    </div>
+    <div class="kart">
+      <h2>Hormon Kontrol Tablosu</h2>
+      <p class="ince">Kitaptaki Kontrol Noktası 1 (s. 27): her görevin hangi hormonlara ait olduğunu işaretle (birden fazla olabilir), sonra kontrol et.</p>
+      <div class="tablo-kap"><table class="kt" id="kt"></table></div>
+      <div class="satir"><button class="dugme ana" id="kt-kontrol">Kontrol et</button><button class="dugme" id="kt-goster">Cevapları göster</button><button class="dugme" id="kt-sifir">↺ Temizle</button></div>
+      <p class="puan" id="kt-puan"></p>
+      <div class="lejant" id="kt-lejant" hidden><span><i style="background:#D3F0D3;border:1px solid #2E7D3A"></i>doğru</span><span><i style="background:#FFE8CC;border:1px solid #D9480F"></i>eksik (satır adı turuncu)</span><span><i style="background:#FBE0DC;border:1px solid #C0392B"></i>yanlış</span><span><i style="background:#EEF7EE;border:1px solid #8AB38A"></i>işaretlenebilir, yanlış sayılmaz</span></div>
+      <ul class="kt-not" id="kt-not"></ul>
+    </div>
+    <div class="kart">
+      <h2>Özetle</h2>
+      <ul class="metin">
+        <li>Bitkisel hormonlar hücreler arası <b>iletişimi</b> sağlar; aktif büyüyen kök ve gövde uçlarında, tomurcuk, tohum, meyve ve genç yapraklarda üretilir; <b>iletim demetleriyle ya da difüzyonla</b> taşınır.</li>
+        <li><b>Oksin:</b> hücre bölünmesi ve boyca uzama (büyüme hormonu), ışığa yönelme, yan tomurcukları baskılama, yan kök, çelik köklendirme; sentetik oksin çekirdeksiz meyve ve yabani ot.</li>
+        <li><b>Sitokinin:</b> hücre bölünmesi (sitokinez), yan dal oluşumu, klorofil sentezi, yaşlanmayı geciktirme (kesme çiçek), meyve tutumu.</li>
+        <li><b>Giberellin:</b> gövde boyu uzaması (eksikliğinde cücelik), dormansiyi kaldırıp çimlenme, çiçeklenme, iri ve çekirdeksiz meyve.</li>
+        <li><b>Absisik asit:</b> stres hormonu; kuraklıkta stomaları kapatır, tohum ve tomurcukları uykuda tutar, büyümeyi engeller. Giberellinle zıt etkilidir.</li>
+        <li><b>Etilen:</b> gaz; meyve olgunlaşması ve tatlanması, yakındaki meyveleri de olgunlaştırır, stresle artar, yaprak dökümünü tetikler.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 11. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji (TYMM) · 1. Tema: Tepki · B) Bitkilerde Tepki · 1.2 Bitkisel Hormonların Etkileri, s. 20–27. Kavramlar ve sayfa numaraları MEB ders kitabına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; şemalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function f(v) { return Math.round(v * 10) / 10; }
+function cl(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); }
+function yum(t) { t = cl(t); return t * t * (3 - 2 * t); }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function ok(x1, y1, x2, y2, renk, kal, uc) {
+  var a = Math.atan2(y2 - y1, x2 - x1), u = uc || 14;
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2 - Math.cos(a) * 8) + '" y2="' + f(y2 - Math.sin(a) * 8) + '" stroke="' + renk + '" stroke-width="' + (kal || 4) + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - .45)) + ',' + f(y2 - u * Math.sin(a - .45)) + ' ' + f(x2 - u * Math.cos(a + .45)) + ',' + f(y2 - u * Math.sin(a + .45)) + '" fill="' + renk + '"/>';
+}
+function hex2(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+function mix(a, b, t) { t = cl(t); var x = hex2(a), y = hex2(b); return 'rgb(' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t); }).join(',') + ')'; }
+function nokta(x, y, r, renk, op) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + renk + '" stroke="#fff" stroke-width="' + f(r * .35) + '"' + (op != null ? ' opacity="' + f(op) + '"' : '') + '/>'; }
+function yaprak(x, y, aci, boy, dolgu, kenar) {
+  var r = aci * Math.PI / 180, cx = x + Math.cos(r) * boy / 2, cy = y + Math.sin(r) * boy / 2, k = kenar || '#2B8A3E';
+  return '<ellipse cx="' + f(cx) + '" cy="' + f(cy) + '" rx="' + f(boy / 2) + '" ry="' + f(boy / 4.4) + '" transform="rotate(' + f(aci) + ' ' + f(cx) + ' ' + f(cy) + ')" fill="' + dolgu + '" stroke="' + k + '" stroke-width="2.5"/>' +
+    '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + Math.cos(r) * boy * .9) + '" y2="' + f(y + Math.sin(r) * boy * .9) + '" stroke="' + k + '" stroke-width="1.5" opacity=".55"/>';
+}
+var OKS = '#E8590C', SIT = '#1971C2', GIB = '#D6336C', ABA = '#5F3DC4', ETI = '#B08900';
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor) tekrarGorDugmesi(d, q.gor, no);
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+
+/* Görsel üzerinde halka işaretleri: [x, y, w, h, ad] (yüzde); w=0 → varsayılan boy */
+function halkaKoy(kapSel, noktalar) {
+  var kap = $(kapSel); kap.querySelectorAll('.halkaci,.halka-ad').forEach(function (h) { h.remove(); });
+  noktalar.forEach(function (p) {
+    var h = document.createElement('span'); h.className = 'halkaci'; h.style.left = p[0] + '%'; h.style.top = p[1] + '%';
+    if (p[2]) { h.style.width = p[2] + '%'; h.style.height = p[3] + '%'; h.style.aspectRatio = 'auto'; }
+    kap.appendChild(h);
+    if (p[4]) { var e = document.createElement('span'); e.className = 'halka-ad'; e.textContent = p[4]; e.style.left = p[0] + '%'; e.style.top = (p[1] + (p[3] || 9) / 2) + '%'; kap.appendChild(e); }
+  });
+}
+/* Görsel üzerinde sabit etiketler: [x, y, ad] (yüzde) */
+function etiketKoy(kapSel, liste) {
+  var kap = $(kapSel);
+  liste.forEach(function (p) { var e = document.createElement('span'); e.className = 'sabit-ad'; e.textContent = p[2]; e.style.left = p[0] + '%'; e.style.top = p[1] + '%'; kap.appendChild(e); });
+}
+/* Düğme şeridi + görselde halka + açıklama */
+function secimKur(seritSel, kapSel, detaySel, liste, cb) {
+  var serit = $(seritSel);
+  liste.forEach(function (x, i) {
+    var b = document.createElement('button'); b.textContent = x.ad;
+    b.addEventListener('click', function () {
+      serit.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); }); b.classList.add('bitti');
+      halkaKoy(kapSel, x.n);
+      $(detaySel).innerHTML = '<h3>' + x.ad + '</h3>' + x.m;
+      if (cb) cb(i);
+    });
+    serit.appendChild(b);
+  });
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  donusGuncelle();
+}
+
+/* Yanlış cevaptan konunun anlatıldığı karta git, sonra teste dön */
+var testeDonus = null; // { el: soru kutusu, no: soru numarası, ad: dönülecek adım }
+function adimAdi(ad) { var b = document.querySelector('.adimlar button[data-adim="' + ad + '"]'); return b ? b.textContent.replace(/^\s*\d+\s*/, '').trim() : ad; }
+function kartaKay(el, kayEl) {
+  if (!el) return;
+  document.querySelectorAll('.kart-vurgu').forEach(function (x) { x.classList.remove('kart-vurgu'); });
+  setTimeout(function () {
+    (kayEl || el).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    void el.offsetWidth; el.classList.add('kart-vurgu');
+    el.addEventListener('animationend', function () { el.classList.remove('kart-vurgu'); }, { once: true });
+  }, 80);
+}
+function tekrarGorDugmesi(soruEl, gor, no) {
+  var b = document.createElement('button'); b.className = 'tekrar-gor'; b.type = 'button';
+  b.innerHTML = '📖 Bu konuyu tekrar gör: ' + adimAdi(gor[0]);
+  b.addEventListener('click', function () {
+    testeDonus = { el: soruEl, no: no, ad: aktifBolum };
+    adimaGit(gor[0]);
+    var hedef = gor[1] ? document.querySelector(gor[1]) : null;
+    kartaKay(hedef ? hedef.closest('.kart') : null, hedef);
+  });
+  soruEl.querySelector('.geri-yer').appendChild(b);
+}
+function donusGuncelle() {
+  var b = document.getElementById('teste-don'); if (!b) return;
+  var goster = testeDonus && aktifBolum !== testeDonus.ad;
+  b.classList.toggle('acik', !!goster);
+  if (goster) b.textContent = '← Teste dön (' + testeDonus.no + '. soru)';
+}
+(function () {
+  var b = document.createElement('button'); b.id = 'teste-don'; b.className = 'teste-don'; b.type = 'button';
+  b.addEventListener('click', function () { if (!testeDonus) return; var t = testeDonus; adimaGit(t.ad); kartaKay(t.el); });
+  document.body.appendChild(b);
+})();
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* Sürekli çizim döngüsü: yalnız açık bölümün animasyonu çizilir */
+var CANLI = {};
+(function dongu() { var fn = CANLI[aktifBolum]; if (fn) fn(); requestAnimationFrame(dongu); })();
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Torbadaki elmaların arasında çürük bir elma var. Çürük elma torbadan çıkarılmazsa diğer elmalara ne olur?',
+    c: ['Hiçbir şey olmaz', 'Diğer elmalar da daha çabuk olgunlaşır ve çürür', 'Diğer elmaların olgunlaşması yavaşlar', 'Diğer elmalar yeniden yeşillenir'], d: 1,
+    a: 'Olgunlaşan ve çürüyen meyveler gaz hâlindeki etilen hormonunu üretir. Etilen difüzyonla yayılır ve yakındaki meyvelerin de olgunlaşmasını hızlandırır.', git: 'etilen' },
+  { s: 'Bir bitkinin en üstteki tomurcuğu kesilirse ne olur?',
+    c: ['Bitki kurur', 'Bitki daha hızlı boyuna uzar', 'Yan tomurcuklar büyür, bitki dallanır', 'Bitki çiçek açamaz'], d: 2,
+    a: 'Üst tomurcuktan gelen oksin yan tomurcukların gelişimini engeller. Üst tomurcuk kesilince sitokinin hormonu etkisiyle yan tomurcuklar büyür ve bitki dallanır.', git: 'sitokinin' },
+  { s: 'Kuraklıkta bir bitki yapraklarından su kaybını nasıl azaltır?',
+    c: ['Yapraklarındaki gözenekleri (stomaları) kapatır', 'Kökleriyle havadan su alır', 'Daha çok fotosentez yapar', 'Hiçbir şey yapamaz'], d: 0,
+    a: 'Su stresinde absisik asit miktarı büyük oranda artar ve stomaların kapanmasına etki ederek su kaybını önler.', git: 'aba' },
+  { s: 'Çileğin üzerindeki küçük sarı noktalar (akenler) koparılırsa çilek ne olur?',
+    c: ['Daha hızlı büyür', 'Normal gelişir, değişmez', 'Normal gelişimini tamamlayamaz', 'Hemen olgunlaşır'], d: 2,
+    a: 'Akenler oksin üreterek meyvenin normal büyümesini sağlar. Akenleri alınmış çilek normal gelişemez; akensiz çileğe oksin püskürtülürse gelişme normale döner.', git: 'oksin' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('nedir'); });
+
+/* =====================================================================
+   2. BİTKİSEL HORMONLAR (domates görseli)
+   ===================================================================== */
+secimKur('#dm-sec', '#dm-kap', '#dm-detay', [
+  { ad: 'Kök ve gövde uçları', n: [[50.6, 6, 6, 10.7], [50, 94, 6, 10.7], [37.5, 80, 6, 10.7], [64.5, 79, 6, 10.7]], m: 'Aktif büyüme gösteren <b>gövde (sürgün) ucunda</b> ve <b>kök uçlarında</b> üretilir.' },
+  { ad: 'Tomurcuklar', n: [[50.4, 11, 4, 7.1, 'gövde ucu'], [55.8, 26.8, 4, 7.1, 'dal ucu'], [39.1, 36.4, 4, 7.1, 'dal ucu']], m: '<b>Gövdenin ucundaki</b> ve <b>dal uçlarındaki</b> tomurcuklarda üretilir.' },
+  { ad: 'Genç yapraklar', n: [[46.5, 10, 6, 10.7], [55.5, 10, 6, 10.7]], m: 'Gövdenin ucuna yakın, yeni gelişen açık yeşil <b>genç yapraklarda</b> üretilir.' },
+  { ad: 'Meyveler', n: [[56, 52.5, 7, 12.4], [52.5, 47, 6, 10.7]], m: 'Gelişmekte olan ve olgunlaşan <b>meyvelerde</b> üretilir.' },
+  { ad: 'Tohumlar', n: [[61.2, 56, 6, 10.7, 'tohumlar']], m: 'Ortadan kesilmiş domatesteki <b>tohumlarda</b> üretilir.' }
+]);
+var dmTasi = false;
+$('#dm-tasi').addEventListener('click', function () {
+  dmTasi = !dmTasi; this.textContent = dmTasi ? '⏸ Taşınmayı gizle' : '▶ Taşınmayı göster';
+  $('#dm-lejant').hidden = !dmTasi;
+  if (!dmTasi) $('#dm-ust').innerHTML = '';
+  else $('#dm-detay').innerHTML = '<h3>Taşınma</h3>Turuncu noktalar gövde ucunda üretilen bir hormonun <b>iletim demetleriyle</b> aşağı taşınmasını, sarı noktalar meyveden çıkan gaz hâlindeki <b>etilenin difüzyonla</b> yayılmasını gösterir. Hormonların bir kısmı üretildiği yerde, bir kısmı taşındığı yerde etki eder. <span class="sayfa-no">(s. 24, 26)</span>';
+});
+CANLI.nedir = function () {
+  if (!dmTasi) return;
+  var now = performance.now() / 1000, s = '', i, p;
+  // gövde boyunca (görselde x ≈ %50.5) uçtan köke
+  for (i = 0; i < 9; i++) {
+    p = (now * .1 + i / 9) % 1;
+    var y = 8 + p * 76, x = 80.6 - (y > 60 ? (y - 60) * .03 : 0);
+    s += nokta(x, y, 1.3, OKS, p < .06 ? p / .06 : 1);
+  }
+  // meyveden etilen
+  for (i = 0; i < 10; i++) {
+    p = (now * .22 + i / 10) % 1; var a = i * 2.4;
+    s += nokta(96 + Math.cos(a) * (4 + p * 16), 49 + Math.sin(a) * (4 + p * 12) - p * 6, 1.1, ETI, 1 - p);
+  }
+  $('#dm-ust').innerHTML = s;
+};
+
+var HORMON = [
+  { k: 'oksin', ad: 'Oksin', r: OKS, m: 'Büyüme hormonu: hücre bölünmesi ve boyca uzama, ışığa yönelme, köklenme.' },
+  { k: 'sitokinin', ad: 'Sitokinin', r: SIT, m: 'Hücre bölünmesi (sitokinez), yan dal oluşumu, yaşlanmayı geciktirme.' },
+  { k: 'giberellin', ad: 'Giberellin', r: GIB, m: 'Gövde boyunun uzaması, tohumun çimlenmesi, iri ve çekirdeksiz meyve.' },
+  { k: 'aba', ad: 'Absisik asit', r: ABA, m: 'Stres hormonu: kuraklıkta stomaları kapatır, tohumu ve tomurcuğu uykuda tutar.' },
+  { k: 'etilen', ad: 'Etilen', r: ETI, m: 'Gaz hâlinde: meyvelerin olgunlaşması, yaprak dökümü.' }
+];
+HORMON.forEach(function (h) {
+  var b = document.createElement('button'); b.className = 'hk'; b.style.setProperty('--r', h.r);
+  b.innerHTML = '<b>' + h.ad + '</b>' + h.m;
+  b.addEventListener('click', function () { adimaGit(h.k); });
+  $('#hormon-kartlar').appendChild(b);
+});
+siniflayici('#sinif-nedir', '#sinif-nedir-puan', [
+  ['Bitkisel hormonlar bitki hücreleri arasındaki iletişimi sağlar.', 'd', 'Bitkiler tepki verebilmek ve düzenli büyüyebilmek için hücreleri arasındaki iletişime ihtiyaç duyar; bunda hormonlar temel rol oynar.'],
+  ['Bitkisel hormonlar yalnızca yapraklarda üretilir.', 'y', 'Kök ve gövde uçlarında, tomurcuklarda, tohumlarda, meyvelerde ve genç yapraklarda üretilir.'],
+  ['Hormonlar iletim demetleriyle ya da difüzyonla taşınır.', 'd', 'Kitap s. 24.'],
+  ['Bütün hormonlar yalnızca üretildikleri dokuda etki gösterir.', 'y', 'Bir kısmı üretildiği dokuda, bir kısmı ise taşındığı doku ve organda etkili olur.'],
+  ['Hormonlar hücre bölünmesini, uzamasını ve farklılaşmasını etkiler.', 'd', 'Böylece bitkinin uyaranlara karşı tepki oluşturmasını kontrol eder.']
+], [['d', 'Doğru'], ['y', 'Yanlış']]);
+
+/* =====================================================================
+   3. OKSİN
+   ===================================================================== */
+etiketKoy('#ck-kap', [[20.5, 89, 'Normal çilek'], [50, 89, 'Akenleri\nalınmış'], [79.5, 89, 'Akenleri alınmış\n+ oksin']]);
+secimKur('#ck-sec', '#ck-kap', '#ck-detay', [
+  { ad: '1. Normal çilek', n: [[20.5, 49, 27, 66]], m: 'Çileğin üzerindeki nokta şeklindeki yapılara <a data-sozluk="Aken">aken</a> denir. Akenler <b>oksin üreterek</b> meyvenin normal büyümesini sağlar. <span class="sayfa-no">(s. 24)</span>' },
+  { ad: '2. Akenleri alınmış', n: [[50, 54, 22, 52]], m: 'Akenleri alınmış çilekte oksin üretilemez; çilek <b>normal gelişimini tamamlayamaz</b>, küçük ve buruşuk kalır. <span class="sayfa-no">(s. 24)</span>' },
+  { ad: '3. Oksin püskürtülmüş', n: [[79.5, 50, 26, 64]], m: 'Akensiz çileğe <b>oksin püskürtülürse</b> büyüme ve gelişme <b>normale döner</b>. Demek ki çileğin büyümesini sağlayan akenlerin kendisi değil, ürettikleri oksindir. <span class="sayfa-no">(s. 24)</span>' }
+]);
+etiketKoy('#kl-kap', [[31, 92, 'Oksin bulunmayan ortam'], [68.5, 92, 'Oksin bulunan ortam']]);
+siniflayici('#sinif-oksin', '#sinif-oksin-puan', [
+  ['Çeliklerin köklendirilmesi', 'e', 'Yaprak ve gövde çeliklerinin köklendirilmesinde oksinden yararlanılır.'],
+  ['Yan tomurcukların gelişiminin engellenmesi', 'e', 'Oksin yan tomurcukların gelişimini engeller; bitki boyuna uzar.'],
+  ['Kuraklıkta stomaların kapanması', 'h', 'Bu absisik asitin etkisidir.'],
+  ['Meyvelerin olgunlaşıp tatlanması', 'h', 'Bu etilenin etkisidir.'],
+  ['Sentetik olarak çekirdeksiz meyve üretimi', 'e', 'Sentetik oksin çekirdeksiz meyve üretiminde ve yabani otların yok edilmesinde kullanılır.'],
+  ['Eksikliğinde yaprak ve meyvelerin dökülmesi', 'e', 'Oksin eksikliğinde yapraklar ve meyveler dökülür, fazlalığında büyüme yavaşlar.'],
+  ['Yan kök oluşumunun teşvik edilmesi', 'e', 'Oksin yan kök oluşumunu teşvik eder.'],
+  ['Kesilmiş çiçeklerin daha uzun süre taze kalması', 'h', 'Bu sitokininin etkisidir.']
+], [['e', 'Evet'], ['h', 'Hayır']]);
+
+/* =====================================================================
+   4. IŞIĞA YÖNELME
+   ===================================================================== */
+var yonHedef = 1, yonV = 1;
+CANLI.yonelme = function () {
+  yonV += (yonHedef - yonV) * .07; if (Math.abs(yonHedef - yonV) < .002) yonV = yonHedef;
+  var v = yonV, s = '', i;
+  // sağ panel: fide
+  var px = 625;
+  s += '<path d="M' + (px - 58) + ',352 L' + (px + 58) + ',352 L' + (px + 46) + ',408 L' + (px - 46) + ',408Z" fill="#C8763A" stroke="#8D4F22" stroke-width="3"/><rect x="' + (px - 64) + '" y="342" width="128" height="14" rx="5" fill="#A5602E"/>';
+  var tx = px + 78 * v, ty = 150 + 22 * Math.abs(v);
+  s += '<path d="M' + px + ',345 Q' + px + ',235 ' + f(tx) + ',' + f(ty) + '" stroke="#5C940D" stroke-width="11" fill="none" stroke-linecap="round"/>';
+  s += yaprak(tx, ty, 215 + 40 * v, 46, '#94D82D') + yaprak(tx, ty, 325 + 40 * v, 46, '#94D82D');
+  s += yazi(px, 400, 'fide', { b: 15, r: '#fff', k: 1 });
+  // güneş
+  var gx = yonHedef === 1 ? 772 : (yonHedef === -1 ? 478 : px), gy = yonHedef === 0 ? 50 : 100;
+  s += '<circle cx="' + gx + '" cy="' + gy + '" r="24" fill="#FFD43B" stroke="#F59F00" stroke-width="4"/>';
+  for (i = 0; i < 8; i++) { var a = i * Math.PI / 4; s += '<line x1="' + f(gx + Math.cos(a) * 30) + '" y1="' + f(gy + Math.sin(a) * 30) + '" x2="' + f(gx + Math.cos(a) * 40) + '" y2="' + f(gy + Math.sin(a) * 40) + '" stroke="#F59F00" stroke-width="4" stroke-linecap="round"/>'; }
+  if (yonHedef === 1) s += ok(750, 128, 718, 156, '#F59F00', 4);
+  else if (yonHedef === -1) s += ok(500, 128, 532, 156, '#F59F00', 4);
+  else s += ok(px, 88, px, 116, '#F59F00', 4);
+  $('#svg-yon').innerHTML = s;
+};
+function yonYaz() {
+  var d = $('#yon-durum');
+  if (yonHedef === 0) d.innerHTML = 'Işık <b>üstten</b> geliyor: oksin iki tarafa <b>eşit</b> dağılır, iki yandaki hücreler eşit uzar, gövde <b>dik</b> büyür.';
+  else d.innerHTML = 'Işık <b>' + (yonHedef === 1 ? 'sağdan' : 'soldan') + '</b> geliyor: oksin <b>ışık almayan (' + (yonHedef === 1 ? 'sol' : 'sağ') + ')</b> tarafta toplanır. O taraftaki hücreler <b>daha çok boyca uzar</b>; gövde <b>ışığa doğru</b> kıvrılır.';
+}
+document.querySelectorAll('#yon-sec button').forEach(function (b) {
+  b.addEventListener('click', function () { yonHedef = +b.dataset.v; document.querySelectorAll('#yon-sec button').forEach(function (x) { x.classList.toggle('on', x === b); }); yonYaz(); });
+});
+yonYaz(); CANLI.yonelme();
+
+/* =====================================================================
+   5. SİTOKİNİN
+   ===================================================================== */
+etiketKoy('#tk-kap', [[34, 94, 'Üst tomurcuk\nyerinde'], [66, 94, 'Üst tomurcuk\nkesildi']]);
+etiketKoy('#gl-kap', [[33, 96, 'Solmuş, yaşlanmış'], [68, 96, 'Taze kalmış']]);
+var apT = 0, apAnim = null;
+var AP_NOD = [[322, -1], [262, 1], [202, -1], [142, 1]];
+CANLI.sitokinin = function () {
+  var now = performance.now() / 1000, t = apT, s = '', kes = t > 0, i;
+  var SX = 300;
+  // saksı
+  s += '<path d="M' + (SX - 72) + ',372 L' + (SX + 72) + ',372 L' + (SX + 58) + ',424 L' + (SX - 58) + ',424Z" fill="#C8763A" stroke="#8D4F22" stroke-width="3"/><rect x="' + (SX - 80) + '" y="360" width="160" height="16" rx="5" fill="#A5602E"/>';
+  s += '<line x1="' + SX + '" y1="364" x2="' + SX + '" y2="' + (kes ? 104 : 74) + '" stroke="#5C940D" stroke-width="10" stroke-linecap="round"/>';
+  var g = yum(cl((t - .3) / .7));
+  AP_NOD.forEach(function (n, k) {
+    var y = n[0], sx = n[1];
+    s += yaprak(SX + sx * 4, y, sx < 0 ? 196 : 344, 86, '#74B816');
+    var bx = SX + sx * 10, by = y - 12;
+    if (g > 0) {
+      var a = (sx < 0 ? 232 : 308) * Math.PI / 180, L = (100 - k * 8) * g, ex = bx + Math.cos(a) * L, ey = by + Math.sin(a) * L;
+      s += '<line x1="' + f(bx) + '" y1="' + f(by) + '" x2="' + f(ex) + '" y2="' + f(ey) + '" stroke="#5C940D" stroke-width="7" stroke-linecap="round"/>';
+      s += yaprak(ex - sx * 10 * g, ey + 18 * g, sx < 0 ? 190 : 350, 46 * g, '#94D82D') + yaprak(ex, ey, sx < 0 ? 240 : 300, 38 * g, '#94D82D');
+      s += '<ellipse cx="' + f(ex) + '" cy="' + f(ey) + '" rx="7" ry="10" fill="#94D82D" stroke="#2B8A3E" stroke-width="2"/>';
+    } else s += '<ellipse cx="' + f(bx) + '" cy="' + f(by) + '" rx="6" ry="8" fill="#A9B96C" stroke="#5C7A1F" stroke-width="2"/>';
+    if (t > .12) for (var j = 0; j < 3; j++) { var aa = now * 2 + j * 2.1 + k; s += nokta(bx + Math.cos(aa) * 15, by + Math.sin(aa) * 15, 5, SIT, cl((t - .12) * 4)); }
+  });
+  // üst parça
+  var ust = '<line x1="' + SX + '" y1="104" x2="' + SX + '" y2="74" stroke="#5C940D" stroke-width="10" stroke-linecap="round"/>' + yaprak(SX, 90, 214, 40, '#C0EB75') + yaprak(SX, 90, 326, 40, '#C0EB75') + '<ellipse cx="' + SX + '" cy="66" rx="9" ry="13" fill="#94D82D" stroke="#2B8A3E" stroke-width="2.5"/>';
+  if (!kes) {
+    s += ust + '<line x1="' + (SX + 14) + '" y1="64" x2="' + (SX + 74) + '" y2="46" stroke="#495057" stroke-width="2"/>' + yazi(SX + 80, 42, 'üst tomurcuk', { b: 17, k: 1, r: '#495057', h: 'start' });
+  } else {
+    var u = yum(cl(t / .4));
+    if (u < 1) s += '<g opacity="' + f(1 - u) + '" transform="translate(' + f(110 * u) + ',' + f(230 * u * u) + ') rotate(' + f(80 * u) + ' ' + SX + ' 90)">' + ust + '</g>';
+    s += '<line x1="' + (SX - 8) + '" y1="105" x2="' + (SX + 8) + '" y2="101" stroke="#8D4F22" stroke-width="4" stroke-linecap="round"/>';
+  }
+  if (kes && t < .3) { // makas
+    var mx = SX + 34, my = 104;
+    s += '<g opacity="' + f(1 - t / .3) + '"><line x1="' + (mx - 34) + '" y1="' + (my - 8) + '" x2="' + (mx + 22) + '" y2="' + (my + 14) + '" stroke="#495057" stroke-width="5" stroke-linecap="round"/><line x1="' + (mx - 34) + '" y1="' + (my + 8) + '" x2="' + (mx + 22) + '" y2="' + (my - 14) + '" stroke="#495057" stroke-width="5" stroke-linecap="round"/><circle cx="' + (mx + 32) + '" cy="' + (my + 18) + '" r="10" fill="none" stroke="#C92A2A" stroke-width="5"/><circle cx="' + (mx + 32) + '" cy="' + (my - 18) + '" r="10" fill="none" stroke="#C92A2A" stroke-width="5"/></g>';
+  }
+  // oksin akışı
+  var oo = 1 - cl(t * 2.5);
+  if (oo > 0) for (i = 0; i < 8; i++) { var p = (now * .12 + i / 8) % 1; s += nokta(SX, 76 + p * 284, 5.5, OKS, oo * (p < .05 ? p / .05 : 1)); }
+  // açıklama yazıları
+  if (!kes) s += yazi(470, 210, 'oksin yan tomurcukları', { b: 16, r: '#A63E00', k: 1 }) + yazi(470, 230, 'baskılıyor', { b: 16, r: '#A63E00', k: 1 });
+  else if (g > .5) s += yazi(500, 380, 'yan dallar büyüdü', { b: 17, r: '#1864AB', k: 1 });
+  $('#svg-ap').innerHTML = s;
+};
+function apYaz() {
+  var d = $('#ap-durum');
+  if (apT === 0) { d.className = 'durum'; d.innerHTML = 'Üst tomurcukta üretilen <b>oksin</b> gövdeden aşağı taşınıyor ve <b>yan tomurcukların gelişimini engelliyor</b>. Bitki dallanmadan boyuna uzuyor. Makası kullan.'; }
+  else if (apT < 1) { d.className = 'durum'; d.innerHTML = 'Üst tomurcuk kesildi: yukarıdan gelen oksin kesildi…'; }
+  else { d.className = 'durum iyi'; d.innerHTML = 'Üst tomurcuk kesilince <b>sitokinin</b> hormonunun etkisiyle yan tomurcuklarda hücre bölünmesi uyarıldı; <b>yan tomurcuklar büyüdü</b>, bitki dallandı. <span class="sayfa-no">(s. 24–25)</span>'; }
+}
+$('#ap-kes').addEventListener('click', function () {
+  if (apAnim || apT >= 1) return;
+  var t0 = performance.now(); this.disabled = true; apT = .001; apYaz();
+  (function a(z) { apT = Math.max(.001, Math.min(1, (z - t0) / 4200)); if (apT < 1) apAnim = requestAnimationFrame(a); else { apAnim = null; apYaz(); } })(t0);
+});
+$('#ap-sifir').addEventListener('click', function () { if (apAnim) { cancelAnimationFrame(apAnim); apAnim = null; } apT = 0; $('#ap-kes').disabled = false; apYaz(); });
+apYaz(); CANLI.sitokinin();
+siniflayici('#sinif-sito', '#sinif-sito-puan', [
+  ['Yan tomurcuklarda hücre bölünmesini uyararak dallanmayı artırma', 'e', 'Sitokininin bitkinin daha fazla dal oluşturmasında etkisi büyüktür.'],
+  ['Kesilmiş çiçeklerin raf ömrünü uzatma', 'e', 'Yaprak ve çiçeklerin yaşlanmasını geciktirir.'],
+  ['Klorofil sentezini ve kloroplast oluşumunu uyarma', 'e', 'Kitap s. 25.'],
+  ['Meyvelerde olgunlaşma ve tatlanma', 'h', 'Bu etilenin etkisidir.'],
+  ['Zarar gören dokuların onarılması', 'e', 'Sitokinin zarar gören dokuların onarılmasında etkilidir.'],
+  ['Kuraklıkta stomaların kapanması', 'h', 'Bu absisik asitin etkisidir.']
+], [['e', 'Evet'], ['h', 'Hayır']]);
+
+/* =====================================================================
+   6. GİBERELLİN
+   ===================================================================== */
+etiketKoy('#mu-kap', [[12.5, 91, 'Giberellin\neksikliğinde'], [35.5, 91, 'Giberellin\nvarlığında'], [62, 82, 'Giberellin\nuygulanmamış'], [86, 82, 'Giberellin\nuygulanmış']]);
+etiketKoy('#fs-kap', [[32.5, 88, 'Uykudaki tohum'], [69, 92, 'Çimlenen tohum']]);
+var trHedef = 1, trV = 1;
+CANLI.giberellin = function () {
+  trV += (trHedef - trV) * .06; if (Math.abs(trHedef - trV) < .002) trV = trHedef;
+  var v = trV, s = '', now = performance.now() / 1000, i;
+  var ga = .5 + .5 * v, ab = .5 - .5 * v;               // 0..1
+  var aci = (ab - ga) * 14 * Math.PI / 180;               // ağır taraf aşağı (ABA sağda)
+  var cx = 350, cy = 80, L = 190;
+  var lx = cx - Math.cos(aci) * L, ly = cy - Math.sin(aci) * L, rx = cx + Math.cos(aci) * L, ry = cy + Math.sin(aci) * L;
+  s += '<polygon points="' + cx + ',' + cy + ' ' + (cx - 22) + ',' + (cy + 120) + ' ' + (cx + 22) + ',' + (cy + 120) + '" fill="#DEE2E6" stroke="#868E96" stroke-width="2"/>';
+  s += '<line x1="' + f(lx) + '" y1="' + f(ly) + '" x2="' + f(rx) + '" y2="' + f(ry) + '" stroke="#495057" stroke-width="8" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#495057"/>';
+  var kefe = function (x, y, renk, n, ad) {
+    var t = '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x - 44) + '" y2="' + f(y + 60) + '" stroke="#868E96" stroke-width="2"/><line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + 44) + '" y2="' + f(y + 60) + '" stroke="#868E96" stroke-width="2"/>';
+    t += '<path d="M' + f(x - 58) + ',' + f(y + 60) + ' Q' + f(x) + ',' + f(y + 100) + ' ' + f(x + 58) + ',' + f(y + 60) + 'Z" fill="#F1F3F5" stroke="#868E96" stroke-width="2"/>';
+    for (var k = 0; k < n; k++) t += nokta(x - 36 + (k % 5) * 18, y + 66 - Math.floor(k / 5) * 14, 7, renk);
+    return t + yazi(x, y + 124, ad, { b: 18, k: 1, r: renk });
+  };
+  s += kefe(lx, ly, GIB, Math.round(1 + 9 * ga), 'Giberellin') + kefe(rx, ry, ABA, Math.round(1 + 9 * ab), 'Absisik asit');
+  // tohum
+  var tx = 350, ty = 290;
+  s += '<rect x="230" y="262" width="240" height="64" rx="10" fill="#8B6B4A" opacity=".35"/>';
+  s += '<ellipse cx="' + tx + '" cy="' + ty + '" rx="26" ry="17" fill="#A0522D" stroke="#6B3410" stroke-width="3"/>';
+  var c = yum(cl((v - .2) / .8));
+  if (c > 0) {
+    s += '<path d="M' + tx + ',' + (ty + 14) + ' q4,' + f(16 * c) + ' -2,' + f(30 * c) + '" stroke="#F1E3C6" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M' + (tx + 8) + ',' + (ty - 14) + ' q6,' + f(-22 * c) + ' 2,' + f(-48 * c) + '" stroke="#5C940D" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    if (c > .6) s += yaprak(tx + 10, ty - 14 - 48 * c, 200, 26 * c, '#94D82D') + yaprak(tx + 10, ty - 14 - 48 * c, 340, 26 * c, '#94D82D');
+  } else {
+    for (i = 0; i < 3; i++) { var p = (now * .4 + i / 3) % 1; s += yazi(tx + 32 + p * 30, ty - 6 - p * 30, 'z', { b: 14 + p * 8, k: 1, r: '#5F3DC4', op: 1 - p }); }
+  }
+  s += yazi(tx, 322, c > 0 ? 'çimleniyor' : 'uykuda (dormansi)', { b: 15, k: 1, r: '#fff' });
+  $('#svg-tr').innerHTML = s;
+};
+function trYaz() {
+  var d = $('#tr-durum');
+  if (trHedef === 1) { d.className = 'durum iyi'; d.innerHTML = '<b>Uygun koşullar:</b> giberellin tohumun uyku durumunu (dormansi) ortadan kaldırır ve <b>çimlenmeyi başlatır</b>. <span class="sayfa-no">(s. 25)</span>'; }
+  else { d.className = 'durum kotu'; d.innerHTML = '<b>Uygun olmayan koşullar:</b> absisik asit artar; <b>tohumun uykuda kalmasını</b> sağlayıp çimlenmeye engel olur. <span class="sayfa-no">(s. 26)</span>'; }
+}
+document.querySelectorAll('#tr-sec button').forEach(function (b) {
+  b.addEventListener('click', function () { trHedef = +b.dataset.v; document.querySelectorAll('#tr-sec button').forEach(function (x) { x.classList.toggle('on', x === b); }); trYaz(); });
+});
+trYaz(); CANLI.giberellin();
+siniflayici('#sinif-gib', '#sinif-gib-puan', [
+  ['Eksikliğinde bitkinin cüce kalması', 'e', 'Giberellin eksikliğinde bitkiler cüce kalır.'],
+  ['Tohumun uyku durumunu (dormansi) kaldırma', 'e', 'Giberellin tohumun dormansisini ortadan kaldırıp çimlenmesini sağlar.'],
+  ['Çekirdeksiz üzümde tanelerin iri olması', 'e', 'Tane seyreltmede ve tane büyüklüğünün artırılmasında kullanılır.'],
+  ['Kese kâğıdındaki muzların hızlı olgunlaşması', 'h', 'Bu etilenin etkisidir.'],
+  ['Tomurcuklanma ve çiçeklenmeyi teşvik etme', 'e', 'Kitap s. 25.'],
+  ['Akensiz çileğin normal büyümesini sağlama', 'h', 'Akensiz çileğe oksin püskürtülür.']
+], [['e', 'Evet'], ['h', 'Hayır']]);
+
+/* =====================================================================
+   7. ABSİSİK ASİT
+   ===================================================================== */
+etiketKoy('#st-kap', [[26, 93, 'Stoma açık'], [74, 93, 'Stoma kapalı']]);
+var abaNem = 85;
+CANLI.aba = function () {
+  var n = abaNem / 100, aba = cl((.6 - n) / .5), acik = 1 - aba, now = performance.now() / 1000, s = '', i;
+  // saksı + toprak + bitki
+  var px = 140;
+  s += '<path d="M' + (px - 78) + ',270 L' + (px + 78) + ',270 L' + (px + 62) + ',360 L' + (px - 62) + ',360Z" fill="#C8763A" stroke="#8D4F22" stroke-width="3"/>';
+  s += '<rect x="' + (px - 84) + '" y="258" width="168" height="20" rx="6" fill="' + mix('#D9B99B', '#5C3D2E', n) + '"/>';
+  if (n < .3) s += '<path d="M' + (px - 50) + ',262 l10,8 l6,-6 M' + (px + 10) + ',261 l8,9 l8,-7 M' + (px + 46) + ',263 l6,8" stroke="#8D6E52" stroke-width="2" fill="none"/>';
+  var sark = (1 - n) * 22;
+  s += '<line x1="' + px + '" y1="262" x2="' + px + '" y2="96" stroke="#5C940D" stroke-width="9" stroke-linecap="round"/>';
+  [[220, 196], [180, 344], [140, 200], [104, 340]].forEach(function (y) {
+    s += yaprak(px, y[0], y[1] + sark, 74, mix('#B5C96A', '#74B816', n));   // kuraklıkta yapraklar biraz sarkar
+  });
+  // yaprak üzerinde büyüteç göstergesi
+  s += '<circle cx="' + (px + 58) + '" cy="182" r="10" fill="none" stroke="#495057" stroke-width="3"/><line x1="' + (px + 66) + '" y1="190" x2="' + (px + 76) + '" y2="200" stroke="#495057" stroke-width="3"/>';
+  s += '<path d="M' + (px + 70) + ',176 C340,120 470,110 560,110" stroke="#ADB5BD" stroke-width="2" stroke-dasharray="6 6" fill="none"/>';
+  s += yazi(px, 392, 'Topraktaki su: %' + Math.round(abaNem), { b: 17, k: 1, r: '#495057' });
+  // ABA göstergesi (bitkideki absisik asit miktarı)
+  var bx = 318, by = 110, bh = 230, bw = 40;
+  s += '<rect x="' + (bx - 30) + '" y="' + (by - 70) + '" width="' + (bw + 78) + '" height="' + (bh + 110) + '" rx="14" fill="#F3F0FF" stroke="#D0BFFF" stroke-width="2"/>';
+  s += yazi(bx + 20, by - 46, 'Absisik asit', { b: 15, k: 1, r: ABA }) + yazi(bx + 20, by - 28, 'miktarı', { b: 15, k: 1, r: ABA });
+  s += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="8" fill="#fff" stroke="#9775FA" stroke-width="2"/>';
+  var dol = .06 + .94 * aba;
+  s += '<rect x="' + bx + '" y="' + f(by + bh * (1 - dol)) + '" width="' + bw + '" height="' + f(bh * dol) + '" rx="8" fill="' + ABA + '"/>';
+  for (i = 0; i <= 4; i++) { var cy = by + bh * i / 4; s += '<line x1="' + (bx + bw) + '" y1="' + f(cy) + '" x2="' + (bx + bw + 9) + '" y2="' + f(cy) + '" stroke="#9775FA" stroke-width="2"/>'; }
+  s += yazi(bx + bw + 12, by + 6, 'çok', { b: 14, k: 1, r: ABA, h: 'start' }) + yazi(bx + bw + 12, by + bh + 5, 'az', { b: 14, k: 1, r: ABA, h: 'start' });
+  s += yazi(bx + 20, by + bh + 30, aba > .66 ? 'çok arttı' : (aba > .2 ? 'artıyor' : 'az'), { b: 15, k: 1, r: ABA });
+  // stoma büyütülmüş
+  var sx = 660, sy = 214;
+  s += '<circle cx="' + sx + '" cy="' + sy + '" r="150" fill="#EEF6DC" stroke="#94AF6A" stroke-width="3"/>';
+  var bos = 34 * acik;
+  s += '<ellipse cx="' + sx + '" cy="' + sy + '" rx="' + f(Math.max(bos / 2, .1)) + '" ry="64" fill="#2F4F2F"/>';
+  [-1, 1].forEach(function (k) {
+    var gx = sx + k * (bos / 2 + 27);
+    s += '<ellipse cx="' + f(gx) + '" cy="' + sy + '" rx="30" ry="84" fill="#B2E08A" stroke="#2B8A3E" stroke-width="3"/>';
+    for (var j = 0; j < 6; j++) s += '<ellipse cx="' + f(gx + (j % 2 ? 9 : -9)) + '" cy="' + (sy - 56 + j * 22) + '" rx="5" ry="4" fill="#2B8A3E"/>';
+  });
+  if (acik > .05) for (i = 0; i < 7; i++) {
+    var p = (now * .45 + i / 7) % 1;
+    s += '<circle cx="' + f(sx + Math.sin(i * 2.3 + now) * 18 * p) + '" cy="' + f(sy - 30 - p * 140) + '" r="5" fill="#74C0FC" opacity="' + f((1 - p) * cl(acik * 1.4)) + '"/>';
+  }
+  if (acik > .05) s += yazi(sx, 50, 'su buharı çıkıyor', { b: 16, k: 1, r: '#1C7ED6' });
+  s += yazi(sx, 392, acik > .8 ? 'Stoma açık' : (acik > .05 ? 'Stoma kapanıyor' : 'Stoma kapalı'), { b: 20, k: 1, r: '#2B8A3E' });
+  s += yazi(sx - 112, 214, 'bekçi', { b: 14, r: '#495057' }) + yazi(sx - 112, 232, 'hücresi', { b: 14, r: '#495057' });
+  $('#svg-aba').innerHTML = s;
+};
+function abaYaz() {
+  var n = abaNem / 100, d = $('#aba-durum');
+  if (n >= .6) { d.className = 'durum'; d.innerHTML = 'Toprakta <b>yeterli su</b> var. Absisik asit az; stomalar <b>açık</b>, yapraktan su buharı çıkabiliyor.'; }
+  else if (n > .1) { d.className = 'durum kotu'; d.innerHTML = 'Toprak kuruyor: <b>su stresi</b> başladı. Absisik asit miktarı <b>artıyor</b>, stomalar <b>kapanmaya</b> başladı; su kaybı azalıyor.'; }
+  else { d.className = 'durum kotu'; d.innerHTML = '<b>Kuraklık:</b> absisik asit miktarı büyük oranda arttı ve stomaları <b>kapattı</b>. Bitki su kaybını önlüyor; bu sırada büyümesi de yavaşlar. <span class="sayfa-no">(s. 26)</span>'; }
+}
+$('#aba-nem').addEventListener('input', function () { abaNem = +this.value; abaYaz(); });
+abaYaz(); CANLI.aba();
+siniflayici('#sinif-aba', '#sinif-aba-puan', [
+  ['Tohumun uykuda kalmasını sağlar.', 'a', 'Absisik asit tohumu uykuda tutar, çimlenmeye engel olur.'],
+  ['Tohumun çimlenmesini başlatır.', 'g', 'Giberellin dormansiyi ortadan kaldırıp çimlenmeyi sağlar.'],
+  ['Kuraklıkta stomaların kapanmasına etki eder.', 'a', 'Su stresinde absisik asit miktarı büyük oranda artar.'],
+  ['Gövde boyunu uzatır; eksikliğinde bitki cüce kalır.', 'g', 'Giberellin boy uzamasında etkilidir.'],
+  ['Soğukta tomurcukların uyanmasının önüne geçer.', 'a', 'Görsel 1.2.7 b.'],
+  ['Genellikle büyümeyi engeller.', 'a', 'Absisik asit genellikle büyümeyi engelleyen hormondur.']
+], [['g', 'Giberellin'], ['a', 'Absisik asit']]);
+
+/* =====================================================================
+   8. ETİLEN
+   ===================================================================== */
+etiketKoy('#km-kap', [[29, 90, 'Açıkta'], [67, 90, 'Kese kâğıdında']]);
+var ETI_D = [
+  { ad: 'Açıkta', hiz: 1, kese: 0, elma: 0, n: 6 },
+  { ad: 'Kese kâğıdında', hiz: 1.8, kese: 1, elma: 0, n: 0 },
+  { ad: 'Kesede + olgun elma', hiz: 2.6, kese: 1, elma: 1, n: 0 },
+  { ad: 'Etilen engelleyici', hiz: .35, kese: 0, elma: 0, n: 2 }
+];
+var etiT = 0, etiAnim = null;
+function evre(r) { return r < .25 ? 'Ham (yeşil)' : r < .5 ? 'Olgunlaşıyor' : r < .85 ? 'Olgun (sarı)' : r < 1.15 ? 'Çok olgun' : 'Çürümeye başladı'; }
+function muz(cx, cy, r) {
+  var renk = r <= .5 ? mix('#74B816', '#FCC419', r / .5) : mix('#FCC419', '#B7853A', (r - .5) / .8);
+  var s = '<g transform="translate(' + cx + ',' + cy + ')"><path d="M-78,-14 C-44,40 44,40 80,-26 C82,-32 74,-36 70,-30 C36,12 -34,14 -70,-22 Z" fill="' + renk + '" stroke="#5C4A1E" stroke-width="2.5"/>';
+  s += '<rect x="70" y="-40" width="9" height="14" rx="2" fill="#6B4F2A" transform="rotate(-30 74 -33)"/>';
+  if (r > .6) { var k = Math.min(18, Math.round((r - .6) * 30)); for (var i = 0; i < k; i++) { var u = (i * .618) % 1; s += '<ellipse cx="' + f(-62 + u * 128) + '" cy="' + f(4 + Math.sin(i * 1.7) * 8 + (Math.abs(u - .5) * -16)) + '" rx="2.6" ry="2" fill="#5C3D1E"/>'; } }
+  if (r > 1.1) s += '<path d="M-78,-14 C-44,40 44,40 80,-26 C82,-32 74,-36 70,-30 C36,12 -34,14 -70,-22 Z" fill="#4A2F1A" opacity="' + f(cl((r - 1.1) * 2.2, 0, .75)) + '"/>';
+  return s + '</g>';
+}
+function tri(u) { u = ((u % 2) + 2) % 2; return u < 1 ? u : 2 - u; }
+CANLI.etilen = function () {
+  var now = performance.now() / 1000, s = '', gun = etiT * 7;
+  ETI_D.forEach(function (d, k) {
+    var cx = 115 + k * 230, r = Math.min(1.4, d.hiz * gun / 7 * .78);
+    s += '<rect x="' + (cx - 108) + '" y="10" width="216" height="340" rx="14" fill="#F8F9FA"/>';
+    s += yazi(cx, 38, d.ad, { b: 17, k: 1, r: '#343A40' });
+    if (d.kese) s += '<path d="M' + (cx - 92) + ',108 L' + (cx + 92) + ',108 L' + (cx + 84) + ',300 L' + (cx - 84) + ',300Z" fill="#D8B98A" opacity=".45" stroke="#A47148" stroke-width="3"/><path d="M' + (cx - 92) + ',108 l14,-14 l14,14 l14,-14 l14,14 l14,-14 l14,14 l14,-14 l14,14 l14,-14 l14,14 l14,-14 l14,14 l12,-12" fill="none" stroke="#A47148" stroke-width="3"/>';
+    s += muz(cx - (d.elma ? 18 : 0), 230, r);
+    if (d.elma) s += '<circle cx="' + (cx + 58) + '" cy="268" r="22" fill="#E03131" stroke="#A61E1E" stroke-width="2"/><path d="M' + (cx + 58) + ',247 q3,-10 10,-12" stroke="#5C3D2E" stroke-width="3" fill="none"/><ellipse cx="' + (cx + 66) + '" cy="238" rx="8" ry="4" fill="#2B8A3E"/>';
+    if (k === 3) s += '<rect x="' + (cx + 34) + '" y="270" width="58" height="34" rx="6" fill="#fff" stroke="#868E96" stroke-width="2"/>' + yazi(cx + 63, 292, 'engelleyici', { b: 11, k: 1, r: '#495057' });
+    // gaz
+    var i;
+    if (d.kese) {
+      var adet = Math.min(30, Math.round(3 + d.hiz * gun * 2.2));
+      for (i = 0; i < adet; i++) s += nokta(cx - 72 + tri(now * (.18 + (i % 5) * .05) + i * .37) * 144, 120 + tri(now * (.14 + (i % 3) * .05) + i * .61) * 170, 4.5, ETI, .85);
+      // kaynaktan yayılma: muzdan az, olgun elmadan çok (sola ve yukarı, kesenin içine)
+      var yay = function (x0, y0, n, R, hiz) { for (var q = 0; q < n; q++) { var pp = (now * hiz + q / n) % 1, aa = -Math.PI * .95 + ((q * .618) % 1) * Math.PI * .6; s += nokta(x0 + Math.cos(aa) * R * pp, y0 + Math.sin(aa) * R * pp, 4.5, ETI, 1 - pp * .8); } };
+      yay(cx - (d.elma ? 18 : 0), 222, d.elma ? 2 : 3, 60, .3);
+      if (d.elma) { yay(cx + 58, 262, 16, 110, .45); s += '<rect x="' + (cx - 70) + '" y="120" width="140" height="26" rx="13" fill="#fff" stroke="' + ETI + '" stroke-width="2"/>' + yazi(cx, 138, 'etilenin çoğu elmadan', { b: 13, k: 1, r: '#7A5B00' }); }
+    } else {
+      for (i = 0; i < d.n; i++) { var p = (now * .25 + i / d.n) % 1; s += nokta(cx - 40 + (i * 27) % 80 + Math.sin(now + i) * 6, 210 - p * 160, 4.5, ETI, (1 - p) * .9); }
+    }
+    s += yazi(cx, 338, evre(r), { b: 16, k: 1, r: r > 1.15 ? '#7A3B14' : (r < .25 ? '#2B8A3E' : '#946C00') });
+  });
+  $('#svg-eti').innerHTML = s;
+};
+function etiYaz() {
+  var g = Math.floor(etiT * 7) + 1; $('#eti-gun').textContent = g + '. gün';
+  var d = $('#eti-durum');
+  if (etiT < .15) d.innerHTML = 'Dört düzenekte de muzlar yeşil. Olgunlaşan muz <b>etilen</b> gazı üretir. Günleri ilerlet.';
+  else if (etiT < .7) d.innerHTML = '<b>Kesedeki muzlar</b> daha hızlı sararıyor: açıkta etilen havaya karışıp uzaklaşıyor, <b>kesede ise birikiyor</b> ve muzların olgunlaşmasını hızlandırıyor. Olgunlaşmış elma <b>çok etilen üretir</b>: üçüncü kesedeki etilenin büyük kısmı elmadan yayılır, bu yüzden oradaki muz en hızlı olgunlaşır.';
+  else d.innerHTML = 'Etilen gaz olduğu için <b>difüzyonla yayılır</b>; kapalı kesede birikince <b>yakındaki meyvelerin olgunlaşmasını hızlandırır</b>. Olgunlaşma tamamlandıktan sonra etilen üretimi devam ederse meyve <b>çürümeye</b> başlar. <b>Etilen üretimini engelleyen madde</b> olgunlaşmayı geciktirir. <span class="sayfa-no">(s. 26)</span>';
+}
+function etiKur(t) { etiT = cl(t); $('#eti-kay').value = Math.round(etiT * 1000); etiYaz(); }
+$('#eti-kay').addEventListener('input', function () { if (etiAnim) { cancelAnimationFrame(etiAnim); etiAnim = null; } etiKur(this.value / 1000); });
+$('#eti-oynat').addEventListener('click', function () {
+  if (etiAnim) cancelAnimationFrame(etiAnim);
+  var bas = etiT >= 1 ? 0 : etiT, t0 = performance.now();
+  (function a(z) { etiKur(bas + (z - t0) / 9000); if (etiT < 1) etiAnim = requestAnimationFrame(a); else etiAnim = null; })(t0);
+});
+etiKur(0); CANLI.etilen();
+siniflayici('#sinif-eti', '#sinif-eti-puan', [
+  ['Gaz hâlinde bulunur, difüzyonla yayılır.', 'e', 'Etilen gaz hâlindeki bir hormondur.'],
+  ['Meyvelerin olgunlaşmasını ve tatlanmasını sağlar.', 'e', 'Meyvelerde olgunlaşmanın başlıca etkenidir.'],
+  ['Yaprak dökülmesini tetikler.', 'e', 'Görsel 1.2.8 b.'],
+  ['Kuraklık, yaralanma, donma gibi stres koşullarında salgısı artar.', 'e', 'Bu durumlarda büyüme ve metabolizma hızı yavaşlar.'],
+  ['Yan tomurcuklardan dal oluşmasını sağlar.', 'h', 'Bu sitokininin etkisidir.'],
+  ['Çeliklerin köklenmesini sağlar.', 'h', 'Bu oksinin etkisidir.']
+], [['e', 'Evet'], ['h', 'Hayır']]);
+
+/* =====================================================================
+   9. TARIM
+   ===================================================================== */
+siniflayici('#sinif-tarim', '#sinif-tarim-puan', [
+  ['Manav, depodaki yeşil muzları satıştan önce hızla olgunlaştırmak istiyor.', 'e', 'Depolarda etilen gazı verilerek yeşil meyveler olgunlaştırılır.'],
+  ['Çiçekçi, kesme çiçeklerin daha uzun süre taze kalmasını istiyor.', 's', 'Sitokinin yaşlanmayı geciktirir, raf ömrünü uzatır.'],
+  ['Bağcı, çekirdeksiz üzümde daha iri taneler elde etmek istiyor.', 'g', 'Giberellin tane seyreltmede ve tane büyüklüğünü artırmada kullanılır.'],
+  ['Fidancı, gül çeliklerini köklendirmek istiyor.', 'o', 'Çeliklerin köklendirilmesinde oksin kullanılır.'],
+  ['Çiftçi, tarladaki yabani otları yok etmek istiyor.', 'o', 'Sentetik oksin yabani otların yok edilmesinde kullanılır.'],
+  ['Üretici, meyve tutumunu artırmak istiyor.', 's', 'Tarımda sitokinin meyve tutulumunu artırmak için kullanılır.']
+], [['o', 'Oksin'], ['s', 'Sitokinin'], ['g', 'Giberellin'], ['e', 'Etilen']]);
+
+/* Düşün, tartış: öğrenci cevabı + örnek cevap (sonuçta yan yana) */
+var DUSUN = [
+  { s: 'Don, kuraklık, aşırı sıcaklık gibi koşulların büyüme ve verim üzerindeki etkilerini düşünerek çiftçilerin bu olumsuzluklara karşı hangi yöntemleri kullanabileceğini örneklerle açıklayınız.', k: 's. 21',
+    n: ['Bu koşulların bitkinin büyümesini ve verimi düşürdüğü', 'Kuraklığa karşı en az bir yöntem (ör. sulama, dayanıklı çeşit)', 'Dona ya da aşırı sıcağa karşı en az bir yöntem (ör. sera, örtü, gölgeleme)', 'Hormonların yetersiz koşullarda ürün elde etmek için kullanılabileceği'],
+    a: '<ul><li>Bu koşullar bitkilerin büyümesini ve gelişmesini olumsuz etkiler, verim düşer (s. 21).</li><li>Kitaba göre hormonlar tarımda <b>yetersiz koşullarda ürün elde etmek</b> ve bitkilerin dayanıklılığını artırmak için de kullanılır (s. 26).</li></ul><div class="kitapdisi" style="margin-top:6px"><span class="kd-etiket">kitapta yok</span> Örnek yöntemler: kuraklığa karşı <b>damla sulama</b>, toprağın üstünü örterek (malç) nemi korumak, kuraklığa dayanıklı çeşit seçmek; dona karşı <b>sera ve örtü altı</b> yetiştiricilik, ekim zamanını don riskine göre ayarlamak; aşırı sıcağa karşı <b>gölgeleme</b> ve serin saatlerde sulama.</div>' },
+  { s: 'Meyvelerin olgunlaşma hızındaki değişikliklerin tarımsal ürünlerin pazarlanması ve depolanması üzerindeki etkilerini açıklayınız.', k: 's. 21',
+    n: ['Hızlı olgunlaşan meyvenin depoda ya da yolda yumuşayıp çürüdüğü', 'Etilenin yakındaki meyveleri de olgunlaştırdığı', 'Etilen üretimini engelleyen maddelerle olgunlaşmanın geciktirildiği', 'Yeşil meyvelerin depoda etilen verilerek olgunlaştırıldığı'],
+    a: '<ul><li>Meyve hızlı olgunlaşırsa nakliye ve depolama sırasında <b>yumuşar ve çürür</b>; ürün kaybı olur. Olgunlaşmış meyvenin ürettiği etilen yakındaki meyveleri de olgunlaştırır (bir çürük elma torbadaki diğerlerini bozar).</li><li>Bu yüzden <b>etilen üretimini engelleyen maddelerle</b> olgunlaşma ve çürüme geciktirilir; meyve uzak pazarlara bozulmadan ulaşır.</li><li>Yeşil toplanan meyveler satıştan önce depolarda <b>etilen verilerek</b> olgunlaştırılır; böylece satış zamanı ayarlanabilir (s. 26).</li></ul>' },
+  { s: 'Hormonların tarımda ilave kullanımının avantajları ve dezavantajları neler olabilir? Örnekler veriniz.', k: 's. 23',
+    n: ['En az bir avantaj (verim, kalite, iri meyve, raf ömrü…)', 'Avantaja bir hormon örneği (ör. giberellinle iri üzüm)', 'En az bir dezavantaj', 'Aşırı dozun insan sağlığına ve ekosisteme zarar verebileceği'],
+    a: '<b>Avantajlar:</b><ul><li>Verim ve kalite artar: giberellinle iri ve çekirdeksiz üzüm, sitokininle meyve tutumunun artması.</li><li>Oksinle çeliklerden kolay köklendirme; sentetik oksinle yabani otların yok edilmesi.</li><li>Sitokininle kesme çiçeklerin raf ömrü uzar; etilenle meyveler istenen zamanda olgunlaştırılır.</li></ul><b>Dezavantajlar:</b><ul><li>Aşırı dozda kullanım gibi yanlış uygulamalar <b>insan sağlığını ve ekosistemi olumsuz etkileyebilir</b> (s. 26).</li></ul>' }
+];
+var dusunCevap = DUSUN.map(function () { return ''; });
+var dusunIsaret = DUSUN.map(function (q) { return q.n.map(function () { return false; }); });
+function dkHtml(i) {
+  return '<div class="dk" data-i="' + i + '"><p class="dk-bas">Cevabında bunlar var mı? Yazdıklarını işaretle:</p>' +
+    DUSUN[i].n.map(function (x, k) { return '<label class="dk-m"><input type="checkbox" data-k="' + k + '"' + (dusunIsaret[i][k] ? ' checked' : '') + '><span>' + x + '</span></label>'; }).join('') +
+    '<p class="dk-puan" data-i="' + i + '"></p></div>';
+}
+function dkPuan(i) {
+  var n = dusunIsaret[i].filter(Boolean).length, t = DUSUN[i].n.length, m;
+  if (!n) m = ''; else if (n === t) m = '✓ ' + n + ' / ' + t + ' ana noktayı yazdın. Çok iyi!'; else m = n + ' / ' + t + ' ana noktayı yazdın. İşaretleyemediklerini örnek cevaptan oku.';
+  document.querySelectorAll('.dk-puan[data-i="' + i + '"]').forEach(function (p) { p.textContent = m; });
+}
+document.addEventListener('change', function (e) {
+  var cb = e.target; if (!cb.matches || !cb.matches('.dk input')) return;
+  var i = +cb.closest('.dk').dataset.i, k = +cb.dataset.k;
+  dusunIsaret[i][k] = cb.checked;
+  document.querySelectorAll('.dk[data-i="' + i + '"] input[data-k="' + k + '"]').forEach(function (x) { x.checked = cb.checked; });
+  dkPuan(i);
+});
+DUSUN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'dusun-soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + ' <span class="sayfa-no">(' + q.k + ')</span></p><textarea aria-label="Cevabın" placeholder="Cevabını buraya yaz…"></textarea><div class="satir" style="margin-top:6px"><button class="dugme">Örnek cevabı göster</button></div><div class="ornek" hidden><b>Örnek cevap:</b> ' + q.a + dkHtml(i) + '</div>';
+  var ta = d.querySelector('textarea'), b = d.querySelector('button'), o = d.querySelector('.ornek');
+  ta.addEventListener('input', function () { dusunCevap[i] = ta.value; });
+  b.addEventListener('click', function () { o.hidden = !o.hidden; b.textContent = o.hidden ? 'Örnek cevabı göster' : 'Örnek cevabı gizle'; });
+  $('#dusun').appendChild(d);
+});
+function dusunSonucYaz() {
+  var kap = $('#dusun-sonuc'); kap.innerHTML = '';
+  DUSUN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var c = dusunCevap[i].trim();
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p><p class="d" style="margin:0">Senin cevabın:</p>' +
+      (c ? '<div class="ogr-cevap"></div>' : '<p class="ince" style="margin:4px 0 0">Cevap yazılmadı. <button class="btn btn-ikincil" data-git-d="tarim">Cevap yaz</button></p>') +
+      '<div class="ornek"><b>Örnek cevap:</b> ' + q.a + dkHtml(i) + '</div>';
+    if (c) d.querySelector('.ogr-cevap').textContent = c;
+    var g = d.querySelector('[data-git-d]'); if (g) g.addEventListener('click', function () { adimaGit('tarim'); });
+    kap.appendChild(d);
+  });
+  DUSUN.forEach(function (q, i) { dkPuan(i); });
+}
+
+/* =====================================================================
+   10. SONUÇ: tahmin karşılaştırma + Hormon Kontrol Tablosu
+   ===================================================================== */
+function sonucYaz() {
+  dusunSonucYaz();
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+// sütunlar kitaptaki sırayla: Oksin, Sitokinin, Giberellin, Etilen, Absisik asit
+var KT_H = ['Oksin', 'Sitokinin', 'Giberellin', 'Etilen', 'Absisik asit'];
+// [görev, zorunlu, yanlış sayılmayan, açıklama]
+var KT = [
+  ['Hücre bölünmesi', 'OSG', '', 'Oksin bölünmeyi ve boyca uzamayı sağlar (s. 24); sitokinin sitokinezi teşvik eder; giberellin hücre bölünmesini uyarır (s. 25).'],
+  ['Hücre uzaması', 'O', 'G', 'Oksin hücrelerin boyca uzamasını sağlar (s. 24). Giberellin gövde boyunu uzattığı için işaretlenirse yanlış sayılmaz.'],
+  ['Çimlenme', 'SG', '', 'Sitokinin ve giberellin tohumların çimlenmesini sağlar; absisik asit çimlenmeyi engeller.'],
+  ['Gövdede uzama', 'G', 'O', 'Giberellin gövde boyunu uzatır. Oksin de bitkinin boyuna uzamasını sağladığı için yanlış sayılmaz.'],
+  ['Yaşlanma', 'E', '', 'Etilen en yoğun yaşlı dokularda ve olgunlaşan meyvelerde üretilir; olgunlaşmadan sonra hücreleri yaşlandırıp çürümeye götürür.'],
+  ['Çiçek, yaprak ve meyve oluşumu', 'OG', 'S', 'Oksin: yapraklanma, meyve oluşumu; giberellin: tomurcuklanma, çiçeklenme, meyve gelişmesi. Sitokinin meyve tutumunu artırdığı için yanlış sayılmaz.'],
+  ['Çiçek açma', 'OG', '', 'Oksin çiçek açmada görevlidir; giberellin çiçeklenmeyi teşvik eder.'],
+  ['Meyve olgunlaşması', 'E', '', 'Etilen meyvelerde olgunlaşmayı ve tatlanmayı sağlar.'],
+  ['Yan dal oluşumu', 'S', '', 'Sitokinin yan tomurcuklarda hücre bölünmesini uyarır (oksin ise yan tomurcukları baskılar).'],
+  ['Tomurcuklarda kış uykusu', 'A', '', 'Absisik asit düşük sıcaklıkta tomurcukları uykuda tutar.'],
+  ['Yaprak dökümü', 'E', '', 'Etilen yaprak dökülmesini tetikler.'],
+  ['Işığa yönelme', 'O', '', 'Oksin ışık almayan tarafta hücre uzamasını aktifleştirir.'],
+  ['İri ve çekirdeksiz meyve oluşumu', 'OG', 'S', 'Sentetik oksin çekirdeksiz meyve üretiminde; giberellin iri ve çekirdeksiz meyvede kullanılır. Sitokinin meyvelerin irileşmesini sağladığı için yanlış sayılmaz.'],
+  ['Yaşlanmanın gecikmesi', 'S', '', 'Sitokinin yaprak ve çiçeklerin yaşlanmasını geciktirir.']
+];
+var KT_K = 'OSGEA';
+var ktSec = KT.map(function () { return [false, false, false, false, false]; });
+(function () {
+  var t = $('#kt'), h = '<thead><tr><th style="text-align:left;padding-left:10px">Görevler</th>' + KT_H.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+  KT.forEach(function (r, i) {
+    h += '<tr><td class="gorev">' + r[0] + '</td>';
+    for (var j = 0; j < 5; j++) h += '<td><button data-i="' + i + '" data-j="' + j + '" aria-label="' + r[0] + ' – ' + KT_H[j] + '"></button></td>';
+    h += '</tr>';
+  });
+  t.innerHTML = h + '</tbody>';
+  t.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.dataset.i, j = +b.dataset.j;
+      ktSec[i][j] = !ktSec[i][j]; b.textContent = ktSec[i][j] ? 'X' : '';
+      ktTemizRenk();
+    });
+  });
+})();
+function ktTemizRenk() { document.querySelectorAll('#kt td').forEach(function (td) { td.classList.remove('dogru', 'kabul', 'eksik', 'yanlis', 'satir-ok', 'satir-eksik'); }); $('#kt-puan').textContent = ''; $('#kt-not').innerHTML = ''; $('#kt-lejant').hidden = true; }
+function ktKontrol(goster) {
+  var tam = 0, notlar = '';
+  KT.forEach(function (r, i) {
+    var satirDogru = true;
+    for (var j = 0; j < 5; j++) {
+      var k = KT_K[j], zor = r[1].indexOf(k) >= 0, kab = r[2].indexOf(k) >= 0;
+      var b = document.querySelector('#kt button[data-i="' + i + '"][data-j="' + j + '"]'), td = b.parentNode;
+      if (goster) { ktSec[i][j] = zor; b.textContent = zor ? 'X' : ''; }
+      var sec = ktSec[i][j];
+      td.classList.remove('dogru', 'kabul', 'eksik', 'yanlis');
+      if (zor && sec) td.classList.add('dogru');
+      else if (zor && !sec) { if (goster) { td.classList.add('eksik'); b.textContent = 'X'; } satirDogru = false; }
+      else if (kab) { if (sec) td.classList.add('kabul'); }
+      else if (sec) { td.classList.add('yanlis'); satirDogru = false; }
+    }
+    var gtd = document.querySelectorAll('#kt td.gorev')[i]; gtd.classList.toggle('satir-ok', satirDogru && !goster); gtd.classList.toggle('satir-eksik', !satirDogru);
+    if (satirDogru) tam++;
+    if (goster || (satirDogru && r[2])) notlar += '<li><b>' + r[0] + ':</b> ' + r[3] + '</li>';
+  });
+  $('#kt-puan').textContent = goster ? 'Kitaba göre cevaplar gösterildi.' : tam + ' / ' + KT.length + ' satır tam doğru' + (tam < KT.length ? ' · turuncu satırlarda eksik ya da yanlış var' : '');
+  $('#kt-not').innerHTML = notlar; $('#kt-lejant').hidden = false;
+}
+$('#kt-kontrol').addEventListener('click', function () {
+  // önceki kontrolde "eksik" diye gösterilen X'leri temizle
+  document.querySelectorAll('#kt button').forEach(function (b) { b.textContent = ktSec[+b.dataset.i][+b.dataset.j] ? 'X' : ''; });
+  ktKontrol(false);
+});
+$('#kt-goster').addEventListener('click', function () { ktKontrol(true); });
+$('#kt-sifir').addEventListener('click', function () { ktSec = KT.map(function () { return [false, false, false, false, false]; }); document.querySelectorAll('#kt button').forEach(function (b) { b.textContent = ''; }); ktTemizRenk(); });
+
+/* =====================================================================
+   11. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { gor: ['etilen','#svg-eti'], s: 'Kese kâğıdında bekletilen yeşil muzların açıkta bırakılanlardan daha çabuk olgunlaşmasının nedeni nedir? (Kontrol Noktası 2)',
+    c: ['Kese kâğıdı ışığı engellediği için muzlar daha çok fotosentez yapar', 'Muzların ürettiği gaz hâlindeki etilen kesede birikir ve olgunlaşmayı hızlandırır', 'Kese kâğıdı muzlara giberellin verir', 'Kesede absisik asit miktarı artar'], d: 1,
+    a: 'Etilen gazdır, difüzyonla yayılır. Açıkta havaya karışıp uzaklaşır; kapalı kesede birikerek yakındaki meyvelerin olgunlaşmasını hızlandırır.' },
+  { gor: ['aba','#svg-aba'], s: 'Kuraklık durumunda miktarı büyük oranda artan ve stomaların kapanmasına etki eden hormon hangisidir?',
+    c: ['Oksin', 'Giberellin', 'Absisik asit', 'Sitokinin'], d: 2,
+    a: 'Su stresinde absisik asit miktarı artar ve stomaları kapatarak su kaybını önler.' },
+  { gor: ['sitokinin','#svg-ap'], s: 'Üst tomurcuğu kesilen bir bitkide yan tomurcukların büyüyüp dal oluşturması hangi hormonun etkisiyle olur?',
+    c: ['Sitokinin', 'Etilen', 'Absisik asit', 'Giberellin'], d: 0,
+    a: 'Üst tomurcuk kesilince sitokinin hormonu etkisiyle yan tomurcuklar büyür (Görsel 1.2.5 b).' },
+  { gor: ['oksin','#ck-kap'], s: 'Akenleri alınmış bir çileğin normal gelişebilmesi için çileğe hangi hormon püskürtülmelidir?',
+    c: ['Etilen', 'Oksin', 'Absisik asit', 'Sitokinin'], d: 1,
+    a: 'Akenler oksin üretir. Akensiz çileğe oksin püskürtülürse büyüme ve gelişme normale döner.' },
+  { gor: ['giberellin','#svg-tr'], s: 'Giberellin ve absisik asit ile ilgili aşağıdakilerden hangisi <u>yanlıştır</u>?',
+    c: ['Giberellin tohumun uyku durumunu kaldırır', 'Absisik asit tohumun uykuda kalmasını sağlar', 'Absisik asit genellikle büyümeyi engeller', 'İkisi de tohumun çimlenmesini başlatır'], d: 3,
+    a: 'Bu iki hormon zıt etkilidir: giberellin çimlenmeyi başlatır, absisik asit çimlenmeye engel olur.' },
+  { gor: ['sitokinin','#gl-kap'], s: 'Çiçekçilerin kesilmiş çiçeklerin raf ömrünü uzatmak için kullandığı hormon hangisidir?',
+    c: ['Etilen', 'Sitokinin', 'Absisik asit', 'Oksin'], d: 1,
+    a: 'Sitokinin yaprakların ve çiçeklerin yaşlanmasını geciktirir.' },
+  { gor: ['nedir','#dm-kap'], s: 'Bitkisel hormonlarla ilgili aşağıdakilerden hangisi <u>yanlıştır</u>?',
+    c: ['Hepsi yalnızca üretildikleri dokuda etki gösterir', 'İletim demetleriyle ya da difüzyonla taşınır', 'Hücre bölünmesini, uzamasını ve farklılaşmasını etkiler', 'Aktif büyüme gösteren kök ve gövde uçlarında üretilir'], d: 0,
+    a: 'Hormonların bir kısmı üretildiği dokuda, bir kısmı ise taşındığı doku ve organda etkili olur.' },
+  { gor: ['giberellin','#mu-kap'], s: 'Giberellin eksikliğinde bitkide aşağıdakilerden hangisi görülür?',
+    c: ['Bitki cüce kalır', 'Meyveler hemen olgunlaşır', 'Stomalar sürekli açık kalır', 'Yan dallar çoğalır'], d: 0,
+    a: 'Giberellin gövde boyunun uzamasında etkilidir; eksikliğinde bitkiler cüce kalır (Görsel 1.2.6 a).' },
+  { gor: ['etilen','#sb-kap'], s: 'Kuraklık, yaralanma, donma, su baskını gibi stres koşullarında salgısı artan ve yaprak dökülmesini tetikleyen gaz hâlindeki hormon hangisidir?',
+    c: ['Oksin', 'Giberellin', 'Sitokinin', 'Etilen'], d: 3,
+    a: 'Stres koşulları etilen salgısını artırır; etilen yaprak dökülmesini de tetikler.' },
+  { gor: ['yonelme','#svg-yon'], s: 'Bir fide tek yönden ışık alınca ışığa doğru kıvrılır. Bunun nedeni hangisidir?',
+    c: ['Işık alan taraftaki hücrelerin daha çok bölünmesi', 'Oksinin ışık almayan tarafta hücre uzamasını aktifleştirmesi', 'Etilenin ışık alan tarafta birikmesi', 'Absisik asidin gölge tarafta büyümeyi hızlandırması'], d: 1,
+    a: 'Oksin ışık almayan tarafta hücre uzamasını ve büyümesini aktifleştirir; gölge taraf daha çok uzayınca fide ışığa doğru kıvrılır.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+// Kontrol için: #bolum=aba · #nem=20 · #gun=0.6 · #kes=1
+(function () {
+  var b = location.hash.match(/bolum=(\w+)/);
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1]);
+  var n = location.hash.match(/nem=(\d+)/); if (n) { abaNem = +n[1]; $('#aba-nem').value = abaNem; abaYaz(); }
+  var g = location.hash.match(/gun=([\d.]+)/); if (g) etiKur(+g[1]);
+  if (/kes=1/.test(location.hash)) { apT = 1; $('#ap-kes').disabled = true; apYaz(); }
+})();
+</script>
+</body>
+</html>
