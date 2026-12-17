@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATP ve Enerji</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s10-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s10-yazi)}
+.onbilgi a,.yonlendir a,.metin a{color:var(--s10-yazi);font-weight:700}
+.yonlendir{background:var(--s10-acik);border-left:4px solid var(--s10);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0;max-width:900px}
+.uyari{background:#FBE9E7;border-left:4px solid #C0392B;border-radius:10px;padding:8px 12px;font-size:15px;color:#7A1F14;margin:12px 0 0;max-width:900px}
+.k12{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);border:1px solid #F1B8CF;font-weight:700;font-size:12.5px;line-height:1.3;border-radius:999px;padding:2px 9px;vertical-align:middle}
+.k12-alan{border-left:4px solid var(--s12);padding:0 0 0 12px;margin:12px 0 0}
+.k12-bas{display:inline-block;background:var(--s12);color:#fff;font-weight:700;font-size:13.5px;line-height:1.35;border-radius:999px;padding:5px 12px;margin:0 0 8px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.adimlar button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s10)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s10-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin ul{margin:4px 0 0;padding-left:20px}
+.kitap-metin li{margin-bottom:4px}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+.denklem{font-family:var(--yazi-baslik);font-size:clamp(17px,2.4vw,22px);font-weight:700;text-align:center;background:#fff;border:2px solid var(--s10);border-radius:12px;padding:10px 12px;margin:12px 0 0;color:var(--s10-yazi)}
+.denklem small{display:block;font-size:14px;font-weight:600;color:var(--metin-3);margin-top:2px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s10);background:var(--s10-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.sorular-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media (max-width:860px){.sorular-iki{grid-template-columns:1fr}}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.serit button.bitti::after{content:" ✓";color:#2E7D3A}
+.serit button.on.bitti::after{color:#fff}
+.dugme.ana{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto}
+#svg-hid{max-height:430px}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 2px 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px}
+.altyazi h3{margin:0 0 4px;color:var(--s10-yazi)}
+.foto{margin:0}
+.foto img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.ana-foto img{width:100%}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s10-yazi)}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--metin-2);margin-top:8px}
+.lejant i{display:inline-block;width:22px;height:8px;border-radius:4px;vertical-align:2px;margin-right:6px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--s10)}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:74px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* görsel üzerinde işaretleme */
+.en-kap{position:relative;line-height:0;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;background:#fff}
+.en-kap img{display:block;width:100%;height:auto}
+.halkaci{position:absolute;width:9%;aspect-ratio:1;border:4px solid #C0392B;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,255,255,.8);animation:nabiz 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes nabiz{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.halka-ad{position:absolute;transform:translate(-50%,6px);background:#fff;border:2px solid #C0392B;color:#7A1F14;font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:2px 9px;white-space:nowrap;pointer-events:none}
+.isaret-cizgi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.isaret-nokta{position:absolute;width:16px;height:16px;border-radius:50%;background:#C0392B;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #C0392B;animation:nabiz 1.4s ease-in-out infinite;pointer-events:none}
+.en-detay{margin-top:12px;border-left:4px solid var(--s10);background:var(--s10-acik);border-radius:10px;padding:10px 14px;font-size:16px;color:var(--metin-2);min-height:3em}
+.en-detay .atif{display:block;margin-top:8px;font-weight:600}
+.en-detay .atif a{display:inline-block;padding:6px 0;min-height:32px}
+.en-detay h3{margin:0 0 4px;color:var(--s10-yazi)}
+.en-detay.k12d{border-left-color:var(--s12);background:var(--s12-acik)}
+.en-detay.k12d h3{color:var(--s12-yazi)}
+
+/* süreç listesi (ekzergonik/endergonik) */
+.surecler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.surecler button{min-height:48px;text-align:left;border:2px solid var(--cizgi);border-radius:12px;background:#fff;padding:6px 12px;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.surecler button.on{border-color:var(--s10);background:var(--s10-acik);color:var(--s10-yazi)}
+.surecler .bas2{grid-column:1/-1;font-weight:700;font-size:14px;color:var(--metin-3);margin-top:4px}
+@media (max-width:560px){.surecler{grid-template-columns:1fr}}
+
+/* ATP sayacı */
+.sayac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sayac div{background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:8px 10px;text-align:center;font-size:14px;color:var(--metin-3)}
+.sayac b{display:block;font-family:var(--yazi-baslik);font-size:24px;color:var(--metin)}
+
+/* sonuç */
+.tablo-kap{overflow-x:auto;margin:8px 0 10px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s12-acik);color:var(--s12-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700;white-space:nowrap}
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">10. sınıf · Enerji</span>
+    <h1>ATP ve Enerji</h1>
+    <p class="giris">Koşarken, düşünürken, hatta uyurken bile hücrelerin enerji harcar. Bu enerjiyi hücrenin her yerine taşıyan molekül ATP’dir. ATP’yi parça parça kendin kur, fosfat bağını kopar, enerjinin nereye gittiğini izle; ATP-ADP döngüsünde ATP bitince hücreye ne olduğunu gör.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../organik-bilesikler/">Organik Bileşikler</a> (nükleotit, dehidrasyon ve hidroliz) · <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></span>
+    <span>⚡ <b>ATP nerede üretilir:</b> <a href="../fotosentez/">Fotosentez</a> · <a href="../hucresel-solunum/">Hücresel Solunum ve Fermantasyon</a></span>
+    <span>🔋 <b>ATP nerede harcanır:</b> <a href="../emilim-ve-tasinma/">Emilim ve Taşınma</a> (aktif taşıma) · <a href="../sinirsel-iletim/">Sinirsel İletim</a> · <a href="../dna-replikasyonu/">DNA Replikasyonu</a> (12. sınıf)</span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="enerji"><span class="no">2</span>Enerjinin önemi</button>
+    <button data-adim="yapi"><span class="no">3</span>ATP’nin yapısı</button>
+    <button data-adim="hidroliz"><span class="no">4</span>Fosfat bağı kopunca</button>
+    <button data-adim="tepkime"><span class="no">5</span>Ekzergonik ve endergonik</button>
+    <button data-adim="dongu"><span class="no">6</span>ATP-ADP döngüsü</button>
+    <button data-adim="cesit"><span class="no">7</span>Fosforilasyon çeşitleri</button>
+    <button data-adim="sonuc"><span class="no">8</span>Sonuç</button>
+    <button data-adim="test"><span class="no">9</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto">
+            <img src="kis-uykusu.webp" alt="Kuru yaprakların arasında top gibi kıvrılmış, kış uykusundaki kirpi" width="1600" height="900">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir. Kirpi kış uykusuna yatan hayvanlardan biridir.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA · KONUYA BAŞLARKEN</span>
+            <p>Kış uykusunda canlının vücut sıcaklığı azalır, kalp atım sayısı düşer, nefes alışveriş hızı yavaşlar ve <a data-sozluk="Metabolizma">metabolizma</a> hızı en düşük seviyeye iner. Kışın yeterli besin bulamayan hayvanlar bu süreci kış uykusunda geçirir. Kış uykusuna yatmadan birkaç ay önce, uyurken harcanacak besini vücutlarında depolarlar. <span class="sayfa-no">(s. 14)</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="enerji">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ENERJİNİN ÖNEMİ -->
+  <section class="bolum" id="b-enerji">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Canlılar neden enerjiye ihtiyaç duyar?</h2>
+          <div class="en-kap" id="ec-kap">
+            <img src="enerji-canlilar.webp" alt="Sırtında tohum taşıyan karınca, koşan çocuk, uçan kuş ve miyavlayan kedi" width="1600" height="450">
+          </div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0"><b>Enerji</b>, iş yapabilme yeteneği ya da bir değişikliğe neden olma kapasitesidir. Tüm canlıların yaşamak için enerjiye ihtiyacı vardır. <span class="sayfa-no">(s. 17)</span></p>
+          <p class="ince" style="margin:0 0 6px">Görseldeki canlıları sırayla seç: hangi işi yapıyor, enerji hangi biçime dönüşüyor?</p>
+          <div class="serit" id="ec-sec"></div>
+          <div class="en-detay" id="ec-detay">Yukarıdan bir canlı seç.</div>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p>Doğada enerji; <b>ısı, ışık, elektrik, ses, hareket</b> enerjisi ile <b>potansiyel, kimyasal ve nükleer</b> enerji gibi çeşitli biçimlerde bulunur. Enerji <b>yok olmaz</b>, bir biçimden başka bir biçime aktarılabilir ve dönüştürülebilir. Canlı hücreler enerjiyi bir biçimden diğerine dönüştürebilir. <span class="sayfa-no">(s. 17)</span></p>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Enerji Güneş’ten hücreye nasıl gelir?</h2>
+      <div class="serit" id="ey-serit"></div>
+      <div class="sahne"><svg id="svg-yol" viewBox="0 0 1000 330" role="img" aria-label="Güneş enerjisinin fotosentezle besinlere, besin zinciriyle tüketicilere ve hücrede ATP'ye aktarılması"></svg></div>
+      <div class="altyazi" id="ey-yazi"></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme" id="ey-geri">◀ Geri</button>
+        <button class="dugme ana" id="ey-oynat">▶ Baştan oynat</button>
+        <button class="dugme" id="ey-ileri">İleri ▶</button>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="enerji-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="yapi">ATP’nin yapısına geç →</button></div>
+  </section>
+
+  <!-- 3. ATP'NİN YAPISI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>ATP molekülünün yapısı</h2>
+          <div class="serit" id="md-serit"></div>
+          <div class="en-kap" id="md-kap">
+            <img id="md-img" src="atp-sema.webp" alt="ATP molekülü: adenin bazı, riboz şekeri ve üç fosfat grubu" width="1600" height="900">
+          </div>
+          <p class="ince" style="margin:6px 0 0" id="md-alt"></p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">ATP (adenozin trifosfat) <b><a data-sozluk="Nükleotit">nükleotit</a> yapıdadır</b>: azotlu bir baz olan <b>adenin</b>, bir <b>riboz</b> şekeri ve <b>üç fosfat</b> grubundan oluşur. <span class="sayfa-no">(s. 17)</span></p>
+          <p class="ince" style="margin:0 0 6px">Görseldeki parçaları ve bağları sırayla seç.</p>
+          <div class="serit" id="pr-sec"></div>
+          <div class="en-detay" id="pr-detay">Yukarıdan bir parça ya da bağ seç.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>ATP’yi kendin kur</h2>
+      <p class="metin" style="margin-top:0">Adenin bazına riboz şekeri bağlanmasıyla <b>adenozin</b>, adenozine bir fosfat bağlanmasıyla <b>AMP</b>, AMP’ye bir fosfat bağlanmasıyla <b>ADP</b>, ADP’ye bir fosfat bağlanmasıyla <b>ATP</b> oluşur. <span class="sayfa-no">(s. 17, Görsel 1.2)</span></p>
+      <div class="iki-ters" style="margin-top:12px">
+        <div class="sahne"><svg id="svg-kur" viewBox="0 0 800 580" role="img" aria-label="Adenin, riboz ve fosfatların sırayla bağlanarak adenozin, AMP, ADP ve ATP oluşturması"></svg></div>
+        <div>
+          <div class="satir">
+            <button class="dugme ana" id="kur-ileri">Adenine riboz bağla →</button>
+            <button class="dugme" id="kur-sifir">Baştan başla</button>
+          </div>
+          <p class="durum" id="kur-durum">Parçalar ayrı duruyor. Önce adenine riboz şekerini bağla.</p>
+        </div>
+      </div>
+      <p class="yonlendir">📘 Nükleotitlerin birleşmesi, dehidrasyon ve hidroliz: <a href="../organik-bilesikler/">Organik Bileşikler</a> sayfasındaki nükleik asitler bölümü.</p>
+    </div>
+    <div class="kart">
+      <h3>ATP’nin yapısında var mı?</h3>
+      <div class="siniflar" id="sinif-yapi"></div>
+      <p class="puan" id="sinif-yapi-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="hidroliz">Fosfat bağını kopar →</button></div>
+  </section>
+
+  <!-- 4. HİDROLİZ -->
+  <section class="bolum" id="b-hidroliz">
+    <div class="kart">
+      <h2>Fosfat bağı kopunca ne olur?</h2>
+      <p class="metin" style="margin-top:0">ATP molekülünün fosfat grupları arasındaki bağlar <b><a data-sozluk="Hidroliz">hidroliz</a></b> edildiğinde kopar. Bir molekül ATP’nin hidrolizi sonucunda <b>adenozin difosfat (ADP)</b>, <b>inorganik fosfat (Pi)</b> ve <b>serbest enerji</b> açığa çıkar. Açığa çıkan bu enerji çeşitli metabolik faaliyetlerde kullanılır. <span class="sayfa-no">(s. 18)</span></p>
+      <div class="sahne"><svg id="svg-hid" viewBox="0 0 1000 470" role="img" aria-label="ATP'nin son fosfat bağının su ile koparılması, ADP, inorganik fosfat ve enerji oluşması"></svg></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="hid-bas">💧 Su ekle: son fosfatı kopar</button>
+        <button class="dugme" id="hid-iki" disabled>ADP’den bir fosfat daha kopar</button>
+        <button class="dugme" id="hid-sifir">Baştan başla</button>
+      </div>
+      <div class="altyazi" id="hid-yazi">ATP hazır. Suyu ekleyip en sondaki fosfat bağını kopar.</div>
+      <p class="denklem">ATP + H₂O → ADP + Pi + Enerji<small>Defosforilasyon: ATP’nin su ile hidroliz edilerek bir fosfatının koparılması ve enerji açığa çıkması (s. 18)</small></p>
+      <div class="k12-alan">
+        <span class="k12-bas">12. sınıf kitabında ayrıca</span>
+        <p class="metin" style="margin:0">ATP’den bir fosfat grubu ayrıldığında fosfatlar arası bağ kırılır. <b>ADP’den bir fosfat daha koparsa AMP oluşur.</b> Açığa çıkan enerjinin <b>büyük bir kısmı</b> fosfatla birlikte aktarıldığı moleküle geçer, <b>bir kısmı da ısı enerjisine</b> dönüşür. <span class="sayfa-no">(12. sınıf, s. 66–67)</span></p>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="hid-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="tepkime">Ekzergonik ve endergonik tepkimelere geç →</button></div>
+  </section>
+
+  <!-- 5. EKZERGONİK / ENDERGONİK -->
+  <section class="bolum" id="b-tepkime">
+    <div class="kart">
+      <h2>Enerji veren ve enerji alan tepkimeler</h2>
+      <p class="metin" style="margin-top:0">Metabolik olayların gerçekleşmesinde enerji açığa çıkaran ve enerji kullanan tepkimeler <b>birlikte</b> yürütülür. Enerjinin açığa çıktığı tepkimelere <b>ekzergonik (enerji veren)</b>, gerçekleşmesi için enerjiye ihtiyaç duyulan tepkimelere <b>endergonik (enerji alan)</b> tepkimeler denir. Hücredeki çoğu <b>yıkım</b> tepkimesi ekzergonik, <b>yapım</b> tepkimeleri endergoniktir. <span class="sayfa-no">(s. 18)</span></p>
+      <div class="iki-ters" style="margin-top:12px">
+        <div>
+          <div class="sahne"><svg id="svg-tep" viewBox="0 0 900 470" role="img" aria-label="Ekzergonik tepkimelerin enerjisiyle ATP üretilmesi, ATP'nin enerjisinin endergonik tepkimelerde kullanılması"></svg></div>
+          <p class="ince" style="margin:6px 0 0">Şema, 12. sınıf kitabındaki Görsel 2.4’e (ATP molekülünün döngüsü) göre çizildi.</p>
+        </div>
+        <div>
+          <p class="ince" style="margin:0 0 6px">Bir olay seç: enerji nereden gelip nereye gidiyor?</p>
+          <div class="surecler" id="tep-sec"></div>
+          <div class="en-detay" id="tep-detay">Şemada enerji iki yönde akar: ekzergonik tepkimeler ATP üretir, ATP de endergonik tepkimelere enerji verir.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Ekzergonik mi, endergonik mi?</h3>
+      <div class="siniflar" id="sinif-tep"></div>
+      <p class="puan" id="sinif-tep-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="dongu">ATP-ADP döngüsüne geç →</button></div>
+  </section>
+
+  <!-- 6. ATP-ADP DÖNGÜSÜ -->
+  <section class="bolum" id="b-dongu">
+    <div class="kart">
+      <h2>ATP-ADP döngüsü</h2>
+      <p class="metin" style="margin-top:0">Canlı organizma sürekli enerji kullanır. Yenilenebilir bir kaynak olan ATP, ADP’ye fosfat eklenmesiyle yeniden oluşturulabilir. ADP’ye enerji ve inorganik fosfat eklenerek ATP sentezlenmesine <b>fosforilasyon</b> denir; bu sırada <b>su açığa çıkar (dehidrasyon)</b>. ATP’nin hücrede yıkılıp yeniden sentezlenmesine <b>ATP döngüsü</b> denir. <span class="sayfa-no">(s. 18, Görsel 1.3)</span></p>
+      <div class="iki-ters" style="margin-top:12px">
+        <div>
+          <div class="sahne"><svg id="svg-dongu" viewBox="0 0 760 540" role="img" aria-label="ATP-ADP döngüsü: fosforilasyonla ATP oluşur, defosforilasyonla ADP ve inorganik fosfata ayrılır"></svg></div>
+          <div class="lejant"><span><i style="background:#F5C95C;width:12px;height:12px;border-radius:50%;vertical-align:-1px"></i>Fosfat grubu</span><span><i style="background:#2E7D3A"></i>Enerji girişi</span><span><i style="background:#E8590C"></i>Enerji çıkışı</span></div>
+        </div>
+        <div>
+          <div class="kd-alan" style="margin-top:0">
+            <span class="kd-bas">Kitapta yok: ATP döngüsü deneyi</span>
+            <label for="dg-hiz" style="font-weight:700;display:block">Hücrenin etkinliği: <span id="dg-hiz-yaz">dinlenme</span></label>
+            <input type="range" id="dg-hiz" min="1" max="5" step="1" value="1">
+            <div class="satir"><button class="dugme" id="dg-kes">⛔ Besini ve oksijeni kes</button></div>
+            <div class="sayac">
+              <div><b id="dg-atp">0</b>hücredeki ATP</div>
+              <div><b id="dg-uret">0</b>üretilen ATP</div>
+              <div><b id="dg-tuket">0</b>tüketilen ATP</div>
+            </div>
+            <p class="durum" id="dg-durum">Etkinliği artır: ATP daha hızlı tüketilir ama hemen yeniden üretilir. Sonra besini ve oksijeni kesip ne olduğunu gör.</p>
+            <p class="kitapdisi">Kitapta yok, ezberlenmez: sayılar ve hızlar temsilîdir. Bilmen gereken: ATP <b>depolanmaz</b>, anlık olarak üretilir ve tüketilir.</p>
+          </div>
+        </div>
+      </div>
+      <p class="denklem">ADP + Pi + Enerji ⇄ ATP + H₂O<small>→ Fosforilasyon (dehidrasyon) · ← Defosforilasyon (hidroliz) (s. 18)</small></p>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto">
+            <img src="piller.webp" alt="Solda dolu, parlayan şarjlı pil; sağda boş pil; aralarında döngü okları" width="1600" height="900">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>ATP bir pile benzer, ama…</h3>
+          <p class="metin" style="margin-top:0">Kitap, konuya elektrikli araçların şarj edilen bataryalarıyla başlar: batarya şarj edildiğinde sürüş için gerekli enerji sağlanmış olur. <span class="sayfa-no">(s. 14)</span> ATP-ADP döngüsü de dolan ve boşalan bir pile benzer: <b>ATP dolu pil</b>, <b>ADP + Pi boş pil</b> gibidir.</p>
+          <p class="uyari"><b>Benzetmenin sınırı:</b> Pil enerjiyi uzun süre saklar. ATP ise <b>hücrede depolanmaz</b>; anlık olarak üretilir ve tüketilir. Hücre, metabolizması için gerekli ATP’yi <b>kendi içinde</b> sentezler. <span class="sayfa-no">(s. 17)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <figure class="foto ana-foto">
+            <img src="yuzucu.webp" alt="Gece ay ışığında açık denizde serbest stil yüzen bir yüzücü" width="1600" height="900">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir; temsilîdir.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA · KONTROL NOKTASI</span>
+            <p>Genç yüzücü Aysu Türkoğlu 2022’de, 21 yaşındayken Manş Denizi’ni yüzerek geçen en genç Türk sporcu oldu: 60 km’yi 16 saat 28 dakikada yüzdü. Saatlerce süren böyle bir yüzmede organizma önemli ölçüde enerjiye ihtiyaç duyar; dengeli beslenme ve yeterli sıvı alımı önemlidir. <span class="sayfa-no">(s. 18)</span></p>
+          </div>
+          <div id="kontrol-soru" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="cesit">Fosforilasyon çeşitlerine geç →</button></div>
+  </section>
+
+  <!-- 7. FOSFORİLASYON ÇEŞİTLERİ -->
+  <section class="bolum" id="b-cesit">
+    <div class="kart">
+      <div class="k12-alan" style="margin-top:0">
+        <span class="k12-bas">12. sınıf kitabı · 2.1.1</span>
+        <h2>ATP nerede, hangi enerjiyle üretilir?</h2>
+        <p class="metin" style="margin-top:0">ATP sentezi bir <b>fosforilasyon</b> olayıdır. Fosforilasyon üç şekilde gerçekleşir: <b><a data-sozluk="Substrat düzeyinde fosforilasyon">substrat düzeyinde fosforilasyon</a></b>, <b><a data-sozluk="Oksidatif fosforilasyon">oksidatif fosforilasyon</a></b> ve <b><a data-sozluk="Fotofosforilasyon">fotofosforilasyon</a></b>. ATP sentezi hücrede <b>sitoplazma, mitokondri ve kloroplast</b> gibi yapılarda gerçekleşir. <span class="sayfa-no">(12. sınıf, s. 68)</span></p>
+        <p class="yonlendir" style="margin-top:6px">10. sınıfta bu adlar ayrı bir başlık olarak değil, konuların içinde geçer: fotofosforilasyon fotosentez konusunda (s. 23, <a href="../fotosentez/#bolum=isik">Fotosentez → Işık tepkimeleri</a>), substrat düzeyinde ve oksidatif fosforilasyon hücresel solunum konusunda (s. 53–55, <a href="../hucresel-solunum/#bolum=oks">Hücresel Solunum → Oksijenli solunum</a>).</p>
+      </div>
+      <div class="iki-ters" style="margin-top:14px">
+        <div>
+          <div class="en-kap" id="hc-kap">
+            <img src="hucre.webp" alt="Bitki hücresi kesiti: sitoplazma, mitokondriler, kloroplastlar, çekirdek ve büyük koful" width="1600" height="900">
+          </div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir. Turuncu: mitokondri · yeşil: kloroplast · sarımsı zemin: sitoplazma.</p>
+        </div>
+        <div>
+          <div class="serit" id="fs-serit"></div>
+          <div class="sahne"><svg id="svg-fs" viewBox="0 0 700 330" role="img" aria-label="Seçilen fosforilasyon çeşidinde ATP'nin nasıl üretildiği"></svg></div>
+          <div class="en-detay k12d" id="fs-detay"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Hangi fosforilasyon, hangi canlılarda?</h3>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th>Fosforilasyon çeşidi</th><th>Hangi olayda?</th><th>Hangi canlılarda gerçekleşir?</th><th>Hücrede nerede?</th></tr></thead>
+          <tbody>
+            <tr><th>Substrat düzeyinde</th><td>Oksijenli solunum, oksijensiz solunum, fermantasyon</td><td>Bu olaylardan birini yapan <b>canlıların hepsinde</b>: bitki, hayvan, mantar, bakteri (ör. fermantasyon yapan maya ve bakteriler)</td><td>Sitoplazma (glikoliz) · mitokondri (Krebs)</td></tr>
+            <tr><th>Oksidatif</th><td>Oksijenli solunumun ETS evresi · kemosentez</td><td><b>Oksijenli solunum yapan</b> canlılar (ökaryotlarda mitokondride) ve <b>kemosentez yapan</b> canlılar (kemosentetik bakteriler)</td><td>Mitokondrinin krista denen iç zarları (ökaryot) · hücre zarının iç yüzeyi (prokaryot)</td></tr>
+            <tr><th>Fotofosforilasyon</th><td>Fotosentez</td><td><b>Klorofilli canlılar</b>: bitkiler, algler, öglena, siyanobakteriler ve mor kükürt bakterileri gibi fotosentetik bakteriler</td><td>Kloroplast (grana) · prokaryotlarda hücre zarı kıvrımları</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ince" style="margin:0">12. sınıf, s. 68 · fotosentez yapan canlılar ve ışığa bağlı evrenin yeri: 10. sınıf, s. 21–22 · ETS’nin yeri: 10. sınıf, s. 55.</p>
+      <h3 style="margin-top:14px">Hangi fosforilasyon?</h3>
+      <div class="siniflar" id="sinif-fs"></div>
+      <p class="puan" id="sinif-fs-puan"></p>
+    </div>
+    <div class="kart">
+      <h3>ATP’nin özellikleri: doğru mu, yanlış mı? <span class="k12">12. sınıf, s. 68–69</span></h3>
+      <div class="siniflar" id="sinif-oz"></div>
+      <p class="puan" id="sinif-oz-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 8. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve öğrendiklerin</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Özetle</h2>
+      <ul class="metin">
+        <li>Enerji iş yapabilme yeteneğidir; yok olmaz, bir biçimden diğerine dönüşür. Güneş enerjisi fotosentezle besinlerin kimyasal bağ enerjisine dönüşür, besin zinciriyle aktarılır.</li>
+        <li><b>ATP</b> yaşamsal faaliyetlerde kullanılan enerji kaynağıdır. Nükleotit yapıdadır: <b>adenin + riboz + 3 fosfat</b>. Adenin–riboz arasında <b>glikozit</b>, riboz–fosfat arasında <b>ester</b>, fosfatlar arasında <b>fosfat bağları</b> bulunur.</li>
+        <li>Adenin + riboz = <b>adenozin</b>; + 1 fosfat = <b>AMP</b>; + 2 fosfat = <b>ADP</b>; + 3 fosfat = <b>ATP</b>. ATP’nin RNA’daki adenin nükleotidinden farkı 1 yerine 3 fosfat taşımasıdır.</li>
+        <li>ATP + H₂O → ADP + Pi + enerji: <b>defosforilasyon (hidroliz)</b>. ADP + Pi + enerji → ATP + H₂O: <b>fosforilasyon (dehidrasyon)</b>.</li>
+        <li>Enerji veren tepkimeler <b>ekzergonik</b> (çoğu yıkım; solunum, fermantasyon), enerji alan tepkimeler <b>endergonik</b> (yapım; protein sentezi, aktif taşıma, kas hareketi, sinirsel iletim).</li>
+        <li>ATP <b>depolanmaz</b>; her hücre kendi ATP’sini anlık üretir ve tüketir (<b>ATP döngüsü</b>).</li>
+        <li><span class="k12">12. sınıf</span> Fosforilasyon çeşitleri: <b>substrat düzeyinde</b> (solunum ve fermantasyon yapan tüm canlılar), <b>oksidatif</b> (oksijenli solunumun ETS evresi ve kemosentez), <b>fotofosforilasyon</b> (klorofilli canlılarda fotosentez).</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 9. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.1 Canlıların yaşamına devam edebilmesi için enerjinin gerekliliği, s. 14–18. 7. adım ve 12. sınıf etiketli bilgiler: 12. Sınıf Biyoloji · 2. Ünite · 2.1.1 Canlılığın Devamı İçin Enerji Gereklidir, s. 65–69. Kavramlar ve sayfa numaraları MEB ders kitaplarına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; şemalar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function f(v) { return Math.round(v * 10) / 10; }
+function cl(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); }
+function yum(t) { t = cl(t); return t * t * (3 - 2 * t); }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function ok(x1, y1, x2, y2, renk, kal, uc) {
+  var a = Math.atan2(y2 - y1, x2 - x1), u = uc || 14;
+  return '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2 - Math.cos(a) * 8) + '" y2="' + f(y2 - Math.sin(a) * 8) + '" stroke="' + renk + '" stroke-width="' + (kal || 4) + '" stroke-linecap="round"/>' +
+    '<polygon points="' + f(x2) + ',' + f(y2) + ' ' + f(x2 - u * Math.cos(a - .45)) + ',' + f(y2 - u * Math.sin(a - .45)) + ' ' + f(x2 - u * Math.cos(a + .45)) + ',' + f(y2 - u * Math.sin(a + .45)) + '" fill="' + renk + '"/>';
+}
+function karistirBasit(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var MOR = '#8783C9', MOR_K = '#4C4A94', TUR = '#F2876A', TUR_K = '#C9532F', SARI = '#F5C95C', SARI_K = '#B8871E', YESIL = '#2E7D3A', ENERJI = '#E8590C';
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function sorulariKur(sel, liste) { sikKaristir(liste); liste.forEach(function (q, i) { soruKur($(sel), q, i + 1); }); }
+
+/* Görsel üzerinde halka işaretleri: noktalar [[x,y,w,h], ...] (yüzde) */
+function halkaKoy(kapSel, noktalar) {
+  var kap = $(kapSel); kap.querySelectorAll('.halkaci,.halka-ad,.isaret-cizgi,.isaret-nokta').forEach(function (h) { h.remove(); });
+  noktalar.forEach(function (p) {
+    // [x, y, 0, 0, ad, etiketX, etiketY]: halka yerine nokta + çizgi + dışarıdaki etiket (sitoplazma gibi bir bölge için)
+    if (p[5] != null) {
+      var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'isaret-cizgi');
+      sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('preserveAspectRatio', 'none');
+      sv.innerHTML = '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[5] + '" y2="' + p[6] + '" stroke="#fff" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round"/>' +
+        '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[5] + '" y2="' + p[6] + '" stroke="#C0392B" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/>';
+      kap.appendChild(sv);
+      var nk = document.createElement('span'); nk.className = 'isaret-nokta'; nk.style.left = p[0] + '%'; nk.style.top = p[1] + '%'; kap.appendChild(nk);
+      var et = document.createElement('span'); et.className = 'halka-ad'; et.textContent = p[4]; et.style.left = p[5] + '%'; et.style.top = p[6] + '%'; kap.appendChild(et);
+      return;
+    }
+    var h = document.createElement('span'); h.className = 'halkaci'; h.style.left = p[0] + '%'; h.style.top = p[1] + '%';
+    if (p[2]) { h.style.width = p[2] + '%'; h.style.height = p[3] + '%'; h.style.aspectRatio = 'auto'; }
+    kap.appendChild(h);
+    if (p[4]) { var e = document.createElement('span'); e.className = 'halka-ad'; e.textContent = p[4]; e.style.left = p[0] + '%'; e.style.top = (p[1] + p[3] / 2) + '%'; kap.appendChild(e); }
+  });
+}
+
+/* =====================================================================
+   ATP ŞEMASI (kodla çizim; kitaptaki Görsel 1.2 düzeninde)
+   Yerel koordinatlar: adenin ~ (150,170), riboz (330,300), fosfatlar (480/590/700, 250)
+   ===================================================================== */
+var HEX = [[150, 112], [200, 141], [200, 199], [150, 228], [100, 199], [100, 141]];
+var BES = [[200, 141], [200, 199], [255, 217], [289, 170], [255, 123]];
+var RIB = [[330, 250], [377.6, 284.5], [359.4, 340.5], [300.6, 340.5], [282.4, 284.5]];
+var PX = [480, 590, 700], PY = 250, PR = 32;
+function kaydir(n, d) { return n.map(function (p) { return f(p[0] + d[0]) + ',' + f(p[1] + d[1]); }).join(' '); }
+function dalga(x1, y, op) { return '<path d="M' + x1 + ',' + y + ' q6,-11 12,0 t12,0 t12,0 t12,0" fill="none" stroke="' + SARI_K + '" stroke-width="5" stroke-linecap="round" opacity="' + f(op) + '"/>'; }
+/* o: { off: {a,r,p0,p1,p2:[dx,dy]}, op: {a,r,p0,p1,p2}, bag: {g,e,f1,f2}, vurgu } */
+function atpSema(o) {
+  o = o || {}; var off = o.off || {}, op = o.op || {}, bag = o.bag || {}, s = '';
+  var d = function (k) { return off[k] || [0, 0]; }, g = function (k) { return op[k] == null ? 1 : op[k]; };
+  var vur = o.vurgu || '';
+  // bağlar
+  if (bag.g) s += '<line x1="' + f(255 + d('a')[0]) + '" y1="' + f(217 + d('a')[1]) + '" x2="' + f(282 + d('r')[0]) + '" y2="' + f(284 + d('r')[1]) + '" stroke="' + (vur === 'g' ? '#C0392B' : TUR_K) + '" stroke-width="' + (vur === 'g' ? 9 : 5) + '" stroke-linecap="round" opacity="' + f(bag.g) + '"/>';
+  if (bag.e) s += '<path d="M' + f(378 + d('r')[0]) + ',' + f(284 + d('r')[1]) + ' L' + f(415 + d('r')[0]) + ',' + f(250 + d('r')[1]) + ' L' + f(448 + d('p0')[0]) + ',' + f(250 + d('p0')[1]) + '" fill="none" stroke="' + (vur === 'e' ? '#C0392B' : TUR_K) + '" stroke-width="' + (vur === 'e' ? 9 : 5) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + f(bag.e) + '"/>';
+  if (bag.f1) s += dalga(512, PY, bag.f1);
+  if (bag.f2) s += dalga(622, PY, bag.f2);
+  if (vur === 'f') s += '<rect x="506" y="232" width="58" height="36" rx="10" fill="none" stroke="#C0392B" stroke-width="4"/><rect x="616" y="232" width="58" height="36" rx="10" fill="none" stroke="#C0392B" stroke-width="4"/>';
+  // adenin
+  if (g('a') > 0) s += '<g opacity="' + f(g('a')) + '"><polygon points="' + kaydir(HEX, d('a')) + '" fill="' + MOR + '" stroke="' + MOR_K + '" stroke-width="4" stroke-linejoin="round"/><polygon points="' + kaydir(BES, d('a')) + '" fill="' + MOR + '" stroke="' + MOR_K + '" stroke-width="4" stroke-linejoin="round"/>' + yazi(150 + d('a')[0], 178 + d('a')[1], 'Adenin', { b: 22, k: 1, r: '#fff' }) + '</g>';
+  // riboz
+  if (g('r') > 0) s += '<g opacity="' + f(g('r')) + '"><polygon points="' + kaydir(RIB, d('r')) + '" fill="' + TUR + '" stroke="' + TUR_K + '" stroke-width="4" stroke-linejoin="round"/>' + yazi(330 + d('r')[0], 308 + d('r')[1], 'Riboz', { b: 21, k: 1, r: '#fff' }) + '</g>';
+  // fosfatlar
+  for (var i = 0; i < 3; i++) {
+    var k = 'p' + i; if (g(k) <= 0) continue;
+    var px = PX[i] + d(k)[0], py = PY + d(k)[1];
+    s += '<g opacity="' + f(g(k)) + '"><circle cx="' + f(px) + '" cy="' + f(py) + '" r="' + PR + '" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="4"/>' + yazi(px, py + 9, (o.pi && o.pi[i]) ? 'Pi' : 'P', { b: 26, k: 1, r: '#5A4300' }) + '</g>';
+  }
+  return s;
+}
+function parantez(x1, x2, y, ad, renk, kal) {
+  return '<path d="M' + x1 + ',' + (y - 10) + ' L' + x1 + ',' + y + ' L' + x2 + ',' + y + ' L' + x2 + ',' + (y - 10) + '" fill="none" stroke="' + renk + '" stroke-width="' + (kal ? 4 : 2.5) + '"/>' + yazi((x1 + x2) / 2, y + 24, ad, { b: kal ? 21 : 18, k: kal, r: renk });
+}
+function suBalonu(x, y, op) {
+  return '<g opacity="' + f(op) + '"><circle cx="' + f(x) + '" cy="' + f(y) + '" r="30" fill="#D0EBFF" stroke="#1C7ED6" stroke-width="3"/>' + yazi(x, y + 8, 'H₂O', { b: 20, k: 1, r: '#1864AB' }) + '</g>';
+}
+function patlama(x, y, r, op) {
+  var s = '<g opacity="' + f(op) + '">';
+  for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5; s += '<line x1="' + f(x + Math.cos(a) * r * .35) + '" y1="' + f(y + Math.sin(a) * r * .35) + '" x2="' + f(x + Math.cos(a) * r) + '" y2="' + f(y + Math.sin(a) * r) + '" stroke="#FAB005" stroke-width="5" stroke-linecap="round"/>'; }
+  return s + '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r * .3) + '" fill="#FFE066"/></g>';
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  if (ad === 'enerji') { if (!eyGoruldu) { eyGoruldu = true; eyOynat(0, true); } else if (!eyAnim) eyOynat(eyFaz, false); }
+  if (ad === 'tepkime' && !tepAnim) tepAnim = requestAnimationFrame(tepDongu);
+  if (ad === 'dongu') dgBaslat();
+  if (ad === 'cesit') fsBaslat();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Kış uykusundaki bir hayvan aylarca beslenmeden yaşamsal faaliyetleri için gereken enerjiyi nereden sağlar?',
+    c: ['Hiç enerji harcamaz', 'Uykudan önce vücudunda depoladığı besinlerden', 'Yalnızca soluduğu havadan', 'Güneş ışığından doğrudan'], d: 1,
+    a: 'Kış uykusuna yatmadan önce harcanacak besini vücudunda depolar; metabolizması yavaşlar ama durmaz. Besinlerdeki enerji hücrede ATP’ye aktarılarak kullanılır.', git: 'enerji' },
+  { s: 'Hücre, kullanacağı ATP’yi nasıl sağlar?',
+    c: ['Büyük miktarda depolar, gerektikçe kullanır', 'Depolamaz; anlık olarak üretir ve tüketir', 'Kandan hazır alır', 'Yalnızca doğumdan önce üretir'], d: 1,
+    a: 'ATP depolanmaz; her hücre ihtiyaç duyduğu ATP’yi kendi içinde anlık olarak üretir ve tüketir.', git: 'dongu' },
+  { s: 'ATP’nin en sondaki fosfat grubu su ile koparılırsa ne oluşur?',
+    c: ['ADP, inorganik fosfat ve enerji', 'Glikoz ve oksijen', 'Daha fazla ATP', 'Yalnızca su'], d: 0,
+    a: 'ATP + H₂O → ADP + Pi + enerji. Bu olaya defosforilasyon denir.', git: 'hidroliz' },
+  { s: 'Hücrede protein sentezi enerji bakımından nasıl bir tepkimedir?',
+    c: ['Enerji açığa çıkaran (ekzergonik)', 'Enerji gerektiren (endergonik)', 'Enerjiyle ilgisi yoktur', 'Hem enerji alır hem enerji üretir, toplamda fark yoktur'], d: 1,
+    a: 'Protein sentezi bir yapım tepkimesidir; enerji gerektirir, yani endergoniktir. Gereken enerji ATP’den sağlanır.', git: 'tepkime' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('enerji'); });
+
+/* =====================================================================
+   2. ENERJİNİN ÖNEMİ
+   ===================================================================== */
+var CANLI = [
+  { ad: 'Karınca', n: [14.5, 62, 19, 82], m: 'Yuvasına <b>tohum taşıyor</b>. Kaslarının hareketi için besinlerdeki <b>kimyasal enerji</b> → <b>hareket enerjisine</b> dönüşür.' },
+  { ad: 'Koşan çocuk', n: [38, 49, 15, 92], m: '<b>Koşuyor</b>. Kimyasal enerji → <b>hareket enerjisi</b>; bir kısmı da <b>ısı enerjisi</b> olarak açığa çıkar (koşunca vücudun ısınır).' },
+  { ad: 'Kuş', n: [62, 37, 19, 70], m: 'Kanat çırparak <b>uçuyor</b>. Kimyasal enerji → <b>hareket enerjisi</b>.' },
+  { ad: 'Kedi', n: [85, 53, 16, 88], m: '<b>Miyavlıyor</b>. Ses tellerinin titreşmesi için kimyasal enerji → <b>ses enerjisi</b>.' }
+];
+(function () {
+  var sec = $('#ec-sec');
+  CANLI.forEach(function (c) {
+    var b = document.createElement('button'); b.textContent = c.ad;
+    b.addEventListener('click', function () {
+      sec.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); b.classList.add('bitti');
+      halkaKoy('#ec-kap', [c.n]);
+      $('#ec-detay').innerHTML = '<h3>' + c.ad + '</h3>' + c.m + ' Bu enerjinin kaynağı besinlerdir; hücrede önce <b>ATP</b>’ye aktarılır, sonra kullanılır. <span class="sayfa-no">(s. 17)</span>';
+    });
+    sec.appendChild(b);
+  });
+})();
+
+/* Enerji yolu animasyonu */
+var EY = [
+  { ad: '1. Güneş', sure: 2600, m: 'Yeryüzündeki temel enerji kaynağı <b>Güneş</b>’tir. Ama güneş enerjisi canlılar tarafından <b>doğrudan kullanılamaz</b>. <span class="sayfa-no">(s. 13, 17)</span>' },
+  { ad: '2. Fotosentez', sure: 3200, m: 'Fotosentetik canlılar fotosentezin ilk aşamasında güneşten gelen enerjiyle <b>ATP üretir</b>. Bu ATP, ikinci aşamada <b>glikozun üretilmesinde</b> kullanılır. Güneş enerjisi böylece <b>kimyasal bağ enerjisine</b> dönüşerek besinlerde depolanır. <span class="sayfa-no">(s. 17)</span>' },
+  { ad: '3. Besin zinciri', sure: 2800, m: 'Depolanan kimyasal bağ enerjisi <b>besin zinciri</b> yoluyla bir canlıdan başka bir canlıya aktarılır. Bu aktarım ekosistemlerin devamlılığı için önemlidir. <span class="sayfa-no">(s. 17)</span>' },
+  { ad: '4. Hücrede ATP', sure: 3200, m: 'Besin moleküllerindeki enerji <b>hücresel solunum</b> ve <b>fermantasyonla</b> açığa çıkarılır, <b>ATP</b>’ye aktarılır ve enerji gerektiren yaşamsal faaliyetlerde kullanılır: <b>hareket, üreme, büyüme, yıpranan doku ve organların onarılması, vücut ısısının korunması</b>. <span class="sayfa-no">(s. 13, 17)</span>' }
+];
+var eyFaz = 0, eyAnim = null, eyZincir = false, eyGoruldu = false;
+var EY_X = [110, 370, 630, 890];
+function eyCiz(faz, t) {
+  var s = '', i;
+  var renk = ['#F59F00', '#2B8A3E', '#9C6644', '#E8590C'];
+  // bağlantı okları
+  for (i = 0; i < 3; i++) {
+    var akt = faz > i || (faz === i + 1);
+    var dol = faz > i + 1 ? 1 : (faz === i + 1 ? yum(t * 1.6) : 0);
+    s += '<line x1="' + (EY_X[i] + 80) + '" y1="140" x2="' + (EY_X[i + 1] - 80) + '" y2="140" stroke="#DEE2E6" stroke-width="10" stroke-linecap="round"/>';
+    if (dol > 0) s += '<line x1="' + (EY_X[i] + 80) + '" y1="140" x2="' + f(EY_X[i] + 80 + (EY_X[i + 1] - EY_X[i] - 160) * dol) + '" y2="140" stroke="' + renk[i + 1] + '" stroke-width="10" stroke-linecap="round"/>';
+    if (dol >= 1) s += ok(EY_X[i + 1] - 110, 140, EY_X[i + 1] - 78, 140, renk[i + 1], 10);
+  }
+  // istasyonlar
+  var vis = function (k) { return k < faz ? 1 : (k === faz ? yum(t * 2.5) : 0.18); };
+  // Güneş
+  var g = vis(0), rot = (performance.now() / 40) % 360;
+  s += '<g opacity="' + f(Math.max(g, .18)) + '"><g transform="rotate(' + f(rot) + ' ' + EY_X[0] + ' 140)">';
+  for (i = 0; i < 12; i++) { var a = i * Math.PI / 6; s += '<line x1="' + f(EY_X[0] + Math.cos(a) * 52) + '" y1="' + f(140 + Math.sin(a) * 52) + '" x2="' + f(EY_X[0] + Math.cos(a) * 70) + '" y2="' + f(140 + Math.sin(a) * 70) + '" stroke="#F59F00" stroke-width="6" stroke-linecap="round"/>'; }
+  s += '</g><circle cx="' + EY_X[0] + '" cy="140" r="44" fill="#FFD43B" stroke="#F59F00" stroke-width="4"/></g>';
+  // Bitki (yaprak + kloroplast)
+  var b = Math.max(vis(1), .18);
+  s += '<g opacity="' + f(b) + '"><path d="M' + (EY_X[1] - 60) + ',170 Q' + (EY_X[1] - 40) + ',80 ' + (EY_X[1] + 60) + ',90 Q' + (EY_X[1] + 40) + ',180 ' + (EY_X[1] - 60) + ',170Z" fill="#69DB7C" stroke="#2B8A3E" stroke-width="4"/><line x1="' + (EY_X[1] - 60) + '" y1="170" x2="' + (EY_X[1] + 40) + '" y2="105" stroke="#2B8A3E" stroke-width="3"/>';
+  if (faz >= 1) { var tt = faz > 1 ? 1 : t; s += '<g opacity="' + f(cl(tt * 3 - .6)) + '"><rect x="' + (EY_X[1] - 28) + '" y="188" width="56" height="30" rx="8" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="2"/>' + yazi(EY_X[1], 210, 'ATP', { b: 18, k: 1, r: '#5A4300' }) + '</g><g opacity="' + f(cl(tt * 3 - 1.6)) + '">' + yazi(EY_X[1], 248, '→ glikoz', { b: 20, k: 1, r: '#2B8A3E' }) + '</g>'; }
+  s += '</g>';
+  // Besin zinciri: elma → tavşan (basit)
+  var z = Math.max(vis(2), .18);
+  var EX2 = EY_X[2] - 22;
+  s += '<g opacity="' + f(z) + '"><circle cx="' + (EX2 - 18) + '" cy="150" r="30" fill="#E03131"/><path d="M' + (EX2 - 18) + ',122 q4,-14 14,-16" stroke="#5C3D2E" stroke-width="4" fill="none"/><ellipse cx="' + (EX2 - 6) + '" cy="110" rx="10" ry="5" fill="#2B8A3E"/>';
+  s += '<ellipse cx="' + (EX2 + 40) + '" cy="160" rx="34" ry="24" fill="#CED4DA" stroke="#868E96" stroke-width="3"/><circle cx="' + (EX2 + 66) + '" cy="138" r="16" fill="#CED4DA" stroke="#868E96" stroke-width="3"/><ellipse cx="' + (EX2 + 62) + '" cy="110" rx="5" ry="16" fill="#CED4DA" stroke="#868E96" stroke-width="3"/><ellipse cx="' + (EX2 + 74) + '" cy="112" rx="5" ry="15" fill="#CED4DA" stroke="#868E96" stroke-width="3"/><circle cx="' + (EX2 + 70) + '" cy="136" r="2.5" fill="#212529"/>';
+  if (faz >= 2) s += ok(EX2 - 2, 150, EX2 + 8, 155, '#9C6644', 4);
+  s += '</g>';
+  // Hücre: ATP → işler
+  var h = Math.max(vis(3), .18);
+  s += '<g opacity="' + f(h) + '"><ellipse cx="' + EY_X[3] + '" cy="140" rx="74" ry="62" fill="#FFF4E6" stroke="#E8590C" stroke-width="4"/>';
+  s += '<rect x="' + (EY_X[3] - 30) + '" y="124" width="60" height="32" rx="8" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="2"/>' + yazi(EY_X[3], 147, 'ATP', { b: 19, k: 1, r: '#5A4300' }) + '</g>';
+  if (faz === 3) {
+    var is = ['hareket', 'üreme', 'büyüme', 'onarım', 'vücut ısısı'];
+    is.forEach(function (w, k) { var o = cl(t * 6 - 1 - k * .6); s += '<g opacity="' + f(o) + '">' + yazi(EY_X[3] - 20 + (k % 2 ? 50 : -40), 236 + k * 18, '→ ' + w, { b: 17, k: 1, r: '#A63E00' }) + '</g>'; });
+  }
+  // etiketler
+  var ad = ['Güneş', 'Fotosentez', 'Besin zinciri', 'Hücre'];
+  var alt = ['ışık enerjisi', 'kimyasal bağ enerjisi', 'kimyasal bağ enerjisi', 'ATP → iş'];
+  for (i = 0; i < 4; i++) { var op2 = i <= faz ? 1 : .3; s += yazi(EY_X[i], 34, ad[i], { b: 22, k: 1, r: renk[i], op: op2 }); if (!(i === 3 && faz === 3)) s += yazi(EY_X[i], 300, alt[i], { b: 17, r: '#495057', op: op2 }); }
+  $('#svg-yol').innerHTML = s;
+}
+function eyYazi() {
+  var z = EY[eyFaz];
+  $('#ey-yazi').innerHTML = '<h3>' + z.ad + '</h3>' + z.m;
+  document.querySelectorAll('#ey-serit button').forEach(function (b, k) { b.classList.toggle('on', k === eyFaz); });
+  $('#ey-geri').disabled = eyFaz === 0; $('#ey-ileri').disabled = eyFaz === EY.length - 1;
+}
+function eyOynat(faz, zincir) {
+  if (eyAnim) cancelAnimationFrame(eyAnim);
+  eyFaz = faz; eyZincir = !!zincir; eyYazi();
+  var t0 = performance.now(), sure = EY[faz].sure;
+  (function a(z) {
+    var t = Math.min(1, (z - t0) / sure); eyCiz(eyFaz, t);
+    if (t < 1 || (aktifBolum === 'enerji')) {
+      if (t >= 1) {
+        document.querySelectorAll('#ey-serit button')[eyFaz].classList.add('bitti');
+        if (eyZincir && eyFaz < EY.length - 1) { eyZincir = false; eyAnim = null; var nf = eyFaz + 1; setTimeout(function () { if (aktifBolum === 'enerji') eyOynat(nf, true); }, 700); return; }
+      }
+      eyAnim = requestAnimationFrame(a);
+    } else eyAnim = null;
+  })(t0);
+}
+EY.forEach(function (z, k) {
+  var b = document.createElement('button'); b.textContent = z.ad;
+  b.addEventListener('click', function () { eyOynat(k, false); });
+  $('#ey-serit').appendChild(b);
+});
+$('#ey-geri').addEventListener('click', function () { if (eyFaz > 0) eyOynat(eyFaz - 1, false); });
+$('#ey-ileri').addEventListener('click', function () { if (eyFaz < EY.length - 1) eyOynat(eyFaz + 1, false); });
+$('#ey-oynat').addEventListener('click', function () { document.querySelectorAll('#ey-serit button').forEach(function (b) { b.classList.remove('bitti'); }); eyOynat(0, true); });
+eyYazi(); eyCiz(0, 0);
+sorulariKur('#enerji-sorular', [
+  { s: 'Enerji için hangisi doğrudur?',
+    c: ['Kullanılınca yok olur', 'Yok olmaz; bir biçimden başka bir biçime dönüşebilir', 'Yalnızca ışık biçiminde bulunur', 'Canlılar enerjiyi dönüştüremez'], d: 1,
+    a: 'Enerji yok olmaz; bir biçimden başka bir biçime aktarılabilir ve dönüştürülebilir. Canlı hücreler bu dönüşümü yapabilir.' },
+  { s: 'Güneş enerjisinin canlılar için kullanılır hâle gelmesini sağlayan olay hangisidir?',
+    c: ['Sindirim', 'Fotosentez', 'Boşaltım', 'Kış uykusu'], d: 1,
+    a: 'Güneş enerjisi canlılarca doğrudan kullanılamaz; fotosentezle besinlerdeki kimyasal bağ enerjisine dönüştürülür.' }
+]);
+
+/* =====================================================================
+   3. ATP'NİN YAPISI
+   ===================================================================== */
+var MODEL = [
+  { id: 'sema', ad: 'Şema', img: 'atp-sema.webp', alt: 'Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.2 gibi sade şema: mor adenin, turuncu riboz, sarı fosfatlar.',
+    n: { a: [23.5, 39, 27, 36], r: [39.5, 63, 16, 26], p: [71, 50, 39, 20], g: [32.2, 55.5], e: [49.5, 50], f: [[64.3, 50], [78, 50]] } },
+  { id: 'top', ad: 'Top-çubuk modeli', img: 'atp-top-cubuk.webp', alt: 'Görsel yapay zekâ ile üretilmiştir. Atomlar: lacivert azot, siyah karbon, kırmızı oksijen, turuncu fosfor, beyaz hidrojen.',
+    n: { a: [25, 42, 28, 44], r: [43, 64, 18, 30], p: [71, 40, 40, 32], g: [35.3, 53.5], e: [54.3, 48], f: [[64.6, 45.5], [76.8, 41.5]] } },
+  { id: 'dolgu', ad: 'Dolgulu model', img: 'atp-dolgulu.webp', alt: 'Görsel yapay zekâ ile üretilmiştir. Atomlar gerçek boyutlarına yakın kürelerle gösterilir.',
+    n: { a: [25, 45, 30, 46], r: [44, 62, 20, 34], p: [72, 42, 40, 36], g: [36.5, 53], e: [55.5, 50], f: [[65.5, 46], [77.5, 45]] } }
+];
+var PARCA = [
+  { k: 'a', ad: 'Adenin', m: 'Azotlu bir <b>baz</b>dır. Yapısında <b>azot</b> bulunur; ATP’nin yapısında da bu yüzden azot vardır.', s: 's. 17' },
+  { k: 'r', ad: 'Riboz', m: 'Beş karbonlu bir <b>şeker</b>dir (pentoz). RNA’daki şekerle aynıdır; DNA’daki deoksiriboz değildir.', s: 's. 17' },
+  { k: 'p', ad: 'Üç fosfat grubu', m: 'ATP’nin adı buradan gelir: <b>tri</b>fosfat = üç fosfat. En sondaki fosfat koptuğunda ADP oluşur.', s: 's. 17' },
+  { k: 'g', ad: 'Glikozit bağı', m: '<b>Adenin bazı ile riboz şekeri</b> arasındaki bağdır.', s: 's. 17' },
+  { k: 'e', ad: 'Ester bağı', m: '<b>Riboz şekeri ile fosfat grubu</b> arasındaki bağdır.', s: 's. 17' },
+  { k: 'f', ad: 'Fosfat bağları', m: '<b>Fosfatlar arasındaki</b> bağlardır. Hidroliz edildiklerinde kopar ve <b>enerji açığa çıkar</b>.', s: 's. 17–18' }
+];
+var mdAktif = 0, prAktif = null;
+function prIsaretle() {
+  if (prAktif == null) { halkaKoy('#md-kap', []); return; }
+  var n = MODEL[mdAktif].n, k = PARCA[prAktif].k;
+  if (k === 'f') halkaKoy('#md-kap', n.f);
+  else if (k === 'g' || k === 'e') halkaKoy('#md-kap', [n[k]]);
+  else halkaKoy('#md-kap', [n[k]]);
+}
+(function () {
+  var ms = $('#md-serit');
+  MODEL.forEach(function (m, i) {
+    var b = document.createElement('button'); b.textContent = m.ad; if (!i) b.classList.add('on');
+    b.addEventListener('click', function () {
+      mdAktif = i; ms.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $('#md-img').src = m.img; $('#md-alt').textContent = m.alt; prIsaretle();
+    });
+    ms.appendChild(b);
+  });
+  $('#md-alt').textContent = MODEL[0].alt;
+  var ps = $('#pr-sec');
+  PARCA.forEach(function (p, i) {
+    var b = document.createElement('button'); b.textContent = p.ad;
+    b.addEventListener('click', function () {
+      prAktif = i; ps.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); b.classList.add('bitti');
+      prIsaretle();
+      $('#pr-detay').innerHTML = '<h3>' + p.ad + '</h3>' + p.m + ' <span class="sayfa-no">(' + p.s + ')</span>';
+    });
+    ps.appendChild(b);
+  });
+})();
+
+/* ATP'yi kur */
+var KUR = [
+  { dugme: 'Adenine riboz bağla →', ad: 'Adenozin', m: '<b>Adenin + riboz = adenozin</b> (nükleozit). Adenin ile riboz arasında <b>glikozit bağı</b> kuruldu.' },
+  { dugme: 'Adenozine fosfat bağla →', ad: 'AMP', m: '<b>Adenozin + 1 fosfat = adenozin monofosfat (AMP)</b>. Riboz ile fosfat arasında <b>ester bağı</b> kuruldu. Bu yapı, <b>RNA’daki adenin nükleotidi</b>yle aynıdır.' },
+  { dugme: 'AMP’ye fosfat bağla →', ad: 'ADP', m: '<b>AMP + 1 fosfat = adenozin difosfat (ADP)</b>. İki fosfat arasında bir <b>fosfat bağı</b> var.' },
+  { dugme: 'ADP’ye fosfat bağla →', ad: 'ATP', m: '<b>ADP + 1 fosfat = adenozin trifosfat (ATP)</b>. ✓ ATP tamam! ATP’nin RNA’daki adenin nükleotidinden farkı, yapısında <b>bir yerine üç fosfat</b> bulundurmasıdır. Fosfatlar arasında <b>iki fosfat bağı</b> var.' }
+];
+var kurAsama = 0, kurAnim = null, KUR_DX = 30, KUR_DY = 40;
+var KUR_SERBEST = { r: [60, 70], p0: [0, -150], p1: [0, -150], p2: [0, -150] };
+function kurCiz(a, t) {
+  // a: tamamlanan bağ sayısı (0..4), t: o an kurulan bağın ilerlemesi
+  var e = yum(t), off = {}, op = {}, bag = {}, s = '';
+  var parca = ['r', 'p0', 'p1', 'p2'];
+  parca.forEach(function (p, i) {
+    var kur = i < a ? 1 : (i === a ? e : 0);
+    off[p] = [KUR_SERBEST[p][0] * (1 - kur), KUR_SERBEST[p][1] * (1 - kur)];
+    op[p] = i <= a ? 1 : 0.45;
+  });
+  ['g', 'e', 'f1', 'f2'].forEach(function (k, i) { bag[k] = i < a ? 1 : (i === a ? cl(t * 3 - 2) : 0); });
+  s += '<g transform="translate(' + KUR_DX + ',' + KUR_DY + ')">' + atpSema({ off: off, op: op, bag: bag });
+  // su çıkışı
+  var bx = [[268, 250], [415, 267], [535, 250], [645, 250]];
+  if (a < 4 && t > 0.6) s += suBalonu(bx[a][0] + 40, bx[a][1] - 40 - (t - .6) * 120, cl((1 - t) * 3.5));
+  // parantezler (kitap Görsel 1.2)
+  var top = a + (t >= 1 ? 1 : 0), ADLAR = ['Adenozin', 'AMP', 'ADP', 'ATP'], SAG = [385, 515, 625, 735];
+  for (var i = 0; i < top && i < 4; i++) s += parantez(92, SAG[i], 380 + i * 40, ADLAR[i] + (i ? ' (adenozin ' + ['mono', 'di', 'tri'][i - 1] + 'fosfat)' : ''), i === top - 1 ? '#1B5326' : '#868E96', i === top - 1);
+  s += '</g>';
+  if (a === 0 && t === 0) s += yazi(520, 70, 'serbest fosfatlar', { b: 18, r: '#868E96' });
+  $('#svg-kur').innerHTML = s;
+}
+function kurIleri() {
+  if (kurAsama >= 4 || kurAnim) return;
+  var a = kurAsama, t0 = performance.now();
+  $('#kur-ileri').disabled = true;
+  (function adim(z) {
+    var t = Math.min(1, (z - t0) / 1600); kurCiz(a, t);
+    if (t < 1) kurAnim = requestAnimationFrame(adim);
+    else {
+      kurAnim = null; kurAsama = a + 1; kurCiz(kurAsama, 0);
+      var d = $('#kur-durum'); d.className = kurAsama === 4 ? 'durum iyi' : 'durum';
+      d.innerHTML = KUR[a].m + ' Her bağ kurulurken bir <b>su</b> molekülü açığa çıktı (dehidrasyon).';
+      var b = $('#kur-ileri'); b.disabled = kurAsama >= 4; b.textContent = kurAsama < 4 ? KUR[kurAsama].dugme : '✓ ATP kuruldu';
+    }
+  })(t0);
+}
+function kurSifir() {
+  if (kurAnim) { cancelAnimationFrame(kurAnim); kurAnim = null; }
+  kurAsama = 0; kurCiz(0, 0);
+  var b = $('#kur-ileri'); b.disabled = false; b.textContent = KUR[0].dugme;
+  var d = $('#kur-durum'); d.className = 'durum'; d.textContent = 'Parçalar ayrı duruyor. Önce adenine riboz şekerini bağla.';
+}
+$('#kur-ileri').addEventListener('click', kurIleri);
+$('#kur-sifir').addEventListener('click', kurSifir);
+kurCiz(0, 0);
+siniflayici('#sinif-yapi', '#sinif-yapi-puan', [
+  ['Adenin', 'v', 'ATP’deki azotlu baz adenindir.'],
+  ['Deoksiriboz', 'y', 'ATP’deki şeker ribozdur; deoksiriboz DNA’da bulunur.'],
+  ['Üç fosfat grubu', 'v', 'Adenozin trifosfat: üç fosfat.'],
+  ['Timin', 'y', 'ATP’deki baz adenindir; timin DNA’ya özgü bir bazdır.'],
+  ['Azot elementi', 'v', 'Adenin azotlu bir baz olduğundan ATP’de azot bulunur. (12. sınıf, bölüm sonu A.5)'],
+  ['Glikozit bağı', 'v', 'Adenin ile riboz arasındadır.'],
+  ['Peptit bağı', 'y', 'Peptit bağı amino asitler arasında, proteinlerde bulunur.'],
+  ['Ester bağı', 'v', 'Riboz ile fosfat arasındadır. (12. sınıf, bölüm sonu A.12)']
+], [['v', 'Var'], ['y', 'Yok']]);
+
+/* =====================================================================
+   4. HİDROLİZ
+   ===================================================================== */
+var hidAsama = 0, hidAnim = null, HID_DX = 40, HID_DY = 50;
+// hidAsama: 0 ATP, 1 ADP + Pi, 2 AMP + 2 Pi
+function hidCiz(asama, t) {
+  var s = '', off = {}, bag = { g: 1, e: 1, f1: 1, f2: 1 }, pi = [0, 0, 0];
+  var e = yum(cl((t - .35) / .5));
+  var P2 = [150, 120], P1 = [70, 120];
+  if (asama >= 1) { bag.f2 = 0; off.p2 = P2; pi[2] = 1; }
+  if (asama >= 2) { bag.f1 = 0; off.p1 = P1; pi[1] = 1; }
+  // şu an kopan bağ
+  if (t > 0 && asama < 2) {
+    if (asama === 0) { bag.f2 = 1 - cl((t - .3) / .1); off.p2 = [P2[0] * e, P2[1] * e]; if (t > .4) pi[2] = 1; }
+    else { bag.f1 = 1 - cl((t - .3) / .1); off.p1 = [P1[0] * e, P1[1] * e]; if (t > .4) pi[1] = 1; }
+  }
+  s += '<g transform="translate(' + HID_DX + ',' + HID_DY + ')">' + atpSema({ off: off, bag: bag, pi: pi });
+  // su yaklaşır
+  if (t > 0 && t < .42 && asama < 2) { var bx = asama === 0 ? 646 : 536; s += suBalonu(bx + 160 * (1 - yum(t / .32)), 120 + 60 * yum(t / .32), 1); }
+  // enerji
+  if (t > .3 && asama < 2) {
+    var ex = (asama === 0 ? 646 : 536), pe = cl((t - .3) / .25), fade = cl((1 - t) * 3);
+    s += patlama(ex, PY, 40 + 30 * pe, fade);
+    if (t > .55) {
+      var o = cl((t - .55) * 4);
+      s += '<g opacity="' + f(o) + '">' + ok(ex, PY - 40, ex - 40, 70, ENERJI, 8) + ok(ex + 10, PY - 40, ex + 200, 92, '#E64980', 4) + '</g>';
+    }
+  }
+  s += '</g>';
+  // kalıcı etiketler
+  var enerjiYaz = function (x, y) { return '<rect x="' + (x - 140) + '" y="' + (y - 28) + '" width="280" height="42" rx="12" fill="#FFF4E6" stroke="' + ENERJI + '" stroke-width="2"/>' + yazi(x, y, 'Enerji → iş (ör. kas hareketi)', { b: 19, k: 1, r: '#A63E00' }); };
+  var isiYaz = function (x, y) { return '<rect x="' + (x - 58) + '" y="' + (y - 26) + '" width="116" height="38" rx="12" fill="#FFF0F6" stroke="#E64980" stroke-width="2"/>' + yazi(x, y, 'bir kısmı ısı', { b: 16, k: 1, r: '#A61E4D' }); };
+  if (asama >= 1 || t > .7) { s += '<g opacity="' + f(asama >= 1 ? 1 : cl((t - .7) * 4)) + '">' + enerjiYaz(HID_DX + 600, HID_DY + 50) + isiYaz(HID_DX + 830, HID_DY + 70) + '</g>'; }
+  // ad
+  var ad = asama === 0 ? (t > .7 ? 'ADP + Pi + enerji' : 'ATP') : (asama === 1 ? (t > .7 ? 'AMP + 2 Pi + enerji' : 'ADP + Pi + enerji') : 'AMP + 2 Pi + enerji');
+  s += yazi(HID_DX + 280, 455, ad, { b: 26, k: 1, r: '#1B5326' });
+  $('#svg-hid').innerHTML = s;
+}
+function hidOyna() {
+  if (hidAnim || hidAsama >= 2) return;
+  var a = hidAsama, t0 = performance.now();
+  $('#hid-bas').disabled = true; $('#hid-iki').disabled = true;
+  (function adim(z) {
+    var t = Math.min(1, (z - t0) / 3200); hidCiz(a, t);
+    if (t < 1) hidAnim = requestAnimationFrame(adim);
+    else {
+      hidAnim = null; hidAsama = a + 1; hidCiz(hidAsama, 0);
+      if (hidAsama === 1) {
+        $('#hid-yazi').innerHTML = '<h3>ATP + H₂O → ADP + Pi + enerji</h3>Su ile en sondaki <b>fosfat bağı</b> koptu (<b>hidroliz</b>). Geriye <b>ADP</b> ve bir <b>inorganik fosfat (Pi)</b> kaldı; <b>enerji açığa çıktı</b>. Bu olaya <b>defosforilasyon</b> denir. Enerji çeşitli metabolik faaliyetlerde kullanılır. <span class="sayfa-no">(s. 18)</span>';
+        $('#hid-iki').disabled = false;
+      } else {
+        $('#hid-yazi').innerHTML = '<h3>ADP + H₂O → AMP + Pi + enerji</h3>ADP’den bir fosfat daha koptu: <b>AMP</b> oluştu ve yine enerji açığa çıktı. <span class="k12">12. sınıf, s. 66</span> Hücrede en sık kullanılan, ATP’nin ADP’ye dönüşmesidir.';
+      }
+    }
+  })(t0);
+}
+$('#hid-bas').addEventListener('click', hidOyna);
+$('#hid-iki').addEventListener('click', hidOyna);
+$('#hid-sifir').addEventListener('click', function () {
+  if (hidAnim) { cancelAnimationFrame(hidAnim); hidAnim = null; }
+  hidAsama = 0; hidCiz(0, 0); $('#hid-bas').disabled = false; $('#hid-iki').disabled = true;
+  $('#hid-yazi').textContent = 'ATP hazır. Suyu ekleyip en sondaki fosfat bağını kopar.';
+});
+hidCiz(0, 0);
+sorulariKur('#hid-sorular', [
+  { s: 'ATP’nin hidrolizinde hangi bağ kopar?',
+    c: ['Adenin ile riboz arasındaki glikozit bağı', 'Riboz ile fosfat arasındaki ester bağı', 'Fosfatlar arasındaki fosfat bağı', 'Adenindeki halka bağları'], d: 2,
+    a: 'ATP’nin fosfat grupları arasındaki bağlar hidroliz edildiğinde kopar; ADP, Pi ve enerji açığa çıkar.' },
+  { s: 'ATP’nin su ile hidroliz edilerek bir fosfatının koparılması ve enerji açığa çıkmasına ne denir?',
+    c: ['Fosforilasyon', 'Defosforilasyon', 'Dehidrasyon', 'Fotoliz'], d: 1,
+    a: 'Defosforilasyon: ATP + H₂O → ADP + Pi + enerji. ADP’ye fosfat eklenmesi ise fosforilasyondur.' }
+]);
+
+/* =====================================================================
+   5. EKZERGONİK / ENDERGONİK
+   ===================================================================== */
+var TEP = [
+  { k: 'x', ad: 'Oksijenli solunum', m: 'Besinler oksijenle CO₂ ve suya kadar parçalanır. <b>Yıkım</b> tepkimesidir, enerji açığa çıkar: <b>ekzergonik</b>. Bu enerjiyle ADP’den ATP üretilir.', y: 0 },
+  { k: 'x', ad: 'Oksijensiz solunum', m: 'Oksijen kullanılmadan besinler parçalanır, enerji açığa çıkar: <b>ekzergonik</b>.', y: 1 },
+  { k: 'x', ad: 'Fermantasyon', m: 'Besinlerin oksijensiz ortamda kısmen parçalanması; enerji açığa çıkar: <b>ekzergonik</b>. (Kitap: “Fermantasyon olayı endergonik bir reaksiyondur.” ifadesi <b>yanlıştır</b>.)', y: 2 },
+  { k: 'n', ad: 'Biyosentez (ör. protein sentezi)', m: 'Küçük moleküllerden büyük moleküller yapılır. <b>Yapım</b> tepkimesidir, enerji gerektirir: <b>endergonik</b>. Enerji ATP’den gelir.', y: 0 },
+  { k: 'n', ad: 'Kas hareketi', m: 'Fiziksel hareket ve kas faaliyetini sağlayan tepkimeler ATP’nin enerjisini kullanır: <b>endergonik</b>.', y: 1 },
+  { k: 'n', ad: 'Aktif taşıma', m: 'Maddelerin az yoğun ortamdan çok yoğun ortama taşınması enerji gerektirir: <b>endergonik</b>. <a href="../emilim-ve-tasinma/">Emilim ve Taşınma</a>', y: 2 },
+  { k: 'n', ad: 'Sinirsel iletim', m: 'Sinirsel iletimi sağlayan tepkimeler ATP harcar: <b>endergonik</b>. <a href="../sinirsel-iletim/">Sinirsel İletim</a>', y: 3 },
+  { k: 'n', ad: 'Hücre bölünmesi', m: 'Hücre bölünmesi enerji gerektirir: <b>endergonik</b>. (12. sınıf, s. 67)', y: 4 }
+];
+var tepSecili = -1, tepAnim = null;
+function tepCiz() {
+  var s = '', now = performance.now() / 1000, i;
+  // merkez: ATP üstte, ADP + Pi altta
+  s += '<rect x="370" y="60" width="160" height="60" rx="14" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="3"/>' + yazi(450, 100, 'ATP', { b: 28, k: 1, r: '#5A4300' });
+  s += '<rect x="350" y="350" width="200" height="60" rx="14" fill="#FFF3BF" stroke="' + SARI_K + '" stroke-width="3"/>' + yazi(450, 390, 'ADP + Pi', { b: 26, k: 1, r: '#5A4300' });
+  // döngü okları
+  s += '<path d="M410,340 C360,280 360,190 410,130" fill="none" stroke="' + YESIL + '" stroke-width="6"/>' + ok(392, 150, 410, 128, YESIL, 6);
+  s += '<path d="M490,130 C540,190 540,280 490,340" fill="none" stroke="' + ENERJI + '" stroke-width="6"/>' + ok(508, 320, 490, 342, ENERJI, 6);
+  s += yazi(450, 240, 'enerji', { b: 18, r: '#868E96' });
+  // sol: ekzergonik kutular
+  var sol = TEP.filter(function (x) { return x.k === 'x'; }), sag = TEP.filter(function (x) { return x.k === 'n'; });
+  s += yazi(130, 34, 'Ekzergonik', { b: 26, k: 1, r: YESIL }) + yazi(130, 58, '(enerji veren)', { b: 18, r: '#495057' });
+  s += yazi(770, 34, 'Endergonik', { b: 26, k: 1, r: ENERJI }) + yazi(770, 58, '(enerji alan)', { b: 18, r: '#495057' });
+  sol.forEach(function (x, k) {
+    var y = 120 + k * 100, sec = TEP.indexOf(x) === tepSecili;
+    s += '<rect x="6" y="' + (y - 32) + '" width="248" height="64" rx="14" fill="' + (sec ? '#D3F9D8' : '#F1F9F1') + '" stroke="' + YESIL + '" stroke-width="' + (sec ? 5 : 2) + '"/>' + yazi(130, y + 8, x.ad, { b: 21, k: 1, r: '#1B5326' });
+    s += '<line x1="254" y1="' + y + '" x2="372" y2="235" stroke="' + YESIL + '" stroke-width="' + (sec ? 5 : 2) + '" stroke-dasharray="8 7" stroke-dashoffset="' + f(-now * 30) + '" opacity="' + (sec ? 1 : .45) + '"/>';
+  });
+  sag.forEach(function (x, k) {
+    var y = 90 + k * 78, sec = TEP.indexOf(x) === tepSecili;
+    s += '<rect x="646" y="' + (y - 28) + '" width="248" height="56" rx="14" fill="' + (sec ? '#FFE8CC' : '#FFF4E6') + '" stroke="' + ENERJI + '" stroke-width="' + (sec ? 5 : 2) + '"/>' + yazi(770, y + 6, x.ad.replace(' (ör. protein sentezi)', ''), { b: 20, k: 1, r: '#A63E00' });
+    s += '<line x1="528" y1="235" x2="646" y2="' + y + '" stroke="' + ENERJI + '" stroke-width="' + (sec ? 5 : 2) + '" stroke-dasharray="8 7" stroke-dashoffset="' + f(-now * 30) + '" opacity="' + (sec ? 1 : .45) + '"/>';
+  });
+  s += yazi(450, 455, 'ADP + Pi + enerji → ATP   ·   ATP → ADP + Pi + enerji', { b: 20, r: '#495057' });
+  $('#svg-tep').innerHTML = s;
+}
+(function () {
+  var kap = $('#tep-sec');
+  [['x', 'Ekzergonik (enerji veren)'], ['n', 'Endergonik (enerji alan)']].forEach(function (g) {
+    var h = document.createElement('div'); h.className = 'bas2'; h.textContent = g[1]; kap.appendChild(h);
+    TEP.forEach(function (x, i) {
+      if (x.k !== g[0]) return;
+      var b = document.createElement('button'); b.textContent = x.ad;
+      b.addEventListener('click', function () {
+        tepSecili = i; kap.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); });
+        $('#tep-detay').innerHTML = '<h3>' + x.ad + '</h3>' + x.m + ' <span class="sayfa-no">(' + (x.k === 'x' ? 's. 18; 12. sınıf s. 67' : 's. 18; 12. sınıf s. 67') + ')</span>';
+      });
+      kap.appendChild(b);
+    });
+  });
+})();
+function tepDongu() { tepCiz(); if (aktifBolum === 'tepkime') tepAnim = requestAnimationFrame(tepDongu); else tepAnim = null; }
+tepCiz();
+siniflayici('#sinif-tep', '#sinif-tep-puan', [
+  ['Oksijenli solunum', 'x', 'Yıkım tepkimesi; enerji açığa çıkar.'],
+  ['Fermantasyon', 'x', 'Enerji açığa çıkar; “fermantasyon endergoniktir” ifadesi yanlıştır (12. sınıf, bölüm sonu A.6).'],
+  ['Protein sentezi', 'n', 'Yapım tepkimesi; enerji gerektirir (12. sınıf, bölüm sonu A.10).'],
+  ['Aktif taşıma', 'n', 'Enerji (ATP) harcanır.'],
+  ['ATP’nin hidrolizi (ATP → ADP + Pi)', 'x', 'Fosfat bağı koparken enerji açığa çıkar.'],
+  ['ATP sentezi (ADP + Pi → ATP)', 'n', 'ATP’nin sentezi için enerji gerekir; bu enerji solunum gibi ekzergonik olaylardan gelir.'],
+  ['Kas kasılması', 'n', 'Kas faaliyeti ATP’nin enerjisini kullanır.'],
+  ['Sinirsel iletim', 'n', 'Sinirsel iletim enerji gerektirir.']
+], [['x', 'Ekzergonik'], ['n', 'Endergonik']]);
+
+/* =====================================================================
+   6. ATP-ADP DÖNGÜSÜ
+   ===================================================================== */
+var DG_N = 12, DG_CX = 380, DG_CY = 270, DG_R = 150;
+var dgTok = [], dgUretim = true, dgHiz = 1, dgAnim = null, dgSon = 0, dgUret = 0, dgTuket = 0;
+var DG_HIZ_AD = ['', 'dinlenme', 'yürüme', 'koşma', 'hızlı yüzme', 'en yüksek çaba'];
+function dgKur() { dgTok = []; for (var i = 0; i < DG_N; i++) dgTok.push({ a: i / DG_N * Math.PI * 2, bek: 0 }); dgUret = 0; dgTuket = 0; }
+dgKur();
+function dgAtpMi(a) { a = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return a < Math.PI / 2 || a >= Math.PI * 1.5; }
+function dgPi(x, y, o) {
+  return '<g opacity="' + f(o) + '"><circle cx="' + f(x) + '" cy="' + f(y) + '" r="11" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="2.5"/>' +
+    '<text x="' + f(x) + '" y="' + f(y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#5A4300">Pi</text></g>';
+}
+function dgCiz() {
+  var s = '', i;
+  // halka
+  s += '<circle cx="' + DG_CX + '" cy="' + DG_CY + '" r="' + DG_R + '" fill="none" stroke="#F1F3F5" stroke-width="34"/>';
+  // sağ yay (defosforilasyon, turuncu), sol yay (fosforilasyon, yeşil)
+  s += '<path d="M' + DG_CX + ',' + (DG_CY - DG_R) + ' A' + DG_R + ',' + DG_R + ' 0 0 1 ' + DG_CX + ',' + (DG_CY + DG_R) + '" fill="none" stroke="' + ENERJI + '" stroke-width="8" opacity=".6"/>';
+  s += '<path d="M' + DG_CX + ',' + (DG_CY + DG_R) + ' A' + DG_R + ',' + DG_R + ' 0 0 1 ' + DG_CX + ',' + (DG_CY - DG_R) + '" fill="none" stroke="' + YESIL + '" stroke-width="8" opacity="' + (dgUretim ? .6 : .15) + '"' + (dgUretim ? '' : ' stroke-dasharray="6 8"') + '/>';
+  s += ok(DG_CX + DG_R - 4, DG_CY - 12, DG_CX + DG_R - 4, DG_CY + 22, ENERJI, 9, 24);
+  s += ok(DG_CX - DG_R + 4, DG_CY + 12, DG_CX - DG_R + 4, DG_CY - 22, dgUretim ? YESIL : '#CED4DA', 9, 24);
+  // orta etiketler
+  s += yazi(DG_CX, DG_CY - 40, 'ATP', { b: 36, k: 1, r: '#5A4300' }) + yazi(DG_CX, DG_CY - 12, '(üç fosfat)', { b: 18, r: '#868E96' });
+  s += yazi(DG_CX, DG_CY + 34, 'ADP + Pi', { b: 31, k: 1, r: '#5A4300' }) + yazi(DG_CX, DG_CY + 60, '(iki fosfat + bir fosfat)', { b: 18, r: '#868E96' });
+  s += '<line x1="' + (DG_CX - 70) + '" y1="' + DG_CY + '" x2="' + (DG_CX + 70) + '" y2="' + DG_CY + '" stroke="#DEE2E6" stroke-width="2"/>';
+  // enerji girişi/çıkışı ekvatorda; fosforilasyon üst kutup noktasında (yeşil yayın vardığı yer), defosforilasyon alt kutup noktasında (turuncu yayın vardığı yer)
+  var sr = dgUretim ? '#1B5326' : '#ADB5BD', eg = dgUretim ? YESIL : '#ADB5BD';
+  s += yazi(DG_CX, 50, 'Fosforilasyon', { b: 24, k: 1, r: sr }) + yazi(DG_CX, 76, '(dehidrasyon, H₂O çıkar)', { b: 18, r: sr });
+  s += yazi(DG_CX, 482, 'Defosforilasyon', { b: 24, k: 1, r: '#A63E00' }) + yazi(DG_CX, 508, '(hidroliz)', { b: 18, r: '#A63E00' });
+  s += yazi(15, DG_CY - 22, 'enerji girişi', { b: 22, k: 1, r: eg, h: 'start' }) + ok(158, DG_CY - 29, 204, DG_CY - 29, eg, 7, 20);
+  s += yazi(15, DG_CY + 38, dgUretim ? 'besinler (solunum)' : 'besin ve O₂ yok!', { b: 18, k: !dgUretim, r: dgUretim ? '#495057' : '#C0392B', h: 'start' });
+  s += yazi(696, DG_CY - 22, 'enerji çıkışı', { b: 22, k: 1, r: ENERJI, h: 'end' }) + ok(704, DG_CY - 29, 748, DG_CY - 29, ENERJI, 7, 20);
+  s += yazi(745, DG_CY + 40, 'hareket, sentez, taşıma', { b: 18, r: '#495057', h: 'end' });
+  // jetonlar
+  var yigin = 0;
+  dgTok.forEach(function (tk) {
+    var a = tk.a, x, y, atp = dgAtpMi(a);
+    if (tk.yig) { x = 40 + (yigin % 4) * 40; y = 440 + Math.floor(yigin / 4) * 26; yigin++; }
+    else { x = DG_CX + DG_R * Math.sin(a); y = DG_CY - DG_R * Math.cos(a); }
+    var n = atp ? 3 : 2, r = 8;
+    for (var k = 0; k < n; k++) s += '<circle cx="' + f(x - (n - 1) * r + k * r * 2) + '" cy="' + f(y) + '" r="' + r + '" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="2"/>';
+    if (tk.yig) return;
+    // Pi: sağda ATP'den kopup halkadan uzaklaşır, solda dışarıdan gelip halkaya katılır (ekvator boyunca)
+    var a2 = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), PEN = 0.6, u;
+    if (a2 >= Math.PI / 2 && a2 < Math.PI / 2 + PEN) {
+      u = (a2 - Math.PI / 2) / PEN; u = 1 - (1 - u) * (1 - u);
+      s += dgPi(DG_CX + DG_R + 16 + u * 84, DG_CY, Math.min(1, (1 - u) * 2.5));
+    }
+    if (dgUretim && a2 >= Math.PI * 1.5 - PEN && a2 < Math.PI * 1.5) {
+      u = (a2 - (Math.PI * 1.5 - PEN)) / PEN; u = u * u * (3 - 2 * u);
+      s += dgPi(DG_CX - DG_R - 100 + u * 84, DG_CY, Math.min(1, u * 3));
+    }
+  });
+  // enerji parlamaları
+  s += patlama(DG_CX + DG_R + 4, DG_CY, 22, .5 + .5 * Math.sin(performance.now() / 160));
+  if (dgUretim) s += patlama(DG_CX - DG_R - 4, DG_CY, 18, .35 + .35 * Math.sin(performance.now() / 160 + 1.5));
+  if (yigin) s += yazi(15, 418, 'biriken ADP', { b: 17, k: 1, r: '#868E96', h: 'start' });
+  $('#svg-dongu').innerHTML = s;
+}
+function dgSay() {
+  var atp = dgTok.filter(function (t) { return !t.yig && dgAtpMi(t.a); }).length;
+  $('#dg-atp').textContent = atp; $('#dg-uret').textContent = dgUret; $('#dg-tuket').textContent = dgTuket;
+  if (!dgUretim) {
+    var d = $('#dg-durum');
+    if (atp === 0) { d.className = 'durum kotu'; d.innerHTML = '<b>ATP bitti!</b> Kas hareketi, aktif taşıma, protein sentezi gibi enerji gerektiren olaylar duruyor. ATP <b>depolanmadığı</b> için hücre onu sürekli üretmek zorundadır; hücre ATP üretemezse yaşamını sürdüremez. <span class="k12">12. sınıf, s. 68</span>'; }
+    else { d.className = 'durum'; d.textContent = 'Yeni ATP üretilemiyor; hücredeki ATP hızla tükeniyor…'; }
+  }
+}
+function dgAdim(z) {
+  var dt = Math.min(.05, (z - dgSon) / 1000); dgSon = z;
+  var w = 0.22 * dgHiz;
+  dgTok.forEach(function (tk) {
+    if (tk.yig) { if (dgUretim) { tk.bek -= dt; if (tk.bek <= 0) { tk.yig = false; tk.a = Math.PI; } } if (tk.yig) return; }
+    var eski = tk.a, a2 = ((eski % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    var yeni = eski + w * dt;
+    // üretim yoksa ADP'ler alta yığılır
+    if (!dgUretim && a2 < Math.PI && a2 + w * dt >= Math.PI) { tk.yig = true; tk.a = Math.PI; }
+    else tk.a = yeni;
+    var b2 = ((tk.a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    if (a2 < Math.PI / 2 && b2 >= Math.PI / 2) dgTuket++;
+    if (a2 < Math.PI * 1.5 && b2 >= Math.PI * 1.5) dgUret++;
+  });
+  dgCiz(); dgSay();
+  if (aktifBolum === 'dongu') dgAnim = requestAnimationFrame(dgAdim); else dgAnim = null;
+}
+function dgBaslat() { if (!dgAnim) { dgSon = performance.now(); dgAnim = requestAnimationFrame(dgAdim); } }
+$('#dg-hiz').addEventListener('input', function () { dgHiz = +this.value; $('#dg-hiz-yaz').textContent = DG_HIZ_AD[dgHiz]; if (dgUretim) { var d = $('#dg-durum'); d.className = 'durum'; d.innerHTML = dgHiz >= 4 ? 'Etkinlik arttı: ATP çok hızlı tüketiliyor, ama aynı hızla <b>yeniden üretiliyor</b>. Hücredeki ATP miktarı neredeyse hiç değişmiyor.' : 'ATP tüketildikçe yeniden üretiliyor. Üretilen ve tüketilen sayılarını karşılaştır.'; } });
+$('#dg-kes').addEventListener('click', function () {
+  dgUretim = !dgUretim;
+  this.textContent = dgUretim ? '⛔ Besini ve oksijeni kes' : '✅ Besin ve oksijen ver';
+  var bek = 0;
+  if (!dgUretim) dgTok.forEach(function (tk) { var a2 = ((tk.a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); if (a2 >= Math.PI && a2 < Math.PI * 1.5) { tk.yig = true; tk.a = Math.PI; } });
+  if (dgUretim) { dgTok.forEach(function (tk) { if (tk.yig) { tk.bek = bek; bek += 0.35; } }); var d = $('#dg-durum'); d.className = 'durum iyi'; d.textContent = 'Besin ve oksijen geldi: ADP’ler yeniden fosforilasyonla ATP’ye dönüşüyor.'; }
+});
+dgCiz();
+(function () {
+  var q = { s: 'Saatlerce süren yüzme öncesinde yüzücüler hangi besinleri tüketmelidir? (Kitaptaki metne göre)',
+    c: ['Karbohidrat açısından zengin besinler; protein ve yağ da beslenme planına katılır', 'Yalnızca su', 'Yalnızca vitamin tabletleri', 'Hiçbir şey; ATP vücutta önceden depolanır'], d: 0,
+    a: 'Kitap: sporcular genellikle karbohidrat açısından zengin besinler tüketir, protein ve yağı da beslenme planlarına dâhil eder. Bu besinlerdeki enerji solunumla ATP’ye aktarılır; ATP depolanmadığı için yüzme boyunca sürekli üretilir.' };
+  sikKaristir([q]); soruKur($('#kontrol-soru'), q);
+})();
+
+/* =====================================================================
+   7. FOSFORİLASYON ÇEŞİTLERİ (12. sınıf)
+   ===================================================================== */
+var FS = [
+  { ad: 'Substrat düzeyinde', yer: 'Sitoplazma (glikoliz) · mitokondri (Krebs döngüsü)', n: [[71.7, 57, 0, 0, 'sitoplazma', 88, 66], [37.7, 26, 11.5, 16, 'mitokondri']],
+    m: 'Yapısında <b>fosfat bulunan bir substrattan</b>, enzim yardımıyla <b>ADP’ye bir fosfat grubu aktarılarak</b> ATP sentezlenmesidir. <b>Oksijensiz solunum, oksijenli solunum ve fermantasyon</b> yapan canlıların hepsinde görülür. <span class="sayfa-no">(12. sınıf, s. 68)</span> Hücresel solunumda glikolizde ve Krebs döngüsünde gerçekleşir. <span class="sayfa-no">(10. sınıf, s. 53–54)</span><span class="atif">➡ Ayrıntısı: <a href="../hucresel-solunum/#bolum=oks">Hücresel Solunum → Oksijenli solunum</a> (glikoliz, Krebs döngüsü)</span>' },
+  { ad: 'Oksidatif', yer: 'Mitokondri (elektron taşıma sistemi) · kemosentez yapan bakteriler', n: [[37.7, 26, 11.5, 16, 'mitokondri'], [32.5, 57, 11, 19], [72.8, 44, 10.5, 20]],
+    m: 'Organik molekülden ayrılan hidrojenlerin <b>elektronlarının taşınması</b> sırasında (indirgenme-yükseltgenme) açığa çıkan enerjiyle ATP sentezlenmesidir. <b>Oksijenli solunumun elektron taşıma sistemi (ETS)</b> evresinde görülür. İnorganik madde oksitlenmesiyle organik madde üreten <b>kemosentez</b> olayında da oksidatif fosforilasyon gerçekleşir. <span class="sayfa-no">(12. sınıf, s. 68)</span><span class="atif">➡ Ayrıntısı: <a href="../hucresel-solunum/#bolum=ets">Hücresel Solunum → ETS ve oksijen</a></span>' },
+  { ad: 'Fotofosforilasyon', yer: 'Kloroplast (grana) · klorofilli canlılar', n: [[47.5, 24, 12, 16, 'kloroplast'], [28.5, 40, 12, 18], [59.5, 62, 12, 15]],
+    m: '<b>Işık enerjisiyle</b> ATP sentezlenmesidir. <b>Klorofilli canlılarda fotosentez</b> olayında gerçekleşir. <span class="sayfa-no">(12. sınıf, s. 68)</span> Işığa bağlı evrede klorofilden ayrılan elektronlar ETS’de taşınırken ATP sentezlenir. <span class="sayfa-no">(10. sınıf, s. 22–23)</span><span class="atif">➡ Ayrıntısı: <a href="../fotosentez/#bolum=isik">Fotosentez → Işık tepkimeleri</a> (ışığa bağlı evre)</span>' }
+];
+var fsAktif = 0, fsAnim = null;
+function fsCiz() {
+  var s = '', t = (performance.now() / 1000) % 3.2 / 3.2, e;
+  var adp = function (x, y, op) { return '<g opacity="' + f(op) + '"><circle cx="' + (x - 14) + '" cy="' + y + '" r="13" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="2"/><circle cx="' + (x + 14) + '" cy="' + y + '" r="13" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="2"/>' + yazi(x, y + 40, 'ADP', { b: 18, k: 1, r: '#5A4300' }) + '</g>'; };
+  var atpY = function (x, y, op) { return '<g opacity="' + f(op) + '"><rect x="' + (x - 34) + '" y="' + (y - 20) + '" width="68" height="40" rx="10" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="3"/>' + yazi(x, y + 8, 'ATP', { b: 22, k: 1, r: '#5A4300' }) + '</g>'; };
+  var top = function (x, y, r) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" fill="' + SARI + '" stroke="' + SARI_K + '" stroke-width="2"/>' + yazi(x, y + 6, 'P', { b: 16, k: 1, r: '#5A4300' }); };
+  if (fsAktif === 0) {
+    // substrat-P + enzim → P ADP'ye geçer
+    s += '<rect x="60" y="130" width="150" height="70" rx="16" fill="#E7F5FF" stroke="#1C7ED6" stroke-width="3"/>' + yazi(135, 172, 'Substrat', { b: 20, k: 1, r: '#1864AB' });
+    s += '<ellipse cx="330" cy="200" rx="80" ry="40" fill="#E5DBFF" stroke="#7048E8" stroke-width="3"/>' + yazi(330, 207, 'enzim', { b: 18, k: 1, r: '#5F3DC4' });
+    e = yum(cl((t - .2) / .45));
+    var px = 222 + (440 - 222) * e, py = 165 - 70 * Math.sin(e * Math.PI);
+    if (t < .75) s += top(px, py, 15);
+    s += adp(470, 165, t < .75 ? 1 : 0);
+    s += atpY(470, 165, t >= .75 ? 1 : 0);
+    s += yazi(350, 60, 'Fosfatlı substrat → fosfat → ADP', { b: 20, k: 1, r: '#495057' });
+    s += yazi(350, 290, 'Substrat-P + ADP → Substrat + ATP', { b: 20, k: 1, r: '#1B5326' });
+  } else if (fsAktif === 1) {
+    // zar + ETS + elektronlar
+    s += '<rect x="30" y="150" width="640" height="40" rx="8" fill="#FFE8CC" stroke="#E8590C" stroke-width="2"/>';
+    var ets = [120, 240, 360, 480];
+    ets.forEach(function (x) { s += '<ellipse cx="' + x + '" cy="170" rx="38" ry="44" fill="#FFC078" stroke="#D9480F" stroke-width="3"/>'; });
+    s += yazi(300, 120, 'elektron taşıma sistemi (ETS)', { b: 18, k: 1, r: '#A63E00' });
+    for (var k = 0; k < 3; k++) {
+      var u = (t + k / 3) % 1, ex = 60 + u * 480, ey = 170 + Math.sin(u * Math.PI * 8) * 20;
+      s += '<circle cx="' + f(ex) + '" cy="' + f(ey) + '" r="9" fill="#1C7ED6"/>' + yazi(ex, ey - 14, 'e⁻', { b: 15, k: 1, r: '#1864AB' });
+    }
+    s += yazi(600, 120, 'O₂', { b: 22, k: 1, r: '#C92A2A' }) + yazi(600, 222, '→ H₂O', { b: 18, k: 1, r: '#1864AB' });
+    s += '<circle cx="600" cy="170" r="26" fill="#FFF5F5" stroke="#C92A2A" stroke-width="3"/>' + yazi(600, 177, 'O₂', { b: 17, k: 1, r: '#C92A2A' });
+    s += patlama(300, 250, 24, .4 + .4 * Math.sin(t * Math.PI * 4));
+    s += adp(180, 270, t < .6 ? 1 : .25) + atpY(430, 270, t >= .6 ? 1 : .25) + ok(350, 270, 390, 270, ENERJI, 4) + ok(230, 270, 270, 270, ENERJI, 4);
+    s += yazi(350, 40, 'Elektronlar taşınırken açığa çıkan enerjiyle ATP', { b: 19, k: 1, r: '#495057' });
+  } else {
+    // ışık → granum zarındaki klorofil → e⁻ ETS'de taşınır → ATP zarın stromaya bakan yüzünde oluşur (10. sınıf s. 22–23)
+    s += '<rect x="20" y="214" width="660" height="108" rx="12" fill="#F4FCE3"/>' + yazi(36, 254, 'Stroma', { b: 20, k: 1, r: '#2B8A3E', h: 'start' });
+    s += '<rect x="20" y="146" width="660" height="64" rx="14" fill="#D3F9D8" stroke="#2B8A3E" stroke-width="3"/>' + yazi(36, 138, 'Granum', { b: 18, k: 1, r: '#1B5326', h: 'start' });
+    s += '<circle cx="60" cy="62" r="30" fill="#FFD43B" stroke="#F59F00" stroke-width="4"/>';
+    for (var j = 0; j < 3; j++) { var q = (t + j / 3) % 1; s += '<path d="M' + f(92 + q * 92) + ',' + f(80 + q * 70) + ' l12,-8 l5,14 l12,-8" fill="none" stroke="#F59F00" stroke-width="4" opacity="' + f(1 - q * .6) + '"/>'; }
+    s += '<ellipse cx="210" cy="178" rx="64" ry="27" fill="#69DB7C" stroke="#2B8A3E" stroke-width="3"/>' + yazi(210, 185, 'klorofil', { b: 18, k: 1, r: '#0B3D12' });
+    [350, 440, 530].forEach(function (x) { s += '<ellipse cx="' + x + '" cy="178" rx="34" ry="24" fill="#B2F2BB" stroke="#2B8A3E" stroke-width="2.5"/>'; });
+    s += yazi(440, 132, 'elektron taşıma sistemi (ETS)', { b: 17, k: 1, r: '#1B5326' });
+    var u2 = t, ex2 = 262 + u2 * 330, ey2 = 178 + Math.sin(u2 * Math.PI * 6) * 10;
+    s += '<circle cx="' + f(ex2) + '" cy="' + f(ey2) + '" r="9" fill="#1C7ED6"/>' + yazi(ex2, ey2 - 14, 'e⁻', { b: 15, k: 1, r: '#1864AB' });
+    s += patlama(590, 212, 18, .4 + .4 * Math.sin(t * Math.PI * 4));
+    s += adp(440, 250, t < .7 ? 1 : .25) + '<g opacity="' + (t < .7 ? 1 : .25) + '">' + top(500, 250, 13) + yazi(500, 290, 'Pi', { b: 16, k: 1, r: '#5A4300' }) + '</g>';
+    s += ok(526, 250, 566, 250, YESIL, 5) + atpY(616, 250, t >= .7 ? 1 : .25);
+    s += yazi(450, 34, 'Işık enerjisiyle ATP', { b: 20, k: 1, r: '#495057' });
+    s += yazi(450, 60, 'ATP, granum zarının stromaya bakan yüzünde oluşur', { b: 15, r: '#495057' });
+    s += yazi(36, 280, '(ATP burada organik madde', { b: 14, r: '#2B8A3E', h: 'start' });
+    s += yazi(36, 298, 'sentezinde kullanılır)', { b: 14, r: '#2B8A3E', h: 'start' });
+  }
+  $('#svg-fs').innerHTML = s;
+}
+function fsSec(i) {
+  fsAktif = i;
+  document.querySelectorAll('#fs-serit button').forEach(function (b, k) { b.classList.toggle('on', k === i); if (k === i) b.classList.add('bitti'); });
+  halkaKoy('#hc-kap', FS[i].n);
+  $('#fs-detay').innerHTML = '<h3>' + FS[i].ad + (/fosforilasyon$/i.test(FS[i].ad) ? '' : ' fosforilasyon') + '</h3><p style="margin:0 0 6px"><b>Nerede:</b> ' + FS[i].yer + '</p>' + FS[i].m;
+}
+FS.forEach(function (x, i) { var b = document.createElement('button'); b.textContent = x.ad; b.addEventListener('click', function () { fsSec(i); }); $('#fs-serit').appendChild(b); });
+fsSec(0);
+function fsDongu() { fsCiz(); if (aktifBolum === 'cesit') fsAnim = requestAnimationFrame(fsDongu); else fsAnim = null; }
+function fsBaslat() { if (!fsAnim) fsAnim = requestAnimationFrame(fsDongu); }
+fsCiz();
+siniflayici('#sinif-fs', '#sinif-fs-puan', [
+  ['Glikolizde ATP üretimi', 's', 'Glikolizde fosfatlı bir bileşikten ADP’ye fosfat aktarılır: substrat düzeyinde.'],
+  ['Fermantasyonda ATP üretimi', 's', 'Fermantasyon yapan tüm canlılarda substrat düzeyinde fosforilasyon görülür.'],
+  ['ETS’de elektronların taşınmasıyla ATP üretimi', 'o', 'Oksijenli solunumun ETS evresi: oksidatif fosforilasyon.'],
+  ['Kemosentez yapan bakteride inorganik madde oksitlenmesiyle ATP', 'o', 'Kemosentezde oksidatif fosforilasyon gerçekleşir.'],
+  ['Kloroplastın granasında ışıkla ATP üretimi', 'f', 'Işık enerjisiyle ATP: fotofosforilasyon.'],
+  ['Krebs döngüsünde ATP üretimi', 's', 'Krebs döngüsünde substrat düzeyinde fosforilasyonla ATP sentezlenir (10. sınıf, s. 54).'],
+  ['Siyanobakterinin fotosentezinde ATP üretimi', 'f', 'Klorofilli canlılarda fotosentezde fotofosforilasyon görülür.']
+], [['s', 'Substrat düzeyinde'], ['o', 'Oksidatif'], ['f', 'Foto']]);
+siniflayici('#sinif-oz', '#sinif-oz-puan', [
+  ['Her hücre ihtiyaç duyduğu ATP’yi kendi sentezler.', 'd', 'ATP’nin özelliklerinden biridir.'],
+  ['ATP hücrede depolanıp ihtiyaç duyulduğunda kullanılır.', 'y', 'ATP hücrede depolanamaz (bölüm sonu A.3).'],
+  ['ATP sentezi sitoplazma, mitokondri ve kloroplast gibi yapılarda gerçekleşir.', 'd', 'ATP’nin özelliklerinden biridir.'],
+  ['ATP oluşumu dehidrasyon, parçalanması hidroliz tepkimesiyle olur.', 'd', 'Fosforilasyonda su çıkar, defosforilasyonda su kullanılır.'],
+  ['ATP’nin sentezine defosforilasyon denir.', 'y', 'ATP sentezine fosforilasyon denir (bölüm sonu A.8).'],
+  ['ATP’deki enerjinin tamamı, fosfatla birlikte aktarıldığı moleküle geçer.', 'y', 'Büyük kısmı aktarılır, bir kısmı ısıya dönüşür (bölüm sonu A.9).'],
+  ['ATP enerji taşıyıcı olarak görev yapar.', 'd', 'ATP’nin özelliklerinden biridir.'],
+  ['ATP molekülünde 4 fosfat grubu bulunur.', 'y', 'ATP’de 3 fosfat grubu vardır (bölüm sonu A.4).']
+], [['d', 'Doğru'], ['y', 'Yanlış']]);
+
+/* =====================================================================
+   8. SONUÇ
+   ===================================================================== */
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'); d.className = 'kars';
+    var t = tahmin[i], dr;
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Konuda göster';
+    b.addEventListener('click', function () { adimaGit(q.git); });
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+
+/* =====================================================================
+   9. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { s: 'Aşağıdakilerden hangisi ATP molekülünün yapısında <u>bulunmaz</u>?',
+    c: ['Adenin', 'Riboz', 'Üç fosfat grubu', 'Deoksiriboz'], d: 3,
+    a: 'ATP; adenin, riboz ve üç fosfat grubundan oluşur. Deoksiriboz DNA’nın şekeridir.' },
+  { s: 'ATP molekülünde adenin bazı ile riboz şekeri arasındaki bağ hangisidir?',
+    c: ['Ester bağı', 'Glikozit bağı', 'Fosfat bağı', 'Peptit bağı'], d: 1,
+    a: 'Adenin–riboz: glikozit bağı · riboz–fosfat: ester bağı · fosfatlar arası: fosfat bağları.' },
+  { s: 'Adenozin molekülüne bir fosfat bağlanmasıyla hangisi oluşur?',
+    c: ['ATP', 'ADP', 'AMP', 'Adenin'], d: 2,
+    a: 'Adenozin + 1 fosfat = AMP; AMP + 1 fosfat = ADP; ADP + 1 fosfat = ATP.' },
+  { s: 'ATP’nin RNA’daki adenin nükleotidinden farkı nedir?',
+    c: ['Şekerinin deoksiriboz olması', 'Bir yerine üç fosfat grubu bulundurması', 'Bazının timin olması', 'Azot içermemesi'], d: 1,
+    a: 'ATP yapı olarak RNA’daki adenin nükleotidine benzer; farkı bir yerine üç fosfat grubu bulundurmasıdır.' },
+  { s: 'ATP için aşağıdakilerden hangisi <u>yanlıştır</u>?',
+    c: ['Hücrede depolanır, gerektiğinde kullanılır', 'Her hücre kendi ATP’sini sentezler', 'Anlık olarak üretilir ve tüketilir', 'Nükleotit yapıdadır'], d: 0,
+    a: 'ATP depolanmaz; anlık olarak üretilir ve tüketilir.' },
+  { s: '“ADP + Pi + Enerji → ATP + H₂O” tepkimesine ne ad verilir?',
+    c: ['Defosforilasyon', 'Fosforilasyon', 'Hidroliz', 'Fotoliz'], d: 1,
+    a: 'ADP’ye enerji ve inorganik fosfat eklenerek ATP sentezlenmesi fosforilasyondur; bu sırada su açığa çıkar (dehidrasyon).' },
+  { s: 'Aşağıdaki olaylardan hangisi endergoniktir?',
+    c: ['Oksijenli solunum', 'Fermantasyon', 'Protein sentezi', 'ATP’nin hidrolizi'], d: 2,
+    a: 'Protein sentezi bir yapım tepkimesidir, enerji gerektirir. Solunum, fermantasyon ve ATP hidrolizi enerji açığa çıkarır.' },
+  { s: 'ATP’nin hidrolizi sırasında açığa çıkan enerji için hangisi doğrudur? <span class="k12">12. sınıf</span>',
+    c: ['Tamamı fosfatla birlikte aktarıldığı moleküle geçer', 'Büyük kısmı aktarıldığı moleküle geçer, bir kısmı ısıya dönüşür', 'Tamamı ısıya dönüşür', 'Hücrede ATP olarak depolanır'], d: 1,
+    a: 'Enerjinin büyük kısmı fosfatla birlikte aktarıldığı moleküle geçer, bir kısmı ısı enerjisine dönüşür.' },
+  { s: 'Kemosentez yapan bir bakteride inorganik maddelerin oksitlenmesiyle açığa çıkan enerjiden ATP üretilmesi hangi fosforilasyondur? <span class="k12">12. sınıf</span>',
+    c: ['Fotofosforilasyon', 'Substrat düzeyinde fosforilasyon', 'Oksidatif fosforilasyon', 'Defosforilasyon'], d: 2,
+    a: 'Kemosentez olayında oksidatif fosforilasyon gerçekleşir.' },
+  { s: 'Oksijenli solunum, oksijensiz solunum ve fermantasyon yapan canlıların <b>hepsinde</b> görülen fosforilasyon çeşidi hangisidir? <span class="k12">12. sınıf</span>',
+    c: ['Substrat düzeyinde fosforilasyon', 'Oksidatif fosforilasyon', 'Fotofosforilasyon', 'Hiçbiri'], d: 0,
+    a: 'Substrat düzeyinde fosforilasyon bu canlıların hepsinde görülür; oksidatif fosforilasyon ETS’ye, fotofosforilasyon ışığa bağlıdır.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+
+// Kontrol için: #bolum=yapi  ·  #fs=foto  ·  #kur=4  ·  #hid=1  ·  #parca=2,1 (parça, model)
+(function () {
+  var b = location.hash.match(/bolum=(\w+)/);
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1]);
+  var k = location.hash.match(/kur=(\d)/); if (k) { kurAsama = +k[1]; kurCiz(kurAsama, 0); }
+  var h = location.hash.match(/hid=(\d)/); if (h) { hidAsama = +h[1]; hidCiz(hidAsama, 0); }
+  // Başka sayfadan: ../atp/#bolum=cesit&fs=foto  (sub · oks · foto)
+  var fs = location.hash.match(/fs=(sub|oks|foto)/); if (fs) { if (aktifBolum !== 'cesit') adimaGit('cesit'); fsSec({ sub: 0, oks: 1, foto: 2 }[fs[1]]); }
+  var p = location.hash.match(/parca=(\d),(\d)/); if (p) { document.querySelectorAll('#md-serit button')[+p[2]].click(); document.querySelectorAll('#pr-sec button')[+p[1]].click(); }
+})();
+</script>
+</body>
+</html>

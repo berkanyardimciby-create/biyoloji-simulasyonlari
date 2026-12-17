@@ -9,7 +9,7 @@
         kloroplast: { sahne: 'plant', baslik: 'Fotosentezin temel mantığı',
             yazi: 'Bitki kökten su, stomadan CO₂ alır; ışık enerjisiyle yaprakta besin yapar ve O₂ verir. Yaprağa dokunarak içine, bir hücreye dokunarak kloroplasta yakınlaş.' },
         isik: { sahne: 'light', baslik: 'Işığın kullanıldığı tepkimeler',
-            yazi: 'Granumda ışık enerjisiyle su parçalanır: O₂ çıkar, ATP ve NADPH oluşur. Işık rengini değiştirip ne olduğunu izle.' },
+            yazi: 'Granumda ışık enerjisiyle su parçalanır: O₂ çıkar, ATP ve NADPH oluşur. Işık rengini değiştirip ne olduğunu izle. <a class="atp-atif" href="../atp/#bolum=cesit&fs=foto">⚡ Işık enerjisiyle ATP üretimi: fotofosforilasyon →</a>' },
         calvin: { sahne: 'calvin', baslik: 'Calvin döngüsü ve ürünler',
             yazi: 'Stromada CO₂, ATP ve NADPH harcanarak PGAL’ye bağlanır. Konum çubuğundaki “Ürünler”le PGAL’den neler yapıldığını gör.' }
     };
@@ -47,6 +47,11 @@
     $$('[data-git]').forEach(b => b.onclick = () => adimaGit(b.dataset.git));
     $('#sim-geri').onclick = () => adimaGit(SIRA[SIRA.indexOf(adim) - 1]);
     $('#sim-ileri').onclick = () => adimaGit(SIRA[SIRA.indexOf(adim) + 1]);
+    // Başka sayfadan doğrudan adıma gelmek için: ../fotosentez/#bolum=isik
+    window.addEventListener('load', () => {
+        const hb = location.hash.match(/bolum=(\w+)/);
+        if (hb && SIRA.includes(hb[1])) adimaGit(hb[1]);
+    });
 
     // Konum çubuğuyla başka sahneye geçilirse adım çubuğu da ona uysun
     setInterval(() => {

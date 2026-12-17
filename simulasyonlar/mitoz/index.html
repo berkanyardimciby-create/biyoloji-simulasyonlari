@@ -958,6 +958,9 @@ TEST.forEach((q, i) => {
   testKap.appendChild(d);
 });
 
+// Başka sayfadan (ör. ortak sözlükten) doğrudan adıma gelmek için: ../mitoz/#bolum=deney
+window.adimaGit = adimaGit;
+(function () { var hb = location.hash.match(/bolum=(\w+)/); if (hb && document.querySelector('.adimlar [data-adim="' + hb[1] + '"]')) adimaGit(hb[1]); })();
 requestAnimationFrame(dongu);
 })();
 </script>

@@ -204,3 +204,8 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|
 | `catal.webp`, `meselson.webp`, `uv-onarim.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görselleri (`Masaüstü/KULAK GEMİNİ/REPLİKASYON/REPLİKASYON ÇATALI.jpeg`, `MESSELSON-STHAL.jpeg`, `UV HASARI.jpeg`, 2720x1530, 2026-12-17): replikasyon çatalı ve enzimler, santrifüj ve bantlı tüplerle laboratuvar masası, UV hasarı ve onarım enzimi; yazısız. 1600x900 webp; etiketler ve işaret halkaları sayfada HTML ile | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Altyazılarda yapay zekâ notu var, korunmalı |
+
+## atp
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `kis-uykusu.webp`, `enerji-canlilar.webp`, `piller.webp`, `yuzucu.webp`, `hucre.webp`, `atp-sema.webp`, `atp-top-cubuk.webp`, `atp-dolgulu.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görselleri (`Masaüstü/KULAK GEMİNİ/ATP/`: KIŞ UYKUSU, ENERJİ KULLANAN CANLILAR, PİLLER, YÜZÜCÜ, HÜCRE MİTOKONDRİ, TP 3, ATP 4, ATP 2; 2720x1530, 2026-12-17). 1600x900 webp'ye çevrildi; `enerji-canlilar.webp` boş üst/alt kenarlardan kırpıldı (1600x450). Görsellerde yazı yok; etiketler, işaret halkaları ve animasyonlar kodla (ATP 1, ayrık parçalar, kullanılmadı: kurma adımı kodla çizildi) | Yapay zekâ üretimi (Google Gemini) | Google üretilen içerik üzerinde sahiplik iddia etmiyor; yapay zekâ görseli olduğu için telif koruması beklenmiyor | 🟢 Sayfada "Görsel yapay zekâ ile üretilmiştir" notu var; korunmalı |

@@ -1733,6 +1733,9 @@ if (location.hash === '#anomaliler') {
   setTimeout(() => { const h = document.getElementById('anomaliler'); if (h) h.scrollIntoView({ block: 'start' }); }, 120);
 }
 
+// Başka sayfadan (ör. ortak sözlükten) doğrudan adıma gelmek için: ../mayoz/#bolum=deney
+window.adimaGit = adimaGit;
+(function () { var hb = location.hash.match(/bolum=(\w+)/); if (hb && document.querySelector('.adimlar [data-adim="' + hb[1] + '"]')) adimaGit(hb[1]); })();
 requestAnimationFrame(dongu);
 })();
 </script>

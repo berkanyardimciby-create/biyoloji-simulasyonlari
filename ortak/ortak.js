@@ -64,6 +64,14 @@
     document.head.appendChild(ik);
   }
 
+  // Ortak biyoloji sözlüğü: sağ alt köşedeki "📖 Sözlük" düğmesi (ortak/sozluk.js)
+  if (!document.querySelector("script[data-ortak-sozluk]")) {
+    var sz = document.createElement("script");
+    sz.src = new URL("sozluk.js", script ? script.src : location.href).href;
+    sz.setAttribute("data-ortak-sozluk", "");
+    document.head.appendChild(sz);
+  }
+
   // Ziyaret sayacı (GoatCounter): çerez ve kişisel veri yok; sitede görünmez.
   // Betik depoda (ortak/goatcounter.js), internetten çekilmez. Panel: https://berkanyardimci.goatcounter.com
   if (!document.querySelector("script[data-goatcounter]")) {

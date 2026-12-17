@@ -145,18 +145,6 @@ main{display:grid;grid-template-columns:1fr clamp(300px,25vw,480px);min-height:0
 fieldset{border:2px solid var(--cizgi);border-radius:14px;margin:.6rem 0;padding:.5rem .8rem}
 legend{font-weight:800;padding:0 .3rem}
 
-/* sözlük çekmecesi */
-#sozluk{position:fixed;top:0;right:0;height:100vh;width:min(520px,92vw);background:#fff;box-shadow:-6px 0 30px rgba(0,0,0,.25);
-  transform:translateX(105%);transition:transform .25s;z-index:60;display:flex;flex-direction:column}
-#sozluk.acik{transform:none}
-#sozluk header{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;background:#16233b;color:#fff}
-#sozluk header h2{margin:0;font-size:1.25rem;flex:1}
-#sozluk input{margin:.6rem .8rem;font-size:1.15rem;padding:.5rem .7rem;border-radius:12px;border:2px solid var(--cizgi);-webkit-user-select:text;user-select:text}
-#sozluk-liste{overflow:auto;padding:0 .8rem 1rem}
-.terim{border-bottom:1px solid #edf0f5;padding:.55rem 0}
-.terim b{font-size:1.08rem}
-.terim p{margin:.2rem 0 0;line-height:1.4}
-.terim .sayfa{color:var(--soluk);font-size:.8rem}
 
 /* amino asit kartı */
 #ipucu{position:fixed;z-index:70;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.28);padding:.6rem .8rem;display:none;max-width:360px;pointer-events:none;border:2px solid #cfd8e8}
@@ -360,7 +348,6 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
   <header id="ust">
     <div id="dizi-bilgi" title="Seçili dizi"></div>
     <button class="ust-btn" id="btn-dizi">🧾 Dizi Seç</button>
-    <button class="ust-btn" id="btn-sozluk">📖 Sözlük</button>
     <button class="ust-btn" id="btn-tam" title="Tam ekran">⛶</button>
   </header>
   <nav id="sahneler" aria-label="Basamaklar"></nav>
@@ -479,11 +466,6 @@ table.dozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
   </div>
 </div>
 
-<aside id="sozluk" aria-label="Kavram sözlüğü">
-  <header><h2>📖 Kavram Sözlüğü</h2><button class="kapat" id="sozluk-kapat" style="color:#fff" aria-label="Kapat">✕</button></header>
-  <input id="sozluk-ara" type="search" placeholder="Kavram ara… (ör. kodon)">
-  <div id="sozluk-liste"></div>
-</aside>
 
 <div id="ipucu"></div>
 <div id="bildirim" role="status"></div>
@@ -524,6 +506,8 @@ function bolumAc(ad, kaydirma){
   }
 }
 document.querySelectorAll('.adimlar button').forEach(b=>b.onclick=()=>bolumAc(b.dataset.adim));
+// Başka sayfadan (ör. ortak sözlükten) doğrudan adıma gelmek için: ../protein-sentezi/#bolum=kod
+window.addEventListener('load',()=>{ const hb=location.hash.match(/bolum=(\w+)/); if(hb && document.querySelector('.adimlar [data-adim="'+hb[1]+'"]')) bolumAc(hb[1]); });
 document.querySelectorAll('[data-git]').forEach(b=>b.onclick=()=>bolumAc(b.dataset.git));
 document.getElementById('sim-geri').onclick=()=>bolumAc(BOLUM_SIRA[BOLUM_SIRA.indexOf(BOLUM)-1]);
 document.getElementById('sim-ileri').onclick=()=>bolumAc(BOLUM_SIRA[BOLUM_SIRA.indexOf(BOLUM)+1]);
@@ -2045,53 +2029,6 @@ const SAHNELER = [
    "DNA Replikasyonu" sayfalarına taşınacak, taşınınca buradan silinecek. */
 
 /* ---------------- SÖZLÜK (kitaptaki tanımlar) ---------------- */
-const SOZLUK = [
-  ['Nükleotit','Nükleik asitlerin yapı birimi. Azotlu organik baz, beş karbonlu şeker ve fosfat grubundan oluşur.','s. 20'],
-  ['Deoksiribonükleotit','DNA\'nın yapı birimi; deoksiriboz şekeri içerir.','s. 20'],
-  ['Ribonükleotit','RNA\'nın yapı birimi; riboz şekeri içerir.','s. 23'],
-  ['Pürin','Çift halkalı bazlar: adenin (A) ve guanin (G).','s. 19'],
-  ['Pirimidin','Tek halkalı bazlar: sitozin (C), timin (T) ve urasil (U).','s. 19'],
-  ['Glikozit bağı','Azotlu organik baz ile beş karbonlu şeker arasındaki bağ.','s. 20'],
-  ['Fosfoester bağı','Nükleozit ile fosfat grubu arasındaki bağ.','s. 20'],
-  ['Fosfodiester bağı','Nükleotitleri birbirine bağlayarak nükleik asit zincirini oluşturan bağ.','s. 20'],
-  ['Zayıf hidrojen bağı','DNA\'nın iki zincirini bir arada tutan bağlar. A–T arasında iki, G–C arasında üç tane bulunur.','s. 21'],
-  ['Antiparalel','DNA\'nın iki zincirinin birbirine zıt yönde (5\'→3\' ve 3\'→5\') uzanması.','s. 20'],
-  ['DNA','Deoksiribonükleik asit. Çift zincirli sarmal yapıdadır; kalıtsal bilgiyi taşır ve yaşamsal faaliyetleri yönetir.','s. 20–22'],
-  ['RNA','Ribonükleik asit. Tek zincirlidir, riboz şekeri ve urasil bazı içerir; kendini eşleyemez.','s. 23'],
-  ['Gen','Belirli bir özelliği ifade eden, proteinleri kodlayan ve bir karakterin oluşumunda görev yapan DNA parçası.','s. 26'],
-  ['Kromozom','DNA\'nın histon proteinlerine sarılarak kısalıp kalınlaşmasıyla oluşan yapı.','s. 26'],
-  ['Replikasyon (eşlenme)','DNA\'nın hücre bölüneceği zaman kendini eşlemesi.','s. 27'],
-  ['Replikasyon orijini','Replikasyonun başladığı nokta. Prokaryotlarda bir, ökaryotlarda çok sayıdadır.','s. 27'],
-  ['Replikasyon çatalı','Helikaz etkisiyle DNA üzerinde zincirlerin ayrıldığı bölge.','s. 28'],
-  ['Helikaz','DNA\'nın iki ipliğini bir arada tutan hidrojen bağlarını yıkan enzim. ATP harcanır. Eşlenmede zincirleri helikaz açar; transkripsiyonda bu işi RNA polimerazın kendisi yapar.','s. 27'],
-  ['DNA polimeraz','Kalıp DNA zincirine uygun nükleotitleri ekleyerek yeni zincir sentezleyen enzim; hataların onarımında da görev yapar.','s. 28'],
-  ['DNA ligaz','Okazaki parçalarını fosfodiester bağlarıyla birleştiren enzim. ATP harcanır.','s. 28'],
-  ['Okazaki parçaları','Kesintili sentezlenen yeni DNA zincirindeki parçalar.','s. 28'],
-  ['Yarı korunumlu eşlenme','DNA\'nın her bir ipliğinin kalıp görevi yaparak yeni bir iplik oluşturması; her yeni DNA bir eski zincir taşır.','s. 28'],
-  ['Transkripsiyon (yazılım)','RNA polimerazın DNA\'nın kalıp zincirine göre mRNA sentezlemesi.','s. 38'],
-  ['RNA polimeraz','DNA\'nın gen bölgesini açarak mRNA\'yı sentezleyen ve sonra bölgeyi tekrar sarmal hâle getiren enzim. Eşlenmede zincirleri helikaz açar; transkripsiyonda bu işi RNA polimerazın kendisi yapar.','s. 38'],
-  ['Kalıp zincir','mRNA sentezinde DNA\'nın şifre veren zinciri (TAC ile başlar).','s. 38'],
-  ['Kalıp olmayan zincir','mRNA sentezinde DNA\'nın şifre vermeyen zinciri. Okunmaz; ama dizisi mRNA\'ya benzer (T yerine U gelir).','s. 38'],
-  ['mRNA (mesajcı RNA)','Protein sentezi için gerekli genetik bilgiyi DNA\'dan alıp ribozoma iletir; kodonları taşır.','s. 24'],
-  ['tRNA (taşıyıcı RNA)','Amino asitleri sitoplazmadan ribozoma taşır; bir ucunda antikodon, diğer ucunda amino asit bağlanan bölüm bulunur.','s. 24–25'],
-  ['rRNA (ribozomal RNA)','Ribozomun yapısına katılır; enzim gibi davranarak amino asitleri birbirine bağlar.','s. 25'],
-  ['Ribozom','Protein sentezinin gerçekleştiği organel; küçük ve büyük alt birimlerden oluşur.','s. 25, 38–39'],
-  ['Genetik şifre (genetik kod)','Amino asitleri temsil eden DNA ipliğindeki bilgiler; üçlü şifreler şeklindedir ve evrenseldir.','s. 36–37'],
-  ['Kodon','Özel bir amino asidi şifreleyen ve üç nükleotitten oluşan birim (mRNA\'daki üçlü).','s. 35, sözlük'],
-  ['Antikodon','Kodonlara uygunluk gösteren tRNA\'daki üçlü nükleotit dizisi.','s. 38'],
-  ['Başlatma kodonu','AUG. Protein sentezini başlatır ve metiyonini şifreler.','s. 35, 37'],
-  ['Durdurma (bitiş) kodonu','UAA, UAG, UGA. tRNA\'da karşılıkları yoktur; protein sentezini sonlandırır.','s. 35, 37'],
-  ['Translasyon (okuma)','mRNA\'nın ribozomda okunarak protein sentezlenmesi.','s. 38'],
-  ['Peptit bağı','Amino asitler arasında ribozomda kurulan bağ; her peptit bağında bir molekül su açığa çıkar.','s. 25, 58'],
-  ['Polipeptit','Amino asitlerin peptit bağlarıyla bağlanmasıyla oluşan zincir.','s. 38–39'],
-  ['Protein','Amino asitlerin peptit bağlarıyla bağlanmasıyla oluşan; yapı elemanı, hormon, enzim, taşıyıcı gibi görevler yapan polimer.','s. 221'],
-  ['Polizom (poliribozom)','Bir mRNA üzerine birden fazla ribozomun tutunmasıyla oluşan yapı.','s. 39'],
-  ['Santral dogma','DNA\'daki genetik bilginin replikasyon, transkripsiyon ve translasyonla aktarımı.','s. 39'],
-  ['Mutasyon','Kalıtım materyalinin yapısının veya sayısının değişimi.','s. 207, 212'],
-  ['Mutajen','Mutasyona sebep olan etken. Kitapta sayılan sebepler: radyasyon, X ışınları, UV (ultraviyole = mor ötesi) ışınlar, kimyasal maddeler, virüsler.','s. 208'],
-  ['ATP','Hücrenin enerji molekülü. Helikaz ve DNA ligazın çalışmasında ve amino asitlerin aktifleşmesinde harcanır.','s. 27–28, 38'],
-  ['Çekirdek poru','Ökaryot hücrede mRNA\'nın çekirdekten sitoplazmaya geçtiği açıklık.','s. 60 (soru 18)']
-];
 
 /* =====================================================================
    5) MOTOR — oynatma, adımlar, sorular, arayüz
@@ -2292,19 +2229,12 @@ $('#btn-tam').onclick=()=>{ try{ if(!document.fullscreenElement) document.docume
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT') { if(e.key==='Enter' && e.target.id==='dizi-metin') $('#dizi-uygula').click(); return; }
   if($('#soru-ortu').classList.contains('acik')) return;
-  if(e.key==='Escape'){ $('#sozluk').classList.remove('acik'); $('#dizi-ortu').classList.remove('acik'); return; }
+  if(e.key==='Escape'){ $('#dizi-ortu').classList.remove('acik'); return; }
   if(!$('#b-sim').classList.contains('on') || $('#dizi-ortu').classList.contains('acik')) return;  // kısayollar yalnız animasyon adımında
   if(e.key===' '){ e.preventDefault(); oynat(); }
   else if(e.key==='ArrowRight') ileri(); else if(e.key==='ArrowLeft') geri(); else if(e.key==='Home') basa();
 });
 
-/* ---- sözlük ---- */
-function sozlukCiz(q){ q=(q||'').toLocaleLowerCase('tr');
-  $('#sozluk-liste').innerHTML=SOZLUK.filter(s=>!q||s[0].toLocaleLowerCase('tr').includes(q)||s[1].toLocaleLowerCase('tr').includes(q))
-    .map(s=>`<div class="terim"><b>${esc(s[0])}</b> <span class="sayfa">(${esc(s[2])})</span><p>${esc(s[1])}</p></div>`).join('') || '<p>Sonuç yok.</p>'; }
-$('#btn-sozluk').onclick=()=>{ sozlukCiz($('#sozluk-ara').value); $('#sozluk').classList.toggle('acik'); };
-$('#sozluk-kapat').onclick=()=>$('#sozluk').classList.remove('acik');
-$('#sozluk-ara').oninput=e=>sozlukCiz(e.target.value);
 
 /* ---- amino asit kartı (üstüne gelince / dokununca) ---- */
 const ipucu=$('#ipucu'); let ipucuAa=null, dokunma=false;
@@ -2355,7 +2285,6 @@ htmlEl.addEventListener('click',e=>{
     const ip=location.hash.match(/&ipucu=(\w+)/); if(ip) ipucuGoster(ip[1],300,200);
     if(location.hash.includes('&dizi')) $('#btn-dizi').click();
     const hs=location.hash.match(/&hazirsec=(\d)/); if(hs){ $('#btn-dizi').click(); $('#hazir-liste').children[+hs[1]].click(); }
-    if(location.hash.includes('&sozluk')) $('#btn-sozluk').click();
     const mo=location.hash.match(/&mornek=(\d)/); if(mo){ htmlEl.querySelector('[data-mornek="'+mo[1]+'"]').click(); } }
   if(location.hash==='#uitest'){ // arayüz testi: Dizi Seç penceresini gerçek tıklamalarla dener
     const r=[]; const ok=(ad,k)=>r.push((k?'✔ ':'✘ ')+ad);
