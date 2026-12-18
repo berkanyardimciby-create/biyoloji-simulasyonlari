@@ -1259,6 +1259,8 @@ try { if (localStorage.getItem('kulak-doku') === '0') { dokuAcik = false; $('#on
 })();
 // Sahne başlangıçta "Kulağın yapısı" bölümünde bekler
 document.querySelector('#b-yapi .sahne-yer').appendChild($('#sahne-kap'));
+// Adresten adım: #bolum=denge (sözlük ve diğer sayfalardan gelen bağlantılar)
+(function () { var m = decodeURIComponent(location.hash).match(/bolum=(\w+)/); if (m && document.getElementById('b-' + m[1])) adimaGit(m[1]); })();
 requestAnimationFrame(dongu);
 </script>
 </body>
