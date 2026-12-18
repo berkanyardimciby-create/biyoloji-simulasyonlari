@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besinlerde Organik Molekül Tayini</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s9-acik);color:var(--s9-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s9-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s9-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.kitap-metin a{color:var(--s9-yazi);font-weight:700}
+.yonlendir{background:var(--s9-acik);border-left:4px solid var(--s9);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.biliyor{background:#FFF7E0;border-left:4px solid #D9A21B;border-radius:10px;padding:8px 12px;font-size:15px;color:#5A4300;margin:12px 0 0;max-width:900px}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s9-acik);color:var(--s9-yazi);font-size:14px}
+.adimlar button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s9)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s9-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin ul,.kitap-metin ol{margin:4px 0 0;padding-left:22px}
+.kitap-metin li{margin-bottom:4px}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.tekrar-gor{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--s9);background:#fff;color:var(--s9-yazi);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.tekrar-gor:hover{background:var(--s9-acik)}
+.teste-don{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:var(--s9);color:#fff;font:inherit;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:none;max-width:calc(100vw - 24px);white-space:nowrap}
+.teste-don.acik{display:block}
+@media (max-width:600px){.teste-don{left:12px;transform:none;font-size:15px;padding:10px 16px;max-width:calc(100vw - 96px)}}
+@keyframes kartVurgu{0%,100%{box-shadow:0 0 0 0 rgba(29,95,168,0)}30%,70%{box-shadow:0 0 0 5px var(--s9)}}
+.kart-vurgu{animation:kartVurgu 1.4s ease 2}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme.ana{background:var(--s9);border-color:var(--s9);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+.dugme.bitti{background:#E6F4E6;border-color:#2E7D3A;color:#1B5326;opacity:1}
+
+.foto{margin:0}
+.foto img{display:block;width:100%;height:auto;border:1px solid var(--cizgi);border-radius:12px;background:#fff}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s9-yazi)}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 0 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px}
+.altyazi p{margin:0 0 6px}.altyazi p:last-child{margin:0}
+
+/* kullanım alanları */
+.alanlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.alan{border:1px solid var(--cizgi);border-top:4px solid var(--s9);border-radius:10px;padding:8px 10px;font-size:15px;color:var(--metin-2);background:#fff}
+.alan b{display:block;color:var(--s9-yazi)}
+@media (max-width:760px){.alanlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* renk değişimi örneği */
+.ornek-tup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ot{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:#fff;display:flex;gap:12px;align-items:center;font-size:15.5px;color:var(--metin-2)}
+.ot i{flex:none;width:30px;height:64px;border:3px solid #7B8794;border-top:0;border-radius:0 0 15px 15px;background:linear-gradient(to bottom,transparent 30%,var(--r) 30%)}
+@media (max-width:560px){.ornek-tup{grid-template-columns:minmax(0,1fr)}}
+
+/* ayıraç tablosu */
+.tablo-kap{overflow-x:auto;margin:8px 0 10px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15.5px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:middle}
+table.ozet thead th{font-family:var(--yazi-baslik);background:var(--s9-acik);color:var(--s9-yazi)}
+table.ozet tbody tr.soluk{opacity:.28}
+.renk-k{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(0,0,0,.25);vertical-align:-6px;margin-right:4px}
+.okunus{color:var(--metin-3);font-size:14px}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:74px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* seçmeli kavram kutuları (deney planı, kontrol noktası) */
+.kn-soru{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--cizgi)}
+.kn-soru:last-child{border-bottom:0;margin-bottom:0}
+.kn-soru p.s{font-weight:600;margin:0 0 8px}
+.kn-grid{display:flex;flex-wrap:wrap;gap:6px}
+.kn-c{min-height:44px;border:2px solid var(--cizgi);border-radius:999px;background:#fff;padding:4px 12px 4px 5px;display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.kn-c .h{min-width:28px;height:28px;border-radius:50%;background:var(--s9-acik);display:grid;place-items:center;color:var(--s9-yazi);font-weight:800;font-size:14px;padding:0 4px}
+.kn-c.yok-h{padding-left:12px}
+.kn-c.sec{border-color:var(--s9);background:var(--s9-acik)}
+.kn-c.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.kn-c.kabul{border-color:#7FB37F;background:#F1F9F1}
+.kn-c.eksik{border-color:#D9480F;background:#FFE8CC}
+.kn-c.yanlis{border-color:#C0392B;background:#FBE9E7}
+.plan-kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.plan{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:#fff}
+.plan h3{color:var(--s9-yazi)}
+@media (max-width:980px){.plan-kartlar{grid-template-columns:minmax(0,1fr)}}
+.formul{font-family:var(--yazi-baslik);font-size:17px;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin-top:10px}
+
+/* tahmin tablosu */
+table.tt{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+table.tt th,table.tt td{border:1px solid var(--cizgi);padding:4px 6px;text-align:center;vertical-align:middle}
+table.tt thead th{font-family:var(--yazi-baslik);background:var(--s9-acik);color:var(--s9-yazi);padding:8px 6px}
+table.tt td.bad{text-align:left;font-weight:600;white-space:nowrap}
+table.tt td.bad img{width:40px;height:40px;border-radius:8px;vertical-align:middle;margin-right:8px;object-fit:cover}
+.tg{width:100%;min-height:44px;border:2px solid var(--cizgi);border-radius:10px;background:#fff;font:inherit;font-weight:700;color:var(--metin-3);cursor:pointer}
+.tg[aria-pressed="true"]{border-color:var(--s9);background:var(--s9-acik);color:var(--s9-yazi)}
+
+/* laboratuvar */
+.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:16px;align-items:start}
+@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.besinler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:900px){.besinler{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.besinler{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bes{position:relative;border:2px solid var(--cizgi);border-radius:12px;background:#fff;padding:4px 4px 6px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--metin-2);text-align:center;min-height:44px}
+.bes img,.bes .su-simge{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;margin-bottom:4px}
+.bes .su-simge{display:grid;place-items:center;font-size:40px;background:#EAF4FB}
+.bes.on{border-color:var(--s9);box-shadow:0 0 0 3px var(--s9-acik)}
+.bes .say{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.94);border:1px solid var(--cizgi-2);border-radius:999px;font-size:12px;padding:0 6px;line-height:1.6;color:var(--metin-3)}
+.bes .say.tam{background:#E6F4E6;border-color:#2E7D3A;color:#1B5326}
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;max-height:440px}
+.ay-dugmeler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.ay-dugmeler .dugme{padding:4px 6px;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:6px}
+.ay-dugmeler .dugme i{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.3)}
+@media (max-width:560px){.ay-dugmeler{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab-alt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+/* gözlem tablosu */
+table.gz{border-collapse:collapse;width:100%;font-size:15px;min-width:680px}
+table.gz th,table.gz td{border:1px solid var(--cizgi);padding:6px 8px;text-align:left;vertical-align:middle}
+table.gz thead th{font-family:var(--yazi-baslik);background:var(--s9-acik);color:var(--s9-yazi);font-size:14.5px}
+table.gz td.sonuc{min-width:210px}
+table.gz .sn{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+table.gz .sn button{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--cizgi-2);background:#fff;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--metin-2)}
+table.gz tr.iyi td.sonuc{background:#EEF8EE}
+table.gz tr.kotu td.sonuc{background:#FDF1EE}
+table.gz .aciklama{font-size:13.5px;color:var(--metin-2);margin-top:4px}
+.bos-satir td{color:var(--metin-3);text-align:center!important;font-style:italic}
+
+/* bulgu matrisi */
+table.mt{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
+table.mt th,table.mt td{border:1px solid var(--cizgi);padding:4px 6px;text-align:center;vertical-align:middle}
+table.mt thead th{font-family:var(--yazi-baslik);background:var(--s9-acik);color:var(--s9-yazi);padding:8px 4px}
+table.mt td.bad{text-align:left;font-weight:700;white-space:nowrap}
+table.mt td button{width:100%;min-height:44px;border:0;background:transparent;font:inherit;font-size:14px;color:var(--metin-3);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+table.mt td.yap button{color:var(--metin-2);font-weight:600}
+
+/* sonuç karşılaştırma */
+table.sk{border-collapse:collapse;width:100%;font-size:14.5px;min-width:620px}
+table.sk th,table.sk td{border:1px solid var(--cizgi);padding:6px 8px;text-align:left;vertical-align:top}
+table.sk thead th{font-family:var(--yazi-baslik);background:var(--s9-acik);color:var(--s9-yazi)}
+table.sk td.bad{font-weight:700;white-space:nowrap}
+table.sk td.ayni{background:#EEF8EE}
+table.sk td.farkli{background:#FFF1E0}
+table.sk .k{display:block;font-size:13px;color:var(--metin-3)}
+
+.dusun-soru{margin:0 0 18px}
+.dusun-soru p.s{font-weight:600;margin:0 0 6px}
+.dusun-soru textarea{width:100%;min-height:96px;box-sizing:border-box;border:2px solid var(--cizgi);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--metin);resize:vertical;background:#fff}
+.dusun-soru textarea:focus{outline:none;border-color:var(--s9)}
+.ornek{background:#E6F4E6;border-left:4px solid #2E7D3A;border-radius:10px;padding:8px 12px;font-size:15.5px;color:#1B3D22;margin-top:8px}
+.ornek ul{margin:4px 0 0;padding-left:20px}.ornek li{margin-bottom:3px}
+.adim-liste{margin:6px 0 0;padding-left:22px;font-size:16px;color:var(--metin-2)}
+.adim-liste li{margin-bottom:5px}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">9. sınıf · Yaşam</span>
+    <h1>Besinlerde Organik Molekül Tayini</h1>
+    <p class="giris">Yediğimiz besinde nişasta mı var, protein mi, yağ mı? Gözle göremediğimiz molekülleri <b>ayıraçlar</b> renk değiştirerek gösterir. Önce ayıraçların ne işe yaradığını öğren, deneyini tasarla, sonra sanal laboratuvarda 11 besini kendin test et.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../organik-bilesikler/">Organik Bileşikler</a> (karbohidratlar, lipitler, proteinler)</span>
+    <span>🧪 <b>İlk ayıraç deneyleri:</b> <a href="../organik-bilesikler/#bolum=karbo">Organik Bileşikler → Karbohidratlar</a></span>
+    <span>🔬 <b>Lugol’ü yine kullanacağın yer:</b> <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="ayirac"><span class="no">2</span>Ayıraç nedir?</button>
+    <button data-adim="tablo"><span class="no">3</span>Ayıraçlar tablosu</button>
+    <button data-adim="tasarim"><span class="no">4</span>Deney tasarımı</button>
+    <button data-adim="lab"><span class="no">5</span>Sanal laboratuvar</button>
+    <button data-adim="bulgu"><span class="no">6</span>Bulgular</button>
+    <button data-adim="kn"><span class="no">7</span>Kontrol noktası</button>
+    <button data-adim="sonuc"><span class="no">8</span>Sonuç</button>
+    <button data-adim="test"><span class="no">9</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
+    <div class="kart">
+      <div class="iki-ters">
+        <figure class="foto">
+          <img src="tupler.webp" alt="Tahta tüp sporunda beş deney tüpü: mavi-mor, kırmızı, mor, turuncu-kırmızı ve renksiz sıvılar; damlalıktan bir tüpe damla düşüyor" width="1600" height="999">
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Aynı ayıraç, farklı besinlerle farklı renk verebilir.</figcaption>
+        </figure>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · KONUYA BAŞLARKEN</span>
+          <ul>
+            <li>Günlük tüketilen besinlerin içeriğinde hangi organik molekül olduğu nasıl anlaşılır?</li>
+            <li>Süt ve süt ürünlerinin içerisindeki karbohidratların belirlenmesinde kullanılan ayıraçlar nelerdir? <span class="sayfa-no">(s. 74)</span></li>
+          </ul>
+          <p style="margin-top:8px">Bu iki sorunun cevabını sayfanın sonunda kendin bulacaksın.</p>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Sence hangi besinde ne var?</h2>
+      <p class="ince">Kitaptaki tahmin tablosu (s. 76): her besinin içerdiğini düşündüğün organik molekülleri işaretle. Bir besin birden fazla sütuna yazılabilir. Doğru ya da yanlış olması önemli değil; laboratuvardan sonra karşılaştıracağız.</p>
+      <div class="tablo-kap"><table class="tt" id="tahmin-tablo"><thead><tr><th>Besin</th><th>Karbohidrat içerir</th><th>Protein içerir</th><th>Yağ içerir</th></tr></thead><tbody></tbody></table></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="ayirac">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. AYIRAÇ NEDİR? -->
+  <section class="bolum" id="b-ayirac">
+    <div class="kart">
+      <h2>Ayıraç (indikatör) nedir?</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA</span>
+        <p>Besinlerdeki organik moleküllerin belirlenmesine yönelik süreçler hem biyoloji hem de kimya disiplinleri için önemlidir. Kimyasal işlemler çerçevesinde, bileşik oluşturma veya ayrıştırma yoluyla niteliklerini tayin etmek için kullanılan <b><a data-sozluk="Ayıraç">ayıraç</a> (indikatör)</b> molekülleri, tüketilen besinlerdeki organik moleküllerin belirlenmesinde de kullanılır.</p>
+        <p><b>Ayıraçlar tespit edilmek istenen moleküllerle etkileşime girerek renk değiştirir.</b> Böylece belirli bir karışım içerisinde istenilen bileşiğin varlığı tespit edilebilir. <span class="sayfa-no">(s. 74)</span></p>
+      </div>
+      <h3 style="margin-top:14px">Renk değişimi ne anlatır?</h3>
+      <div class="ornek-tup">
+        <div class="ot" style="--r:#C98A2B"><i aria-hidden="true"></i><span><b>Renk değişmedi:</b> Ayıraç kendi renginde kaldı. Aranan molekül besinde <b>yok</b> ya da ayıracın gösteremeyeceği kadar az.</span></div>
+        <div class="ot" style="--r:#2A1E5E"><i aria-hidden="true"></i><span><b>Renk değişti:</b> Ayıraç aradığı molekülle etkileşti. Örneğin İyot çözeltisi (Lugol) <b>nişastayla mavi-mor</b> renk verir.</span></div>
+      </div>
+      <p class="ince" style="margin:8px 0 0"><span class="kd-etiket">kitapta yok</span> “Gösteremeyeceği kadar az” ayrımı, deneyde farklı sonuçların nedenini tartışırken (6. adım) işine yarayacak.</p>
+    </div>
+    <div class="kart">
+      <h2>Ayıraçlar nerelerde kullanılır?</h2>
+      <figure class="foto">
+        <img src="kullanim-alanlari.webp" alt="Dört bölmeli çizim: gıda laboratuvarında ekmeğe damla damlatan çalışan; ilaç tabletleri ve renk değiştirmiş tüp; krem kavanozu ve pipet; zeytinyağı şişesi ve yağ örneği" width="1600" height="548">
+        <figcaption>Görsel yapay zekâ ile üretilmiştir. Soldan sağa: gıda, ilaç, kozmetik ve zeytinyağı saflığı.</figcaption>
+      </figure>
+      <div class="alanlar">
+        <div class="alan"><b>Gıda endüstrisi</b>Ürünlerin bileşimini ve kalitesini kontrol etmek: nişasta için <b>Lugol testi</b>, protein için <b>biüret testi</b>.</div>
+        <div class="alan"><b>İlaç endüstrisi</b>İlaç bileşenlerinin saflığını ve etkinliğini kontrol etmek.</div>
+        <div class="alan"><b>Kozmetik</b>Ürün formülasyonlarının doğruluğunu ve kalitesini doğrulamak.</div>
+        <div class="alan"><b>Çevre analizi</b>Atık su ve endüstriyel atıklarda kirleticileri, toksik ve zararlı organik bileşikleri tespit etmek ve izlemek.</div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p>Organik moleküllerin ayıraçları, endüstride geniş bir kullanım alanına sahiptir. Özellikle gıda endüstrisinde ürünlerin bileşimlerini ve kalitelerini kontrol etmek için kullanılır. Nişasta içeriğini belirlemek için <b>Lugol testi</b>, protein içeriğini ölçmek için <b>biüret testi</b> yaygın olarak kullanılır. <span class="sayfa-no">(s. 74)</span></p>
+        <p>Çevre analizi, atık yönetimi gibi alanlarda da organik moleküllerin ayıraçları önemli rol oynar. Kirleticilerin ve toksik maddelerin tespiti ile analizi, çevresel standartlara uyumu sağlamada ve çevre koruma önlemlerinin uygulanmasında önemlidir. <span class="sayfa-no">(s. 75)</span></p>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA · ZEYTİNYAĞI</span>
+        <p>Saf zeytinyağı; sağlık açısından birçok faydası olan, yemeklere lezzet katan, antioksidan ve sağlıklı yağ içeriği açısından oldukça zengin bir besindir. <b>Zeytinyağının saf olup olmadığı nasıl anlaşılır?</b> Zeytinyağının saflığı sadece sağlık açısından değil ekonomik açıdan da önemlidir. Basit testlerle yüksek kaliteli ve saf bir ürünün elde edildiğinden emin olmak mümkündür.</p>
+        <p>Marketlerden alınan gıdaların ambalajlarındaki <b>besin etiketi</b> bilgilerini kontrol etmenin yanı sıra basit gözlem ve testlerle bu gıdaların içeriğinde karbonhidrat, yağ, protein gibi organik moleküllerin bulunup bulunmadığı tespit edilebilir. Böylece tüketilen yiyeceklerin besin değerleri hakkında daha bilinçli kararlar alınarak gıda güvenliği konusundaki farkındalık artırılabilir. <span class="sayfa-no">(s. 74)</span></p>
+      </div>
+      <div class="yonlendir">🧪 Lugol, Benedict, Sudan III ve biüret ile ilk denemeleri <a href="../organik-bilesikler/#bolum=karbo">Organik Bileşikler</a> sayfasında (karbohidrat, lipit ve protein adımları) yapmıştın. Burada aynı ayıraçlarla gerçek besinleri test edeceksin.</div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="tablo">Ayıraçlar tablosuna geç →</button></div>
+  </section>
+
+  <!-- 3. AYIRAÇLAR TABLOSU -->
+  <section class="bolum" id="b-tablo">
+    <div class="kart">
+      <h2>Organik moleküllerin ayıraçları</h2>
+      <p class="ince">Kitaptaki tablo (s. 75). Bir molekül grubunu seçerek yalnız onun ayıraçlarını öne çıkarabilirsin.</p>
+      <div class="serit" id="tablo-sec">
+        <button data-v="hepsi" class="on">Tümü</button>
+        <button data-v="k">Karbohidratlar</button>
+        <button data-v="p">Proteinler</button>
+        <button data-v="y">Yağlar</button>
+      </div>
+      <div class="tablo-kap"><table class="ozet" id="ayirac-tablo"><thead><tr><th>Organik molekül</th><th>Ayıraç</th><th>Oluşan renk</th></tr></thead><tbody></tbody></table></div>
+      <p class="ince" style="margin:0"><span class="kd-etiket">kitapta yok</span> Renk daireleri yaklaşık tonlardır; gerçek renk, molekülün miktarına göre açık ya da koyu olabilir.</p>
+    </div>
+    <div class="kart" id="k-hangi">
+      <h2>Bu ayıraç neyi gösterir?</h2>
+      <p class="ince">Tabloya bakmadan dene; takılırsan yukarıya bak.</p>
+      <div class="siniflar" id="sinif-ayirac"></div>
+      <p class="puan" id="sinif-ayirac-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="tasarim">Deney tasarımına geç →</button></div>
+  </section>
+
+  <!-- 4. DENEY TASARIMI -->
+  <section class="bolum" id="b-tasarim">
+    <div class="kart">
+      <h2>Deneyini tasarla</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA · 8. ETKİNLİK: ORGANİK MOLEKÜLLERİN TAYİNİ</span>
+        <p><b>Amaç:</b> Besinlerin yapısında karbohidrat, lipit ve protein varlığının belirlenmesiyle ilgili deney yapabilme. <span class="sayfa-no">(s. 75)</span></p>
+        <p>Ekip olarak besinlerde tahmin ettiğiniz organik moleküllerin niteliksel tayinini yapabilmek için ayıraçların kullanılacağı deneyler tasarlayınız. Tahminlerinize göre üç besin grubu için hangi ayıraçları kullanacağınızı ve nasıl bir deney planladığınızı yazınız. <span class="sayfa-no">(s. 76)</span></p>
+      </div>
+      <p class="ince" style="margin:12px 0 0">Her tayin için kullanılabilecek ayıraçları seç (birden fazla olabilir), sonra kontrol et.</p>
+      <div class="plan-kartlar" id="plan"></div>
+    </div>
+    <div class="kart" id="k-plan">
+      <h2>Örnek deney planı</h2>
+      <div class="kd-alan">
+        <span class="kd-bas">Kitapta yok · örnek plan</span>
+        <p class="metin" style="margin:0">Kitap planı ekibe bırakır. Sanal laboratuvarda aşağıdaki plan kullanılır; kendi planınla karşılaştır.</p>
+        <ol class="adim-liste">
+          <li>Besini havanda ezip biraz suyla karıştır (sıvı besinler doğrudan kullanılır).</li>
+          <li>Karışımı <b>eşit miktarda</b> dört temiz tüpe koy ve tüpleri etiketle.</li>
+          <li>Her tüpe ayrı bir ayıraç damlat: <b>Lugol</b> (nişasta), <b>Benedict</b> (glikoz, fruktoz gibi şekerler), <b>biüret</b> (protein), <b>Sudan III</b> (yağ).</li>
+          <li><b>Benedict</b> tüpünü sıcak su banyosunda birkaç dakika ısıt; Benedict ısıtılmadan renk vermez.</li>
+          <li>Renkleri <b>kontrol tüpüyle</b> karşılaştır ve gözlem tablosuna kaydet.</li>
+        </ol>
+        <div class="kitapdisi"><b>Kontrol tüpü neden gerekli?</b> Besin yerine yalnız <b>su</b> konan tüplere aynı ayıraçlar damlatılır. Ayıracın kendi rengini görürsün; besin tüpündeki rengi bununla karşılaştırınca “renk gerçekten değişti mi?” sorusunu güvenle yanıtlarsın. Kitapta yok, ezberlenmez.</div>
+      </div>
+    </div>
+    <div class="kart" id="k-guvenlik">
+      <h2>Laboratuvar güvenliği</h2>
+      <div class="iki-ters">
+        <figure class="foto">
+          <img src="guvenlik.webp" alt="Önlük, koruyucu gözlük ve eldiven takmış öğrenci laboratuvar masasında deney tüplerine damlalıkla sıvı damlatıyor; masada havan, ispirto ocağı ve tüp maşası var" width="1600" height="1299">
+          <figcaption>Görsel yapay zekâ ile üretilmiştir.</figcaption>
+        </figure>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA</span>
+            <p>Deney süresince <b>laboratuvar kurallarına uyunuz</b> ve <b>güvenlik önlemlerini</b> almayı unutmayınız. Etkinliğin her basamağında <b>dikkatli, sistemli ve sabırlı</b> olmanızın güvenilir ve geçerli sonuçlar elde etmenizi sağlayacağını unutmayınız. <span class="sayfa-no">(s. 77)</span></p>
+          </div>
+          <div class="kd-alan">
+            <span class="kd-bas">Kitapta yok · güvenlik önlemleri</span>
+            <ul class="adim-liste">
+              <li>Önlük, koruyucu gözlük ve eldiven tak.</li>
+              <li>Ayıraçları ve deneydeki besinleri <b>tatma, koklama</b>; elinle dokunma.</li>
+              <li>Isıtırken tüpü <b>tüp maşasıyla</b> tut, ağzını kendine ve arkadaşlarına doğru çevirme.</li>
+              <li>Her ayıraç için ayrı damlalık kullan; ayıraçlar birbirine karışırsa sonuç yanlış çıkar.</li>
+              <li>Deney bitince tüpleri öğretmeninin gösterdiği şekilde boşalt, ellerini yıka.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="lab">Sanal laboratuvara geç →</button></div>
+  </section>
+
+  <!-- 5. SANAL LABORATUVAR -->
+  <section class="bolum" id="b-lab">
+    <div class="kart" id="k-lab">
+      <h2>Sanal laboratuvar</h2>
+      <p class="ince">1) Bir besin seç. 2) Ayıraçları sırayla damlat. 3) Benedict tüpünü ısıt. 4) Renkleri gözle, sonucu aşağıdaki gözlem tablosuna sen yaz. Su kontrol tüpüdür.</p>
+      <div class="lab">
+        <div class="besinler" id="besinler" aria-label="Besinler"></div>
+        <div>
+          <div class="sahne"><svg id="svg-lab" viewBox="0 0 760 410" role="img" aria-label="Seçilen besinin konduğu dört deney tüpü: Lugol, Benedict, biüret ve Sudan III"></svg></div>
+          <div class="ay-dugmeler" id="ay-dugmeler"></div>
+          <div class="lab-alt">
+            <button class="dugme ana" id="isit" disabled>🔥 Benedict tüpünü ısıt</button>
+            <button class="dugme" id="hepsi">💧 Dördünü birden damlat</button>
+            <button class="dugme" id="temizle">↺ Bu besinin tüplerini temizle</button>
+          </div>
+          <div class="altyazi" id="lab-yazi"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart" id="k-gozlem">
+      <h2>Gözlem tablosu</h2>
+      <p class="ince">Kitaptaki gözlem tablosu (s. 77). Her test bitince en üste bir satır eklenir; <b>Sonuç</b> sütununu sen doldur.</p>
+      <div class="tablo-kap"><table class="gz"><thead><tr><th>Besin</th><th>Kullanılan ayıraç</th><th>Gözlem<br><span style="font-weight:500">(renk değişimi var/yok)</span></th><th>Ayıracın renk değişimi</th><th>Sonuç</th></tr></thead><tbody id="gozlem"><tr class="bos-satir"><td colspan="5">Henüz test yapılmadı.</td></tr></tbody></table></div>
+      <p class="puan" id="gozlem-puan"></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="bulgu">Bulgulara geç →</button></div>
+  </section>
+
+  <!-- 6. BULGULAR VE TARTIŞMA -->
+  <section class="bolum" id="b-bulgu">
+    <div class="kart" id="k-matris">
+      <h2>Bulguların</h2>
+      <p class="ince">Yaptığın tüm testler. Boş kutuya dokunursan o besinle laboratuvara dönersin.</p>
+      <div class="tablo-kap"><table class="mt" id="matris"></table></div>
+      <p class="puan" id="matris-say"></p>
+    </div>
+    <div class="kart" id="k-tekrar">
+      <h2>Renk değişimi görmezsen</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA</span>
+        <p>Kullanılan besin ve ayıraçlar ile ilgili gerçekleştirdiğiniz deney sonucuna göre herhangi bir renk değişimi görülmediğinde <b>farklı bir ayıraç kullanarak deneyi tekrarlayınız</b>. <span class="sayfa-no">(s. 77)</span></p>
+      </div>
+      <p class="metin">Örneğin <b>elmada</b> Lugol renk değiştirmez; ama elmada karbohidrat yok diyemezsin. Benedict ile denersen kiremit kırmızısı görürsün: elmada nişasta değil, <b>glikoz ve fruktoz gibi şekerler</b> var. Tek bir ayıraç, bir molekül grubunun yalnız bir bölümünü gösterir.</p>
+    </div>
+    <div class="kart" id="k-tartisma">
+      <h2>Ekipler aynı sonucu bulmazsa</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA</span>
+        <p>Elde ettiğiniz bulguları diğer ekiplerin bulguları ile karşılaştırınız. <b>Aynı besinlerde farklı bulgular elde eden ekipler varsa bu farklılığın nedenlerini tartışınız, olası nedenleri tahmin ediniz.</b> <span class="sayfa-no">(s. 77)</span></p>
+      </div>
+      <div class="dusun-soru" style="margin-top:12px">
+        <p class="s">İki ekip aynı elmaya Lugol damlattı: biri “renk değişmedi”, diğeri “mavi-mor oldu” dedi. Bu farkın olası nedenleri neler olabilir?</p>
+        <textarea id="tartisma-cevap" placeholder="Düşündüğün nedenleri yaz…"></textarea>
+        <div class="satir" style="margin-top:8px"><button class="dugme" id="tartisma-goster">Olası nedenleri göster</button></div>
+        <div class="kd-alan" id="tartisma-ornek" hidden>
+          <span class="kd-bas">Kitapta yok · olası nedenler</span>
+          <ul class="adim-liste">
+            <li><b>Besinin olgunluğu ya da çeşidi:</b> Ham (olgunlaşmamış) elmada nişasta bulunur; elma olgunlaştıkça nişasta şekere dönüşür.</li>
+            <li><b>Miktar:</b> Bir ekip daha az besin ya da daha az ayıraç kullanmış olabilir; molekül çok azsa renk görülmez.</li>
+            <li><b>Hazırlama:</b> Besin iyi ezilmemiş olabilir.</li>
+            <li><b>Temizlik:</b> Tüpler ya da damlalıklar iyi temizlenmemiş, ayıraçlar karışmış olabilir.</li>
+            <li><b>Karşılaştırma:</b> Kontrol tüpü kullanılmadıysa ayıracın kendi rengi “değişti” sanılabilir.</li>
+            <li><b>Isıtma:</b> Benedict testinde tüp yeterince ısıtılmadıysa renk oluşmaz.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kn">Kontrol noktasına geç →</button></div>
+  </section>
+
+  <!-- 7. KONTROL NOKTASI -->
+  <section class="bolum" id="b-kn">
+    <div class="kart" id="k-kn">
+      <h2>Kontrol Noktası</h2>
+      <p class="ince">Kitaptaki yapılandırılmış grid (s. 78): her soru için uygun harfleri seç (bir kutucuk birden fazla soruda kullanılabilir), sonra kontrol et.</p>
+      <div id="kn"></div>
+      <div class="formul">Puan = (C1 / C2) − (C3 / C4)<br><span class="ince">C1: doğru seçilen kutucuk sayısı · C2: toplam doğru kutucuk sayısı · C3: yanlış seçilen kutucuk sayısı · C4: toplam yanlış kutucuk sayısı</span></div>
+      <div class="satir" style="margin-top:10px"><button class="dugme ana" id="kn-puan-hesap">Puanımı hesapla</button></div>
+      <p class="puan" id="kn-puan"></p>
+      <p class="ince" style="margin:0"><span class="kd-etiket">kitapta yok</span> Açık yeşil kutucuklar “az miktarda içerir” ya da “kitapta ayrıca yazılı” olanlardır: seçersen yanlış sayılmaz, seçmezsen eksik sayılmaz. Puana katılmazlar.</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 8. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminin ve laboratuvar bulgun</h2>
+      <p class="ince">Yeşil: tahminin laboratuvarla aynı. Turuncu: farklı. Gri: o testi henüz yapmadın.</p>
+      <div class="tablo-kap"><table class="sk" id="karsilastir"></table></div>
+      <div class="satir"><button class="dugme" id="hepsini-goster">Test etmediğim sonuçları da göster</button><button class="dugme" data-git="lab">Laboratuvara dön</button></div>
+      <p class="ince" style="margin:10px 0 0"><span class="kd-etiket">kitapta yok</span> Laboratuvarda “yok” çıkması, besinde o molekülün hiç olmadığı anlamına gelmeyebilir: ayıraç çok az miktarı gösteremeyebilir (ör. peynirdeki az miktarda süt şekeri, fındıktaki sakkaroz).</p>
+    </div>
+    <div class="kart">
+      <h2>Konuya Başlarken sorularının cevabı</h2>
+      <div class="karsilastir-cevap">
+        <p class="metin"><b>Besinlerin içeriğinde hangi organik molekül olduğu nasıl anlaşılır?</b> Ambalajdaki besin etiketine bakılır; ayrıca besine <b>ayıraçlar</b> eklenir. Ayıraç aradığı molekülle etkileşince renk değiştirir.</p>
+        <p class="metin"><b>Süt ve süt ürünlerindeki karbohidratlar hangi ayıraçlarla belirlenir?</b> Sütteki şeker <b>Benedict</b> ya da <b>Fehling</b> çözeltisiyle kiremit kırmızısı renk verir. <span class="kd-etiket">kitapta yok</span> Sütteki şekerin adı <b>laktozdur</b> (süt şekeri); glikoz ve fruktoz gibi o da bu ayıraçlarla renk verir.</p>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Özetle</h2>
+      <ul class="metin">
+        <li><b>Ayıraçlar (indikatörler)</b> tespit edilmek istenen moleküllerle etkileşime girerek renk değiştirir; böylece bir karışımda istenen bileşiğin varlığı tespit edilir.</li>
+        <li><b>Nişasta</b> → İyot çözeltisi (Lugol): mavi-mor · <b>Glikojen</b> → Lugol: kahverengi-kırmızı · <b>Selüloz</b> → İyotlu çinko klorür: açık mavi veya yeşil.</li>
+        <li><b>Glikoz, fruktoz</b> → Benedict: kiremit kırmızısı; Fehling: kiremit kırmızısı veya turuncu · <b>Monosakkaritler</b> → Barfoed: kırmızı.</li>
+        <li><b>Proteinler</b> → Biüret: açık mavi veya mor · Nitrik asit: sarı · Commasie mavisi G-250: mavi · Fehling: menekşe · <b>Amino asitler</b> → Ninhidrin: sarı veya mor.</li>
+        <li><b>Yağlar</b> → Sudan III ve Sudan IV: kırmızı veya turuncu · Sudan kırmızısı: kırmızı · <b>Doymamış yağlar</b> → Osmik asit: siyah veya koyu kahverengi.</li>
+        <li>Renk değişimi görülmezse deney <b>farklı bir ayıraçla</b> tekrarlanır.</li>
+        <li>Ayıraçlar gıda, ilaç ve kozmetik endüstrisinde, çevre analizi ve atık yönetiminde kullanılır.</li>
+      </ul>
+      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <!-- 9. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">9. Sınıf Biyoloji (TYMM) · 1. Tema: Yaşam · 1.7 Besinlerin Yapısında Bulunan Karbohidrat, Lipit ve Proteinlerin Belirlenmesi, s. 74–78. Kavramlar ve sayfa numaraları MEB ders kitabına göredir. Fotoğraf benzeri görseller temsilîdir, yapay zekâ ile üretilmiştir; laboratuvar canlandırması kodla özgün olarak hazırlanmıştır. Sanal laboratuvardaki sonuçlar okul deneylerinde beklenen tipik sonuçlardır; gerçek deneyde besinin çeşidine ve miktarına göre değişebilir.</p>
+</div>
+
+
+<script>
+"use strict";
+var $ = function (s) { return document.querySelector(s); };
+function f(v) { return Math.round(v * 10) / 10; }
+function cl(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); }
+function yum(t) { t = cl(t); return t * t * (3 - 2 * t); }
+function zaman() { return performance.now(); }
+var FONT = ' font-family="Inter, system-ui, Segoe UI, Arial, sans-serif"';
+function yazi(x, y, t, o) {
+  o = o || {};
+  return '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.h || 'middle') + '" font-size="' + (o.b || 18) + '" font-weight="' + (o.k ? 700 : 500) + '" fill="' + (o.r || '#16211C') + '"' + (o.op != null ? ' opacity="' + f(o.op) + '"' : '') + FONT + '>' + t + '</text>';
+}
+function rgb(c) { if (Array.isArray(c)) return c; return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+function karis(a, b, t) { t = cl(t); var x = rgb(a), y = rgb(b); return x.map(function (v, i) { return Math.round(v + (y[i] - v) * t); }); }
+function css(c) { c = rgb(c); return 'rgb(' + c.join(',') + ')'; }
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  maddeler.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor) tekrarGorDugmesi(d, q.gor, no);
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+
+/* =====================================================================
+   BÖLÜMLER
+   ===================================================================== */
+var aktifBolum = 'tahmin';
+function adimaGit(ad) {
+  aktifBolum = ad;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'bulgu') matrisYaz();
+  if (ad === 'sonuc') sonucYaz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  donusGuncelle();
+}
+
+/* Yanlış cevaptan konunun anlatıldığı karta git, sonra teste dön */
+var testeDonus = null;
+function adimAdi(ad) { var b = document.querySelector('.adimlar button[data-adim="' + ad + '"]'); return b ? b.textContent.replace(/^\s*\d+\s*/, '').trim() : ad; }
+function kartaKay(el, kayEl) {
+  if (!el) return;
+  document.querySelectorAll('.kart-vurgu').forEach(function (x) { x.classList.remove('kart-vurgu'); });
+  setTimeout(function () {
+    (kayEl || el).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    void el.offsetWidth; el.classList.add('kart-vurgu');
+    el.addEventListener('animationend', function () { el.classList.remove('kart-vurgu'); }, { once: true });
+  }, 80);
+}
+function tekrarGorDugmesi(soruEl, gor, no) {
+  var b = document.createElement('button'); b.className = 'tekrar-gor'; b.type = 'button';
+  b.innerHTML = '📖 Bu konuyu tekrar gör: ' + adimAdi(gor[0]);
+  b.addEventListener('click', function () {
+    testeDonus = { el: soruEl, no: no, ad: aktifBolum };
+    adimaGit(gor[0]);
+    if (gor[2]) besinSec(gor[2]);
+    var hedef = gor[1] ? document.querySelector(gor[1]) : null;
+    kartaKay(hedef ? hedef.closest('.kart') : null, hedef);
+  });
+  soruEl.querySelector('.geri-yer').appendChild(b);
+}
+function donusGuncelle() {
+  var b = document.getElementById('teste-don'); if (!b) return;
+  var goster = testeDonus && aktifBolum !== testeDonus.ad;
+  b.classList.toggle('acik', !!goster);
+  if (goster) b.textContent = '← Teste dön (' + testeDonus.no + '. soru)';
+}
+(function () {
+  var b = document.createElement('button'); b.id = 'teste-don'; b.className = 'teste-don'; b.type = 'button';
+  b.addEventListener('click', function () { if (!testeDonus) return; var t = testeDonus; adimaGit(t.ad); kartaKay(t.el); });
+  document.body.appendChild(b);
+})();
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); adimaGit(b.dataset.git); }); });
+
+var CANLI = {};
+(function dongu() { var fn = CANLI[aktifBolum]; if (fn) fn(); requestAnimationFrame(dongu); })();
+
+/* =====================================================================
+   VERİ: besinler ve ayıraçlar
+   Düzey: 0 renk değişimi yok · 1 hafif · 2 belirgin (okul deneylerinde tipik sonuç)
+   ===================================================================== */
+var BESIN = [
+  { id: 'elma', ad: 'Elma', img: 'elma.webp', renk: '#F1E4C4', L: 0, B: 2, Bi: 0, S: 0,
+    not: 'Olgun elmada glikoz ve fruktoz boldur, nişasta çok azdır. Ham (olgunlaşmamış) elmada nişasta bulunur; Lugol ile mavi-mor renk verebilir.' },
+  { id: 'patates', ad: 'Patates', img: 'patates.webp', renk: '#EEE3C6', L: 2, B: 0, Bi: 0, S: 0,
+    not: 'Patates nişasta deposudur. Az miktarda protein de içerir ama biüret ile belirgin renk vermeyebilir.' },
+  { id: 'sut', ad: 'Süt', img: 'sut.webp', renk: '#FBFAF3', L: 0, B: 2, Bi: 2, S: 1,
+    not: 'Sütte protein, yağ ve süt şekeri (laktoz) bulunur. Laktoz da Benedict ile ısıtılınca kiremit kırmızısı verir.' },
+  { id: 'yumurta', ad: 'Yumurta', img: 'yumurta.webp', renk: '#F4E3A8', L: 0, B: 0, Bi: 2, S: 1,
+    not: 'Yumurta akı proteince zengindir; yağ çoğunlukla yumurta sarısındadır.' },
+  { id: 'ekmek', ad: 'Ekmek', img: 'ekmek.webp', renk: '#EFE5CF', L: 2, B: 1, Bi: 1, S: 0,
+    not: 'Ekmeğin büyük kısmı nişastadır. Az miktarda şeker de bulunduğu için Benedict hafif renk verebilir; undan gelen protein de vardır.' },
+  { id: 'findik', ad: 'Fındık', img: 'findik.webp', renk: '#E8DAC0', L: 0, B: 0, Bi: 1, S: 2,
+    not: 'Fındık yağca çok zengindir; protein de içerir. İçindeki karbohidratın çoğu selüloz (lif) ve sakkarozdur; bunlar Lugol ve Benedict ile belirgin renk vermez.' },
+  { id: 'ceviz', ad: 'Ceviz', img: 'ceviz.webp', renk: '#E4D4B6', L: 0, B: 0, Bi: 1, S: 2,
+    not: 'Ceviz yağca çok zengindir; protein de içerir. İçindeki karbohidratın çoğu selüloz (lif) ve sakkarozdur; bunlar Lugol ve Benedict ile belirgin renk vermez.' },
+  { id: 'peynir', ad: 'Peynir', img: 'peynir.webp', renk: '#F7F5EB', L: 0, B: 0, Bi: 2, S: 2,
+    not: 'Peynir protein ve yağca zengindir. Sütün şekeri peynir yapılırken büyük ölçüde peynir suyuyla ayrılır; bu yüzden Benedict belirgin renk vermez.' },
+  { id: 'bakla', ad: 'Bakla', img: 'bakla.webp', renk: '#DCE9C2', L: 1, B: 1, Bi: 1, S: 0,
+    not: 'Taze baklada nişasta, şeker ve protein bulunur; yağ çok azdır.' },
+  { id: 'fasulye', ad: 'Kuru fasulye', img: 'fasulye.webp', renk: '#F0EADB', L: 2, B: 0, Bi: 2, S: 0,
+    not: 'Kuru fasulye nişasta ve proteince zengindir. Deneyden önce suda bekletilip ezilir.' },
+  { id: 'yag', ad: 'Ayçiçeği yağı', img: 'aycicek-yagi.webp', renk: '#E6F2FA', ust: '#F3DE6E', L: 0, B: 0, Bi: 0, S: 2,
+    not: 'Ayçiçeği yağı yağdan oluşur. Yağ sudan hafiftir ve suyla karışmaz; tüpte üstte sarı bir tabaka olarak toplanır.' },
+  { id: 'su', ad: 'Su (kontrol)', img: null, renk: '#E6F2FA', L: 0, B: 0, Bi: 0, S: 0, kontrol: true,
+    not: 'Kontrol tüpü: hiçbir ayıraç renk değiştirmedi. Besin tüplerindeki renkleri bu tüplerle karşılaştır.' }
+];
+var BES = {}; BESIN.forEach(function (b) { BES[b.id] = b; });
+var AY = {
+  L: { ad: 'İyot çözeltisi (Lugol)', kisa: 'Lugol', renk: '#C98A2B', mol: 'Nişasta', grup: 'k', sonR: [null, '#5E4F92', '#2A1E5E'],
+       renkAd: ['Renk değişmedi (sarımsı kahverengi kaldı)', 'Hafif mavi-mor', 'Mavi-mor'], kisaR: ['değişim yok', 'hafif mavi-mor', 'mavi-mor'] },
+  B: { ad: 'Benedict çözeltisi', kisa: 'Benedict', renk: '#3F7FD0', mol: 'Glikoz, fruktoz gibi şekerler', molK: 'Şeker', grup: 'k', isit: true, sonR: [null, '#D99A2B', '#B23C17'],
+       renkAd: ['Renk değişmedi (mavi kaldı)', 'Sarı-turuncu', 'Kiremit kırmızısı'], kisaR: ['değişim yok', 'sarı-turuncu', 'kiremit kırmızısı'] },
+  Bi: { ad: 'Biüret reaktifi', kisa: 'Biüret', renk: '#6FA3DD', mol: 'Protein', grup: 'p', sonR: [null, '#9A86CC', '#6A3A9E'],
+       renkAd: ['Renk değişmedi (açık mavi kaldı)', 'Açık mor', 'Mor'], kisaR: ['değişim yok', 'açık mor', 'mor'] },
+  S: { ad: 'Sudan III', kisa: 'Sudan III', renk: '#D9553A', mol: 'Yağ', grup: 'y', sonR: [null, '#D9472B', '#D23A22'],
+       renkAd: ['Kırmızı-turuncu tabaka oluşmadı', 'İnce kırmızı-turuncu tabaka', 'Kırmızı-turuncu tabaka'], kisaR: ['tabaka yok', 'ince kırmızı tabaka', 'kırmızı tabaka'] }
+};
+var AYS = ['L', 'B', 'Bi', 'S'];
+function molAd(a) { return AY[a].molK || AY[a].mol; }
+
+/* =====================================================================
+   1. TAHMİN (kitap s. 76 tahmin tablosu)
+   ===================================================================== */
+var MOL = [['k', 'Karbohidrat'], ['p', 'Protein'], ['y', 'Yağ']];
+var tahmin = {}, tahminVar = false;
+BESIN.forEach(function (b) {
+  if (b.kontrol) return;
+  tahmin[b.id] = { k: false, p: false, y: false };
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td class="bad"><img src="' + b.img + '" alt="" loading="lazy">' + b.ad + '</td>' + MOL.map(function (m) { return '<td><button class="tg" data-m="' + m[0] + '" aria-pressed="false" aria-label="' + b.ad + ': ' + m[1] + '">–</button></td>'; }).join('');
+  tr.querySelectorAll('.tg').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.dataset.m, v = !tahmin[b.id][m];
+      tahmin[b.id][m] = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.textContent = v ? '✓ içerir' : '–';
+      tahminVar = Object.keys(tahmin).some(function (k) { return tahmin[k].k || tahmin[k].p || tahmin[k].y; });
+      $('#tahmin-kaydet').disabled = !tahminVar;
+    });
+  });
+  $('#tahmin-tablo tbody').appendChild(tr);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('ayirac'); });
+
+/* =====================================================================
+   3. AYIRAÇLAR TABLOSU (kitap s. 75)
+   ===================================================================== */
+var TABLO = [
+  ['Nişasta', 'İyot çözeltisi (Lugol)', 'Mavi-mor', ['#2A1E5E'], 'k'],
+  ['Glikojen', 'İyot çözeltisi (Lugol)', 'Kahverengi-kırmızı', ['#8B3A22'], 'k'],
+  ['Selüloz', 'İyotlu çinko klorür', 'Açık mavi veya yeşil', ['#8CC3E8', '#7CC49A'], 'k'],
+  ['Glikoz, fruktoz', 'Benedict <span class="okunus">(Benedik)</span> çözeltisi', 'Kiremit kırmızısı', ['#B23C17'], 'k'],
+  ['Glikoz, fruktoz', 'Fehling <span class="okunus">(Fehling)</span> çözeltisi', 'Kiremit kırmızısı veya turuncu', ['#B23C17', '#E07A1F'], 'k'],
+  ['Monosakkaritler', 'Barfoed <span class="okunus">(Barfed)</span> reaktifi', 'Kırmızı', ['#C0392B'], 'k'],
+  ['Amino asitler', 'Ninhidrin reaktifi', 'Sarı veya mor (amino asit çeşidine göre)', ['#E3B93A', '#7A3FA0'], 'p'],
+  ['Proteinler', 'Nitrik asit', 'Sarı', ['#E8C547'], 'p'],
+  ['Proteinler', 'Fehling çözeltisi', 'Menekşe rengi', ['#8A5CC0'], 'p'],
+  ['Proteinler', 'Biüret <span class="okunus">(Biüre)</span> reaktifi', 'Açık mavi veya mor', ['#8DB8E8', '#6A3A9E'], 'p'],
+  ['Proteinler', 'Commasie <span class="okunus">(Komasi)</span> mavisi G-250', 'Mavi', ['#2456B8'], 'p'],
+  ['Yağlar', 'Sudan III ve Sudan IV çözeltisi', 'Kırmızı veya turuncu', ['#D23A22', '#E8822A'], 'y'],
+  ['Yağlar', 'Sudan kırmızısı', 'Kırmızı', ['#C92A2A'], 'y'],
+  ['Doymamış yağlar', 'Osmik asit', 'Siyah veya koyu kahverengi', ['#1E1A18', '#4A3324'], 'y']
+];
+TABLO.forEach(function (r) {
+  var tr = document.createElement('tr'); tr.dataset.g = r[4];
+  tr.innerHTML = '<td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[3].map(function (c) { return '<span class="renk-k" style="background:' + c + '"></span>'; }).join('') + ' ' + r[2] + '</td>';
+  $('#ayirac-tablo tbody').appendChild(tr);
+});
+document.querySelectorAll('#tablo-sec button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('#tablo-sec button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('#ayirac-tablo tbody tr').forEach(function (tr) { tr.classList.toggle('soluk', b.dataset.v !== 'hepsi' && tr.dataset.g !== b.dataset.v); });
+  });
+});
+siniflayici('#sinif-ayirac', '#sinif-ayirac-puan', [
+  ['İyot çözeltisi (Lugol)', 'k', 'Nişastayla mavi-mor, glikojenle kahverengi-kırmızı: karbohidrat.'],
+  ['Biüret reaktifi', 'p', 'Proteinlerle açık mavi veya mor: protein.'],
+  ['Sudan III', 'y', 'Yağlarla kırmızı veya turuncu: yağ.'],
+  ['Benedict çözeltisi', 'k', 'Glikoz ve fruktozla kiremit kırmızısı: karbohidrat.'],
+  ['Nitrik asit', 'p', 'Proteinlerle sarı: protein.'],
+  ['Osmik asit', 'y', 'Doymamış yağlarla siyah veya koyu kahverengi: yağ.'],
+  ['İyotlu çinko klorür', 'k', 'Selülozla açık mavi veya yeşil: karbohidrat.'],
+  ['Commasie mavisi G-250', 'p', 'Proteinlerle mavi: protein.']
+], [['k', 'Karbohidrat'], ['p', 'Protein'], ['y', 'Yağ']]);
+
+/* =====================================================================
+   Seçmeli kavram kutuları (deney planı + kontrol noktası)
+   ===================================================================== */
+function kavramSorusu(kap, o) {
+  // o: { s, k: [[harf|null, ad]], z: zorunlu, ka: kabul, a: açıklama }
+  var d = document.createElement('div'); d.className = 'kn-soru';
+  d.innerHTML = (o.s ? '<p class="s">' + o.s + '</p>' : '') + '<div class="kn-grid"></div><div class="satir" style="margin-top:8px"><button class="dugme ana">Kontrol et</button><button class="dugme">Cevabı göster</button></div><div class="kn-geri"></div>';
+  var sec = {}, grid = d.querySelector('.kn-grid');
+  o.k.forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kn-c' + (k[0] ? '' : ' yok-h'); b.dataset.h = k[0] || k[1];
+    b.innerHTML = (k[0] ? '<span class="h">' + k[0] + '</span>' : '') + k[1];
+    b.addEventListener('click', function () { sec[b.dataset.h] = !sec[b.dataset.h]; b.classList.toggle('sec', !!sec[b.dataset.h]); temizle(); });
+    grid.appendChild(b);
+  });
+  function temizle() { grid.querySelectorAll('.kn-c').forEach(function (b) { b.classList.remove('dogru', 'kabul', 'eksik', 'yanlis'); }); d.querySelector('.kn-geri').innerHTML = ''; }
+  function kontrol(goster) {
+    var yn = 0, ek = 0, ka = o.ka || [];
+    grid.querySelectorAll('.kn-c').forEach(function (b) {
+      var h = b.dataset.h, z = o.z.indexOf(h) >= 0, kb = ka.indexOf(h) >= 0;
+      if (goster) { sec[h] = z || (kb && !!sec[h]); b.classList.toggle('sec', !!sec[h]); }
+      b.classList.remove('dogru', 'kabul', 'eksik', 'yanlis');
+      if (z && sec[h]) b.classList.add('dogru');
+      else if (z) { b.classList.add('eksik'); ek++; }
+      else if (kb) { if (sec[h] || goster) b.classList.add('kabul'); }
+      else if (sec[h]) { b.classList.add('yanlis'); yn++; }
+    });
+    var tam = !ek && !yn;
+    d.querySelector('.kn-geri').innerHTML = '<div class="geri ' + (tam ? 'iyi' : 'kotu') + '"><b>' + (goster ? 'Cevap:' : tam ? 'Doğru.' : (ek ? ek + ' eksik' : '') + (ek && yn ? ', ' : '') + (yn ? yn + ' yanlış' : '') + '.') + '</b> ' + (tam || goster ? o.a : 'Turuncu: seçmen gereken, kırmızı: yanlış seçilen.') + '</div>';
+  }
+  var dg = d.querySelectorAll('.satir button');
+  dg[0].addEventListener('click', function () { kontrol(false); });
+  dg[1].addEventListener('click', function () { kontrol(true); });
+  kap.appendChild(d);
+  return { secili: function () { return sec; } };
+}
+
+/* 4. Deney planı */
+var PLAN_K = [[null, 'İyot çözeltisi (Lugol)'], [null, 'Benedict'], [null, 'Fehling'], [null, 'Barfoed'], [null, 'İyotlu çinko klorür'], [null, 'Biüret'], [null, 'Nitrik asit'], [null, 'Commasie mavisi'], [null, 'Ninhidrin'], [null, 'Sudan III'], [null, 'Sudan kırmızısı'], [null, 'Osmik asit']];
+[
+  ['Karbohidrat tayini', ['İyot çözeltisi (Lugol)', 'Benedict', 'Fehling', 'Barfoed', 'İyotlu çinko klorür'], [], 'Lugol (nişasta, glikojen), Benedict ve Fehling (glikoz, fruktoz), Barfoed (monosakkaritler), iyotlu çinko klorür (selüloz).'],
+  ['Protein tayini', ['Biüret', 'Nitrik asit', 'Commasie mavisi'], ['Fehling', 'Ninhidrin'], 'Biüret (açık mavi veya mor), nitrik asit (sarı), Commasie mavisi (mavi). Kitaptaki tabloda Fehling’in proteinlerle menekşe rengi verdiği yazılıdır; ninhidrin ise amino asitlerin ayıracıdır: bu ikisini seçtiysen yanlış sayılmaz.'],
+  ['Yağ tayini', ['Sudan III', 'Sudan kırmızısı', 'Osmik asit'], [], 'Sudan III ve IV (kırmızı veya turuncu), Sudan kırmızısı (kırmızı), osmik asit (doymamış yağlar: siyah veya koyu kahverengi).']
+].forEach(function (p) {
+  var kart = document.createElement('div'); kart.className = 'plan';
+  kart.innerHTML = '<h3>' + p[0] + '</h3><p class="ince" style="margin:0 0 8px">Kullanılacak ayıraçlar:</p>';
+  $('#plan').appendChild(kart);
+  kavramSorusu(kart, { k: PLAN_K, z: p[1], ka: p[2], a: p[3] });
+});
+
+/* =====================================================================
+   5. SANAL LABORATUVAR
+   ===================================================================== */
+var LAB = {}, aktifBesin = 'elma', KAYIT = [];
+function lb(id) { return LAB[id] || (LAB[id] = {}); }
+function bitti(id, a) {
+  var st = LAB[id] && LAB[id][a]; if (!st) return false;
+  if (a === 'B') return !!st.h && zaman() - st.h > 3000;
+  return zaman() - st.t > 2600;
+}
+function yapilanSay(id) { return AYS.filter(function (a) { return bitti(id, a); }).length; }
+
+// besin kartları
+BESIN.forEach(function (b) {
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bes'; btn.dataset.id = b.id;
+  btn.innerHTML = (b.img ? '<img src="' + b.img + '" alt="" loading="lazy">' : '<span class="su-simge" aria-hidden="true">💧</span>') + b.ad + '<span class="say">0/4</span>';
+  btn.addEventListener('click', function () { besinSec(b.id); });
+  $('#besinler').appendChild(btn);
+});
+// ayıraç düğmeleri
+AYS.forEach(function (a) {
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'dugme'; btn.dataset.a = a;
+  btn.innerHTML = '<i style="background:' + AY[a].renk + '"></i>' + AY[a].kisa + ' damlat';
+  btn.addEventListener('click', function () { damlat(a); });
+  $('#ay-dugmeler').appendChild(btn);
+});
+function yaziLab(h) { $('#lab-yazi').innerHTML = h; }
+function besinSec(id) {
+  aktifBesin = id;
+  document.querySelectorAll('.bes').forEach(function (x) { x.classList.toggle('on', x.dataset.id === id); });
+  var b = BES[id], n = yapilanSay(id);
+  if (b.kontrol) yaziLab('<p><b>Kontrol tüpleri:</b> tüplere besin yerine yalnız <b>su</b> kondu. Ayıraçları damlat; her ayıracın <b>kendi rengini</b> göreceksin.</p>');
+  else if (n === 4) yaziLab('<p><b>' + b.ad + '</b> için dört test de yapıldı.</p>' + notYaz(b));
+  else yaziLab('<p><b>' + b.ad + '</b> ezilip suyla karıştırıldı ve dört tüpe eşit miktarda kondu. Şimdi ayıraçları damlat.</p>');
+  dugmeGuncelle();
+}
+function notYaz(b) { return b.not ? '<p class="ince" style="margin-top:6px"><span class="kd-etiket">kitapta yok</span> ' + b.not + '</p>' : ''; }
+function damlat(a) {
+  var s = lb(aktifBesin); if (s[a]) return;
+  s[a] = { t: zaman(), h: null, kayit: false, uyari: false };
+  yaziLab('<p><b>' + BES[aktifBesin].ad + ' + ' + AY[a].ad + ':</b> ayıraç damlatılıyor…</p>');
+  dugmeGuncelle();
+}
+function isit() {
+  var st = lb(aktifBesin).B; if (!st || st.h) return;
+  st.h = zaman();
+  yaziLab('<p><b>Benedict tüpü</b> sıcak su banyosunda ısıtılıyor…</p>');
+  dugmeGuncelle();
+}
+function dugmeGuncelle() {
+  var s = lb(aktifBesin);
+  document.querySelectorAll('#ay-dugmeler .dugme').forEach(function (btn) { var a = btn.dataset.a, v = !!s[a]; btn.disabled = v; btn.classList.toggle('bitti', v); });
+  var ib = $('#isit');
+  ib.disabled = !s.B || !!s.B.h;
+  ib.classList.toggle('bitti', !!(s.B && s.B.h));
+  ib.textContent = s.B && s.B.h ? '🔥 Benedict tüpü ısıtıldı' : '🔥 Benedict tüpünü ısıt';
+  $('#hepsi').disabled = AYS.every(function (a) { return s[a]; });
+  document.querySelectorAll('.bes').forEach(function (x) { var n = yapilanSay(x.dataset.id), sy = x.querySelector('.say'); sy.textContent = n + '/4'; sy.classList.toggle('tam', n === 4); });
+}
+$('#isit').addEventListener('click', isit);
+$('#hepsi').addEventListener('click', function () {
+  var s = lb(aktifBesin), t = zaman();
+  AYS.forEach(function (a, i) { if (!s[a]) s[a] = { t: t + i * 350, h: null, kayit: false, uyari: false }; });
+  yaziLab('<p><b>' + BES[aktifBesin].ad + ':</b> dört ayıraç sırayla damlatılıyor… Benedict tüpünü ısıtmayı unutma.</p>');
+  dugmeGuncelle();
+});
+$('#temizle').addEventListener('click', function () {
+  LAB[aktifBesin] = {};
+  KAYIT = KAYIT.filter(function (k) { return k.id !== aktifBesin; });
+  gozlemYaz();
+  besinSec(aktifBesin);
+});
+
+// tüp çizimi
+var TX = [130, 293, 457, 620], TOP = 58, SIV = 170, ALT = 296, YR = 28;
+function tupGovde(x, y1) { return 'M' + (x - YR) + ' ' + y1 + ' L' + (x - YR) + ' ' + ALT + ' A' + YR + ' ' + YR + ' 0 0 0 ' + (x + YR) + ' ' + ALT + ' L' + (x + YR) + ' ' + y1 + ' Z'; }
+function tupCiz(x, b, a, st, now) {
+  var A = AY[a], lvl = b[a], s = '';
+  var p = st ? yum((now - st.t - 450) / 700) : 0, r = 0;
+  if (st) r = a === 'B' ? (st.h ? yum((now - st.h - 700) / 2200) : 0) : yum((now - st.t - 1100) / 1400);
+  var yag = !!b.ust, alt = b.renk, renk;
+  // ısıtma banyosu (arkası)
+  var banyo = 0;
+  if (a === 'B' && st && st.h) { var dh = now - st.h; banyo = dh < 3600 ? yum(dh / 300) : cl(1 - (dh - 3600) / 600); }
+  if (banyo > 0) s += '<rect x="' + (x - 50) + '" y="196" width="100" height="134" rx="10" fill="#CFE6F7" opacity="' + f(banyo * .9) + '"/>';
+  if (a === 'S') {
+    renk = karis(alt, '#F2C7BC', .55 * p);
+    s += '<path d="' + tupGovde(x, SIV) + '" fill="' + css(renk) + '"/>';
+    var kal = yag ? 32 : lvl === 2 ? 17 : lvl === 1 ? 9 : 0;
+    if (yag) s += '<rect x="' + (x - YR) + '" y="' + SIV + '" width="' + (2 * YR) + '" height="32" fill="' + css(karis(b.ust, A.sonR[2], r)) + '"/>';
+    else if (kal) s += '<rect x="' + (x - YR) + '" y="' + SIV + '" width="' + (2 * YR) + '" height="' + f(kal * r) + '" fill="' + css(karis(renk, A.sonR[lvl], r)) + '"/>';
+  } else {
+    var c1 = karis(alt, A.renk, .62 * p);
+    renk = lvl > 0 ? karis(c1, A.sonR[lvl], r) : c1;
+    s += '<path d="' + tupGovde(x, SIV) + '" fill="' + css(renk) + '"/>';
+    if (yag) s += '<rect x="' + (x - YR) + '" y="' + SIV + '" width="' + (2 * YR) + '" height="32" fill="' + b.ust + '"/>';
+  }
+  s += '<line x1="' + (x - YR) + '" y1="' + SIV + '" x2="' + (x + YR) + '" y2="' + SIV + '" stroke="#9AA5B1" stroke-width="1.5"/>';
+  if (yag) s += '<line x1="' + (x - YR) + '" y1="' + (SIV + 32) + '" x2="' + (x + YR) + '" y2="' + (SIV + 32) + '" stroke="#C9B24A" stroke-width="1.2"/>';
+  // cam
+  s += '<path d="M' + (x - YR - 7) + ' ' + TOP + ' L' + (x - YR) + ' ' + (TOP + 6) + ' L' + (x - YR) + ' ' + ALT + ' A' + YR + ' ' + YR + ' 0 0 0 ' + (x + YR) + ' ' + ALT + ' L' + (x + YR) + ' ' + (TOP + 6) + ' L' + (x + YR + 7) + ' ' + TOP + '" fill="none" stroke="#7B8794" stroke-width="3"/>';
+  s += '<line x1="' + (x - YR + 8) + '" y1="' + (TOP + 18) + '" x2="' + (x - YR + 8) + '" y2="' + (ALT - 4) + '" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round"/>';
+  // ısıtma banyosu (önü) ve kabarcıklar
+  if (banyo > 0) {
+    s += '<rect x="' + (x - 50) + '" y="196" width="100" height="134" rx="10" fill="#9CC9EC" opacity="' + f(banyo * .28) + '" stroke="#5E95C4" stroke-width="2.5"/>';
+    for (var k = 0; k < 6; k++) { var by = 322 - ((now / 25 + k * 23) % 118); s += '<circle cx="' + (x - 40 + k * 16) + '" cy="' + f(by) + '" r="3.5" fill="#fff" stroke="#7FB0DA" opacity="' + f(banyo) + '"/>'; }
+    s += yazi(x, 188, 'sıcak su banyosu', { b: 13, k: 1, r: '#2A6FB0', op: banyo });
+  }
+  // damlalık
+  if (st && now - st.t < 1500 && now >= st.t) {
+    var t = (now - st.t) / 1000, dy = -70 * (1 - yum(t / .35)) - 70 * yum((t - 1.15) / .35);
+    s += '<g transform="translate(0,' + f(dy) + ')"><rect x="' + (x - 8) + '" y="0" width="16" height="44" rx="4" fill="#E8EEF2" stroke="#7B8794" stroke-width="2"/><ellipse cx="' + x + '" cy="2" rx="13" ry="9" fill="#5B6B78"/><path d="M' + (x - 4) + ',44 L' + x + ',60 L' + (x + 4) + ',44 Z" fill="#E8EEF2" stroke="#7B8794" stroke-width="2"/></g>';
+    for (var d = 0; d < 3; d++) { var dt = t - .35 - d * .2; if (dt > 0 && dt < .3) s += '<ellipse cx="' + x + '" cy="' + f(64 + dt / .3 * (SIV - 64)) + '" rx="4" ry="6" fill="' + A.renk + '"/>'; }
+  }
+  // etiketler
+  var yg = A.kisa.length * 11;
+  s += '<circle cx="' + f(x - yg / 2 - 4) + '" cy="362" r="7" fill="' + A.renk + '" stroke="#555"/>';
+  s += yazi(x + 8, 369, A.kisa, { b: 19, k: 1, r: '#2C3833' });
+  var durum, dr = '#6B7570';
+  if (!st) durum = 'eklenmedi';
+  else if (a === 'B' && !st.h && now - st.t > 1400) { durum = '🔥 ısıtılmalı'; dr = '#B5541A'; }
+  else if (bitti(b.id, a)) { durum = A.kisaR[lvl]; dr = lvl ? '#1B5326' : '#6B7570'; }
+  else durum = '…';
+  s += yazi(x, 398, durum, { b: 16, k: 1, r: dr });
+  return s;
+}
+CANLI.lab = function () {
+  var now = zaman(), b = BES[aktifBesin], s = lb(aktifBesin), o = '';
+  o += '<rect x="40" y="108" width="680" height="14" rx="4" fill="#C9A47A" stroke="#9C7A52" stroke-width="2"/>';
+  o += '<rect x="44" y="108" width="14" height="230" fill="#C9A47A" stroke="#9C7A52" stroke-width="2"/><rect x="702" y="108" width="14" height="230" fill="#C9A47A" stroke="#9C7A52" stroke-width="2"/>';
+  o += yazi(18, 34, (b.kontrol ? 'Kontrol: su' : 'Besin: ' + b.ad), { h: 'start', b: 19, k: 1, r: '#123F66' });
+  AYS.forEach(function (a, i) { o += tupCiz(TX[i], b, a, s[a], now); });
+  o += '<rect x="30" y="326" width="700" height="12" rx="4" fill="#B08A5E" stroke="#8A6A44" stroke-width="2"/>';
+  $('#svg-lab').innerHTML = o;
+  sonuclariIsle(now);
+};
+// biten testleri gözlem tablosuna ekle (yalnız açık besin için açıklama yazılır)
+function sonuclariIsle(now) {
+  var degisti = false;
+  Object.keys(LAB).forEach(function (id) {
+    AYS.forEach(function (a) {
+      var st = LAB[id][a]; if (!st) return;
+      if (a === 'B' && !st.h && !st.uyari && now - st.t > 1400 && id === aktifBesin) {
+        st.uyari = true;
+        yaziLab('<p><b>' + BES[id].ad + ' + Benedict:</b> tüpteki renk şimdilik mavi. <span class="kd-etiket">kitapta yok</span> Benedict çözeltisi ancak <b>ısıtılınca</b> renk verir: “🔥 Benedict tüpünü ısıt” düğmesine bas.</p>');
+      }
+      if (!st.kayit && bitti(id, a)) {
+        st.kayit = true; degisti = true;
+        KAYIT.push({ id: id, a: a, cevap: null });
+        if (id === aktifBesin) sonucAciklama(id, a);
+      }
+    });
+  });
+  if (degisti) { gozlemYaz(); dugmeGuncelle(); }
+}
+function sonucAciklama(id, a) {
+  var b = BES[id], lvl = b[a], A = AY[a];
+  var h = '<p><b>' + b.ad + ' + ' + A.ad + ':</b> ' + A.renkAd[lvl] + '. Sonucu gözlem tablosunda sen yaz.</p>';
+  if (a === 'B' && lvl) h += '<p class="ince" style="margin-top:4px"><span class="kd-etiket">kitapta yok</span> Benedict’in rengi şekerin miktarına göre yeşil, sarı, turuncu ve kiremit kırmızısı arasında değişir; kiremit kırmızısı çok şeker demektir.</p>';
+  if (!lvl && !b.kontrol) h += '<p class="ince" style="margin-top:4px">Renk değişimi yok. Kitaptaki 10. basamak: renk değişimi görülmediğinde <b>farklı bir ayıraçla</b> deneyi tekrarla.</p>';
+  if (yapilanSay(id) === 4) h += notYaz(b);
+  yaziLab(h);
+}
+
+// gözlem tablosu
+function gozlemYaz() {
+  var tb = $('#gozlem'); tb.innerHTML = '';
+  if (!KAYIT.length) { tb.innerHTML = '<tr class="bos-satir"><td colspan="5">Henüz test yapılmadı.</td></tr>'; $('#gozlem-puan').textContent = ''; return; }
+  KAYIT.slice().reverse().forEach(function (k) {
+    var b = BES[k.id], A = AY[k.a], lvl = b[k.a], tr = document.createElement('tr');
+    tr.innerHTML = '<td><b>' + b.ad + '</b></td><td>' + A.ad + '</td><td>' + (lvl ? '<b>Var</b>' : 'Yok') + '</td><td><span class="renk-k" style="background:' + (lvl ? A.sonR[lvl] : A.renk) + '"></span> ' + A.renkAd[lvl] + '</td><td class="sonuc"></td>';
+    var td = tr.querySelector('.sonuc');
+    if (k.cevap == null) {
+      td.innerHTML = '<div class="sn"><span>' + molAd(k.a) + ':</span><button data-v="1">var</button><button data-v="0">yok</button></div>';
+      td.querySelectorAll('button').forEach(function (btn) { btn.addEventListener('click', function () { k.cevap = +btn.dataset.v; gozlemYaz(); }); });
+    } else {
+      var dm = k.cevap === (lvl ? 1 : 0);
+      tr.className = dm ? 'iyi' : 'kotu';
+      var mk = A.mol.toLocaleLowerCase('tr');
+      var ac = b.kontrol ? 'Kontrol tüpünde besin yok; ayıraç kendi renginde kaldı.'
+        : lvl ? A.kisa + ' renk değiştirdi: ' + b.ad.toLocaleLowerCase('tr') + (lvl === 1 ? ' az miktarda ' : ' ') + mk + ' içeriyor.'
+        : 'Renk değişmedi: ' + mk + ' tespit edilmedi.';
+      td.innerHTML = '<b>' + (dm ? '✓ ' : '✗ ') + molAd(k.a) + ' ' + (k.cevap ? 'var' : 'yok') + '</b><div class="aciklama">' + (dm ? '' : 'Doğrusu: <b>' + (lvl ? 'var' : 'yok') + '</b>. ') + ac + '</div>';
+    }
+    tb.appendChild(tr);
+  });
+  var cev = KAYIT.filter(function (k) { return k.cevap != null; }), dg = cev.filter(function (k) { return k.cevap === (BES[k.id][k.a] ? 1 : 0); }).length;
+  $('#gozlem-puan').textContent = KAYIT.length + ' test yapıldı' + (cev.length ? ' · ' + dg + ' / ' + cev.length + ' sonuç doğru yazıldı' : '');
+}
+
+/* =====================================================================
+   6. BULGULAR
+   ===================================================================== */
+function matrisYaz() {
+  var t = '<thead><tr><th>Besin</th>' + AYS.map(function (a) { return '<th>' + AY[a].kisa + '<br><span style="font-weight:500;font-size:13px">' + molAd(a) + '</span></th>'; }).join('') + '</tr></thead><tbody>';
+  var say = 0;
+  BESIN.forEach(function (b) {
+    t += '<tr><td class="bad">' + b.ad + '</td>';
+    AYS.forEach(function (a) {
+      if (bitti(b.id, a)) { say++; var lvl = b[a]; t += '<td><button data-id="' + b.id + '"><span class="renk-k" style="background:' + (lvl ? AY[a].sonR[lvl] : AY[a].renk) + '"></span>' + AY[a].kisaR[lvl] + '</button></td>'; }
+      else t += '<td class="yap"><button data-id="' + b.id + '">+ test et</button></td>';
+    });
+    t += '</tr>';
+  });
+  $('#matris').innerHTML = t + '</tbody>';
+  $('#matris-say').textContent = say + ' / ' + (BESIN.length * 4) + ' test yapıldı';
+  $('#matris').querySelectorAll('button').forEach(function (btn) { btn.addEventListener('click', function () { adimaGit('lab'); besinSec(btn.dataset.id); }); });
+}
+$('#tartisma-goster').addEventListener('click', function () { $('#tartisma-ornek').hidden = false; this.disabled = true; });
+
+/* =====================================================================
+   7. KONTROL NOKTASI (kitap s. 78)
+   ===================================================================== */
+var KN_K = [['A', 'Ayçiçeği yağı'], ['B', 'Makarna'], ['C', 'Nohut'], ['Ç', 'Et'], ['D', 'Ceviz'], ['E', 'Kuyruk yağı'], ['F', 'Patates'], ['G', 'Süt'], ['Ğ', 'İyot'], ['H', 'Bakla'], ['I', 'Sudan III'], ['İ', 'Yumurta'], ['J', 'Eter'], ['K', 'Biüret'], ['L', 'Benedict çözeltisi'], ['M', 'Fehling çözeltisi']];
+var KN_S = [
+  { s: 'Hangi kutucuklardaki besinler protein içerir?', z: ['C', 'Ç', 'G', 'H', 'İ'], ka: ['B', 'D', 'F'],
+    a: 'Nohut, et, süt, bakla ve yumurta protein içerir. Makarna, ceviz ve patates de bir miktar protein içerir; bunları seçtiysen yanlış sayılmaz.' },
+  { s: 'Hangi kutucuklardaki ayıraçlar karbohidratla renk değişimi gösterir?', z: ['Ğ', 'L', 'M'], ka: [],
+    a: 'İyot (Lugol) nişastayla mavi-mor, glikojenle kahverengi-kırmızı; Benedict ve Fehling glikoz, fruktozla kiremit kırmızısı verir.' },
+  { s: 'Hangi kutucuklardaki ayıraçlar yağlarla kırmızı renk verir?', z: ['I'], ka: [],
+    a: 'Sudan III yağlarla kırmızı veya turuncu renk verir. <span class="kd-etiket">kitapta yok</span> Eter bir ayıraç değildir; yağları çözen bir sıvıdır.' },
+  { s: 'Hangi kutucuklardaki besinler karbohidrat içerir?', z: ['B', 'C', 'F', 'G', 'H'], ka: ['Ç', 'D', 'İ'],
+    a: 'Makarna, nohut, patates, süt (süt şekeri) ve bakla karbohidrat içerir. Et (glikojen), ceviz ve yumurta çok az karbohidrat içerir; seçtiysen yanlış sayılmaz.' },
+  { s: 'Hangi kutucuklardaki ayıraçlar proteinlerle renk değişimi gösterir?', z: ['K'], ka: ['M'],
+    a: 'Biüret proteinlerle açık mavi veya mor renk verir. Kitaptaki tabloda Fehling çözeltisinin proteinlerle menekşe rengi verdiği de yazılıdır; Fehling’i seçtiysen yanlış sayılmaz.' },
+  { s: 'Hangi kutucuklardaki ayıraçlar karbohidratlarla kiremit kırmızısı renk verir?', z: ['L', 'M'], ka: [],
+    a: 'Benedict ve Fehling çözeltileri glikoz ve fruktozla kiremit kırmızısı (Fehling turuncu da) renk verir.' }
+];
+var KN_SORU = KN_S.map(function (q, i) { return kavramSorusu($('#kn'), { s: (i + 1) + '. ' + q.s, k: KN_K, z: q.z, ka: q.ka, a: q.a }); });
+$('#kn-puan-hesap').addEventListener('click', function () {
+  var c1 = 0, c2 = 0, c3 = 0, c4 = 0;
+  KN_S.forEach(function (q, i) {
+    var sec = KN_SORU[i].secili();
+    KN_K.forEach(function (k) {
+      var h = k[0];
+      if (q.z.indexOf(h) >= 0) { c2++; if (sec[h]) c1++; }
+      else if (q.ka.indexOf(h) < 0) { c4++; if (sec[h]) c3++; }
+    });
+  });
+  var p = c1 / c2 - c3 / c4;
+  $('#kn-puan').innerHTML = 'Puan = (' + c1 + ' / ' + c2 + ') − (' + c3 + ' / ' + c4 + ') = <b>' + p.toFixed(2).replace('.', ',') + '</b>' + (p >= .99 ? ' 🎉' : '');
+});
+
+/* =====================================================================
+   8. SONUÇ
+   ===================================================================== */
+var hepsiniGoster = false;
+function deneyBulgu(b, m) {
+  // m: k/p/y → { bil: biliniyor mu, var: bool }
+  if (m === 'k') {
+    var lB = bitti(b.id, 'L'), bB = bitti(b.id, 'B');
+    if ((lB && b.L) || (bB && b.B)) return { bil: true, v: true };
+    if (lB && bB) return { bil: true, v: false };
+    return { bil: hepsiniGoster, v: !!(b.L || b.B), eksik: true };
+  }
+  var a = m === 'p' ? 'Bi' : 'S';
+  if (bitti(b.id, a)) return { bil: true, v: !!b[a] };
+  return { bil: hepsiniGoster, v: !!b[a], eksik: true };
+}
+function sonucYaz() {
+  var t = '<thead><tr><th>Besin</th><th>Karbohidrat</th><th>Protein</th><th>Yağ</th></tr></thead><tbody>';
+  BESIN.forEach(function (b) {
+    if (b.kontrol) return;
+    t += '<tr><td class="bad">' + b.ad + '</td>';
+    MOL.forEach(function (m) {
+      var th = tahmin[b.id][m[0]], d = deneyBulgu(b, m[0]), cls = '', dy;
+      if (!d.bil) dy = '<span class="k">Deney: henüz test etmedin</span>';
+      else { dy = '<span class="k">Deney' + (d.eksik ? ' (test etmediğin)' : '') + ':</span><b>' + (d.v ? 'içerir' : 'tespit edilmedi') + '</b>'; if (tahminVar) cls = th === d.v ? 'ayni' : 'farkli'; }
+      t += '<td class="' + cls + '">' + (tahminVar ? '<span class="k">Tahminin: ' + (th ? 'içerir' : 'içermez') + '</span>' : '') + dy + '</td>';
+    });
+    t += '</tr>';
+  });
+  $('#karsilastir').innerHTML = t + '</tbody>';
+}
+$('#hepsini-goster').addEventListener('click', function () { hepsiniGoster = true; this.disabled = true; sonucYaz(); });
+
+/* =====================================================================
+   9. KONTROL TESTİ
+   ===================================================================== */
+var TEST = [
+  { gor: ['ayirac', '.ornek-tup'], s: 'Ayıraçlar ile ilgili aşağıdakilerden hangisi doğrudur?',
+    c: ['Tespit edilmek istenen moleküllerle etkileşime girerek renk değiştirir', 'Besinlerdeki organik molekülleri parçalayarak enerji üretir', 'Yalnızca yağların tespitinde kullanılır', 'Besinin rengini değiştirmeden kokusunu değiştirir'], d: 0,
+    a: 'Ayıraçlar tespit edilmek istenen moleküllerle etkileşime girerek renk değiştirir; böylece bir karışımda istenen bileşiğin varlığı tespit edilir.' },
+  { gor: ['tablo', '#ayirac-tablo'], s: 'Bir besine iyot çözeltisi (Lugol) damlatıldığında mavi-mor renk oluşuyorsa besinde hangi molekül vardır?',
+    c: ['Glikoz', 'Nişasta', 'Protein', 'Yağ'], d: 1,
+    a: 'Lugol nişastayla mavi-mor, glikojenle kahverengi-kırmızı renk verir.' },
+  { gor: ['tablo', '#ayirac-tablo'], s: 'Benedict çözeltisi hangi moleküllerle kiremit kırmızısı renk verir?',
+    c: ['Proteinler', 'Yağlar', 'Glikoz, fruktoz', 'Selüloz'], d: 2,
+    a: 'Benedict çözeltisi glikoz ve fruktozla kiremit kırmızısı renk verir.' },
+  { gor: ['tablo', '#ayirac-tablo'], s: 'Aşağıdakilerden hangisi proteinlerin ayıracı <u>değildir</u>?',
+    c: ['Biüret reaktifi', 'Nitrik asit', 'Commasie mavisi G-250', 'Sudan III'], d: 3,
+    a: 'Sudan III yağların ayıracıdır (kırmızı veya turuncu). Biüret, nitrik asit ve Commasie mavisi proteinlerin ayıracıdır.' },
+  { gor: ['lab', '#svg-lab', 'elma'], s: 'Elmaya Lugol damlatıldığında renk değişmedi; Benedict ile ısıtılınca kiremit kırmızısı oluştu. Bu sonuca göre hangisi söylenebilir?',
+    c: ['Elmada nişasta tespit edilmedi; glikoz, fruktoz gibi şekerler var', 'Elmada hiç karbohidrat yok', 'Elmada protein var', 'Elmada yağ var'], d: 0,
+    a: 'Lugol nişastayı, Benedict glikoz ve fruktozu gösterir. Lugol ile renk görülmemesi elmada karbohidrat olmadığı anlamına gelmez.' },
+  { gor: ['lab', '#svg-lab', 'ceviz'], s: 'Ezilmiş cevize Sudan III eklenince tüpün üstünde kırmızı-turuncu bir tabaka oluştu. Bu gözlem neyi gösterir?',
+    c: ['Cevizde nişasta olduğunu', 'Cevizde yağ olduğunu', 'Cevizde protein olmadığını', 'Cevizde su olmadığını'], d: 1,
+    a: 'Sudan III yağlarla kırmızı veya turuncu renk verir.' },
+  { gor: ['bulgu', '#k-tekrar'], s: 'Kitaptaki etkinliğe göre bir deneyde renk değişimi görülmediğinde ne yapılmalıdır?',
+    c: ['Deney sonlandırılır, besinde organik molekül olmadığı yazılır', 'Aynı ayıraç daha çok damlatılır', 'Farklı bir ayıraç kullanılarak deney tekrarlanır', 'Besin ısıtılarak yenir'], d: 2,
+    a: 'Kitap: renk değişimi görülmediğinde farklı bir ayıraç kullanarak deneyi tekrarlayınız (s. 77).' },
+  { gor: ['ayirac', '.alanlar'], s: 'Gıda endüstrisinde nişasta içeriğini belirlemek için yaygın olarak hangi test kullanılır?',
+    c: ['Biüret testi', 'Lugol testi', 'Sudan III testi', 'Osmik asit testi'], d: 1,
+    a: 'Nişasta içeriğini belirlemek için Lugol testi, protein içeriğini ölçmek için biüret testi yaygın olarak kullanılır.' },
+  { gor: ['tablo', '#ayirac-tablo'], s: 'Osmik asit doymamış yağlarla hangi rengi verir?',
+    c: ['Mavi-mor', 'Kiremit kırmızısı', 'Sarı', 'Siyah veya koyu kahverengi'], d: 3,
+    a: 'Osmik asit doymamış yağlarla siyah veya koyu kahverengi renk verir.' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length;
+    var dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  };
+  soruKur($('#test'), q, i + 1);
+});
+
+besinSec('elma');
+
+// Kontrol için: #bolum=lab · #besin=sut · #hepsi=1 (açık besinin dört testi bitmiş olarak gelir) · #tum=1 (tüm besinler)
+(function () {
+  var h = decodeURIComponent(location.hash), m;
+  m = h.match(/besin=(\w+)/); if (m && BES[m[1]]) besinSec(m[1]);
+  function tamamla(id) { var s = lb(id), t = zaman() - 10000; AYS.forEach(function (a) { s[a] = { t: t, h: a === 'B' ? t : null, kayit: false, uyari: true }; }); }
+  if (/tum=1/.test(h)) BESIN.forEach(function (b) { tamamla(b.id); });
+  else if (/hepsi=1/.test(h)) tamamla(aktifBesin);
+  if (/tum=1|hepsi=1/.test(h)) { sonuclariIsle(zaman()); dugmeGuncelle(); }
+  m = h.match(/bolum=(\w+)/); if (m && document.getElementById('b-' + m[1])) adimaGit(m[1]);
+})();
+</script>
+</body>
+</html>

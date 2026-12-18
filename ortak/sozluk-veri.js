@@ -12,6 +12,15 @@
 // (parantezli adlarda parantezden önceki kısım yeter: data-sozluk="ATP").
 
 var SOZLUK_VERI = [
+  // ---- Organik molekül tayini (9. sınıf 1.7) ----
+  { t: 'Ayıraç (indikatör)', d: 'Tespit edilmek istenen moleküllerle etkileşime girerek renk değiştiren madde. Böylece bir karışımda istenen bileşiğin varlığı tespit edilir. Örneğin [[İyot çözeltisi]] nişastayla mavi-mor renk verir. (12. sınıf sözlüğü: belirli bir kimyasal tepkimenin olmasını sağlayan tepkin.)', k: '9. sınıf s. 74; 12. sınıf sözlük', s: ['organik-molekul-tayini#ayirac', 'organik-bilesikler#karbo'] },
+  { t: 'İyot çözeltisi (Lugol)', d: 'Nişasta ve glikojenin [[ayıraç]]ı. Nişastayla mavi-mor, glikojenle kahverengi-kırmızı renk verir. Gıda endüstrisinde nişasta içeriğini belirlemek için Lugol testi kullanılır.', k: '9. sınıf s. 74–75', s: ['organik-molekul-tayini#lab', 'organik-bilesikler#karbo'] },
+  { t: 'Benedict çözeltisi', d: 'Glikoz ve fruktozun [[ayıraç]]ı; bu şekerlerle kiremit kırmızısı renk verir. Deneyde tüp sıcak su banyosunda ısıtılır.', k: '9. sınıf s. 75', s: ['organik-molekul-tayini#lab', 'organik-bilesikler#karbo'] },
+  { t: 'Fehling çözeltisi', d: 'Glikoz ve fruktozla kiremit kırmızısı veya turuncu renk veren [[ayıraç]]. Kitaptaki tabloda proteinlerle menekşe rengi verdiği de yazılıdır.', k: '9. sınıf s. 75', s: ['organik-molekul-tayini#tablo'] },
+  { t: 'Biüret reaktifi', d: 'Proteinlerin [[ayıraç]]ı; proteinlerle açık mavi veya mor renk verir. Gıda endüstrisinde protein içeriğini ölçmek için biüret testi kullanılır.', k: '9. sınıf s. 74–75', s: ['organik-molekul-tayini#lab', 'organik-bilesikler#protein'] },
+  { t: 'Sudan III', d: 'Yağların [[ayıraç]]ı; yağlarla kırmızı veya turuncu renk verir (Sudan IV de aynı renkleri verir).', k: '9. sınıf s. 75', s: ['organik-molekul-tayini#lab', 'organik-bilesikler#lipit'] },
+  { t: 'Osmik asit', d: 'Doymamış yağlarla siyah veya koyu kahverengi renk veren [[ayıraç]].', k: '9. sınıf s. 75', s: ['organik-molekul-tayini#tablo'] },
+  { t: 'Ninhidrin reaktifi', d: 'Amino asitlerle, amino asit çeşidine göre sarı veya mor renk veren [[ayıraç]].', k: '9. sınıf s. 75', s: ['organik-molekul-tayini#tablo'] },
   // ---- Enerji ve ATP (10. sınıf 1.1; 12. sınıf 2.1.1) ----
   { t: 'Enerji', d: 'İş yapabilme yeteneği ya da bir değişikliğe neden olma kapasitesi. Yok olmaz; bir biçimden başka bir biçime aktarılabilir ve dönüştürülebilir.', k: '10. sınıf s. 17', s: ['atp#enerji'] },
   { t: 'Metabolizma', d: 'Canlılarda gerçekleşen yapım ve yıkım tepkimelerinin tümü.', k: '12. sınıf s. 65', s: ['atp#enerji', 'enzim-aktivitesi#yol'] },
@@ -339,7 +348,6 @@ var SOZLUK_VERI = [
   { t: 'Yumurtalık', d: 'Canlılarda dişi üreme hücrelerinin üretildiği organ.', k: '11. sınıf sözlük' },
   { t: 'Yutak', d: 'Ağız ve burun boşluklarıyla gırtlak ve yemek borusu arasındaki boşluk.', k: '11. sınıf sözlük' },
   { t: 'Zar potansiyeli', d: '1Canlı hücrede plazma zarında bulunan elektrik potansiyel farkı. 2Zarın sitoplazma tarafı dışa göre daha negatif olup zardan iyonların geçişi sırasında bu elektrik yükü değişmesiyle oluşan elektrik potansiyel farkı.', k: '11. sınıf sözlük' },
-  { t: 'Ayıraç', d: 'Belirli bir kimyasal tepkimenin olmasını sağlayan tepkin.', k: '12. sınıf sözlük' },
   { t: 'Bağışıklık', d: 'Bir organizmada, mikroorganizmalara ve bunların ürettiği maddelere karşı korunmayı sağlayan doğal ya da sonradan kazanılmış direnç.', k: '12. sınıf sözlük' },
   { t: 'Bakteri', d: 'Hücre zarının üzerinde bir hücre duvarına sahip olan, sitoplazmalarında çıplak DNA’ları bulunan, gerçek anlamda hücre çekirdekleri bulunmayan prokaryot mikroorganizmalar.', k: '12. sınıf sözlük' },
   { t: 'Çenek', d: 'Embriyonun bir kısmını oluşturan, bazı bitkilerde besin deposu görevini yapan ve ilk oluşan yapraklar.', k: '12. sınıf sözlük' },

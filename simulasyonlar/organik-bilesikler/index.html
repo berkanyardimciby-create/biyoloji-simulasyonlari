@@ -178,6 +178,7 @@ table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:
   <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
     <span>📘 <b>Ön bilgi:</b> <a href="../inorganik-bilesikler/">İnorganik Bileşikler</a> (su, polarite, mineraller)</span>
     <span>🔬 <b>Devamı:</b> <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></span>
+    <span>🧪 <b>Laboratuvar:</b> <a href="../organik-molekul-tayini/">Besinlerde Organik Molekül Tayini</a></span>
     <span>🧬 <b>İleri konu (12. sınıf Biyoloji):</b> <a href="../nukleik-asitlerin-kesfi/">Nükleik Asitlerin Keşfi</a> · <a href="../protein-sentezi/">Protein Sentezi</a></span>
   </div>
 
@@ -320,6 +321,7 @@ table.ozet td small,table.ozet th small{display:block;font-weight:400;font-size:
       <div class="konu-alan" data-adim="enzim"></div>
       <div class="yonlendir">
         <span>🔬 <b>Devamı:</b> <a href="../enzim-aktivitesi/">Enzim Aktivitesi</a></span>
+    <span>🧪 <b>Laboratuvar:</b> <a href="../organik-molekul-tayini/">Besinlerde Organik Molekül Tayini</a></span>
         <span>Aktivasyon enerjisi; sıcaklık, pH, su miktarı, enzim ve substrat miktarı, yüzey alanının etkisi <span class="sayfa-no">(s. 66–67, 79)</span></span>
       </div>
     </div>
@@ -903,7 +905,8 @@ function ayiracKur(id, cfg) {
   kap.innerHTML = '<h3>🧪 Ayıraç deneyi: ' + cfg.baslik + '</h3><p class="ince" style="margin:0 0 10px">' + cfg.aciklama + '</p>' +
     '<div class="iki"><div><div class="sahne"><svg viewBox="0 0 600 330" role="img" aria-label="Deney tüpü ve ayıraç"></svg></div><div class="kontrol"></div></div>' +
     '<div><div class="oz ay-sonuc"><b>Bir besin seç</b><span>Besin tüpe konur, ayıraç damlatılır; renk değişimini izle. Saf su kontrol tüpüdür: ayıracın kendi rengini gösterir.</span></div>' +
-    '<div class="tablo-kap">' + cfg.tablo + '</div></div></div>';
+    '<div class="tablo-kap">' + cfg.tablo + '</div></div></div>' +
+    '<div class="yonlendir">🧪 Aynı ayıraçlarla 11 gerçek besini test et: <a href="../organik-molekul-tayini/#bolum=lab">Besinlerde Organik Molekül Tayini → Sanal laboratuvar</a></div>';
   var svg = kap.querySelector('svg'), kon = kap.querySelector('.kontrol'), son = kap.querySelector('.ay-sonuc');
   if (cfg.ayiraclar.length > 1) satirEkle(kon, 'Ayıraç:', cfg.ayiraclar.map(function (a, i) { return { id: String(i), ad: a.ad }; }), function (i) { return S.a === +i; }, function (i) { S.a = +i; S.b = null; S.t = 0; ciz(); bSatir.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); }); son.innerHTML = '<b>' + cfg.ayiraclar[S.a].ad + '</b><span>' + cfg.ayiraclar[S.a].not + '</span>'; });
   var bSatir = satirEkle(kon, 'Besin:', cfg.besinler.map(function (b, i) { return { id: String(i), ad: b.ad }; }), function (i) { return S.b === +i; }, function (i) {
