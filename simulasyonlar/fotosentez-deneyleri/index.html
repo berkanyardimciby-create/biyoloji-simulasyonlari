@@ -127,6 +127,9 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
 .denklem{font-family:var(--yazi-baslik);font-size:clamp(19px,2.6vw,27px);font-weight:700;color:var(--metin);background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0}
 .denklem .ok-d{display:inline-flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;color:var(--metin-3);line-height:1.1}
 .denklem .ok-d i{font-style:normal;font-size:26px;color:var(--metin-2);line-height:.9}
+.gorev-kutu{background:#FFF6E8;border-left:4px solid #C06A10;border-radius:10px;padding:10px 14px;margin:14px 0 0;max-width:900px}
+.gorev-kutu h4{margin:0 0 6px;font-size:16px;color:#8A4A08}
+.gorev-kutu p{margin:6px 0 0;font-size:15px;line-height:1.5}
 .denklem small{font-family:var(--yazi-govde,inherit);font-size:14px;font-weight:600;color:var(--metin-3);flex-basis:100%}
 .denklem .vurgu-o2{background:#E3F0FB;border-radius:6px;padding:0 4px;color:#123F66}
 .denklem .vurgu-s{background:#FFF3C4;border-radius:6px;padding:0 4px;color:#6A4A00}
@@ -296,6 +299,33 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
       <h3>Gözlemlerini yorumla</h3>
       <div class="sorular-iki" id="ing-sorular"></div>
     </div>
+    <div class="kart" id="elodea-kart">
+      <h2>Kitaptaki deney: Elodea ile ışık şiddeti</h2>
+      <p class="metin">Su bitkisi Elodea, sodyum bikarbonatlı (NaHCO₃, CO₂ sağlar) suda; üzeri cam huni ve test tüpüyle kapatılmış. Sıcaklık 25 °C’de sabit. <b>Lambayı sürükleyerek</b> ya da düğmelerle bitkiden farklı uzaklıklara koy, 2 dakikada çıkan kabarcıkları say; sonra tüpte biriken gazı yanan kibritle test et. <span class="sayfa-no">(s. 81-82, Ölçme ve Değerlendirme 16-21)</span></p>
+      <div class="serit" id="elo-uz"><button data-k="10" class="on">10 cm</button><button data-k="15">15 cm</button><button data-k="20">20 cm</button><button data-k="25">25 cm</button><button data-k="30">30 cm</button><button data-k="0">🌑 Işıksız</button></div>
+      <div class="sahne"><svg id="svg-elodea" viewBox="0 0 1600 900" role="img" aria-label="Sodyum bikarbonatlı su dolu cam kapta Elodea, üzerinde ters cam huni ve test tüpü; sağda masa üstünde sürüklenebilen masa lambası" style="touch-action:pan-y">
+        <image id="elo-arka" href="elodea-sahne.webp" x="0" y="0" width="1600" height="900"/>
+        <g id="elo-cetvel"></g>
+        <g id="elo-lamba" style="cursor:grab"><image href="elodea-lamba.webp" x="0" y="0" width="463" height="600"/></g>
+        <g id="elo-dinamik" style="pointer-events:none"></g>
+      </svg></div>
+      <div class="satir" style="margin-top:8px"><button class="dugme" id="elo-say">▶ 2 dakika say</button><button class="dugme" id="elo-kibrit">🔥 Gazı yanan kibritle test et</button></div>
+      <p class="ince" style="margin:6px 0 0">Lamba masada 10-30 cm arasındaki işaretlere oturur. Animasyonda 2 dakika 12 saniyeye sığdırıldı.</p>
+      <p class="altyazi" id="elo-alt"></p>
+      <div class="iki" style="margin-top:10px">
+        <div>
+          <div class="tablo-kap"><table class="ozet">
+            <thead><tr><th>Işık kaynağının bitkiye uzaklığı</th><th>2 dakikada çıkan kabarcık (kitaptaki tablo)</th><th>Senin sayımın</th></tr></thead>
+            <tbody id="elo-tablo"></tbody>
+          </table></div>
+          <p class="ince">Fotosentez hızı = dakikada üretilen kabarcık sayısı</p>
+        </div>
+        <div>
+          <h3>Deneyi yorumla</h3>
+          <div id="elo-sorular"></div>
+        </div>
+      </div>
+    </div>
     <div class="kart"><button class="btn btn-ana" data-git="engelmann">Engelmann’a geç →</button></div>
   </section>
 
@@ -365,7 +395,13 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
     <div class="kart">
       <h3>Hill reaksiyonu</h3>
       <div class="denklem">2H₂O <span class="ok-d">Işık<i>⟶</i></span> <span class="vurgu-o2">O₂</span> + 4H⁺ + 4e⁻<small>Suyun ayrışmasıyla O₂ açığa çıkar; H⁺ ve e⁻’ler hidrojen yakalayıcıya aktarılır.</small></div>
-      <p class="yonlendir">Yapraktaki doğal hidrojen yakalayıcı, <a href="../fotosentez/">Fotosentez</a> sayfasındaki ışığın kullanıldığı tepkimelerde gördüğün <b>NADP⁺</b>’dır (NADPH’ye dönüşür).</p>
+      <div class="gorev-kutu" id="hill-gorev">
+        <h4>Hidrojen yakalayıcının görevi</h4>
+        <p>Işık etkisiyle su ayrışınca O₂ ile birlikte <b>H⁺ ve e⁻</b>’ler açığa çıkar. Hidrojen yakalayıcı bu <b>H⁺ ve e⁻’leri üzerine alır</b>; böylece suyun ayrışması sürer ve O₂ oluşmaya devam eder.</p>
+        <p><b>Yakalayıcı yoksa:</b> sudan ayrılan H⁺ ve e⁻’ler aktarılacak yer bulamaz, su ayrışamaz ve <b>O₂ oluşmaz</b>. Deney düzeneğinde “Hidrojen yakalayıcı”yı kapatarak bunu görebilirsin.</p>
+        <p class="kitapdisi" style="font-size:14px"><b>Kitapta yok, ezberlenmez · Neden su ayrışamıyor?</b> Işık, klorofilden elektron koparır; klorofil eksilen elektronu sudan alır ve su bu sırada ayrışır. Koparılan elektronlar bir yakalayıcıya aktarılamazsa klorofil yeni elektron alamaz. Bunu boşaltılmayan bir kovaya benzetebilirsin: kova dolunca artık su alamaz; hidrojen yakalayıcı kovayı boşaltan kaptır. Hill, CO₂ olmayan ortamda bu görevi yapsın diye tüpe <b>demir tuzu</b> koymuştu.</p>
+      </div>
+      <p class="yonlendir">Yapraktaki doğal hidrojen yakalayıcı, <a href="../fotosentez/">Fotosentez</a> sayfasındaki ışığın kullanıldığı tepkimelerde gördüğün <b>NADP⁺</b>’dır (H⁺ ve e⁻’leri alınca NADPH’ye dönüşür). NADPH’deki hidrojenler, ışığın kullanılmadığı tepkimelerde CO₂’den glikoz yapılırken kullanılır.</p>
       <div class="sorular-iki" id="hill-sorular" style="margin-top:14px"></div>
     </div>
     <div class="kart"><button class="btn btn-ana" data-git="calvin">Calvin’e geç →</button></div>
@@ -535,7 +571,7 @@ table.ozet td.hayir{color:#8A2A1A;font-weight:700}
     </div>
   </section>
 
-  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.3 Fotosentezde Kullanılan ve Üretilen Maddeler (Engelmann deneyi: 1.2, s. 29). Kavramlar, deneyler ve sayfa numaraları MEB 10. sınıf Biyoloji ders kitabına göredir. Bilim insanı görselleri temsilîdir, yapay zekâ ile üretilmiştir; deney düzenekleri ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.3 Fotosentezde Kullanılan ve Üretilen Maddeler (Engelmann deneyi: 1.2, s. 29). Kavramlar, deneyler ve sayfa numaraları MEB 10. sınıf Biyoloji ders kitabına göredir. Bilim insanı görselleri temsilîdir, yapay zekâ ile üretilmiştir; Elodea deneyinin fotoğraf görünümlü düzenek ve lamba görselleri de yapay zekâ ile üretilmiştir. Deney düzenekleri ve canlandırmalar kodla özgün olarak hazırlanmıştır.</p>
 </div>
 
 <script>
@@ -996,6 +1032,209 @@ sorulariKur('#ing-sorular', [
     a: 'Ingenhousz bitkilerin karanlıkta karbondioksit çıkardığını tespit etmiştir. Bitkiler gece gündüz solunum yapar; karanlıkta fotosentez olmadığı için yalnız CO₂ çıkar.' }
 ]);
 
+
+/* ---------- Kitaptaki Elodea deneyi (s. 81-82) ---------- */
+var ELO_KITAP = { 10: 120, 15: 54, 20: 30, 25: 17, 30: 13 };
+var elo = { uz: 10, kab: [], gaz: 0, bir: 0, say: null, olcum: {}, kibrit: 0, bx: 990, surukle: false };
+// koordinatlar elodea-sahne.webp (1600 × 900) üzerinde
+var ELO_TX = 403.5, ELO_TUST = 75, ELO_APEX = 573, ELO_TABAN = 771, ELO_YAR = 161, ELO_SU = 317;
+var ELO_TABAN_Y = 862;                               // lamba tabanının masadaki yeri
+function eloBx(cm) { return 990 + (cm - 10) * 24; } // 10 cm → 990, 30 cm → 1470
+function eloAmpul() { return { x: elo.bx - 212, y: ELO_TABAN_Y - 437 }; }
+function eloGazH() { return Math.min(215, elo.gaz * 0.95); }
+function eloEt(x, y, t, h) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (h || 'start') + '" font-size="30" font-weight="700" fill="#16211C" stroke="#fff" stroke-width="6" paint-order="stroke"' + FONT + '>' + t + '</text>'; }
+function eloLambaYerlestir() {
+  $('#elo-lamba image').setAttribute('x', f(elo.bx - 293.7)); $('#elo-lamba image').setAttribute('y', f(ELO_TABAN_Y - 599.8));
+}
+function eloCetvel() {
+  var s = '<rect x="700" y="866" width="890" height="24" rx="4" fill="#C9CDD1" stroke="#7D8389" stroke-width="2" opacity="0.95"/>';
+  for (var cm = 10; cm <= 30; cm++) {
+    var x = eloBx(cm), uzun = cm % 5 === 0;
+    s += '<line x1="' + x + '" y1="866" x2="' + x + '" y2="' + (uzun ? 882 : 874) + '" stroke="#3B4046" stroke-width="' + (uzun ? 3 : 1.5) + '"/>';
+  }
+  [10, 15, 20, 25, 30].forEach(function (cm) { s += '<text x="' + eloBx(cm) + '" y="860" text-anchor="middle" font-size="26" font-weight="700" fill="#1D2A22" stroke="#fff" stroke-width="5" paint-order="stroke"' + FONT + '>' + cm + ' cm</text>'; });
+  $('#elo-cetvel').innerHTML = s;
+}
+
+/* ---------- gaz testi (aynı masada) ----------
+   1) tüpün ağzı su altında başparmakla kapatılır 2) tüp, ağzı aşağıda sudan çıkarılıp masanın üstüne getirilir
+   3) başparmak çekilir, yanan kibrit ağza tutulur: alev parlar, oksijen bitince eski hâline döner; sonra tüp yerine konur */
+var ELO_TEST_SURE = 10.6;
+var TUP = { x0: 403.9, y0: 61.3, x1: 930, y1: 225, h: 426, w: 88, r: 33 };
+function eloTestTe() { return ELO_TEST_SURE - elo.kibrit; }
+function eloTestte() { return elo.kibrit > 0; }
+function eloTupKonum(te) {
+  var p = te < 1 ? 0 : te < 3.2 ? ease((te - 1) / 2.2) : te < 8.6 ? 1 : te < 10.4 ? 1 - ease((te - 8.6) / 1.8) : 0;
+  return { x: lerp(TUP.x0, TUP.x1, p), y: lerp(TUP.y0, TUP.y1, p) - 70 * Math.sin(Math.PI * p) };
+}
+function eloAlevGuc(te) {
+  if (!elo.kibritGaz || te < 4.9) return 0;
+  if (te < 5.4) return ease((te - 4.9) / 0.5);
+  if (te < 7.0) return 1;
+  if (te < 7.9) return 1 - ease((te - 7.0) / 0.9);
+  return 0;
+}
+function eloTestAdim(te) { return te < 1 ? 1 : te < 3.4 ? 2 : 3; }
+function eloTestCiz() {
+  var te = eloTestTe(), s = '', K = eloTupKonum(te), ust = K.y, alt = K.y + TUP.h, cx = K.x, R = TUP.r;
+  if (te >= 1 && te < 10.4) {
+    // tüpün içi: üstte gaz, altta su (ağız aşağıda); başparmak çekilince su boşalır
+    var suUst = ust + (elo.testL - TUP.y0);
+    if (te >= 3.4) suUst = te < 3.9 ? lerp(suUst, alt, ease((te - 3.4) / 0.5)) : alt;
+    if (te >= 8.6) suUst = alt;
+    s += '<clipPath id="elo-tup-ic"><path d="M' + f(cx - R) + ',' + f(alt - 8) + ' L' + f(cx - R) + ',' + f(ust + R + 4) + ' A' + R + ',' + R + ' 0 0 1 ' + f(cx + R) + ',' + f(ust + R + 4) + ' L' + f(cx + R) + ',' + f(alt - 8) + ' Z"/></clipPath>';
+    s += '<image href="elodea-tup.webp" x="' + f(cx - TUP.w / 2) + '" y="' + f(ust) + '" width="' + TUP.w + '" height="' + TUP.h + '" preserveAspectRatio="none"/>';
+    if (alt - suUst > 1) s += '<g clip-path="url(#elo-tup-ic)"><rect x="' + f(cx - R) + '" y="' + f(suUst) + '" width="' + 2 * R + '" height="' + f(alt - suUst) + '" fill="#5FA8C8" opacity="0.35"/><line x1="' + f(cx - R) + '" y1="' + f(suUst) + '" x2="' + f(cx + R) + '" y2="' + f(suUst) + '" stroke="#2F6F8A" stroke-width="3"/></g>';
+    if (te >= 3.4 && te < 4.1) for (var i = 0; i < 6; i++) { var d = ((te - 3.4) * 380 + i * 45) % 200; s += daire(cx - 14 + (i % 3) * 14, alt + d, 5, 'rgba(160,210,232,0.9)', '#4F8197', 1.2); }
+    if (elo.kibritGaz && te < 7.2 && te > 1.2) s += eloEt(f(cx - R - 12), f(ust + 70), 'gaz', 'end');
+  }
+  if (te >= 0.3 && te < 3.4) s += elips(cx, alt + 4, R + 12, 15, '#E8B48F', '#B9805A', 2);   // başparmak
+  // kibrit: 300 birim boy; (mx, my) = kibritin başı
+  if (te >= 3.9 && te < 8.6) {
+    var gel = Math.min(1, (te - 3.9) / 0.9), git = te > 8.0 ? ease((te - 8.0) / 0.6) : 0, yak = gel * (1 - git);
+    var mx = TUP.x1 + 260 - 260 * yak, my = TUP.y1 + TUP.h + 300 - 230 * yak, bb = eloAlevGuc(te);
+    if (bb > 0) s += '<circle cx="' + f(mx) + '" cy="' + f(my - 60) + '" r="' + f(50 + 80 * bb) + '" fill="url(#elo-isik)"/>';
+    s += '<image href="elodea-kibrit.webp" x="' + f(mx - 24) + '" y="' + f(my - 128.3) + '" width="153" height="300"/>';
+    if (bb > 0) s += '<path d="M' + f(mx - 18 - 13 * bb) + ',' + f(my - 5) + ' C' + f(mx - 40 - 20 * bb) + ',' + f(my - 53 - 40 * bb) + ' ' + f(mx - 5) + ',' + f(my - 73 - 57 * bb) + ' ' + f(mx + 3) + ',' + f(my - 83 - 67 * bb) + ' C' + f(mx + 13) + ',' + f(my - 63 - 50 * bb) + ' ' + f(mx + 40 + 20 * bb) + ',' + f(my - 47 - 40 * bb) + ' ' + f(mx + 18 + 13 * bb) + ',' + f(my - 5) + ' Z" fill="#FFE680" opacity="' + f(0.8 * bb) + '"/>';
+  }
+  return s;
+}
+function eloCiz() {
+  var test = eloTestte(), te = eloTestTe(), etkUz = elo.uz;
+  var isik = elo.uz > 0, k = isik ? Math.pow(10 / etkUz, 2) : 0, A = eloAmpul(), s = '';
+  s += '<defs><radialGradient id="elo-isik"><stop offset="0" stop-color="#FFF4C4" stop-opacity="1"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient>' +
+    '<clipPath id="elo-tup"><path d="M374,420 L374,105 A29.5,29.5 0 0 1 433,105 L433,420 Z"/></clipPath></defs>';
+  if (isik) {
+    s += '<rect width="1600" height="900" fill="#1A1406" opacity="' + f(0.32 * (1 - k)) + '"/>';
+    s += '<polygon points="' + f(A.x - 10) + ',' + f(A.y - 30) + ' ' + f(A.x + 20) + ',' + f(A.y + 25) + ' 560,780 250,780" fill="#FFE9A0" opacity="' + f(0.08 + 0.22 * k) + '"/>';
+    s += '<circle cx="' + f(A.x) + '" cy="' + f(A.y) + '" r="' + f(60 + 90 * k) + '" fill="url(#elo-isik)" opacity="' + f(0.5 + 0.5 * k) + '"/>';
+  } else {
+    s += '<rect width="1600" height="900" fill="#0B1530" opacity="0.6"/>';
+    s += elips(A.x - 4, A.y + 2, 28, 24, '#4A4843', null, 0, -30, 0.9);
+  }
+  var tupYerinde = !test || te < 1 || te >= 10.4;
+  var gh = eloGazH(), L = ELO_TUST + gh;
+  if (tupYerinde && gh > 1) {
+    s += '<rect x="370" y="68" width="68" height="' + f(gh + 10) + '" fill="#FFFFFF" opacity="0.55" clip-path="url(#elo-tup)"/>';
+    s += '<line x1="374" y1="' + f(L) + '" x2="433" y2="' + f(L) + '" stroke="#5E8494" stroke-width="3"/>';
+    s += eloEt(444, f(Math.max(104, L - 8)), 'gaz');
+  }
+  elo.kab.forEach(function (b) { s += daire(b.x, b.y, b.r, 'rgba(255,255,255,0.8)', '#4F8197', 1.6); });
+  if (tupYerinde) s += eloEt(362, 200, 'Test tüpü', 'end') + '<line x1="366" y1="192" x2="376" y2="192" stroke="#16211C" stroke-width="2"/>';
+  s += eloEt(60, 668, 'Cam huni') + '<line x1="196" y1="660" x2="340" y2="660" stroke="#16211C" stroke-width="2"/>';
+  s += eloEt(60, 750, 'Elodea') + '<line x1="164" y1="742" x2="300" y2="742" stroke="#16211C" stroke-width="2"/>';
+  s += eloEt(150, 380, 'Su + NaHCO₃');
+  if (test) s += eloTestCiz();
+  if (!elo.surukle && isik && !test) s += eloEt(elo.bx + 40, 440, '↔ sürükle', 'start');
+  if (test) {
+    var adim = eloTestAdim(te), bb = eloAlevGuc(te);
+    var yaz = adim === 1 ? ['Tüpün ağzı su altındayken', 'başparmakla kapatılır.'] : adim === 2 ? ['Tüp, ağzı aşağıda tutularak', 'sudan çıkarılır.'] :
+      te < 4.9 ? ['Başparmak çekilir; yanan kibrit', 'tüpün ağzına tutulur.'] : te >= 8.6 ? ['Tüp yeniden suyla doldurulup', 'yerine konur.'] : !elo.kibritGaz ? ['Alev değişmedi:', 'tüpte yeterli gaz yok.'] :
+      te < 7.0 ? ['🔥 Alev parladı:', 'tüpteki gaz oksijen!'] : ['Oksijen bitti,', 'alev eski hâline döndü.'];
+    s += '<rect x="1050" y="18" width="532" height="150" rx="14" fill="#fff" opacity="0.94"/>';
+    s += '<text x="1070" y="56" font-size="30" font-weight="700" fill="#1B5326"' + FONT + '>Gaz testi · adım ' + adim + ' / 3</text>';
+    s += '<text x="1070" y="100" font-size="28" font-weight="700" fill="' + (bb > 0 ? '#B45309' : '#33463B') + '"' + FONT + '>' + yaz[0] + '</text>';
+    s += '<text x="1070" y="140" font-size="28" font-weight="600" fill="#33463B"' + FONT + '>' + yaz[1] + '</text>';
+  } else {
+    s += '<rect x="1050" y="18" width="532" height="' + (elo.say ? 140 : 96) + '" rx="14" fill="#fff" opacity="0.92"/>';
+    s += '<text x="1070" y="58" font-size="32" font-weight="700" fill="' + (isik ? '#7A5200' : '#33415C') + '"' + FONT + '>' + (isik ? '💡 Lamba–bitki: ' + elo.uz + ' cm' : '🌑 Işıksız ortam') + '</text>';
+    s += '<text x="1070" y="96" font-size="27" font-weight="600" fill="#8A2A1A"' + FONT + '>🌡 25 °C (sabit)</text>';
+    if (elo.say) s += '<text x="1070" y="138" font-size="29" font-weight="700" fill="#1D5FA8"' + FONT + '>⏱ ' + Math.floor(elo.say.t / 6) + ':' + ('0' + Math.floor((elo.say.t % 6) * 10)).slice(-2) + ' / 2:00 · ' + elo.say.n + ' kabarcık</text>';
+  }
+  $('#elo-dinamik').innerHTML = s;
+}
+function eloAdim(dt) {
+  var test = eloTestte(), n = elo.uz > 0 ? ELO_KITAP[elo.uz] : 0;
+  if (elo.say) {
+    elo.say.t = Math.min(12, elo.say.t + dt);
+    var hedef = Math.round(n * elo.say.t / 12);
+    while (elo.say.n < hedef) { eloKabarcik(); elo.say.n++; }
+    if (elo.say.t >= 12) { elo.olcum[elo.uz || 0] = elo.say.n; elo.say = null; eloTablo(); eloYaz(); }
+  } else if (n) { elo.bir += dt; var ar = 12 / n; while (elo.bir > ar) { elo.bir -= ar; eloKabarcik(); } }
+  // lamba hedef konuma kayar (gaz testinde kenara, 30 cm'ye çekilir)
+  var hx = elo.surukle ? elo.bx : eloBx(test ? 30 : (elo.uz || elo.sonUz || 10));
+  if (!elo.surukle && Math.abs(hx - elo.bx) > 0.5) { elo.bx += (hx - elo.bx) * Math.min(1, dt * 6); eloLambaYerlestir(); }
+  elo.kab.forEach(function (b) {
+    b.y -= b.v * dt;
+    if (b.y > ELO_APEX) b.x = ELO_TX + (b.x0 - ELO_TX) * (b.y - ELO_APEX) / (b.y0 - ELO_APEX);
+    else b.x = ELO_TX + Math.sin(b.y / 10) * 2.5;
+  });
+  var te = eloTestTe(), tupYok = test && te >= 1 && te < 10.4;
+  var tavan = tupYok ? ELO_SU : ELO_TUST + eloGazH();
+  elo.kab = elo.kab.filter(function (b) { if (b.y < tavan + b.r) { if (!tupYok && eloGazH() < 215) elo.gaz++; return false; } return true; });
+  if (test) {
+    var arka = tupYok ? 'elodea-sahne-tupsuz.webp' : 'elodea-sahne.webp';
+    if ($('#elo-arka').getAttribute('href') !== arka) $('#elo-arka').setAttribute('href', arka);
+    elo.kibrit -= dt;
+    if (elo.kibrit <= 0) {
+      elo.kibrit = 0; $('#elo-arka').setAttribute('href', 'elodea-sahne.webp'); $('#elo-kibrit').disabled = false;
+      if (elo.kibritGaz) { elo.gaz = 0; eloYaz('🔥 Kibrit alevi <b>parladı</b>, oksijen bitince eski hâline döndü. Tüpte biriken gaz <b>oksijendir</b>; oksijen yanmayı hızlandırır. <span class="sayfa-no">(Ölçme ve Değerlendirme 18)</span> Tüp yeniden suyla doldurulup yerine kondu; gaz yeniden toplanıyor.'); }
+      else eloYaz('Alev değişmedi: tüpte henüz yeterli gaz birikmedi. Lambayı yaklaştır, ışıkta biraz bekle, sonra yeniden dene.');
+    }
+  }
+}
+function eloKabarcik() {
+  var y = 645 + Math.random() * 100, yar = (y - ELO_APEX) / (ELO_TABAN - ELO_APEX) * ELO_YAR * 0.65;
+  var x = ELO_TX + (Math.random() * 2 - 1) * yar;
+  elo.kab.push({ x: x, y: y, x0: x, y0: y, r: 4 + Math.random() * 3, v: 115 + Math.random() * 40 });
+}
+function eloUzSec(cm) {
+  elo.uz = cm; if (cm) elo.sonUz = cm; elo.say = null; elo.bir = 0;
+  document.querySelectorAll('#elo-uz button').forEach(function (x) { x.classList.toggle('on', +x.dataset.k === cm); });
+  eloTablo(); eloYaz();
+}
+(function () {
+  var svg = $('#svg-elodea'), lamba = $('#elo-lamba'), fark = 0;
+  function svgX(e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()).x; }
+  lamba.addEventListener('pointerdown', function (e) { if (eloTestte()) return; elo.surukle = true; fark = svgX(e) - elo.bx; lamba.setPointerCapture(e.pointerId); lamba.style.cursor = 'grabbing'; e.preventDefault(); });
+  lamba.addEventListener('pointermove', function (e) {
+    if (!elo.surukle) return;
+    elo.bx = cl(svgX(e) - fark, eloBx(10), eloBx(30)); eloLambaYerlestir();
+    var cm = Math.round((elo.bx - 990) / 24 / 5) * 5 + 10;
+    if (cm !== elo.uz) eloUzSec(cm);
+  });
+  function birak() { if (!elo.surukle) return; elo.surukle = false; lamba.style.cursor = 'grab'; }
+  lamba.addEventListener('pointerup', birak); lamba.addEventListener('pointercancel', birak);
+})();
+function eloTablo() {
+  $('#elo-tablo').innerHTML = [10, 15, 20, 25, 30, 0].map(function (u) {
+    var o = elo.olcum[u];
+    return '<tr' + (u === elo.uz ? ' style="background:var(--s10-acik)"' : '') + '><th>' + (u ? u + ' cm' : 'Işıksız (kontrol)') + '</th><td>' + (u ? ELO_KITAP[u] : 'kabarcık çıkmaz') + '</td><td>' + (o == null ? '—' : '<b>' + o + '</b>') + '</td></tr>';
+  }).join('');
+}
+function eloYaz(m) {
+  if (m) { $('#elo-alt').innerHTML = m; return; }
+  $('#elo-alt').innerHTML = elo.uz > 0
+    ? 'Lamba bitkiden <b>' + elo.uz + ' cm</b> uzakta. Lamba uzaklaştıkça bitkiye ulaşan <b>ışık şiddeti azalır</b>, fotosentez yavaşlar ve daha az kabarcık (O₂) çıkar.'
+    : 'Işıksız ortamda kabarcık çıkmıyor: fotosentez için ışık gerekir. Bu düzenek <b>kontrol</b> amacıyla hazırlanmıştır.';
+}
+seritBagla('#elo-uz', function (k) { eloUzSec(+k); eloCiz(); });
+$('#elo-say').addEventListener('click', function () { elo.say = { t: 0, n: 0 }; eloYaz('Sayılıyor… 2 dakika boyunca çıkan kabarcıklar.'); });
+$('#elo-kibrit').addEventListener('click', function () {
+  if (eloTestte()) return;
+  elo.say = null; elo.kibritGaz = elo.gaz >= 12; elo.kibritGazMiktar = elo.gaz; elo.testL = ELO_TUST + eloGazH();
+  elo.kibrit = ELO_TEST_SURE; $('#elo-kibrit').disabled = true;
+  eloYaz('Gaz testi: tüp yerinde test edilemez; ağzı su altında başparmakla kapatılır, ağzı aşağıda sudan çıkarılır, sonra yanan kibrit ağzına tutulur.');
+});
+eloCetvel(); eloLambaYerlestir(); eloTablo(); eloYaz();
+sorulariKur('#elo-sorular', [
+  { s: 'Lamba Elodea’ya yaklaştırıldıkça 2 dakikada çıkan kabarcık sayısı nasıl değişir?',
+    c: ['Artar', 'Azalır', 'Değişmez', 'Önce azalır, sonra artar'], d: 0,
+    a: 'Bitki ışık kaynağına yakın yere konulduğunda yapraklarından daha fazla kabarcık çıkar (10 cm’de 120, 30 cm’de 13).' },
+  { s: 'Lamba uzaklaştırılınca kabarcık sayısının azalmasının nedeni nedir?',
+    c: ['Bitkiye ulaşan ışık şiddetinin azalması', 'Suyun sıcaklığının artması', 'Sudaki CO₂’nin tükenmesi', 'Bitkinin solunumunun durması'], d: 0,
+    a: 'Bunun nedeni ışık şiddetinin azalmış olmasıdır; sıcaklık (25 °C) ve NaHCO₃ bütün düzeneklerde aynıdır.' },
+  { s: 'Tüpte biriken gaza yanan bir kibrit yaklaştırıldığında alev parladı. Bunun nedeni nedir?',
+    c: ['Tüpte biriken oksijen gazı yanmayı hızlandırır', 'Tüpte karbondioksit birikmiştir', 'Tüpteki su buharı alevi büyütür', 'Kibrit ıslandığı için parlar'], d: 0,
+    a: 'Tüpte biriken oksijen gazı yanmayı hızlandırır. Bu, fotosentezde oksijen üretildiğini gösterir.' },
+  { s: 'Işıksız ortamdaki düzenek neden hazırlanmıştır?',
+    c: ['Kontrol amacıyla, ışıklı düzeneklerle karşılaştırmak için', 'Bitkinin daha çok oksijen üretmesi için', 'Suyun sıcaklığını ölçmek için', 'Sodyum bikarbonatın etkisini görmek için'], d: 0,
+    a: 'Işıksız ortamda kabarcık çıkmadı. Kontrol düzeneği, kabarcıkların ışığa bağlı olduğunu karşılaştırarak gösterir.' },
+  { s: 'Suya sodyum bikarbonat (NaHCO₃) neden eklenmiştir?',
+    c: ['Bitkiye karbondioksit sağlamak için', 'Suyu soğutmak için', 'Oksijen sağlamak için', 'Işığı artırmak için'], d: 0,
+    a: 'Sodyum bikarbonat suya karbondioksit sağlamak için eklenir; karbondioksit fotosentez hızının artmasını sağlar.' }
+]);
+
 /* =====================================================================
    5. ENGELMANN
    ===================================================================== */
@@ -1115,7 +1354,7 @@ function hillCiz() {
   else if (olur) alt = 'Işık, su ve hidrojen yakalayıcı varken O₂ oluşuyor. Şimdi <b>CO₂’yi kapat</b>: O₂ oluşmaya devam edecek mi?';
   else if (!hl.isik) alt = 'Işık olmadan O₂ oluşmuyor: Hill reaksiyonu ışığın kullanıldığı tepkimelerin bir parçası.';
   else if (!hl.su) alt = 'Su olmadan O₂ oluşmuyor: O₂, suyun ayrışmasından gelir.';
-  else alt = 'Hidrojen yakalayıcı olmadan O₂ oluşmuyor: sudan ayrılan H⁺ ve e⁻’leri alacak bir madde gerekir.';
+  else alt = '<b>Hidrojen yakalayıcı yok:</b> sudan ayrılan H⁺ ve e⁻’ler aktarılacak yer bulamıyor, su ayrışamıyor; bu yüzden O₂ oluşmuyor. (Bkz. aşağıda “Hidrojen yakalayıcının görevi”.)';
   $('#hill-alt').innerHTML = alt;
 }
 function hillAdim(dt) {
@@ -1458,12 +1697,18 @@ var TEST = [
   { gor: ['ingenhousz', '#svg-ingenhousz'], s: 'Ingenhousz’un çalışmaları aşağıdakilerden hangisini ortaya koymuştur?',
     c: ['Klorofil en çok yeşil ışığı soğurur', 'Bitki kütlesi sudan gelir', 'Fotosentez için ışık gerekir ve yalnızca yeşil kısımlar fotosentez yapar', 'CO₂ organik bileşiklere Calvin döngüsünde dönüşür'], d: 2,
     a: 'Su bitkilerinin yeşil kısımları yalnızca ışıkta oksijen kabarcığı çıkardı.' },
+  { gor: ['ingenhousz', '#svg-elodea'], s: 'Elodea deneyinde lamba bitkiden 10 cm uzaktayken 2 dakikada 120, 30 cm uzaktayken 13 kabarcık sayıldı. Bu sonuç neyi gösterir?',
+    c: ['Işık şiddeti azaldıkça fotosentez hızı azalır', 'Işık şiddetinin fotosenteze etkisi yoktur', 'Lamba uzaklaştıkça bitki daha çok oksijen üretir', 'Kabarcıkların içinde karbondioksit vardır'], d: 0,
+    a: 'Lamba uzaklaştıkça bitkiye ulaşan ışık şiddeti azalır; fotosentez yavaşlar, daha az oksijen kabarcığı çıkar (s. 81-82).' },
   { gor: ['engelmann', '#svg-engelmann'], s: 'Engelmann deneyinde oksijenli solunum yapan bakteriler ipliksi algin hangi bölgelerinde daha fazla kümelenmiştir?',
     c: ['Yeşil ve sarı ışığın düştüğü bölgelerde', 'Işık düşmeyen bölgelerde', 'Algin her yerinde eşit', 'Mor, mavi ve kırmızı ışığın düştüğü bölgelerde'], d: 3,
     a: 'Klorofil en çok mor, mavi ve kırmızı ışığı soğurur; fotosentez buralarda hızlıdır, daha çok O₂ üretilir.' },
   { gor: ['hill', '#b-hill .denklem'], s: 'Robert Hill, ışık, su ve hidrojen yakalayıcı bulunan ama CO₂ bulunmayan ortamda izole kloroplastların O₂ oluşturduğunu gördü. Bu sonuç neyi gösterir?',
     c: ['Fotosentezde oluşan O₂’nin kaynağı CO₂ değil H₂O’dur', 'Kloroplastlar CO₂ olmadan glikoz üretebilir', 'Işığın kullanılmadığı tepkimeler ışığa ihtiyaç duyar', 'O₂ hidrojen yakalayıcıdan gelir'], d: 0,
     a: 'Hill reaksiyonu: 2H₂O → O₂ + 4H⁺ + 4e⁻. O₂ ışığın kullanıldığı tepkimelerde sudan oluşur.' },
+  { gor: ['hill', '#hill-gorev'], s: 'Hill’in deneyinde kullanılan hidrojen yakalayıcının görevi nedir?',
+    c: ['Ortama CO₂ sağlamak', 'Sudan ayrılan H⁺ ve e⁻’leri üzerine almak', 'Işık enerjisini soğurmak', 'Glikozu parçalamak'], d: 1,
+    a: 'Hidrojen yakalayıcı, sudan ayrılan H⁺ ve e⁻’leri alır; böylece su ayrışmaya ve O₂ oluşmaya devam eder. Yapraktaki doğal yakalayıcı NADP⁺’dır (NADPH olur).' },
   { gor: ['calvin', '#svg-calvin'], s: 'Melvin Calvin ve arkadaşlarının çalışmaları ile ilgili hangisi doğrudur?',
     c: ['O₂’nin kaynağının su olduğunu ilk kez göstermişlerdir', 'Işığın kullanılmadığı tepkimelerde CO₂’nin organik bileşiklere dönüşümünü açıklamışlardır', 'Bitkilerin havaya oksijen verdiğini ilk kez gözlemlemişlerdir', 'Söğüt fidanının kütle artışını ölçmüşlerdir'], d: 1,
     a: 'Calvin 1961’de Nobel Ödülü aldı; bu tepkimeler dizisine Calvin döngüsü denir.' },
@@ -1499,13 +1744,13 @@ function cevrim(z) {
   if (aktifBolum === 'helmont' && (hel.oyn || hel.damla.length)) { helAdim(dt); helCiz(); }
   if (aktifBolum === 'priestley' && (pr.calis || pr.par.length)) { prAdim(dt); pr.par.forEach(function (p) { if (!pr.calis) p.t += dt; }); pr.par = pr.par.filter(function (p) { return p.t < p.omur; }); prCiz(); }
   else if (aktifBolum === 'priestley') prCiz();
-  if (aktifBolum === 'ingenhousz') { ingAdim(dt); ingCiz(); if (Math.floor(z / 250) !== Math.floor((z - dt * 1000) / 250)) ingVeri(); }
+  if (aktifBolum === 'ingenhousz') { ingAdim(dt); ingCiz(); eloAdim(dt); eloCiz(); if (Math.floor(z / 250) !== Math.floor((z - dt * 1000) / 250)) ingVeri(); }
   if (aktifBolum === 'engelmann') { engAdim(dt); engCiz(); }
   if (aktifBolum === 'hill') { hillAdim(dt); hillCiz(); }
   if (aktifBolum === 'denklem') izoAdim(dt);
   requestAnimationFrame(cevrim);
 }
-helCiz(); prCiz(); ingCiz(); ingVeri(); engCiz(); hillCiz();
+helCiz(); prCiz(); ingCiz(); ingVeri(); eloCiz(); engCiz(); hillCiz();
 // Kontrol için: #bolum=hill
 (function () {
   var h = location.hash, b = h.match(/bolum=(\w+)/);
