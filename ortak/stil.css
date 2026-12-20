@@ -107,3 +107,10 @@ button { font: inherit; }
 
 /* 12. sınıf (eski kitap) adları: 10. sınıf sayfalarında parantez içi not */
 .k12 { font-size: .9em; font-style: italic; color: var(--s12-yazi, #5A3E00); white-space: normal; }
+
+/* Klasik deneyler listesinden gelince geri dönüş (yalnız ?seri=klasik) */
+.ortak-ust-bar .kap > a.seri-donus-bar { margin-right: auto; margin-left: 18px; padding: 6px 12px; border-radius: 8px; background: var(--kart-acik, #EAF4EE); }
+.seri-donus { position: fixed; left: 14px; bottom: 14px; z-index: 50; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 22px; background: var(--vurgu); color: #fff !important; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.2); font-family: var(--yazi-govde); }
+.seri-donus:hover { background: var(--vurgu-koyu, var(--vurgu)); }
+@media print { .seri-donus { display: none; } }
+@media (max-width: 700px) { .ortak-ust-bar .kap > a.seri-donus-bar { display: none; } }

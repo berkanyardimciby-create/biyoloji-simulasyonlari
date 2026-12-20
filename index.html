@@ -167,6 +167,20 @@ button { font: inherit; }
   .ogretmen .kutu { background: var(--kart-acik); }
   .ogretmen .kutu p { flex: 1; }
   footer.alt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--metin-3); padding-top: 28px; padding-bottom: 40px; }
+  .klasik-liste summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid var(--vurgu); color: var(--vurgu); font-weight: 600; font-size: 16px; }
+  .klasik-liste summary::-webkit-details-marker { display: none; }
+  .klasik-liste summary span { font-weight: 400; font-size: 14px; color: var(--metin-2); }
+  .klasik-liste[open] summary { background: var(--vurgu); color: #fff; }
+  .klasik-liste[open] summary span { color: #fff; }
+  .klasik-liste ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+  .kutu.liste-acik { grid-column: 1 / -1; }
+  .kutu.liste-acik .ilerleme { max-width: 420px; }
+  .klasik-liste li a, .klasik-liste li.kd-yok { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--cizgi); text-decoration: none; color: var(--metin); font-size: 16px; line-height: 1.4; }
+  .klasik-liste li a:hover { border-color: var(--vurgu); background: var(--zemin); }
+  .klasik-liste .kd-yil { flex: 0 0 62px; font-weight: 700; color: var(--vurgu); }
+  .klasik-liste .kd-ic small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--vurgu); font-weight: 600; }
+  .klasik-liste li.kd-yok { color: var(--metin-3); border-style: dashed; }
+  .klasik-liste li.kd-yok .kd-yil, .klasik-liste li.kd-yok small { color: var(--metin-3); }
 </style>
 </head>
 <body>
@@ -245,9 +259,29 @@ button { font: inherit; }
       <div class="kutu">
         <h3>Bilim Tarihinden Klasik Deneyler</h3>
         <p>Araştırmacının yerine geç, düzeneği kur, sonucu sen yorumla.</p>
-        <p style="color:var(--metin)">Koleoptil ✓ · Pasteur · Engelmann · Redi · Mendel · Meselson-Stahl</p>
-        <div class="ilerleme"><div style="width:17%"></div></div>
-        <span style="font-size:13px;color:var(--metin-3)">1 / 6 hazır</span>
+        <details class="klasik-liste" id="klasik">
+          <summary>🔬 Deneyleri listele <span>(13 hazır, 3 yakında)</span></summary>
+          <ol>
+          <li><a href="simulasyonlar/fotosentez-deneyleri/index.html?seri=klasik#bolum=helmont"><span class="kd-yil">17. yy</span><span class="kd-ic"><b>Helmont</b> Söğüt fidanı beş yılda büyüdü, toprak neredeyse hiç azalmadı<small>Fotosentez Deneyleri →</small></span></a></li>
+          <li><a href="simulasyonlar/fotosentez-deneyleri/index.html?seri=klasik#bolum=priestley"><span class="kd-yil">1774</span><span class="kd-ic"><b>Priestley</b> Kapalı fanusta mum, fare ve nane bitkisi<small>Fotosentez Deneyleri →</small></span></a></li>
+          <li><a href="simulasyonlar/fotosentez-deneyleri/index.html?seri=klasik#bolum=ingenhousz"><span class="kd-yil">1779</span><span class="kd-ic"><b>Ingenhousz</b> Su altındaki yapraklar yalnız ışıkta kabarcık çıkarır<small>Fotosentez Deneyleri →</small></span></a></li>
+          <li><a href="simulasyonlar/koleoptil/index.html?seri=klasik#bolum=deney&deney=0"><span class="kd-yil">1880</span><span class="kd-ic"><b>Darwin</b> Koleoptilin ucunu kesti, örttü: ışığı uç algılar<small>Koleoptil Yönelme Deneyi →</small></span></a></li>
+          <li><a href="simulasyonlar/fotosentez-deneyleri/index.html?seri=klasik#bolum=engelmann"><span class="kd-yil">1883</span><span class="kd-ic"><b>Engelmann</b> Prizmadan geçen ışık, ipliksi alg ve bakteriler<small>Fotosentez Deneyleri →</small></span></a></li>
+          <li><a href="simulasyonlar/koleoptil/index.html?seri=klasik#bolum=deney&deney=1"><span class="kd-yil">1913</span><span class="kd-ic"><b>Boysen-Jensen</b> Uç ile gövde arasına jelatin ve mika<small>Koleoptil Yönelme Deneyi →</small></span></a></li>
+          <li><a href="simulasyonlar/koleoptil/index.html?seri=klasik#bolum=deney&deney=2"><span class="kd-yil">1918</span><span class="kd-ic"><b>Paál</b> Kesik ucu gövdenin bir tarafına koydu<small>Koleoptil Yönelme Deneyi →</small></span></a></li>
+          <li><a href="simulasyonlar/koleoptil/index.html?seri=klasik#bolum=deney&deney=3"><span class="kd-yil">1926</span><span class="kd-ic"><b>Went</b> Uçtaki madde agara geçer: oksin<small>Koleoptil Yönelme Deneyi →</small></span></a></li>
+          <li><a href="simulasyonlar/nukleik-asitlerin-kesfi/index.html?seri=klasik#bolum=griffith"><span class="kd-yil">1928</span><span class="kd-ic"><b>Griffith</b> Zatürre bakterileri ve fareler: dönüşüm<small>Nükleik Asitlerin Keşfi →</small></span></a></li>
+          <li><a href="simulasyonlar/fotosentez-deneyleri/index.html?seri=klasik#bolum=hill"><span class="kd-yil">1937</span><span class="kd-ic"><b>Hill</b> Kloroplast, hidrojen yakalayıcı ve oksijen<small>Fotosentez Deneyleri →</small></span></a></li>
+          <li><a href="simulasyonlar/nukleik-asitlerin-kesfi/index.html?seri=klasik#bolum=avery"><span class="kd-yil">1944</span><span class="kd-ic"><b>Avery ve arkadaşları</b> Dönüşümü sağlayan madde DNA’dır<small>Nükleik Asitlerin Keşfi →</small></span></a></li>
+          <li><a href="simulasyonlar/fotosentez-deneyleri/index.html?seri=klasik#bolum=calvin"><span class="kd-yil">1946</span><span class="kd-ic"><b>Calvin</b> Radyoaktif karbonla Calvin döngüsü<small>Fotosentez Deneyleri →</small></span></a></li>
+          <li><a href="simulasyonlar/dna-replikasyonu/index.html?seri=klasik#bolum=meselson"><span class="kd-yil">1958</span><span class="kd-ic"><b>Meselson ve Stahl</b> Ağır azotla DNA’nın yarı korunumlu eşlenmesi<small>DNA Replikasyonu →</small></span></a></li>
+          <li class="kd-yok"><span class="kd-yil">1668</span><span class="kd-ic"><b>Redi</b> Kapalı ve açık kavanozda et: kurtçuklar sinekten gelir<small>Yakında</small></span></li>
+          <li class="kd-yok"><span class="kd-yil">1859</span><span class="kd-ic"><b>Pasteur</b> Kuğu boyunlu şişe: canlılık kendiliğinden oluşmaz<small>Yakında</small></span></li>
+          <li class="kd-yok"><span class="kd-yil">1865</span><span class="kd-ic"><b>Mendel</b> Bezelyelerle kalıtımın kuralları<small>Yakında</small></span></li>
+          </ol>
+        </details>
+        <div class="ilerleme"><div style="width:81%"></div></div>
+        <span style="font-size:13px;color:var(--metin-3)">13 / 16 hazır</span>
       </div>
       <div class="kutu">
         <h3>Tayin Anahtarları</h3>
@@ -504,6 +538,17 @@ button { font: inherit; }
 
   ciz();
 })();
+</script>
+<script>
+  // Klasik deneyler listesi: ana sayfa açılınca hep kapalı; "Klasik deneylere dön" ile gelinince kutuya kaydırılır
+  (function () {
+    var d = document.getElementById('klasik'); if (!d) return;
+    // Liste açılınca kutu bölümün tam genişliğine yayılır, deneyler yan yana dizilir
+    d.addEventListener('toggle', function () { d.closest('.kutu').classList.toggle('liste-acik', d.open); });
+    if (location.hash !== '#klasik') return;
+    // Dönüşte liste kapalı kalır; yalnız kutuya kaydırılır (liste tıklanınca açılır)
+    setTimeout(function () { d.closest('.kutu').scrollIntoView({ block: 'start' }); }, 50);
+  })();
 </script>
 </body>
 </html>

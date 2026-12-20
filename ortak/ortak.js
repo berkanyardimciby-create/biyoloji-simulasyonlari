@@ -65,6 +65,37 @@
     barEkle();
   }
 
+  // Ana sayfadaki "Klasik deneyler" listesinden gelindiyse (?seri=klasik) geri dönüş düğmesi.
+  // Simülasyona normal yoldan gelen bu düğmeyi görmez.
+  function seriDonusEkle() {
+    var seri = new URLSearchParams(location.search).get("seri");
+    if (seri !== "klasik" || document.querySelector(".seri-donus")) return;
+    var hedef = anaSayfa + "#klasik";
+    var ust = document.querySelector(".ortak-ust-bar .kap > a");
+    if (ust) {
+      var l = document.createElement("a");
+      l.href = hedef; l.className = "seri-donus-bar"; l.textContent = "← Klasik deneylere dön";
+      ust.insertAdjacentElement("afterend", l);
+    }
+    var d = document.createElement("a");
+    d.href = hedef; d.className = "seri-donus"; d.textContent = "← Klasik deneyler";
+    document.body.appendChild(d);
+    // Sayfa adım bağlantısını kendisi okumuyorsa (#bolum=...) adımı aç
+    var m = location.hash.match(/bolum=([\w-]+)/);
+    if (m) setTimeout(function () {
+      var bt = document.querySelector('.adimlar [data-adim="' + m[1] + '"]');
+      if (bt && !bt.classList.contains("on")) bt.click();
+      // Adımın içinde birden çok deney varsa (Koleoptil: #expNav) istenen deneyi seç
+      var dn = location.hash.match(/deney=(\d+)/);
+      if (dn) setTimeout(function () {
+        var db = document.querySelector('#expNav button[data-i="' + dn[1] + '"]');
+        if (db) db.click();
+      }, 120);
+    }, 150);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", seriDonusEkle);
+  else seriDonusEkle();
+
   // Sekme simgesi (Anadolu parsı): sayfa kendi simgesini tanımlamadıysa ekle
   if (!document.querySelector('link[rel~="icon"]')) {
     var ik = document.createElement("link");
