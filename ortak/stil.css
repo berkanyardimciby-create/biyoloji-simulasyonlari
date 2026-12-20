@@ -104,3 +104,6 @@ button { font: inherit; }
 .bitis-ortak-tekrar { background: #fff; color: var(--tg-renk, var(--vurgu)); }
 .bitis-ortak-tekrar:hover { background: var(--zemin); }
 .bitis-ortak-yeni, .bitis-ortak-yeni:hover { background: var(--tg-renk, var(--vurgu)); color: #fff; }
+
+/* 12. sınıf (eski kitap) adları: 10. sınıf sayfalarında parantez içi not */
+.k12 { font-size: .9em; font-style: italic; color: var(--s12-yazi, #5A3E00); white-space: normal; }

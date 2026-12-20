@@ -396,7 +396,12 @@ var SOZLUK_VERI = [
   { t: 'Sarkomer', d: 'İki [[Z çizgisi]] arasındaki bölüm; kasların en küçük kasılma birimi. Kasılmada kısalır, gevşemede uzar.', k: '11. sınıf s. 104', s: ['kas-kasilmasi#sarkomer', 'kas-kasilmasi#kayan'] },
   { t: 'Kayan iplikler modeli', d: 'Huxley’in modeli: kas kasılması [[aktin]] ipliklerinin [[miyozin]] iplikleri üzerinde enerji harcanarak kaymasıyla olur. Z çizgileri yaklaşır, H ve I bandı daralır, A bandı değişmez; kasın hacmi ve kütlesi değişmez.', k: '11. sınıf s. 104–105', s: ['kas-kasilmasi#kayan'] },
   { t: 'Sarkoplazmik retikulum', d: 'Kas hücresinde bulunan endoplazmik retikulum. Ca²⁺ iyonlarını depolar; uyarıyla Ca²⁺ serbest kalır ve kasılma başlar, kasılmadan sonra Ca²⁺ aktif taşımayla geri alınır ve kas gevşer.', k: '11. sınıf s. 104–105', s: ['kas-kasilmasi#baslangic'] },
-  { t: 'Miyogenez', d: 'Farklılaşmamış hücrelerden kas dokusunun oluşumu ve gelişimi. Embriyonik dönemde [[miyoblast]] hücreleri bölünür, sonra bölünme özelliğini kaybeder.', k: '11. sınıf s. 101', s: ['kas-kasilmasi#egzersiz'] }
+  { t: 'Miyogenez', d: 'Farklılaşmamış hücrelerden kas dokusunun oluşumu ve gelişimi. Embriyonik dönemde [[miyoblast]] hücreleri bölünür, sonra bölünme özelliğini kaybeder.', k: '11. sınıf s. 101', s: ['kas-kasilmasi#egzersiz'] },
+  { t: 'Minimum yasası', d: 'Fotosentez hızını, miktarı en az olan etkenin belirlemesi kuralı. 10. sınıf kitabında aynı kavram "sınırlayıcı etken" diye geçer.', k: '12. sınıf (eski kitap) s. 98', s: ['fotosentez#sonuc'] },
+  { t: 'Spektrofotometre', d: 'Bir pigmentin çeşitli dalga boylarındaki ışığı soğurma (absorbe etme) yeteneğini ölçen alet.', k: '12. sınıf (eski kitap) s. 80', s: ['fotosentez#sonuc'] },
+  { t: 'Ribuloz bifosfat (RuBP)', d: 'Calvin döngüsünde CO₂’nin bağlandığı 5 karbonlu molekül. Işıktan bağımsız tepkimeler CO₂’nin RuBP’ye bağlanmasıyla başlar.', k: '12. sınıf (eski kitap)', s: ['fotosentez#sonuc'] },
+  { t: 'ATP sentaz', d: 'Mitokondride kristada, kloroplastta tilakoit zarında bulunan ve ADP ile fosfattan ATP üreten enzim.', k: '12. sınıf (eski kitap) s. 85, 119', s: ['hucresel-solunum#ets', 'fotosentez#isik'] },
+  { t: 'Genetik danışmanlık', d: 'Ailesinde kalıtsal hastalık bulunan ya da çocuk sahibi olmayı planlayan kişilere, hastalığın çocuklara geçme olasılığını soy ağacı ve genetik testlerle anlatan uzman desteği. Kitapta anahtar kavram olarak geçer, tanımı verilmez.', k: '12. sınıf (eski kitap) s. 34 · tanım kitapta yok', s: ['biyoteknoloji#etki'] },
 ];
 
 // Adım adları (sözlükteki sayfa düğmelerinde görünür). Yeni 'id#adım' eklenince buraya da yaz.
@@ -420,6 +425,7 @@ var SOZLUK_ADIM_ADI = {
   'atp#tepkime': 'Ekzergonik ve endergonik',
   'atp#yapi': 'ATP’nin yapısı',
   'biyoteknoloji#gen': 'Gen klonlama',
+  'biyoteknoloji#etki': 'İnsan hayatına etkisi',
   'bitkisel-hormonlar#aba': 'Absisik asit',
   'bitkisel-hormonlar#etilen': 'Etilen',
   'bitkisel-hormonlar#giberellin': 'Giberellin',
@@ -440,6 +446,7 @@ var SOZLUK_ADIM_ADI = {
   'dna-replikasyonu#orijin': 'Orijin ve çatal',
   'enzim-aktivitesi#yol': 'Metabolik yol',
   'fotosentez#isik': 'Işık tepkimeleri',
+  'fotosentez#sonuc': 'Sonuç',
   'hucresel-solunum#ets': 'ETS ve oksijen',
   'hucresel-solunum#nefes': 'Hücresel solunum nedir?',
   'hucresel-solunum#oks': 'Oksijenli solunum',

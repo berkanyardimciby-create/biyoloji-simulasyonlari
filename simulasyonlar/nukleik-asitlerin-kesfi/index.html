@@ -341,7 +341,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--s12)}
           <button class="dugme" id="cg-yeni" style="margin-top:6px">Yeni soru</button>
           <div class="kitap-metin" style="margin-top:14px">
             <span class="etiket">KİTAPTA</span>
-            <p>(A + G) / (T + C) oranı tüm canlılarda <b>1</b>’e eşittir.</p>
+            <p>(A + G) / (T + C) oranı tüm canlılarda <b>1</b>’e eşittir. Buna göre pürinlerin (A + G) tüm nükleotitlere oranı <b>1/2</b>’dir.</p>
             <p>(A + T) / (G + C) oranı bir türün bireyleri için hemen hemen <b>sabittir</b>.</p>
             <p>(G + C) / (A + T) oranı fazla olan DNA’nın iki ipliğini ayırmak için gereken ısı <b>daha yüksektir</b>. <span class="sayfa-no">(s. 22)</span></p>
           </div>
@@ -417,6 +417,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--s12)}
     <div class="kart">
       <h2>Karşı zinciri sen yaz</h2>
       <p class="metin" style="margin-top:0">DNA çift zincirlidir. Adenin timinle, guanin sitozinle eşleşir. A ile T arasında <b>iki</b>, G ile C arasında <b>üç</b> zayıf hidrojen bağı bulunur. Zincirler birbirine <b>zıt yönlüdür (antiparalel)</b> ve birbirinin tamamlayıcısıdır. <span class="sayfa-no">(s. 20–21)</span></p>
+      <div class="kart-ic" style="background:#FFF7E0;border-left:4px solid #D9A400;border-radius:10px;padding:8px 12px;margin:8px 0 0;max-width:900px;font-size:15px;color:#5A4300"><b>Hidrojen bağı sayısı nasıl bulunur?</b> Hidrojen bağı sayısı = 2 × (A–T çifti) + 3 × (G–C çifti). Yalnız toplam pirimidin sayısını bilmek yetmez; <b>kaç T, kaç C</b> olduğu da bilinmelidir. Örnek: 10 pirimidin varsa hepsi T ise 20, hepsi C ise 30 hidrojen bağı vardır.<br><small><b>Cevap anahtarıyla fark:</b> Kitabın 1. bölüm sonu B kısmı 8. soruda “pirimidin bazlarının sayısı biliniyorsa hidrojen bağı sayısı bulunabilir” ifadesi anahtarda “Doğru” sayılıyor. İfade ancak pirimidinlerin <b>çeşidi ve sayısı</b> (T ve C sayıları ayrı ayrı) biliniyorsa doğrudur.</small></div>
       <div class="sahne dz-kap"><svg id="svg-dz" viewBox="0 0 900 330" role="img" aria-label="Üst zinciri verilmiş DNA parçası; alt zinciri tamamla"></svg></div>
       <div class="palet" id="dz-palet">
         <button data-b="A" style="color:#C92A2A">A</button><button data-b="T" style="color:#D9480F">T</button><button data-b="G" style="color:#2B8A3E">G</button><button data-b="C" style="color:#1C7ED6">C</button>
@@ -478,8 +479,8 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--s12)}
           </div>
           <p class="ince" style="margin:4px 0 0">Kırmızı: mRNA %5 · turuncu: tRNA %15 · mor: rRNA %80 <span class="sayfa-no">(s. 24–25)</span></p>
           <div class="kutular" style="grid-template-columns:1fr">
-            <div class="kutu"><b class="bas">Mesajcı RNA (mRNA)</b>Genetik bilgiyi DNA’dan alıp ribozoma iletir. Üçlü baz dizilerinden oluşan <b>kodonları</b> vardır; nükleotit dizilimi proteindeki amino asitlerin sayısını, sırasını ve çeşidini belirler.</div>
-            <div class="kutu"><b class="bas">Taşıyıcı RNA (tRNA)</b>Amino asitleri sitoplazmadan ribozoma taşır. Bir ucunda mRNA ile bağ yapan üçlü dizi, diğer ucunda amino asidin bağlandığı bölüm vardır. Bir tRNA tek çeşit amino asit taşır; en az 20 çeşit tRNA vardır.</div>
+            <div class="kutu"><b class="bas">Mesajcı RNA (mRNA)</b>Genetik bilgiyi DNA’dan alıp ribozoma iletir. Üçlü baz dizilerinden oluşan <b>kodonları</b> vardır; nükleotit dizilimi proteindeki amino asitlerin sayısını, sırasını ve çeşidini belirler. mRNA genin bir kopyasıdır; mRNA’ya <u>gen denmez</u>. <b>Gen</b>, belirli bir özelliği ifade eden, proteinleri kodlayan <b>DNA parçasıdır</b> <span class="sayfa-no">(s. 27)</span>.</div>
+            <div class="kutu"><b class="bas">Taşıyıcı RNA (tRNA)</b>Amino asitleri sitoplazmadan ribozoma taşır. Bir ucunda mRNA ile bağ yapan üçlü dizi, diğer ucunda amino asidin bağlandığı bölüm vardır. Bir tRNA tek çeşit amino asit taşır; en az 20 çeşit tRNA vardır. tRNA tek zincirlidir ama kendi üzerine katlandığı bölgelerde bazlar arasında <b>zayıf hidrojen bağları</b> bulunur; bu yüzden zayıf hidrojen bağı, pentoz şeker ve pürin bazı DNA ile tRNA’nın ortak özellikleridir.</div>
             <div class="kutu"><b class="bas">Ribozomal RNA (rRNA)</b>Ribozomun yapısına katılır (ribozomun yaklaşık %65’i). Enzim gibi davranarak amino asitleri birbirine bağlar; peptit bağı ribozomda kurulur.</div>
           </div>
         </div>
@@ -575,7 +576,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--s12)}
         <li><b>Griffith</b> (1928) transformasyonu keşfetti ama maddenin ne olduğunu açıklayamadı; <b>Avery ve arkadaşları</b> (1944) bu maddenin <b>DNA</b> olduğunu gösterdi.</li>
         <li><b>Chargaff</b> (1947): A = T, G = C; baz dizisi türden türe farklı. <b>Franklin ve Wilkins</b> (1951): X ışını kırınım fotoğrafı. <b>Watson ve Crick</b>: ikili sarmal model.</li>
         <li>Nükleotit = azotlu organik baz + beş karbonlu şeker + fosfat. Baz–şeker <b>glikozit</b>, şeker–fosfat <b>fosfoester</b>, nükleotit–nükleotit <b>fosfodiester</b> bağı.</li>
-        <li>A–T arasında 2, G–C arasında 3 zayıf hidrojen bağı; zincirler antiparalel ve tamamlayıcıdır.</li>
+        <li>A–T arasında 2, G–C arasında 3 zayıf hidrojen bağı; zincirler antiparalel ve tamamlayıcıdır. Pürinlerin tüm nükleotitlere oranı 1/2.</li>
         <li>RNA tek zincirli; riboz ve urasil taşır. mRNA %5, tRNA %15, rRNA %80.</li>
         <li>DNA + histon → kromatin → kromozom. Canlıları farklı kılan kromozom sayısı değil <b>genlerdir</b>.</li>
       </ul>
