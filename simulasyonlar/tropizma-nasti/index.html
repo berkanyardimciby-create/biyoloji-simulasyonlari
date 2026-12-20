@@ -736,6 +736,7 @@ function tekrarGorDugmesi(soruEl, gor, no) {
     kartaKay(hedef ? hedef.closest('.kart') : null, hedef);
   });
   soruEl.querySelector('.geri-yer').appendChild(b);
+  if (window.ikinciHak) window.ikinciHak(soruEl, b);
 }
 function donusGuncelle() {
   var b = document.getElementById('teste-don'); if (!b) return;

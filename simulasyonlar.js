@@ -56,6 +56,7 @@ const SIMULASYONLAR = [
   { id: "insanda-sinir-sistemi", baslik: "İnsanda Sinir Sistemi", aciklama: "Duyu, ara ve motor nöron; tıklanabilir şemada merkezî ve çevresel sinir sistemi; beyin zarları ve BOS, gri ve ak madde, ön-orta-arka beyin, omurilik kesiti, somatik ve otonom sinir sistemi.", sinif: 11, tema: "tepki", tur: "Model", durum: "yayinda" },
   { id: "refleks", baslik: "Refleks Mekanizması", aciklama: "Refleks yayındaki yapılar; parmak ucundan kasa uyartının yolculuğu, elin acıdan önce çekilmesi; diz kapağı refleksinde kasılan ve gevşeyen kas.", sinif: 11, tema: "tepki", tur: "Süreç", durum: "yayinda" },
   { id: "destek-ve-hareket", baslik: "Destek ve Hareket Sistemi", aciklama: "Kemik ve kıkırdak doku, kemik çeşitleri, iskelet ve omurga, eklemler, üç kas çeşidi; kolu bükerken antagonist kasları izle, vücuttaki üç kaldıraç tipini dene.", sinif: 11, tema: "tepki", tur: "Model", durum: "yayinda" },
+  { id: "kas-kasilmasi", baslik: "İskelet Kaslarının Kasılma ve Gevşeme Mekanizması", aciklama: "Eşik şiddeti ve ya hep ya hiç; kas sarsı grafiği ve fizyolojik tetanus; sarkomerin bantları; kaydırıcıyla aktin miyozin üzerinde kayar, Ca²⁺ ile kasılma başlar; kasın enerjisi ve laktatın yolculuğu.", sinif: 11, tema: "tepki", tur: "Model", durum: "yayinda" },
   { id: "bagisiklik-salgin", baslik: "Bağışıklık ve Salgın", aciklama: "Aktif ve pasif bağışıklık; aşılanma oranını değiştir, salgını izle.", sinif: 11, tema: "tepki", tur: "Model", durum: "planlanan" },
 
   // ---- 11. sınıf — 2. Tema: Homeostazi ----

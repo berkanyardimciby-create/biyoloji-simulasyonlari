@@ -148,7 +148,52 @@
       setTimeout(donusGuncelle, 300);
     });
     (yer || soruEl.querySelector('.geri-yer') || soruEl).appendChild(b);
+    window.ikinciHak(soruEl, b);
     return b;
+  };
+
+  // ---- İkinci hak (2026-12-21, kullanıcı kararı) ----
+  // Yanlış cevapta doğru şık ve açıklama gizlenir; öğrenci "Bu konuyu tekrar gör"e basınca
+  // soru yeniden cevaplanabilir olur. İkinci cevaptan sonra doğru şık ve açıklama görünür.
+  // Puan sayfada ilk cevapla sayıldığı için değişmez. Sayfaların test kodu değişmeden çalışır:
+  // şıklar .secenek, doğru şık .dogru, açıklama .geri (hepsi sayfanın kendi koduyla eklenir).
+  // Kendi tekrar-gör düğmesini yapan sayfa: window.ikinciHak(soruKutusu, dugme)
+  window.ikinciHak = function (soruEl, dugme) {
+    if (!soruEl || soruEl.getAttribute('data-tg-hak')) return;
+    var secs = soruEl.querySelectorAll('.secenek');
+    if (!secs.length || !soruEl.querySelector('.secenek.dogru')) return;
+    soruEl.setAttribute('data-tg-hak', 'bekle');
+    soruEl.classList.add('tg-gizle');
+    var m = document.createElement('div'); m.className = 'tg-mesaj';
+    m.innerHTML = '<b>Yanlış.</b> Doğru cevabı görmeden önce konuyu tekrar gözden geçir; döndüğünde bu soruya <b>ikinci kez</b> cevap verebilirsin.';
+    var gy = soruEl.querySelector('.geri-yer') || soruEl;
+    gy.insertBefore(m, gy.firstChild);
+    function hazirla() {
+      if (soruEl.getAttribute('data-tg-hak') !== 'bekle') return;
+      soruEl.setAttribute('data-tg-hak', 'hazir');
+      secs.forEach(function (x) { x.classList.remove('yanlis', 'sec'); x.disabled = false; });
+      m.classList.add('hazir');
+      m.innerHTML = '<b>İkinci hakkın:</b> soruyu yeniden cevapla. Puanın ilk cevabına göre sayılır.';
+    }
+    if (dugme) dugme.addEventListener('click', hazirla);
+    soruEl.addEventListener('click', function (e) {
+      if (soruEl.getAttribute('data-tg-hak') !== 'hazir') return;
+      var b = e.target.closest ? e.target.closest('.secenek') : null;
+      if (!b || !soruEl.contains(b)) return;
+      e.stopPropagation(); e.preventDefault();   // sayfanın kendi şık dinleyicisi çalışmasın
+      soruEl.setAttribute('data-tg-hak', 'bitti');
+      var dg = b.classList.contains('dogru');
+      secs.forEach(function (x) { x.disabled = true; });
+      if (!dg) b.classList.add('yanlis');
+      soruEl.classList.remove('tg-gizle');
+      var g = soruEl.querySelector('.geri');
+      if (g) {
+        var bb = g.querySelector('b');
+        if (bb) bb.textContent = dg ? 'İkinci denemede doğru.' : 'Yine yanlış.';
+        if (dg) { g.classList.remove('kotu'); g.classList.add('iyi'); }
+      }
+      m.remove();
+    }, true);
   };
 
   // ---- Simülasyon sonu kartı (2026-12-20) ----

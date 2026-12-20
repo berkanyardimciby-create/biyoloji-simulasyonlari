@@ -89,6 +89,11 @@ button { font: inherit; }
 @media (max-width: 600px) { .teste-don-ortak { left: 12px; transform: none; font-size: 15px; padding: 10px 16px; max-width: calc(100vw - 96px); } }
 @keyframes tgVurgu { 0%,100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } 30%,70% { box-shadow: 0 0 0 5px var(--tg-renk, var(--vurgu)); } }
 .tg-vurgu { animation: tgVurgu 1.4s ease 2; }
+/* İkinci hak (ortak.js → window.ikinciHak): ilk yanlışta doğru şık ve açıklama gizli */
+.tg-gizle .secenek.dogru { background: #fff !important; border-color: var(--cizgi, #D9DED9) !important; color: inherit !important; }
+.tg-gizle .geri { display: none !important; }
+.tg-mesaj { border-radius: 12px; padding: 10px 14px; margin-top: 8px; font-size: 15.5px; background: #FBE9E7; color: #7A1F14; }
+.tg-mesaj.hazir { background: #FFF7E0; color: #5A4300; }
 
 /* Simülasyon sonu kartı (ortak.js → bitisEkle): kontrol testinin altında. Renk: sayfanın adım rengi */
 .bitis-ortak { margin: 22px 0 8px; padding: 20px 22px; border-radius: 14px; background: #fff; border: 2px solid var(--tg-renk, var(--vurgu)); text-align: center; }

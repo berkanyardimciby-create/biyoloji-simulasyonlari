@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İskelet Kaslarının Kasılma ve Gevşeme Mekanizması</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.bilgikutu a,.altyazi a,.en-detay a,.kitap-metin a{color:var(--s11-yazi);font-weight:700}
+.yonlendir{background:var(--s11-acik);border-left:4px solid var(--s11);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--metin-2);margin:12px 0 0;max-width:900px}
+.bilgikutu{background:#FFF8E6;border:1px solid #EBD49A;border-radius:12px;padding:10px 14px;font-size:15.5px;color:#4A3B12;margin:12px 0 0;max-width:900px}
+.bilgikutu b.bk{display:block;color:#7A5A00;font-size:14px;margin-bottom:2px}
+
+.adimlar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-bottom:6px;margin-bottom:16px}
+@media (max-width:1000px){.adimlar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adimlar button{width:100%;text-align:left;line-height:1.2;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 12px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.iki-ters{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.iki-dar{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki,.iki-ters,.iki-dar{grid-template-columns:minmax(0,1fr)}}
+
+.kitap-metin{font-size:16px;color:var(--metin-2);background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.kitap-metin p{margin:0 0 6px}.kitap-metin p:last-child{margin:0}
+.kitap-metin ul{margin:4px 0 0;padding-left:20px}
+.kitap-metin li{margin-bottom:4px}
+.kitap-metin .etiket{display:block;font-size:13px;font-weight:700;color:var(--metin-3);letter-spacing:.02em;margin-bottom:4px}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:16px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+.sorular-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+@media (max-width:860px){.sorular-iki{grid-template-columns:1fr}}
+
+/* düğmeler */
+.serit{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin:0 0 10px}
+.serit button,.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.serit button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme:disabled{opacity:.45;cursor:default}
+.kd-dugme{border-color:var(--kd-kenar)!important;color:var(--kd-baglanti)!important}
+.serit button.kd-dugme.on{background:var(--kd)!important;border-color:var(--kd)!important;color:#fff!important}
+
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto}
+.altyazi{font-size:16px;color:var(--metin-2);margin:10px 2px 0;min-height:3em;background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px}
+.altyazi h3{margin:0 0 4px;color:var(--s11-yazi)}
+.foto{margin:0}
+.foto img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--cizgi)}
+.foto figcaption{font-size:14px;color:var(--metin-3);margin-top:6px}
+.ana-foto img{width:100%}
+.dik-foto img{max-height:560px;width:auto;margin:0 auto}
+.puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.durum{border-radius:12px;padding:10px 14px;font-size:16px;margin-top:10px;background:var(--kart-acik);color:var(--metin-2)}
+.durum.iyi{background:#E6F4E6;color:#1B5326}
+.durum.kotu{background:#FDF3E1;color:#6A4A00}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--s11)}
+.kaydirici{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:600;color:var(--metin-2);font-size:15px}
+.kaydirici output{font-family:var(--yazi-baslik);font-weight:700;color:var(--s11-yazi);min-width:3ch;text-align:right}
+
+/* görsel üzerinde işaretleme */
+.en-kap{position:relative;line-height:0;border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;background:#0f1d33}
+.en-kap img{display:block;width:100%;height:auto}
+.halkaci{position:absolute;width:7%;aspect-ratio:1;border:4px solid #FFD54F;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(0,0,0,.45);animation:nabiz 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes nabiz{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.en-detay{margin-top:12px;border-left:4px solid var(--s11);background:var(--s11-acik);border-radius:10px;padding:10px 14px;font-size:16px;color:var(--metin-2);min-height:3em}
+.en-detay h3{margin:0 0 4px;color:var(--s11-yazi)}
+.en-detay.kd{border-left-color:var(--kd);background:var(--kd-acik);color:var(--kd-yazi)}
+.en-detay.kd h3{color:var(--kd-yazi)}
+.am-et{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#1b2420;font-weight:700;font-size:clamp(11px,1.5vw,15px);line-height:1.3;border-radius:999px;padding:3px 10px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+
+/* sıralama */
+.sira-hedef{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:48px;background:#fff;border:2px dashed var(--cizgi-2);border-radius:12px;padding:6px 10px;margin:8px 0}
+.sira-hedef span{background:var(--s11);color:#fff;font-weight:700;border-radius:999px;padding:6px 12px;font-size:15px}
+.sira-hedef i{color:var(--metin-3);font-style:normal;font-weight:700}
+.sira-havuz{display:flex;flex-wrap:wrap;gap:6px}
+.sira-havuz button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;cursor:pointer;color:var(--metin-2)}
+.sira-havuz button.titre{animation:titre .35s;border-color:#C0392B}
+@keyframes titre{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* sınıflandırma kutuları */
+.siniflar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.madde{border:2px solid var(--cizgi);border-radius:12px;padding:8px 10px;background:#fff}
+.madde .ad{font-weight:700;margin-bottom:6px}
+.madde .sec2{display:flex;gap:6px;flex-wrap:wrap}
+.madde .sec2 button{flex:1 1 0;min-width:74px;min-height:44px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;cursor:pointer;color:var(--metin-2);font-size:14.5px;padding:2px 4px;line-height:1.15}
+.madde.dogru{border-color:#2E7D3A;background:#F1F9F1}
+.madde.yanlis{border-color:#C0392B;background:#FDF3F1}
+.madde .not{font-size:13.5px;margin-top:6px;color:var(--metin-2)}
+
+/* bant ölçüleri */
+.olcu{display:grid;gap:6px;margin-top:10px}
+.olcu-s{display:grid;grid-template-columns:150px minmax(0,1fr) 112px;gap:8px;align-items:center;font-size:15px}
+.olcu-s .ad{font-weight:700;color:var(--metin-2)}
+.olcu-s .cubuk{position:relative;height:16px;background:#EEF0F2;border-radius:8px;overflow:hidden}
+.olcu-s .cubuk i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.olcu-s .cubuk b{position:absolute;top:-2px;bottom:-2px;width:2px;background:#1b2420;opacity:.5}
+.olcu-s .dg{font-weight:700;font-size:14px}
+.dg.deg{color:#2E7D3A}.dg.dar{color:#C0392B}.dg.gen{color:#1565C0}
+@media (max-width:560px){.olcu-s{grid-template-columns:96px minmax(0,1fr) 84px;font-size:13.5px}}
+
+/* enerji çubukları */
+.en-cubuk{display:grid;gap:8px;margin-top:8px}
+.en-cubuk .s{display:grid;grid-template-columns:190px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:15px}
+.en-cubuk .s .ad{font-weight:700;color:var(--metin-2)}
+.en-cubuk .s .c{height:18px;background:#EEF0F2;border-radius:9px;overflow:hidden}
+.en-cubuk .s .c i{display:block;height:100%;border-radius:9px;transition:width .6s}
+.en-cubuk .s .d{font-weight:700;font-size:14px;color:var(--metin-2)}
+@media (max-width:560px){.en-cubuk .s{grid-template-columns:120px minmax(0,1fr) 52px;font-size:13.5px}}
+
+/* kontrol noktası tablosu */
+.kn{display:grid;gap:6px;margin-top:10px}
+.kn-s{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;border-bottom:1px solid var(--cizgi);padding:6px 0}
+.kn-s.bas{font-weight:700;color:var(--s11-yazi);border-bottom:2px solid var(--s11)}
+.kn-s .ad{font-weight:700;color:var(--metin-2)}
+.kn-h{display:flex;flex-wrap:wrap;gap:4px;border-radius:10px;padding:3px}
+.kn-h button{flex:1 1 auto;min-height:44px;border-radius:9px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:14px;color:var(--metin-2);cursor:pointer;padding:2px 8px;line-height:1.15}
+.kn-h button.sec{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.kn-h.dogru{background:#E6F4E6}.kn-h.yanlis{background:#FBE9E7}
+.kn-h .etk{display:none;font-size:12px;font-weight:700;color:var(--metin-3);width:100%}
+@media (max-width:700px){.kn-s{grid-template-columns:1fr}.kn-s.bas{display:none}.kn-h .etk{display:block}}
+
+/* sonuç */
+.tablo-kap{overflow-x:auto;margin:8px 0 10px}
+table.ozet{border-collapse:collapse;width:100%;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15.5px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+details.acilir{background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:8px 14px;margin-top:10px}
+details.acilir summary{cursor:pointer;font-weight:700;color:var(--s11-yazi);min-height:32px;display:flex;align-items:center}
+details.acilir ul{margin:6px 0 4px;padding-left:20px}
+
+.yb{display:grid;gap:6px;max-width:900px}
+.yb p{margin:0;border-radius:10px;padding:8px 12px;font-size:16px}
+.yb-yanlis{background:#FBE9E7;color:#7A1F14}
+.yb-dogru{background:#E6F4E6;color:#1B5326}
+.yb-liste{margin:4px 0 0;padding-left:20px;font-size:15.5px;color:var(--kd-yazi);max-width:900px}
+.yb-liste li{margin-bottom:5px}
+.kd-alan .ozet a,.yb-liste a{color:var(--kd-baglanti);font-weight:700}
+/* SVG yazıları */
+svg text{font-family:var(--yazi-govde, system-ui, sans-serif)}
+svg .et{font-weight:700;fill:#1b2420;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>İskelet Kaslarının Kasılma ve Gevşeme Mekanizması</h1>
+    <p class="giris">Koşarken, yazarken ya da bir şeye uzanırken iskelet kasların kasılıp gevşer. Bu sayfada kası önce bir sinir uyarısıyla çalıştıracak, sonra içine girip kasın en küçük kasılma birimi olan sarkomerde aktin ve miyozin ipliklerinin nasıl kaydığını izleyeceksin.</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../destek-ve-hareket/#kas">Destek ve Hareket Sistemi</a> (kas çeşitleri, antagonist kaslar) · <a href="../sinirsel-iletim/#bolum=esik">Sinirsel İletim</a> (eşik değer, ya hep ya hiç)</span>
+    <span>⚡ <b>Enerji:</b> <a href="../atp/">ATP ve Enerji</a> · <a href="../hucresel-solunum/#bolum=ferm">Hücresel Solunum ve Fermantasyon</a> (10. sınıf)</span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="kontrol"><span class="no">2</span>Kasılmanın kontrolü</button>
+    <button data-adim="sarsi"><span class="no">3</span>Kas sarsı ve tetanus</button>
+    <button data-adim="yapi"><span class="no">4</span>Kasın yapısı</button>
+    <button data-adim="sarkomer"><span class="no">5</span>Sarkomer</button>
+    <button data-adim="kayan"><span class="no">6</span>Kayan iplikler</button>
+    <button data-adim="baslangic"><span class="no">7</span>Kasılma nasıl başlar?</button>
+    <button data-adim="enerji"><span class="no">8</span>Kasın enerjisi</button>
+    <button data-adim="egzersiz"><span class="no">9</span>Egzersiz ve kas</button>
+    <button data-adim="kn"><span class="no">10</span>Kontrol noktası</button>
+    <button data-adim="sonuc"><span class="no">11</span>Sonuç</button>
+    <button data-adim="test"><span class="no">12</span>Kontrol testi</button>
+  </nav>
+
+  <!-- 1. TAHMİN -->
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez.</span></p>
+    <div class="kart">
+      <div class="iki-dar">
+        <figure class="foto dik-foto">
+          <img src="kas-bacak.webp" alt="Koşan bir insanın bacak kasları: uyluk ve baldır kasları kasılmış durumda" width="900" height="1200">
+          <figcaption>Görsel yapay zekâ ile üretilmiştir. Koşarken bacaktaki iskelet kasları sırayla kasılıp gevşer.</figcaption>
+        </figure>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA · KONUYA BAŞLARKEN</span>
+            <p>Vücuttaki istemli hareketler <b>çizgili kaslar</b> sayesinde gerçekleşir. Koşmak, yürümek, yazmak, bir nesneye uzanmak gibi tüm etkinliklerde çizgili kaslar (iskelet kasları) aktiftir. Tüm bu hareketler sırasında kaslar kasılıp gevşer. Bu kasılma ve gevşeme süreçleri basit gibi görünse de birçok aşamada gerçekleşir. Kimyasal alt basamakların gerçekleşmesi sırasında da bol miktarda <b>enerji</b> harcanır. İskelet kasları <b>sinirsel uyarım</b> ile kasılıp gevşer. Sinir bağlantısı kesilirse uyarım da gerçekleşmez. <span class="sayfa-no">(s. 101)</span></p>
+          </div>
+          <div class="kitap-metin">
+            <span class="etiket">KİTAPTA · ÖN DEĞERLENDİRME</span>
+            <p>► Hareketin oluşması sırasında kaslar nasıl çalışır? <span class="sayfa-no">(s. 100)</span></p>
+            <p class="ince" style="margin:0">Bu soruyu aklında tut; sayfanın sonunda cevabını kendin verebileceksin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; konuyu işledikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, başla</button>
+        <button class="btn btn-ikincil" data-git="kontrol">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KASILMANIN KONTROLÜ -->
+  <section class="bolum" id="b-kontrol">
+    <div class="kart">
+      <h2>Kas nasıl uyarılır?</h2>
+      <p class="metin" style="margin-top:0">Çizgili kas lifli bir yapıya sahiptir. <b>Kasın kasılması onu oluşturan liflerin kasılmalarının toplamıdır.</b> İskelet kaslarının çalışabilmesi için uyarılması gerekir; bu uyarılma merkezî sinir sisteminden <b>motor sinir</b> ile gelen uyartılar doğrultusunda gerçekleşir. <span class="sayfa-no">(s. 103)</span></p>
+      <p class="metin">Bir kas telinin kasılabilmesi için gereken en küçük uyartı şiddetine <b><a data-sozluk="Eşik şiddeti">eşik şiddeti (eşik değer)</a></b> denir. Kas telleri eşik şiddetinin altındaki uyartılara tepki oluşturmaz, üzerindeki uyartılara ise <b>hep aynı şiddette</b> tepki oluşturur. Bu durum sinir hücrelerinde olduğu gibi <b>“ya hep ya hiç prensibi”</b> olarak adlandırılır ve <b>tek bir kas teli için</b> geçerlidir. <span class="sayfa-no">(s. 103)</span></p>
+    </div>
+    <div class="kart" id="esik-kart">
+      <h2>Deney: Uyartının şiddetini değiştir</h2>
+      <p class="ince" style="margin-top:0">Şiddeti ayarla, “Uyar” düğmesine bas. Önce tek bir kas telini dene, sonra bütün kası.</p>
+      <div class="serit" id="esik-mod">
+        <button data-k="tek" class="on">Tek kas teli</button>
+        <button data-k="kas" class="kd-dugme">Bütün kas (5 kas teli)</button>
+      </div>
+      <div class="sahne"><svg id="svg-esik" viewBox="0 0 1000 380" role="img" aria-label="Motor sinire bağlı kas telleri ve uyarı şiddetine göre kasılma miktarı grafiği"></svg></div>
+      <div class="kaydirici" style="margin-top:10px">
+        <label for="esik-siddet">Uyartı şiddeti</label>
+        <input type="range" id="esik-siddet" min="0" max="8" step="1" value="2">
+        <output id="esik-deger">2</output>
+      </div>
+      <div class="satir" style="margin-top:6px">
+        <button class="dugme ana" id="esik-uyar">⚡ Uyar</button>
+        <button class="dugme" id="esik-sil">Grafiği temizle</button>
+      </div>
+      <div class="altyazi" id="esik-yazi">Eşik şiddeti 4 olan bir kas teli var. Şiddeti 4’ün altında ve üstünde seçerek birkaç kez uyar.</div>
+      <div class="kitapdisi" id="esik-kd" hidden><b>Kitapta yok, ezberlenmez:</b> Bir kastaki kas tellerinin eşik şiddetleri birbirinden farklıdır. Uyartı güçlendikçe kasılan tel sayısı artar; bu yüzden bütün kas ya hep ya hiç prensibine uymaz, kasılma miktarı basamak basamak artar. Her tel ise yine ya hep ya hiç çalışır.</div>
+      <p class="yonlendir">⚡ Eşik değer ve ya hep ya hiç prensibini nöronda görmek için: <a href="../sinirsel-iletim/#bolum=esik">Sinirsel İletim</a> sayfasındaki eşik adımı.</p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="kontrol-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sarsi">Kas sarsı ve tetanusa geç →</button></div>
+  </section>
+
+  <!-- 3. KAS SARSI VE TETANUS -->
+  <section class="bolum" id="b-sarsi">
+    <div class="kart">
+      <h2>Kas sarsı: bir kez kasılıp gevşemek</h2>
+      <p class="metin" style="margin-top:0">Uyarı verilmiş bir kas telinin bir kez kasılıp gevşemesi ve tekrar eski hâline dönmesi durumuna <b><a data-sozluk="Kas sarsı">kas sarsı (kasıl sarsılma)</a></b> denir. Kas sarsı sürecinde üç evre gözlenir: <b>gizli evre, kasılma evresi, gevşeme evresi</b>. Bu üç evre sırasıyla gerçekleştikten sonra kas, bir sonraki uyartıya kadar dinlenir. <span class="sayfa-no">(s. 103)</span></p>
+      <div class="serit" id="sarsi-mod">
+        <button data-k="tek" class="on">Tek uyarı</button>
+        <button data-k="seyrek">Aralıklı uyarılar</button>
+        <button data-k="sik" class="kd-dugme">Sık uyarılar</button>
+        <button data-k="tetanus">Çok sık uyarılar</button>
+        <button data-k="merdiven">Merdiven etkisi</button>
+      </div>
+      <div class="sahne"><svg id="svg-sarsi" viewBox="0 0 1000 400" role="img" aria-label="Kasılma miktarının zamana göre değiştiği kas sarsı grafiği"></svg></div>
+      <div class="serit" id="evre-ser" style="margin-top:10px">
+        <button data-k="gizli">Gizli evre</button>
+        <button data-k="kasilma">Kasılma evresi</button>
+        <button data-k="gevseme">Gevşeme evresi</button>
+      </div>
+      <div class="altyazi" id="sarsi-yazi"></div>
+      <div class="kitapdisi" id="sarsi-kd" hidden><b>Kitapta yok, ezberlenmez:</b> Uyarılar sıklaştıkça kas bir önceki kasılmadan tam gevşeyemeden yeniden kasılır; kasılmalar üst üste binerek büyür. Uyarılar daha da sıklaşırsa grafik düz bir çizgiye dönüşür: bu, kitaptaki fizyolojik tetanustur. Grafikteki milisaniye değerleri modeldir.</div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · FİZYOLOJİK TETANUS</span>
+          <p>Kas kısa aralıklarla sık sık uyarıldığında gevşeme sürecini tamamlayamaz, bir süre kasılı durumda kalır. Bu kasılı kalma durumuna <b><a data-sozluk="Fizyolojik tetanus">fizyolojik tetanus</a></b> denir. Kas fizyolojik tetanus durumundayken gevşeyemez. <span class="sayfa-no">(s. 103)</span></p>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · KAS TONUSU</span>
+          <p>Bir kişinin bilinci açıkken iskelet kasları hafif kasılı durumdadır. Buna <b><a data-sozluk="Kas tonusu">kas tonusu</a></b> denir. Kas tonusu durumu kasların her zaman çalışmaya hazır olmasını sağlar. Kişi bayıldığında kas tonusu ortadan kalkar, kaslar hafif kasılı durumunu kaybeder. <span class="sayfa-no">(s. 104)</span></p>
+        </div>
+      </div>
+      <div class="bilgikutu" id="merdiven-kutu"><b class="bk">Bilgi Kutusu · Merdiven etkisi</b>Bir kas uzun bir dinlenme sonrası kasılmaya başladığı zaman başlangıçtaki kasılma kuvveti, 10-50 kas sarsı sonraki kasılma kuvvetinin ancak yarısı kadardır. Bu duruma <b><a data-sozluk="Merdiven etkisi">merdiven etkisi</a></b> denir. <span class="sayfa-no">(s. 105)</span></div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="sarsi-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="yapi">Kasın içine gir: kasın yapısı →</button></div>
+  </section>
+
+  <!-- 4. KASIN YAPISI -->
+  <section class="bolum" id="b-yapi">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Kastan sarkomere</h2>
+          <div class="en-kap" id="yapi-kap">
+            <img src="kas-yapisi.webp" alt="Kemiğe tendonla bağlı kas, kas demeti, kas lifi, miyofibril ve sarkomer; kas lifinde çekirdek, mitokondri, sarkolemma ve kılcal damar" width="1600" height="900">
+          </div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir.</p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0">Çizgili kaslar, <b><a data-sozluk="Kas lifi">kas lifi</a></b> adı verilen <b>uzun ve silindirik</b> hücrelerden oluşur. Kas lifleri <b>çok çekirdekli</b> yapıya sahiptir. Kas liflerinin içinde kasılmayı sağlayan özel yapılara <b><a data-sozluk="Miyofibril">miyofibril</a></b> denir. Bir kas lifi, çok sayıda miyofibrilin bir araya gelmesiyle oluşur. Miyofibriller de <b>aktin ve miyozin ipliklerinden</b> meydana gelir. <span class="sayfa-no">(s. 104)</span></p>
+          <p class="ince" style="margin:0 0 6px">Görseldeki yapıları seç:</p>
+          <div class="serit" id="yapi-ser"></div>
+          <div class="en-detay" id="yapi-detay">Yukarıdan bir yapı seç.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kart" id="sira-kart">
+      <h3>Büyükten küçüğe sırala</h3>
+      <p class="ince" style="margin-top:0">Yapıları büyükten küçüğe doğru sırayla seç.</p>
+      <div class="sira-hedef" id="sira-hedef"></div>
+      <div class="sira-havuz" id="sira-havuz"></div>
+      <p class="durum" id="sira-durum">İlk olarak en büyük yapıyı seç.</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sarkomer">Sarkomere yakından bak →</button></div>
+  </section>
+
+  <!-- 5. SARKOMER -->
+  <section class="bolum" id="b-sarkomer">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h2>Miyofibrili oluşturan iplikler</h2>
+          <div class="en-kap">
+            <img src="aktin-miyozin.webp" alt="Üstte başları olan kalın miyozin ipliği, ortada Z çizgilerine tutunmuş ince aktin iplikleri, altta ikisinin iç içe geçmiş hâli" width="1600" height="900">
+            <span class="am-et" style="left:50%;top:5%">1 · Miyozin ipliği (kalın)</span>
+            <span class="am-et" style="left:50%;top:50%">2 · Aktin iplikleri (ince)</span>
+            <span class="am-et" style="left:11%;top:65%">Z çizgisi</span>
+            <span class="am-et" style="left:50%;top:96%">3 · Aktin ve miyozin birlikte</span>
+          </div>
+          <p class="ince" style="margin:6px 0 0">Görsel yapay zekâ ile üretilmiştir; etiketler sonradan eklendi.</p>
+        </div>
+        <div>
+          <p class="metin" style="margin-top:0"><b><a data-sozluk="Aktin">Aktin</a> iplikleri</b> ince yapılıdır ve ışığı az kırar. Bu nedenle bu kısımlar <b>açık renkli</b> görünür ve <b>I bandı</b> olarak adlandırılır. <b><a data-sozluk="Miyozin">Miyozin</a> iplikleri</b> ise kalın yapılıdır. Hem aktin hem miyozinin bulunduğu bölgeler ışığı çok kırar, bu yüzden <b>koyu renkli</b> görünür. Bu bölgeye <b>A bandı</b> denir. <span class="sayfa-no">(s. 104)</span></p>
+          <p class="metin">A bandının ortasında yalnızca miyozin ipliklerinin bulunduğu kısım <b>H bandı</b> olarak adlandırılır. I bandının ortasında zikzak biçiminde görülen kısım <b>Z çizgisidir</b>. İki Z çizgisi arasındaki bölüm <b><a data-sozluk="Sarkomer">sarkomer</a></b> olarak adlandırılır ve <b>kasların en küçük kasılma birimidir</b>. <span class="sayfa-no">(s. 104)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart" id="bant-kart">
+      <h2>Sarkomerin bantları</h2>
+      <p class="ince" style="margin-top:0">Bir bant ya da yapı seç; şemada renklenir. Aktin mavi, miyozin turuncu çizildi (kitaptaki Görsel 1.10.7 gibi).</p>
+      <div class="serit" id="bant-ser"></div>
+      <div class="sahne"><svg id="svg-bant" viewBox="0 0 1000 380" role="img" aria-label="Gevşemiş bir sarkomer: Z çizgileri, aktin ve miyozin iplikleri, I, A ve H bantları"></svg></div>
+      <div class="en-detay" id="bant-detay">Yukarıdan bir bant seç.</div>
+    </div>
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h3>Gemini çizimiyle karşılaştır</h3>
+          <figure class="foto ana-foto">
+            <img src="sarkomer.webp" alt="Sarkomer: üstte aktin ve miyozin ipliklerinin ayrıntılı çizimi, altta miyofibril silindiri üzerinde I, A ve H bantları ile Z çizgileri" width="1600" height="900" loading="lazy">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir; üstteki bant etiketleri kitaba göre düzeltildi.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>Bu bölgede ne bulunur?</h3>
+          <div class="siniflar" id="sinif-bant" style="grid-template-columns:1fr"></div>
+          <p class="puan" id="sinif-bant-puan"></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kayan">İplikleri kaydır: kayan iplikler modeli →</button></div>
+  </section>
+
+  <!-- 6. KAYAN İPLİKLER -->
+  <section class="bolum" id="b-kayan">
+    <div class="kart">
+      <h2>Huxley’in kayan iplikler modeli</h2>
+      <p class="metin" style="margin-top:0">Çizgili kasların kasılması ve gevşemesi <b>Huxley’in (Haksliy) <a data-sozluk="Kayan iplikler modeli">kayan iplikler modeli</a></b> ile açıklanır. Bu modele göre kas kasılması <b>aktin ipliklerinin miyozin iplikleri üzerinde kaymasıyla</b> olur. Bir kas lifinde aktin ipliklerinin miyozin iplikleri üzerinde kayıp <b>enerji harcanarak</b> birbirine yaklaşmasına <b>kasılma</b>, yine birbiri üzerinden kayarak uzaklaşmasına ise <b>gevşeme</b> denir. <span class="sayfa-no">(s. 104)</span></p>
+      <div class="satir" style="margin:8px 0">
+        <button class="dugme ana" id="kay-kasil">▶ Kasıl</button>
+        <button class="dugme" id="kay-gevse">◀ Gevşe</button>
+      </div>
+      <div class="kaydirici">
+        <span>Gevşek</span>
+        <input type="range" id="kay-k" min="0" max="100" step="1" value="0" aria-label="Sarkomerin kasılma miktarı">
+        <span>Kasılı</span>
+      </div>
+      <div class="sahne" style="margin-top:6px"><svg id="svg-kayan" viewBox="0 0 1000 380" role="img" aria-label="Kayan iplikler: kasılmada aktin iplikleri miyozin üzerinde kayar, Z çizgileri yaklaşır"></svg></div>
+      <div class="iki" style="margin-top:12px">
+        <div>
+          <h3 style="margin-bottom:2px">Ne değişiyor, ne değişmiyor?</h3>
+          <p class="ince" style="margin:0">Siyah çizgi gevşek sarkomerdeki uzunluğu gösterir.</p>
+          <div class="olcu" id="kay-olcu"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:2px">Kasın bütünü</h3>
+          <div class="sahne"><svg id="svg-kas-butun" viewBox="0 0 500 200" role="img" aria-label="Kasılınca kısalan ve kalınlaşan kas; hacmi değişmez"></svg></div>
+          <p class="ince" style="margin:6px 0 0" id="kas-butun-yazi"></p>
+        </div>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p>Kas kasılması sırasında ipliklerin birbirine yaklaşması ile <b>iki Z çizgisi birbirine yaklaşmış olur</b>. Böylece kasın boyu kısalır. <b>A bandının boyu değişmez. H ve I bandı daralır.</b> Kasın gevşemesi sırasında ise iki Z çizgisi birbirinden uzaklaşır, böylece kasın boyu uzar. A bandının boyu değişmez. <b>I bandı genişlerken H bandı görünür hâle gelir.</b> Kas kasıldığında ve gevşediğinde <b>kasın hacmi ve kütlesinde değişiklik olmaz.</b> <span class="sayfa-no">(s. 104-105)</span></p>
+      </div>
+    </div>
+    <div class="kart" id="perde-kart">
+      <h2>Bir benzetme: perde modeli</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA · ÖLÇME VE DEĞERLENDİRME (51-54. SORULAR)</span>
+        <p>Kasların kasılma ve gevşeme mekanizması, perde kapatma/açma hareketine de benzetilebilir. Kasılma sırasında perdenin iki ucundan çekilerek ortada kapanması, sarkomerin kısalmasına; gevşeme sırasında perdenin yana doğru açılarak boşluk oluşturması ise sarkomerin uzamasına karşılık gelir. <span class="sayfa-no">(s. 137)</span></p>
+      </div>
+      <div class="sahne" style="margin-top:10px"><svg id="svg-perde" viewBox="0 0 1000 200" role="img" aria-label="İki yandan çekilip ortada kapanan perde; kaydırıcıyla sarkomerle birlikte hareket eder"></svg></div>
+      <p class="ince" style="margin:6px 0 0">Perde, yukarıdaki kaydırıcıyla sarkomerle birlikte hareket eder.</p>
+      <details class="acilir">
+        <summary>Perde modeli ile kayan iplikler modeli: benzerlikler ve farklılıklar</summary>
+        <p style="margin:6px 0 0"><b>Benzerlikler</b></p>
+        <ul>
+          <li>Perde kanatları da aktin iplikleri de <b>kayar</b>; kendileri kısalmaz.</li>
+          <li>Kapanırken iki yandan ortaya doğru hareket edilir; sarkomerde de aktin iplikleri iki uçtan ortaya doğru kayar.</li>
+          <li>Açılınca ortada boşluk oluşur; sarkomerde de gevşeyince H bandı görünür hâle gelir.</li>
+        </ul>
+        <p style="margin:6px 0 0"><b>Farklılıklar</b></p>
+        <ul>
+          <li>Perdede raylar ve pencere sabittir; sarkomerde ise Z çizgileri de birbirine yaklaşır, yani sarkomerin <b>boyu kısalır</b>.</li>
+          <li>Perdeyi bir el çeker; sarkomerde aktini miyozin çeker ve bunun için <b>ATP (enerji) harcanır</b>.</li>
+          <li>Perde bir uyarı beklemez; kasılmanın başlaması için <b>motor sinirden uyarı ve Ca²⁺</b> gerekir.</li>
+          <li>Perdede “miyozin” karşılığı bir yapı yoktur; modele ortada sabit duran kalın bir iplik eklenerek geliştirilebilir.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="kayan-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="baslangic">Kasılma nasıl başlar? →</button></div>
+  </section>
+
+  <!-- 7. KASILMA NASIL BAŞLAR -->
+  <section class="bolum" id="b-baslangic">
+    <div class="kart">
+      <div class="iki">
+        <div>
+          <h2>Sinirden kasa</h2>
+          <figure class="foto ana-foto">
+            <img src="kas-sinir.webp" alt="Motor sinirin aksonu dallanarak kas liflerine bağlanıyor; açılmış kas lifinde sarkolemma, sarkoplazmik retikulum, Ca2+ iyonları ve miyofibriller" width="1600" height="900">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="kitap-metin" style="margin-top:0">
+            <span class="etiket">KİTAPTA</span>
+            <p>Kasılmanın başlaması için önce <b>motor sinirden</b> kas hücresine bir uyarı gelir. Bu uyarı kas hücresinin zarında <b>elektriksel bir değişim</b> oluşturur. Bunun sonucunda kas hücresinin <b><a data-sozluk="Sarkoplazmik retikulum">sarkoplazmik retikulumunda</a></b> depolanmış <b>Ca²⁺ (kalsiyum)</b> iyonları serbest kalarak sitoplazmaya geçer. Serbest kalan Ca²⁺ iyonları aktin ve miyozin iplikleri arasına girerek onların birbirine bağlanmasını sağlar. Böylece iplikler kayar, kas kısalır ve kasılma gerçekleşir. Kasılmanın tamamlanmasından sonra Ca²⁺ iyonları <b>aktif taşıma</b> ile kas hücresinin sarkoplazmik retikulumuna geçer ve kas gevşer. <span class="sayfa-no">(s. 105)</span></p>
+          </div>
+          <div class="bilgikutu"><b class="bk">Bilgi Kutusu</b>Sarkoplazmik retikulum, kas hücresinde bulunan endoplazmik retikulumdur. <span class="sayfa-no">(s. 104)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kart" id="bas-kart">
+      <h2>Adım adım izle</h2>
+      <div class="serit" id="bas-ser"></div>
+      <div class="sahne"><svg id="svg-bas" viewBox="0 0 1000 480" role="img" aria-label="Motor sinir uyarısı, kas hücresi zarında elektriksel değişim, sarkoplazmik retikulumdan Ca2+ çıkışı, aktin ve miyozinin bağlanıp kayması, Ca2+ iyonlarının geri taşınması"></svg></div>
+      <div class="altyazi" id="bas-yazi"></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme" id="bas-geri">◀ Geri</button>
+        <button class="dugme ana" id="bas-oynat">▶ Baştan oynat</button>
+        <button class="dugme" id="bas-ileri">İleri ▶</button>
+      </div>
+      <p class="yonlendir">⚡ Aktif taşıma ve ATP’nin harcandığı yerler: <a href="../atp/#bolum=tepkime">ATP ve Enerji</a> · <a href="../emilim-ve-tasinma/">Emilim ve Taşınma</a> (aktif taşıma)</p>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="bas-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="enerji">Kasın enerjisi →</button></div>
+  </section>
+
+  <!-- 8. KASIN ENERJİSİ -->
+  <section class="bolum" id="b-enerji">
+    <div class="kart">
+      <h2>Kas enerjiyi nereden bulur?</h2>
+      <p class="metin" style="margin-top:0">Çizgili kas hücreleri enerji gereksinimlerini <b>oksijenli solunum</b> ya da <b>laktik asit fermantasyonu</b> ile karşılar. <span class="sayfa-no">(s. 105)</span> Bir durum seç:</p>
+      <div class="serit" id="en-ser">
+        <button data-k="dinlenme">Dinlenme</button>
+        <button data-k="hafif">Hafif egzersiz</button>
+        <button data-k="yogun">Yoğun egzersiz</button>
+        <button data-k="uzun">Uzun süren egzersiz</button>
+      </div>
+      <div class="iki">
+        <div>
+          <div class="en-cubuk" id="en-cubuk"></div>
+          <p style="margin:8px 0 0"><span class="kd-etiket">Kitapta yok</span> <span class="ince">Çubuklar yalnızca karşılaştırma içindir; değerleri ezberlenmez.</span></p>
+        </div>
+        <div class="en-detay" id="en-detay" style="margin-top:0"></div>
+      </div>
+    </div>
+    <div class="kart" id="laktat-kart">
+      <h2>Laktatın yolculuğu</h2>
+      <div class="sahne"><svg id="svg-laktat" viewBox="0 0 1000 250" role="img" aria-label="Kas hücresinde oluşan laktat kana geçer, karaciğerde ve böbrekte glikoza çevrilir, glikoz fazlası glikojen olarak depolanır"></svg></div>
+      <div class="kitap-metin">
+        <span class="etiket">KİTAPTA</span>
+        <p>Oluşan laktik asit <b>laktata</b> dönüşür. Laktat kas hücrelerinden kana geçer; çoğunlukla <b>karaciğerde</b>, daha az oranda da <b>böbreklerde</b> tekrar glikoza çevrilir. Böylece glikoz daha sonra hücresel süreçlerde yeniden kullanılabilir. Glikoz fazlası ise karaciğer ve kaslarda <b>glikojene</b> dönüştürülerek depolanır. <span class="sayfa-no">(s. 105)</span></p>
+      </div>
+      <div class="bilgikutu"><b class="bk">Bilgi Kutusu</b>Laktat, egzersizden sonraki günlerde ortaya çıkan kas ağrılarıyla bağlantılı değildir. Aksine laktatın kanda belli seviyede olması egzersiz performansını belli ölçüde artırmaktadır. Kas ağrılarının sebebi, egzersizler sırasında kas liflerinin hasar alması ve hasar sonucu ağrı hissine yol açmasıdır. <span class="sayfa-no">(s. 105)</span></div>
+      <p class="yonlendir">🧪 Laktik asit fermantasyonunun ayrıntısı: <a href="../hucresel-solunum/#bolum=ferm">Hücresel Solunum ve Fermantasyon</a> (10. sınıf).</p>
+    </div>
+    <div class="kart" id="yanlis-bilinen">
+      <h2>🔍 Yanlış bilinenler: kas ağrısı, kramp ve yorgunluk</h2>
+      <div class="yb">
+        <p class="yb-yanlis"><b>✗ Yanlış bilinen:</b> “Egzersizden sonraki günlerde kaslarım laktik asit biriktiği için ağrır.”</p>
+        <p class="yb-dogru"><b>✓ Doğrusu (kitap):</b> Laktat bu ağrılarla bağlantılı değildir. Ağrıların sebebi egzersiz sırasında <b>kas liflerinin hasar alması</b>dır. <span class="sayfa-no">(s. 105)</span></p>
+      </div>
+      <div class="kd-alan">
+        <span class="kd-bas">Kitapta yok · Neden yıllarca yanlış bilindi?</span>
+        <ul class="yb-liste">
+          <li>1900’lerin başında yorulan kasta laktik asit biriktiği gösterildi. Yorgunluk ile laktik asit aynı anda görüldüğü için biri diğerinin nedeni sanıldı ve eski ders kitaplarına da böyle yazıldı.</li>
+          <li>Laktat egzersizden sonra <b>1-2 saat içinde</b> kandan temizlenir; ağrı ise 1-2 gün sonra başlar. Ortada olmayan bir madde ağrı yapamaz.</li>
+          <li>Ağrı en çok kasın <b>uzarken</b> kuvvet harcadığı hareketlerde (merdiven ya da yokuş inmek) çıkar. Bu hareketlerde laktat az oluşur ama lif hasarı fazladır.</li>
+          <li>Laktat bir atık değil, yakıttır: karaciğerde yeniden glikoza çevrilir (s. 105). Bilim böyle ilerler: aynı gözlem yeni kanıtlarla yeniden yorumlanır.</li>
+        </ul>
+        <h3 style="margin:12px 0 6px">Üç farklı his, üç farklı neden</h3>
+        <div class="tablo-kap">
+          <table class="ozet">
+            <thead><tr><th></th><th>Ne zaman?</th><th>Nedeni</th></tr></thead>
+            <tbody>
+              <tr><th>Yanma ve yorgunluk</th><td>Egzersiz sırasında; dinlenince birkaç dakikada geçer</td><td>H⁺ iyonlarının artması, kasta asitliğin yükselmesi. <b>Bu kısım kitapta var</b> (s. 105).</td></tr>
+              <tr><th>Kramp</th><td>Egzersizin sonunda ya da hemen sonrasında; ani ve sert</td><td>Yorulan kasta motor nöronlar kası çok sık uyarır; kas, <a href="#" data-git2="sarsi">fizyolojik tetanus</a> gibi gevşeyemeden kasılı kalır. Çok terleyip su ve tuz kaybetmenin de kolaylaştırdığı düşünülür. Kas germe hareketiyle uzatılınca çözülür.</td></tr>
+              <tr><th>Gecikmeli kas ağrısı</th><td>24-72 saat sonra; birkaç günde geçer</td><td>Kas liflerindeki mikro yırtıklar ve vücudun bu hasarı onarırken verdiği tepki (şişme). Kas bu sırada onarılıp güçlenir (s. 101).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin:12px 0 6px">Ilık duş kasları neden rahatlatır?</h3>
+        <ul class="yb-liste">
+          <li><b>Kan akışı artar:</b> Sıcaklık damarları genişletir; hasarlı liflere daha çok oksijen, glikoz ve amino asit gelir.</li>
+          <li><b>Kas gevşer:</b> Ağrıyan kasın kendini koruma amaçlı gerginliği azalır, kas ve tendonlar esnekleşir.</li>
+          <li><b>Ağrı daha az hissedilir:</b> Deriden gelen sıcaklık uyartıları ağrı uyartılarının iletilmesini bir ölçüde bastırır (<a href="../deri/">Deri</a>).</li>
+        </ul>
+        <p class="kitapdisi"><b>Kitapta yok, ezberlenmez:</b> Ilık duş hasarı onarmaz; onarımı vücut proteinlerle kendisi yapar. Ertesi günkü ağrıyı ne kadar azalttığı araştırmalarda tartışmalıdır; etkisi çoğunlukla rahatlatma düzeyindedir.</p>
+      </div>
+    </div>
+    <div class="kart">
+      <h3>Kendini dene</h3>
+      <div class="sorular-iki" id="enerji-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="egzersiz">Egzersiz ve kas →</button></div>
+  </section>
+
+  <!-- 9. EGZERSİZ VE KAS -->
+  <section class="bolum" id="b-egzersiz">
+    <div class="kart">
+      <div class="iki-ters">
+        <div>
+          <h2>Kas egzersizle neden büyür?</h2>
+          <figure class="foto ana-foto">
+            <img src="kas-egzersiz.webp" alt="Ağırlık kaldıran kolda kas lifleri: egzersizde mikro yırtıklar, onarımda daha kalın kas lifleri" width="1600" height="900">
+            <figcaption>Görsel yapay zekâ ile üretilmiştir. Kitaptaki Görsel 1.10.1: İskelet kaslarının egzersizle büyümesi.</figcaption>
+          </figure>
+        </div>
+        <div class="kitap-metin" style="margin-top:0">
+          <span class="etiket">KİTAPTA · KONUYA BAŞLARKEN</span>
+          <p>İskelet kaslarının egzersiz yapıldığında <b>büyüyebilmesi</b> temelde kasların yıkımı ve yapımı sonucu oluşur. Kasları oluşturan miyofibril telcikleri yoğun fiziksel aktivitelerde ciddi basınç ve çekmelere maruz kalır; miyofibriller yıpranır ve kas telciklerinde <b>mikro yırtıklar</b> oluşur. Bu kas telcikleri vücuttaki <b>proteinler</b> ile yeniden, üstelik <b>daha kuvvetli</b> üretilir. Zamanla bu kopma ve yeniden üretilme süreci sonunda kaslar büyümüş olur. <span class="sayfa-no">(s. 101)</span></p>
+          <p>Kaslar kas aktiviteleri sırasında <b>ısı</b> ürettiği için vücut sıcaklığı da yükselir. Soğuk havalarda hareket ederek vücut sıcaklığı yükseltilebilir. <span class="sayfa-no">(s. 101)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="kart" id="miyogenez-kart">
+      <h2>Kas hücreleri bölünebilir mi?</h2>
+      <div class="kitap-metin" style="margin-top:0">
+        <span class="etiket">KİTAPTA · KONUYA BAŞLARKEN</span>
+        <p>Kas hücreleri embriyonik dönemde <b><a data-sozluk="Miyogenez">miyogenez</a></b> sürecinde oluşur. Miyogenez, farklılaşmamış hücrelerden kas dokusunun oluşumunu ve gelişimini ifade eden bir süreçtir. <b>Miyoblast</b> hücreleri bu süreçte bölünme özelliğine sahiptir ancak daha sonra bu özelliklerini kaybeder. <span class="sayfa-no">(s. 101)</span></p>
+        <p>Kaslar yetişkin dönemde herhangi bir şekilde hasar alırsa bu hücreler <b>bölünemez</b>. Ancak hasar alan ya da ölen kas doku hücrelerinin yeri, <b>bağ doku hücreleri</b> tarafından doldurulur. Bu yüzden çizgili kasların hasar aldığı bölgeler tam anlamıyla onarılmadığı için bu bölgelerde <b>yara izi</b> kalır. <span class="sayfa-no">(s. 101)</span></p>
+      </div>
+      <div class="serit" id="mg-ser" style="margin-top:12px">
+        <button data-k="embriyo">Embriyonik dönem</button>
+        <button data-k="egzersiz">Yetişkin: egzersiz</button>
+        <button data-k="hasar">Yetişkin: ağır hasar</button>
+      </div>
+      <div class="sahne"><svg id="svg-mg" viewBox="0 0 1000 220" role="img" aria-label="Miyoblastların bölünüp kaynaşarak kas lifi oluşturması; yetişkinde hasarda yerin bağ dokuyla dolması"></svg></div>
+      <div class="altyazi" id="mg-yazi"></div>
+    </div>
+    <div class="kart">
+      <h3>Kitaptaki sorular</h3>
+      <div class="sorular-iki" id="egz-sorular"></div>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="kn">Kontrol noktasına geç →</button></div>
+  </section>
+
+  <!-- 10. KONTROL NOKTASI -->
+  <section class="bolum" id="b-kn">
+    <div class="kart" id="kn-kart">
+      <h2>Kontrol noktası: kasılma mı, gevşeme mi?</h2>
+      <p class="metin" style="margin-top:0">Aşağıda sarkomerin kasılma ve gevşeme durumuna ait görseller verilmiştir. Kasılma ve gevşeme sırasında gerçekleşen olayları tabloya yaz. <span class="sayfa-no">(s. 105, Kontrol Noktası 1)</span></p>
+      <div class="iki">
+        <figure class="foto"><div class="sahne"><svg id="svg-kn1" viewBox="0 0 1000 300" role="img" aria-label="1. Durum: Z çizgileri birbirinden uzak, sarkomer uzun"></svg></div><figcaption style="text-align:center;font-weight:700">1. Durum</figcaption></figure>
+        <figure class="foto"><div class="sahne"><svg id="svg-kn2" viewBox="0 0 1000 300" role="img" aria-label="2. Durum: Z çizgileri birbirine yakın, sarkomer kısa"></svg></div><figcaption style="text-align:center;font-weight:700">2. Durum</figcaption></figure>
+      </div>
+      <p class="ince">1. durumdan 2. duruma geçerken ve 2. durumdan 1. duruma geçerken ne olur? Her satırda iki durum için seçimini yap.</p>
+      <div class="kn" id="kn-tablo"></div>
+      <div class="satir" style="margin-top:10px">
+        <button class="dugme ana" id="kn-kontrol">Kontrol et</button>
+        <button class="dugme" id="kn-goster">Kitaba göre göster</button>
+        <button class="dugme" id="kn-sifir">Temizle</button>
+      </div>
+      <p class="durum" id="kn-durum">Tüm satırları doldurunca “Kontrol et” düğmesine bas.</p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
+  </section>
+
+  <!-- 11. SONUÇ -->
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve sonuçlar</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+    </div>
+    <div class="kart">
+      <h2>Özet: kasılma ve gevşeme</h2>
+      <div class="tablo-kap">
+        <table class="ozet">
+          <thead><tr><th></th><th>Kasılma</th><th>Gevşeme</th></tr></thead>
+          <tbody>
+            <tr><th>Başlatan</th><td>Motor sinirden gelen uyarı → zarda elektriksel değişim → SR’den Ca²⁺ serbest kalır</td><td>Ca²⁺ aktif taşıma ile SR’ye geri geçer</td></tr>
+            <tr><th>İplikler</th><td>Aktin, miyozin üzerinde kayarak ortaya yaklaşır (enerji harcanır)</td><td>Aktin, miyozin üzerinden kayarak uzaklaşır</td></tr>
+            <tr><th>Z çizgileri</th><td>Birbirine yaklaşır</td><td>Birbirinden uzaklaşır</td></tr>
+            <tr><th>Sarkomer</th><td>Kısalır</td><td>Uzar</td></tr>
+            <tr><th>I bandı</th><td>Daralır</td><td>Genişler</td></tr>
+            <tr><th>H bandı</th><td>Daralır</td><td>Görünür hâle gelir (genişler)</td></tr>
+            <tr><th>Değişmeyenler</th><td colspan="2">A bandı, aktin ve miyozin ipliklerinin boyu, kasın hacmi ve kütlesi</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kitap-metin">
+        <span class="etiket">ÖN DEĞERLENDİRMEYE DÖN</span>
+        <p><b>Hareketin oluşması sırasında kaslar nasıl çalışır?</b> Motor sinirden gelen uyarı kas liflerini uyarır; sarkoplazmik retikulumdan çıkan Ca²⁺ ile aktin iplikleri miyozin iplikleri üzerinde kayar, sarkomerler ve dolayısıyla kas kısalır. Tendonla kemiğe bağlı kas kısalınca kemiği çeker ve hareket oluşur. Antagonist kaslardan biri kasılırken diğeri gevşer.</p>
+      </div>
+      <p class="yonlendir">⬅️ Kasların kemiklerle birlikte kaldıraç gibi çalışması ve antagonist kaslar: <a href="../destek-ve-hareket/#antagonist">Destek ve Hareket Sistemi</a></p>
+    </div>
+    <div class="kart"><button class="btn btn-ana" data-git="test">Kontrol testine geç →</button></div>
+  </section>
+
+  <!-- 12. TEST -->
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test-sorular"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.10 İskelet Kaslarının Kasılma ve Gevşeme Mekanizması. Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Kas, sinir, sarkomer ve egzersiz görselleri yapay zekâ ile üretilmiştir; sarkomer şemaları, grafikler ve animasyonlar kodla özgün olarak hazırlanmıştır.</p>
+</div>
+
+<script>
+var $ = function (s) { return document.querySelector(s); };
+var ANLIK = /[?&]anlik/.test(location.search);
+var AZ = ANLIK || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- şıkları dengeli karıştır ---------- */
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+function karisik(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function seritBagla(sel, cb) {
+  var dg = document.querySelectorAll(sel + ' button');
+  dg.forEach(function (b) {
+    b.addEventListener('click', function () { dg.forEach(function (x) { x.classList.toggle('on', x === b); }); cb(b.dataset.k); });
+  });
+}
+function seritTikla(sel, k) { var b = document.querySelector(sel + ' button[data-k="' + k + '"]'); if (b) b.click(); }
+
+function siniflayici(kapSel, puanSel, maddeler, secenekler) {
+  var cevap = maddeler.map(function () { return null; });
+  karisik(maddeler.map(function (m, i) { return i; })).forEach(function (i) {
+    var m = maddeler[i];
+    var d = document.createElement('div'); d.className = 'madde';
+    d.innerHTML = '<div class="ad">' + m[0] + '</div><div class="sec2">' + secenekler.map(function (s) { return '<button data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+    d.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (cevap[i] != null) return;
+        cevap[i] = b.dataset.v;
+        var dm = b.dataset.v === m[1];
+        d.classList.add(dm ? 'dogru' : 'yanlis');
+        d.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x.dataset.v === m[1]) { x.style.background = '#E6F4E6'; x.style.borderColor = '#2E7D3A'; } });
+        var n = document.createElement('div'); n.className = 'not'; n.innerHTML = (dm ? '✓ ' : '✗ ') + m[2]; d.appendChild(n);
+        var cev = cevap.filter(function (x) { return x != null; }).length;
+        var dg = cevap.filter(function (x, k) { return x === maddeler[k][1]; }).length;
+        $(puanSel).textContent = cev === maddeler.length ? dg + ' / ' + maddeler.length + ' doğru' : '';
+      });
+    });
+    $(kapSel).appendChild(d);
+  });
+}
+
+function soruKur(kap, q, no) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevaplandi = false;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevaplandi) return; cevaplandi = true;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
+      if (q.cb) q.cb(dm);
+    });
+    sk.appendChild(b);
+  });
+  kap.appendChild(d);
+  return d;
+}
+function sorulariKur(sel, liste) { sikKaristir(liste); liste.forEach(function (q, i) { soruKur($(sel), q, i + 1); }); }
+
+/* ---------- bölümler ---------- */
+var ADIM_AC = {};
+function adimaGit(ad) {
+  if (!document.getElementById('b-' + ad)) return;
+  document.querySelectorAll('.adimlar button').forEach(function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  document.querySelectorAll('.bolum').forEach(function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ADIM_AC[ad]) ADIM_AC[ad]();
+  var h = '#bolum=' + ad;
+  if (location.hash !== h) history.replaceState(null, '', h);
+  if (!ANLIK) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.bolumAc = adimaGit;
+document.querySelectorAll('.adimlar button').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.querySelectorAll('[data-git]').forEach(function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.git); }); });
+
+var NS = 'http://www.w3.org/2000/svg';
+function animasyon(sure, adim, bitti) {
+  if (AZ) { adim(1); if (bitti) bitti(); return { dur: function () {} }; }
+  var bas = null, id, durdu = false;
+  function f(t) {
+    if (durdu) return;
+    if (bas === null) bas = t;
+    var p = Math.min(1, (t - bas) / sure);
+    adim(p);
+    if (p < 1) id = requestAnimationFrame(f); else if (bitti) bitti();
+  }
+  id = requestAnimationFrame(f);
+  return { dur: function () { durdu = true; cancelAnimationFrame(id); } };
+}
+function yumusak(p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+
+/* =====================================================================
+   SARKOMER ÇİZİMİ (ortak)
+   k: 0 gevşek … 1 kasılı. Kitaptaki gibi aktin mavi, miyozin turuncu.
+   ===================================================================== */
+var SK = { cx: 500, M: 190, L: 230, hG: 380, hK: 232 };
+function skOlcu(k) {
+  var h = SK.hG - k * (SK.hG - SK.hK);
+  return { h: h, zL: SK.cx - h, zR: SK.cx + h, sark: 2 * h, A: 2 * SK.M, I: h - SK.M, H: Math.max(0, 2 * (h - SK.L)), aktin: SK.L, miyozin: 2 * SK.M };
+}
+var AKTIN = '#3555C8', MIYOZIN = '#E07A5F', ZRENK = '#6B4E9B';
+function sarkomerSVG(k, o) {
+  o = o || {};
+  var m = skOlcu(k), cx = SK.cx, s = '';
+  var ay = [70, 130, 190, 250], my = [100, 160, 220];
+  var yT = 46, yB = 274;
+  // bant zeminleri (açık/koyu)
+  s += '<rect x="' + m.zL + '" y="' + yT + '" width="' + (m.zR - m.zL) + '" height="' + (yB - yT) + '" fill="#F6F8FC"/>';
+  s += '<rect x="' + (cx - SK.M) + '" y="' + yT + '" width="' + (2 * SK.M) + '" height="' + (yB - yT) + '" fill="#ECE3DC"/>';
+  if (m.H > 1) s += '<rect x="' + (cx - m.H / 2) + '" y="' + yT + '" width="' + m.H + '" height="' + (yB - yT) + '" fill="#F4EEE9"/>';
+  // vurgu
+  var v = o.vurgu, vr = function (x, w) { return '<rect x="' + x + '" y="' + (yT - 4) + '" width="' + Math.max(w, 0) + '" height="' + (yB - yT + 8) + '" fill="rgba(123,63,160,.16)" stroke="#7B3FA0" stroke-width="3" stroke-dasharray="8 5" rx="6"/>'; };
+  if (v === 'I') { s += vr(m.zL, cx - SK.M - m.zL) + vr(cx + SK.M, m.zR - cx - SK.M); }
+  if (v === 'A') s += vr(cx - SK.M, 2 * SK.M);
+  if (v === 'H' && m.H > 1) s += vr(cx - m.H / 2, m.H);
+  if (v === 'sarkomer') s += vr(m.zL, m.zR - m.zL);
+  // aktin iplikleri
+  var aW = v === 'aktin' ? 9 : 6, mW = v === 'miyozin' ? 16 : 12;
+  ay.forEach(function (y) {
+    [[m.zL, m.zL + SK.L], [m.zR - SK.L, m.zR]].forEach(function (p) {
+      s += '<line x1="' + p[0] + '" y1="' + y + '" x2="' + p[1] + '" y2="' + y + '" stroke="' + AKTIN + '" stroke-width="' + aW + '" stroke-linecap="round"/>';
+    });
+    // komşu sarkomerlerin aktinleri (soluk)
+    s += '<line x1="' + (m.zL - 70) + '" y1="' + y + '" x2="' + m.zL + '" y2="' + y + '" stroke="' + AKTIN + '" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>';
+    s += '<line x1="' + m.zR + '" y1="' + y + '" x2="' + (m.zR + 70) + '" y2="' + y + '" stroke="' + AKTIN + '" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>';
+  });
+  // miyozin iplikleri ve başları
+  my.forEach(function (y) {
+    s += '<line x1="' + (cx - SK.M) + '" y1="' + y + '" x2="' + (cx + SK.M) + '" y2="' + y + '" stroke="' + MIYOZIN + '" stroke-width="' + mW + '" stroke-linecap="round"/>';
+    for (var x = cx - SK.M + 12; x <= cx - 34; x += 24) {
+      [-1, 1].forEach(function (yon) {
+        [x, 2 * cx - x].forEach(function (xx) {
+          var sol = xx < cx ? -1 : 1;
+          var aktinX = sol < 0 ? [m.zL, m.zL + SK.L] : [m.zR - SK.L, m.zR];
+          var bagli = o.kopru && xx >= aktinX[0] && xx <= aktinX[1];
+          var uy = bagli ? y + yon * 27 : y + yon * 15;
+          s += '<line x1="' + xx + '" y1="' + (y + yon * 5) + '" x2="' + (xx + sol * 8) + '" y2="' + uy + '" stroke="' + (bagli ? '#B03A2E' : MIYOZIN) + '" stroke-width="' + (bagli ? 4 : 3.5) + '" stroke-linecap="round"/>';
+          s += '<circle cx="' + (xx + sol * 8) + '" cy="' + uy + '" r="' + (bagli ? 4.5 : 4) + '" fill="' + (bagli ? '#B03A2E' : MIYOZIN) + '"/>';
+        });
+      });
+    }
+  });
+  // Z çizgileri (zikzak)
+  [m.zL, m.zR].forEach(function (zx) {
+    var d = 'M' + zx + ' ' + yT, sag = true;
+    for (var y = yT + 15; y <= yB; y += 15) { d += ' L' + (zx + (sag ? 9 : -9)) + ' ' + y; sag = !sag; }
+    s += '<path d="' + d + '" fill="none" stroke="' + ZRENK + '" stroke-width="' + (v === 'Z' ? 7 : 5) + '" stroke-linejoin="round"/>';
+  });
+  if (v === 'Z') [m.zL, m.zR].forEach(function (zx) { s += '<rect x="' + (zx - 16) + '" y="' + (yT - 6) + '" width="32" height="' + (yB - yT + 12) + '" rx="8" fill="none" stroke="#7B3FA0" stroke-width="3" stroke-dasharray="8 5"/>'; });
+  // etiketler
+  if (o.etiket !== false) {
+    var kol = function (a, b, y, yazi, renk) {
+      if (b - a < 2) return '';
+      return '<path d="M' + a + ' ' + (y - 9) + ' V' + y + ' H' + b + ' V' + (y - 9) + '" fill="none" stroke="' + renk + '" stroke-width="3"/>' +
+        '<text class="et" x="' + ((a + b) / 2) + '" y="' + (y + 24) + '" font-size="21" text-anchor="middle" style="fill:' + renk + '">' + yazi + '</text>';
+    };
+    var y1 = 300;
+    s += kol(m.zL + 3, cx - SK.M - 3, y1, 'I', '#1565C0') + kol(cx - SK.M + 3, cx + SK.M - 3, y1, 'A bandı', '#8A4B2E') + kol(cx + SK.M + 3, m.zR - 3, y1, 'I', '#1565C0');
+    if (m.H > 16) s += kol(cx - m.H / 2, cx + m.H / 2, 344, 'H bandı', '#6A4A00');
+    else s += '<text class="et" x="' + cx + '" y="366" font-size="19" text-anchor="middle" style="fill:#6A4A00">H bandı neredeyse kayboldu</text>';
+    // sarkomer oku
+    s += '<line x1="' + (m.zL + 6) + '" y1="24" x2="' + (m.zR - 6) + '" y2="24" stroke="#4E2368" stroke-width="2.5" marker-start="url(#ok-s)" marker-end="url(#ok-e)"/>';
+    s += '<text class="et" x="' + cx + '" y="31" font-size="21" text-anchor="middle" style="fill:#4E2368">Sarkomer</text>';
+    s += '<text class="et" x="' + (m.zL - 16) + '" y="40" font-size="18" text-anchor="end">Z</text><text class="et" x="' + (m.zR + 16) + '" y="40" font-size="18">Z</text>';
+  }
+  return s;
+}
+var SK_DEFS = '<defs><marker id="ok-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4E2368"/></marker><marker id="ok-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4E2368"/></marker></defs>';
+
+/* =====================================================================
+   1. TAHMİN
+   ===================================================================== */
+var TAHMIN = [
+  { s: 'Kas kasılırken aktin ve miyozin ipliklerinin boyu ne olur?',
+    c: ['İkisi de kısalır', 'Boyları değişmez; aktin miyozin üzerinde kayar', 'Yalnız miyozin kısalır', 'İkisi de uzar'], d: 1,
+    a: 'Kayan iplikler modeline göre kasılmada aktin iplikleri miyozin iplikleri üzerinde kayar; ipliklerin boyu değişmez, Z çizgileri birbirine yaklaşır (s. 104).', git: 'kayan' },
+  { s: 'Kas kasıldığında kasın hacmi ne olur?',
+    c: ['Artar', 'Azalır', 'Değişmez', 'Önce artar, sonra azalır'], d: 2,
+    a: 'Kas kasıldığında ve gevşediğinde kasın hacmi ve kütlesinde değişiklik olmaz; kas kısalırken kalınlaşır (s. 104).', git: 'kayan' },
+  { s: 'Kasılmanın başlaması için kas hücresinde hangi iyonun serbest kalması gerekir?',
+    c: ['Na⁺ (sodyum)', 'Ca²⁺ (kalsiyum)', 'K⁺ (potasyum)', 'Cl⁻ (klor)'], d: 1,
+    a: 'Motor sinirden gelen uyarıyla sarkoplazmik retikulumda depolanmış Ca²⁺ iyonları serbest kalır; aktin ile miyozinin bağlanmasını sağlar (s. 105).', git: 'baslangic' },
+  { s: 'Bir kas çok kısa aralıklarla sık sık uyarılırsa ne olur?',
+    c: ['Her uyarıdan sonra tamamen gevşer', 'Gevşeyemez, bir süre kasılı kalır', 'Hiç kasılmaz', 'Uyarılar birbirini yok eder'], d: 1,
+    a: 'Kas sık sık uyarıldığında gevşeme sürecini tamamlayamaz, bir süre kasılı durumda kalır: fizyolojik tetanus (s. 103).', git: 'sarsi' },
+  { s: 'Yoğun egzersizden sonraki günlerde ortaya çıkan kas ağrısının nedeni nedir?',
+    c: ['Kasta biriken laktik asit', 'Kas liflerinin hasar alması', 'Kemiklerin yorulması', 'Kas tonusunun kaybolması'], d: 1,
+    a: 'Laktik asit yaygın ama yanlış bilinen bir açıklamadır. Kitaptaki bilgi kutusu: laktat bu ağrılarla bağlantılı değildir; ağrıların sebebi kas liflerinin hasar almasıdır (s. 105). Laktat egzersizden sonra 1-2 saatte kandan temizlenir, ağrı ise 1-2 gün sonra başlar.', git: 'enerji', hedef: '#yanlis-bilinen' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('kontrol'); });
+
+/* =====================================================================
+   2. EŞİK DENEYİ
+   ===================================================================== */
+(function () {
+  var mod = 'tek', ESIK = [2, 3, 4, 5, 6], TEK = 2, gecmis = [], kasilan = [], anim = null;
+  var svg = $('#svg-esik');
+  function ciz(p) {
+    var s = '', fy = [70, 125, 180, 235, 290];
+    // motor sinir
+    s += '<path d="M40 30 C120 30 150 60 170 90" fill="none" stroke="#C9A227" stroke-width="9" stroke-linecap="round"/>';
+    s += '<text class="et" x="40" y="22" font-size="18">Motor sinir</text>';
+    fy.forEach(function (y, i) {
+      var gor = mod === 'kas' || i === TEK;
+      if (!gor) return;
+      s += '<path d="M170 90 C 185 ' + (90 + (y - 90) * .5) + ' 200 ' + y + ' 232 ' + y + '" fill="none" stroke="#C9A227" stroke-width="5"/>';
+      var kas = kasilan.indexOf(i) >= 0 ? Math.sin(Math.PI * p) : 0;
+      var w = 430 * (1 - .13 * kas), x0 = 240;
+      var renk = kas > .05 ? '#B23A3A' : '#D98C7A';
+      s += '<rect x="' + x0 + '" y="' + (y - 18 - kas * 3) + '" width="' + w + '" height="' + (36 + kas * 6) + '" rx="18" fill="' + renk + '" stroke="#8C3B30" stroke-width="2"/>';
+      for (var c = x0 + 22; c < x0 + w - 10; c += 16) s += '<line x1="' + c + '" y1="' + (y - 14) + '" x2="' + c + '" y2="' + (y + 14) + '" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>';
+      s += '<circle cx="232" cy="' + y + '" r="7" fill="#C9A227"/>';
+      s += '<text class="et" x="' + (x0 + w + 12) + '" y="' + (y + 6) + '" font-size="17">eşik ' + ESIK[i] + '</text>';
+    });
+    // grafik
+    var gx = 770, gy = 330, gw = 210, gh = 250;
+    s += '<line x1="' + gx + '" y1="' + gy + '" x2="' + (gx + gw) + '" y2="' + gy + '" stroke="#555" stroke-width="2"/><line x1="' + gx + '" y1="' + gy + '" x2="' + gx + '" y2="' + (gy - gh) + '" stroke="#555" stroke-width="2"/>';
+    s += '<text class="et" x="' + (gx + gw / 2) + '" y="' + (gy - gh - 12) + '" font-size="16" text-anchor="middle">Kasılma miktarı</text>';
+    s += '<text x="' + (gx + gw / 2) + '" y="' + (gy + 44) + '" font-size="14" text-anchor="middle" fill="#555">uyartı şiddeti</text>';
+    var n = gecmis.length, bw = Math.min(30, (gw - 10) / Math.max(n, 1) - 4);
+    gecmis.forEach(function (g, j) {
+      var x = gx + 8 + j * (bw + 4), hh = g.oran * (gh - 30);
+      if (j === n - 1) hh *= Math.min(1, p * 2);
+      s += '<rect x="' + x + '" y="' + (gy - hh) + '" width="' + bw + '" height="' + Math.max(hh, 0) + '" rx="3" fill="' + (g.oran > 0 ? '#B23A3A' : '#bbb') + '"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (gy + 18) + '" font-size="14" text-anchor="middle" fill="#333">' + g.s + '</text>';
+    });
+    if (mod === 'tek') { var ey = gy - (gh - 30); s += '<line x1="' + gx + '" y1="' + ey + '" x2="' + (gx + gw) + '" y2="' + ey + '" stroke="#B23A3A" stroke-dasharray="5 4" stroke-width="1.5" opacity=".6"/>'; }
+    svg.innerHTML = s;
+  }
+  function uyar() {
+    var sid = +$('#esik-siddet').value;
+    kasilan = [];
+    ESIK.forEach(function (e, i) { if ((mod === 'kas' || i === TEK) && sid >= e) kasilan.push(i); });
+    var oran = mod === 'tek' ? (kasilan.length ? 1 : 0) : kasilan.length / 5;
+    gecmis.push({ s: sid, oran: oran }); if (gecmis.length > 6) gecmis.shift();
+    var y;
+    if (mod === 'tek') {
+      y = sid < ESIK[TEK] ? '<b>Şiddet ' + sid + ':</b> eşik şiddetinin (4) altında. Kas teli <b>hiç</b> kasılmadı.'
+        : '<b>Şiddet ' + sid + ':</b> eşik şiddetine ulaştı. Kas teli kasıldı. Şiddet ' + sid + ' de olsa 8 de olsa kasılma miktarı <b>hep aynı</b>: ya hep ya hiç.';
+    } else {
+      y = '<b>Şiddet ' + sid + ':</b> ' + kasilan.length + ' kas teli kasıldı. ' + (kasilan.length === 0 ? 'Hiçbir telin eşiğine ulaşılmadı.' : kasilan.length === 5 ? 'Bütün teller kasıldı; şiddeti artırmak kasılmayı artık büyütmez.' : 'Şiddeti artırırsan eşiği daha yüksek teller de kasılır, bütün kasın kasılması büyür.');
+    }
+    $('#esik-yazi').innerHTML = y;
+    if (anim) anim.dur();
+    anim = animasyon(900, ciz, function () { kasilan = []; ciz(1); });
+  }
+  $('#esik-siddet').addEventListener('input', function () { $('#esik-deger').textContent = this.value; });
+  $('#esik-uyar').addEventListener('click', uyar);
+  $('#esik-sil').addEventListener('click', function () { gecmis = []; ciz(1); });
+  seritBagla('#esik-mod', function (k) {
+    mod = k; gecmis = []; kasilan = []; ciz(1);
+    $('#esik-kd').hidden = mod !== 'kas';
+    $('#esik-yazi').innerHTML = mod === 'tek' ? 'Eşik şiddeti 4 olan bir kas teli var. Şiddeti 4’ün altında ve üstünde seçerek birkaç kez uyar.'
+      : 'Bu kasta eşik şiddetleri 2’den 6’ya kadar farklı beş kas teli var. Şiddeti 0’dan 8’e kadar adım adım artırarak uyar ve grafiği izle.';
+  });
+  ciz(1);
+})();
+sorulariKur('#kontrol-sorular', [
+  { gor: ['kontrol', '#esik-kart'], s: 'Eşik şiddeti 4 olan bir kas teli 6 ve 8 şiddetindeki uyartılarla ayrı ayrı uyarılıyor. Kasılma miktarları için ne söylenebilir?', c: ['8’deki kasılma daha büyüktür', 'İkisi aynıdır', '6’daki kasılma daha büyüktür', 'İkisinde de kasılma olmaz'], d: 1,
+    a: 'Kas telleri eşik şiddetinin üzerindeki uyartılara hep aynı şiddette tepki oluşturur: ya hep ya hiç prensibi (s. 103).' },
+  { gor: ['kontrol', '#esik-kart'], s: 'Ya hep ya hiç prensibi için hangisi doğrudur?', c: ['Bütün kas için geçerlidir', 'Tek bir kas teli için geçerlidir', 'Yalnızca düz kaslarda görülür', 'Eşik altındaki uyartılarda geçerlidir'], d: 1,
+    a: 'Kitap: bu durum sinir hücrelerinde olduğu gibi ya hep ya hiç prensibi olarak adlandırılır ve tek bir kas teli için geçerlidir (s. 103).' }
+]);
+
+/* =====================================================================
+   3. KAS SARSI VE TETANUS
+   ===================================================================== */
+(function () {
+  var mod = 'tek', evre = null, anim = null;
+  var svg = $('#svg-sarsi');
+  var X0 = 80, X1 = 960, Y0 = 330, YH = 250;
+  // tek sarsı: gizli 10 ms, kasılma 40 ms, gevşeme 50 ms (model)
+  function sarsi(t) {
+    if (t < 10) return 0;
+    if (t < 50) return .5 - .5 * Math.cos(Math.PI * (t - 10) / 40);
+    if (t < 100) return .5 + .5 * Math.cos(Math.PI * (t - 50) / 50);
+    return 0;
+  }
+  var MOD = {
+    tek: { T: 160, u: [20], ust: 1.2 },
+    seyrek: { T: 500, u: [20, 170, 320], ust: 1.2 },
+    sik: { T: 500, u: [20, 75, 130, 185, 240, 295], ust: 2.4 },
+    tetanus: { T: 500, u: (function () { var a = []; for (var t = 20; t <= 320; t += 12) a.push(t); return a; })(), ust: 2.4 },
+    merdiven: { T: 900, u: [20, 170, 320, 470, 620, 770], ust: 1.2, merdiven: [.5, .62, .74, .85, .94, 1] }
+  };
+  function deger(t, m) {
+    var S = 0;
+    m.u.forEach(function (u, i) { S += sarsi(t - u) * (m.merdiven ? m.merdiven[i] : 1); });
+    return m.merdiven || m === MOD.tek || m === MOD.seyrek ? S : 2.2 * Math.tanh(S / 2.2);
+  }
+  function ciz(p) {
+    var m = MOD[mod], s = '', ys = YH / m.ust;
+    var X = function (t) { return X0 + (X1 - X0) * t / m.T; }, Y = function (v) { return Y0 - v * ys; };
+    // evre bantları
+    if (mod === 'tek') {
+      var u = m.u[0], ev = [['gizli', u, u + 10, '#FFF4C2', 'Gizli evre'], ['kasilma', u + 10, u + 50, '#FAD9D5', 'Kasılma evresi'], ['gevseme', u + 50, u + 100, '#DCEBFA', 'Gevşeme evresi']];
+      ev.forEach(function (e) {
+        var on = evre === e[0];
+        s += '<rect x="' + X(e[1]) + '" y="' + (Y0 - YH - 8) + '" width="' + (X(e[2]) - X(e[1])) + '" height="' + (YH + 8) + '" fill="' + e[3] + '" opacity="' + (evre && !on ? .35 : 1) + '"' + (on ? ' stroke="#7B3FA0" stroke-width="3"' : '') + '/>';
+      });
+      s += '<text class="et" x="' + X(u + 5) + '" y="' + (Y0 - YH - 16) + '" font-size="16" text-anchor="middle">Gizli</text>';
+      s += '<text class="et" x="' + X(u + 30) + '" y="' + (Y0 - YH - 16) + '" font-size="16" text-anchor="middle">Kasılma evresi</text>';
+      s += '<text class="et" x="' + X(u + 75) + '" y="' + (Y0 - YH - 16) + '" font-size="16" text-anchor="middle">Gevşeme evresi</text>';
+    }
+    // eksenler
+    s += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + (X1 + 10) + '" y2="' + Y0 + '" stroke="#333" stroke-width="2.5"/><line x1="' + X0 + '" y1="' + Y0 + '" x2="' + X0 + '" y2="' + (Y0 - YH - 30) + '" stroke="#333" stroke-width="2.5"/>';
+    s += '<text x="' + (X0 - 14) + '" y="' + (Y0 - YH / 2) + '" font-size="16" fill="#333" text-anchor="middle" transform="rotate(-90 ' + (X0 - 14) + ' ' + (Y0 - YH / 2) + ')">Kasılma miktarı</text>';
+    s += '<text x="' + ((X0 + X1) / 2) + '" y="' + (Y0 + 52) + '" font-size="16" fill="#333" text-anchor="middle">Zaman (milisaniye)</text>';
+    for (var t = 0; t <= m.T; t += (m.T > 600 ? 100 : m.T > 200 ? 50 : 20)) {
+      s += '<line x1="' + X(t) + '" y1="' + Y0 + '" x2="' + X(t) + '" y2="' + (Y0 + 6) + '" stroke="#333"/><text x="' + X(t) + '" y="' + (Y0 + 24) + '" font-size="13" fill="#555" text-anchor="middle">' + t + '</text>';
+    }
+    // uyaranlar
+    m.u.forEach(function (u) { s += '<path d="M' + X(u) + ' ' + (Y0 - 2) + ' l-6 -14 h12 z" fill="#C0392B"/>'; });
+    s += '<path d="M' + (X1 - 100) + ' 26 l-6 -14 h12 z" fill="#C0392B"/><text x="' + (X1 - 88) + '" y="24" font-size="15" fill="#333">: Uyaran</text>';
+    // eğri
+    var tSon = m.T * p, d = '';
+    for (var tt = 0; tt <= tSon; tt += m.T / 600) d += (d ? ' L' : 'M') + X(tt).toFixed(1) + ' ' + Y(deger(tt, m)).toFixed(1);
+    s += '<path d="' + d + '" fill="none" stroke="#7B3FA0" stroke-width="4" stroke-linejoin="round"/>';
+    if (mod === 'merdiven') s += '<text class="et" x="' + X(70) + '" y="' + (Y(.5) - 14) + '" font-size="15" text-anchor="middle">ilk kasılma</text>';
+    if (mod === 'tetanus' && p > .7) s += '<text class="et" x="' + X(170) + '" y="' + (Y(2.2) - 12) + '" font-size="17" text-anchor="middle" style="fill:#7B3FA0">Fizyolojik tetanus: kas gevşeyemiyor</text>';
+    if ((mod === 'tek' || mod === 'seyrek') && p > .99) s += '<text class="et" x="' + X(m.u[0] + 30) + '" y="' + (Y(1) - 12) + '" font-size="15" text-anchor="middle">tek kas sarsı</text>';
+    svg.innerHTML = s;
+  }
+  var YAZI = {
+    tek: '<b>Tek uyarı:</b> Kas teli bir kez kasılıp gevşedi ve eski hâline döndü: bu bir <b>kas sarsıdır</b>. Aşağıdan evreleri seç.',
+    seyrek: '<b>Aralıklı uyarılar:</b> Her uyarı arasında kas tamamen gevşeyecek kadar zaman var. Üç ayrı kas sarsı oluştu; kas her sarsıdan sonra bir sonraki uyartıya kadar dinlenir.',
+    sik: '<b>Sık uyarılar:</b> Kas bir önceki kasılmadan tam gevşeyemeden yeniden uyarıldı; kasılmalar üst üste bindi ve büyüdü.',
+    tetanus: '<b>Çok sık uyarılar:</b> Kas gevşeme sürecini tamamlayamadı ve uyarılar sürdükçe kasılı kaldı. Bu durum <b>fizyolojik tetanustur</b>. Uyarılar bitince kas gevşer.',
+    merdiven: '<b>Merdiven etkisi:</b> Uzun dinlenmeden sonra kasın ilk kasılmaları zayıftır; ardışık kas sarsılarında kasılma kuvveti basamak basamak artar. Başlangıçtaki kuvvet, birkaç on sarsı sonrakinin ancak yarısı kadardır (s. 105).'
+  };
+  var EVRE = {
+    gizli: '<b>Gizli evre:</b> Kasın uyarıldığı an ile kasılmaya başladığı an arasındaki süredir. Grafikte uyarı geldi ama eğri henüz yükselmiyor (s. 103).',
+    kasilma: '<b>Kasılma evresi:</b> Kasılmanın başladığı an ile gevşeme başlangıcına kadar geçen süredir. Eğri yükseliyor (s. 103).',
+    gevseme: '<b>Gevşeme evresi:</b> Kasın gevşemeye başladığı an ile tekrar eski hâline dönmesine kadar geçen süredir. Eğri iniyor (s. 103).'
+  };
+  function oynat() { if (anim) anim.dur(); anim = animasyon(mod === 'tek' ? 1400 : 2400, ciz); }
+  seritBagla('#sarsi-mod', function (k) {
+    mod = k; evre = null;
+    document.querySelectorAll('#evre-ser button').forEach(function (b) { b.classList.remove('on'); });
+    $('#evre-ser').hidden = mod !== 'tek';
+    $('#sarsi-kd').hidden = mod !== 'sik';
+    $('#sarsi-yazi').innerHTML = YAZI[k];
+    oynat();
+  });
+  seritBagla('#evre-ser', function (k) { evre = k; $('#sarsi-yazi').innerHTML = EVRE[k]; ciz(1); });
+  ADIM_AC.sarsi = function () { if (!svg.innerHTML) seritTikla('#sarsi-mod', 'tek'); };
+})();
+sorulariKur('#sarsi-sorular', [
+  { gor: ['sarsi', '#svg-sarsi', '#sarsi-mod button[data-k="tek"]'], s: 'Kasın uyarıldığı an ile kasılmaya başladığı an arasındaki süreye ne denir?', c: ['Gizli evre', 'Kasılma evresi', 'Gevşeme evresi', 'Kas tonusu'], d: 0,
+    a: 'Gizli evre, kasın uyarıldığı an ile kasılmaya başladığı an arasındaki süredir (s. 103).' },
+  { gor: ['sarsi', '#merdiven-kutu'], s: 'Bayılan bir kişide kasların hafif kasılı durumunu kaybetmesi neyin ortadan kalktığını gösterir?', c: ['Fizyolojik tetanusun', 'Kas tonusunun', 'Merdiven etkisinin', 'Eşik şiddetinin'], d: 1,
+    a: 'Bilinç açıkken iskelet kaslarının hafif kasılı olmasına kas tonusu denir; kişi bayıldığında kas tonusu ortadan kalkar (s. 104).' }
+]);
+
+/* =====================================================================
+   4. KASIN YAPISI
+   ===================================================================== */
+(function () {
+  var Y = [
+    { k: 'kemik', ad: 'Kemik', n: [[11.6, 59.2]], b: 'Kaslar kemiklere bağlanır; kas kasılınca kemiği çeker ve hareket oluşur. Kemik ve kas birlikte kaldıraç gibi çalışır (<a href="../destek-ve-hareket/#kaldirac">Destek ve Hareket</a>).' },
+    { k: 'tendon', ad: 'Tendon', n: [[11.9, 32]], b: 'Kası kemiğe bağlayan sağlam bağ doku yapısı. Kas kısalınca kuvveti tendon kemiğe iletir (<a href="../destek-ve-hareket/#kas">Destek ve Hareket</a>).' },
+    { k: 'kas', ad: 'Kas', n: [[25.9, 35.6]], b: 'Çizgili kas lifli bir yapıya sahiptir. <b>Kasın kasılması onu oluşturan liflerin kasılmalarının toplamıdır</b> (s. 103).' },
+    { k: 'demet', ad: 'Kas demeti', kd: true, n: [[36.4, 40.6]], b: 'Kas lifleri bağ doku kılıflarıyla demetler hâlinde bir arada tutulur; kas, bu demetlerden oluşur. <b>Kitapta adı geçmez, ezberlenmez.</b>' },
+    { k: 'lif', ad: 'Kas lifi (kas hücresi)', n: [[48.1, 49.4]], b: 'Çizgili kaslar, kas lifi adı verilen <b>uzun ve silindirik</b> hücrelerden oluşur. Kas lifleri <b>çok çekirdekli</b> yapıya sahiptir (s. 104).' },
+    { k: 'cekirdek', ad: 'Çekirdek', n: [[46.6, 59.7]], b: 'Bir kas lifinde çok sayıda çekirdek bulunur: kas lifleri <b>çok çekirdeklidir</b> (s. 104).' },
+    { k: 'sarkolemma', ad: 'Sarkolemma', n: [[54.4, 46.7]], b: 'Kas lifinin (kas hücresinin) <b>hücre zarı</b>. Kitapta Görsel 1.10.6’da adı geçer. Motor sinirden gelen uyarı bu zarda <b>elektriksel bir değişim</b> oluşturur (s. 105).' },
+    { k: 'mitokondri', ad: 'Mitokondri', n: [[51.8, 62.6]], b: 'Oksijenli solunumla <b>ATP</b> üretir. Kasılma için gereken enerjinin büyük bölümü buradan sağlanır (<a href="#" data-git2="enerji">Kasın enerjisi</a>).' },
+    { k: 'kilcal', ad: 'Kılcal damar', n: [[54.1, 68.3]], b: 'Kas liflerine <b>oksijen ve glikoz</b> getirir; kasta oluşan <b>laktat</b> kana buradan geçer (s. 105).' },
+    { k: 'miyofibril', ad: 'Miyofibril', n: [[66.3, 58.9]], b: 'Kas liflerinin içinde <b>kasılmayı sağlayan özel yapılar</b>. Bir kas lifi çok sayıda miyofibrilin bir araya gelmesiyle oluşur. Miyofibriller <b>aktin ve miyozin ipliklerinden</b> meydana gelir (s. 104).' },
+    { k: 'sarkomer', ad: 'Sarkomer', n: [[84.4, 72.8], [78.9, 68.6], [90.2, 70.2]], b: 'İki <b>Z çizgisi</b> arasındaki bölüm sarkomer olarak adlandırılır ve <b>kasların en küçük kasılma birimidir</b> (s. 104). Bir miyofibrilde çok sayıda sarkomer art arda dizilir.' }
+  ];
+  $('#yapi-ser').innerHTML = Y.map(function (y) { return '<button data-k="' + y.k + '"' + (y.kd ? ' class="kd-dugme"' : '') + '>' + y.ad + '</button>'; }).join('');
+  seritBagla('#yapi-ser', function (k) {
+    var y = Y.filter(function (x) { return x.k === k; })[0];
+    document.querySelectorAll('#yapi-kap .halkaci').forEach(function (h) { h.remove(); });
+    y.n.forEach(function (n) { var h = document.createElement('span'); h.className = 'halkaci'; h.style.left = n[0] + '%'; h.style.top = n[1] + '%'; $('#yapi-kap').appendChild(h); });
+    var d = $('#yapi-detay'); d.classList.toggle('kd', !!y.kd);
+    d.innerHTML = '<h3>' + y.ad + '</h3>' + y.b;
+    d.querySelectorAll('[data-git2]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); adimaGit(a.dataset.git2); }); });
+  });
+
+  // büyükten küçüğe sıralama
+  var SIRA = ['Kas', 'Kas lifi', 'Miyofibril', 'Sarkomer', 'Aktin ve miyozin iplikleri'];
+  var sira = 0;
+  function siraKur() {
+    sira = 0; $('#sira-hedef').innerHTML = '';
+    $('#sira-havuz').innerHTML = karisik(SIRA).map(function (x) { return '<button>' + x + '</button>'; }).join('');
+    $('#sira-durum').className = 'durum'; $('#sira-durum').textContent = 'İlk olarak en büyük yapıyı seç.';
+    document.querySelectorAll('#sira-havuz button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.textContent === SIRA[sira]) {
+          $('#sira-hedef').insertAdjacentHTML('beforeend', (sira ? '<i>→</i>' : '') + '<span>' + SIRA[sira] + '</span>');
+          b.remove(); sira++;
+          if (sira === SIRA.length) {
+            $('#sira-durum').className = 'durum iyi';
+            $('#sira-durum').innerHTML = '✓ Doğru sıra. Kas, kas liflerinden; kas lifi miyofibrillerden; miyofibril art arda dizilmiş sarkomerlerden; sarkomer de aktin ve miyozin ipliklerinden oluşur. <button class="dugme" id="sira-tekrar" style="margin-left:6px">Yeniden dene</button>';
+            $('#sira-tekrar').addEventListener('click', siraKur);
+          } else $('#sira-durum').textContent = 'Güzel. Sıradaki daha küçük yapıyı seç.';
+        } else {
+          b.classList.remove('titre'); void b.offsetWidth; b.classList.add('titre');
+          $('#sira-durum').className = 'durum kotu';
+          $('#sira-durum').textContent = '“' + b.textContent + '” şimdi değil. ' + (sira ? '“' + SIRA[sira - 1] + '” yapısının içinde ne bulunur?' : 'En büyük yapı hangisi?');
+        }
+      });
+    });
+  }
+  siraKur();
+})();
+
+/* =====================================================================
+   5. SARKOMER BANTLARI
+   ===================================================================== */
+(function () {
+  var B = [
+    { k: 'Z', ad: 'Z çizgisi', b: 'I bandının ortasında <b>zikzak</b> biçiminde görülen kısım. Aktin iplikleri Z çizgisine tutunur. Sarkomer iki Z çizgisi arasındadır (s. 104).' },
+    { k: 'I', ad: 'I bandı', b: 'Yalnızca <b>aktin</b> ipliklerinin bulunduğu kısım. Aktin ince yapılıdır ve ışığı az kırar; bu nedenle <b>açık renkli</b> görünür (s. 104). Z çizgisi I bandının ortasındadır; bu yüzden bir sarkomerin iki ucunda yarımşar I bandı görülür.' },
+    { k: 'A', ad: 'A bandı', b: 'Miyozin ipliklerinin boyu kadar olan bölge. Hem aktin hem miyozinin bulunduğu kısımlar ışığı çok kırar, bu yüzden <b>koyu renkli</b> görünür (s. 104).' },
+    { k: 'H', ad: 'H bandı', b: 'A bandının ortasında <b>yalnızca miyozin</b> ipliklerinin bulunduğu kısım (s. 104).' },
+    { k: 'sarkomer', ad: 'Sarkomer', b: 'İki Z çizgisi arasındaki bölüm; <b>kasların en küçük kasılma birimidir</b> (s. 104).' },
+    { k: 'aktin', ad: 'Aktin ipliği', b: '<b>İnce</b> yapılı iplik; Z çizgisine tutunur. Kitaptaki şemada mavi çizilir (s. 104).' },
+    { k: 'miyozin', ad: 'Miyozin ipliği', b: '<b>Kalın</b> yapılı iplik; sarkomerin ortasında durur. Üzerindeki küçük çıkıntılar (başlar) kasılmada aktine bağlanır. Kitaptaki şemada turuncu çizilir (s. 104).' }
+  ];
+  $('#bant-ser').innerHTML = B.map(function (x) { return '<button data-k="' + x.k + '">' + x.ad + '</button>'; }).join('');
+  function ciz(v) { $('#svg-bant').innerHTML = SK_DEFS + sarkomerSVG(0, { vurgu: v }); }
+  seritBagla('#bant-ser', function (k) { var x = B.filter(function (y) { return y.k === k; })[0]; ciz(k); $('#bant-detay').innerHTML = '<h3>' + x.ad + '</h3>' + x.b; });
+  ciz(null);
+  siniflayici('#sinif-bant', '#sinif-bant-puan', [
+    ['I bandı (açık renkli bölge)', 'a', 'I bandında yalnızca aktin iplikleri bulunur (s. 104).'],
+    ['H bandı', 'm', 'H bandı A bandının ortasında yalnızca miyozin ipliklerinin bulunduğu kısımdır (s. 104).'],
+    ['A bandının H bandı dışında kalan koyu kısmı', 'am', 'Hem aktin hem miyozinin bulunduğu bölgeler ışığı çok kırar, koyu görünür (s. 104).'],
+    ['Z çizgisinin hemen iki yanı', 'a', 'Z çizgisi I bandının ortasındadır; iki yanında yalnızca aktin iplikleri bulunur.']
+  ], [['a', 'Yalnız aktin'], ['m', 'Yalnız miyozin'], ['am', 'Aktin ve miyozin']]);
+})();
+
+/* =====================================================================
+   6. KAYAN İPLİKLER
+   ===================================================================== */
+var kayK = 0;
+(function () {
+  var anim = null, g0 = skOlcu(0);
+  var OLCU = [
+    ['sark', 'Sarkomer', '#7B3FA0'], ['I', 'I bandı', '#1565C0'], ['H', 'H bandı', '#B08900'], ['A', 'A bandı', '#8A4B2E'], ['aktin', 'Aktin ipliği', AKTIN], ['miyozin', 'Miyozin ipliği', MIYOZIN]
+  ];
+  $('#kay-olcu').innerHTML = OLCU.map(function (o) {
+    return '<div class="olcu-s"><span class="ad">' + o[1] + '</span><span class="cubuk"><i id="ol-' + o[0] + '" style="background:' + o[2] + '"></i><b style="left:' + (g0[o[0]] / g0.sark * 100) + '%"></b></span><span class="dg" id="dg-' + o[0] + '"></span></div>';
+  }).join('');
+  function kasButun(k) {
+    var a = 190 - 45 * k, ry = 8550 / a, cx = 250, cy = 92;   // a·ry sabit: alan (hacim) korunur
+    var s = '<rect x="10" y="' + (cy - 7) + '" width="' + (cx - a + 6) + '" height="14" rx="7" fill="#E9DDC4"/>';
+    s += '<rect x="' + (cx + a - 6) + '" y="' + (cy - 7) + '" width="' + (490 - cx - a + 6) + '" height="14" rx="7" fill="#E9DDC4"/>';
+    s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + (ry * .62) + '" fill="#D9675A" stroke="#8C3B30" stroke-width="3"/>';
+    for (var i = -3; i <= 3; i++) s += '<path d="M' + (cx - a + 14) + ' ' + cy + ' Q ' + cx + ' ' + (cy + i * ry * .16) + ' ' + (cx + a - 14) + ' ' + cy + '" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>';
+    s += '<text class="et" x="' + cx + '" y="188" font-size="16" text-anchor="middle">tendon · kas · tendon</text>';
+    $('#svg-kas-butun').innerHTML = s;
+    $('#kas-butun-yazi').innerHTML = k < .02 ? 'Kas gevşek. Kaydırıcıyı sürükle: kas kısalırken kalınlaşır.' : 'Kas kısalırken kalınlaşır: <b>hacmi ve kütlesi değişmez</b> (s. 104).';
+  }
+  function perde(k) {
+    var m = skOlcu(k), acik = (m.h - SK.hK) / (SK.hG - SK.hK); // 1 açık, 0 kapalı
+    var s = '<rect x="80" y="30" width="840" height="150" rx="6" fill="#DDEBF7" stroke="#9DB3C8" stroke-width="3"/>';
+    s += '<line x1="60" y1="22" x2="940" y2="22" stroke="#6b5a45" stroke-width="8" stroke-linecap="round"/>';
+    var w = 420 - 300 * acik;
+    [[80, 1], [920, -1]].forEach(function (p) {
+      var x0 = p[0], x1 = p[0] + p[1] * w;
+      var a = Math.min(x0, x1), bb = Math.max(x0, x1), d = '';
+      for (var x = a; x < bb; x += 24) d += '<rect x="' + x + '" y="26" width="12" height="160" fill="#B5674C" opacity=".85"/><rect x="' + (x + 12) + '" y="26" width="12" height="160" fill="#C9805F" opacity=".85"/>';
+      s += d;
+    });
+    s += '<text class="et" x="500" y="114" font-size="19" text-anchor="middle">' + (acik > .6 ? 'Perde açık ↔ gevşek sarkomer' : acik < .15 ? 'Perde kapandı ↔ kasılmış sarkomer' : 'Perde kapanıyor…') + '</text>';
+    $('#svg-perde').innerHTML = s;
+  }
+  window.kayCiz = function (k) {
+    kayK = k;
+    $('#svg-kayan').innerHTML = SK_DEFS + sarkomerSVG(k, { kopru: k > 0 && k < 1 && anim !== null });
+    var m = skOlcu(k);
+    OLCU.forEach(function (o) {
+      $('#ol-' + o[0]).style.width = (m[o[0]] / g0.sark * 100) + '%';
+      var fark = m[o[0]] - g0[o[0]], dgS = $('#dg-' + o[0]);
+      if (Math.abs(fark) < 1) { dgS.textContent = '= değişmez'; dgS.className = 'dg deg'; }
+      else { dgS.textContent = o[0] === 'sark' ? '↓ kısalır' : '↓ daralır'; dgS.className = 'dg dar'; }
+    });
+    kasButun(k); perde(k);
+    $('#kay-k').value = Math.round(k * 100);
+  };
+  function git(hedef) {
+    if (anim) anim.dur();
+    var bas = kayK;
+    anim = animasyon(1800 * Math.abs(hedef - bas) + 1, function (p) { kayCiz(bas + (hedef - bas) * yumusak(p)); }, function () { anim = null; kayCiz(hedef); });
+  }
+  $('#kay-kasil').addEventListener('click', function () { git(1); });
+  $('#kay-gevse').addEventListener('click', function () { git(0); });
+  $('#kay-k').addEventListener('input', function () { if (anim) { anim.dur(); anim = null; } kayCiz(this.value / 100); });
+  kayCiz(0);
+})();
+sorulariKur('#kayan-sorular', [
+  { gor: ['kayan', '#kay-olcu'], s: 'Kas kasılırken boyu <u>değişmeyen</u> bant hangisidir?', c: ['I bandı', 'H bandı', 'A bandı', 'Sarkomer'], d: 2,
+    a: 'Kasılmada A bandının boyu değişmez; H ve I bandı daralır, sarkomer kısalır (s. 104).' },
+  { gor: ['kayan', '#perde-kart'], s: 'Perde modelinde perdenin ortada kapanması sarkomerde hangi olaya karşılık gelir?', c: ['Sarkomerin uzamasına', 'Sarkomerin kısalmasına', 'Miyozinin kısalmasına', 'A bandının daralmasına'], d: 1,
+    a: 'Kitaptaki perde benzetmesine göre perdenin iki ucundan çekilerek ortada kapanması sarkomerin kısalmasına karşılık gelir (s. 137).' }
+]);
+
+/* =====================================================================
+   7. KASILMA NASIL BAŞLAR
+   ===================================================================== */
+(function () {
+  var A = [
+    { ad: 'Dinlenme', ca: 'sr', k: 0, y: '<b>Kas dinleniyor.</b> Ca²⁺ iyonları kas hücresinin sarkoplazmik retikulumunda depolanmış durumda. Aktin ve miyozin birbirine bağlı değil.' },
+    { ad: '1. Uyarı', ca: 'sr', k: 0, sinir: 1, y: '<b>1.</b> Kasılmanın başlaması için önce <b>motor sinirden</b> kas hücresine bir uyarı gelir (s. 105).' },
+    { ad: '2. Zarda değişim', ca: 'sr', k: 0, sinir: 1, zar: 1, y: '<b>2.</b> Bu uyarı kas hücresinin zarında <b>elektriksel bir değişim</b> oluşturur (s. 105).' },
+    { ad: '3. Ca²⁺ serbest', ca: 'dis', k: 0, zar: 1, y: '<b>3.</b> Sarkoplazmik retikulumda depolanmış <b>Ca²⁺ iyonları serbest kalarak sitoplazmaya geçer</b> (s. 105).' },
+    { ad: '4. Bağlanma', ca: 'bag', k: 0, kopru: 1, y: '<b>4.</b> Serbest kalan Ca²⁺ iyonları <b>aktin ve miyozin iplikleri arasına girerek</b> onların birbirine bağlanmasını sağlar (s. 105). Kırmızı çıkıntılar miyozinin aktine bağlanan başlarıdır.' },
+    { ad: '5. Kayma', ca: 'bag', k: .85, kopru: 1, atp: 1, y: '<b>5.</b> Böylece iplikler kayar, kas kısalır ve <b>kasılma</b> gerçekleşir (s. 105). Aktinin miyozin üzerinde kayması için <b>enerji (ATP) harcanır</b> (s. 104).' },
+    { ad: '6. Ca²⁺ geri döner', ca: 'sr', k: .85, atp: 1, geri: 1, y: '<b>6.</b> Kasılmanın tamamlanmasından sonra Ca²⁺ iyonları <b>aktif taşıma</b> ile sarkoplazmik retikuluma geçer. Aktif taşımada da ATP harcanır (s. 105).' },
+    { ad: '7. Gevşeme', ca: 'sr', k: 0, y: '<b>7.</b> Ca²⁺ geri taşınınca aktin ile miyozin arasındaki bağlar çözülür, iplikler kayarak uzaklaşır ve <b>kas gevşer</b> (s. 105).' }
+  ];
+  var adim = 0, onceki = A[0], anim = null, oto = null;
+  var GX = 140, GY = 210, GS = .72; // sarkomerin yeri
+  var N = 16;
+  function srPoz(i) { return [150 + i * 46 + (i % 2) * 10, 155 + (i % 3 - 1) * 9]; }
+  function disPoz(i) { return [160 + i * 44, 195 + (i % 2) * 8]; }
+  function bagPoz(i, k) {
+    var m = skOlcu(k), sol = i % 2 === 0, sira = Math.floor(i / 2) % 4;
+    var y = [115, 145, 175, 205, 235][sira % 4 + (sira > 1 ? 1 : 0)] || 175;
+    var a = Math.max(SK.cx - SK.M, m.zL + 20), b = Math.min(m.zL + SK.L, SK.cx - 30);
+    var x = a + ((Math.floor(i / 8) + .5) / 2) * Math.max(b - a, 10);
+    if (!sol) x = 2 * SK.cx - x;
+    return [GX + x * GS, GY + y * GS];
+  }
+  function caPoz(i, d, k) { return d === 'sr' ? srPoz(i) : d === 'dis' ? disPoz(i) : bagPoz(i, k); }
+  function ciz(p) {
+    var a = A[adim], o = onceki, q = yumusak(p);
+    var k = o.k + (a.k - o.k) * q, s = SK_DEFS;
+    s += '<rect x="20" y="96" width="960" height="374" rx="18" fill="#FBEDEA"/>';
+    s += '<text class="et" x="960" y="460" font-size="16" text-anchor="end">Sitoplazma</text>';
+    // zar
+    var zarParla = (o.zar ? 1 : 0) * (1 - q) + (a.zar ? 1 : 0) * q;
+    s += '<rect x="20" y="92" width="960" height="12" rx="6" fill="' + (zarParla > .05 ? '#F2C94C' : '#C77B6B') + '"/>';
+    if (zarParla > .05) s += '<rect x="20" y="86" width="960" height="24" rx="12" fill="#F2C94C" opacity="' + (.35 * zarParla) + '"/>';
+    s += '<text class="et" x="980" y="84" font-size="16" text-anchor="end">Kas hücresinin zarı</text>';
+    // motor sinir
+    var sinirParla = a.sinir ? 1 : 0;
+    s += '<path d="M60 0 C 90 40 140 50 180 72 L 200 84" fill="none" stroke="' + (sinirParla ? '#F2B705' : '#C9A227') + '" stroke-width="' + (sinirParla ? 12 : 9) + '" stroke-linecap="round"/>';
+    s += '<ellipse cx="205" cy="80" rx="26" ry="11" fill="' + (sinirParla ? '#F2B705' : '#C9A227') + '"/>';
+    s += '<text class="et" x="235" y="40" font-size="17">Motor sinirin ucu</text>';
+    if (a.sinir && adim === 1) { var t = q, px = 60 + 140 * t, py = 0 + 80 * t; s += '<circle cx="' + px + '" cy="' + py + '" r="10" fill="#FFF59D" stroke="#F2B705" stroke-width="3"/>'; }
+    // SR
+    s += '<rect x="110" y="132" width="780" height="44" rx="22" fill="#D6E0EF" stroke="#7E93B8" stroke-width="3"/>';
+    s += '<text class="et" x="500" y="128" font-size="16" text-anchor="middle">Sarkoplazmik retikulum (SR)</text>';
+    if (a.geri) s += '<text class="et" x="905" y="200" font-size="15" text-anchor="end" style="fill:#B03A2E">aktif taşıma (ATP)</text>';
+    // sarkomer
+    s += '<g transform="translate(' + GX + ' ' + GY + ') scale(' + GS + ')">' + sarkomerSVG(k, { etiket: false, kopru: a.kopru && (o.kopru || q > .6) }) + '</g>';
+    s += '<text class="et" x="' + (GX + SK.cx * GS) + '" y="' + (GY + 300 * GS + 16) + '" font-size="16" text-anchor="middle">Miyofibrilde bir sarkomer</text>';
+    if (a.atp) s += '<text class="et" x="' + (GX + SK.cx * GS) + '" y="' + (GY + 30) + '" font-size="17" text-anchor="middle" style="fill:#B03A2E">ATP → ADP + enerji</text>';
+    // Ca2+
+    for (var i = 0; i < N; i++) {
+      var p0 = caPoz(i, o.ca, o.k), p1 = caPoz(i, a.ca, k);
+      var x = p0[0] + (p1[0] - p0[0]) * q, y = p0[1] + (p1[1] - p0[1]) * q;
+      s += '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#2E9E5B" stroke="#fff" stroke-width="2"/>';
+    }
+    s += '<circle cx="40" cy="455" r="9" fill="#2E9E5B" stroke="#fff" stroke-width="2"/><text class="et" x="56" y="461" font-size="16">Ca²⁺</text>';
+    $('#svg-bas').innerHTML = s;
+  }
+  function git(n, animli) {
+    onceki = A[adim]; adim = Math.max(0, Math.min(A.length - 1, n));
+    document.querySelectorAll('#bas-ser button').forEach(function (b, i) { b.classList.toggle('on', i === adim); });
+    $('#bas-yazi').innerHTML = A[adim].y;
+    $('#bas-geri').disabled = adim === 0; $('#bas-ileri').disabled = adim === A.length - 1;
+    if (anim) anim.dur();
+    if (animli === false) { onceki = A[adim]; ciz(1); } else anim = animasyon(1100, ciz);
+  }
+  $('#bas-ser').innerHTML = A.map(function (a, i) { return '<button data-k="' + i + '">' + a.ad + '</button>'; }).join('');
+  document.querySelectorAll('#bas-ser button').forEach(function (b, i) { b.addEventListener('click', function () { if (oto) { clearInterval(oto); oto = null; } git(i); }); });
+  $('#bas-geri').addEventListener('click', function () { if (oto) { clearInterval(oto); oto = null; } git(adim - 1); });
+  $('#bas-ileri').addEventListener('click', function () { if (oto) { clearInterval(oto); oto = null; } git(adim + 1); });
+  $('#bas-oynat').addEventListener('click', function () {
+    if (oto) clearInterval(oto);
+    adim = 0; onceki = A[0]; git(0, false);
+    oto = setInterval(function () { if (adim >= A.length - 1) { clearInterval(oto); oto = null; return; } git(adim + 1); }, AZ ? 800 : 2600);
+  });
+  git(0, false);
+})();
+sorulariKur('#bas-sorular', [
+  { gor: ['baslangic', '#bas-kart'], s: 'Kasılmanın başlaması için gereken Ca²⁺ iyonları kas hücresinde nerede depolanır?', c: ['Çekirdekte', 'Mitokondride', 'Sarkoplazmik retikulumda', 'Hücre zarının dışında'], d: 2,
+    a: 'Ca²⁺ iyonları kas hücresinin sarkoplazmik retikulumunda depolanmıştır; uyarıyla serbest kalarak sitoplazmaya geçer (s. 105).' },
+  { gor: ['baslangic', '#bas-kart'], s: 'Ca²⁺ iyonları kasılmadan sonra sarkoplazmik retikuluma geri taşınamasaydı ne olurdu?', c: ['Kas gevşeyemezdi', 'Kas hiç kasılmazdı', 'Miyozin iplikleri kısalırdı', 'A bandı daralırdı'], d: 0,
+    a: 'Kas, Ca²⁺ iyonları aktif taşıma ile sarkoplazmik retikuluma geçince gevşer (s. 105). Ca²⁺ sitoplazmada kalırsa aktin ve miyozin bağlı kalır, kas gevşeyemez.' }
+]);
+
+/* =====================================================================
+   8. KASIN ENERJİSİ
+   ===================================================================== */
+(function () {
+  var C = [['ihtiyac', 'ATP ihtiyacı', '#7B3FA0'], ['oks', 'Oksijenli solunum', '#2E7D3A'], ['ferm', 'Laktik asit fermantasyonu', '#C0392B'], ['h', 'H⁺ (asitlik, yorgunluk)', '#B08900'], ['isi', 'Isı üretimi', '#E67E22']];
+  var D = {
+    dinlenme: { v: [12, 95, 3, 5, 12], y: '<h3>Dinlenme</h3>Kasın enerji ihtiyacı az; kana gelen oksijen yeterli. ATP’nin neredeyse tamamı <b>oksijenli solunumla</b> üretilir. Kas tonusu için bile az miktarda enerji harcanır.' },
+    hafif: { v: [40, 92, 8, 15, 40], y: '<h3>Hafif egzersiz</h3>Enerji ihtiyacı arttı ama kan, kasa yeterli oksijeni yetiştirebiliyor. ATP’nin büyük bölümü yine <b>oksijenli solunumla</b> üretilir.' },
+    yogun: { v: [95, 45, 55, 80, 85], y: '<h3>Yoğun egzersiz</h3>Kas aktivitesi arttığında ATP üretimi için gereken glikoz yıkım hızı, <b>kasın kandan oksijen sağlama hızını aşar</b>; hücrelere yeterli oksijen ulaşamaz. Artan enerji ihtiyacını karşılamak için glikoz <b>laktik asit fermantasyonu</b> yoluyla parçalanır. H⁺ iyonlarının artması kaslarda asitliği yükseltir ve <b>geçici yorgunluk</b> oluşur (s. 105).' },
+    uzun: { v: [60, 88, 12, 45, 70], y: '<h3>Uzun süren egzersiz</h3>Kas faaliyetinin süresi uzadığında enerji gereksinimi <b>daha dengeli</b> hâle gelir ve kullanılan enerjinin <b>büyük bölümü oksijenli solunumla</b> sağlanır. Glikozun parçalanması sırasında ATP ile birlikte <b>ısı</b> da açığa çıkar; bu ısı vücut sıcaklığının korunmasına katkı sağlayarak <b>homeostaziyi</b> destekler (s. 105).' }
+  };
+  function kelime(v) { return v < 20 ? 'çok az' : v < 45 ? 'az' : v < 70 ? 'orta' : v < 88 ? 'çok' : 'çok fazla'; }
+  $('#en-cubuk').innerHTML = C.map(function (c) { return '<div class="s"><span class="ad">' + c[1] + '</span><span class="c"><i id="ec-' + c[0] + '" style="width:0;background:' + c[2] + '"></i></span><span class="d" id="ed-' + c[0] + '"></span></div>'; }).join('');
+  seritBagla('#en-ser', function (k) {
+    var d = D[k];
+    C.forEach(function (c, i) { $('#ec-' + c[0]).style.width = d.v[i] + '%'; $('#ed-' + c[0]).textContent = kelime(d.v[i]); });
+    $('#en-detay').innerHTML = d.y;
+    laktat(k === 'yogun' ? 1 : k === 'uzun' ? .5 : 0);
+  });
+  function laktat(g) {
+    var s = '<defs><marker id="lk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker></defs>';
+    var kutu = function (x, y, w, h, renk, b1, b2) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + renk + '" stroke="#555" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 - (b2 ? 4 : -6)) + '" font-size="18" font-weight="700" text-anchor="middle" fill="#1b2420">' + b1 + '</text>' + (b2 ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 18) + '" font-size="14" text-anchor="middle" fill="#333">' + b2 + '</text>' : ''); };
+    var ok = function (x1, y1, x2, y2, yazi, kal) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#555" stroke-width="' + (kal || 3) + '" marker-end="url(#lk)"/>' + (yazi ? '<text class="et" x="' + ((x1 + x2) / 2) + '" y="' + ((y1 + y2) / 2 + (y2 < y1 ? -14 : -8)) + '" font-size="14" text-anchor="middle">' + yazi + '</text>' : ''); };
+    var op = .35 + .65 * g;
+    s += '<g opacity="' + op + '">';
+    s += kutu(20, 70, 200, 90, '#FAD9D5', 'Kas hücresi', 'glikoz → laktik asit → laktat');
+    s += ok(222, 115, 318, 115, 'kana geçer');
+    s += kutu(320, 80, 140, 70, '#F7C6C6', 'Kan');
+    s += ok(462, 102, 598, 66, 'çoğunlukla', 6);
+    s += ok(462, 128, 600, 178, 'daha az', 2);
+    s += kutu(602, 25, 160, 66, '#F1D7B5', 'Karaciğer');
+    s += kutu(602, 150, 160, 66, '#E7D3E8', 'Böbrek');
+    s += ok(764, 58, 818, 100, '');
+    s += ok(764, 183, 818, 140, '');
+    s += kutu(820, 85, 160, 70, '#DFF0D8', 'Glikoz', 'yeniden kullanılır');
+    s += '</g>';
+    s += '<text class="et" x="900" y="190" font-size="14" text-anchor="middle">glikoz fazlası →</text><text class="et" x="900" y="210" font-size="14" text-anchor="middle">glikojen (karaciğer ve kaslar)</text>';
+    if (g < .3) s += '<text class="et" x="20" y="230" font-size="15">Bu durumda fermantasyon az; laktat da az oluşur.</text>';
+    $('#svg-laktat').innerHTML = s;
+  }
+  document.querySelectorAll('#yanlis-bilinen [data-git2]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); adimaGit(a.dataset.git2); }); });
+  ADIM_AC.enerji = function () { if (!document.querySelector('#en-ser button.on')) seritTikla('#en-ser', 'yogun'); };
+})();
+sorulariKur('#enerji-sorular', [
+  { gor: ['enerji', '#laktat-kart'], s: 'Kas hücrelerinden kana geçen laktat çoğunlukla nerede yeniden glikoza çevrilir?', c: ['Karaciğerde', 'Böbreklerde', 'Kalpte', 'Akciğerlerde'], d: 0,
+    a: 'Laktat çoğunlukla karaciğerde, daha az oranda da böbreklerde tekrar glikoza çevrilir (s. 105).' },
+  { gor: ['enerji', '#yanlis-bilinen'], s: 'Egzersizden sonraki günlerde ortaya çıkan kas ağrılarının sebebi nedir?', c: ['Kasta laktat birikmesi', 'Kas liflerinin hasar alması', 'Kas tonusunun kaybolması', 'Ca²⁺ eksikliği'], d: 1,
+    a: 'Bilgi kutusu: laktat bu ağrılarla bağlantılı değildir; ağrıların sebebi egzersiz sırasında kas liflerinin hasar almasıdır (s. 105).' }
+]);
+
+/* =====================================================================
+   9. EGZERSİZ VE KAS (miyogenez)
+   ===================================================================== */
+(function () {
+  var Y = {
+    embriyo: '<b>Embriyonik dönem:</b> Kas hücreleri miyogenez sürecinde oluşur. <b>Miyoblast</b> hücreleri bu süreçte bölünebilir; çok sayıda miyoblast oluşur ve kas dokusu gelişir. Sonra bu hücreler bölünme özelliğini kaybeder (s. 101).',
+    egzersiz: '<b>Yetişkin, egzersiz:</b> Yoğun egzersizde miyofibril telciklerinde mikro yırtıklar oluşur. Bu telcikler vücuttaki proteinlerle yeniden ve daha kuvvetli üretilir; kas lifi kalınlaşır. Kas büyür ama <b>hücre sayısı artmaz</b> (s. 101).',
+    hasar: '<b>Yetişkin, ağır hasar:</b> Kas hücreleri bölünemediği için ölen hücrelerin yerine yenisi gelmez. Boşluğu <b>bağ doku hücreleri</b> doldurur; bölge tam onarılamaz ve <b>yara izi</b> kalır (s. 101).'
+  };
+  function ciz(k) {
+    var s = '';
+    if (k === 'embriyo') {
+      for (var i = 0; i < 8; i++) { var x = 80 + i * 60, y = 110 + (i % 2 ? 20 : -20); s += '<ellipse cx="' + x + '" cy="' + y + '" rx="24" ry="17" fill="#F2B8A8" stroke="#8C3B30" stroke-width="2"/><circle cx="' + x + '" cy="' + y + '" r="6" fill="#7E5AA8"/>'; }
+      s += '<text class="et" x="290" y="40" font-size="17" text-anchor="middle">Miyoblastlar bölünür</text>';
+      s += '<path d="M560 110 H640" stroke="#555" stroke-width="4" marker-end="url(#mg-ok)"/>';
+      s += '<rect x="660" y="85" width="300" height="50" rx="25" fill="#D9675A" stroke="#8C3B30" stroke-width="2"/>';
+      for (var j = 0; j < 6; j++) s += '<circle cx="' + (700 + j * 45) + '" cy="110" r="6" fill="#7E5AA8"/>';
+      s += '<text class="et" x="810" y="70" font-size="17" text-anchor="middle">Kas lifi (çok çekirdekli)</text>';
+      s += '<text class="et" x="810" y="170" font-size="15" text-anchor="middle">artık bölünmez</text>';
+    } else if (k === 'egzersiz') {
+      s += '<rect x="60" y="85" width="330" height="44" rx="22" fill="#D9675A" stroke="#8C3B30" stroke-width="2"/>';
+      s += '<path d="M150 88 l10 14 l-8 8 l12 16 M250 90 l-6 12 l10 8 l-6 16" stroke="#5a1d14" stroke-width="3" fill="none"/>';
+      s += '<text class="et" x="225" y="60" font-size="17" text-anchor="middle">Mikro yırtıklar</text>';
+      s += '<path d="M420 107 H540" stroke="#555" stroke-width="4" marker-end="url(#mg-ok)"/><text class="et" x="480" y="90" font-size="15" text-anchor="middle">protein</text>';
+      s += '<rect x="570" y="72" width="370" height="70" rx="35" fill="#C9503F" stroke="#8C3B30" stroke-width="2"/>';
+      s += '<text class="et" x="755" y="56" font-size="17" text-anchor="middle">Daha kalın, daha kuvvetli kas lifi</text>';
+      s += '<text class="et" x="755" y="180" font-size="15" text-anchor="middle">hücre sayısı aynı</text>';
+    } else {
+      s += '<rect x="60" y="85" width="880" height="50" rx="25" fill="#D9675A" stroke="#8C3B30" stroke-width="2"/>';
+      s += '<rect x="420" y="80" width="180" height="60" rx="10" fill="#EFE6D8" stroke="#9C8D78" stroke-width="2"/>';
+      for (var q = 0; q < 9; q++) s += '<path d="M' + (430 + q * 19) + ' 88 q8 22 0 44" stroke="#B6A58B" stroke-width="2" fill="none"/>';
+      s += '<text class="et" x="510" y="62" font-size="17" text-anchor="middle">Bağ doku: yara izi</text>';
+      s += '<text class="et" x="230" y="170" font-size="15" text-anchor="middle">kas lifi</text><text class="et" x="790" y="170" font-size="15" text-anchor="middle">kas lifi</text>';
+    }
+    $('#svg-mg').innerHTML = '<defs><marker id="mg-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker></defs>' + s;
+    $('#mg-yazi').innerHTML = Y[k];
+  }
+  seritBagla('#mg-ser', ciz);
+  seritTikla('#mg-ser', 'embriyo');
+})();
+sorulariKur('#egz-sorular', [
+  { gor: ['tahmin', '#b-tahmin .kitap-metin'], s: 'Çizgili kasların uyarılması nasıl gerçekleşir?', c: ['Hormonlarla, sinirden bağımsız olarak', 'Sinirsel uyarımla; sinir bağlantısı kesilirse uyarım gerçekleşmez', 'Kendiliğinden, ritmik olarak', 'Yalnızca refleksle'], d: 1,
+    a: 'İskelet kasları sinirsel uyarım ile kasılıp gevşer. Sinir bağlantısı kesilirse uyarım da gerçekleşmez (s. 101).' },
+  { gor: ['egzersiz', '#b-egzersiz .kitap-metin'], s: 'Çizgili kasların egzersizle büyüme süreci nasıldır?', c: ['Kas hücreleri hızla bölünerek sayıca artar', 'Mikro yırtıklar oluşan telcikler proteinlerle daha kuvvetli yeniden üretilir', 'Kas hücreleri yağ depolayarak büyür', 'Kemikler uzadığı için kas da uzar'], d: 1,
+    a: 'Yoğun egzersizde miyofibrillerde mikro yırtıklar oluşur; telcikler vücuttaki proteinlerle yeniden ve daha kuvvetli üretilir; zamanla kaslar büyür (s. 101).' },
+  { gor: ['egzersiz', '#miyogenez-kart'], s: 'Yetişkinde çizgili kas hücrelerinin sahip <u>olmadığı</u> özellik hangisidir?', c: ['Çok çekirdekli olma', 'Bölünebilme', 'Kasılıp gevşeyebilme', 'Isı üretebilme'], d: 1,
+    a: 'Miyoblastlar embriyonik dönemde bölünür, sonra bu özelliği kaybeder. Yetişkinde hasar gören kas hücreleri bölünemez; yeri bağ dokuyla dolar ve yara izi kalır (s. 101).' }
+]);
+
+/* =====================================================================
+   10. KONTROL NOKTASI (s. 105)
+   ===================================================================== */
+(function () {
+  $('#svg-kn1').innerHTML = SK_DEFS + '<g transform="translate(0 -20)">' + sarkomerSVG(0, { etiket: false }) + '</g>';
+  $('#svg-kn2').innerHTML = SK_DEFS + '<g transform="translate(0 -20)">' + sarkomerSVG(.85, { etiket: false }) + '</g>';
+  var SEC = {
+    durum: ['Gevşer', 'Kasılır'], boy: ['Uzar', 'Kısalır', 'Değişmez'], miktar: ['Artar', 'Azalır', 'Değişmez'],
+    bant: ['Genişler', 'Daralır', 'Değişmez'], z: ['Birbirinden uzaklaşır', 'Birbirine yaklaşır', 'Değişmez']
+  };
+  // 1. Durum: Z çizgileri uzak (gevşeme), 2. Durum: Z çizgileri yakın (kasılma) — kitaptaki görsel ve cevap anahtarı
+  var S = [
+    ['Kasın durumu', 'durum', 'Gevşer', 'Kasılır'],
+    ['Sarkomerin boyu', 'boy', 'Uzar', 'Kısalır'],
+    ['Kas kütlesi', 'miktar', 'Değişmez', 'Değişmez'],
+    ['Kas hacmi', 'miktar', 'Değişmez', 'Değişmez'],
+    ['I bandı', 'bant', 'Genişler', 'Daralır'],
+    ['H bandı', 'bant', 'Genişler', 'Daralır'],
+    ['Z çizgileri', 'z', 'Birbirinden uzaklaşır', 'Birbirine yaklaşır'],
+    ['A bandı', 'bant', 'Değişmez', 'Değişmez'],
+    ['Aktin boyu', 'boy', 'Değişmez', 'Değişmez'],
+    ['Miyozin boyu', 'boy', 'Değişmez', 'Değişmez']
+  ];
+  var cev = S.map(function () { return [null, null]; });
+  var html = '<div class="kn-s bas"><span></span><span>1. Durum</span><span>2. Durum</span></div>';
+  S.forEach(function (r, i) {
+    html += '<div class="kn-s"><span class="ad">' + r[0] + '</span>' + [0, 1].map(function (d) {
+      return '<div class="kn-h" id="kn-' + i + '-' + d + '"><span class="etk">' + (d + 1) + '. Durum</span>' + SEC[r[1]].map(function (o) { return '<button data-i="' + i + '" data-d="' + d + '">' + o + '</button>'; }).join('') + '</div>';
+    }).join('') + '</div>';
+  });
+  $('#kn-tablo').innerHTML = html;
+  function boya(i, d) {
+    document.querySelectorAll('#kn-' + i + '-' + d + ' button').forEach(function (b) { b.classList.toggle('sec', b.textContent === cev[i][d]); });
+  }
+  document.querySelectorAll('#kn-tablo button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.dataset.i, d = +b.dataset.d; cev[i][d] = b.textContent; boya(i, d);
+      $('#kn-' + i + '-' + d).classList.remove('dogru', 'yanlis');
+    });
+  });
+  $('#kn-kontrol').addEventListener('click', function () {
+    var bos = 0, dg = 0;
+    S.forEach(function (r, i) { [0, 1].forEach(function (d) {
+      var el = $('#kn-' + i + '-' + d); el.classList.remove('dogru', 'yanlis');
+      if (cev[i][d] == null) { bos++; return; }
+      var ok = cev[i][d] === r[2 + d]; if (ok) dg++; el.classList.add(ok ? 'dogru' : 'yanlis');
+    }); });
+    var D = $('#kn-durum');
+    if (bos) { D.className = 'durum kotu'; D.textContent = bos + ' kutu boş. Doldurduğun ' + (20 - bos) + ' kutudan ' + dg + ' tanesi doğru.'; return; }
+    D.className = dg === 20 ? 'durum iyi' : 'durum kotu';
+    D.innerHTML = dg === 20 ? '✓ 20 / 20 doğru. 1. durumda Z çizgileri uzak (gevşeme), 2. durumda yakın (kasılma). A bandı, aktin, miyozin, kas kütlesi ve hacmi değişmez.'
+      : dg + ' / 20 doğru. Kırmızı kutulara yeniden bak. İpucu: aktin ve miyozin iplikleri kısalmaz, kayar; A bandı miyozinin boyu kadardır. <a href="#" id="kn-kayan">Kayan iplikler adımına dön</a>';
+    var a = $('#kn-kayan'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); adimaGit('kayan'); });
+  });
+  $('#kn-goster').addEventListener('click', function () {
+    S.forEach(function (r, i) { [0, 1].forEach(function (d) { cev[i][d] = r[2 + d]; boya(i, d); $('#kn-' + i + '-' + d).classList.remove('yanlis'); $('#kn-' + i + '-' + d).classList.add('dogru'); }); });
+    $('#kn-durum').className = 'durum iyi';
+    $('#kn-durum').textContent = 'Kitaba göre cevaplar gösterildi (s. 104-105). 1. Durum gevşeme, 2. Durum kasılma.';
+  });
+  $('#kn-sifir').addEventListener('click', function () {
+    cev = S.map(function () { return [null, null]; });
+    S.forEach(function (r, i) { [0, 1].forEach(function (d) { boya(i, d); $('#kn-' + i + '-' + d).classList.remove('dogru', 'yanlis'); }); });
+    $('#kn-durum').className = 'durum'; $('#kn-durum').textContent = 'Tüm satırları doldurunca “Kontrol et” düğmesine bas.';
+  });
+})();
+
+/* =====================================================================
+   11. SONUÇ
+   ===================================================================== */
+ADIM_AC.sonuc = function () {
+  $('#karsilastir').innerHTML = TAHMIN.map(function (q, i) {
+    var t = tahmin[i], dm = t === q.d;
+    return '<div class="kars"><p class="s"><b>' + (i + 1) + '.</b> ' + q.s + '</p>' +
+      (t == null ? '<p class="d">Tahmin yapılmadı.</p>' : '<p class="d ' + (dm ? 'iyi' : 'kotu') + '">Tahminin: ' + q.c[t] + (dm ? ' ✓' : ' ✗') + '</p>') +
+      '<p style="margin:4px 0 0">' + q.a + ' <a href="#" data-git2="' + q.git + '"' + (q.hedef ? ' data-hedef="' + q.hedef + '"' : '') + '>İlgili adıma dön</a></p></div>';
+  }).join('');
+  document.querySelectorAll('#karsilastir [data-git2]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); adimaGit(a.dataset.git2); if (a.dataset.hedef) setTimeout(function () { var h = $(a.dataset.hedef); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); }); });
+};
+ADIM_AC.kayan = function () { kayCiz(kayK); };
+
+/* =====================================================================
+   12. TEST
+   ===================================================================== */
+var TEST = [
+  { gor: ['sarkomer', '#bant-kart', '#bant-ser button[data-k="sarkomer"]'], s: 'Kasların en küçük kasılma birimi hangisidir?', c: ['Miyofibril', 'Sarkomer', 'Kas lifi', 'Aktin ipliği'], d: 1,
+    a: 'İki Z çizgisi arasındaki bölüm sarkomer olarak adlandırılır ve kasların en küçük kasılma birimidir (s. 104).' },
+  { gor: ['sarkomer', '#bant-kart', '#bant-ser button[data-k="H"]'], s: 'Sarkomerde yalnızca miyozin ipliklerinin bulunduğu bölge hangisidir?', c: ['I bandı', 'A bandı', 'H bandı', 'Z çizgisi'], d: 2,
+    a: 'A bandının ortasında yalnızca miyozin ipliklerinin bulunduğu kısım H bandıdır (s. 104).' },
+  { gor: ['sarkomer', '#bant-kart', '#bant-ser button[data-k="I"]'], s: 'I bandının açık renkli görünmesinin nedeni nedir?', c: ['Yalnızca ince aktin ipliklerinin bulunması ve ışığı az kırması', 'Miyozin ipliklerinin ışığı çok kırması', 'Z çizgisinin bulunmaması', 'Çekirdeklerin burada toplanması'], d: 0,
+    a: 'Aktin iplikleri ince yapılıdır ve ışığı az kırar; bu nedenle bu kısımlar açık renkli görünür ve I bandı olarak adlandırılır (s. 104).' },
+  { gor: ['kayan', '#kay-olcu'], s: 'Kas kasılması sırasında aşağıdakilerden hangisi <u>gerçekleşmez</u>?', c: ['Z çizgileri birbirine yaklaşır', 'I bandı daralır', 'H bandı daralır', 'Miyozin iplikleri kısalır'], d: 3,
+    a: 'Kasılmada aktin iplikleri miyozin üzerinde kayar; ipliklerin boyu değişmez. Z çizgileri yaklaşır, H ve I bandı daralır, A bandı değişmez (s. 104).' },
+  { gor: ['kayan', '#svg-kas-butun'], s: 'Kas kasıldığında hangisi değişmez?', c: ['Kasın boyu', 'Sarkomerin boyu', 'Kasın hacmi ve kütlesi', 'Z çizgileri arasındaki uzaklık'], d: 2,
+    a: 'Kas kasıldığında ve gevşediğinde kasın hacmi ve kütlesinde değişiklik olmaz (s. 104).' },
+  { gor: ['baslangic', '#bas-kart'], s: 'Kasılmanın başlamasında olayların doğru sırası hangisidir?', c: ['Ca²⁺ serbest kalır → motor sinir uyarısı → zarda elektriksel değişim → iplikler kayar', 'Motor sinir uyarısı → zarda elektriksel değişim → SR’den Ca²⁺ serbest kalır → aktin ve miyozin bağlanıp kayar', 'Zarda elektriksel değişim → iplikler kayar → Ca²⁺ serbest kalır → motor sinir uyarısı', 'İplikler kayar → Ca²⁺ serbest kalır → motor sinir uyarısı → zarda elektriksel değişim'], d: 1,
+    a: 'Motor sinirden gelen uyarı zarda elektriksel değişim oluşturur, sarkoplazmik retikulumdaki Ca²⁺ serbest kalır, aktin ve miyozin bağlanır ve iplikler kayar (s. 105).' },
+  { gor: ['baslangic', '#bas-kart'], s: 'Kasılmadan sonra Ca²⁺ iyonları sarkoplazmik retikuluma hangi yolla geçer?', c: ['Difüzyonla', 'Osmozla', 'Aktif taşıma ile', 'Endositozla'], d: 2,
+    a: 'Kasılmanın tamamlanmasından sonra Ca²⁺ iyonları aktif taşıma ile sarkoplazmik retikuluma geçer ve kas gevşer (s. 105).' },
+  { gor: ['kontrol', '#esik-kart'], s: 'Bir kas telinin kasılabilmesi için gereken en küçük uyartı şiddetine ne denir?', c: ['Kas tonusu', 'Eşik şiddeti', 'Kas sarsı', 'Merdiven etkisi'], d: 1,
+    a: 'Bir kas telinin kasılabilmesi için gereken en küçük uyartı şiddetine eşik şiddeti (eşik değer) denir (s. 103).' },
+  { gor: ['sarsi', '#svg-sarsi', '#sarsi-mod button[data-k="tetanus"]'], s: 'Kas kısa aralıklarla sık sık uyarıldığında gevşeyemeyip bir süre kasılı kalmasına ne denir?', c: ['Kas sarsı', 'Kas tonusu', 'Fizyolojik tetanus', 'Gizli evre'], d: 2,
+    a: 'Kas sık sık uyarıldığında gevşeme sürecini tamamlayamaz, bir süre kasılı kalır: fizyolojik tetanus (s. 103).' },
+  { gor: ['sarsi', '#svg-sarsi', '#sarsi-mod button[data-k="tek"]'], s: 'Kas sarsı evrelerinin doğru sırası hangisidir?', c: ['Kasılma → gizli → gevşeme', 'Gizli → kasılma → gevşeme', 'Gevşeme → kasılma → gizli', 'Gizli → gevşeme → kasılma'], d: 1,
+    a: 'Kas sarsı sürecinde sırasıyla gizli evre, kasılma evresi ve gevşeme evresi gözlenir (s. 103).' },
+  { gor: ['enerji', '#en-detay', '#en-ser button[data-k="yogun"]'], s: 'Yoğun egzersizde kasta laktik asit fermantasyonunun artmasının nedeni nedir?', c: ['Kasın glikozunun bitmesi', 'Glikoz yıkım hızının kasın kandan oksijen sağlama hızını aşması', 'Ca²⁺ iyonlarının azalması', 'Kas tonusunun kaybolması'], d: 1,
+    a: 'Yoğun egzersizde glikoz yıkım hızı, kasın kandan oksijen sağlama hızını aşar; artan enerji ihtiyacı laktik asit fermantasyonuyla karşılanır (s. 105).' },
+  { gor: ['enerji', '#en-detay', '#en-ser button[data-k="yogun"]'], s: 'Egzersiz sırasında kaslarda geçici yorgunluğa yol açan durum hangisidir?', c: ['H⁺ iyonlarının artmasıyla asitliğin yükselmesi', 'Laktatın karaciğerde glikoza çevrilmesi', 'Ca²⁺ iyonlarının SR’ye geri taşınması', 'Glikojen depolanması'], d: 0,
+    a: 'Egzersiz sırasında bazı reaksiyonlar nedeniyle H⁺ iyonlarının artması kaslarda asitliğin yükselmesine ve geçici yorgunluğa neden olur (s. 105).' },
+  { gor: ['egzersiz', '#miyogenez-kart'], s: 'Yetişkinde hasar gören çizgili kas bölgesinde yara izi kalmasının nedeni nedir?', c: ['Kas hücrelerinin hızla bölünmesi', 'Kas hücrelerinin bölünememesi ve yerin bağ doku hücrelerince doldurulması', 'Laktat birikmesi', 'Miyoblastların sayısının artması'], d: 1,
+    a: 'Yetişkinde kas hücreleri bölünemez; hasar alan ya da ölen hücrelerin yeri bağ doku hücreleri tarafından doldurulur ve yara izi kalır (s. 101).' }
+]; sikKaristir(TEST);
+var testCevap = 0, testDogru = 0;
+TEST.forEach(function (q, i) {
+  q.cb = function (dm) { testCevap++; if (dm) testDogru++; if (testCevap === TEST.length) $('#test-puan').textContent = testDogru + ' / ' + TEST.length + ' doğru'; };
+  soruKur($('#test-sorular'), q, i + 1);
+});
+
+/* başlangıç adımı: #bolum=adim (sözlük bağlantıları) veya #adim */
+(function () {
+  var h = decodeURIComponent(location.hash), b = h.match(/bolum=(\w+)/);
+  var ad = b ? b[1] : h.replace('#', '').split(/[:&]/)[0];
+  if (ad && document.getElementById('b-' + ad)) adimaGit(ad);
+})();
+</script>
+</body>
+</html>
