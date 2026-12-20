@@ -25,7 +25,7 @@ const SIMULASYONLAR = [
 
   // ---- 9. sınıf — 2. Tema: Organizasyon ----
   { id: "hucre-organeller", baslik: "Hücre ve Organeller", aciklama: "Prokaryot ve ökaryot hücre; sanal mikroskopta hücreleri incele, hayvan ve bitki hücresinde organelleri ve görevlerini keşfet.", sinif: 9, tema: "organizasyon", tur: "Model", durum: "planlanan" },
-  { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "hazirlaniyor" },
+  { id: "madde-gecisi", baslik: "Hücre Zarından Madde Geçişi", aciklama: "Difüzyon, osmoz ve aktif taşıma; hücreyi farklı ortamlara koy.", sinif: 9, tema: "organizasyon", tur: "Deney", durum: "planlanan" },
   { id: "uc-domain-siniflandirma", baslik: "Canlıların Sınıflandırılması", aciklama: "Sınıflandırma kategorileri, ikili adlandırma, üç üst âlem (domain) ve ökaryotların dört âlemi; kitaba göre sade.", sinif: 9, tema: "organizasyon", tur: "Sınıflandırma", durum: "planlanan" },
   { id: "biyocesitlilik", baslik: "Biyoçeşitlilik", aciklama: "Türkiye'nin biyoçeşitliliği ve endemik türler, biyoçeşitliliği etkileyen etmenler, canlıların biyolojik ve ekonomik önemi.", sinif: 9, tema: "organizasyon", tur: "Model", durum: "planlanan" },
 
@@ -39,7 +39,7 @@ const SIMULASYONLAR = [
   { id: "hucresel-solunum", baslik: "Hücresel Solunum ve Fermantasyon", aciklama: "Glikozun karbonlarını mitokondriye kadar izle, ETS’de oksijeni kes, besinlerin solunuma giriş basamaklarını bul; etil alkol ve laktik asit fermantasyonu, mayalı balon deneyi.", sinif: 10, tema: "enerji", tur: "Süreç", durum: "yayinda" },
 
   // ---- 10. sınıf — 2. Tema: Ekoloji ----
-  { id: "ekosistem", baslik: "Ekosistem Ekolojisi", aciklama: "Besin ağı, ekolojik piramit ve istilacı bir türün etkisi.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "hazirlaniyor" },
+  { id: "ekosistem", baslik: "Ekosistem Ekolojisi", aciklama: "Besin ağı, ekolojik piramit ve istilacı bir türün etkisi.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "planlanan" },
   { id: "madde-donguleri", baslik: "Madde Döngüleri", aciklama: "Su, karbon ve azot döngüsünde bir halkayı kaldır, sistemin nasıl bozulduğunu gör.", sinif: 10, tema: "ekoloji", tur: "Model", durum: "planlanan" },
 
   // ---- 11. sınıf — 1. Tema: Tepki ----
@@ -80,7 +80,7 @@ const SIMULASYONLAR = [
   { id: "mitoz-mayoz-karsilastirma", baslik: "Mitoz ve Mayoz Karşılaştırması", aciklama: "Aynı hücreyi yan yana mitoz ve mayozla böl; tetrat, krossing over, anafazda ne ayrıldığı ve sonuçtaki farkı gözünle gör.", sinif: 12, tema: "ureme", tur: "Karşılaştırma", durum: "yayinda" },
   { id: "gametogenez", baslik: "Spermatogenez ve Oogenez", aciklama: "Sperm ve yumurta oluşumunu yan yana izle; eşit olmayan sitoplazma bölünmesini, kutup hücrelerini ve oositin Profaz I'de yıllarca beklemesini yaş kaydırıcısıyla gör.", sinif: 12, tema: "ureme", tur: "Karşılaştırma", durum: "yayinda" },
   { id: "menstrual-dongu", baslik: "Menstrual Döngü", aciklama: "Hormon düzeylerini, yumurtalık ve rahimdeki değişimleri eşzamanlı izle; geri bildirimi, döllenme olursa ve hormon deneylerini gör.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "yayinda" },
-  { id: "ureme-cesitleri", baslik: "Canlılarda Üreme Çeşitleri", aciklama: "Eşeyli ve eşeysiz üremeyi örneklerle karşılaştır.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "hazirlaniyor" },
+  { id: "ureme-cesitleri", baslik: "Canlılarda Üreme Çeşitleri", aciklama: "Eşeyli ve eşeysiz üremeyi örneklerle karşılaştır.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
   { id: "embriyonik-gelisim", baslik: "Embriyonik Gelişim", aciklama: "Döllenmeden doğuma: bölünme, blastula, gastrula ve organ oluşumunu haftalara göre izle.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
   { id: "caprazlama", baslik: "Çaprazlama Laboratuvarı", aciklama: "Mendel çaprazlamaları, kan grupları, eşeye bağlı kalıtım ve soyağacı.", sinif: 12, tema: "gen", tur: "Model", durum: "planlanan" },
 
