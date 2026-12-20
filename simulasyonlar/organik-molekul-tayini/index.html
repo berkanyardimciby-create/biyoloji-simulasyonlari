@@ -465,7 +465,7 @@ table.sk .k{display:block;font-size:13px;color:var(--metin-3)}
       <p class="ince">Yeşil: tahminin laboratuvarla aynı. Turuncu: farklı. Gri: o testi henüz yapmadın.</p>
       <div class="tablo-kap"><table class="sk" id="karsilastir"></table></div>
       <div class="satir"><button class="dugme" id="hepsini-goster">Test etmediğim sonuçları da göster</button><button class="dugme" data-git="lab">Laboratuvara dön</button></div>
-      <p class="ince" style="margin:10px 0 0"><span class="kd-etiket">kitapta yok</span> Laboratuvarda “yok” çıkması, besinde o molekülün hiç olmadığı anlamına gelmeyebilir: ayıraç çok az miktarı gösteremeyebilir (ör. peynirdeki az miktarda süt şekeri, fındıktaki sakkaroz).</p>
+      <p class="ince" style="margin:10px 0 0"><span class="kd-etiket">kitapta yok</span> Laboratuvarda “yok” çıkması, besinde o molekülün hiç olmadığı anlamına gelmeyebilir: ayıraç çok az miktarı gösteremeyebilir (ör. fındık ve cevizdeki sakkaroz Benedict ile renk vermez).</p>
     </div>
     <div class="kart">
       <h2>Konuya Başlarken sorularının cevabı</h2>
@@ -659,8 +659,8 @@ var BESIN = [
     not: 'Fındık yağca çok zengindir; protein de içerir. İçindeki karbohidratın çoğu selüloz (lif) ve sakkarozdur; bunlar Lugol ve Benedict ile belirgin renk vermez.' },
   { id: 'ceviz', ad: 'Ceviz', img: 'ceviz.webp', renk: '#E4D4B6', L: 0, B: 0, Bi: 1, S: 2,
     not: 'Ceviz yağca çok zengindir; protein de içerir. İçindeki karbohidratın çoğu selüloz (lif) ve sakkarozdur; bunlar Lugol ve Benedict ile belirgin renk vermez.' },
-  { id: 'peynir', ad: 'Peynir', img: 'peynir.webp', renk: '#F7F5EB', L: 0, B: 0, Bi: 2, S: 2,
-    not: 'Peynir protein ve yağca zengindir. Sütün şekeri peynir yapılırken büyük ölçüde peynir suyuyla ayrılır; bu yüzden Benedict belirgin renk vermez.' },
+  { id: 'peynir', ad: 'Peynir', img: 'peynir.webp', renk: '#F7F5EB', L: 0, B: 1, Bi: 2, S: 2,
+    not: 'Peynir protein ve yağca zengindir. Sütten yapıldığı için süt şekeri (laktoz) da içerir; ancak şekerin çoğu peynir yapılırken peynir suyuyla ayrılır. Bu yüzden Benedict sütteki kadar koyu değil, hafif renk verir.' },
   { id: 'bakla', ad: 'Bakla', img: 'bakla.webp', renk: '#DCE9C2', L: 1, B: 1, Bi: 1, S: 0,
     not: 'Taze baklada nişasta, şeker ve protein bulunur; yağ çok azdır.' },
   { id: 'fasulye', ad: 'Kuru fasulye', img: 'fasulye.webp', renk: '#F0EADB', L: 2, B: 0, Bi: 2, S: 0,

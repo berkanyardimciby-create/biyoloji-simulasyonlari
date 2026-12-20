@@ -58,7 +58,10 @@ button { font: inherit; }
 .ortak-ust-bar .ortak-imza { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .ortak-ust-bar .ortak-imza-yazi { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; text-align: right; min-width: 0; }
 .ortak-ust-bar .ortak-imza-ad { color: var(--metin); font-weight: 600; font-size: 14px; }
-.ortak-ust-bar .ortak-imza-okul { color: var(--metin-3); font-size: 12.5px; }
+.ortak-ust-bar .ortak-imza-okul { color: var(--metin-3); font-size: 12.5px; text-decoration: none; padding: 0; font-weight: 400; }
+.ortak-ust-bar a.ortak-imza-okul:hover { color: var(--vurgu); text-decoration: underline; }
+.ortak-ust-bar .ortak-imza-logo { display: block; flex: none; padding: 2px; border-radius: 8px; }
+.ortak-ust-bar .ortak-imza-logo:hover img { box-shadow: 0 0 0 2px var(--vurgu); }
 .ortak-ust-bar .ortak-imza img { display: block; width: 40px; height: 40px; max-width: none; flex: none; margin: 0; border-radius: 6px; }
 @media (max-width: 520px) { .ortak-ust-bar .ortak-imza-yazi { display: none; } }
 
@@ -86,3 +89,13 @@ button { font: inherit; }
 @media (max-width: 600px) { .teste-don-ortak { left: 12px; transform: none; font-size: 15px; padding: 10px 16px; max-width: calc(100vw - 96px); } }
 @keyframes tgVurgu { 0%,100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } 30%,70% { box-shadow: 0 0 0 5px var(--tg-renk, var(--vurgu)); } }
 .tg-vurgu { animation: tgVurgu 1.4s ease 2; }
+
+/* Simülasyon sonu kartı (ortak.js → bitisEkle): kontrol testinin altında. Renk: sayfanın adım rengi */
+.bitis-ortak { margin: 22px 0 8px; padding: 20px 22px; border-radius: 14px; background: #fff; border: 2px solid var(--tg-renk, var(--vurgu)); text-align: center; }
+.bitis-ortak-baslik { margin: 0 0 6px; font-size: 20px; font-weight: 700; color: var(--tg-renk, var(--vurgu)); }
+.bitis-ortak-metin { margin: 0 auto 14px; max-width: 560px; font-size: 16px; line-height: 1.5; color: var(--metin); }
+.bitis-ortak-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.bitis-ortak-tekrar, .bitis-ortak-yeni { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; border: 2px solid var(--tg-renk, var(--vurgu)); }
+.bitis-ortak-tekrar { background: #fff; color: var(--tg-renk, var(--vurgu)); }
+.bitis-ortak-tekrar:hover { background: var(--zemin); }
+.bitis-ortak-yeni, .bitis-ortak-yeni:hover { background: var(--tg-renk, var(--vurgu)); color: #fff; }

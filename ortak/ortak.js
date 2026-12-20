@@ -26,8 +26,12 @@
     var ad = document.createElement("span");
     ad.className = "ortak-imza-ad";
     ad.textContent = "Mustafa Berkan Yardımcı";
-    var okul = document.createElement("span");
+    // Okul adı ve logosu okulun sitesine gider (yeni sekmede; simülasyon açık kalır)
+    var okulSite = "https://yuzuncuyilanadolu.meb.k12.tr/";
+    var okul = document.createElement("a");
     okul.className = "ortak-imza-okul";
+    okul.href = okulSite; okul.target = "_blank"; okul.rel = "noopener";
+    okul.title = "Okulumuzun web sitesi";
     okul.textContent = "Mezitli 100. Yıl Anadolu Lisesi";
     yazi.appendChild(ad);
     yazi.appendChild(okul);
@@ -36,8 +40,13 @@
     img.alt = "Mezitli 100. Yıl Anadolu Lisesi logosu";
     img.width = 40;
     img.height = 40;
+    var logoLink = document.createElement("a");
+    logoLink.className = "ortak-imza-logo";
+    logoLink.href = okulSite; logoLink.target = "_blank"; logoLink.rel = "noopener";
+    logoLink.title = "Okulumuzun web sitesi";
+    logoLink.appendChild(img);
     imza.appendChild(yazi);
-    imza.appendChild(img);
+    imza.appendChild(logoLink);
     kap.appendChild(link);
     kap.appendChild(imza);
     bar.appendChild(kap);
@@ -141,6 +150,32 @@
     (yer || soruEl.querySelector('.geri-yer') || soruEl).appendChild(b);
     return b;
   };
+
+  // ---- Simülasyon sonu kartı (2026-12-20) ----
+  // Her sayfanın son adımı kontrol testidir (#b-test). Testin altına "bitti" kartı eklenir:
+  // baştan tekrar izle (ilk adıma döner) ya da ana sayfadan yeni konu seç.
+  function bitisEkle() {
+    var test = document.getElementById("b-test");
+    if (!test || test.querySelector(".bitis-ortak")) return;
+    renkAl();
+    var k = document.createElement("div");
+    k.className = "bitis-ortak";
+    k.innerHTML =
+      '<p class="bitis-ortak-baslik">🎉 Simülasyonun sonuna geldin</p>' +
+      '<p class="bitis-ortak-metin">Bu konudaki tüm adımları tamamladın. İstersen konuyu baştan tekrar izleyebilir ya da yeni bir konuya geçebilirsin.</p>' +
+      '<div class="bitis-ortak-dugmeler">' +
+      '<button type="button" class="bitis-ortak-tekrar">↺ Baştan tekrar izle</button>' +
+      '<a class="bitis-ortak-yeni" href="' + anaSayfa + '">Yeni konu seç →</a>' +
+      '</div>';
+    k.querySelector(".bitis-ortak-tekrar").addEventListener("click", function () {
+      var ilk = document.querySelector(".adimlar [data-adim]");
+      if (ilk) { if (ilk.disabled) ilk.disabled = false; ilk.click(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    test.appendChild(k);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bitisEkle);
+  else bitisEkle();
 
   // Ziyaret sayacı (GoatCounter): çerez ve kişisel veri yok; sitede görünmez.
   // Betik depoda (ortak/goatcounter.js), internetten çekilmez. Panel: https://berkanyardimci.goatcounter.com
