@@ -333,7 +333,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
             <li data-n="6">Su emildikçe içerik katılaşır; sindirilmeyen katı atıklar <b>dışkı</b> olarak anüsten dışarı atılır.</li>
           </ol>
           <div class="lejant" id="k-lejant"></div>
-          <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Kalın bağırsakta <b>villus yoktur</b>; bu yüzden besin emilimi değil, su ve mineral emilimi ön plandadır. Kalın bağırsağa günde yaklaşık 1,5 litre sıvı ulaşır; bunun ancak 0,1 litre kadarı dışkıyla atılır. Kör bağırsak, kolon bölümleri, rektum ve apandis adları da kitapta yer almaz.</div>
+          <div class="ekbilgi"><span class="eb">📘 Ek bilgi (ders kitabında yer almaz)</span>Kalın bağırsakta <b>villus yoktur</b>; bu yüzden besin emilimi değil, su ve mineral emilimi ön plandadır. Kalın bağırsağa günde yaklaşık 1,5 litre sıvı ulaşır; bunun ancak 0,1 litre kadarı dışkıyla atılır. Kolon bölümleri, rektum ve apandis adları da kitapta yer almaz (kör bağırsak ise kitapta geçer).</div>
         </div>
       </div>
       <h3 style="margin-top:16px">💧 Su emilimi az ya da fazla olursa?</h3>
@@ -410,8 +410,8 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
       <div class="yonlendir"><span>⚡ Hücresel solunum ve ATP: Hücresel Solunum <span class="yakinda">hazırlanıyor</span></span></div>
     </div>
     <div class="kart">
-      <h2>✅ Kontrol noktası: kavram bulmacası</h2>
-      <p class="metin">Kitaptaki bulmacanın ipuçları (s. 55). İpucunu oku, doğru kavrama dokun. Sindirim konusundan da sorular var.</p>
+      <h2>✅ Kontrol noktası: kavram eşleştirme</h2>
+      <p class="metin">Kitaptaki kavram eşleştirmenin 10 tanımı (s. 55), kitaptaki sırasıyla. Tanımı oku, kavram havuzundan doğru kavrama dokun. Kitaptaki 10 tanımdan sonra sindirim konusundan 5 ek soru gelir.</p>
       <div class="ipucu" id="bul-ipucu"></div>
       <div class="kelimeler" id="bul-kelimeler"></div>
       <div id="bul-geri"></div>
@@ -1005,25 +1005,25 @@ $('#sira-yeniden').addEventListener('click', siraKur);
 siraKur();
 
 var BULMACA = [
-  { s: 'İnsan vücudunda yağların sindiriminin başlayıp tamamlandığı yer.', c: 'İnce bağırsak' },
-  { s: 'Yağlar ve yağda eriyen vitaminlerin sindirimden sonra, kan dolaşımına katılmadan önce taşınma yolu.', c: 'Lenf' },
-  { s: 'Mide öz suyu içinde bulunan, ortamın pH değerini düşürdüğü için proteinlerin denatürasyonuna sebep olan kuvvetli asit.', c: 'Hidroklorik asit (HCl)' },
-  { s: 'Sindirilen besinlerin ince bağırsaktan dolaşım sistemine geçmesi.', c: 'Emilim' },
-  { s: 'İnce bağırsağın iç duvarlarında bulunan ve yüzey alanını artıran küçük çıkıntılar.', c: 'Villus' },
-  { s: 'İnsan vücudunda karbohidratların sindirime uğradığı ilk yer.', c: 'Ağız' },
-  { s: 'Besinlerdeki büyük moleküllerin enzimler yardımıyla yapı taşlarına ayrılmasını sağlayan sindirim çeşidi.', c: 'Kimyasal sindirim' },
-  { s: 'B ve K vitaminlerinin üretilip emiliminin gerçekleştiği yer.', c: 'Kalın bağırsak' },
-  { s: 'Emilmiş besin maddelerinin vücuda dağılmadan önce birtakım değişikliklere uğratıldığı organ.', c: 'Karaciğer' },
-  { s: 'Besinlerin fiziksel olarak küçük parçalara ayrılması.', c: 'Mekanik sindirim' },
-  { s: 'Villusları oluşturan epitel hücrelerde bulunan sitoplazmik uzantılar.', c: 'Mikrovillus' },
-  { s: 'İnsan vücudunda proteinlerin sindiriminin başladığı yer.', c: 'Mide' },
-  { s: 'İnce bağırsak epitel hücrelerinde protein ve kolesterolle kaplanan trigliseritlerin oluşturduğu yapı.', c: 'Şilomikron' },
-  { s: 'Karaciğer tarafından üretilen ve yağların daha küçük yağ damlacıklarına dönüşmesini sağlayan sıvı.', c: 'Safra' },
-  { s: 'Midenin iç yüzeyini örten epitel hücrelerinin salgıladığı ve kendilerinin sindirilmesini engellediği salgı.', c: 'Mukus' }
+  { s: 'Yağların kimyasal sindiriminin başlayıp tamamlandığı yer.', c: 'İnce bağırsak' },
+  { s: 'Proteinlerin denatürasyonuna neden olan kuvvetli mide asidi.', c: 'Hidroklorik asit (HCl)' },
+  { s: 'Sindirilmiş besinlerin sindirim kanalından dolaşım sistemine geçmesi.', c: 'Emilim' },
+  { s: 'İnce bağırsakta emilim yüzeyini artıran parmak şeklindeki çıkıntılar.', c: 'Villus' },
+  { s: 'Karbohidratların kimyasal sindiriminin başladığı ilk bölge.', c: 'Ağız' },
+  { s: 'Enzimler yardımıyla besinlerin yapı taşlarına parçalanma süreci.', c: 'Kimyasal sindirim' },
+  { s: 'B ve K vitaminlerinin sentezlendiği ve suyun geri emildiği yer.', c: 'Kalın bağırsak' },
+  { s: 'Emilmiş besinlerin (kan yoluyla) uğradığı ilk denetleyici organ.', c: 'Karaciğer' },
+  { s: 'Besinlerin enzim kullanılmadan fiziksel olarak parçalanması.', c: 'Mekanik sindirim' },
+  { s: 'Villus hücrelerindeki emilim alanını artıran sitoplazmik uzantılar.', c: 'Mikrovillus' },
+  { ek: true, s: 'Yağlar ve yağda eriyen vitaminlerin sindirimden sonra, kan dolaşımına katılmadan önce taşınma yolu.', c: 'Lenf' },
+  { ek: true, s: 'İnsan vücudunda proteinlerin sindiriminin başladığı yer.', c: 'Mide' },
+  { ek: true, s: 'İnce bağırsak epitel hücrelerinde protein ve kolesterolle kaplanan trigliseritlerin oluşturduğu yapı.', c: 'Şilomikron' },
+  { ek: true, s: 'Karaciğer tarafından üretilen ve yağların daha küçük yağ damlacıklarına dönüşmesini sağlayan sıvı.', c: 'Safra' },
+  { ek: true, s: 'Midenin iç yüzeyini örten epitel hücrelerinin salgıladığı ve kendilerinin sindirilmesini engellediği salgı.', c: 'Mukus' }
 ];
 var BZ = { sira: [], i: 0, dogru: 0, ilk: true };
 function bulmacaKur() {
-  BZ.sira = karistir(BULMACA); BZ.i = 0; BZ.dogru = 0; BZ.ilk = true;
+  BZ.sira = BULMACA.filter(function (q) { return !q.ek; }).concat(karistir(BULMACA.filter(function (q) { return q.ek; }))); BZ.i = 0; BZ.dogru = 0; BZ.ilk = true;
   var k = $('#bul-kelimeler'); k.innerHTML = '';
   karistir(BULMACA).forEach(function (q) {
     var b = document.createElement('button'); b.className = 'dugme'; b.textContent = q.c; b.dataset.c = q.c;
@@ -1046,8 +1046,9 @@ function bulmacaKur() {
   bulmacaGoster();
 }
 function bulmacaGoster() {
-  if (BZ.i >= BZ.sira.length) { $('#bul-ipucu').innerHTML = '🎉 Bulmaca tamamlandı!'; $('#bul-puan').textContent = 'İlk denemede doğru: ' + BZ.dogru + ' / ' + BZ.sira.length; return; }
-  $('#bul-ipucu').innerHTML = '<small>İpucu ' + (BZ.i + 1) + ' / ' + BZ.sira.length + '</small>' + BZ.sira[BZ.i].s;
+  if (BZ.i >= BZ.sira.length) { $('#bul-ipucu').innerHTML = '🎉 Kavram eşleştirme tamamlandı!'; $('#bul-puan').textContent = 'İlk denemede doğru: ' + BZ.dogru + ' / ' + BZ.sira.length; return; }
+  var q = BZ.sira[BZ.i], kn = BZ.sira.filter(function (x) { return !x.ek; }).length;
+  $('#bul-ipucu').innerHTML = (q.ek ? '<small><span class="kd-etiket">Ek soru (kitapta yok)</span> ' + (BZ.i - kn + 1) + ' / ' + (BZ.sira.length - kn) + '</small>' : '<small>Kitaptaki tanım ' + (BZ.i + 1) + ' / ' + kn + '</small>') + q.s;
   $('#bul-puan').textContent = 'İlk denemede doğru: ' + BZ.dogru;
 }
 $('#bul-yeniden').addEventListener('click', bulmacaKur);
