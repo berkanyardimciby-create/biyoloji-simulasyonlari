@@ -75,6 +75,11 @@ button { font: inherit; }
   .imza-ad { color: var(--metin); font-weight: 600; font-size: 14px; }
   .imza-okul { color: var(--metin-3); font-size: 12.5px; }
   .imza img { display: block; width: 40px; height: 40px; border-radius: 6px; }
+  /* Logolar okulun sitesine gider (yeni sekmede) */
+  a.okul-baglanti { display: block; line-height: 0; flex: none; border-radius: 8px; }
+  .imza a.okul-baglanti { padding: 2px; }
+  .imza a.okul-baglanti:hover img { box-shadow: 0 0 0 2px var(--vurgu); }
+  .kapak-imza a.okul-baglanti:hover img { box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 4px 18px rgba(0,0,0,.45); }
   @media (max-width: 520px) {
     .imza-yazi { display: none; } .imza { padding-left: 0; border-left: 0; }
     /* Telefonda logo site adının sağında, menü alt satırda */
@@ -181,7 +186,7 @@ button { font: inherit; }
       </nav>
       <div class="imza">
         <span class="imza-yazi"><span class="imza-ad">Mustafa Berkan Yardımcı</span><span class="imza-okul">Mezitli 100. Yıl Anadolu Lisesi</span></span>
-        <img src="ortak/okul-logo.jpg" width="40" height="40" alt="Mezitli 100. Yıl Anadolu Lisesi logosu">
+        <a class="okul-baglanti" href="https://yuzuncuyilanadolu.meb.k12.tr/" target="_blank" rel="noopener" title="Okulumuzun web sitesi"><img src="ortak/okul-logo.jpg" width="40" height="40" alt="Mezitli 100. Yıl Anadolu Lisesi logosu"></a>
       </div>
     </div>
   </div>
@@ -192,7 +197,7 @@ button { font: inherit; }
     <img class="kapak-gorsel" src="ortak/kapak.webp" srcset="ortak/kapak-1200.webp 1200w, ortak/kapak.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Mikroskobun ışığında atomdan molekül, organel, hücre, doku, organ ve bitkiye uzanan organizasyon basamakları; masada açık, eski bir bilim kitabı">
     <div class="kapak-yazi">
       <div class="kapak-imza">
-        <img src="ortak/okul-logo.jpg" width="112" height="112" alt="Mezitli 100. Yıl Anadolu Lisesi logosu">
+        <a class="okul-baglanti" href="https://yuzuncuyilanadolu.meb.k12.tr/" target="_blank" rel="noopener" title="Okulumuzun web sitesi"><img src="ortak/okul-logo.jpg" width="112" height="112" alt="Mezitli 100. Yıl Anadolu Lisesi logosu"></a>
         <span><b>Mustafa Berkan Yardımcı</b><small>Mezitli 100. Yıl Anadolu Lisesi</small></span>
       </div>
       <p class="ust-etiket">Lise biyolojisi · 9–12. sınıf · TYMM programına göre</p>
