@@ -165,6 +165,11 @@ table.ozet tbody th{background:var(--kart-acik);white-space:nowrap}
 .kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
 .kars .d{font-weight:700;margin:0}
 .kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.bilmende{background:#FFF8E1;border-left:4px solid #E0A800;border-radius:10px;padding:10px 14px;margin:14px 0 0;max-width:900px}
+.bilmende h4{margin:0 0 6px;font-size:16px;color:#7A5A00}
+.bilmende p{margin:6px 0 0;font-size:15px;line-height:1.5}
+.bilmende p.bilmende-kaynak{font-size:13px;color:#6B6F6B}
+.bilmende table{border-collapse:collapse;margin-top:6px;font-size:14.5px}.bilmende td,.bilmende th{border:1px solid #E6D9A8;padding:4px 8px;text-align:left}
 </style>
 </head>
 <body>
@@ -605,6 +610,13 @@ table.ozet tbody th{background:var(--kart-acik);white-space:nowrap}
       <h3>Düşün, tartış</h3>
       <p class="ince" style="margin:0 0 8px">Kitaptaki soruları cevapla. Yazdıkların sonuç adımında örnek cevapla yan yana gösterilir.</p>
       <div id="dusun"></div>
+    </div>
+    <div class="kart">
+      <div class="bilmende" style="margin-top:0"><h4>💡 Bilmende fayda var</h4>
+        <p><b>Hidroponik (topraksız) tarım:</b> Toprak kullanılmadan, mineral maddeler besin çözeltisi içinde suyla köklere verilir. Bu yüzden bitkiler mineral ihtiyacını doğrudan kökleriyle alabilir.</p>
+        <p><b>Dikey tarım:</b> Su tasarrufu sağlaması, tarım alanı ihtiyacını azaltması, gübre ve tarım ilaçlarıyla çevreye verilen zararı sınırlaması nedeniyle sürdürülebilir tarım açısından önemlidir.</p>
+        <p class="bilmende-kaynak">Kaynak: kitabın karekodundaki Ek Ölçme ve Değerlendirme, 6-7. soru</p>
+      </div>
     </div>
     <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
   </section>
@@ -1326,16 +1338,16 @@ var KT_H = ['Oksin', 'Sitokinin', 'Giberellin', 'Etilen', 'Absisik asit'];
 // [görev, zorunlu, yanlış sayılmayan, açıklama]
 var KT = [
   ['Hücre bölünmesi', 'OSG', '', 'Oksin bölünmeyi ve boyca uzamayı sağlar (s. 24); sitokinin sitokinezi teşvik eder; giberellin hücre bölünmesini uyarır (s. 25).'],
-  ['Hücre uzaması', 'O', 'G', 'Oksin hücrelerin boyca uzamasını sağlar (s. 24). Giberellin gövde boyunu uzattığı için işaretlenirse yanlış sayılmaz.'],
-  ['Çimlenme', 'SG', '', 'Sitokinin ve giberellin tohumların çimlenmesini sağlar; absisik asit çimlenmeyi engeller.'],
-  ['Gövdede uzama', 'G', 'O', 'Giberellin gövde boyunu uzatır. Oksin de bitkinin boyuna uzamasını sağladığı için yanlış sayılmaz.'],
-  ['Yaşlanma', 'E', '', 'Etilen en yoğun yaşlı dokularda ve olgunlaşan meyvelerde üretilir; olgunlaşmadan sonra hücreleri yaşlandırıp çürümeye götürür.'],
+  ['Hücre uzaması', 'O', 'GS', 'Oksin “hücrelerin boyca uzamasını” sağlar (s. 24). Sitokinin “hücre büyümesinde”, giberellin “bitkilerin gövde boyunun uzamasında” etkilidir (s. 25); işaretlenirse yanlış sayılmaz. Cevap anahtarı üçünü de işaretliyor.'],
+  ['Çimlenme', 'G', 'S', 'Giberellin “tohum çimlenmesinin başlatılması”nı sağlar; “tohumun uyku durumunu (dormansi) ortadan kaldırıp çimlenmesini sağlar” (s. 25). Sitokinin de “tohumların çimlenmesinde” etkilidir (s. 25); işaretlenirse yanlış sayılmaz. Absisik asit ise çimlenmeye engel olur (s. 26).'],
+  ['Gövdede uzama', 'OG', '', 'Giberellinin etkilerinden biri “bitkilerin gövde boyunun uzaması”dır (s. 25). Oksin de “hücrelerin boyca uzamasını” sağlar; “bitki boyuna uzayarak ışıktan en yüksek düzeyde yararlanır” (s. 24).'],
+  ['Yaşlanma', 'E', 'A', '“Olgunlaşma tamamlandıktan sonra etilen üretimi devam ederse hücrelerin yaşlanarak ölümü sonucu … meyve çürümeye başlar.” Etilenin “en yoğun üretimi yaşlı dokularda” gerçekleşir (s. 26). Absisik asit kitabın konu anlatımında yaşlanmayla anılmıyor; cevap anahtarı onu da işaretlediği için yanlış sayılmaz.'],
   ['Çiçek, yaprak ve meyve oluşumu', 'OG', 'S', 'Oksin: yapraklanma, meyve oluşumu; giberellin: tomurcuklanma, çiçeklenme, meyve gelişmesi. Sitokinin meyve tutumunu artırdığı için yanlış sayılmaz.'],
-  ['Çiçek açma', 'OG', '', 'Oksin çiçek açmada görevlidir; giberellin çiçeklenmeyi teşvik eder.'],
+  ['Çiçek açma', 'G', 'O', 'Giberellin “tomurcuklanma ve çiçeklenmeyi teşvik eder” (s. 25). Oksin de “çiçek açma” gibi süreçlerde görevlidir (s. 24); işaretlenirse yanlış sayılmaz.'],
   ['Meyve olgunlaşması', 'E', '', 'Etilen meyvelerde olgunlaşmayı ve tatlanmayı sağlar.'],
   ['Yan dal oluşumu', 'S', '', 'Sitokinin yan tomurcuklarda hücre bölünmesini uyarır (oksin ise yan tomurcukları baskılar).'],
   ['Tomurcuklarda kış uykusu', 'A', '', 'Absisik asit düşük sıcaklıkta tomurcukları uykuda tutar.'],
-  ['Yaprak dökümü', 'E', '', 'Etilen yaprak dökülmesini tetikler.'],
+  ['Yaprak dökümü', 'E', 'A', '“Etilen aynı zamanda yaprak dökülmesini de tetikler” (s. 26). Absisik asit kitabın konu anlatımında yaprak dökümüyle anılmıyor; cevap anahtarı onu da işaretlediği için yanlış sayılmaz.'],
   ['Işığa yönelme', 'O', '', 'Oksin ışık almayan tarafta hücre uzamasını aktifleştirir.'],
   ['İri ve çekirdeksiz meyve oluşumu', 'OG', 'S', 'Sentetik oksin çekirdeksiz meyve üretiminde; giberellin iri ve çekirdeksiz meyvede kullanılır. Sitokinin meyvelerin irileşmesini sağladığı için yanlış sayılmaz.'],
   ['Yaşlanmanın gecikmesi', 'S', '', 'Sitokinin yaprak ve çiçeklerin yaşlanmasını geciktirir.']

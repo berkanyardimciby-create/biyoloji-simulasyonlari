@@ -381,6 +381,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
         <div class="oz"><b>Seçici direnç</b><span>Bir nöron birden çok nöronla sinaps yapabilir ve oluşan uyartıların tümü her sinapstan geçmez. Böylece her uyartıyla vücuttaki bütün tepki organları uyarılmaz, gereksiz tepkiler verilmez. <span class="sayfa-no">(s. 51)</span></span></div>
         <div class="oz"><b>Kolaylaştırıcı ve durdurucu sinaps</b><span>Nörotransmitter maddeler kolaylaştırıcı sinapslarda <b>depolarizasyona</b> neden olarak uyartı iletimini sağlar; durdurucu sinapslarda <b>yüksek polarizasyona (hiperpolarizasyona)</b> yol açarak uyartı iletimini engeller. <span class="sayfa-no">(s. 51)</span></span></div>
         <div class="oz"><b>Nörotransmitter ne olur?</b><span>Görevini tamamlayan nörotransmitter, sinaps boşluğundaki <b>enzimlerle parçalanarak</b> etkisiz hâle getirilir ya da nöron tarafından <b>tekrar hücre içine alınır</b>. Böylece komşu hücrenin sürekli uyarılması engellenir. <span class="sayfa-no">(s. 51–52)</span></span></div>
+        <div class="oz" id="sinaps-yavas"><b>Sinapsta iletim yavaşlar</b><span><b>Uyartının sinapstan geçişi, nöron üzerindeki geçişinden yavaştır.</b> Uyartı sinaps boşluğunu doğrudan geçemez; nörotransmitter maddelerin boşluğa dökülüp komşu hücrenin zarındaki reseptörlere bağlanması gerekir. Bu kimyasal aktarım zaman alır. <span class="sayfa-no">(s. 51; Kontrol Noktası s. 61)</span></span></div>
       </div>
       <div class="iki genis-sol" style="margin-top:12px">
         <div>
@@ -1416,7 +1417,9 @@ var TEST = [
   { gor: ['sinaps','#sinaps-onemli'], s: 'Durdurucu bir sinapsta nörotransmitter komşu hücrede ne oluşturur?', c: ['Depolarizasyon', 'Yüksek polarizasyon (hiperpolarizasyon)', 'Miyelin kılıf', 'Yeni bir sinaptik kesecik'], d: 1,
     a: 'Durdurucu sinapslarda nörotransmitter hiperpolarizasyona yol açarak uyartı iletimini engeller.' },
   { gor: ['sinaps','#svg-sinaps','#b-sinaps [data-temiz="yok"]'], s: 'Görevini tamamlayan nörotransmitter sinaps boşluğunda kalsaydı ne olurdu?', c: ['Komşu hücre sürekli uyarılırdı', 'Uyartı geri dönerdi', 'Miyelin kılıf bozulurdu', 'Hiçbir şey olmazdı'], d: 0,
-    a: 'Nörotransmitter enzimlerle parçalanır ya da geri alınır; böylece komşu hücrenin sürekli uyarılması engellenir.' }
+    a: 'Nörotransmitter enzimlerle parçalanır ya da geri alınır; böylece komşu hücrenin sürekli uyarılması engellenir.' },
+  { gor: ['sinaps','#sinaps-yavas'], s: 'Uyartının sinapstan geçişi, nöron üzerindeki geçişine göre nasıldır?', c: ['Daha yavaştır; nörotransmitter maddelerin sinaps boşluğuna dökülüp reseptörlere bağlanması gerekir', 'Daha hızlıdır; sinaps boşluğu çok dardır', 'Aynı hızdadır', 'Uyartı sinapstan hiç geçemez'], d: 0,
+    a: 'Uyartının sinapstan geçişi, nöron üzerindeki geçişinden yavaştır (Kontrol Noktası s. 61, e maddesi: Doğru).' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {

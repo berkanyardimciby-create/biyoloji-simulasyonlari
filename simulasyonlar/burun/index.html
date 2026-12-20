@@ -827,7 +827,7 @@ function siraKur() {
       if (ad === SIRA[SR.i]) {
         var k = $('#sira-kutular [data-k="' + SR.i + '"]'); k.textContent = ad; k.classList.add('dolu');
         b.disabled = true; SR.i++;
-        $('#sira-geri').innerHTML = SR.i === SIRA.length ? '<div class="geri iyi"><b>Tamamlandı!</b> Koku alma olayı bu sırayla gerçekleşir. Uyartılar koku soğancığından beyin kabuğuna giderken <b>talamusa uğramaz</b>.</div>' : '';
+        $('#sira-geri').innerHTML = SR.i === SIRA.length ? '<div class="geri iyi"><b>Tamamlandı!</b> Koku alma olayı bu sırayla gerçekleşir. Koku molekülleri <b>sarı bölgedeki duyu nöronlarını</b> uyarır; bu nöronlarda oluşan uyartılar koku soğancığına, oradan beyin kabuğuna taşınır ve <b>talamusa uğramaz</b>. <span class="ince">(Kitabın Kontrol Noktası 5. sorusunda aynı basamak “Duyu nöronları” olarak geçer, s. 63.)</span></div>' : '';
       } else {
         $('#sira-geri').innerHTML = '<div class="geri kotu"><b>' + ad + '</b> ' + (SR.i + 1) + '. sırada değil. ' + (SR.i ? 'Şu an <b>' + SIRA[SR.i - 1] + '</b> aşamasındayız; sonra nereye gidilir?' : 'Koku alma olayı neyle başlar?') + '</div>';
       }

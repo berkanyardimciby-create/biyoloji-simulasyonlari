@@ -130,6 +130,10 @@ table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-
 table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s11-acik);color:var(--s11-yazi)}
 table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 .puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.bilmende{background:#FFF8E1;border-left:4px solid #E0A800;border-radius:10px;padding:10px 14px;margin:14px 0 0;max-width:900px}
+.bilmende h4{margin:0 0 6px;font-size:16px;color:#7A5A00}
+.bilmende p{margin:6px 0 0;font-size:15px;line-height:1.5}
+.bilmende p.bilmende-kaynak{font-size:13px;color:#6B6F6B}
 </style>
 </head>
 <body>
@@ -137,7 +141,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
   <header class="bas">
     <span class="rozet">11. sınıf · Duyu organları</span>
     <h1>Göz ve Görme</h1>
-    <p class="giris">Göz, ışığı kırarak ağ tabakada bir görüntü oluşturur; ağ tabakadaki almaçlar bu görüntüyü sinirsel uyarıya çevirir ve görme siniri beyne taşır. Gözün katmanlarını, görüntünün oluşumunu, uyumu ve göz kusurlarını gerçekçi bir göz kesiti üzerinde incele.</p>
+    <p class="giris">Göz, ışığı kırarak ağ tabakada bir görüntü oluşturur; ağ tabakadaki almaçlar (fotoreseptörler) bu görüntüyü sinirsel uyarıya çevirir ve görme siniri (optik sinir) beyne taşır. Gözün katmanlarını, görüntünün oluşumunu, uyumu ve göz kusurlarını gerçekçi bir göz kesiti üzerinde incele.</p>
   </header>
 
   <nav class="adimlar" aria-label="Bölümler">
@@ -224,7 +228,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
           </g>
         </svg>
         <ul>
-          <li>Ağ tabakada ışığa duyarlı iki tür <b>almaç hücresi</b> vardır: <b>çubuk</b> ve <b>koni</b> hücreleri. Işık bu hücrelerde sinirsel uyarıya dönüşür.</li>
+          <li>Ağ tabakada ışığa duyarlı iki tür <b>almaç hücresi (fotoreseptör)</b> vardır: <b>çubuk</b> ve <b>koni</b> hücreleri. Işık bu hücrelerde sinirsel uyarıya dönüşür. Gözde bulunan fotoreseptörler <b>elektromanyetik reseptörlere</b> örnektir.</li>
           <li><b>Çubuk hücreleri</b> sayıca çok fazladır (yaklaşık 120 milyon). Az ışığa duyarlıdır; loş ortamda ve gece <b>siyah-beyaz</b> görmeyi sağlar. Ağ tabakanın kenar bölgelerinde yoğundur.</li>
           <li><b>Koni hücreleri</b> daha azdır (yaklaşık 6 milyon). Çok ışıkta çalışır; <b>renkli</b> ve <b>ayrıntılı</b> görmeyi sağlar. Kırmızı, yeşil ve maviye duyarlı üç türü vardır. En yoğun oldukları yer <b>sarı benektir</b>.</li>
           <li><b>Kör noktada</b> çubuk ve koni bulunmaz. Bir tür koninin eksik ya da kusurlu olması <b>renk körlüğüne</b> yol açar.</li>
@@ -427,12 +431,13 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 
       <h3 style="margin-top:16px">Özetle</h3>
       <ul>
-        <li>Işığın yolu: <b>kornea → ön kamara (sulu sıvı) → göz bebeği → göz merceği → camsı cisim → ağ tabaka</b>. Uyarı ağ tabakadan <b>görme siniriyle</b> beyne gider; görme duyusu beyinde oluşur.</li>
+        <li>Işığın yolu: <b>kornea → ön kamara (sulu sıvı) → göz bebeği → göz merceği → camsı sıvı → ağ tabaka</b>. Uyarı ağ tabakadan <b>görme siniriyle (optik sinir)</b> önce talamusa, sonra beyin kabuğundaki görme merkezine gider; görme duyusu beyinde oluşur.</li>
         <li>Ağ tabakadaki görüntü <b>ters ve küçüktür</b>; beyin onu düz algılar.</li>
         <li><b>Uyum:</b> yakına bakarken kirpiksi kas kasılır, mercek kalınlaşır; uzağa bakarken kas gevşer, mercek incelir.</li>
         <li>Görüntü ağ tabakanın <b>önünde</b> oluşuyorsa kalın kenarlı (ıraksak), <b>arkasında</b> oluşuyorsa ince kenarlı (yakınsak) mercek kullanılır.</li>
       </ul>
-      <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
+      <div class="bilmende"><h4>💡 Bilmende fayda var</h4><p>Bazı canlılar insanın algılayamadığı uyaranları algılar: <b>arılar morötesi (UV) ışığı görür</b>; <b>elektrikli yılan balığı elektrik alanını algılar</b>. Bazı canlılar da insandan daha düşük ve daha yüksek ses frekanslarını duyabilir.</p><p class="bilmende-kaynak">Kaynak: kitabın karekodundaki Ek Ölçme ve Değerlendirme, 21. soru</p></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
     </div>
   </section>
 
@@ -525,7 +530,7 @@ var ETIKET_KATMAN = {
     kor:    { ad: 'Kör Nokta', a: [908,395], l: [1130,320], k: 'Kör nokta' },
     sari:   { ad: 'Sarı Benek', a: KATMAN_SARI, l: [1120,560], k: 'Sarı benek' },
     sinir:  { ad: 'Görme Siniri', a: [1092,437], l: [1175,400], k: 'Görme siniri' },
-    camsi:  { ad: 'Camsı Cisim', a: [703,495], l: [690,640], k: 'Camsı cisim' }
+    camsi:  { ad: 'Camsı Sıvı', a: [703,495], l: [690,640], k: 'Camsı sıvı' }
 };
 var ETIKET_KESIT = {
     kornea: { ad: 'Kornea', a: [566,330], l: [470,170], k: 'Kornea' },
@@ -534,7 +539,7 @@ var ETIKET_KESIT = {
     mercek: { ad: 'Göz Merceği', a: [760,455], l: [745,748], k: 'Göz merceği' },
     kirpik: { ad: 'Kirpiksi Cisim', a: [724,214], l: [770,28], k: 'Kirpiksi cisim' },
     aski:   { ad: 'Askı Bağları', a: [742,258], l: [935,150], k: 'Askı bağları' },
-    camsi:  { ad: 'Camsı Cisim', a: [960,560], l: [1000,615], k: 'Camsı cisim' },
+    camsi:  { ad: 'Camsı Sıvı', a: [960,560], l: [1000,615], k: 'Camsı sıvı' },
     ag:     { ad: 'Ağ Tabaka', a: [1185,560], l: [1330,650], k: 'Ağ tabaka' },
     sari:   { ad: 'Sarı Benek', a: [1214,388], l: [1345,250], k: 'Sarı benek' },
     kor:    { ad: 'Kör Nokta', a: [1209,447], l: [1395,395], k: 'Kör nokta' },
@@ -559,19 +564,19 @@ var ACIKLAMA = {
     'Kirpiksi cisim': 'Damar tabakanın merceği çevreleyen kalınlaşmış bölümüdür. İçindeki kirpiksi kas, askı bağları aracılığıyla merceğin kalınlığını değiştirir (uyum). Sulu sıvıyı da üretir.',
     'Askı bağları': 'Merceği kirpiksi cisme bağlayan ince liflerdir. Kirpiksi kas gevşeyince gerilir ve merceği inceltir; kas kasılınca gevşer ve mercek kendi esnekliğiyle kalınlaşır.',
     'Göz merceği': 'İrisin arkasındaki saydam, esnek ve iki yüzü dışbükey yapıdır. Göz bebeğinden geçen ışık burada ikinci kez kırılır; mercek gözün odak ayarını yapan yapıdır. Kalınlığını değiştirerek ışığın ağ tabakaya tam odaklanmasını sağlar.',
-    'Camsı cisim': 'Mercek ile ağ tabaka arasını dolduran saydam, jöle kıvamında maddedir. Göz küresinin şeklini korur ve ışığın geçmesine izin verir.',
+    'Camsı sıvı': 'Mercek ile ağ tabaka arasında kalan, gözün en büyük boşluğunu dolduran saydam sıvıdır. Göz küresinin iç basıncını ayarlar; göz merceğinin ve göz şeklinin sabit kalmasını sağlar. Işığın geçmesine izin verir.',
     'Ağ tabaka': 'Göz küresinin en içteki katmanıdır. Işığa duyarlı çubuk ve koni hücreleri bulunur: çubuklar az ışıkta siyah-beyaz görmeyi, koniler renkli ve ayrıntılı görmeyi sağlar.',
-    'Çubuk hücresi': 'Ağ tabakadaki ışığa çok duyarlı almaç hücresidir. Az ışıkta siyah-beyaz görmeyi sağlar; ağ tabakanın kenar bölgelerinde yoğundur. Sarı benekte yok denecek kadar azdır.',
-    'Koni hücresi': 'Ağ tabakadaki renkli ve ayrıntılı görmeyi sağlayan almaç hücresidir. Kırmızıya, yeşile ve maviye duyarlı üç türü vardır; çalışması için bol ışık gerekir. En yoğun olduğu yer sarı benektir.',
+    'Çubuk hücresi': 'Ağ tabakadaki ışığa çok duyarlı almaç hücresidir (fotoreseptör). Az ışıkta siyah-beyaz görmeyi sağlar; ağ tabakanın kenar bölgelerinde yoğundur. Sarı benekte yok denecek kadar azdır.',
+    'Koni hücresi': 'Ağ tabakadaki renkli ve ayrıntılı görmeyi sağlayan almaç hücresidir (fotoreseptör). Kırmızıya, yeşile ve maviye duyarlı üç türü vardır; çalışması için bol ışık gerekir. En yoğun olduğu yer sarı benektir.',
     'Sarı benek': 'Ağ tabakada, merceğin tam karşısındaki küçük çukurdur. Koni hücreleri en yoğun buradadır; görüntü en net burada oluşur.',
     'Kör nokta': 'Görme sinirinin göz küresinden çıktığı yerdir. Burada çubuk ve koni hücresi bulunmaz; buraya düşen görüntü algılanmaz.',
-    'Görme siniri': 'Ağ tabakadaki almaç hücrelerinde oluşan uyarıları beyindeki görme merkezine taşır. Görme duyusu beyinde oluşur.'
+    'Görme siniri': 'Kitapta “görme siniri (optik sinir)” olarak geçer. Ağ tabakadaki fotoreseptörlerde (çubuk ve koni hücreleri) oluşan uyartıları beyindeki görme merkezine taşır. Görme duyusu beyinde oluşur.'
 };
 var MOD_BILGI = {
-    yapi: { b: 'Gözün yapısı', m: 'Göz küresinin duvarı dıştan içe sert tabaka, damar tabaka ve ağ tabakadan oluşur. İçinde göz merceği, sulu sıvı ve camsı cisim bulunur. Aşağıdaki yapılardan birine ya da görseldeki etikete dokun.',
-        y: ['Sert tabaka', 'Kornea', 'Damar tabaka', 'İris', 'Göz bebeği', 'Kirpiksi cisim', 'Askı bağları', 'Göz merceği', 'Camsı cisim', 'Ağ tabaka', 'Çubuk hücresi', 'Koni hücresi', 'Sarı benek', 'Kör nokta', 'Görme siniri'] },
+    yapi: { b: 'Gözün yapısı', m: 'Göz küresinin duvarı dıştan içe sert tabaka, damar tabaka ve ağ tabakadan oluşur. İçinde göz merceği, sulu sıvı ve camsı sıvı bulunur. Aşağıdaki yapılardan birine ya da görseldeki etikete dokun.',
+        y: ['Sert tabaka', 'Kornea', 'Damar tabaka', 'İris', 'Göz bebeği', 'Kirpiksi cisim', 'Askı bağları', 'Göz merceği', 'Camsı sıvı', 'Ağ tabaka', 'Çubuk hücresi', 'Koni hücresi', 'Sarı benek', 'Kör nokta', 'Görme siniri'] },
     gorme: { b: 'Görme olayı', m: 'Işık korneada en çok, mercekte daha az kırılır ve ağ tabakaya odaklanır. Sarı benekte ters ve küçük bir görüntü oluşur; almaçlarda başlayan uyarı görme siniriyle beyne gider. Görüntü kör noktaya düşerse algılanmaz.',
-        y: ['Kornea', 'Göz bebeği', 'Göz merceği', 'Camsı cisim', 'Ağ tabaka', 'Sarı benek', 'Kör nokta', 'Görme siniri'] },
+        y: ['Kornea', 'Göz bebeği', 'Göz merceği', 'Camsı sıvı', 'Ağ tabaka', 'Sarı benek', 'Kör nokta', 'Görme siniri'] },
     uyum: { b: 'Uyum', m: 'Cisim yaklaştıkça ışınlar göze daha ıraksak gelir; görüntünün ağ tabakada kalması için merceğin daha çok kırması gerekir. Kirpiksi kas kasılır, askı bağları gevşer ve mercek kalınlaşır.',
         y: ['Kirpiksi cisim', 'Askı bağları', 'Göz merceği', 'Sarı benek'] }
 };
@@ -738,7 +743,7 @@ function katmanSec(v) {
     katmanSecili = v || '';
     segAyarla('#katman-seg', katmanSecili);
     if (KATMAN_AD[v]) yapiSec(KATMAN_AD[v]);
-    else if (v === 'ic') { $('#bilgi-baslik').textContent = 'Göz küresinin içi'; $('#bilgi-metin').textContent = 'Işık göze kornea, ön kamaradaki sulu sıvı, göz bebeği, göz merceği ve camsı cisimden geçerek ulaşır. Bunların hepsi saydamdır; kornea ve mercek ışığı kırar.'; bilgi.secili = null; }
+    else if (v === 'ic') { $('#bilgi-baslik').textContent = 'Göz küresinin içi'; $('#bilgi-metin').textContent = 'Işık göze kornea, ön kamaradaki sulu sıvı, göz bebeği, göz merceği ve camsı sıvıden geçerek ulaşır. Bunların hepsi saydamdır; kornea ve mercek ışığı kırar.'; bilgi.secili = null; }
     else yapiSec(null);
 }
 segBagla('#katman-seg', function (v) { soymaDur(); katmanSec(v); });
@@ -975,7 +980,7 @@ function tabanCiz(g) {
         ctx.drawImage(im, sx, K.merY - 122, sw, 244, (K.merX - 70 * t) * sc, (K.merY - 122) * sc, sw * t * sc, 244 * sc);
         ctx.restore();
     }
-    if (g.mercekYok) {   // afaki: merceğin yeri camsı cisimle dolu görünür
+    if (g.mercekYok) {   // afaki: merceğin yeri camsı sıvıle dolu görünür
         ctx.save(); ctx.beginPath(); ctx.ellipse(K.merX * sc, K.merY * sc, (K.merRx + 6) * sc, (K.merRy + 4) * sc, 0, 0, Math.PI * 2); ctx.clip();
         ctx.drawImage(im, 820, K.merY - 124, 70, 248, (K.merX - 70) * sc, (K.merY - 124) * sc, 140 * sc, 248 * sc);
         ctx.restore();
@@ -1792,7 +1797,7 @@ function sikKaristir(liste) {
 }
 var TAHMIN = [
   { s: 'Göze gelen ışık en çok hangi yapıda kırılır?',
-    c: ['Göz merceği', 'Kornea', 'Camsı cisim', 'Göz bebeği'], d: 1,
+    c: ['Göz merceği', 'Kornea', 'Camsı sıvı', 'Göz bebeği'], d: 1,
     a: 'Işık havadan korneaya geçerken en büyük kırılmayı yapar. Mercek ise kalınlığını değiştirerek ince ayar yapar; uzaklığa göre odağı ayarlayan yapı mercektir.', git: 'gorme' },
   { s: 'Yakındaki bir cisme baktığımızda göz merceği nasıl değişir?',
     c: ['İncelir', 'Kalınlaşır', 'Değişmez, göz bebeği büyür', 'Öne doğru kayar'], d: 1,

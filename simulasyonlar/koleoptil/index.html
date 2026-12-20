@@ -415,6 +415,12 @@ table.cmp td.x{color:var(--muted)}
   </div>
   <div class="card why" id="why"></div>
   <div class="card concl" id="concl"></div>
+  <div class="card" id="degiskenler">
+    <h3 style="margin-top:0">Bu deneylerde değişkenler</h3>
+    <p style="margin:6px 0 0"><b>Bağımsız değişken:</b> ışığın durumu (ışığın yönü, ışığın varlığı ya da yokluğu).</p>
+    <p style="margin:6px 0 0"><b>Bağımlı değişken:</b> bitkilerin yönelmesi ve büyümesi (bitkinin ışığa doğru yönelme hareketi, yani fototropizma; bitki boyunun uzun ya da kısa olması).</p>
+    <p style="margin:6px 0 0;font-size:13px;color:#6B6F6B">(Kontrol Noktası s. 40, 1d)</p>
+  </div>
   <div class="ileri"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
 </section>
 
@@ -442,6 +448,7 @@ table.cmp td.x{color:var(--muted)}
       <li>Fototropizma zinciri: <b>ışık bir yandan gelir → uç ışığı algılar → oksin gölge tarafa geçer → oksin gölge taraftan aşağı iner → gölge taraftaki hücreler daha çok uzar → koleoptil ışığa doğru kıvrılır</b>.</li>
       <li>Koleoptil eğilirken hücre sayısı değişmez; eğilme hücre bölünmesiyle değil, hücrelerin <b>boyca uzamasıyla</b> olur.</li>
       <li>Işık oksini yok etmez, yalnızca yerini değiştirir. Işık her yönden eşit gelirse ya da karanlıkta oksin iki tarafa eşit dağılır ve koleoptil dik büyür.</li>
+      <li>Karanlıkta büyüyen bitkilerin boyu, ışıkta büyüyenlere göre <b>daha uzundur</b>. Bitkiler ışık alamadıklarında ışık kaynağına ulaşabilmek için sentezlenen <b>oksin</b> hormonu ile bir büyüme tepkisi gösterir. <span style="font-size:13px;color:#6B6F6B">(Kontrol Noktası s. 40, 1b)</span></li>
       <li>Koleoptilin ışığa doğru yönelmesi <b>pozitif fototropizmadır</b>. Gövde ve yapraklar ışığa dönerek daha çok fotosentez yapar.</li>
     </ul>
     <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
@@ -939,7 +946,7 @@ function lightMsg(){
   const t={left:'Işık soldan: oksin sağ (gölge) tarafa geçer, koleoptil sola kıvrılır.',
            right:'Işık sağdan: oksin sol (gölge) tarafa geçer, koleoptil sağa kıvrılır.',
            all:'Işık her yönden eşit: gölge taraf yok, oksin eşit dağılır, koleoptil dik uzar.',
-           none:'Karanlıkta oksin eşit dağılır, koleoptil dik uzar.'}[introLight];
+           none:'Karanlıkta oksin eşit dağılır, koleoptil dik uzar. Karanlıkta büyüyen bitkilerin boyu, ışıkta büyüyenlere göre daha uzundur: bitkiler ışık alamadıklarında ışık kaynağına ulaşabilmek için sentezlenen oksin hormonu ile bir büyüme tepkisi gösterir.'}[introLight];
   $('#lightMsg').textContent=t;
 }
 function runChain(){

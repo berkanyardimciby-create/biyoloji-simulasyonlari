@@ -103,6 +103,19 @@ table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-
 table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s11-acik);color:var(--s11-yazi)}
 table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 .puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.dehliz-iki{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.dehliz-gorsel{margin:0}.dehliz-gorsel img{width:100%;height:auto;border-radius:10px;display:block}
+.dehliz-gorsel figcaption{font-size:12.5px;color:#6B6F6B;margin-top:4px}
+.dehliz-metin p{margin:0 0 9px;font-size:15.5px;line-height:1.5}
+.dehliz-ozet{background:#EEF4FB;border-left:4px solid #3b7dd8;border-radius:8px;padding:8px 10px}
+@media (max-width:860px){.dehliz-iki{grid-template-columns:1fr}}
+#buyut-pencere{border:none;border-radius:12px;padding:10px;max-width:96vw;max-height:94vh;background:#0f1a2e}
+#buyut-pencere::backdrop{background:rgba(0,0,0,.75)}
+#buyut-pencere img{display:block;max-width:calc(96vw - 20px);max-height:calc(94vh - 80px);width:auto;height:auto;margin-top:8px;border-radius:8px}
+#buyut-kapat{min-height:44px}
+.git-kart{min-height:44px}
+@keyframes vurguYanip{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px #3b7dd8}}
+.vurgu-yanip{animation:vurguYanip 1.6s ease 1}
 </style>
 </head>
 <body>
@@ -165,6 +178,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
           <span class="zk" data-faz="3">4. Salyangoz</span><span class="zo">→</span>
           <span class="zk" data-faz="4">5. İşitme siniri</span>
         </div>
+        <p class="ince" style="margin:6px 0 0">İşitme siniri uyartıyı önce <b>talamusa</b>, sonra beyin kabuğundaki <b>işitme merkezine</b> taşır; ses burada algılanır.</p>
         <div class="satir">
           <button class="dugme" id="btn-tek">⚡ Tek dalga gönder</button>
           <button class="dugme on" id="btn-surekli">🔁 Sürekli</button>
@@ -172,6 +186,24 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
       </div>
     </div>
     <div class="sahne-yer"></div>
+    <div class="kart dehliz-kart salyangoz-kart" id="salyangoz-kart">
+      <h3 style="margin-top:0">Salyangozun içi: üç kanal ve Corti organı</h3>
+      <div class="dehliz-iki">
+        <figure class="dehliz-gorsel">
+          <a href="salyangoz-kesit.webp" class="buyut" title="Büyütmek için tıkla"><img src="salyangoz-kesit.webp?v=2" width="1600" height="1200" loading="lazy" alt="İç kulak ve salyangozun enine kesiti: vestibüler kanal, kohlear kanal, timpanik kanal, temel zar, çatı zarı, tüylü duyu hücreleri, Corti organı, oval pencere ve yuvarlak pencere"></a>
+          <figcaption>Büyütmek için görsele dokun · Görsel yapay zekâ ile üretilmiştir.</figcaption>
+        </figure>
+        <div class="dehliz-metin">
+          <p>Salyangoz; üstte <b>vestibüler kanal</b>, altta <b>timpanik kanal</b> ve ortada <b>kohlear kanal</b> olmak üzere üç kanaldan oluşur.</p>
+          <p>Vestibüler ve timpanik kanalların içinde <b>perilenf</b>, kohlear kanalın içinde <b>endolenf</b> sıvısı bulunur. Vestibüler kanal <b>oval pencereye</b>, timpanik kanal <b>yuvarlak pencereye</b> açılır.</p>
+          <p>Kohlear kanalın tabanındaki <b>temel zar</b> üzerinde <b>Corti (Korti) organı</b> bulunur. Corti organı, ses titreşimlerine duyarlı tüylü duyu hücrelerini (mekanoreseptörler) içerir; bu hücrelerin uçları <b>çatı zarına (tektoral zar)</b> bağlıdır.</p>
+          <p><b>Ses nasıl algılanır?</b> Üzengi titreşimleri oval pencereye aktarır → titreşimler vestibüler kanala basınç yapar → dalgalar timpanik kanaldaki perilenfe iletilir → bu basınç dalgaları kohlear kanaldaki temel zarı titreştirir → duyu hücrelerinin tüyleri çatı zarına sürtünür ve uyartı oluşur → uyartı işitme siniri ile önce talamusa, sonra beyin kabuğundaki işitme merkezine gider.</p>
+          <p><b>Yuvarlak pencere:</b> Oval pencereden başlayan sıvı dalgalanmaları timpanik kanala geçer ve yuvarlak pencerede sonlanır; böylece iç kulak yeni gelen titreşimleri duymaya hazır hâle gelir.</p>
+          <p class="dehliz-ozet">Titreşen tüy sayısı arttıkça oluşan uyartı sayısı artar ve ses daha <b>şiddetli</b> algılanır. <span class="ince">(Kitap s. 56-57)</span></p>
+          <p class="ince" style="font-size:13px">Görseldeki "vestibüler zar (Reissner zarı)", vestibüler kanal ile kohlear kanalı ayıran ince zardır; kitapta adı geçmez, ezberlenmez.</p>
+        </div>
+      </div>
+    </div>
     <div class="kart"><button class="btn btn-ana" data-git="basinc">Basınç ve Östaki borusuna geç →</button></div>
   </section>
 
@@ -209,8 +241,30 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
         <button data-v="y" aria-pressed="false"><span style="color:#1f9d6b">●</span> Ön kanal</button>
         <button data-v="z" aria-pressed="false"><span style="color:#3b7dd8">●</span> Arka kanal</button>
       </div>
+      <button class="dugme git-kart" data-kart="dehliz-kart" style="margin-top:8px">🔍 Dalız, tulumcuk ve kesecik ↓</button>
+      <p class="ince" style="margin:10px 0 0">Dengede yarım daire kanallarıyla birlikte <b>kesecik ve tulumcuk</b> da görev yapar. Bunların içinde kalsiyum karbonattan oluşmuş <b>otolitler (denge taşları)</b> ve tüylü duyu hücreleri vardır; yer çekimine karşı konum değişince otolit taşları tüyleri büker ve duyu hücreleri uyarılır.</p>
     </div>
     <div class="sahne-yer"></div>
+    <div class="kart dehliz-kart" id="dehliz-kart">
+      <h3 style="margin-top:0">Dalız, tulumcuk ve kesecik</h3>
+      <div class="dehliz-iki">
+        <figure class="dehliz-gorsel">
+          <a href="dehliz-denge.webp" class="buyut" title="Büyütmek için tıkla"><img src="dehliz-denge.webp?v=3" width="1600" height="1200" loading="lazy" alt="İç kulakta dalız, içindeki tulumcuk ve kesecik, yarım daire kanalları, üzengi kemiği, denge siniri, işitme siniri, salyangoz ve kohlear kanal"></a>
+          <figcaption>Büyütmek için görsele dokun · Görsel yapay zekâ ile üretilmiştir.</figcaption>
+        </figure>
+        <div class="dehliz-metin">
+          <p><b>Dalız:</b> Orta kulaktan sonraki ilk bölümdür; salyangoz ile yarım daire kanalları arasında yer alır. Oval pencereden gelen ses dalgalarını salyangoza iletir. Kitapta <b>dalız ve salyangoz işitmeden</b> sorumlu yapılar olarak geçer.</p>
+          <p><b>Tulumcuk:</b> Yarım daire kanallarını birbirine bağlayan kese şeklindeki yapıdır.</p>
+          <p><b>Kesecik:</b> Tulumcuğun altında bulunur ve salyangozla bağlantılıdır: salyangozun içindeki <b>kohlear kanala</b> bağlanır; ikisinin de içinde endolenf sıvısı bulunur.</p>
+          <p><b>Kohlear kanal:</b> Salyangozun ortasındaki kanaldır. Tabanındaki temel zar üzerinde, tüylü duyu hücrelerini (mekanoreseptörler) içeren <b>Corti organı</b> bulunur; işitme burada başlar.</p>
+          <p>Kesecik ve tulumcuk dalızın içinde yer alır. İçlerinde kalsiyum karbonattan oluşmuş <b>otolitler (denge taşları)</b> ve tüylü duyu hücreleri vardır. Yer çekimine karşı vücudun <b>konum değişikliklerini</b> algılarlar: otolit taşları tüyleri büker, duyu hücreleri uyarılır.</p>
+          <p><b>Yarım daire kanalları:</b> Dönme, hızlanma ve yavaşlama hareketlerini algılar.</p>
+          <p><b>Denge siniri:</b> Kesecik, tulumcuk ve yarım daire kanallarında oluşan uyartıları beyne iletir. <b>İşitme siniri</b> ise salyangozdan gelen uyartıları taşır.</p>
+          <p><b>Üzengi kemiği:</b> Tabanı oval pencereye oturur; titreşimleri oval pencereden iç kulağa aktarır.</p>
+          <p class="dehliz-ozet">Dengeyi dalızın kendisi değil, içindeki <b>kesecik ve tulumcuk</b> ile <b>yarım daire kanalları</b> sağlar. <span class="ince">(Kitap s. 56-57)</span></p>
+        </div>
+      </div>
+    </div>
     <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
   </section>
 
@@ -227,17 +281,18 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
           <tbody>
             <tr><th>Dış kulak</th><td>Kulak kepçesi, dış kulak yolu</td><td>Ses dalgalarını toplar ve kulak zarına iletir.</td><td>Kulak yolundaki kıllar ve kulak kiri yabancı cisimlere karşı korur.</td></tr>
             <tr><th>Orta kulak</th><td>Kulak zarı, çekiç, örs, üzengi, Östaki borusu</td><td>Kulak zarı titreşir; kemikçikler titreşimi güçlendirerek oval pencereye iletir.</td><td>Östaki borusu orta kulak basıncını dış ortamla dengeler.</td></tr>
-            <tr><th>İç kulak</th><td>Salyangoz, dalız, yarım daire kanalları</td><td>Salyangozdaki sıvı titreşir; Corti organındaki tüy hücreleri uyarılır, uyarı işitme siniriyle beyne gider.</td><td>Dalız ve yarım daire kanalları dengeyi sağlar.</td></tr>
+            <tr><th>İç kulak</th><td>Salyangoz, dalız (içinde kesecik ve tulumcuk), yarım daire kanalları</td><td>Dalız oval pencereden gelen titreşimleri salyangoza iletir. Salyangozdaki sıvı titreşir; Corti organındaki tüylü duyu hücreleri (mekanoreseptörler) uyarılır, uyartı işitme siniriyle önce talamusa, sonra beyin kabuğundaki işitme merkezine gider.</td><td>Kesecik, tulumcuk ve yarım daire kanalları dengeyi sağlar.</td></tr>
           </tbody>
         </table>
       </div>
 
       <h3 style="margin-top:16px">Özetle</h3>
       <ul>
-        <li>Sesin yolu: <b>kulak kepçesi → dış kulak yolu → kulak zarı → çekiç → örs → üzengi → oval pencere → salyangoz sıvısı → tüy hücreleri → işitme siniri → beyin</b>.</li>
+        <li>Sesin yolu: <b>kulak kepçesi → dış kulak yolu → kulak zarı → çekiç → örs → üzengi → oval pencere → salyangoz sıvısı → tüy hücreleri → işitme siniri → talamus → beyin kabuğundaki işitme merkezi</b>.</li>
         <li>Ses dalgası ilk kez <b>kulak zarında</b> mekanik titreşime dönüşür; sinirsel uyarıya ise <b>salyangozdaki tüy hücrelerinde</b> dönüşür. İşitme duyusu beyinde (işitme merkezinde) oluşur.</li>
         <li>Kulak zarı, iki yanındaki hava basıncı eşitken en iyi titreşir. Basınç farkı olunca zar gerilir, işitme azalır; yutkunma ve esnemeyle açılan <b>Östaki borusu</b> basıncı dengeler.</li>
         <li>Yarım daire kanalları birbirine dik üç düzlemdedir. Baş döndüğünde kanallardaki <b>endolenf</b> akar, <b>kupula</b> bükülür ve tüy hücreleri uyarılır.</li>
+        <li><b>Kesecik ve tulumcuk</b> içinde kalsiyum karbonattan oluşmuş <b>otolitler (denge taşları)</b> ve tüylü duyu hücreleri vardır. Kesecik ve tulumcuk yer çekimine karşı vücudun konum değişikliklerini algılar; tüylü duyu hücreleri otolit taşlarının tüyleri bükmesi ile uyarılır.</li>
       </ul>
       <button class="btn btn-ana" data-git="test">Kontrol testine geç</button>
     </div>
@@ -301,6 +356,8 @@ var P = {
 };
 // Oval pencere zarı: üzengi tabanını dıştan saran kıvrım (yukarıdan aşağıya)
 var OVAL_ZAR = [yp(63.8,40.8), yp(64.5,42.0), yp(65.1,43.1), yp(65.6,44.3), yp(65.9,45.5), yp(65.7,46.3), yp(65.1,46.8)];
+// Yuvarlak pencere: ilk Gemini görselinde salyangoz tabanındaki pembe oval (sonradan silinmişti) yerine kodla çizilir
+var YUVARLAK = yp(68.8, 50.5);
 var KANAL_YOLU = [yp(0.5,46), yp(8,49.5), yp(16,52.5), yp(26,53.5), yp(38,53.5), yp(47,53), yp(52,52.6)];
 var ZINCIR_YOLU = [P.zar, P.cekicSap, P.cekicBas, P.orsGovde, P.orsUc, P.uzengi, P.oval];
 // İşitme siniri: salyangozun ortasından, görseldeki kalın sarı yelpaze demet boyunca sağ üste
@@ -363,14 +420,15 @@ var ETIKETLER = {
     sinir:    { ad: 'İşitme Siniri',      a: [1545,428],  l: yp(91,16),   k: 'İşitme siniri' },
     dsinir:   { ad: 'Denge Siniri',       a: [1450,376],  l: yp(81,24.5), k: 'Denge siniri' },
     geniz:    { ad: 'Geniz (Nazofarenks)', a: [1712,1030], l: yp(95,71), k: 'Geniz (nazofarenks)' },
+    yuvarlak: { ad: 'Yuvarlak Pencere',   a: YUVARLAK,    l: yp(73,58),   k: 'Yuvarlak pencere' },
     ostaki:   { ad: 'Östaki Borusu',      a: yp(72.9,69.5), l: yp(63,78), k: 'Östaki borusu' }
 };
-var DAR_GIZLE = ['kikirdak', 'seyrek', 'meme', 'dehliz'];
+var DAR_GIZLE = ['kikirdak', 'seyrek', 'meme', 'dehliz', 'yuvarlak'];
 var MOD_ETIKET = {
-    yapi:   ['kepce','yol','kikirdak','seyrek','meme','zar','cekic','ors','uzengi','oval','salyangoz','kanallar','dehliz','sinir','dsinir','ostaki','geniz'],
+    yapi:   ['kepce','yol','kikirdak','seyrek','meme','zar','cekic','ors','uzengi','oval','yuvarlak','salyangoz','kanallar','dehliz','sinir','dsinir','ostaki','geniz'],
     dis:    ['kepce','yol','zar'],
     orta:   ['zar','cekic','ors','uzengi','oval'],
-    ic:     ['oval','salyangoz','sinir'],
+    ic:     ['oval','yuvarlak','salyangoz','sinir'],
     yol:    ['yol','zar','cekic','ors','uzengi','salyangoz','sinir'],
     basinc: ['ostaki','geniz','zar','yol'],
     denge:  ['kanallar','dehliz','dsinir']
@@ -391,23 +449,23 @@ var ACIKLAMA = {
     'Örs': 'Çekiç ile üzengi arasındaki ortanca kemikçiktir; titreşimi üzengiye aktarır.',
     'Üzengi': 'Vücudun en küçük kemiğidir (yaklaşık 3 mm). Tabanı oval pencereye oturur; oval pencereyi iterek salyangozdaki sıvıyı titreştirir.',
     'Oval pencere': 'Orta kulak ile iç kulak arasındaki zarla örtülü açıklıktır. Üzengiden gelen titreşimi salyangozdaki sıvıya aktarır.',
-    'Yuvarlak pencere': 'Salyangozun orta kulağa bakan ikinci zarlı açıklığıdır. Oval pencere içe itildiğinde yuvarlak pencere dışa esner; böylece sıvı dalgası salyangozda ilerleyebilir.',
+    'Yuvarlak pencere': 'Oval pencerenin altında, salyangozun orta kulağa bakan ikinci zarlı açıklığıdır; timpanik kanal buraya açılır. Oval pencereden başlayan sıvı dalgalanmaları timpanik kanala geçer ve yuvarlak pencerede sonlanır; böylece iç kulak yeni gelen titreşimleri duymaya hazır hâle gelir (kitap s. 57). Sıvı sıkıştırılamadığı için oval pencere içe itildiğinde yuvarlak pencere orta kulağa doğru dışa esner.',
     'Salyangoz': 'İç kulağın işitmeyle ilgili kısmıdır; kendi ekseni etrafında 2,5 tur dönen sarmal bir kanaldır. Üstte ve altta perilenf, ortadaki kanalda endolenf sıvısı bulunur. Ortadaki kanalda yer alan Corti organındaki tüy hücreleri titreşimi sinirsel uyarıya dönüştürür.',
     'Lenf sıvısı': 'Salyangozu dolduran sıvıdır (perilenf ve endolenf). Oval pencereden gelen titreşimle dalgalanır ve tüy hücrelerini uyarır.',
-    'Tüy hücreleri': 'Corti organındaki duyu (almaç) hücreleridir. Sıvının titreşimiyle tüyleri bükülünce uyarılır ve işitme sinirinde uyarı başlatır. Yüksek sese uzun süre maruz kalınca zarar görebilir; zarar gören tüy hücreleri yenilenmez.',
-    'İşitme siniri': 'Salyangozdaki tüy hücrelerinden gelen uyarıları beyindeki işitme merkezine taşır. Ses beyinde algılanır.',
+    'Tüy hücreleri': 'Corti organındaki tüylü duyu hücreleridir (mekanoreseptörler). Sıvının titreşimiyle tüyleri bükülünce uyarılır ve işitme sinirinde uyarı başlatır. Yüksek sese uzun süre maruz kalınca zarar görebilir; zarar gören tüy hücreleri yenilenmez.',
+    'İşitme siniri': 'Salyangozdaki tüy hücrelerinden gelen uyartıları önce talamusa, sonra beyin kabuğundaki işitme merkezine taşır. Ses beyinde algılanır.',
     'Östaki borusu': 'Orta kulağı yutağın üst bölümüne, genize (nazofarenks) bağlayan yaklaşık 3,5 cm uzunluğunda kanaldır. Normalde kapalıdır; yutkunma, esneme ve çiğneme sırasında açılarak orta kulak basıncını dış ortam basıncına eşitler.',
     'Orta kulak boşluğu': 'Kulak zarı ile oval pencere arasındaki, hava dolu boşluktur. Kemikçikler bu boşluktadır.',
     'Yutak': 'Burun ve ağız boşluğunun arkasındaki ortak bölümdür. Burun boşluğunun arkasındaki üst kısmına geniz (nazofarenks) denir; Östaki borusu buraya açılır.',
     'Geniz (nazofarenks)': 'Yutağın burun boşluğunun arkasında kalan üst bölümüdür. Östaki borusu buraya açılır: yutkunma, esneme ve çiğneme sırasında boru açılınca orta kulak ile geniz arasında hava geçer.',
     'Yarım daire kanalları': 'İç kulakta birbirine dik üç düzlemde duran, endolenf sıvısıyla dolu üç kanaldır. Başın dönme hareketlerini algılayarak dengeye yardım eder.',
-    'Dalız': 'Salyangoz ile yarım daire kanalları arasındaki bölümdür. İçindeki tulumcuk ve kesecik başın duruşunu ve doğrusal hareketleri (öne-arkaya, yukarı-aşağı) algılar.',
+    'Dalız': 'Orta kulaktan sonraki ilk bölümdür; salyangoz ile yarım daire kanalları arasında yer alır. Oval pencereden gelen ses dalgalarını salyangoza iletir; kitapta dalız ve salyangoz işitmeden sorumlu olarak geçer. Dengeden sorumlu tulumcuk ve kesecik dalızın içinde bulunur ve yer çekimine karşı vücudun konum değişikliklerini algılar. Kesecik ve tulumcuk içinde kalsiyum karbonattan oluşmuş otolitler (denge taşları) ve tüylü duyu hücreleri vardır; bu hücreler otolit taşlarının tüyleri bükmesi ile uyarılır.',
     'Yatay kanal': 'Başı sağa-sola çevirdiğimizde ("hayır" hareketi) bu kanaldaki endolenf akar ve kupulayı büker.',
     'Ön kanal': 'Başı öne-arkaya eğdiğimizde ("evet" hareketi) bu kanaldaki endolenf akar ve kupulayı büker.',
     'Arka kanal': 'Başı omuza doğru yana eğdiğimizde bu kanaldaki endolenf akar ve kupulayı büker.',
     'Endolenf': 'Yarım daire kanallarını dolduran sıvıdır. Baş döndüğünde eylemsizlik nedeniyle kanala göre geride kalır ve akım oluşturur.',
     'Kupula ve tüy hücreleri': 'Kanalın genişlemiş ucundaki jelatinimsi kupula endolenf akımıyla bükülür; içine gömülü tüy hücreleri uyarılır.',
-    'Denge siniri': 'Yarım daire kanalları ve dalızdan gelen uyarıları beyne taşır; işitme siniriyle birleşerek beyne gider.'
+    'Denge siniri': 'Yarım daire kanalları, kesecik ve tulumcuktan gelen uyartıları beyne taşır; işitme siniriyle birleşerek beyne gider.'
 };
 
 var MOD_BILGI = {
@@ -421,8 +479,8 @@ var MOD_BILGI = {
         m: 'Ses dalgaları kulak zarını titreştirir. Bu titreşim çekiç, örs ve üzengi kemikçikleriyle güçlendirilerek oval pencereye iletilir. Üzengi tabanı oval pencereyi bir piston gibi iter.',
         y: ['Kulak zarı', 'Çekiç', 'Örs', 'Üzengi', 'Oval pencere'] },
     ic: { b: 'İç kulak',
-        m: 'Oval penceredeki titreşim salyangozdaki lenf sıvısını dalgalandırır. Corti organındaki tüy hücreleri bu hareketle uyarılır ve uyarı işitme siniriyle beyne iletilir.',
-        y: ['Salyangoz', 'Oval pencere', 'Lenf sıvısı', 'Tüy hücreleri', 'İşitme siniri'] },
+        m: 'Oval penceredeki titreşim salyangozdaki lenf sıvısını dalgalandırır. Corti organındaki tüylü duyu hücreleri (mekanoreseptörler) bu hareketle uyarılır; uyartı işitme siniriyle önce talamusa, sonra beyin kabuğundaki işitme merkezine iletilir.',
+        y: ['Salyangoz', 'Oval pencere', 'Yuvarlak pencere', 'Lenf sıvısı', 'Tüy hücreleri', 'İşitme siniri'] },
     yol: { b: 'Baştan sona',
         m: 'Ses dalgası → kulak zarı → çekiç, örs, üzengi → oval pencere → salyangoz sıvısı ve tüy hücreleri → işitme siniri. Üstteki zincirde o an hangi aşamada olduğu yanar.',
         y: ['Dış kulak yolu', 'Kulak zarı', 'Kemikçikler', 'Oval pencere', 'Salyangoz', 'Tüy hücreleri', 'İşitme siniri'] },
@@ -673,6 +731,24 @@ function ovalCiz() {
     cizgi('#7f1d1d', 6, ov.p > 0 ? 'rgba(159,18,57,' + (0.5 + 0.5 * ov.p) + ')' : null);   // bordo zar
     if (ov.p > 0) cizgi('rgba(251,113,133,' + (0.7 * ov.p) + ')', 2.5, null);
 }
+// Yuvarlak pencere: oval pencereyle aynı bordo zar; oval içe itildiğinde (ov.b > 0) orta kulağa (sola) doğru esner
+function yuvarlakCiz() {
+    var x = YUVARLAK[0] * sc, y = YUVARLAK[1] * sc, rx = 15 * sc, ry = 10 * sc, aci = 1.02;   // 90° çevrildi (kullanıcı isteği); esneme yine orta kulağa (sol üste) doğru
+    var es = ov.b * 5 * sc;   // dışa esneme
+    ctx.save(); ctx.translate(x, y); ctx.rotate(aci);
+    ctx.fillStyle = 'rgba(214,150,140,0.55)';
+    ctx.beginPath(); ctx.ellipse(-es * 0.5, 0, rx + Math.abs(es) * 0.3, ry, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 9 * sc; ctx.strokeStyle = 'rgba(255,241,242,0.85)';
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 5 * sc; ctx.strokeStyle = '#7f1d1d';
+    if (ov.p > 0) { ctx.shadowColor = 'rgba(159,18,57,' + (0.5 + 0.5 * ov.p) + ')'; ctx.shadowBlur = 12 * sc; }
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+    if (Math.abs(es) > 0.5) {   // esneyen zar çizgisi
+        ctx.lineWidth = 2.5 * sc; ctx.strokeStyle = 'rgba(251,113,133,' + (0.4 + 0.6 * ov.p) + ')'; ctx.shadowBlur = 0;
+        ctx.beginPath(); ctx.moveTo(0, -ry); ctx.quadraticCurveTo(-es * 2.2, 0, 0, ry); ctx.stroke();
+    }
+    ctx.restore();
+}
 // Akış yönünü gösteren küçük ">" işareti
 function kosebent(x, y, aci, renk, boy) {
     var u = 11 * (boy || 1) * sc;
@@ -883,6 +959,7 @@ function dongu(simdi) {
     }
 
     ovalCiz();
+    yuvarlakCiz();
     if (mod === 'yapi') bolgeCiz();
     etiketCiz(MOD_ETIKET[mod]);
     dokuCiz();
@@ -1207,7 +1284,7 @@ var TEST = [
     a: 'Dış kulak yolundan gelen ses dalgaları kulak zarına çarpar ve onu titreştirir. Bu titreşim kemikçiklere aktarılır.' },
   { gor:['yolculuk','#yol-serit','#yol-serit button[data-mod="ic"]'], s: 'Titreşimin sinirsel uyarıya dönüştüğü tüy hücreleri nerede bulunur?',
     c: ['Yarım daire kanallarında', 'Orta kulak boşluğunda', 'Salyangozdaki Corti organında', 'Östaki borusunda'], d: 2,
-    a: 'İşitme almaçları salyangozdaki Corti organında bulunan tüy hücreleridir. Uyarı işitme siniriyle beyne gider.' },
+    a: 'İşitme almaçları salyangozdaki Corti organında bulunan tüy hücreleridir. Uyartı işitme siniriyle önce talamusa, sonra beyin kabuğundaki işitme merkezine gider.' },
   { gor:['yolculuk','#yol-serit','#yol-serit button[data-mod="orta"]'], s: 'Üzengi kemiğinin tabanı hangi yapıya oturur?',
     c: ['Kulak zarına', 'Yuvarlak pencereye', 'Oval pencereye', 'Östaki borusuna'], d: 2,
     a: 'Üzengi tabanı oval pencereye oturur ve onu bir piston gibi iterek salyangozdaki sıvıyı titreştirir. Kulak zarına bağlı olan kemikçik çekiçtir.' },
@@ -1222,7 +1299,16 @@ var TEST = [
     a: 'Ses kulak yolundan kulak zarına gelir; titreşim çekiç → örs → üzengi sırasıyla oval pencereye, oradan salyangoza geçer.' },
   { gor:['denge','#kanal-seg'], s: 'Baş döndüğünde yarım daire kanallarında tüy hücrelerini uyaran olay hangisidir?',
     c: ['Kulak zarının titreşmesi', 'Endolenfin akıp kupulayı bükmesi', 'Östaki borusunun açılması', 'Oval pencerenin itilmesi'], d: 1,
-    a: 'Baş dönünce kanaldaki endolenf eylemsizlik nedeniyle geride kalır ve akar; bu akım kupulayı büker, kupuladaki tüy hücreleri uyarılır.' }
+    a: 'Baş dönünce kanaldaki endolenf eylemsizlik nedeniyle geride kalır ve akar; bu akım kupulayı büker, kupuladaki tüy hücreleri uyarılır.' },
+  { gor:['denge','.dehliz-kart'], s: 'İç kulakta dengeden sorumlu yapılar hangi seçenekte birlikte verilmiştir?',
+    c: ['Dalız ve salyangoz', 'Kesecik, tulumcuk ve yarım daire kanalları', 'Kulak zarı ve kemikçikler', 'Salyangoz ve Corti organı'], d: 1,
+    a: 'Kitap s. 56: Dalız ve salyangoz işitmeden; yarım daire kanalları, kesecik ve tulumcuk ise dengeden sorumludur. Kesecik ve tulumcuk dalızın içinde bulunur.' },
+  { gor:['yolculuk','.salyangoz-kart'], s: 'Salyangozda temel zarın üzerinde bulunan ve ses titreşimlerine duyarlı tüylü duyu hücrelerini içeren yapı hangisidir?',
+    c: ['Kesecik', 'Corti organı', 'Tulumcuk', 'Östaki borusu'], d: 1,
+    a: 'Kohlear kanalın tabanındaki temel zar üzerinde Corti organı bulunur; tüylü duyu hücrelerinin (mekanoreseptörler) uçları çatı zarına bağlıdır.' },
+  { gor:['yolculuk','.salyangoz-kart'], s: '“Kohlear kanal ve kesecik, kulakta vücut dengesi ile ilgili yapılardır.” Bu ifade için hangisi doğrudur?',
+    c: ['Doğrudur; ikisi de dengeyi sağlar', 'Yanlıştır; kesecik dengeyle, kohlear kanal işitmeyle ilgilidir', 'Yanlıştır; ikisi de işitmeyle ilgilidir', 'Yanlıştır; kohlear kanal dengeyle, kesecik işitmeyle ilgilidir'], d: 1,
+    a: 'Kitabın 1.5 Kontrol Noktası (l) maddesi: Yanlış. Kesecik denge ile ilgilidir; kohlear kanal ise işitme ile ilgilidir.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
@@ -1262,6 +1348,29 @@ document.querySelector('#b-yapi .sahne-yer').appendChild($('#sahne-kap'));
 // Adresten adım: #bolum=denge (sözlük ve diğer sayfalardan gelen bağlantılar)
 (function () { var m = decodeURIComponent(location.hash).match(/bolum=(\w+)/); if (m && document.getElementById('b-' + m[1])) adimaGit(m[1]); })();
 requestAnimationFrame(dongu);
+</script>
+<dialog id="buyut-pencere" aria-label="Büyütülmüş görsel">
+  <button class="dugme" id="buyut-kapat">✕ Kapat</button>
+  <img id="buyut-img" alt="">
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('buyut-pencere'), im = document.getElementById('buyut-img');
+  document.querySelectorAll('a.buyut').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); im.src = a.getAttribute('href'); im.alt = a.querySelector('img').alt; d.showModal();
+    });
+  });
+  document.getElementById('buyut-kapat').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  document.querySelectorAll('.git-kart').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = document.getElementById(b.dataset.kart);
+      k.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      k.classList.remove('vurgu-yanip'); void k.offsetWidth; k.classList.add('vurgu-yanip');
+    });
+  });
+})();
 </script>
 </body>
 </html>
