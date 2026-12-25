@@ -225,3 +225,18 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 |---|---|---|---|---|
 | `kas-bacak.webp`, `kas-yapisi.webp`, `kas-sinir.webp`, `kas-egzersiz.webp`, `aktin-miyozin.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görselleri (`Masaüstü/KULAK GEMİNİ/kasın kasılması/`, 2026-12-20/21): `Gemini_Generated_Image_50bda39c0715e062.jpeg` (1728x2304, koşan bacak kasları, yazısız), `kas organizasyonu.jpeg`, `kas ve sinir.jpeg`, `kol kası.jpeg` (2688x1512, Türkçe etiketli), `aktin miyozin.jpeg` (2688x1512, yazısız; etiketler sayfada HTML ile eklendi). webp'ye çevrildi (1600 genişlik; bacak 900x1200) | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Altyazılarda yapay zekâ notu var, korunmalı |
 | `sarkomer.webp` | Aynı klasörden Gemini görseli (`sarkomer1.jpeg`, 2688x1512; ilk sürüm `sarkomer.jpeg` "M çizgisi" etiketi A bandında, "Z diski/H bölgesi/titin" terimleriyle kullanılmadı). Üstteki çizimde I ve A bandı parantezleri yanlış yerdeydi; PIL ile etiket satırı silinip parantezler kitaba göre yeniden çizildi (I: Z çizgisi–miyozin ucu, A: miyozinin tamamı) | Yapay zekâ üretimi (Google Gemini) + PIL etiket düzeltmesi | Telif koruması beklenmiyor | 🟢 Altyazıda yapay zekâ ve düzeltme notu var, korunmalı |
+
+## canlilarda-tepki
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `kirpi.webp`, `gunesgulu.webp`, `denizsakayigi.webp`, `amip-oglena.webp`, `uyku-cicegi.webp`, `sinekkapan.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görselleri (`Masaüstü/KULAK GEMİNİ/FARKLI CANLI UYARANLARA TEPKİ/`, 2688x1512, 2026-12-26), yazısız. Boş kenarlardan kırpılıp 1600 px webp'ye çevrildi | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sayfada yapay zekâ notu var, korunmalı |
+
+## kemosentez
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `hidrotermal-baca.webp`, `bakteri.webp`, `metan.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görselleri (`Masaüstü/KULAK GEMİNİ/KEMOSENTEZ/`: HİDROTERMAL BACA, KEMOSENTETİK BAKTERİ 1, DOĞA ÇÖP HAYVAN MİDESİ; 2688x1512, 2026-12-26). webp'ye çevrildi; `metan.webp` içindeki inek, işkembe solda olduğu için aynalandı. KEMOSENTETİK BAKTERİ 2 kullanılmadı | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sayfada yapay zekâ notu var, korunmalı |
+
+## goz (göze yardımcı yapılar)
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `goz-yardimci-yapilar.webp` | Kullanıcının Google Gemini görseli (`Masaüstü/KULAK GEMİNİ/GÖZ YENİ.jpeg`, 2688x1512, 2026-12-26); kırpılıp webp'ye çevrildi, etiketler SVG ile eklendi | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sayfada yapay zekâ notu var, korunmalı |

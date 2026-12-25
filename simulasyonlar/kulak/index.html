@@ -179,6 +179,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
           <span class="zk" data-faz="4">5. İşitme siniri</span>
         </div>
         <p class="ince" style="margin:6px 0 0">İşitme siniri uyartıyı önce <b>talamusa</b>, sonra beyin kabuğundaki <b>işitme merkezine</b> taşır; ses burada algılanır.</p>
+        <p class="ince" id="ses-ortam" style="margin:8px 0 0"><b>Sesin geçtiği ortamlar:</b> dış kulakta <b>gaz</b> (hava) → orta kulakta <b>katı</b> (çekiç, örs, üzengi) → iç kulakta <b>sıvı</b>. Ses katıda sıvıdan, sıvıda gazdan daha hızlı iletilir. İnsan kulağı <b>20-20 000 Hz (hertz)</b> aralığındaki sesleri duyabilir. (Kitap s. 55)</p>
         <div class="satir">
           <button class="dugme" id="btn-tek">⚡ Tek dalga gönder</button>
           <button class="dugme on" id="btn-surekli">🔁 Sürekli</button>
@@ -225,6 +226,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
       </div>
       <div class="durum denge" id="s-durum">Basınç dengede: kulak zarı en iyi titreşir.</div>
       <p class="dipnot"><b style="color:#2563eb">Mavi yaylar</b> kulak zarına baskı yapan hava basıncını gösterir: dış kulak yolundan gelen yaylar dış hava basıncını, Östaki borusu tarafından gelenler orta kulaktaki basıncı temsil eder. Dengede iki taraf eşit güçte iter; hangi taraf baskınsa onun yayları belirginleşir. Dağda hava seyrek olduğu için iki taraf da daha sönüktür. Kırmızı yaylar ise sesi gösterir (bkz. Sesin yolculuğu).</p>
+      <p id="ostaki-mikrop" style="margin:10px 0 0;font-size:15.5px"><b>Östaki borusunun bir sakıncası:</b> Boru yutağa açıldığı için burun yoluyla gelen mikroorganizmalar orta kulağa ulaşabilir ve <b>enfeksiyona</b> yol açabilir. <span class="ince">(Kitap s. 55)</span></p>
     </div>
     <div class="sahne-yer"></div>
     <div class="kart"><button class="btn btn-ana" data-git="denge">Denge organına geç →</button></div>
@@ -243,6 +245,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
       </div>
       <button class="dugme git-kart" data-kart="dehliz-kart" style="margin-top:8px">🔍 Dalız, tulumcuk ve kesecik ↓</button>
       <p class="ince" style="margin:10px 0 0">Dengede yarım daire kanallarıyla birlikte <b>kesecik ve tulumcuk</b> da görev yapar. Bunların içinde kalsiyum karbonattan oluşmuş <b>otolitler (denge taşları)</b> ve tüylü duyu hücreleri vardır; yer çekimine karşı konum değişince otolit taşları tüyleri büker ve duyu hücreleri uyarılır.</p>
+      <p class="ince" id="denge-beyincik" style="margin:10px 0 0">Kulak, vücudun dikey ve yatay konumundaki değişimleri <b>beyin ve beyinciğe</b> iletir; denge böyle sağlanır. (Kitap s. 55)</p>
     </div>
     <div class="sahne-yer"></div>
     <div class="kart dehliz-kart" id="dehliz-kart">
@@ -279,9 +282,9 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
         <table class="ozet">
           <thead><tr><th>Bölüm</th><th>Yapılar</th><th>İşitmedeki görevi</th><th>Başka görevi</th></tr></thead>
           <tbody>
-            <tr><th>Dış kulak</th><td>Kulak kepçesi, dış kulak yolu</td><td>Ses dalgalarını toplar ve kulak zarına iletir.</td><td>Kulak yolundaki kıllar ve kulak kiri yabancı cisimlere karşı korur.</td></tr>
-            <tr><th>Orta kulak</th><td>Kulak zarı, çekiç, örs, üzengi, Östaki borusu</td><td>Kulak zarı titreşir; kemikçikler titreşimi güçlendirerek oval pencereye iletir.</td><td>Östaki borusu orta kulak basıncını dış ortamla dengeler.</td></tr>
-            <tr><th>İç kulak</th><td>Salyangoz, dalız (içinde kesecik ve tulumcuk), yarım daire kanalları</td><td>Dalız oval pencereden gelen titreşimleri salyangoza iletir. Salyangozdaki sıvı titreşir; Corti organındaki tüylü duyu hücreleri (mekanoreseptörler) uyarılır, uyartı işitme siniriyle önce talamusa, sonra beyin kabuğundaki işitme merkezine gider.</td><td>Kesecik, tulumcuk ve yarım daire kanalları dengeyi sağlar.</td></tr>
+            <tr><th>Dış kulak</th><td>Kulak kepçesi, dış kulak yolu</td><td>Ses dalgalarını toplar ve kulak zarına iletir.</td><td>Kulak yolundaki salgı bezlerinin salgısı, kulağa giren maddeleri tutar ve kulak zarının esnekliğini sağlar.</td></tr>
+            <tr><th>Orta kulak</th><td>Kulak zarı, çekiç, örs, üzengi, Östaki borusu</td><td>Kulak zarı titreşir; kemikçikler titreşimi güçlendirerek oval pencereye iletir.</td><td>Östaki borusu orta kulak basıncını dış ortamla dengeler; yutağa açıldığı için mikroorganizmalar buradan orta kulağa ulaşabilir.</td></tr>
+            <tr><th>İç kulak</th><td>Salyangoz, dalız (içinde kesecik ve tulumcuk), yarım daire kanalları</td><td>Dalız oval pencereden gelen titreşimleri salyangoza iletir. Salyangozdaki sıvı titreşir; Corti organındaki tüylü duyu hücreleri (mekanoreseptörler) uyarılır, uyartı işitme siniriyle önce talamusa, sonra beyin kabuğundaki işitme merkezine gider.</td><td>Kesecik, tulumcuk ve yarım daire kanalları dengeyi sağlar; konum bilgisi beyin ve beyinciğe iletilir.</td></tr>
           </tbody>
         </table>
       </div>
@@ -441,7 +444,7 @@ var ACIKLAMA = {
     'Kulak kepçesi': 'Dış kulağın görünen kısmıdır. Kıkırdaktan yapılmış kıvrımlı yapısı ses dalgalarını huni gibi toplayıp kulak yoluna yönlendirir ve sesin hangi yönden geldiğini anlamamıza yardım eder.',
     'Kulak memesi': 'Kulak kepçesinin alt ucundaki, kıkırdak içermeyen yumuşak kısımdır.',
     'Kıkırdak': 'Kulak kepçesinin ve dış kulak yolunun dış kısmının şeklini koruyan esnek dokudur.',
-    'Dış kulak yolu': 'Kulak kepçesinden kulak zarına uzanan yaklaşık 2,5 cm uzunluğunda kanaldır. Sesi kulak zarına iletir. Kanaldaki kıllar ve kulak kiri bezlerinin salgısı yabancı cisimlere ve mikroplara karşı korur.',
+    'Dış kulak yolu': 'Kulak kepçesinden kulak zarına uzanan yaklaşık 2,5 cm uzunluğunda kanaldır. Sesi kulak zarına iletir. Kanaldaki kıllar ve kulak kiri bezlerinin salgısı yabancı cisimlere ve mikroplara karşı korur; bu salgı kulak zarının esnekliğini de sağlar.',
     'Şakak kemiği': 'Kafatasının yan kemiğidir. Orta kulak ve iç kulak bu kemiğin içindeki boşluklarda korunur.',
     'Kulak zarı': 'Dış kulak ile orta kulağı ayıran, yaklaşık 0,1 mm kalınlığında ince bir zardır. Ses dalgalarının çarpmasıyla titreşir ve titreşimi çekiç kemiğine aktarır. İki yanındaki hava basıncı eşitken en iyi titreşir.',
     'Kemikçikler': 'Orta kulaktaki çekiç, örs ve üzengi kemikleridir. Birbirine eklemli bu zincir, kulak zarının titreşimini güçlendirerek oval pencereye iletir.',
@@ -1300,7 +1303,7 @@ var TEST = [
   { gor:['denge','#kanal-seg'], s: 'Baş döndüğünde yarım daire kanallarında tüy hücrelerini uyaran olay hangisidir?',
     c: ['Kulak zarının titreşmesi', 'Endolenfin akıp kupulayı bükmesi', 'Östaki borusunun açılması', 'Oval pencerenin itilmesi'], d: 1,
     a: 'Baş dönünce kanaldaki endolenf eylemsizlik nedeniyle geride kalır ve akar; bu akım kupulayı büker, kupuladaki tüy hücreleri uyarılır.' },
-  { gor:['denge','.dehliz-kart'], s: 'İç kulakta dengeden sorumlu yapılar hangi seçenekte birlikte verilmiştir?',
+  { gor:['denge','#dehliz-kart'], s: 'İç kulakta dengeden sorumlu yapılar hangi seçenekte birlikte verilmiştir?',
     c: ['Dalız ve salyangoz', 'Kesecik, tulumcuk ve yarım daire kanalları', 'Kulak zarı ve kemikçikler', 'Salyangoz ve Corti organı'], d: 1,
     a: 'Kitap s. 56: Dalız ve salyangoz işitmeden; yarım daire kanalları, kesecik ve tulumcuk ise dengeden sorumludur. Kesecik ve tulumcuk dalızın içinde bulunur.' },
   { gor:['yolculuk','.salyangoz-kart'], s: 'Salyangozda temel zarın üzerinde bulunan ve ses titreşimlerine duyarlı tüylü duyu hücrelerini içeren yapı hangisidir?',
@@ -1309,6 +1312,13 @@ var TEST = [
   { gor:['yolculuk','.salyangoz-kart'], s: '“Kohlear kanal ve kesecik, kulakta vücut dengesi ile ilgili yapılardır.” Bu ifade için hangisi doğrudur?',
     c: ['Doğrudur; ikisi de dengeyi sağlar', 'Yanlıştır; kesecik dengeyle, kohlear kanal işitmeyle ilgilidir', 'Yanlıştır; ikisi de işitmeyle ilgilidir', 'Yanlıştır; kohlear kanal dengeyle, kesecik işitmeyle ilgilidir'], d: 1,
     a: 'Kitabın 1.5 Kontrol Noktası (l) maddesi: Yanlış. Kesecik denge ile ilgilidir; kohlear kanal ise işitme ile ilgilidir.' }
+,
+  { gor:['yolculuk','#ses-ortam','#yol-serit button[data-mod="yol"]'], s: 'Ses dalgası dış kulak, orta kulak ve iç kulakta sırasıyla hangi ortamlardan geçer?',
+    c: ['Gaz – katı – sıvı', 'Gaz – sıvı – katı', 'Katı – gaz – sıvı', 'Sıvı – katı – gaz'], d: 0,
+    a: 'Dış kulakta hava (gaz), orta kulakta çekiç, örs ve üzengi kemikleri (katı), iç kulakta sıvı bulunur.' },
+  { gor:['basinc','#ostaki-mikrop'], s: 'Üst solunum yolu enfeksiyonu geçiren birinde orta kulak enfeksiyonu da görülebilir. Bunun nedeni hangi yapıdır?',
+    c: ['Yarım daire kanalları', 'Oval pencere', 'Östaki borusu', 'Kulak yolu'], d: 2,
+    a: 'Östaki borusu orta kulağı yutağa bağlar; burun yoluyla gelen mikroorganizmalar bu yolla orta kulağa ulaşabilir.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {

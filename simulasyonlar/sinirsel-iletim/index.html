@@ -219,6 +219,24 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
       </div>
       <p class="ince" style="margin:10px 0 0">Bu üç nöronun refleks yayında birlikte çalışması ve insan sinir sisteminin bölümleri ders kitabında 1.7 ve 1.8 konularında işlenir.</p>
     </div>
+    <div class="kart" id="reseptor-kart">
+      <h2>Uyaranı ilk kim alır? Duyu reseptörleri</h2>
+      <p class="metin">Uyaranların nöronlarda meydana getirdiği kimyasal ve elektriksel değişimlere <b>uyartı (impuls)</b> denir. Duyu organlarındaki <b>duyu reseptörleri (almaç)</b> farklı enerji biçimlerindeki uyaranları algılayıp uyartıya dönüştürür. <span class="sayfa-no">(s. 49)</span></p>
+      <div class="zincir" aria-label="Uyarana tepki vermenin basamakları"><span class="n">Uyaranın alınması</span><em>→</em><span class="n">Dönüştürülmesi</span><em>→</em><span class="n">İletilmesi</span><em>→</em><span class="n">Yorumlanması</span></div>
+      <div class="tablo-kap"><table class="ozet">
+        <thead><tr><th>Reseptör</th><th>Neyi algılar?</th><th>Uyaran türü</th><th>Nerede bulunur?</th></tr></thead>
+        <tbody>
+          <tr><th>Mekanoreseptör</th><td>Dokunma, basınç, gerilme, hareket, ses dalgaları</td><td>Fiziksel</td><td><a href="../deri/">Deri</a> ve <a href="../kulak/">kulak</a></td></tr>
+          <tr><th>Kemoreseptör</th><td>Koku ve tat</td><td>Kimyasal</td><td><a href="../burun/">Burun</a> ve <a href="../dil/">dil</a></td></tr>
+          <tr><th>Termoreseptör</th><td>Sıcak, soğuk gibi ısı değişiklikleri</td><td>Fiziksel</td><td>Çoğunlukla deri ve dil</td></tr>
+          <tr><th>Ağrı reseptörü (nosiseptör)</th><td>Doku hasarı</td><td>Fiziksel ve kimyasal</td><td>Serbest sinir uçlarıdır; beyin hariç tüm vücutta</td></tr>
+          <tr><th>Elektromanyetik reseptör</th><td>Işık, elektrik ve manyetizma</td><td>Fotoreseptörler: fiziksel</td><td><a href="../goz/">Gözdeki</a> fotoreseptörler buna örnektir</td></tr>
+        </tbody></table></div>
+      <div class="iki" style="margin-top:12px">
+        <div class="oz" id="reseptor-yapi"><b>Reseptörün yapısı: epitel mi, nöron mu?</b><span><b>Dil ve kulaktaki</b> reseptörler <b>epitel</b> yapıdadır: uyaranı algılar, sonra bilgiyi duyu nöronlarına aktarır. <b>Diğer duyu organlarındaki</b> reseptörler <b>nöron</b> yapısındadır: uyaranı hem doğrudan algılar hem de merkezî sinir sistemine iletir. <span class="sayfa-no">(s. 49)</span></span></div>
+        <div class="oz"><b>İnsanın algılayamadığı uyaranlar</b><span>İnsan elektriksel uyaranları ve manyetik alanı doğrudan algılayamaz. Elektrikli yılan balığında <b>elektroreseptörler</b>, göçmen kuşlarda ve bazı balıklarda <b>manyetoreseptörler</b> bulunur. <span class="sayfa-no">(s. 52)</span></span></div>
+      </div>
+    </div>
     <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="esik">Sonraki adım: Eşik değer →</button></div>
   </section>
 
@@ -507,7 +525,7 @@ var PARCA = {
   cekirdek: { ad: 'Çekirdek', m: ['Hücre gövdesinde bulunur; hücrenin kalıtım maddesini taşır ve hücrenin yaşamsal faaliyetlerini yönetir.'], s: 49,
     ek: 'Olgun nöronların çoğu bölünmez. Bu yüzden zarar gören nöronların yerine yenisi genellikle oluşmaz.' },
   mitokondri: { ad: 'Mitokondri', m: ['Nöronlarda enerji ihtiyacı fazladır. Bu nedenle nöronlar <b>çok sayıda mitokondri</b> organeline sahiptir.', 'Uyartı iletimi ATP harcanmasını gerektirir (bkz. <a href="#" data-git="zar">Zar potansiyeli</a>).'], s: 49 },
-  akson: { ad: 'Akson', m: ['Hücre gövdesinden çıkan, dendrite göre <b>daha kalın ve uzun</b> bir uzantıdır.', 'Boyu nöronun türüne göre milimetre ile metre arasında değişir. Omurilikten ayaktaki bir kasa ulaşan motor nöronun (siyatik sinir) uzunluğu bir metreden fazladır.', 'Akson çapı ne kadar kalınsa uyartının iletimi o kadar hızlıdır.'], s: 50 },
+  akson: { ad: 'Akson', m: ['Hücre gövdesinden çıkan, dendrite göre <b>daha kalın ve uzun</b> bir uzantıdır.', 'Boyu nöronun türüne göre milimetre ile metre arasında değişir. Omurilikten ayaktaki bir kasa ulaşan motor nöronun (siyatik sinir) uzunluğu bir metreden fazladır. Beyin sapından çıkıp göğüs ve karın bölgesine kadar uzanan vagus siniri de en uzun sinirlerden biridir.', 'Akson çapı ne kadar kalınsa uyartının iletimi o kadar hızlıdır.'], s: 50 },
   schwann: { ad: 'Schwann (Şıvan) hücresi', m: ['Birçok nöronun aksonu etrafında bulunan, nöronu <b>destekleyen</b> hücrelerdir. Schwann hücresi ile miyelin kılıf aynı şey değildir: Schwann bir <b>hücredir</b>, miyelin kılıf bu hücrenin oluşturduğu <b>örtüdür</b>.', 'Akson etrafında <b>lipoprotein yapılı bir örtü</b> oluşturur: miyelin kılıf.', 'Çekirdekli bir hücredir. Görseldeki son iki parçada hücrenin <b>çekirdeği</b> kabarıklık olarak görülüyor; işaretli olan son parçadır. Miyelin kılıfın her parçası bir Schwann hücresinin oluşturduğu bölümdür; diğerlerinin çekirdeği bu açıdan görünmüyor.'], s: 50,
     ek: 'Schwann hücreleri <b>çevresel sinir sisteminde</b> bulunan destek hücreleridir (glia hücresi). <b>Beyin ve omurilikte</b> miyelin kılıfı Schwann hücreleri değil, <b>oligodendrosit</b> adlı destek hücreleri oluşturur.' },
   miyelin: { ad: 'Miyelin kılıf', m: ['Schwann hücrelerinin akson etrafında oluşturduğu <b>lipoprotein yapılı</b> (yağ bakımından zengin) örtüdür; kendisi bir hücre değil, <b>yalıtım tabakasıdır</b>.', 'Aksonun <b>elektriksel yalıtımını</b> sağlayarak uyartı iletimini <b>hızlandırır</b> (bkz. <a href="#" data-git="miyelin">Miyelinin etkisi</a>).', 'Beyin ve omurilikten iskelet kaslarına giden sinirler genellikle miyelinlidir; iç organlara ve düz kaslara gidenlerde genellikle miyelin bulunmaz.'], s: 50,
@@ -1420,6 +1438,11 @@ var TEST = [
     a: 'Nörotransmitter enzimlerle parçalanır ya da geri alınır; böylece komşu hücrenin sürekli uyarılması engellenir.' },
   { gor: ['sinaps','#sinaps-yavas'], s: 'Uyartının sinapstan geçişi, nöron üzerindeki geçişine göre nasıldır?', c: ['Daha yavaştır; nörotransmitter maddelerin sinaps boşluğuna dökülüp reseptörlere bağlanması gerekir', 'Daha hızlıdır; sinaps boşluğu çok dardır', 'Aynı hızdadır', 'Uyartı sinapstan hiç geçemez'], d: 0,
     a: 'Uyartının sinapstan geçişi, nöron üzerindeki geçişinden yavaştır (Kontrol Noktası s. 61, e maddesi: Doğru).' }
+,
+  { gor: ['yapi','#reseptor-kart'], s: 'Hangi eşleştirme <u>yanlıştır</u>?', c: ['Mekanoreseptör – ses dalgaları', 'Kemoreseptör – koku molekülleri', 'Termoreseptör – ışık', 'Nosiseptör – doku hasarı'], d: 2,
+    a: 'Termoreseptörler sıcak, soğuk gibi ısı değişikliklerini algılar. Işığı algılayan reseptörler fotoreseptörlerdir (s. 49).' },
+  { gor: ['yapi','#reseptor-yapi'], s: 'Hangi iki duyu organındaki reseptörler epitel yapıdadır?', c: ['Göz ve burun', 'Dil ve kulak', 'Deri ve göz', 'Burun ve deri'], d: 1,
+    a: 'Dil ve kulaktaki reseptörler epitel yapıdadır; bilgiyi duyu nöronlarına aktarır. Diğer duyu organlarındakiler nöron yapısındadır (s. 49).' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemosentez</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s10-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s10-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s10-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s10-acik);color:var(--s10-yazi);font-size:14px}
+.adimlar button.on{background:var(--s10);border-color:var(--s10);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s10)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s10-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s10);background:var(--s10-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s10);border-color:var(--s10);color:#fff}
+.dugme.on{background:var(--s10-acik);border-color:var(--s10);color:var(--s10-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s10)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.foto{position:relative;width:100%;background:#0b1220;border-radius:14px;overflow:hidden}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s10-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:var(--kd);font-size:13.5px;margin-bottom:2px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
+
+/* sınıflama oyunu */
+.sinif-kart{font-family:var(--yazi-baslik);font-size:24px;font-weight:700;text-align:center;padding:18px;border:2px dashed var(--cizgi-2);border-radius:14px;background:#fff;margin:8px 0}
+.sinif-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sinif-dugmeler .dugme{min-height:56px;font-size:16px}
+@media (max-width:560px){.sinif-dugmeler{grid-template-columns:1fr}}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s10-acik);color:var(--s10-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.gor-iki{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:900px){.gor-iki{grid-template-columns:1fr}}
+.gorsel{position:relative;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#fff}
+.gorsel img{display:block;width:100%;height:auto}
+.gorsel svg{position:absolute;inset:0;width:100%;height:100%}
+.nokta{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
+.nokta i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--s10);color:var(--s10-yazi);font-weight:700;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.nokta.on i{background:var(--s10);color:#fff}
+.perde{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.78);opacity:0;transition:opacity .3s;pointer-events:none}
+.perde.on{opacity:1}
+.secim{display:flex;flex-wrap:wrap;gap:8px}
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15.5px}
+.zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:8px 12px;font-weight:600}
+.zincir span.n{background:var(--s10-acik);border-color:var(--s10);color:var(--s10-yazi)}
+.zincir em{font-style:normal;color:var(--metin-3);font-weight:700}
+.zincir.yok span:not(:first-child){opacity:.35;border-style:dashed}
+.zincir.yok span:first-child{background:#FBE9E7;border-color:#C0392B;color:#7A1F14}
+.evreler{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.evreler button{width:100%;min-height:48px;text-align:left;border:1px solid var(--cizgi-2);border-radius:12px;background:#fff;padding:8px 12px 8px 46px;position:relative;font-size:15.5px;line-height:1.4;color:var(--metin-2);cursor:pointer}
+.evreler button::before{content:attr(data-n);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s10-acik);color:var(--s10-yazi);font-weight:700;font-size:14px}
+.evreler button b{color:var(--metin)}
+.evreler button.on{border-color:var(--s10);background:var(--s10-acik)}
+.evreler button.on::before{background:var(--s10);color:#fff}
+#bak-svg g{opacity:0;transition:opacity .35s}
+#bak-svg g.on{opacity:1}
+.zaman{border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;transition:background .4s;background:#CFE8FA;margin-top:10px}
+.zaman.gece{background:#17233F}
+.zaman>div{background:#fff;border-radius:12px;padding:12px 14px}
+.zaman h3{margin:0 0 4px}
+.durum{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;background:#E6F4E6;color:#1B5326}
+.durum.dur{background:#FBE9E7;color:#7A1F14}
+@media (max-width:620px){.zaman{grid-template-columns:1fr}}
+.k12-alan{border-left:4px solid var(--s12);padding:0 0 0 12px;margin:12px 0 0}
+.k12-bas{display:inline-block;background:var(--s12);color:#fff;font-weight:700;font-size:13.5px;line-height:1.35;border-radius:999px;padding:5px 12px;margin:0 0 8px}
+.denklem{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;font-size:17px;font-weight:600;text-align:center;margin:10px 0;overflow-wrap:anywhere}
+.denklem small{display:block;font-weight:500;font-size:14px;color:var(--metin-3)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">10. sınıf · Enerji</span>
+    <h1>Kemosentez: Işık Olmadan Besin Üretimi</h1>
+    <p class="giris">Güneş ışığının hiç ulaşmadığı okyanus tabanında yengeçler, midyeler ve karidesler yaşıyor. Bitki yok, ışık yok. Peki bu canlıların besinini kim, <b>hangi enerjiyle</b> üretiyor?</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../fotosentez/">Fotosentez</a> · <a href="../atp/">ATP ve Enerji</a></span>
+    <span>⬅️ <b>Önceki konu:</b> <a href="../fotosentez-deneyleri/">Fotosentez Deneyleri</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="isiksiz"><span class="no">2</span>Işıksız yaşam</button>
+    <button data-adim="nasil"><span class="no">3</span>Kemosentez nasıl olur?</button>
+    <button data-adim="fark"><span class="no">4</span>Fotosentezle karşılaştır</button>
+    <button data-adim="oniki"><span class="no">5</span>Doğada kemosentez</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="isiksiz">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-isiksiz">
+    <div class="kart" id="baca-kart">
+      <h2>Hidrotermal bacalar</h2>
+      <p class="metin" style="margin:0">Su ve gaz fışkırtan sıcak su kaynaklarının okyanus tabanındaki benzerleridir. Numaralara dokun ve incele. <span class="sayfa-no">(s. 37)</span></p>
+      <div class="gor-iki">
+        <div><div class="gorsel" id="baca"><img src="hidrotermal-baca.webp" width="1600" height="900" alt="Karanlık okyanus tabanında hidrotermal baca; çevresinde tüp solucanları, midyeler, yengeçler, karidesler ve denizyıldızı"></div><p class="gorsel-not">Yapay zekâ (Google Gemini) ile üretilmiş temsilî görsel</p></div>
+        <div><div class="oz" id="baca-yazi" aria-live="polite" style="min-height:120px"></div>
+          <ul style="margin:12px 0 0;padding-left:20px;font-size:15.5px;color:var(--metin-2)">
+            <li><b>1977</b> yılında, Galapagos Adaları’nın bulunduğu Büyük Okyanus tabanında keşfedildi.</li>
+            <li>İç kısımları <b>350–400 °C</b>, ağız kısımları yaklaşık <b>150 °C</b> sıcaklıktadır.</li>
+            <li>Okyanuslardaki <b>ısı transferinde</b> önemli rol oynar.</li>
+          </ul></div>
+      </div>
+    </div>
+    <div class="kart" id="zincir-kart">
+      <h2>Bu ekosistemin üreticisi kim?</h2>
+      <p class="metin" style="margin:0">Kemoototrof canlılar bulundukları ekosistemin <b>üreticisidir</b>; ürettikleri besin ekosistemdeki <b>enerji akışının başlangıcını</b> oluşturur. <span class="sayfa-no">(s. 39)</span></p>
+      <div class="zincir" id="zincir"><span class="n">Kemosentez yapan bakteriler (üretici)</span><em>→</em><span>Bu bakterilerle beslenen canlılar: karides, midye…</span><em>→</em><span>Onları yiyen canlılar</span></div>
+      <div class="satir"><button class="dugme" id="zincir-dugme">Bakteriler yok olursa?</button></div>
+      <p class="metin" id="zincir-yazi" aria-live="polite" style="margin:8px 0 0"></p>
+    </div>
+    <div class="kart" id="metan-kart">
+      <h2>Işıksız yaşam yalnız okyanusta mı?</h2>
+      <p class="metin" style="margin:0">Hayır. Bazı prokaryotlar başka zorlu ortamlarda da güneş ışığına ihtiyaç duymadan enerji üretir. Bir ortam seç. <span class="sayfa-no">(s. 38)</span></p>
+      <div class="gor-iki">
+        <div><div class="gorsel" id="metan"><img src="metan.webp" width="1600" height="558" alt="Solda bataklık çamuru, ortada çöplük kesiti, sağda işkembesi görünen inek"></div><p class="gorsel-not">Yapay zekâ (Google Gemini) ile üretilmiş temsilî görsel</p></div>
+        <div><ol class="evreler" id="metan-ev"><li><button data-n="1"><b>Bataklık ve deniz dipleri:</b> oksijensiz çamur tabakaları</button></li><li><button data-n="2"><b>Çöplükler:</b> çöp katmanlarının arası (lağım çamuru işleme kazanları da böyledir)</button></li><li><button data-n="3"><b>Bazı memelilerin sindirim sistemi:</b> vücut sıcaklığı sabit bir ortam</button></li></ol></div>
+      </div>
+      <div class="uyari"><b>Metan:</b> Çöplüklerde yaşayan ve metan üreten <b>arkeler</b>, güneş ışığı olmadan inorganik maddelerden besin sentezler; bu sırada <b>metan gazı</b> açığa çıkar. Metan <b>renksiz, kokusuz ve patlayıcıdır</b>. 28 Nisan 1993’te İstanbul Ümraniye’deki Hekimbaşı çöplüğünde metan birikmesinden kaynaklanan, can kayıplarıyla sonuçlanan bir patlama oldu.</div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="nasil">Sonraki adım: Kemosentez nasıl olur? →</button></div>
+  </section>
+
+  <section class="bolum" id="b-nasil">
+    <div class="kart" id="tanim-kart">
+      <h2>Kemosentez nasıl olur?</h2>
+      <p class="metin" style="margin:0"><b>Kemosentez:</b> Bazı prokaryot canlıların, inorganik maddelerin oksidasyonu sonucu açığa çıkan <b>kimyasal enerjiyle</b> H₂O ve CO₂’den <b>organik madde</b> sentezlemesidir. <span class="sayfa-no">(s. 39)</span></p>
+      <h3 style="margin:12px 0 6px">Oksitlenecek inorganik maddeyi seç</h3>
+      <div class="secim" id="madde-sec"></div>
+      <div class="gor-iki">
+        <div><div class="gorsel"><img src="bakteri.webp" width="1600" height="755" alt="Kemosentez yapan çubuk biçimli bakteri hücresinin kesiti"><svg id="bak-svg" viewBox="20 60 1060 500" aria-hidden="true"><defs><marker id="ok-B3541E" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 10 5 0 10z" fill="#B3541E"/></marker><marker id="ok-1F5FA8" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1F5FA8"/></marker><marker id="ok-2E7D3A" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2E7D3A"/></marker><marker id="ok-8A2A6B" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8A2A6B"/></marker></defs><g data-k="0"><text id="bak-madde" x="110" y="292" font-size="40" font-weight="700" text-anchor="middle" fill="#B3541E">H₂S</text><line x1="165" y1="280" x2="300" y2="280" stroke="#B3541E" stroke-width="6" marker-end="url(#ok-B3541E)"/><text x="110" y="325" font-size="20" font-weight="700" text-anchor="middle" fill="#B3541E" stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">inorganik madde</text></g><g data-k="1"><circle cx="345" cy="280" r="26" fill="#fff" stroke="#B3541E" stroke-width="5"/><line x1="352" y1="250" x2="395" y2="205" stroke="#1F5FA8" stroke-width="6" marker-end="url(#ok-1F5FA8)"/><circle cx="418" cy="190" r="20" fill="#1F5FA8"/><text x="418" y="198" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">e⁻</text><text x="400" y="148" font-size="22" font-weight="700" text-anchor="middle" fill="#1F5FA8" stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">elektron ayrılır (oksidasyon)</text></g><g data-k="2"><line x1="446" y1="190" x2="515" y2="190" stroke="#1F5FA8" stroke-width="6" marker-end="url(#ok-1F5FA8)"/><rect x="527" y="162" width="108" height="56" rx="28" fill="#FFD54A" stroke="#B07A00" stroke-width="4"/><text x="581" y="200" font-size="28" font-weight="700" text-anchor="middle" fill="#4A3300">ATP</text></g><g data-k="3"><text x="560" y="540" font-size="28" font-weight="700" text-anchor="middle" fill="#8A2A6B" stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">CO₂ + hidrojen</text><line x1="560" y1="505" x2="620" y2="405" stroke="#8A2A6B" stroke-width="6" marker-end="url(#ok-8A2A6B)"/><line x1="605" y1="222" x2="640" y2="345" stroke="#B3541E" stroke-width="6" marker-end="url(#ok-B3541E)"/><rect x="600" y="358" width="170" height="44" rx="12" fill="#fff" stroke="#2E7D3A" stroke-width="4"/><text x="685" y="388" font-size="24" font-weight="700" text-anchor="middle" fill="#2E7D3A">sentez</text><line x1="775" y1="380" x2="915" y2="330" stroke="#2E7D3A" stroke-width="6" marker-end="url(#ok-2E7D3A)"/><text x="985" y="290" font-size="28" font-weight="700" text-anchor="middle" fill="#2E7D3A" stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">organik</text><text x="985" y="322" font-size="28" font-weight="700" text-anchor="middle" fill="#2E7D3A" stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">madde</text><text x="985" y="350" font-size="22" font-weight="700" text-anchor="middle" fill="#2E7D3A" stroke="#fff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">(besin)</text></g></svg></div><p class="gorsel-not">Yapay zekâ (Google Gemini) ile üretilmiş temsilî görsel</p></div>
+        <div><ol class="evreler" id="bak-ev"><li><button data-n="1"><b>İnorganik madde alınır:</b> <span id="bak-ad"></span></button></li><li><button data-n="2"><b>Oksidasyon:</b> bu maddeden elektron ayrılır, enerji açığa çıkar.</button></li><li><button data-n="3"><b>ATP sentezi:</b> açığa çıkan enerjiyle ATP sentezlenir.</button></li><li><button data-n="4"><b>Organik madde sentezi:</b> ATP, CO₂ ile çeşitli kaynaklardan elde edilen hidrojenlerin birleştirilmesinde kullanılır.</button></li></ol>
+        <div class="satir" style="margin-top:10px"><button class="dugme ana" id="bak-ileri">Sonraki basamak →</button></div></div>
+      </div>
+      <div class="denklem">CO₂ + H₂O → organik madde<small>Enerji: inorganik maddelerin oksidasyonundan açığa çıkan kimyasal enerji (ışık değil). Ürünlerin tamamı yazılmamıştır.</small></div>
+    </div>
+    <div class="kart" id="kavram-kart">
+      <h2>Üç kavram</h2>
+      <div class="uc">
+        <div class="oz"><b>Oksidasyon</b><span>Bir atom veya molekülden <b>elektron ayrılmasını</b> sağlayan kimyasal reaksiyondur.</span></div>
+        <div class="oz"><b>Kemoototrof</b><span>Besinlerini <b>kemosentezle</b> üreten canlıdır. Klorofil pigmenti bulundurmaz, ışık enerjisini kullanmaz.</span></div>
+        <div class="oz"><b>Fotoototrof</b><span>Organik madde sentezi için gereken enerjiyi <b>ışıktan</b> sağlayan canlıdır.</span></div>
+      </div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="fark">Sonraki adım: Fotosentezle karşılaştır →</button></div>
+  </section>
+
+  <section class="bolum" id="b-fark">
+    <div class="kart" id="gece-kart">
+      <h2>Güneş batınca ne olur?</h2>
+      <div class="satir"><button class="dugme on" data-z="0">☀️ Gündüz</button><button class="dugme" data-z="1">🌙 Gece</button></div>
+      <div class="zaman" id="zaman">
+        <div><h3>Fotosentez (bitki)</h3><span class="durum" id="z-foto"></span><p class="metin" id="z-foto-y" style="margin:8px 0 0;font-size:16px"></p></div>
+        <div><h3>Kemosentez (bakteri)</h3><span class="durum" id="z-kemo"></span><p class="metin" id="z-kemo-y" style="margin:8px 0 0;font-size:16px"></p></div>
+      </div>
+    </div>
+    <div class="kart" id="fark-tablo">
+      <h2>Fotosentez ve kemosentez</h2>
+      <div class="tablo-kap"><table class="ozet"><thead><tr><th>Özellik</th><th>Fotosentez</th><th>Kemosentez</th></tr></thead><tbody>
+        <tr><th>Enerji kaynağı</th><td>Işık enerjisi</td><td>İnorganik maddelerin oksidasyonundan açığa çıkan kimyasal enerji</td></tr>
+        <tr><th>Klorofil</th><td>Gerekir</td><td>Bulunmaz</td></tr>
+        <tr><th>Ne zaman?</th><td>Işık varken</td><td>Gece gündüz fark etmeksizin her zaman</td></tr>
+        <tr><th>Yapan canlılar</th><td>Bitkiler, algler, bazı bakteriler</td><td>Yalnızca bazı prokaryotlar (bazı bakteriler ve bazı arkeler)</td></tr>
+        <tr><th>Canlının adı</th><td>Fotoototrof</td><td>Kemoototrof</td></tr>
+        <tr><th>Ortak yönler</th><td colspan="2">İnorganik maddelerden organik madde sentezlenir · Karbon kaynağı CO₂’dir · ATP üretilir ve kullanılır · Yapan canlılar ototroftur, ekosistemin üreticisidir</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="kart" id="fark-oyun-kart">
+      <h2>🧩 Hangisine ait?</h2>
+      <p class="ince">Gelen özelliği doğru gruba yerleştir.</p>
+      <div id="fark-oyun"><div class="sinif-kart">—</div><div class="sinif-dugmeler" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><button class="dugme" data-grup="F">Yalnız fotosentez</button><button class="dugme" data-grup="K">Yalnız kemosentez</button><button class="dugme" data-grup="I">İkisi de</button></div><div class="sinif-geri" aria-live="polite"></div><div class="satir" style="margin-top:8px"><button class="dugme ana sinif-sonraki" hidden>Sonraki →</button><button class="dugme sinif-yeniden">Yeniden başlat</button><span class="puan"></span></div></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="oniki">Sonraki adım: Doğada kemosentez →</button></div>
+  </section>
+
+  <section class="bolum" id="b-oniki">
+    <div class="kart">
+      <h2>Doğada kemosentez</h2>
+      <p class="metin" style="margin:0">Bu bölümdeki ayrıntılar <b>12. sınıf</b> kitabındandır. 10. sınıf öğrencisi okuyup geçebilir.</p>
+      <div class="k12-alan" id="nitri-kart">
+        <span class="k12-bas">12. sınıf kitabı · s. 100–102</span>
+        <h3>Nitrifikasyon: topraktaki kemosentez</h3>
+        <p class="metin" style="margin:0">Azotlu bileşiklerin bakteriler aracılığıyla <b>oksidasyona</b> uğramasıdır. Bakteri açığa çıkan enerjiyle kendi besinini sentezler, bitki de kullanabileceği azotu bulur. Basamaklara dokun.</p>
+        <ol class="evreler" id="nit-ev"><li><button data-n="1"><b>Ayrıştırıcılar</b> organik atıklardaki azotlu maddeleri <b>amonyağa (NH₃)</b> dönüştürür. <i>Bu basamak kemosentez değildir.</i></button></li><li><button data-n="2"><b>Nitrosomonas</b> amonyağı <b>nitrite</b> dönüştürür.</button></li><li><button data-n="3"><b>Nitrobacter</b> nitriti <b>nitrata</b> dönüştürür.</button></li><li><button data-n="4"><b>Bitkiler</b> nitratı kökleriyle topraktan alır.</button></li></ol>
+        <div class="denklem" id="nit-denklem" aria-live="polite"></div>
+      </div>
+      <div class="k12-alan" id="ets-kart">
+        <span class="k12-bas">12. sınıf kitabı · s. 100–101</span>
+        <h3>Biraz daha ayrıntı</h3>
+        <ul style="margin:0;padding-left:20px;font-size:16px;color:var(--metin-2)">
+          <li>Ayrılan elektronlar <b>ETS’den</b> geçirilir ve <b>ATP</b> üretilir. Bu, <a href="../atp/#bolum=cesit&amp;fs=oks">oksidatif fosforilasyondur</a>.</li>
+          <li>Kemosentezde ETS ve <b>NADP⁺</b> kullanılır; bazı canlılar <b>NAD⁺</b> kullanır.</li>
+          <li>Organik madde sentezi, fotosentezde olduğu gibi <b>Calvin döngüsüyle</b> gerçekleşir.</li>
+          <li><b>Oksijen bulunması zorunlu değildir.</b> Metanojenik arkeler oksijen kullanmadan kemosentez yapar ve metan üretir.</li>
+          <li>Kükürt bakterileri hidrojen sülfürü oksitler: <b>2 H₂S + O₂ → 2 H₂O + 2 S + enerji</b></li>
+          <li>Örnekler: nitrifikasyon bakterileri, bazı kükürt bakterileri, hidrojen bakterileri, bazı arkeler. Kemoototrofun diğer adı <b>kemolitotroftur</b>.</li>
+        </ul>
+      </div>
+      <div class="k12-alan" id="yarar-kart">
+        <span class="k12-bas">12. sınıf kitabı · s. 102–103</span>
+        <h3>Neden önemli?</h3>
+        <div class="uc">
+          <div class="oz"><b>Madde döngüsü</b><span>Azot döngüsüne katkısı çok fazladır; bazı elementlerin doğada devirli kullanımına yardım eder.</span></div>
+          <div class="oz"><b>Çevre temizliği</b><span>Atık maddeleri parçalayıp işe yarar hâle getirir. Metal karışmış suların ve boya endüstrisi atık sularının temizlenmesinde kullanılır.</span></div>
+          <div class="oz"><b>Endüstri</b><span>Zor koşullarda bozulmayan dirençli enzimleri, atık metallerin zehirli özelliklerinin azaltılması gibi işlerde kullanılır.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonraki adım: Sonuç →</button></div>
+  </section>
+
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li><b>Kemosentez</b>, bazı prokaryotların inorganik maddelerin <b>oksidasyonundan</b> açığa çıkan enerjiyle H₂O ve CO₂’den organik madde sentezlemesidir.</li>
+        <li>Oksitlenen inorganik maddeler: hidrojen sülfür (H₂S), hidrojen gazı (H₂), amonyak (NH₃), nitrit (NO₂), demir (Fe²⁺), kükürt (S).</li>
+        <li>Sıra: <b>oksidasyon → enerji → ATP → organik madde</b>.</li>
+        <li><b>Kemoototroflar</b> klorofil bulundurmaz, ışık kullanmaz; besin üretimi gece gündüz sürebilir.</li>
+        <li>Işığın ulaşmadığı ekosistemlerin <b>üreticileridir</b>; enerji akışı onlarla başlar.</li>
+        <li>Metan üreten arkeler çöplüklerde, bataklık çamurunda ve bazı memelilerin sindirim sisteminde yaşar.</li>
+      </ul>
+      <div class="yonlendir"><span>🌿 <a href="../fotosentez/">Fotosentez</a> · <a href="../fotosentez-deneyleri/">Fotosentez Deneyleri</a></span><span>⚡ <a href="../atp/">ATP ve Enerji</a></span><span>➡️ Sonraki konu: <a href="../hayvanlarda-sindirim/">Hayvanlarda Sindirim Yapıları</a></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.4 Işık Enerjisi Kullanılmadan Besin Sentezi (Kemosentez) (s. 37–39); “Doğada kemosentez” bölümü 12. sınıf 2.3.1 (s. 100–103). Kavramlar ve sayfa numaraları MEB Biyoloji ders kitaplarına göredir. Fotoğraf benzeri görseller yapay zekâ (Google Gemini) ile üretilmiş temsilî çizimlerdir; oklar ve yazılar kodla eklenmiştir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function hepsi(s, f) { document.querySelectorAll(s).forEach(f); }
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- bölümler ---------- */
+var aktifBolum = 'tahmin';
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  hepsi('.adimlar button', function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  hepsi('.bolum', function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  var h = '#bolum=' + ad; if (location.hash !== h) history.replaceState(null, '', h);
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+hepsi('.adimlar button', function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  adimaGit(b.dataset.git);
+});
+
+/* ---------- sınıflama oyunu: kap = kutu seçicisi, liste = [soru, grup, açıklama] ---------- */
+function sinifla(kap, liste) {
+  var K = $(kap), kart = K.querySelector('.sinif-kart'), geri = K.querySelector('.sinif-geri'), puan = K.querySelector('.puan'), sira, i, dg, bekle;
+  function goster() {
+    var bitti = i >= sira.length; bekle = false;
+    kart.innerHTML = bitti ? 'Bitti!' : sira[i][0];
+    puan.textContent = dg + ' / ' + sira.length + ' doğru';
+    K.querySelectorAll('[data-grup]').forEach(function (b) { b.disabled = bitti; });
+    K.querySelector('.sinif-sonraki').hidden = true;
+  }
+  function basla() { sira = karistir(liste); i = 0; dg = 0; geri.innerHTML = ''; goster(); }
+  K.querySelectorAll('[data-grup]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (bekle || i >= sira.length) return; bekle = true;
+      var o = sira[i], ok = o[1] === b.dataset.grup, ad = K.querySelector('[data-grup="' + o[1] + '"]').textContent; if (ok) dg++;
+      geri.innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru.' : 'Yanlış. Doğrusu: ' + ad + '.') + '</b> ' + o[2] + '</div>';
+      puan.textContent = dg + ' / ' + sira.length + ' doğru';
+      K.querySelectorAll('[data-grup]').forEach(function (x) { x.disabled = true; });
+      K.querySelector('.sinif-sonraki').hidden = false;
+    });
+  });
+  K.querySelector('.sinif-sonraki').addEventListener('click', function () { i++; geri.innerHTML = ''; goster(); });
+  K.querySelector('.sinif-yeniden').addEventListener('click', basla);
+  basla();
+}
+
+function evreBagla(liste, goster) {
+  var B = [].slice.call($(liste).querySelectorAll('button'));
+  function sec(i) { B.forEach(function (b, j) { b.classList.toggle('on', j === i); }); goster(i); }
+  B.forEach(function (b, i) { b.addEventListener('click', function () { sec(i); }); }); sec(0); return sec;
+}
+/* ---------- hidrotermal baca ---------- */
+var BACA = [
+  [35.3, 24, 'Baca ağzı', 'Yaklaşık <b>150 °C</b>. Bacadan çıkan sıcak suda hidrojen sülfür, hidrojen ve metan gibi gazlar çözünmüştür. (s. 37, 83)'],
+  [44, 72, 'Kemosentetik bakteriler', 'Kayaların üzerindeki açık renkli örtü bakterileri gösterir. Bacalar kemosentetik bakteriler için uygun ortam oluşturur; <b>besini bu bakteriler üretir</b>.'],
+  [38, 88, 'Midyeler', 'Bacaların çevresinde yaşayan canlılardandır; kemosentez yapan bakterilerin ürettiği besine bağlıdır.'],
+  [76, 92, 'Yengeç', 'Bacaların çevresinde rastlanan canlılardandır. Besinini kendi üretemez.'],
+  [66, 57, 'Karidesler', 'Bacaların çevresinde rastlanan canlılardandır. Besinini kendi üretemez.'],
+  [57.5, 84, 'Denizyıldızı', 'Bacaların çevresinde rastlanan canlılardandır. Besinini kendi üretemez.'],
+  [78, 66, 'Dev deniz solucanları', 'Uzunluğu bir metreye varabilir, kayalara yapışık yaşar. <span class="k12">(12. sınıf s. 100)</span>']
+];
+BACA.forEach(function (n, i) {
+  var b = document.createElement('button'); b.className = 'nokta'; b.style.left = n[0] + '%'; b.style.top = n[1] + '%'; b.innerHTML = '<i>' + (i + 1) + '</i>'; b.setAttribute('aria-label', n[2]);
+  b.addEventListener('click', function () { bacaSec(i); }); $('#baca').appendChild(b);
+});
+function bacaSec(i) { hepsi('#baca .nokta', function (b, j) { b.classList.toggle('on', j === i); }); $('#baca-yazi').innerHTML = '<b style="font-size:18px">' + (i + 1) + '. ' + BACA[i][2] + '</b><span>' + BACA[i][3] + '</span>'; }
+bacaSec(0);
+
+$('#zincir-dugme').addEventListener('click', function () {
+  var yok = $('#zincir').classList.toggle('yok');
+  this.textContent = yok ? 'Bakterileri geri getir' : 'Bakteriler yok olursa?';
+  $('#zincir-yazi').innerHTML = yok ? '<b>Üretici kalmaz.</b> Işık ulaşmadığı için fotosentez yapan canlı da yoktur. Besin üretilemez; bakterilerle beslenen canlılar, ardından onları yiyenler yok olur.' : '';
+});
+
+/* ---------- metan ortamları ---------- */
+(function () {
+  var G = $('#metan'), S = [0, 33.7, 65.4, 100], P = [0, 1, 2].map(function (i) { var d = document.createElement('div'); d.className = 'perde'; d.style.left = S[i] + '%'; d.style.right = (100 - S[i + 1]) + '%'; G.appendChild(d); return d; });
+  evreBagla('#metan-ev', function (k) { P.forEach(function (p, i) { p.classList.toggle('on', i !== k); }); });
+})();
+
+/* ---------- kemosentez basamakları ---------- */
+var MADDE = [['H₂S', 'hidrojen sülfür'], ['H₂', 'hidrojen gazı'], ['NH₃', 'amonyak'], ['NO₂', 'nitrit'], ['Fe²⁺', 'demir'], ['S', 'kükürt']];
+$('#madde-sec').innerHTML = MADDE.map(function (m, i) { return '<button class="dugme" data-m="' + i + '">' + m[1].charAt(0).toLocaleUpperCase('tr') + m[1].slice(1) + ' (' + m[0] + ')</button>'; }).join('');
+var bakNo = 0, bakGoster = evreBagla('#bak-ev', function (i) {
+  bakNo = i; hepsi('#bak-svg g', function (g) { g.classList.toggle('on', +g.dataset.k <= i); });
+  $('#bak-ileri').textContent = i === 3 ? 'Baştan izle' : 'Sonraki basamak →';
+});
+$('#bak-ileri').addEventListener('click', function () { bakGoster((bakNo + 1) % 4); });
+function maddeSec(i) { hepsi('#madde-sec button', function (b) { b.classList.toggle('on', +b.dataset.m === i); }); $('#bak-madde').textContent = MADDE[i][0]; $('#bak-ad').textContent = MADDE[i][1] + ' (' + MADDE[i][0] + ')'; }
+hepsi('#madde-sec button', function (b) { b.addEventListener('click', function () { maddeSec(+b.dataset.m); bakGoster(0); }); });
+maddeSec(0);
+
+/* ---------- gündüz / gece ---------- */
+function zaman(g) {
+  hepsi('[data-z]', function (b) { b.classList.toggle('on', +b.dataset.z === g); });
+  $('#zaman').classList.toggle('gece', !!g);
+  $('#z-foto').textContent = g ? 'Durdu' : 'Sürüyor'; $('#z-foto').classList.toggle('dur', !!g); $('#z-kemo').textContent = 'Sürüyor';
+  $('#z-foto-y').innerHTML = g ? 'Işık olmadığı için gerekli enerji sağlanamaz.' : 'Klorofil ışığı soğurur; enerji ışıktan sağlanır.';
+  $('#z-kemo-y').innerHTML = g ? 'Enerji ışıktan değil <b>inorganik maddelerden</b> gelir; gece de sürebilir.' : 'İnorganik maddeler oksitlenir; ışığa ihtiyaç yoktur.';
+}
+hepsi('[data-z]', function (b) { b.addEventListener('click', function () { zaman(+b.dataset.z); }); }); zaman(0);
+
+sinifla('#fark-oyun', [
+  ['Enerji ışıktan sağlanır.', 'F', 'Kemosentezde enerji inorganik maddelerin oksidasyonundan gelir.'],
+  ['Klorofil gerekir.', 'F', 'Kemoototroflar klorofil bulundurmaz.'],
+  ['Karanlıkta da gerçekleşebilir.', 'K', 'Kemosentez gece gündüz fark etmeksizin gerçekleşebilir.'],
+  ['Enerji H₂S, NH₃ gibi maddelerin oksitlenmesiyle sağlanır.', 'K', 'Bu, kemosentezin enerji kaynağıdır.'],
+  ['CO₂ kullanılarak organik madde sentezlenir.', 'I', 'İkisinde de karbon kaynağı CO₂’dir.'],
+  ['ATP, organik madde üretiminde kullanılır.', 'I', 'ATP iki olayda da organik moleküllerin üretiminde görev alır.'],
+  ['Yapan canlılar ekosistemin üreticisidir.', 'I', 'Fotoototroflar da kemoototroflar da üreticidir.'],
+  ['Yalnızca bazı prokaryotlar yapar.', 'K', 'Fotosentezi bitkiler ve algler gibi ökaryotlar da yapar.']
+]);
+
+/* ---------- nitrifikasyon ---------- */
+var NIT = ['Organik atıklar → NH₃ (amonyak)<small>Ayrıştırıcılar</small>', '2 NH₃ + 3 O₂ → 2 HNO₂ + 2 H₂O + enerji<small>Nitrosomonas · amonyak → nitrit</small>', '2 HNO₂ + O₂ → 2 HNO₃ + enerji<small>Nitrobacter · nitrit → nitrat</small>', 'Topraktaki nitrat → bitki kökü<small>Bitki havadaki azot gazını (N₂) doğrudan kullanamaz.</small>'];
+evreBagla('#nit-ev', function (i) { $('#nit-denklem').innerHTML = NIT[i]; });
+
+/* ---------- tahmin, sonuç, test ---------- */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+var TAHMIN = [
+  { s: 'Güneş ışığının hiç ulaşmadığı okyanus tabanında besin üretilebilir mi?', c: ['Hayır, ışık olmadan besin üretilemez', 'Evet, bazı bakteriler kimyasal enerjiyle üretir', 'Evet, derin deniz bitkileri üretir', 'Evet, yengeçler kendi besinini üretir'], d: 1,
+    a: 'Hidrotermal bacaların çevresindeki kemosentetik bakteriler besini kimyasal enerjiyle üretir.', git: 'isiksiz', btn: 'Bacaları incele' },
+  { s: 'Kemosentezde gereken enerji nereden sağlanır?', c: ['Güneş ışığından', 'Bacanın sıcaklığından', 'İnorganik maddelerin oksidasyonundan', 'Klorofilden'], d: 2,
+    a: 'İnorganik maddeler oksitlenir, açığa çıkan enerjiyle ATP sentezlenir. Sıcaklık enerji kaynağı olarak kullanılmaz.', git: 'nasil', btn: 'Basamakları izle' },
+  { s: 'Gece olunca kemosentez durur mu?', c: ['Evet, fotosentez gibi durur', 'Hayır, gece de sürebilir', 'Yalnızca gece gerçekleşir', 'Yalnızca yazın gerçekleşir'], d: 1,
+    a: 'Işık kullanılmadığı için gece gündüz fark etmeksizin gerçekleşebilir.', git: 'fark', btn: 'Gece ve gündüzü karşılaştır' },
+  { s: 'Kemosentezi hangi canlılar yapar?', c: ['Bitkiler', 'Mantarlar', 'Bazı prokaryotlar', 'Bütün bakteriler'], d: 2,
+    a: 'Kemosentezi yalnızca bazı prokaryotlar (bazı bakteriler ve bazı arkeler) yapar.', git: 'fark', btn: 'Tabloya bak' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('ks-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('ks-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('isiksiz'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { gor: ['nasil', '#tanim-kart'], s: 'Kemosentezin tanımı hangisidir?', c: ['Işık enerjisiyle inorganik maddeden organik madde sentezi', 'Organik maddelerin parçalanarak ATP üretilmesi', 'İnorganik maddelerin oksidasyonundan açığa çıkan enerjiyle organik madde sentezi', 'Organik maddelerin oksidasyonundan açığa çıkan enerjiyle inorganik madde sentezi'], d: 2,
+    a: 'Enerji inorganik maddelerin oksidasyonundan gelir; H₂O ve CO₂’den organik madde sentezlenir (s. 39).' },
+  { gor: ['nasil', '#kavram-kart'], s: 'Oksidasyon nedir?', c: ['Bir atom veya molekülün elektron kazanması', 'Bir atom veya molekülden elektron ayrılması', 'Karbondioksitin suya dönüşmesi', 'ATP’nin ışıkla sentezlenmesi'], d: 1,
+    a: 'Oksidasyon, bir atom veya molekülden elektron ayrılmasını sağlayan kimyasal reaksiyondur (s. 39).' },
+  { gor: ['nasil', '#madde-sec'], s: 'Aşağıdakilerden hangisi kemosentezde enerji elde etmek için <u>oksitlenmez</u>?', c: ['Hidrojen sülfür (H₂S)', 'Amonyak (NH₃)', 'Demir (Fe²⁺)', 'Glikoz (C₆H₁₂O₆)'], d: 3,
+    a: 'Glikoz organik bir maddedir. Kemosentezde inorganik maddeler oksitlenir.' },
+  { gor: ['nasil', '#bak-ev'], s: 'Kemosentezin basamakları hangi seçenekte doğru sıralanmıştır?', c: ['Oksidasyon → ATP sentezi → organik madde sentezi', 'Organik madde sentezi → oksidasyon → ATP sentezi', 'ATP sentezi → ışığın soğurulması → oksidasyon', 'Işığın soğurulması → ATP sentezi → organik madde sentezi'], d: 0,
+    a: 'Oksidasyondan açığa çıkan enerjiyle ATP, ATP kullanılarak da organik madde sentezlenir (s. 39).' },
+  { gor: ['fark', '#fark-tablo'], s: 'Fotosentez ve kemosentezin <b>ortak</b> özelliği hangisidir?', c: ['Işık enerjisinin kullanılması', 'Klorofilin bulunması', 'Karbondioksitten organik madde sentezlenmesi', 'Yalnızca gündüz gerçekleşmesi'], d: 2,
+    a: 'İki olayda da CO₂ kullanılarak organik madde sentezlenir; enerji kaynakları farklıdır.' },
+  { gor: ['fark', '#gece-kart'], s: 'Kemoototrofların gece de besin üretebilmesinin nedeni nedir?', c: ['Klorofillerinin çok olması', 'Enerjiyi ışıktan değil inorganik maddelerden sağlamaları', 'Gündüz ışığı depolamaları', 'Besinlerini dışarıdan almaları'], d: 1,
+    a: 'Klorofil bulundurmazlar ve ışık kullanmazlar; bu yüzden ışığın olup olmaması fark etmez (s. 39).' },
+  { gor: ['isiksiz', '#zincir-kart'], s: 'Hidrotermal baca çevresindeki kemosentetik bakteriler yok olursa ne beklenir?', c: ['Hiçbir şey değişmez', 'Yalnızca suyun sıcaklığı düşer', 'Bitkiler onların yerini alır', 'Üretici kalmadığı için diğer canlılar da zamanla yok olur'], d: 3,
+    a: 'Bu ekosistemin üreticisi kemosentetik bakterilerdir; enerji akışı onlarla başlar.' },
+  { gor: ['isiksiz', '#metan-kart'], s: 'Metan gazı ile ilgili hangisi <u>yanlıştır</u>?', c: ['Çöplüklerde birikebilir', 'Patlayıcıdır', 'Keskin kokusuyla hemen fark edilir', 'Bazı arkeler tarafından üretilir'], d: 2,
+    a: 'Metan renksiz, kokusuz ve patlayıcı bir gazdır (s. 38).' },
+  { gor: ['oniki', '#nitri-kart'], s: 'Nitrosomonas ve Nitrobacter bakterileri sırasıyla hangi dönüşümleri yapar? <span class="k12">12. sınıf</span>', c: ['Amonyak → nitrit, nitrit → nitrat', 'Nitrat → nitrit, nitrit → amonyak', 'Azot gazı → amonyak, amonyak → nitrat', 'Nitrit → nitrat, nitrat → azot gazı'], d: 0,
+    a: 'Nitrosomonas amonyağı nitrite, Nitrobacter nitriti nitrata dönüştürür (12. sınıf s. 101).' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+(function () {
+  var b = decodeURIComponent(location.hash).match(/bolum=(\w+)/);
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1], true);
+})();
+</script>
+</body>
+</html>

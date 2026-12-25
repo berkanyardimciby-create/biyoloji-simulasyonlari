@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farklı Canlıların Uyaranlara Tepkisi</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s11-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s11-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s11-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s11-acik);color:var(--s11-yazi);font-size:14px}
+.adimlar button.on{background:var(--s11);border-color:var(--s11);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s11)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s11-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s11);background:var(--s11-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s11);border-color:var(--s11);color:#fff}
+.dugme.on{background:var(--s11-acik);border-color:var(--s11);color:var(--s11-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s11)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.foto{position:relative;width:100%;background:#0b1220;border-radius:14px;overflow:hidden}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s11-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:var(--kd);font-size:13.5px;margin-bottom:2px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
+
+/* sınıflama oyunu */
+.sinif-kart{font-family:var(--yazi-baslik);font-size:24px;font-weight:700;text-align:center;padding:18px;border:2px dashed var(--cizgi-2);border-radius:14px;background:#fff;margin:8px 0}
+.sinif-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sinif-dugmeler .dugme{min-height:56px;font-size:16px}
+@media (max-width:560px){.sinif-dugmeler{grid-template-columns:1fr}}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s11-acik);color:var(--s11-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.gor-iki{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:900px){.gor-iki{grid-template-columns:1fr}}
+.gorsel{position:relative;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#fff}
+.gorsel img{display:block;width:100%;height:auto}
+.perde{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.78);opacity:0;transition:opacity .3s;pointer-events:none}
+.perde.yatay{left:0;right:0}
+.perde.on{opacity:1}
+.canlilar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.evreler{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.evreler button{width:100%;min-height:48px;text-align:left;border:1px solid var(--cizgi-2);border-radius:12px;background:#fff;padding:8px 12px 8px 46px;position:relative;font-size:15.5px;line-height:1.4;color:var(--metin-2);cursor:pointer}
+.evreler button::before{content:attr(data-n);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s11-acik);color:var(--s11-yazi);font-weight:700;font-size:14px}
+.evreler button b{color:var(--metin)}
+.evreler button.on{border-color:var(--s11);background:var(--s11-acik)}
+.evreler button.on::before{background:var(--s11);color:#fff}
+.basamaklar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:760px){.basamaklar{grid-template-columns:1fr}}
+.basamaklar .oz b:first-child{font-size:16px}
+.ozellik{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:16px}
+.ozellik dt{font-weight:700;color:var(--s11-yazi)}
+.ozellik dd{margin:0;color:var(--metin-2)}
+.ornekler{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ornek{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:#fff}
+.ornek b{display:block;font-size:16px}
+.ornek span{display:block;font-size:14.5px;color:var(--metin-2);margin-top:2px}
+.ornek .u{color:var(--s11-yazi);font-weight:700}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">11. sınıf · Tepki</span>
+    <h1>Farklı Canlıların Uyaranlara Tepkisi</h1>
+    <p class="giris">Kirpi yırtıcıyı fark edince dikenlerini dikleştirir, amip ışıktan kaçar, uyku çiçeği gece yapraklarını kapatır. Bu kadar farklı tepkinin arkasında <b>aynı basamaklar</b> olabilir mi?</p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Ön bilgi:</b> <a href="../canlilarin-ortak-ozellikleri/">Canlıların Ortak Özellikleri</a> (9. sınıf, uyaranlara tepki)</span>
+    <span>➡️ <b>Sonraki konu:</b> <a href="../bitkisel-hormonlar/">Bitkisel Hormonlar</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="uyaran"><span class="no">2</span>Uyaran ve tepki</button>
+    <button data-adim="basamak"><span class="no">3</span>Tepkinin basamakları</button>
+    <button data-adim="ayni"><span class="no">4</span>Aynı uyaran, farklı tepki</button>
+    <button data-adim="kartlar"><span class="no">5</span>Bilgi kartları</button>
+    <button data-adim="sistem"><span class="no">6</span>Sinir sistemi ve hormon</button>
+    <button data-adim="sonuc"><span class="no">7</span>Sonuç</button>
+    <button data-adim="test"><span class="no">8</span>Kontrol testi</button>
+  </nav>
+
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="uyaran">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-uyaran">
+    <div class="kart" id="venus-kart">
+      <h2>Venüs sinekkapan: uyaran ne, tepki ne?</h2>
+      <p class="metin" style="margin:0">Aşamalara sırayla dokun ve bitkiyi neyin uyardığını bul. <span class="sayfa-no">(s. 14)</span></p>
+      <div class="gor-iki"><div><div class="gorsel" id="venus"><img src="sinekkapan.webp" alt="Venüs sinekkapan kapanının dört aşaması: açık kapan, kapana konan sinek, kapanmaya başlayan kapan, kapalı kapan" width="1600" height="694"></div><p class="gorsel-not">Yapay zekâ (Google Gemini) ile üretilmiş temsilî görsel</p></div><div><ol class="evreler" id="venus-ev"><li><button data-n="1"><b>Kapan açık.</b> Sinek yaklaşıyor.</button></li><li><button data-n="2"><b>Sinek kapana kondu.</b> Uyaran: sineğin <b>dokunması</b>.</button></li><li><button data-n="3"><b>Kapan kapanıyor.</b> Bitki uyarana tepki veriyor.</button></li><li><button data-n="4"><b>Kapan kapandı.</b> Tepki: yaprağın kapanıp sineği yakalaması.</button></li></ol></div></div>
+    </div>
+    <div class="kart" id="uyaran-kart">
+      <h2>Uyaran nedir?</h2>
+      <div class="metin">
+        <p>Canlılarda durum değiştirmeye veya harekete sebep olan etkenlere <b>uyaran</b> denir. <b>Işık, ses, sıcaklık değişimleri, koku, tat, dokunma, kimyasal madde, su ve besin varlığı</b> uyaranlara örnektir. <span class="sayfa-no">(s. 15)</span></p>
+        <p>Canlıların uyaranlara verdiği tepkiler <b>hayatta kalmalarını</b> ve <b>çevre koşullarına uyum sağlamalarını</b> kolaylaştırır.</p>
+      </div>
+      <h3>Kitaptaki örnekler <span class="sayfa-no">(s. 15)</span></h3>
+      <div class="ornekler"><div class="ornek"><b>Öglena</b><span class="u">Uyaran: Işık</span><span>Fotosentez yapabilmek için ışığa yönelir.</span></div><div class="ornek"><b>Orman gülü</b><span class="u">Uyaran: Aşırı soğuk</span><span>Yapraklarını aşağı doğru sıkıca kıvırarak soğuktan korunur.</span></div><div class="ornek"><b>Fasulye</b><span class="u">Uyaran: Işık</span><span>Yaprakları gündüz güneş ışığı toplamak için açılır, gece su kaybını önlemek için kapanır.</span></div><div class="ornek"><b>Arı</b><span class="u">Uyaran: Morötesi ışık</span><span>Morötesi ışığı algılayarak çiçeğin hangi kısmında nektar olduğunu görür.</span></div><div class="ornek"><b>Elektrikli yılan balığı</b><span class="u">Uyaran: Tehlike</span><span>Elektrik boşaltımıyla tehdit unsurunu sersemletir.</span></div><div class="ornek"><b>Baykuş</b><span class="u">Uyaran: Çok az ışık</span><span>Göz bebekleri genişler; böylece gece avlanabilir.</span></div><div class="ornek"><b>Deve kuşu</b><span class="u">Uyaran: Tehlike</span><span>Hızla koşarak oradan uzaklaşır.</span></div><div class="ornek"><b>Köpek</b><span class="u">Uyaran: Besin kokusu</span><span>Tükürük salgısı artar, sindirim sistemi hazır hâle gelir.</span></div><div class="ornek"><b>İnsan</b><span class="u">Uyaran: Yüksek ses</span><span>İrkilir; başını sese çevirebilir ya da kulaklarını elleriyle kapatabilir.</span></div></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="basamak">Sonraki adım: Tepkinin basamakları →</button></div>
+  </section>
+
+  <section class="bolum" id="b-basamak">
+    <div class="kart" id="kirpi-kart">
+      <h2>Her tepkide aynı üç basamak</h2>
+      <p class="metin" style="margin:0">Hangi canlı olursa olsun tepki sürecinde her zaman aynı basamaklar işler. Kirpide adım adım izle. <span class="sayfa-no">(s. 18)</span></p>
+      <div class="gor-iki"><div><div class="gorsel" id="kirpi"><img src="kirpi.webp" alt="Solda dikenleri yatık yürüyen kirpi, sağda dikenlerini dikleştirip top olmuş kirpi" width="1600" height="465"></div><p class="gorsel-not">Yapay zekâ (Google Gemini) ile üretilmiş temsilî görsel</p></div><div><ol class="evreler" id="kirpi-ev"><li><button data-n="1"><b>Uyaran:</b> Yırtıcı bir hayvan yaklaşıyor. Dikenler kapalı.</button></li><li><button data-n="2"><b>Uyarının alınması:</b> Kirpinin reseptörleri uyarıyı alır.</button></li><li><button data-n="3"><b>Uyarının iletimi ve yorumlanması:</b> Sinir sistemi uyarıyı algılar ve tepkiyi başlatır.</button></li><li><button data-n="4"><b>Tepkinin ortaya çıkması:</b> Dikenler dikleşir.</button></li></ol></div></div>
+      <div class="basamaklar">
+        <div class="oz"><b>1. Uyarının alınması</b><span>Canlı, çevresindeki fiziksel ya da kimyasal değişimi algılar: ışık, sıcaklık, basınç, su miktarı, kimyasal madde.</span></div>
+        <div class="oz"><b>2. Uyarı iletimi ve yorumlanması (sinyal işleme)</b><span>Bilgi, canlının iç dengesine ve koşullarına göre değerlendirilir. Değerlendirme hücre içi ya da hücreler arası kimyasal haberleşmeyle gerçekleşir.</span></div>
+        <div class="oz"><b>3. Tepkinin ortaya çıkması (yanıt)</b><span>Uygun yapılar, hücreler ya da dokular etkinleşir ve gözlemlenebilir bir tepki ortaya çıkar.</span></div>
+      </div>
+    </div>
+    <div class="kart" id="karsilastirma-kart">
+      <h2>İnsan ve bitkide aynı basamaklar</h2>
+      <div class="tablo-kap"><table class="ozet">
+        <thead><tr><th>Basamak</th><th>İnsan: ani ve yüksek ses</th><th>Bitki: ışığa yönelme</th></tr></thead>
+        <tbody>
+          <tr><th>Uyarının alınması</th><td>Kulaktaki <b>işitme reseptörleri</b> yüksek sesi algılar.</td><td>Gövde ucundaki <b>ışık algılayıcı pigmentler</b> ışığın yönünü algılar.</td></tr>
+          <tr><th>İşlenmesi</th><td>Uyarı sinirlerle <b>merkezî sinir sistemine</b> iletilir ve değerlendirilir.</td><td>Sinyal <b>hormonal yanıtla</b> işlenir; hormon gövdede ışığın zıt yönüne doğru dağılır.</td></tr>
+          <tr><th>Tepkinin ortaya çıkışı</th><td>Sinirlerle kaslara sinyal gönderilir; kişi <b>irkilir ve kulaklarını kapatır</b>.</td><td>Hücre uzaması ışığın zıt yönünde artar; gövde <b>ışığa yönelerek büyür</b>.</td></tr>
+        </tbody></table></div>
+      <p class="ince" style="margin:4px 0 0">Kitap s. 19. <b>Ortak:</b> uyaran algılanır, işlenir, uygun tepki oluşur. <b>Farklı:</b> kullanılan yapılar ve tepkinin şekli. Ayrıntısı: <a href="../kulak/">Kulak ve İşitme</a> · <a href="../tropizma-nasti/#bolum=foto">Fototropizma</a></p>
+      <h3 style="margin-top:16px">Etki ve Tepki Gözlem Tablosu <span class="sayfa-no">(s. 16)</span></h3>
+      <div class="tablo-kap"><table class="ozet">
+        <thead><tr><th>Örnek olay</th><th>Uyaran</th><th>Uyaranı alma</th><th>Uyaranı yorumlama</th><th>Ortaya çıkan tepki</th></tr></thead>
+        <tbody>
+          <tr><th>İnsan elinin sıcak bir yüzeye teması</th><td>Sıcaklık</td><td>Deri</td><td>Merkezî sinir sistemi</td><td>Elin hızla geri çekilmesi</td></tr>
+          <tr><th>Bitki köklerinin kireçli bölgeye teması</th><td>Kimyasal madde</td><td>Bitki hücresi</td><td>Kök</td><td>Köklerin kireçten uzaklaşması</td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="kart" id="basamak-oyun-kart">
+      <h2>🧩 Hangi basamak?</h2>
+      <p class="ince">Gelen olayın hangi basamağa ait olduğunu seç.</p>
+      <div id="basamak-oyun"><div class="sinif-kart">—</div><div class="sinif-dugmeler" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><button class="dugme" data-grup="1">Uyarının alınması</button><button class="dugme" data-grup="2">İletim ve yorumlama</button><button class="dugme" data-grup="3">Tepkinin ortaya çıkması</button></div><div class="sinif-geri" aria-live="polite"></div><div class="satir" style="margin-top:8px"><button class="dugme ana sinif-sonraki" hidden>Sonraki →</button><button class="dugme sinif-yeniden">Yeniden başlat</button><span class="puan"></span></div></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="ayni">Sonraki adım: Aynı uyaran, farklı tepki →</button></div>
+  </section>
+
+  <section class="bolum" id="b-ayni">
+    <div class="kart" id="isik-kart">
+      <h2>Aynı ışık, zıt tepki</h2>
+      <p class="metin" style="margin:0">İkisi de tek hücreli, uyaran da aynı: <b>ışık</b>. Bir canlı seç ve ne yaptığına bak.</p>
+      <div class="gor-iki"><div><div class="gorsel" id="isik"><img src="amip-oglena.webp" alt="Üstte ışıktan uzaklaşan amip, altta ışığa doğru yüzen öglena" width="1600" height="875"></div><p class="gorsel-not">Yapay zekâ (Google Gemini) ile üretilmiş temsilî görsel</p></div><div>
+        <div class="satir" id="isik-sec"><button class="dugme on" data-i="0">Amip</button><button class="dugme" data-i="1">Öglena</button><button class="dugme" data-i="2">İkisini karşılaştır</button></div>
+        <div class="oz" id="isik-yazi" style="margin-top:10px" aria-live="polite"></div>
+        <div class="uyari"><b>Neden farklı?</b> Tepkinin şekli canlının <b>yapısına</b> ve <b>yaşamsal gereksinimine</b> bağlıdır. Aynı uyaran bir canlı için yararlı, başka bir canlı için zararlı olabilir.</div>
+      </div></div>
+    </div>
+    <div class="kart" id="ayni-tablo">
+      <h2>Işık ve sıcaklığa verilen farklı tepkiler</h2>
+      <div class="tablo-kap"><table class="ozet">
+        <thead><tr><th>Uyaran</th><th>Canlı</th><th>Tepki</th><th>Canlıya yararı</th></tr></thead>
+        <tbody>
+          <tr><th rowspan="4">Işık</th><td>Öglena</td><td>Işığa yönelir</td><td>Fotosentez yapar</td></tr>
+          <tr><td>Amip</td><td>Işıktan uzaklaşır</td><td>Işığın zararından korunur, bol besin bulur</td></tr>
+          <tr><td>Uyku çiçeği</td><td>Yaprakları gündüz açılır, gece kapanır</td><td>Su kaybını azaltır, gece soğuktan korunur</td></tr>
+          <tr><td>Baykuş</td><td>Çok az ışıkta göz bebekleri genişler</td><td>Gece avlanır</td></tr>
+          <tr><th rowspan="2">Sıcaklık</th><td>İnsan</td><td>Elini sıcak yüzeyden hızla çeker</td><td>Elini yanmaktan korur</td></tr>
+          <tr><td>Orman gülü</td><td>Aşırı soğukta yapraklarını kıvırır</td><td>Soğuktan korunur</td></tr>
+        </tbody></table></div>
+      <p class="ince" style="margin:4px 0 0">Kitap s. 15–17’deki örneklerden derlenmiştir.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="kartlar">Sonraki adım: Bilgi kartları →</button></div>
+  </section>
+
+  <section class="bolum" id="b-kartlar">
+    <div class="kart" id="bilgi-kart">
+      <h2>Bilgi kartları</h2>
+      <p class="metin" style="margin:0">Canlıyı seç, aşamalara dokun. <span class="sayfa-no">(s. 16–17)</span></p>
+      <div class="canlilar" id="canli-sec"></div>
+      <div class="gor-iki"><div><div class="gorsel" id="canli-gorsel"><img alt=""></div><p class="gorsel-not">Yapay zekâ (Google Gemini) ile üretilmiş temsilî görsel</p></div>
+      <div><ol class="evreler" id="canli-ev"></ol><div class="oz" style="margin-top:10px"><dl class="ozellik" id="canli-oz"></dl></div></div></div>
+      <div class="oz" id="canli-neden" style="margin-top:12px"></div>
+    </div>
+    <div class="kart" id="gozlem-tablo">
+      <h2>Bilgi Kartları Gözlem Tablosu <span class="sayfa-no">(s. 17)</span></h2>
+      <div class="tablo-kap"><table class="ozet"><thead><tr><th>Canlı</th><th>Uyaran</th><th>Canlı âlemi</th><th>Tepki hızı</th><th>Ortaya çıkan tepki</th><th>Tepkinin oluşma nedeni</th></tr></thead><tbody id="gozlem-govde"></tbody></table></div>
+      <p class="ince" style="margin:4px 0 12px">Tablo kitapta boş verilir; önce kendin doldur, sonra karşılaştır.</p>
+      <h3>Benzer ve Farklı Yönler Tablosu</h3>
+      <div class="tablo-kap"><table class="ozet"><thead><tr><th>Canlılar</th><th>Benzer yönler</th><th>Farklı yönler</th></tr></thead><tbody>
+        <tr><th>Güneşgülü ve denizşakayığı</th><td>İkisi de dokunmaya tepki verir. Tepki besin elde etmeye yardımcı olur.</td><td>Güneşgülü bitkidir; hücrelerin su alıp şişmesiyle <b>yavaş</b> hareket eder. Denizşakayığı hayvandır; kasları kasılır ve <b>hızlı</b> tepki verir.</td></tr>
+        <tr><th>Amip ve uyku çiçeği</th><td>İkisi de ışığa tepki verir. Tepki canlıyı korur.</td><td>Amip tek hücrelidir ve <b>yer değiştirir</b>. Uyku çiçeği çok hücreli bir bitkidir; yer değiştirmez, turgor basıncı değişince <b>yaprakları açılıp kapanır</b>.</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sistem">Sonraki adım: Sinir sistemi ve hormon →</button></div>
+  </section>
+
+  <section class="bolum" id="b-sistem">
+    <div class="kart" id="sistem-kart">
+      <h2>Tepkiyi ne oluşturur?</h2>
+      <div class="iki">
+        <div class="oz"><b style="font-size:18px">🦔 Hayvanlarda</b><span>Tepkiler genellikle <b>sinir sistemi ve hormonların</b> birlikte etkileşimiyle ortaya çıkar.</span></div>
+        <div class="oz"><b style="font-size:18px">🌱 Bitkilerde</b><span><b>Sinir sistemi bulunmaz.</b> Tepkilerde <b>elektriksel sinyal iletimi, turgor basıncı değişimi ve hormonlar</b> rol oynar.</span></div>
+      </div>
+      <div class="tablo-kap" style="margin-top:12px"><table class="ozet"><thead><tr><th>Özellik</th><th>Sinir sistemiyle verilen tepki</th><th>Hormonlarla verilen tepki</th></tr></thead><tbody>
+        <tr><th>Hız</th><td><b>Hızlı</b></td><td>Genellikle daha <b>yavaş</b></td></tr>
+        <tr><th>Hangi canlılarda?</th><td>Hayvanlarda</td><td>Hayvanlarda ve bitkilerde</td></tr>
+        <tr><th>Örnek</th><td>Yüksek seste irkilme, kirpinin dikenlerini dikleştirmesi</td><td>Bitkinin ışığa yönelerek büyümesi</td></tr>
+      </tbody></table></div>
+      <p class="ince" style="margin:4px 0 0">Kitap s. 18–19. Devamı: <a href="../sinirsel-iletim/">Sinirsel İletim</a> · <a href="../refleks/">Refleks Mekanizması</a> · <a href="../tropizma-nasti/">Tropizma ve Nasti</a></p>
+    </div>
+    <div class="kart" id="hormon-kart">
+      <h2>Hormon nedir?</h2>
+      <div class="metin"><p><b>Hormonlar</b>, canlılar tarafından <b>düşük konsantrasyonlarda</b> sentezlenen, etki göstereceği hücre ve doku grubuna (<b>hedef hücrelere</b>) taşınarak etkili olan <b>kimyasal habercilerdir</b>. <span class="sayfa-no">(s. 18)</span></p></div>
+      <div class="uc">
+        <div class="oz"><b>Bitkilerde</b><span>Kimyasal haberleşme, büyüme, yönelim ve su dengesinin düzenlenmesini sağlar.</span></div>
+        <div class="oz"><b>Hayvanlarda</b><span>Farklı organ ve dokular arasındaki iletişimi koordine eder.</span></div>
+        <div class="oz"><b>Her ikisinde</b><span>Belirli hedef hücrelerde özgül tepkilerin ortaya çıkmasını sağlar, iç dengeyi korumada rol oynar.</span></div>
+      </div>
+    </div>
+    <div class="kart" id="sistem-oyun-kart">
+      <h2>🧩 Hayvan mı, bitki mi, ikisi de mi?</h2>
+      <p class="ince">Gelen özelliğin hangi canlı grubunun tepkilerinde görüldüğünü seç.</p>
+      <div id="sistem-oyun"><div class="sinif-kart">—</div><div class="sinif-dugmeler" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><button class="dugme" data-grup="H">Yalnız hayvan</button><button class="dugme" data-grup="B">Yalnız bitki</button><button class="dugme" data-grup="I">İkisi de</button></div><div class="sinif-geri" aria-live="polite"></div><div class="satir" style="margin-top:8px"><button class="dugme ana sinif-sonraki" hidden>Sonraki →</button><button class="dugme sinif-yeniden">Yeniden başlat</button><span class="puan"></span></div></div>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonraki adım: Sonuç →</button></div>
+  </section>
+
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li>Canlılarda durum değiştirmeye veya harekete sebep olan etkenlere <b>uyaran</b> denir; ışık, ses, sıcaklık, dokunma ve kimyasal maddeler örnektir.</li>
+        <li>Bütün canlılarda basamaklar aynıdır: <b>uyarının alınması → uyarı iletimi ve yorumlanması → tepkinin ortaya çıkması</b>. Kullanılan yapılar ve tepkinin şekli canlıdan canlıya değişir.</li>
+        <li>Aynı uyaran farklı canlılarda farklı tepki oluşturabilir: <b>öglena ışığa yönelir, amip ışıktan uzaklaşır</b>.</li>
+        <li>Hayvanlarda tepkiler genellikle <b>sinir sistemi ve hormonlarla</b>; bitkilerde <b>elektriksel sinyal, turgor basıncı değişimi ve hormonlarla</b> oluşur.</li>
+        <li>Sinir sistemiyle verilen tepkiler hızlı, hormonlarla verilenler genellikle daha yavaştır.</li>
+        <li>Tepkiler canlının hayatta kalmasını ve çevreye uyumunu kolaylaştırır.</li>
+      </ul>
+      <div class="yonlendir"><span>🌱 Bitkilerde tepki: <a href="../bitkisel-hormonlar/">Bitkisel Hormonlar</a> · <a href="../tropizma-nasti/">Tropizma ve Nasti</a></span><span>⚡ Hayvanlarda tepki: <a href="../sinirsel-iletim/">Sinirsel İletim</a> · <a href="../refleks/">Refleks</a></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">11. Sınıf Biyoloji · 1. Tema: Tepki · 1.1 Canlılarda Tepki (s. 14–19). Kavramlar ve sayfa numaraları MEB 11. sınıf Biyoloji ders kitabına göredir. Canlı görselleri yapay zekâ (Google Gemini) ile üretilmiş temsilî çizimlerdir.</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function hepsi(s, f) { document.querySelectorAll(s).forEach(f); }
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- bölümler ---------- */
+var aktifBolum = 'tahmin';
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  hepsi('.adimlar button', function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  hepsi('.bolum', function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  var h = '#bolum=' + ad; if (location.hash !== h) history.replaceState(null, '', h);
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+hepsi('.adimlar button', function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  adimaGit(b.dataset.git);
+});
+
+/* ---------- sınıflama oyunu: kap = kutu seçicisi, liste = [soru, grup, açıklama] ---------- */
+function sinifla(kap, liste) {
+  var K = $(kap), kart = K.querySelector('.sinif-kart'), geri = K.querySelector('.sinif-geri'), puan = K.querySelector('.puan'), sira, i, dg, bekle;
+  function goster() {
+    var bitti = i >= sira.length; bekle = false;
+    kart.innerHTML = bitti ? 'Bitti!' : sira[i][0];
+    puan.textContent = dg + ' / ' + sira.length + ' doğru';
+    K.querySelectorAll('[data-grup]').forEach(function (b) { b.disabled = bitti; });
+    K.querySelector('.sinif-sonraki').hidden = true;
+  }
+  function basla() { sira = karistir(liste); i = 0; dg = 0; geri.innerHTML = ''; goster(); }
+  K.querySelectorAll('[data-grup]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (bekle || i >= sira.length) return; bekle = true;
+      var o = sira[i], ok = o[1] === b.dataset.grup, ad = K.querySelector('[data-grup="' + o[1] + '"]').textContent; if (ok) dg++;
+      geri.innerHTML = '<div class="geri ' + (ok ? 'iyi' : 'kotu') + '"><b>' + (ok ? 'Doğru.' : 'Yanlış. Doğrusu: ' + ad + '.') + '</b> ' + o[2] + '</div>';
+      puan.textContent = dg + ' / ' + sira.length + ' doğru';
+      K.querySelectorAll('[data-grup]').forEach(function (x) { x.disabled = true; });
+      K.querySelector('.sinif-sonraki').hidden = false;
+    });
+  });
+  K.querySelector('.sinif-sonraki').addEventListener('click', function () { i++; geri.innerHTML = ''; goster(); });
+  K.querySelector('.sinif-yeniden').addEventListener('click', basla);
+  basla();
+}
+
+/* ---------- aşamalı görsel: etkin aşamanın dışını perdeler (sınırlar yüzde) ---------- */
+function asamali(gorsel, sinir, yatay) {
+  var G = $(gorsel); G.querySelectorAll('.perde').forEach(function (p) { p.remove(); });
+  var P = sinir.slice(0, -1).map(function (a, i) {
+    var d = document.createElement('div'); d.className = 'perde' + (yatay ? ' yatay' : '');
+    if (yatay) { d.style.top = a + '%'; d.style.bottom = (100 - sinir[i + 1]) + '%'; } else { d.style.left = a + '%'; d.style.right = (100 - sinir[i + 1]) + '%'; }
+    G.appendChild(d); return d;
+  });
+  return function (k) { P.forEach(function (p, i) { p.classList.toggle('on', k != null && i !== k); }); };
+}
+function evreBagla(liste, goster, esle) {
+  var B = [].slice.call($(liste).querySelectorAll('button'));
+  function sec(i) { B.forEach(function (b, j) { b.classList.toggle('on', j === i); }); goster(esle ? esle[i] : i); }
+  B.forEach(function (b, i) { b.addEventListener('click', function () { sec(i); }); }); sec(0);
+}
+evreBagla('#venus-ev', asamali('#venus', [0, 28, 55.5, 78.5, 100]));
+evreBagla('#kirpi-ev', asamali('#kirpi', [0, 55, 100]), [0, 0, 0, 1]);
+
+sinifla('#basamak-oyun', [
+  ['Kulaktaki işitme reseptörleri yüksek sesi algılar.', '1', 'Reseptörler uyarıyı alır.'],
+  ['Gövde ucundaki pigmentler ışığın yönünü algılar.', '1', 'Bitkide uyarıyı ışık algılayıcı pigmentler alır.'],
+  ['Kirpinin sinir sistemi uyarıyı algılar ve tepkiyi başlatır.', '2', 'Uyarı sinir sisteminde yorumlanır.'],
+  ['Hormon, gövdede ışığın zıt yönüne doğru dağılır.', '2', 'Bitkide sinyal hormonal yanıtla işlenir.'],
+  ['Kirpinin dikenleri dikleşir.', '3', 'Gözlemlenebilir tepki budur.'],
+  ['Bitkinin gövdesi ışığa yönelerek büyür.', '3', 'Hücre uzaması ışığın zıt yönünde artar, gövde ışığa yönelir.'],
+  ['Sıcak yüzeye değen el hızla geri çekilir.', '3', 'Elin çekilmesi ortaya çıkan tepkidir.']
+]);
+
+/* ---------- amip ve öglena ---------- */
+var isikGoster = asamali('#isik', [0, 51, 100], true);
+var ISIK = [
+  '<b>Amip ışıktan uzaklaşır</b><span>Işığın zararlı etkisinden korunmak ve bol besin bulmak için su bitkilerinin veya kayaların oluşturduğu gölgeli, loş ışıklı ortamları tercih eder. (s. 17)</span>',
+  '<b>Öglena ışığa yönelir</b><span>Tek hücreli bir canlı olan öglenanın fotosentez yapabilmek için ışığa yönelmesi gerekir. (s. 15)</span>',
+  '<b>Uyaran aynı, tepki farklı</b><span>Öglena ışıkta fotosentez yapar, bu yüzden ışığa yönelir. Amip ışıktan zarar görür, bu yüzden uzaklaşır. İki tepki de canlının yaşamasına yardım eder.</span>'];
+hepsi('#isik-sec button', function (b) { b.addEventListener('click', function () { isikSec(+b.dataset.i); }); });
+function isikSec(i) { hepsi('#isik-sec button', function (b) { b.classList.toggle('on', +b.dataset.i === i); }); isikGoster(i === 2 ? null : i); $('#isik-yazi').innerHTML = ISIK[i]; }
+isikSec(0);
+
+/* ---------- bilgi kartları ---------- */
+var CANLI = [
+  { ad: 'Güneşgülü', bil: 'Drosera capensis (drozera kapensis)', src: 'gunesgulu.webp', w: 1600, h: 880, sinir: [0, 36, 67, 100],
+    ev: ['<b>Yaprak açık.</b> İnce tüylerden damlacıklar hâlinde yapışkan bir madde salgılanır.', '<b>Böcek yaprağa dokundu.</b> Yaprak kıvrılmaya başlar.', '<b>Yaprak böceğin etrafına sarıldı.</b> Bitki böceği sindirerek ihtiyaç duyduğu mineralleri karşılar.'],
+    u: 'Dokunma (böceğin yaprağa dokunması)', al: 'Bitkiler', hiz: 'Yavaş', tep: 'Yaprağın böceğin etrafına sarılması', ned: 'Böceği yakalayıp mineral ihtiyacını karşılamak',
+    nasil: 'Yaprağın <b>alt kısmındaki</b> ince ve uzun hücreler, üst kısmındaki yuvarlak hücrelere göre <b>daha fazla su alıp şişer</b>. Böylece yaprak kapanır.' },
+  { ad: 'Denizşakayığı', bil: 'Omurgasız hayvan', src: 'denizsakayigi.webp', w: 1600, h: 883, sinir: [0, 51, 100],
+    ev: ['<b>Tentaküller açık.</b> Ağzın çevresindeki uzantılara tentakül denir.', '<b>Dokunulduktan sonra:</b> gövde küçüldü, tentaküller içe çekildi.'],
+    u: 'Dokunma', al: 'Hayvanlar', hiz: 'Hızlı', tep: 'Gövdenin küçülmesi, tentaküllerin içe çekilmesi', ned: 'Avını yakalamak, kendini korumak ve çevresel değişimlere uyum sağlamak',
+    nasil: 'Tepkilerini <b>reflekse ve dokunmaya duyarlı hücreler</b> aracılığıyla verir. <b>Kasları kasılır</b>; gövdesi küçülür, tentakülleri içe çekilir.' },
+  { ad: 'Amip', bil: 'Tek hücreli canlı', src: 'amip-oglena.webp', w: 1600, h: 875, sinir: [0, 51, 100], yatay: true,
+    ev: ['<b>Işığa maruz kaldı.</b> Amip ışık kaynağından uzaklaşır; gölgeli, loş ışıklı ortamları tercih eder.'],
+    u: 'Işık', al: 'Protistler', hiz: 'Yavaş', tep: 'Işık kaynağından uzaklaşma', ned: 'Işığın zararlı etkisinden korunmak ve bol besin bulmak',
+    nasil: 'Amip <b>tek hücreli</b> olmasına rağmen çevresel değişikliklere tepki verebilir. Sinir sistemi yoktur; uyarıyı alan da tepkiyi veren de <b>aynı hücredir</b>.' },
+  { ad: 'Uyku çiçeği', bil: 'Oxalis triangularis (oksalis triangularis), süs yoncası', src: 'uyku-cicegi.webp', w: 1600, h: 900, sinir: [0, 50, 100],
+    ev: ['<b>Gündüz:</b> mor renkli yapraklar açık.', '<b>Gece:</b> yapraklar kapalı.'],
+    u: 'Işık şiddeti', al: 'Bitkiler', hiz: 'Yavaş', tep: 'Yaprakların gündüz açılıp gece kapanması', ned: 'Su kaybını azaltmak ve gece soğuktan korunmak',
+    nasil: 'Yaprağın <b>tabanında bulunan hücrelerde turgor basıncı değişir</b>; yapraklar bu değişiklikle açılır ve kapanır.' }
+];
+$('#canli-sec').innerHTML = CANLI.map(function (c, i) { return '<button class="dugme" data-c="' + i + '">' + c.ad + '</button>'; }).join('');
+function canliSec(i) {
+  var c = CANLI[i], im = $('#canli-gorsel img');
+  hepsi('#canli-sec button', function (b) { b.classList.toggle('on', +b.dataset.c === i); });
+  im.width = c.w; im.height = c.h; im.src = c.src; im.alt = c.ad + ': ' + c.tep;
+  $('#canli-ev').innerHTML = c.ev.map(function (t, k) { return '<li><button data-n="' + (k + 1) + '">' + t + '</button></li>'; }).join('');
+  evreBagla('#canli-ev', asamali('#canli-gorsel', c.sinir, c.yatay));
+  $('#canli-oz').innerHTML = [['Uyaran', c.u], ['Canlı âlemi', c.al], ['Tepki hızı', c.hiz], ['Tepki', c.tep], ['Nedeni', c.ned]].map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('');
+  $('#canli-neden').innerHTML = '<b>' + c.ad + ' bunu nasıl yapar? <small style="font-weight:500;color:var(--metin-3)">' + c.bil + '</small></b><span>' + c.nasil + '</span>';
+}
+hepsi('#canli-sec button', function (b) { b.addEventListener('click', function () { canliSec(+b.dataset.c); }); });
+$('#gozlem-govde').innerHTML = CANLI.map(function (c) { return '<tr><th>' + c.ad + '</th>' + [c.u, c.al, c.hiz, c.tep, c.ned].map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('');
+canliSec(0);
+
+sinifla('#sistem-oyun', [
+  ['Sinir sistemi', 'H', 'Bitkilerde sinir sistemi bulunmaz.'],
+  ['Hormonlar', 'I', 'Hormonlar hem bitkilerde hem hayvanlarda kimyasal habercidir.'],
+  ['Yaprak hücrelerindeki turgor basıncı değişimiyle hareket', 'B', 'Uyku çiçeğinin yaprakları bu şekilde açılıp kapanır.'],
+  ['Kasların kasılmasıyla hızlı hareket', 'H', 'Denizşakayığı dokununca kaslarını kasar.'],
+  ['Uyarının alınması, yorumlanması ve tepkinin ortaya çıkması', 'I', 'Basamaklar bütün canlılarda aynı sırayı izler.'],
+  ['Hedef hücrelerde özgül tepki oluşması', 'I', 'Hormonlar iki grupta da belirli hedef hücrelerde etkili olur.']
+]);
+
+/* ---------- tahmin, sonuç, test ---------- */
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+var TAHMIN = [
+  { s: 'Bitkilerde sinir sistemi yoktur. Bitkiler uyaranlara tepki verebilir mi?', c: ['Hayır, yalnızca hayvanlar tepki verir', 'Evet, elektriksel sinyal, turgor basıncı ve hormonlarla', 'Yalnızca böcek yiyen bitkiler verebilir', 'Evet, kaslarıyla'], d: 1,
+    a: 'Bitkilerdeki tepkilerde elektriksel sinyal iletimi, turgor basıncı değişimi ve hormonlar rol oynar.', git: 'sistem', btn: 'Sinir sistemi ve hormonu karşılaştır' },
+  { s: 'Amip ve öglenanın bulunduğu ortama ışık tutulursa ne olur?', c: ['İkisi de ışığa yönelir', 'İkisi de ışıktan uzaklaşır', 'Öglena ışığa yönelir, amip uzaklaşır', 'Tek hücreli oldukları için tepki vermezler'], d: 2,
+    a: 'Öglena fotosentez için ışığa yönelir, amip ışığın zararından korunmak için uzaklaşır.', git: 'ayni', btn: 'Amip ve öglenaya bak' },
+  { s: 'Kirpinin dikenlerini dikleştirmesi ile bitkinin ışığa yönelmesinde ortak olan nedir?', c: ['İkisini de sinir sistemi oluşturur', 'Tepkinin basamakları aynı sırayı izler', 'İkisi de aynı hızda gerçekleşir', 'Ortak bir yönleri yoktur'], d: 1,
+    a: 'Her canlıda uyarı alınır, iletilip yorumlanır ve tepki ortaya çıkar.', git: 'basamak', btn: 'Basamakları izle' },
+  { s: 'Sinir sistemiyle verilen tepki mi, hormonla verilen tepki mi genellikle daha hızlıdır?', c: ['Sinir sistemiyle verilen', 'Hormonla verilen', 'İkisi eşittir', 'Uyarana göre hep değişir'], d: 0,
+    a: 'Sinir sistemi aracılığıyla verilen tepkiler hızlıyken hormonlarla verilenler genellikle daha yavaştır.', git: 'sistem', btn: 'Tabloya bak' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('ct-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('ct-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('uyaran'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { gor: ['basamak', '#kirpi-kart'], s: 'Canlılarda tepkinin oluşma basamakları hangi seçenekte doğru sıralanmıştır?', c: ['Tepkinin ortaya çıkması → uyarının alınması → yorumlanması', 'Uyarının alınması → iletimi ve yorumlanması → tepkinin ortaya çıkması', 'Uyarının yorumlanması → uyarının alınması → tepkinin ortaya çıkması', 'Uyarının alınması → tepkinin ortaya çıkması → yorumlanması'], d: 1,
+    a: 'Uyarı alınır, iletilip yorumlanır, sonra tepki ortaya çıkar (s. 18).' },
+  { gor: ['uyaran', '#venus-kart'], s: 'Venüs sinekkapanın kapanmasında uyaran ve tepki hangisidir?', c: ['Uyaran yaprağın kapanması, tepki sineğin dokunması', 'Uyaran ışık, tepki yaprağın açılması', 'Uyaran sineğin dokunması, tepki yaprağın kapanması', 'Uyaran su, tepki sineğin uçması'], d: 2,
+    a: 'Sineğin dokunması bitkiyi uyarır; bitki yaprağını kapatarak tepki verir.' },
+  { gor: ['ayni', '#isik-kart'], s: 'Amibin ışıktan uzaklaşması, öglenanın ışığa yönelmesi neyi gösterir?', c: ['Tek hücreli canlıların tepki veremediğini', 'Aynı uyaranın farklı canlılarda farklı tepkiler oluşturabildiğini', 'Işığın bir uyaran olmadığını', 'Bütün canlıların aynı tepkiyi verdiğini'], d: 1,
+    a: 'Uyaran aynıdır; tepkiler canlıların yapısı ve gereksinimleri farklı olduğu için değişir.' },
+  { gor: ['kartlar', '#canli-neden', '#canli-sec [data-c="0"]'], s: 'Güneşgülünün yaprağı böceğin etrafına nasıl sarılır?', c: ['Yapraktaki kaslar kasılır', 'Yaprağın alt kısmındaki hücreler daha fazla su alıp şişer', 'Yaprağın sinir hücreleri uyartı iletir', 'Böcek yaprağı kendine çeker'], d: 1,
+    a: 'Alt kısımdaki ince ve uzun hücreler, üstteki yuvarlak hücrelere göre daha fazla su alıp şişer (s. 16).' },
+  { gor: ['kartlar', '#canli-neden', '#canli-sec [data-c="3"]'], s: 'Uyku çiçeğinin yapraklarını gece kapatmasını sağlayan değişiklik hangisidir?', c: ['Yaprak tabanındaki hücrelerde turgor basıncı değişikliği', 'Kök hücrelerinin bölünmesi', 'Yaprak kaslarının gevşemesi', 'Merkezî sinir sisteminin uyarılması'], d: 0,
+    a: 'Kapanma hareketi yaprağın tabanındaki hücrelerde turgor basıncı değişikliğiyle sağlanır (s. 17).' },
+  { gor: ['kartlar', '#canli-neden', '#canli-sec [data-c="1"]'], s: 'Denizşakayığına dokunulduğunda gövdesinin küçülmesinin nedeni nedir?', c: ['Hücrelerinin su kaybetmesi', 'Işıktan kaçması', 'Kaslarının kasılması', 'Hormonlarının tükenmesi'], d: 2,
+    a: 'Kasları kasılarak gövdesi küçülür, tentakülleri içe çekilir (s. 16).' },
+  { gor: ['sistem', '#sistem-kart'], s: 'Bitkilerdeki tepkilerde aşağıdakilerden hangisi rol <u>oynamaz</u>?', c: ['Hormonlar', 'Turgor basıncı değişimi', 'Elektriksel sinyal iletimi', 'Sinir sistemi'], d: 3,
+    a: 'Bitkilerde sinir sistemi bulunmaz (s. 18).' },
+  { gor: ['basamak', '#karsilastirma-kart'], s: 'Ani ve yüksek bir ses duyan insanda “uyarının alınması” basamağı hangisidir?', c: ['Kişinin kulaklarını kapatması', 'Kulaktaki işitme reseptörlerinin sesi algılaması', 'Merkezî sinir sisteminin uyarıyı değerlendirmesi', 'Kaslara sinyal gönderilmesi'], d: 1,
+    a: 'Uyarıyı kulaktaki işitme reseptörleri alır; değerlendirme merkezî sinir sisteminde yapılır (s. 19).' },
+  { gor: ['sistem', '#hormon-kart'], s: 'Hormonlarla ilgili hangisi <u>yanlıştır</u>?', c: ['Kimyasal habercilerdir', 'Düşük konsantrasyonlarda sentezlenir', 'Hedef hücrelere taşınarak etkili olur', 'Yalnızca hayvanlarda bulunur'], d: 3,
+    a: 'Hormonlar bitkilerde de bulunur; büyüme, yönelim ve su dengesinde görev alır (s. 18).' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+(function () {
+  var b = decodeURIComponent(location.hash).match(/bolum=(\w+)/);
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1], true);
+})();
+</script>
+</body>
+</html>

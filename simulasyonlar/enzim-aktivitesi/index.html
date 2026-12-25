@@ -229,6 +229,7 @@ table.ozet td.bos{color:var(--metin-3);text-align:center}
     <div class="kart">
       <h2>Enzim ve substrat miktarı</h2>
       <p class="metin">Enzimlerin substratlarıyla bir araya gelip tepkimeye girme olasılığı, enzim ve substrat miktarına bağlıdır. Bu yüzden tepkime hızı substrat ve enzim miktarına göre değişir. <span class="sayfa-no">(s. 68)</span> Üç durumu ayrı ayrı incele.</p>
+      <p class="anafikir"><b>🎯 Ana fikrini öğren, ayrıntıyı ezberleme.</b> Enzim ya da substrat miktarı değişince tepkime hızı da değişir.</p>
       <div class="konu-alan" data-adim="miktar"></div>
     </div>
     <div class="kart">
@@ -683,7 +684,7 @@ KONU.yol = {
   baslik: 'Zincirleme tepkimeler ve geri bildirim',
   metin: '<p>Hücredeki tepkimeler genellikle farklı enzimlerin yürüttüğü <b>tepkime dizileri</b> hâlinde gerçekleşir. Bir enzimin oluşturduğu ürün, sonraki tepkimenin <b>substratı</b> olur. Bu yollara <b>metabolik yol</b> denir. <span class="sayfa-no">(s. 66)</span></p>' +
     '<div class="tanim-kutu"><b>Enzimler bir takım gibi çalışır</b>Her enzim yalnızca <b>kendi basamağını</b> yürütür ve ürününü sıradaki enzime bırakır: 1. enzim A’yı B’ye, 2. enzim B’yi C’ye, 3. enzim C’yi D’ye çevirir. Takımın bir üyesi çalışmazsa (bloke olursa) <b>substratı birikir</b>, ondan sonraki ürünlerin hiçbiri oluşmaz. Böylece hücresel işlevler düzenli ve koordineli yürür.</div>' +
-    '<p><b>Negatif geri bildirim</b>: son ürün fazla üretildiğinde genellikle yolun <b>ilk enzimi baskılanır</b>. Böylece hücrenin kaynakları verimli kullanılır.</p>',
+    '<p><b>Negatif geri bildirim</b>: son ürün fazla üretildiğinde genellikle yolun <b>ilk enzimi baskılanır</b>. Böylece hücrenin kaynakları verimli kullanılır.</p><p class="anafikir"><b>🎯 Ana fikrini öğren, ayrıntıyı ezberleme.</b> Son ürün çoğalınca üretim yavaşlar.</p>',
   ornek: 'Hücre ihtiyacı kadar ürün yapar: D çoğalınca üretim yavaşlar, D kullanılıp azalınca ilk enzim yeniden çalışır. Geri bildirimi kapatıp ne olduğunu gör. “Bloke et” düğmeleriyle bir enzimi durdur: hangi ürünler oluşuyor, hangileri oluşmuyor, hangi madde birikiyor?',
   kontrol: function (kap) {
     satirEkle(kap, 'Geri bildirim:', [{ id: '1', ad: 'Açık' }, { id: '0', ad: 'Kapalı' }], function (id) { return YL.geri === (id === '1'); }, function (id) { YL.geri = id === '1'; });
@@ -1095,7 +1096,7 @@ KONU.yuzey = {
 var AV = { mod: 'normal', t: 0, sub: [], uret: 0, olay: [], inhBagli: 0, inhT: 0, aktBagli: 0 };
 KONU.aktivator = {
   baslik: 'Aktivatör ve inhibitörler',
-  metin: '<p>Enzimlerin etkinliği belirli moleküller tarafından düzenlenebilir. Bir enzimin etkinliğini <b>artıran</b> moleküle <b>aktivatör</b>, <b>azaltan</b> moleküle <b>inhibitör</b> denir. <span class="sayfa-no">(s. 68)</span></p>',
+  metin: '<p>Enzimlerin etkinliği belirli moleküller tarafından düzenlenebilir. Bir enzimin etkinliğini <b>artıran</b> moleküle <b>aktivatör</b>, <b>azaltan</b> moleküle <b>inhibitör</b> denir. <span class="sayfa-no">(s. 68)</span></p><p class="anafikir"><b>🎯 Ana fikrini öğren, ayrıntıyı ezberleme.</b> Aktivatör artırır, inhibitör azaltır.</p>',
   ornek: 'Metabolik yolun son ürünü, yolun ilk enzimi için bir inhibitör gibi davranır: <a href="#" data-git="yol">geri bildirim baskılamasını</a> hatırla.',
   kontrol: function (kap) {
     satirEkle(kap, 'Ortam:', [{ id: 'normal', ad: 'Yalnız enzim' }, { id: 'akt', ad: '➕ Aktivatör ekle' }, { id: 'inh', ad: '➖ İnhibitör ekle' }], function (id) { return AV.mod === id; }, function (id) { AV.mod = id; AV.olay = []; });

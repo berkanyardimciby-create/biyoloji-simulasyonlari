@@ -130,6 +130,14 @@ table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:9px 12px;text-
 table.ozet thead th{font-family:var(--yazi-baslik);font-size:16px;background:var(--s11-acik);color:var(--s11-yazi)}
 table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 .puan{font-family:var(--yazi-baslik);font-size:20px;font-weight:700;color:var(--s11-yazi)}
+.yardimci{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.yardimci div{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik);font-size:15px;color:var(--metin-2)}
+.yardimci b.ad{display:block;color:var(--s11-yazi);font-size:16px;margin-bottom:2px}
+.rod-iki{display:grid;gap:16px;align-items:start}
+@media (min-width:860px){.rod-iki{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.rod-iki svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--cizgi)}
+.rod-cubuk{height:18px;border-radius:9px;background:#eee7f3;border:1px solid var(--cizgi);overflow:hidden;margin:4px 0 10px}
+.rod-cubuk i{display:block;height:100%;background:#a21caf;width:5%}
 .bilmende{background:#FFF8E1;border-left:4px solid #E0A800;border-radius:10px;padding:10px 14px;margin:14px 0 0;max-width:900px}
 .bilmende h4{margin:0 0 6px;font-size:16px;color:#7A5A00}
 .bilmende p{margin:6px 0 0;font-size:15px;line-height:1.5}
@@ -156,6 +164,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 
   <!-- 1. TAHMİN -->
   <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
     <div class="kart">
       <h2>Sence ne olacak?</h2>
       <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; simülasyonu inceledikten sonra karşılaştıracağız.</p>
@@ -184,7 +193,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
       </div>
     </div>
     <div class="sahne-yer"></div>
-    <div class="kart">
+    <div class="kart" id="almac-kart">
       <h3>Ağ tabakayı büyütünce: çubuk ve koni hücreleri</h3>
       <div class="almac">
         <svg viewBox="0 0 560 316" role="img" aria-label="Ağ tabakadaki çubuk ve koni hücreleri şeması">
@@ -229,11 +238,67 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
         </svg>
         <ul>
           <li>Ağ tabakada ışığa duyarlı iki tür <b>almaç hücresi (fotoreseptör)</b> vardır: <b>çubuk</b> ve <b>koni</b> hücreleri. Işık bu hücrelerde sinirsel uyarıya dönüşür. Gözde bulunan fotoreseptörler <b>elektromanyetik reseptörlere</b> örnektir.</li>
-          <li><b>Çubuk hücreleri</b> sayıca çok fazladır (yaklaşık 120 milyon). Az ışığa duyarlıdır; loş ortamda ve gece <b>siyah-beyaz</b> görmeyi sağlar. Ağ tabakanın kenar bölgelerinde yoğundur.</li>
-          <li><b>Koni hücreleri</b> daha azdır (yaklaşık 6 milyon). Çok ışıkta çalışır; <b>renkli</b> ve <b>ayrıntılı</b> görmeyi sağlar. Kırmızı, yeşil ve maviye duyarlı üç türü vardır. En yoğun oldukları yer <b>sarı benektir</b>.</li>
+          <li><b>Çubuk hücreleri</b> sayıca çok fazladır (yaklaşık 120 milyon; bu sayı kitapta yok, ezberlenmez). Az ışığa duyarlıdır; loş ortamda ve gece <b>siyah-beyaz</b> görmeyi sağlar. Ağ tabakanın kenar bölgelerinde yoğundur.</li>
+          <li><b>Koni hücreleri</b> daha azdır (yaklaşık 6 milyon; bu sayı kitapta yok, ezberlenmez). Çok ışıkta çalışır; <b>renkli</b> ve <b>ayrıntılı</b> görmeyi sağlar. Kırmızı, yeşil ve maviye duyarlı üç türü vardır. En yoğun oldukları yer <b>sarı benektir</b>.</li>
           <li><b>Kör noktada</b> çubuk ve koni bulunmaz. Bir tür koninin eksik ya da kusurlu olması <b>renk körlüğüne</b> yol açar.</li>
         </ul>
       </div>
+    </div>
+    <div class="kart" id="rodopsin-kart">
+      <h3>Rodopsin: karanlığa neden hemen alışamayız?</h3>
+      <p class="ince" style="margin:0 0 10px">Aydınlık bir yerden karanlık odaya girdin. Işığı kapat ve birkaç saniye bekle; odadaki eşyalar ne zaman görünmeye başlıyor?</p>
+      <div class="rod-iki">
+        <svg viewBox="0 0 480 270" role="img" aria-label="Işığı açılıp kapanan oda: masa, sandalye, lamba ve pencere">
+          <g id="rod-oda">
+            <rect width="480" height="270" fill="#f6e7c8"/><rect y="205" width="480" height="65" fill="#b98556"/>
+            <rect x="40" y="35" width="100" height="85" fill="#9fd0ee" stroke="#7a5230" stroke-width="7"/><path d="M90 35V120M40 78H140" stroke="#7a5230" stroke-width="5"/>
+            <rect x="185" y="142" width="190" height="13" rx="3" fill="#8a4b22"/><path d="M200 155V235M360 155V235" stroke="#8a4b22" stroke-width="11"/>
+            <path d="M318 142V108" stroke="#444" stroke-width="5"/><path d="M294 110L306 78H332L344 110Z" fill="#d6392f"/>
+            <rect x="212" y="122" width="54" height="20" rx="2" fill="#2f7d4f"/><rect x="218" y="108" width="46" height="14" rx="2" fill="#2b62b8"/>
+            <path d="M412 130V236M412 188H452V236" stroke="#c07a1c" stroke-width="10" fill="none"/>
+          </g>
+          <rect id="rod-karanlik" width="480" height="270" fill="#05070d" opacity="0"/>
+        </svg>
+        <div>
+          <div class="satir" style="margin:0 0 10px"><button class="dugme on" id="rod-ac" aria-pressed="true">☀️ Işık açık</button><button class="dugme" id="rod-kapat" aria-pressed="false">🌙 Işığı kapat</button></div>
+          <b style="font-size:15px">Çubuk hücrelerindeki rodopsin</b>
+          <div class="rod-cubuk"><i id="rod-duzey"></i></div>
+          <p id="rod-yazi" aria-live="polite" style="margin:0;font-size:15.5px;min-height:4.5em">Işıkta rodopsin parçalanır; düzeyi düşüktür. Renkleri koni hücreleriyle görüyorsun.</p>
+        </div>
+      </div>
+      <ul style="margin:12px 0 0;padding-left:20px;font-size:15.5px;color:var(--metin-2)">
+        <li><b>Rodopsin</b>, çubuk hücrelerinde bulunan ve loş ortamdaki ışığı soğuran pigmenttir. <b>Karanlıkta sentezlenir, ışıkta parçalanır.</b></li>
+        <li>Rodopsinin sentezi için <b>A vitamini</b> gereklidir.</li>
+        <li>Aydınlıktan karanlığa geçildiği ilk anda görüntü algılanamaz; görüntü bir süre sonra oluşmaya başlar.</li>
+      </ul>
+      <p class="dipnot">Kitap s. 53. Süre kısaltılmıştır; çubuğun düzeyi temsilîdir.</p>
+    </div>
+    <div class="kart" id="yardimci-kart">
+      <h3>Göze yardımcı yapılar</h3>
+      <p class="ince" style="margin:0">Göz küresini koruyan ve hareket ettiren yapılardır. (Kitap s. 54)</p>
+      <div style="position:relative;max-width:760px;margin:10px auto 0"><img src="goz-yardimci-yapilar.webp" alt="" width="1600" height="974" style="display:block;width:100%;height:auto"><svg viewBox="80 40 920 560" role="img" aria-label="Göze yardımcı yapılar: kaş, gözyaşı bezi, göz kapağı, kirpik, gözyaşı kanalcığı, gözyaşı kesesi, burun gözyaşı kanalı" style="position:absolute;inset:0;width:100%;height:100%" font-size="25" font-weight="700" fill="#26302B"><path d="M275 78L480 125" stroke="#26302B" stroke-width="2.5"/><circle cx="480" cy="125" r="5" fill="#26302B"/><text x="265" y="85" text-anchor="end">Kaş</text><path d="M838 198L770 215" stroke="#26302B" stroke-width="2.5"/><circle cx="770" cy="215" r="5" fill="#26302B"/><text x="845" y="205" text-anchor="start">Gözyaşı bezi</text><path d="M838 292L690 268" stroke="#26302B" stroke-width="2.5"/><circle cx="690" cy="268" r="5" fill="#26302B"/><text x="845" y="300" text-anchor="start">Göz kapağı</text><path d="M838 377L728 362" stroke="#26302B" stroke-width="2.5"/><circle cx="728" cy="362" r="5" fill="#26302B"/><text x="845" y="385" text-anchor="start">Kirpik</text><path d="M240 224L408 322" stroke="#26302B" stroke-width="2.5"/><circle cx="408" cy="322" r="5" fill="#26302B"/><text x="235" y="230" text-anchor="end">Gözyaşı</text><text x="235" y="258" text-anchor="end">kanalcığı</text><path d="M242 327L366 340" stroke="#26302B" stroke-width="2.5"/><circle cx="366" cy="340" r="5" fill="#26302B"/><text x="235" y="335" text-anchor="end">Gözyaşı</text><text x="235" y="363" text-anchor="end">kesesi</text><path d="M242 462L392 470" stroke="#26302B" stroke-width="2.5"/><circle cx="392" cy="470" r="5" fill="#26302B"/><text x="235" y="470" text-anchor="end">Burun</text><text x="235" y="498" text-anchor="end">gözyaşı</text><text x="235" y="526" text-anchor="end">kanalı</text></svg></div>
+      <p class="dipnot" style="text-align:center">Görsel yapay zekâ (Google Gemini) ile üretilmiştir; yazılar sonradan eklendi. Göz kasları göz küresinin arkasında kaldığı için görünmez.</p>
+      <div class="yardimci">
+        <div><b class="ad">Kaşlar</b>Gözü alın bölgesinden gelen terden ve yoğun güneş ışığından korur.</div>
+        <div><b class="ad">Göz kapakları ve kirpikler</b>Göz kapakları altta ve üstte birer deri kıvrımıdır; ön kısımlarında kirpikler bulunur. Gözü fazla ışıktan, dış etkilerden ve yabancı maddelerden korur.</div>
+        <div><b class="ad">Gözyaşı bezleri</b>Salgıları gözün kurumasını engeller. Gözyaşındaki <b>lizozim</b> enzimi, göze ulaşan mikroorganizmaları yok eder.</div>
+        <div><b class="ad">Göz kasları</b>Göz küresinin hareketini sağlar. Bu kaslar <b>sert tabakaya</b> tutunur.</div>
+      </div>
+    </div>
+    <div class="kart" id="kitap-adlari">
+      <h3>Kitaptaki diğer adlar ve ayrıntılar</h3>
+      <ul style="margin:0;padding-left:20px;font-size:15.5px;color:var(--metin-2)">
+        <li>Sert tabaka = <b>sklera</b> (göz beyazı) · Damar tabaka = <b>koroid</b> · Ağ tabaka = <b>retina</b> · Göz bebeği = <b>pupilla</b></li>
+        <li><b>Ön oda:</b> kornea ile iris arasındaki boşluk. <b>Arka oda:</b> iris ile mercek arasındaki boşluk. İkisi de gözün canlılığını ve şeklini korumasını sağlayan özel bir sıvıyla doludur.</li>
+        <li><b>Damar tabaka:</b> içindeki koyu renkli pigmentler göze gelen ışığın çoğunu emer ve gözün içindeki yansımaları önler; böylece görüntü parlamaz, net olur.</li>
+        <li><b>İris:</b> düz kaslardan oluşur. Göz bebeği, iris kaslarının kasılıp gevşemesiyle <b>fazla ışıkta daralır, az ışıkta genişler</b>; göze giren ışık miktarı böyle ayarlanır.</li>
+        <li><b>Optik eksen:</b> ışığın korneayı, göz bebeğini, merceği ve retinayı dik olarak kestiği eksendir. Retinayı kestiği çukur bölge <b>sarı benektir</b>.</li>
+        <li>İnsan gözü yaklaşık <b>380-750 nm</b> (nanometre) dalga boyundaki ışınları görür; morötesi ve kızılötesi ışınları göremez.</li>
+        <li>Vücuttaki reseptörlerin yaklaşık <b>%70</b>’i gözdedir.</li>
+        <li><b>Hız farkı:</b> insan gözü saniyede yaklaşık 50, bazı böceklerin gözleri 330 kez yanıp sönen ışığı ayırt eder. Böylece böcekler en küçük hareketi bile algılar.</li>
+      </ul>
+      <p class="dipnot">Kitap s. 52-53</p>
+      <div class="bilmende"><h4>📖 Bilgi kutusu: İbnülheysem</h4><p>İbnülheysem, optiği “görme bilimi” olarak tanımlayan bilim insanıdır. Kitabı 1100’lü yıllarda “Alhazen’in (İbnülheysem) Optik Hazinesi” adıyla Latinceye çevrilmiştir. Görme olayını hem fiziksel olarak hem de nesneden göze gelen ışınlar aracılığıyla matematiksel olarak yorumlamıştır.</p><p class="bilmende-kaynak">Kitap s. 54</p></div>
     </div>
     <div class="kart">
       <h3>Yakından bak: insan gözü</h3>
@@ -250,6 +315,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
     <div class="kart">
       <h2>Görüntü nasıl oluşur?</h2>
       <p class="ince" style="margin:0 0 10px">Cisimden yansıyan ışık korneada ve göz merceğinde kırılarak ağ tabakaya odaklanır. Sarı benekte <b>ters ve küçük</b> bir görüntü oluşur; almaç hücrelerinde başlayan uyarı görme siniriyle beyne gider. Görüntünün düz ve renkli algılanması beyinde gerçekleşir.</p>
+      <p id="isik-yolu" style="margin:0 0 12px;font-size:16px"><b>Işığın ve uyartının yolu:</b> kornea → göz bebeği → göz merceği → camsı sıvı → sarı benek → optik sinir → talamus → beyin kabuğu <span class="ince">(Kitap s. 54)</span></p>
       <div class="ayarlar">
         <div class="ayar"><span class="et">Cisim</span>
           <div class="seg" id="gorme-cisim"><button data-v="uzak" aria-pressed="true">Uzakta</button><button data-v="yakin" aria-pressed="false">Yakında</button></div></div>
@@ -261,6 +327,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
     <div class="sahne-yer"></div>
     <div class="kart">
       <h3>İki gözden beyne: görüntü beyinde oluşur</h3>
+      <p class="kitapdisi" style="margin:0 0 10px"><b>Kitapta yok, ezberlenmez:</b> optik kiazma ile sağ ve sol görme alanları. Kitaptaki bilgi şudur: uyartılar optik sinirle önce talamusa, sonra beyin kabuğundaki görme merkezine taşınır.</p>
       <p class="ince" style="margin:0 0 10px">Beyni yukarıdan bakıyormuş gibi düşün. Bir görme alanı seç ve uyarıların hangi yoldan gittiğini izle.</p>
       <div class="seg" id="beyin-seg" style="margin-bottom:10px"><button data-v="ikisi" aria-pressed="true">İki alan birlikte</button><button data-v="sol" aria-pressed="false">Sol görme alanı</button><button data-v="sag" aria-pressed="false">Sağ görme alanı</button></div>
       <div class="almac">
@@ -323,6 +390,8 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 
   <!-- 4. UYUM -->
   <section class="bolum" id="b-uyum">
+    <div class="kd-alan" style="margin-top:0">
+    <span class="kd-bas">Kitapta yok, ezberlenmez: göz uyumu</span>
     <div class="kart">
       <h2>Uyum: yakına ve uzağa bakmak</h2>
       <p class="ince" style="margin:0">Cismi yaklaştır ya da uzaklaştır. Görüntünün ağ tabakada net kalması için göz merceğinin kalınlığı değişir: yakına bakarken <b>kirpiksi kas kasılır</b>, askı bağları gevşer, mercek <b>kalınlaşır</b>; uzağa bakarken kas gevşer, askı bağları gerilir, mercek <b>incelir</b>.</p>
@@ -339,11 +408,14 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
       </div>
     </div>
     <div class="sahne-yer"></div>
+    </div>
     <div class="kart"><button class="btn btn-ana" data-git="kusur">Göz kusurlarına geç →</button></div>
   </section>
 
   <!-- 5. GÖZ KUSURLARI -->
   <section class="bolum" id="b-kusur">
+    <div class="kd-alan" style="margin-top:0">
+    <span class="kd-bas">Kitapta yok, ezberlenmez: göz kusurları</span>
     <div class="kart">
       <h2>Göz kusurları</h2>
       <p class="ince" style="margin:0 0 10px">Bir kusur seç. Işınların gözde nerede buluştuğunu ve kişinin nasıl gördüğünü incele; sonra aşağıdaki yöntemlerden doğru olanı seçerek kusuru düzelt.</p>
@@ -400,6 +472,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
       </div>
       <div class="kusur-dur" id="kusur-dur" hidden></div>
     </div>
+    </div>
     <div class="kart"><button class="btn btn-ana" data-git="sonuc">Sonuca geç →</button></div>
   </section>
 
@@ -421,7 +494,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
         </table>
       </div>
 
-      <h3 style="margin-top:16px">Göz kusurları</h3>
+      <h3 style="margin-top:16px">Göz kusurları <span class="kd-etiket">Kitapta yok, ezberlenmez</span></h3>
       <div class="tablo-kap">
         <table class="ozet">
           <thead><tr><th>Kusur</th><th>Neden</th><th>Görüntü / belirti</th><th>Düzeltme</th></tr></thead>
@@ -431,10 +504,12 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700;width:16%}
 
       <h3 style="margin-top:16px">Özetle</h3>
       <ul>
-        <li>Işığın yolu: <b>kornea → ön kamara (sulu sıvı) → göz bebeği → göz merceği → camsı sıvı → ağ tabaka</b>. Uyarı ağ tabakadan <b>görme siniriyle (optik sinir)</b> önce talamusa, sonra beyin kabuğundaki görme merkezine gider; görme duyusu beyinde oluşur.</li>
+        <li>Işığın yolu: <b>kornea → ön oda (sulu sıvı) → göz bebeği → göz merceği → camsı sıvı → ağ tabaka</b>. Uyarı ağ tabakadan <b>görme siniriyle (optik sinir)</b> önce talamusa, sonra beyin kabuğundaki görme merkezine gider; görme duyusu beyinde oluşur.</li>
         <li>Ağ tabakadaki görüntü <b>ters ve küçüktür</b>; beyin onu düz algılar.</li>
-        <li><b>Uyum:</b> yakına bakarken kirpiksi kas kasılır, mercek kalınlaşır; uzağa bakarken kas gevşer, mercek incelir.</li>
-        <li>Görüntü ağ tabakanın <b>önünde</b> oluşuyorsa kalın kenarlı (ıraksak), <b>arkasında</b> oluşuyorsa ince kenarlı (yakınsak) mercek kullanılır.</li>
+        <li><b>Rodopsin:</b> çubuk hücrelerindeki pigmenttir; karanlıkta sentezlenir, ışıkta parçalanır. Sentezi için <b>A vitamini</b> gerekir.</li>
+        <li><b>Göze yardımcı yapılar:</b> kaşlar, göz kapakları, kirpikler, gözyaşı bezleri ve göz kasları.</li>
+        <li><b>Uyum:</b> yakına bakarken kirpiksi kas kasılır, mercek kalınlaşır; uzağa bakarken kas gevşer, mercek incelir. <span class="kd-etiket">Kitapta yok, ezberlenmez</span></li>
+        <li>Görüntü ağ tabakanın <b>önünde</b> oluşuyorsa kalın kenarlı (ıraksak), <b>arkasında</b> oluşuyorsa ince kenarlı (yakınsak) mercek kullanılır. <span class="kd-etiket">Kitapta yok, ezberlenmez</span></li>
       </ul>
       <div class="bilmende"><h4>💡 Bilmende fayda var</h4><p>Bazı canlılar insanın algılayamadığı uyaranları algılar: <b>arılar morötesi (UV) ışığı görür</b>; <b>elektrikli yılan balığı elektrik alanını algılar</b>. Bazı canlılar da insandan daha düşük ve daha yüksek ses frekanslarını duyabilir.</p><p class="bilmende-kaynak">Kaynak: kitabın karekodundaki Ek Ölçme ve Değerlendirme, 21. soru</p></div>
       <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
@@ -1795,21 +1870,23 @@ function sikKaristir(liste) {
   });
   return liste;
 }
+// kd:true = konusu kitapta olmayan soru; sorunun yanına turkuaz etiket basılır
+function kdEtiket(q) { return q.kd ? ' <span class="kd-etiket">Kitapta yok, ezberlenmez</span>' : ''; }
 var TAHMIN = [
   { s: 'Göze gelen ışık en çok hangi yapıda kırılır?',
     c: ['Göz merceği', 'Kornea', 'Camsı sıvı', 'Göz bebeği'], d: 1,
     a: 'Işık havadan korneaya geçerken en büyük kırılmayı yapar. Mercek ise kalınlığını değiştirerek ince ayar yapar; uzaklığa göre odağı ayarlayan yapı mercektir.', git: 'gorme' },
-  { s: 'Yakındaki bir cisme baktığımızda göz merceği nasıl değişir?',
+  { kd: true, s: 'Yakındaki bir cisme baktığımızda göz merceği nasıl değişir?',
     c: ['İncelir', 'Kalınlaşır', 'Değişmez, göz bebeği büyür', 'Öne doğru kayar'], d: 1,
     a: 'Yakına bakarken kirpiksi kas kasılır, askı bağları gevşer ve esnek mercek kalınlaşır; kırma gücü artar. Buna uyum denir.', git: 'uyum' },
-  { s: 'Miyop bir gözde uzaktaki cismin görüntüsü nerede oluşur?',
+  { kd: true, s: 'Miyop bir gözde uzaktaki cismin görüntüsü nerede oluşur?',
     c: ['Ağ tabakanın önünde', 'Ağ tabakanın arkasında', 'Tam sarı benekte', 'Kör noktada'], d: 0,
     a: 'Miyop gözde göz küresi uzun (ya da kornea fazla bombeli) olduğu için ışınlar ağ tabakaya ulaşmadan buluşur; uzaktaki cisim bulanık görülür. Kalın kenarlı mercek odağı geriye taşır.', git: 'kusur', kusur: 'miyopi' }
 ]; sikKaristir(TAHMIN);
 var tahmin = TAHMIN.map(function () { return null; });
 TAHMIN.forEach(function (q, i) {
     var d = document.createElement('div'); d.className = 'soru';
-    d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+    d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + kdEtiket(q) + '</p><div class="secenekler"></div>';
     var sk = d.querySelector('.secenekler');
     q.c.forEach(function (c, j) {
         var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
@@ -1831,7 +1908,7 @@ function sonucYaz() {
         if (t == null) durumY = '<p class="d">Tahmin yapılmadı.</p>';
         else if (t === q.d) durumY = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
         else durumY = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
-        d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + durumY +
+        d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + kdEtiket(q) + '</p>' + durumY +
             '<p style="margin:6px 0">Gözlem: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
         var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = 'Simülasyonda göster';
         b.addEventListener('click', function () { adimaGit(q.git); if (q.kusur) kusurSec(q.kusur); });
@@ -1847,7 +1924,7 @@ KUSUR_SIRA.slice(1).forEach(function (ad) {
 });
 
 var TEST = [
-  { gor: ['gorme', '#beyin-svg', '#beyin-seg button[data-v="sol"]'], s: 'Sol görme alanındaki bir cismin görüntüsü beynin hangi bölümünde işlenir?',
+  { kd: true, gor: ['gorme', '#beyin-svg', '#beyin-seg button[data-v="sol"]'], s: 'Sol görme alanındaki bir cismin görüntüsü beynin hangi bölümünde işlenir?',
     c: ['Sol yarının görme merkezinde', 'Sağ yarının görme merkezinde', 'Yalnızca sol gözün bağlı olduğu tarafta', 'Optik kiazmada'], d: 1,
     a: 'Görme sinirleri optik kiazmada kısmen çaprazlaşır. Sol görme alanından gelen uyarılar beynin sağ yarısındaki görme merkezine (art kafa lobu) gider.' },
   { gor: ['gorme', '#gorme-dur', '#gorme-hedef button[data-v="sari"]'], s: 'Görüntünün en net oluştuğu yer neresidir?',
@@ -1859,23 +1936,41 @@ var TEST = [
   { gor: ['gorme', '#gorme-dur', '#gorme-hedef button[data-v="sari"]'], s: 'Ağ tabakada oluşan görüntü için hangisi doğrudur?',
     c: ['Düz ve büyük', 'Ters ve küçük', 'Düz ve küçük', 'Ters ve cisimle aynı boyda'], d: 1,
     a: 'Kornea ve mercek toplayıcı bir mercek gibi davranır; ağ tabakada ters ve küçük bir görüntü oluşur. Beyin bu görüntüyü düz algılar.' },
-  { gor: ['uyum', '#u-kas'], s: 'Uzaktan yakına bakışımızı çevirdiğimizde hangisi olur?',
+  { kd: true, gor: ['uyum', '#u-kas'], s: 'Uzaktan yakına bakışımızı çevirdiğimizde hangisi olur?',
     c: ['Kirpiksi kas gevşer, mercek incelir', 'Kirpiksi kas kasılır, mercek kalınlaşır', 'İris kasılır, kornea kalınlaşır', 'Askı bağları gerilir, mercek kalınlaşır'], d: 1,
     a: 'Yakına bakarken kirpiksi kas kasılır, askı bağları gevşer ve esnek mercek kalınlaşarak ışığı daha çok kırar (uyum).' },
-  { gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="hipermetropi"]'], s: 'Göz küresi normalden kısa olan birinde hangi kusur görülür ve nasıl düzeltilir?',
+  { kd: true, gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="hipermetropi"]'], s: 'Göz küresi normalden kısa olan birinde hangi kusur görülür ve nasıl düzeltilir?',
     c: ['Miyopi, kalın kenarlı mercekle', 'Hipermetropi, ince kenarlı mercekle', 'Astigmatizm, silindirik mercekle', 'Katarakt, ameliyatla'], d: 1,
     a: 'Kısa göz küresinde görüntü ağ tabakanın arkasında oluşur (hipermetropi). İnce kenarlı (yakınsak) mercek ışınları toplayarak odağı ağ tabakaya taşır.' },
-  { gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="katarakt"]'], s: 'Hangi göz kusuru gözlükle düzeltilemez, ameliyat gerektirir?',
+  { kd: true, gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="katarakt"]'], s: 'Hangi göz kusuru gözlükle düzeltilemez, ameliyat gerektirir?',
     c: ['Miyopi', 'Presbiyopi', 'Katarakt', 'Hipermetropi'], d: 2,
     a: 'Katarakta merceğin saydamlığını yitirmesi neden olur. Bulanık mercek ameliyatla alınır ve yerine yapay göz merceği takılır.' },
-  { gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="renk"]'], s: 'Renk körlüğü olan birinin ağ tabakasında hangi hücrelerde sorun vardır?',
+  { kd: true, gor: ['kusur', '#kusur-serit', '#kusur-serit button[data-v="renk"]'], s: 'Renk körlüğü olan birinin ağ tabakasında hangi hücrelerde sorun vardır?',
     c: ['Çubuk hücrelerinde', 'Koni hücrelerinde', 'Görme sinirinde', 'Damar tabakada'], d: 1,
-    a: 'Renkli görmeyi koni hücreleri sağlar. Bir tür koninin eksik ya da kusurlu olması renk körlüğüne neden olur; çoğunlukla X kromozomuna bağlı kalıtsaldır.' }
+    a: 'Renkli görmeyi koni hücreleri sağlar. Bir tür koninin eksik ya da kusurlu olması renk körlüğüne neden olur; çoğunlukla X kromozomuna bağlı kalıtsaldır.' },
+  { gor: ['yapi', '#rodopsin-kart', '#rod-kapat'], s: 'Aydınlık bir ortamdan karanlık bir odaya giren kişi eşyaları neden ilk anda göremez?',
+    c: ['Işıkta parçalanan rodopsinin yeniden sentezlenmesi zaman aldığı için', 'Karanlıkta koni hücrelerinin rodopsini parçalaması zaman aldığı için', 'Karanlıkta göz bebeği daralarak ışığın girmesini engellediği için', 'Karanlıkta görme siniri uyartıları talamusa iletemediği için'], d: 0,
+    a: 'Rodopsin ışıkta parçalanır, karanlıkta sentezlenir. Çubuk hücrelerinde yeterince rodopsin oluşunca loş ortamda görüntü algılanmaya başlar. Sentez için A vitamini gerekir.' },
+  { gor: ['yapi', '#yardimci-kart'], s: 'Gözyaşında bulunan ve göze ulaşan mikroorganizmaları yok eden enzim hangisidir?',
+    c: ['Rodopsin', 'Lizozim', 'Pepsin', 'Melanin'], d: 1,
+    a: 'Gözyaşındaki lizozim enzimi mikroorganizmaları yok eder. Rodopsin ise çubuk hücrelerindeki görme pigmentidir.' },
+  { gor: ['gorme', '#isik-yolu'], s: 'Görme olayında ışığın ve uyartının izlediği yol hangisinde doğru sıralanmıştır?',
+    c: ['Kornea → göz merceği → göz bebeği → sarı benek → optik sinir', 'Kornea → göz bebeği → göz merceği → camsı sıvı → sarı benek → optik sinir', 'Göz bebeği → kornea → camsı sıvı → göz merceği → sarı benek → optik sinir', 'Kornea → göz bebeği → camsı sıvı → göz merceği → optik sinir → sarı benek'], d: 1,
+    a: 'Işık korneada kırılır, göz bebeğinden girer, göz merceğinde yeniden kırılır ve camsı sıvıdan geçip sarı beneğe ulaşır. Burada oluşan uyartı optik sinirle talamusa, oradan beyin kabuğuna taşınır.' },
+  { gor: ['yapi', '#kitap-adlari'], s: 'Karanlık bir salondan güneşli bahçeye çıkan birinin gözünde ilk olarak hangi değişim görülür?',
+    c: ['İris kasları göz bebeğini genişletir', 'İris kasları göz bebeğini daraltır', 'Kornea koyulaşarak ışığı keser', 'Sarı benek kör noktaya doğru kayar'], d: 1,
+    a: 'Göz bebeği, iris kaslarının kasılıp gevşemesiyle fazla ışıkta daralır, az ışıkta genişler. Böylece göze giren ışık miktarı ayarlanır.' },
+  { gor: ['yapi', '#kitap-adlari'], s: 'Damar tabakadaki koyu renkli pigmentlerin görevi nedir?',
+    c: ['Renkleri algılamak', 'Işığı emerek göz içindeki yansımaları önlemek', 'Gözün kurumasını engellemek', 'Uyartıyı beyne iletmek'], d: 1,
+    a: 'Koyu renkli pigmentler göze gelen ışığın çoğunu emer. Yansımalar önlendiği için görüntü parlamaz, net olur.' },
+  { gor: ['yapi', '#almac-kart'], s: 'Çubuk ve koni hücreleriyle ilgili hangisi <u>yanlıştır</u>?',
+    c: ['Çubuk hücreleri az ışıkta siyah-beyaz görmeyi sağlar', 'Koni hücreleri loş ışıkta renkleri net algılamayı sağlar', 'Kırmızı, yeşil ve mavi ışığı algılayan üç farklı koni vardır', 'Sarı beneğin merkezinde koni hücreleri yoğundur'], d: 1,
+    a: 'Koni hücreleri renkleri yeterli ışık bulunduğunda net algılar. Loş ışıkta cisimlerin şeklini çubuk hücreleriyle, siyah-beyaz görürüz.' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {
     var d = document.createElement('div'); d.className = 'soru';
-    d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+    d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + kdEtiket(q) + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
     var sk = d.querySelector('.secenekler');
     q.c.forEach(function (c, j) {
         var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
@@ -1901,6 +1996,31 @@ TEST.forEach(function (q, i) {
    ===================================================================== */
 kusurSec('normal');
 document.querySelector('#b-yapi .sahne-yer').appendChild($('#sahne-kap'));
+// Rodopsin: ışıkta parçalanır (düzey düşer), karanlıkta sentezlenir (düzey artar, oda seçilir)
+(function () {
+    var duzey = 5, karanlik = false, zaman = null;
+    function ciz() {
+        $('#rod-duzey').style.width = duzey + '%';
+        $('#rod-oda').style.filter = karanlik ? 'grayscale(1)' : '';
+        $('#rod-karanlik').setAttribute('opacity', karanlik ? (0.98 - 0.43 * (duzey - 5) / 95).toFixed(3) : 0);
+        var y = !karanlik ? 'Işıkta rodopsin parçalanır; düzeyi düşüktür. Renkleri koni hücreleriyle görüyorsun.'
+            : duzey < 35 ? 'Işık yeni kapandı: rodopsin çok az, eşyalar seçilemiyor. Rodopsin sentezleniyor…'
+            : duzey < 100 ? 'Rodopsin arttıkça çubuk hücreleri loş ışığı algılıyor; eşyaların şekli belirmeye başlıyor.'
+            : 'Göz karanlığa alıştı. Eşyaların şeklini siyah-beyaz görüyorsun; renkler seçilmiyor, çünkü koni hücreleri için ışık yetersiz.';
+        if ($('#rod-yazi').textContent !== y) $('#rod-yazi').textContent = y;
+    }
+    function sec(k) {
+        karanlik = k; clearInterval(zaman);
+        [['#rod-ac', !k], ['#rod-kapat', k]].forEach(function (x) { $(x[0]).classList.toggle('on', x[1]); $(x[0]).setAttribute('aria-pressed', x[1]); });
+        ciz();
+        zaman = setInterval(function () {
+            duzey = Math.max(5, Math.min(100, duzey + (karanlik ? 1 : -6))); ciz();
+            if (duzey === (karanlik ? 100 : 5)) clearInterval(zaman);
+        }, 70);
+    }
+    $('#rod-ac').addEventListener('click', function () { sec(false); });
+    $('#rod-kapat').addEventListener('click', function () { sec(true); });
+})();
 // Adresten adım: #bolum=kusur (sözlük ve diğer sayfalardan gelen bağlantılar)
 (function () { var m = decodeURIComponent(location.hash).match(/bolum=(\w+)/); if (m && document.getElementById('b-' + m[1])) adimaGit(m[1]); })();
 requestAnimationFrame(dongu);
