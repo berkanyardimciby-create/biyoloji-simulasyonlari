@@ -829,6 +829,7 @@ function tekrarGorDugmesi(soruEl, gor, no) {
 }
 function donusGuncelle() {
   var b = document.getElementById('teste-don'); if (!b) return;
+  if (testeDonus && testeDonus.el.getAttribute('data-tg-hak') === 'bitti') testeDonus = null;
   var goster = testeDonus && aktifBolum !== testeDonus.ad;
   b.classList.toggle('acik', !!goster);
   if (goster) b.textContent = '← Teste dön (' + testeDonus.no + '. soru)';

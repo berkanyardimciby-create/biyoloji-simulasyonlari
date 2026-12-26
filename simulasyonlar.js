@@ -74,6 +74,7 @@ const SIMULASYONLAR = [
   { id: "dna-replikasyonu", baslik: "DNA Replikasyonu", aciklama: "DNA kendini nasıl eşler? Helikaz, DNA polimeraz ve ligazı çatalda izle; üç modeli Meselson–Stahl deneyiyle sına, melezlik hesapla.", sinif: 12, tema: "gen", tur: "Model", durum: "yayinda" },
   { id: "protein-sentezi", baslik: "Protein Sentezi", aciklama: "Amino asit sırası DNA'da nasıl saklanır, nasıl okunur? Transkripsiyon, genetik kod ve translasyonu kesintisiz izle.", sinif: 12, tema: "gen", tur: "Süreç", durum: "yayinda" },
   { id: "biyoteknoloji", baslik: "Genetik Mühendisliği ve Biyoteknoloji", aciklama: "Bakteride gen klonlama, DNA parmak izi ve elektroforezle suç ve babalık vakası, kök hücre türleri, Dolly’nin klonlanması, model organizmalar, GDO, biyogüvenlik ve biyoetik.", sinif: 12, tema: "gen", tur: "Süreç", durum: "yayinda" },
+  { id: "kemosentez-12", baslik: "Kemosentez (12. sınıf)", aciklama: "Nitrosomonas ve Nitrobacter topraktaki azotu nasıl dönüştürür? Nitrifikasyon ve denitrifikasyon, ETS ve Calvin döngüsü, kükürt bakterileri, metan üreten arkeler.", sinif: 12, tema: "enerji", tur: "Süreç", durum: "yayinda" },
   { id: "bitkilerde-eseyli-ureme", baslik: "Bitkilerde Eşeyli Üreme", aciklama: "Çiçeğin kısımları, tozlaşma, döllenme, tohum ve meyve oluşumu.", sinif: 12, tema: "ureme", tur: "Süreç", durum: "planlanan" },
 
   // ---- 12. sınıf — TYMM planı (üreme ve kalıtım) ----

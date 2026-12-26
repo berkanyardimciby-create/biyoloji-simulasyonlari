@@ -236,6 +236,11 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 |---|---|---|---|---|
 | `hidrotermal-baca.webp`, `bakteri.webp`, `metan.webp` | Kullanıcının Google Gemini ile ürettiği yapay zekâ görselleri (`Masaüstü/KULAK GEMİNİ/KEMOSENTEZ/`: HİDROTERMAL BACA, KEMOSENTETİK BAKTERİ 1, DOĞA ÇÖP HAYVAN MİDESİ; 2688x1512, 2026-12-26). webp'ye çevrildi; `metan.webp` içindeki inek, işkembe solda olduğu için aynalandı. KEMOSENTETİK BAKTERİ 2 kullanılmadı | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sayfada yapay zekâ notu var, korunmalı |
 
+## kemosentez-12
+| dosya | kaynak | yazar | lisans | durum |
+|---|---|---|---|---|
+| `azot-dongusu.webp`, `nitrifikasyon.webp`, `denitrifikasyon.webp`, `akis-*.webp`, `*-bakterileri.webp`, `metanojenik-arkeler.webp` | Kullanıcının Google Gemini görselleri (`Masaüstü/KULAK GEMİNİ/AZOT DÖNDÜSÜ/`, 2688x1512, 2026-12-26); kırpılıp webp'ye çevrildi. Azot döngüsünden yanıltıcı 4 ok silindi (azot gazının doğrudan bitkiye gitmesi vb.). Akış şemasının yalnız 3 resmi alındı, denklemler HTML ile yazıldı | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sayfada yapay zekâ notu var, korunmalı |
+
 ## goz (göze yardımcı yapılar)
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|

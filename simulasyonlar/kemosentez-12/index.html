@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemosentez (12. sınıf)</title>
+<link rel="stylesheet" href="../../ortak/stil.css">
+<script src="../../ortak/ortak.js" defer></script>
+<style>
+.sayfa{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
+.rozet{display:inline-block;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.bas h1{font-size:clamp(26px,4vw,36px);margin:8px 0 4px;color:var(--s12-yazi)}
+.giris{color:var(--metin-2);max-width:900px;font-size:17px;margin:4px 0 12px}
+
+/* ön bilgi / bağlantılar */
+.onbilgi{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:15px;color:var(--metin-2)}
+.onbilgi b{color:var(--s12-yazi)}
+.onbilgi a,.yonlendir a,.metin a,.oz a,.ince a,.ekbilgi a{color:var(--s12-yazi);font-weight:700}
+.yakinda{color:var(--metin-3);font-size:13px;background:var(--sek-acik);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:500}
+.yonlendir{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:#fff;border:1px dashed var(--cizgi-2);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15.5px;color:var(--metin-2)}
+
+.adimlar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.adimlar button{flex:none;min-height:44px;border:1px solid var(--cizgi-2);background:#fff;border-radius:999px;padding:0 16px 0 8px;font-weight:600;color:var(--metin-2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.adimlar .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s12-acik);color:var(--s12-yazi);font-size:14px}
+.adimlar button.on{background:var(--s12);border-color:var(--s12);color:#fff}
+.adimlar button.on .no{background:#fff;color:var(--s12)}
+
+.bolum{display:none}.bolum.on{display:block}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:18px}
+.kart+.kart{margin-top:14px}
+.kart h2{margin:0 0 6px;font-size:22px;color:var(--s12-yazi)}
+.kart h3{margin:0 0 6px;font-size:18px}
+.ince{color:var(--metin-3);font-size:15px}
+.metin{font-size:17px;color:var(--metin-2);max-width:900px}
+.metin p{margin:0 0 10px}
+.sayfa-no{color:var(--metin-3);font-size:13px;white-space:nowrap}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.iki{grid-template-columns:1fr}}
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.uc{grid-template-columns:1fr}}
+
+/* sorular */
+.soru{margin:0 0 20px}
+.soru p.s{font-weight:600;margin:0 0 8px}
+.secenekler{display:grid;gap:8px}
+.secenek{min-height:44px;text-align:left;background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--metin);font-weight:500;font-size:15.5px}
+.secenek:hover{border-color:var(--cizgi-2)}
+.secenek.sec{border-color:var(--s12);background:var(--s12-acik)}
+.secenek.dogru{border-color:#2E7D3A;background:#E6F4E6}
+.secenek.yanlis{border-color:#C0392B;background:#FBE9E7}
+.secenek:disabled{cursor:default}
+.geri{border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.geri.iyi{background:#E6F4E6;color:#1B5326}
+.geri.kotu{background:#FBE9E7;color:#7A1F14}
+
+/* düğmeler */
+.dugme{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cizgi-2);background:#fff;font-weight:600;font-size:15px;color:var(--metin-2);cursor:pointer}
+.dugme.ana{background:var(--s12);border-color:var(--s12);color:#fff}
+.dugme.on{background:var(--s12-acik);border-color:var(--s12);color:var(--s12-yazi)}
+.dugme:disabled{opacity:.45;cursor:default}
+.kontrol{display:grid;gap:8px;margin-top:4px}
+.kaydir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--metin-2)}
+.kaydir input[type=range]{flex:1;min-width:200px;height:44px;accent-color:var(--s12)}
+
+/* görsel alanı */
+.sahne{background:#fff;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden}
+.sahne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.foto{position:relative;width:100%;background:#0b1220;border-radius:14px;overflow:hidden}
+.foto img{display:block;width:100%;height:auto}
+.foto svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.gorsel-not{font-size:12.5px;color:var(--metin-3);text-align:center;margin:6px 0 0}
+.oz{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;background:var(--kart-acik)}
+.oz b{display:block;color:var(--s12-yazi);margin-bottom:2px}
+.oz span{font-size:15px;color:var(--metin-2)}
+.oz span b{display:inline;color:var(--metin);margin:0}
+.ekbilgi{background:var(--kd-acik);border:1px solid var(--kd-kenar);border-radius:12px;padding:8px 12px;font-size:14.5px;color:var(--kd-yazi);margin:8px 0 0;line-height:1.5}
+.ekbilgi .eb{display:block;font-weight:700;color:var(--kd);font-size:13.5px;margin-bottom:2px}
+.uyari{background:#FFF6E0;border:1px solid #F0D58A;border-radius:12px;padding:8px 12px;font-size:15px;color:#5A4300;margin:10px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--metin-2);margin:8px 0 0}
+.lejant i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
+
+/* sınıflama oyunu */
+.sinif-kart{font-family:var(--yazi-baslik);font-size:24px;font-weight:700;text-align:center;padding:18px;border:2px dashed var(--cizgi-2);border-radius:14px;background:#fff;margin:8px 0}
+.sinif-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sinif-dugmeler .dugme{min-height:56px;font-size:16px}
+@media (max-width:560px){.sinif-dugmeler{grid-template-columns:1fr}}
+
+/* tablolar */
+.tablo-kap{overflow-x:auto;margin:8px 0 4px}
+table.ozet{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+table.ozet th,table.ozet td{border:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+table.ozet thead th{font-family:var(--yazi-baslik);font-size:15px;background:var(--s12-acik);color:var(--s12-yazi)}
+table.ozet tbody th{background:var(--kart-acik);font-weight:700}
+
+/* sonuç */
+.karsilastir{display:grid;gap:12px}
+.kars{border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;background:#fff}
+.kars .d{font-weight:700;margin:0}
+.kars .d.iyi{color:#1B5326}.kars .d.kotu{color:#8A2A1A}
+.gor-iki{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media (max-width:900px){.gor-iki{grid-template-columns:1fr}}
+.gorsel{position:relative;border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;background:#fff}
+.gorsel img{display:block;width:100%;height:auto}
+.gorsel svg{position:absolute;inset:0;width:100%;height:100%}
+.nokta{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
+.nokta i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--s12);color:var(--s12-yazi);font-weight:700;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.nokta.on i{background:var(--s12);color:#fff}
+.perde{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.78);opacity:0;transition:opacity .3s;pointer-events:none}
+.perde.on{opacity:1}
+.secim{display:flex;flex-wrap:wrap;gap:8px}
+.zincir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:15.5px}
+.zincir span{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:8px 12px;font-weight:600}
+.zincir span.n{background:var(--s12-acik);border-color:var(--s12);color:var(--s12-yazi)}
+.zincir em{font-style:normal;color:var(--metin-3);font-weight:700}
+.zincir.yok span:not(:first-child){opacity:.35;border-style:dashed}
+.zincir.yok span:first-child{background:#FBE9E7;border-color:#C0392B;color:#7A1F14}
+.evreler{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.evreler button{width:100%;min-height:48px;text-align:left;border:1px solid var(--cizgi-2);border-radius:12px;background:#fff;padding:8px 12px 8px 46px;position:relative;font-size:15.5px;line-height:1.4;color:var(--metin-2);cursor:pointer}
+.evreler button::before{content:attr(data-n);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s12-acik);color:var(--s12-yazi);font-weight:700;font-size:14px}
+.evreler button b{color:var(--metin)}
+.evreler button.on{border-color:var(--s12);background:var(--s12-acik)}
+.evreler button.on::before{background:var(--s12);color:#fff}
+#bak-svg g{opacity:0;transition:opacity .35s}
+#bak-svg g.on{opacity:1}
+.zaman{border-radius:14px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;transition:background .4s;background:#CFE8FA;margin-top:10px}
+.zaman.gece{background:#17233F}
+.zaman>div{background:#fff;border-radius:12px;padding:12px 14px}
+.zaman h3{margin:0 0 4px}
+.durum{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;background:#E6F4E6;color:#1B5326}
+.durum.dur{background:#FBE9E7;color:#7A1F14}
+@media (max-width:620px){.zaman{grid-template-columns:1fr}}
+.k12-alan{border-left:4px solid var(--s12);padding:0 0 0 12px;margin:12px 0 0}
+.k12-bas{display:inline-block;background:var(--s12);color:#fff;font-weight:700;font-size:13.5px;line-height:1.35;border-radius:999px;padding:5px 12px;margin:0 0 8px}
+.denklem{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;font-size:17px;font-weight:600;text-align:center;margin:10px 0;overflow-wrap:anywhere}
+.denklem small{display:block;font-weight:500;font-size:14px;color:var(--metin-3)}
+.dongu-iki{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+@media (max-width:900px){.dongu-iki{grid-template-columns:1fr}}
+/* akış satırları ve etiketli görseller */
+.akis{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.akis button{width:100%;display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:center;text-align:left;border:2px solid var(--cizgi);border-radius:14px;background:#fff;padding:8px 14px 8px 8px;cursor:pointer;color:var(--metin);font:inherit}
+.akis button.on{border-color:var(--s12);background:var(--s12-acik)}
+.akis img{display:block;width:100%;height:92px;object-fit:contain}
+.akis .dk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:19px;font-weight:600}
+.akis .ok{display:inline-grid;justify-items:center;font-size:14px;font-weight:700;color:#1F5FA8;line-height:1.2}
+.akis .ok::after{content:"";width:100%;min-width:90px;height:11px;background:#1F5FA8;clip-path:polygon(0 4px,calc(100% - 12px) 4px,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,calc(100% - 12px) 7px,0 7px);margin-top:3px}
+.akis .en{color:#B3261E}
+@media (max-width:640px){.akis button{grid-template-columns:96px minmax(0,1fr);gap:10px}.akis img{height:64px}.akis .dk{font-size:15.5px}}
+.etk{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.94);border:1px solid var(--cizgi-2);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;color:#2A2A2A;white-space:nowrap}
+@media (max-width:640px){.etk{font-size:12px;padding:1px 7px}}
+.dort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dort img{display:block;width:100%;height:auto;margin-bottom:6px}
+@media (max-width:860px){.dort{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.dort{gap:8px}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header class="bas">
+    <span class="rozet">12. sınıf · Canlılarda Enerji Dönüşümleri</span>
+    <h1>Kemosentez ve Azot Döngüsü</h1>
+    <p class="giris">Bitkiler havadaki azot gazını (N₂) kullanamaz. Peki toprakta bitkinin alabileceği azotu kim hazırlar ve <b>bundan kendisi ne kazanır?</b></p>
+  </header>
+
+  <div class="onbilgi" aria-label="Ön bilgi ve bağlantılı sayfalar">
+    <span>📘 <b>Önce temelini hatırla:</b> <a href="../kemosentez/">Kemosentez (10. sınıf)</a> · hidrotermal bacalar, kemosentezin basamakları, fotosentezle karşılaştırma</span>
+    <span>⚡ <a href="../atp/">ATP ve Enerji</a> · <a href="../fotosentez/">Fotosentez</a></span>
+  </div>
+
+  <nav class="adimlar" aria-label="Bölümler">
+    <button data-adim="tahmin" class="on"><span class="no">1</span>Tahmin</button>
+    <button data-adim="dongu"><span class="no">2</span>Azot döngüsü</button>
+    <button data-adim="nitri"><span class="no">3</span>Nitrifikasyon</button>
+    <button data-adim="enerji"><span class="no">4</span>Enerji nasıl elde edilir?</button>
+    <button data-adim="onem"><span class="no">5</span>Neden önemli?</button>
+    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
+    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+  </nav>
+
+  <section class="bolum on" id="b-tahmin">
+    <p class="kd-aciklama"><span class="kd-ornek" aria-hidden="true"></span><span><b>Turkuaz renkli bölümler kitapta yoktur.</b> Konuyu anlamana yardım etmek için eklendi; sınava kitaptan çalış, turkuaz bölümleri ezberlemen gerekmez. Uzun turkuaz bölüm başında bir etiketle başlar, solundaki turkuaz çizgi boyunca sürer.</span></p>
+    <div class="kart">
+      <h2>Sence ne olacak?</h2>
+      <p class="ince">Başlamadan önce tahminini işaretle. Doğru ya da yanlış olması önemli değil; incelemeyi bitirdikten sonra karşılaştıracağız.</p>
+      <div id="tahminler"></div>
+      <div class="satir">
+        <button class="btn btn-ana" id="tahmin-kaydet" disabled>Tahminlerimi kaydet, incelemeye geç</button>
+        <button class="btn btn-ikincil" data-git="dongu">Tahminsiz devam et</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-dongu">
+    <div class="kart" id="dongu-kart">
+      <h2>Azot döngüsü</h2>
+      <p class="metin" style="margin:0 0 10px">Azot; hava, toprak ve canlılar arasında dolaşır. Numaralara dokun ve azotun yolunu izle. Kemosentez bu döngünün <b>5. basamağında</b> karşına çıkacak. <span class="ince">(s. 102)</span></p>
+      <div class="dongu-iki">
+      <div class="gorsel" id="dongu"><img src="azot-dongusu.webp" width="1600" height="900" loading="lazy" alt="Azot döngüsü: yıldırım, baklagil kökleri, otlayan hayvan, ayrıştırıcılar, topraktaki bakteriler ve atmosfere dönen azot"><span class="etk" style="left:50%;top:9%">Atmosfer azotu (N₂)</span></div>
+      <div><div class="oz" id="dongu-yazi" aria-live="polite" style="min-height:170px;font-size:16.5px"></div>
+        <div class="satir" style="margin-top:10px"><button class="dugme ana" id="dongu-ileri">Sonraki basamak →</button></div></div>
+      </div>
+      <p class="gorsel-not">Görseller yapay zekâ (Google Gemini) ile üretilmiştir; bazı oklar düzeltildi, numaralar sonradan eklendi.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="nitri">Sonraki adım: Nitrifikasyon →</button></div>
+  </section>
+
+  <section class="bolum" id="b-nitri">
+    <div class="kart" id="nitri-kart">
+      <h2>Nitrifikasyon: topraktaki kemosentez</h2>
+      <p class="metin" style="margin:0">Azotlu bileşiklerin bakteriler aracılığıyla <b>oksidasyona</b> uğramasına <b>nitrifikasyon</b> denir. <span class="ince">(s. 101)</span> Azot bitkilerin kullanabileceği bileşiklere dönüşür; bakteri de açığa çıkan enerjiyle kendi besinini sentezler. Basamaklara dokun.</p>
+      <ol class="akis" id="nit-ev"><li><button data-a="1"><img src="akis-ayristirici.webp" alt="Yaprak döküntüsü, mantarlar ve solucanlar"><span class="dk"><span>Organik atıklar</span><span class="ok">Ayrıştırıcılar</span><span>NH₃ (amonyak)</span></span></button></li><li><button data-a="2"><img src="akis-nitrosomonas.webp" alt="Toprakta büyütülmüş Nitrosomonas bakterileri"><span class="dk"><span>2 NH₃ + 3 O₂</span><span class="ok">Nitrosomonas</span><span>2 HNO₂ (nitrit) + 2 H₂O + <b class="en">Enerji</b></span></span></button></li><li><button data-a="3"><img src="akis-nitrobacter.webp" alt="Toprakta büyütülmüş Nitrobacter bakterileri"><span class="dk"><span>2 HNO₂ + O₂</span><span class="ok">Nitrobacter</span><span>2 HNO₃ (nitrat) + <b class="en">Enerji</b></span></span></button></li><li><button data-a="4"><img src="../kemosentez/bakteri.webp" alt="Kemosentez yapan bakteri hücresinin kesiti"><span class="dk"><span>6 CO₂ + 6 H₂O</span><span class="ok"><b class="en">Enerji</b></span><span>C₆H₁₂O₆ (besin)</span></span></button></li></ol>
+      <div class="oz" id="nit-denklem" aria-live="polite" style="margin-top:10px;font-size:16px;min-height:52px"></div>
+      <p class="gorsel-not">Görseller yapay zekâ (Google Gemini) ile üretilmiştir; denklemler kitaptandır (s. 101).</p>
+    </div>
+    <div class="kart" id="deni-kart">
+      <h2>Karıştırma: nitrifikasyon ve denitrifikasyon</h2>
+      <div class="iki">
+        <div><div class="gorsel"><img src="nitrifikasyon.webp" width="1000" height="986" loading="lazy" alt="Toprak kesiti: organik atıklar, bakteriler, nitrat ve onu alan bitki kökü"><span class="etk" style="left:28%;top:47%">Organik atıklar</span><span class="etk" style="left:32%;top:91%">Nitrifikasyon bakterileri</span><span class="etk" style="left:58%;top:72%">Nitrat</span><span class="etk" style="left:82%;top:87%">Bitki kökü alır</span></div>
+          <div class="oz" style="margin-top:8px"><b>Nitrifikasyon</b><span>Amonyak → nitrit → nitrat. Azot, <b>bitkinin alabileceği</b> hâle gelir. Kemosentez olayıdır.</span></div></div>
+        <div><div class="gorsel"><img src="denitrifikasyon.webp" width="1000" height="986" loading="lazy" alt="Sulak toprak kesiti: nitrat, bakteriler ve yükselen azot gazı kabarcıkları"><span class="etk" style="left:20%;top:80%">Nitrat</span><span class="etk" style="left:52%;top:93%">Denitrifikasyon bakterileri</span><span class="etk" style="left:72%;top:53%">Azot gazı (N₂)</span></div>
+          <div class="oz" style="margin-top:8px"><b>Denitrifikasyon</b><span>Nitrat → azot gazı (N₂). Azot, topraktan <b>atmosfere döner</b>.</span></div></div>
+      </div>
+      <p class="gorsel-not">Görseller yapay zekâ (Google Gemini) ile üretilmiştir; etiketler sonradan eklendi.</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="enerji">Sonraki adım: Enerji nasıl elde edilir? →</button></div>
+  </section>
+
+  <section class="bolum" id="b-enerji">
+    <div class="kart" id="ets-kart">
+      <h2>Oksidasyondan besine</h2>
+      <p class="metin" style="margin:0">Klorofili olmayan bazı prokaryot ototroflar, güneş enerjisi yerine <b>inorganik maddelerin oksidasyonundan</b> elde ettikleri enerjiyi kullanır. <span class="ince">(s. 100)</span></p>
+      <ol class="evreler" id="ets-ev"><li><button data-n="1"><b>Oksidasyon:</b> inorganik maddeden elektronlar ayrılır.</button></li><li><button data-n="2"><b>ETS:</b> elektronlar elektron taşıma sisteminden geçirilir.</button></li><li><button data-n="3"><b>ATP üretimi:</b> açığa çıkan enerjiyle ATP sentezlenir.</button></li><li><button data-n="4"><b>Calvin döngüsü:</b> CO₂’den organik madde sentezlenir.</button></li></ol>
+      <div class="denklem" id="ets-yazi" aria-live="polite"></div>
+    </div>
+    <div class="kart" id="oksijen-kart">
+      <h2>Kimler, neyi oksitler?</h2>
+      <div class="dort">
+        <div class="oz"><img src="nitrifikasyon-bakterileri.webp" width="520" height="1024" loading="lazy" alt="Bitki köklü toprak ve büyütülmüş nitrifikasyon bakterileri"><b>Nitrifikasyon bakterileri</b><span>Toprakta amonyak ve nitriti oksitler; azot döngüsünü sağlar.</span></div>
+        <div class="oz"><img src="kukurt-bakterileri.webp" width="520" height="1024" loading="lazy" alt="Hidrotermal baca, tüp solucanları ve içinde kükürt tanecikleri olan ipliksi bakteriler"><b>Kükürt bakterileri</b><span>Hidrojen sülfürü (H₂S) oksitler:<br><b>2 H₂S + O₂ → 2 H₂O + 2 S + enerji</b><br>Görseldeki dev deniz solucanları deniz dibindeki volkanik bacaların çevresinde yaşar; boyları <b>bir metreye</b> varır.</span></div>
+        <div class="oz"><img src="demir-bakterileri.webp" width="520" height="1024" loading="lazy" alt="Pas rengi dere ve üzerinde demir birikmiş ipliksi bakteriler"><b>Demiri oksitleyen bakteriler</b><span>Elektron kaynağı olarak demiri (Fe²⁺) kullanır. Oksitlenen demir suya pas rengi verir. <span class="kd-etiket">Pas rengi kitapta yok</span></span></div>
+        <div class="oz"><img src="metanojenik-arkeler.webp" width="520" height="1024" loading="lazy" alt="Bataklık, yükselen gaz kabarcıkları ve büyütülmüş arke hücreleri"><b>Metanojenik arkeler</b><span>Oksidasyonu hidrojenle gerçekleştirir; <b>oksijen kullanmadan</b> kemosentez yapıp metan gazı üretir.</span></div>
+      </div>
+      <p class="gorsel-not">Görseller yapay zekâ (Google Gemini) ile üretilmiştir; temsilîdir.</p>
+      <p class="metin" style="margin:12px 0 0"><b>Oksijen bulunması zorunlu değildir.</b> Kemosentezle besin üreten canlılara <b>kemoototrof (kemolitotrof)</b> denir. <span class="ince" style="white-space:nowrap">(s. 100-101)</span></p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="onem">Sonraki adım: Neden önemli? →</button></div>
+  </section>
+
+  <section class="bolum" id="b-onem">
+    <div class="kart" id="yarar-kart">
+      <h2>Kemosentez neden önemli?</h2>
+      <div class="uc">
+        <div class="oz"><b>Madde döngüsü</b><span>Azot döngüsüne katkısı çok fazladır; bazı elementlerin doğada devirli kullanımına yardım eder.</span></div>
+        <div class="oz"><b>Çevre temizliği</b><span>Atık maddeler parçalanıp işe yarar hâle gelir. Metal karışmış suların ve boya endüstrisi atık sularının temizlenmesinde kullanılır.</span></div>
+        <div class="oz"><b>Endüstri</b><span>Dirençli enzimleri, atık metallerin zehirli özelliklerinin azaltılmasında ve kalitesi düşük metal cevherlerinin kullanılabilir hâle getirilmesinde işe yarar.</span></div>
+      </div>
+      <p class="ince" style="margin:10px 0 0">Kitap s. 102-103</p>
+    </div>
+    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonraki adım: Sonuç →</button></div>
+  </section>
+
+  <section class="bolum" id="b-sonuc">
+    <div class="kart">
+      <h2>Tahminlerin ve gerçekler</h2>
+      <div class="karsilastir" id="karsilastir"></div>
+      <h3 style="margin-top:16px">Özetle</h3>
+      <ul class="metin">
+        <li><b>Nitrosomonas</b> amonyağı nitrite, <b>Nitrobacter</b> nitriti nitrata dönüştürür.</li>
+        <li>Sıra: <b>oksidasyon → ETS → ATP → Calvin döngüsü → organik madde</b>.</li>
+        <li>Kemosentezde ATP, <b>oksidatif fosforilasyonla</b> üretilir. Karbon kaynağı CO₂’dir.</li>
+        <li>Oksijen her zaman gerekmez: metanojenik arkeler oksijensiz kemosentez yapar.</li>
+        <li><b>Denitrifikasyon</b> nitratı azot gazına çevirir; nitrifikasyonla karıştırma.</li>
+      </ul>
+      <div class="yonlendir"><span>📘 <a href="../kemosentez/">Kemosentez (10. sınıf)</a></span><span>➡️ Sonraki konu: <a href="../hucresel-solunum/">Hücresel Solunum ve Fermantasyon</a></span></div>
+      <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
+    </div>
+  </section>
+
+  <section class="bolum" id="b-test">
+    <div class="kart">
+      <h2>Kontrol testi</h2>
+      <div id="test"></div>
+      <p class="puan" id="test-puan"></p>
+    </div>
+  </section>
+
+  <p class="ince" style="margin-top:18px">12. Sınıf Biyoloji · 2. Ünite: Canlılarda Enerji Dönüşümleri · 3. Bölüm: Kemosentez (s. 99-103).</p>
+</div>
+
+<script>
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+function hepsi(s, f) { document.querySelectorAll(s).forEach(f); }
+function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ---------- bölümler ---------- */
+var aktifBolum = 'tahmin';
+function adimaGit(ad, kaydirma) {
+  aktifBolum = ad;
+  hepsi('.adimlar button', function (b) { b.classList.toggle('on', b.dataset.adim === ad); });
+  hepsi('.bolum', function (s) { s.classList.toggle('on', s.id === 'b-' + ad); });
+  if (ad === 'sonuc') sonucYaz();
+  var h = '#bolum=' + ad; if (location.hash !== h) history.replaceState(null, '', h);
+  if (!kaydirma) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+hepsi('.adimlar button', function (b) { b.addEventListener('click', function () { adimaGit(b.dataset.adim); }); });
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-git]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
+  adimaGit(b.dataset.git);
+});
+
+function evreBagla(liste, goster) {
+  var B = [].slice.call($(liste).querySelectorAll('button'));
+  function sec(i) { B.forEach(function (b, j) { b.classList.toggle('on', j === i); }); goster(i); }
+  B.forEach(function (b, i) { b.addEventListener('click', function () { sec(i); }); }); sec(0); return sec;
+}
+
+var NIT = ['<b>Hazırlık:</b> Ayrıştırıcılar organik atıkları parçalar, amonyak oluşur. Bu basamak kemosentez <u>değildir</u>.', '<b>Nitrosomonas</b> amonyağı oksitleyip nitrite dönüştürür. Açığa çıkan enerjiyi kendisi kullanır.', '<b>Nitrobacter</b> nitriti oksitleyip nitrata dönüştürür. Yine enerji açığa çıkar; nitratı bitkiler kökleriyle alır.', 'İki tepkimede açığa çıkan <b>enerji</b>, bakterinin CO₂ ve sudan kendi besinini sentezlemesinde kullanılır. Asıl <b>besin üretimi</b> budur.'];
+evreBagla('#nit-ev', function (i) { $('#nit-denklem').innerHTML = '<span>' + NIT[i] + '</span>'; });
+// azot döngüsü noktaları: [x%, y%, ad, açıklama]
+var DONGU = [
+  [12.5, 17, 'Yıldırım ve şimşek', 'Havadaki azot, yıldırım ve şimşek etkisiyle bileşik oluşturur ve yağmurla toprağa geçer.'],
+  [20, 78, 'Azot bağlayan bakteriler', 'Havadaki azot gazını (N₂) bitkinin kullanabileceği bileşiklere çevirir. <span class="kd-etiket">Kitapta yok</span> Görselde bu bakteriler baklagil kökündeki yumruların içindedir.'],
+  [35, 42, 'Azotun hayvanlara geçişi', 'Bitki azotu protein yapımında kullanır; bitkiyi yiyen hayvan da azotu besinle alır.'],
+  [58, 77, 'Ayrıştırma', 'Ölü canlılardaki ve atıklardaki azotlu organik maddeleri çürükçüller <b>amonyağa (NH₃)</b> dönüştürür. Amonyağa topraktan H⁺ katılınca <b>amonyum (NH₄⁺)</b> oluşur.'],
+  [48.5, 90, 'Nitrifikasyon', 'Kemosentetik bakteriler amonyumu önce <b>nitrite</b>, sonra <b>nitrata</b> dönüştürür. <a href="#" data-git="nitri">Bu basamağı yakından incele →</a>'],
+  [31, 75, 'Bitkinin nitratı alması', 'Bitkiler nitratı kökleriyle topraktan alır.'],
+  [80, 84, 'Denitrifikasyon', 'Denitrifikasyon bakterileri nitratı parçalar; azot, gaz hâlinde (N₂) atmosfere döner ve döngü tamamlanır.']
+];
+var donguNo = 0;
+function donguSec(i) { donguNo = i; $('#dongu-ileri').textContent = i === DONGU.length - 1 ? 'Baştan izle' : 'Sonraki basamak →'; hepsi('#dongu .nokta', function (b, j) { b.classList.toggle('on', j === i); }); $('#dongu-yazi').innerHTML = '<b style="font-size:18px">' + (i + 1) + '. ' + DONGU[i][2] + '</b><span>' + DONGU[i][3] + '</span>'; }
+DONGU.forEach(function (n, i) {
+  var b = document.createElement('button'); b.className = 'nokta'; b.style.left = n[0] + '%'; b.style.top = n[1] + '%'; b.innerHTML = '<i>' + (i + 1) + '</i>'; b.setAttribute('aria-label', n[2]);
+  b.addEventListener('click', function () { donguSec(i); }); $('#dongu').appendChild(b);
+});
+$('#dongu-ileri').addEventListener('click', function () { donguSec((donguNo + 1) % DONGU.length); });
+donguSec(0);
+var ETS = ['H₂S, H₂, NH₃ gibi maddeler elektron kaynağıdır<small>Oksidasyon: elektronların atomdan ya da molekülden ayrılması</small>', 'Kemosentezde ETS ve NADP⁺ kullanılır<small>Bazı canlılar NAD⁺ kullanır.</small>', 'Bu, oksidatif fosforilasyondur<small><a href="../atp/#bolum=cesit&amp;fs=oks">Fosforilasyon çeşitlerine bak</a></small>', 'CO₂ → organik madde (C₆H₁₂O₆)<small>ATP harcanır. Calvin döngüsü fotosentezde de vardır.</small>'];
+evreBagla('#ets-ev', function (i) { $('#ets-yazi').innerHTML = ETS[i]; });
+
+function soruBlok(q, no, sonucFn) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (no ? no + '. ' : '') + q.s + '</p><div class="secenekler"></div><div class="geri-yer"></div>';
+  var sk = d.querySelector('.secenekler'), cevap = null;
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.innerHTML = c;
+    b.addEventListener('click', function () {
+      if (cevap != null) return; cevap = j;
+      sk.querySelectorAll('button').forEach(function (x, k) { x.disabled = true; if (k === q.d) x.classList.add('dogru'); });
+      var dm = j === q.d; if (!dm) b.classList.add('yanlis');
+      d.querySelector('.geri-yer').innerHTML = '<div class="geri ' + (dm ? 'iyi' : 'kotu') + '"><b>' + (dm ? 'Doğru.' : 'Yanlış.') + '</b> ' + q.a + '</div>';
+      if (!dm && q.gor && window.tekrarGor) tekrarGor(d, q.gor, no);
+      if (sonucFn) sonucFn(dm);
+    });
+    sk.appendChild(b);
+  });
+  return d;
+}
+// Şıkların sırası her oturumda karıştırılır (doğru cevap hep aynı harfte kalmasın).
+// Sekme açık kaldıkça sıra aynıdır; böylece kaydedilen tahminler doğru şıkkı gösterir.
+// Yalnızca sayılardan oluşan ya da "Yalnız a", "A) ..." gibi sırası anlamlı şıklar karıştırılmaz.
+function sikKaristir(liste) {
+  var tohum = 0, i, j, t;
+  try { tohum = +sessionStorage.getItem('sik-tohum') || 0; if (!tohum) { tohum = Math.floor(Math.random() * 2147483000) + 1; sessionStorage.setItem('sik-tohum', String(tohum)); } } catch (e) { tohum = Math.floor(Math.random() * 2147483000) + 1; }
+  var h = tohum % 2147483646 + 1, ilk = String(liste.length) + String(liste[0] && liste[0].s);
+  for (i = 0; i < ilk.length; i++) h = (h * 31 + ilk.charCodeAt(i)) % 2147483646 + 1;
+  var r = function () { h = (h * 16807) % 2147483647; return h / 2147483647; };
+  var karistir = function (a) { for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  var torba = [];
+  liste.forEach(function (q) {
+    if (!q || !q.c || typeof q.d !== 'number' || q.c.length < 2) return;
+    if (q.c.every(function (x) { return /^\s*[-\d.,%\s]+\s*$/.test(String(x)); })) return;
+    if (q.c.some(function (x) { return /^\s*[A-E]\)|\bYalnız [a-e]\b|\b[a-e] ve [a-e]\b/.test(String(x)); })) return;
+    // her dört soruda doğru cevap A, B, C ve D'ye birer kez düşer
+    if (!torba.length) torba = karistir([0, 1, 2, 3]);
+    var hedef = torba.shift(), n = q.c.length;
+    if (hedef >= n) hedef = Math.floor(r() * n);
+    var diger = karistir(q.c.map(function (x, k) { return k; }).filter(function (k) { return k !== q.d; }));
+    diger.splice(hedef, 0, q.d);
+    var eski = q.c;
+    q.c = diger.map(function (k) { return eski[k]; });
+    q.d = hedef;
+  });
+  return liste;
+}
+var TAHMIN = [
+  { s: 'Nitrifikasyon bakterileri amonyağı neden nitrite dönüştürür?', c: ['Bitkilere yardım etmek için', 'Kendi besinini üretecek enerjiyi elde etmek için', 'Topraktaki suyu artırmak için', 'Havaya azot gazı vermek için'], d: 1,
+    a: 'Oksidasyondan açığa çıkan enerji kemosentezde kullanılır. Bitkinin azot bulması bu olayın sonucudur, bakterinin amacı değildir.', git: 'nitri', btn: 'Basamakları izle' },
+  { s: 'Kemosentez için oksijen şart mıdır?', c: ['Evet, oksijensiz ortamda kemosentez olmaz', 'Hayır, oksijen kullanmadan yapan canlılar da vardır', 'Evet, oksijen karbon kaynağıdır', 'Hayır, çünkü hiçbir kemosentez tepkimesinde oksijen kullanılmaz'], d: 1,
+    a: 'Metanojenik arkeler oksijen kullanmadan kemosentez yapar; nitrifikasyon ve kükürt bakterilerinin tepkimelerinde ise oksijen kullanılır.', git: 'enerji', btn: 'Örneklere bak' }
+]; sikKaristir(TAHMIN);
+var tahmin = TAHMIN.map(function () { return null; });
+TAHMIN.forEach(function (q, i) {
+  var d = document.createElement('div'); d.className = 'soru';
+  d.innerHTML = '<p class="s">' + (i + 1) + '. ' + q.s + '</p><div class="secenekler"></div>';
+  var sk = d.querySelector('.secenekler');
+  q.c.forEach(function (c, j) {
+    var b = document.createElement('button'); b.className = 'secenek'; b.textContent = c;
+    b.addEventListener('click', function () {
+      tahmin[i] = j; sk.querySelectorAll('button').forEach(function (x, k) { x.classList.toggle('sec', k === j); });
+      try { sessionStorage.setItem('ks12-tahmin', JSON.stringify(tahmin)); } catch (e) { }
+      $('#tahmin-kaydet').disabled = tahmin.indexOf(null) >= 0;
+    });
+    sk.appendChild(b);
+  });
+  $('#tahminler').appendChild(d);
+});
+(function () {
+  var t = null; try { t = JSON.parse(sessionStorage.getItem('ks12-tahmin')); } catch (e) { }
+  if (!t || t.length !== TAHMIN.length) return;
+  document.querySelectorAll('#tahminler .soru').forEach(function (d, i) { if (t[i] != null) d.querySelectorAll('button')[t[i]].click(); });
+})();
+$('#tahmin-kaydet').addEventListener('click', function () { adimaGit('dongu'); });
+function sonucYaz() {
+  var kap = $('#karsilastir'); kap.innerHTML = '';
+  TAHMIN.forEach(function (q, i) {
+    var d = document.createElement('div'), t = tahmin[i], dr; d.className = 'kars';
+    if (t == null) dr = '<p class="d">Tahmin yapılmadı.</p>';
+    else if (t === q.d) dr = '<p class="d iyi">✓ Tahminin doğruydu: ' + q.c[t] + '</p>';
+    else dr = '<p class="d kotu">✗ Tahminin: ' + q.c[t] + '</p>';
+    d.innerHTML = '<p style="margin:0 0 6px;font-weight:600">' + (i + 1) + '. ' + q.s + '</p>' + dr + '<p style="margin:6px 0">Doğrusu: <b>' + q.c[q.d] + '</b>. ' + q.a + '</p>';
+    var b = document.createElement('button'); b.className = 'btn btn-ikincil'; b.textContent = q.btn; b.dataset.git = q.git;
+    d.appendChild(b); kap.appendChild(d);
+  });
+}
+var TEST = [
+  { gor: ['nitri', '#nit-ev'], s: 'Nitrosomonas ve Nitrobacter bakterileri sırasıyla hangi dönüşümleri yapar?', c: ['Amonyak → nitrit, nitrit → nitrat', 'Nitrat → nitrit, nitrit → amonyak', 'Azot gazı → amonyak, amonyak → nitrat', 'Nitrit → nitrat, nitrat → azot gazı'], d: 0,
+    a: 'Nitrosomonas amonyağı nitrite, Nitrobacter nitriti nitrata dönüştürür (s. 101).' },
+  { gor: ['nitri', '#nit-ev'], s: 'Azot döngüsündeki olaylardan hangisi kemosentez <u>değildir</u>?', c: ['Amonyağın nitrite dönüşmesi', 'Nitritin nitrata dönüşmesi', 'Organik atıkların ayrıştırıcılarca amonyağa dönüştürülmesi', 'Nitrosomonas bakterisinin yaptığı oksidasyon'], d: 2,
+    a: 'Ayrıştırıcılar organik maddeleri parçalar; inorganik madde oksidasyonuyla besin üretmezler.' },
+  { gor: ['nitri', '#deni-kart'], s: 'Topraktaki nitratın azot gazına dönüşerek atmosfere geçmesine ne denir?', c: ['Nitrifikasyon', 'Denitrifikasyon', 'Fosforilasyon', 'Fermantasyon'], d: 1,
+    a: 'Denitrifikasyon bakterileri nitratı parçalar; azot gaz hâlinde atmosfere döner (s. 102).' },
+  { gor: ['enerji', '#ets-ev'], s: 'Kemosentezde oksidasyonla ayrılan elektronlar önce nereye aktarılır?', c: ['Klorofile', 'Elektron taşıma sistemine (ETS)', 'Glikoza', 'Azot gazına'], d: 1,
+    a: 'Elektronlar ETS’den geçirilir ve ATP üretilir (s. 101).' },
+  { gor: ['enerji', '#ets-ev'], s: 'Hangisi hem fotosentezde hem kemosentezde görülür?', c: ['Işığın soğurulması', 'Klorofil kullanılması', 'Calvin döngüsü', 'Hidrojen sülfürün oksitlenmesi zorunluluğu'], d: 2,
+    a: 'Organik madde sentezi iki olayda da Calvin döngüsüyle gerçekleşir (s. 101).' },
+  { gor: ['enerji', '#oksijen-kart'], s: 'Metanojenik arkelerle ilgili hangisi doğrudur?', c: ['Oksijen kullanmadan kemosentez yapar', 'Klorofilleriyle ışığı soğurur', 'Amonyağı nitrata dönüştürür', 'Besinini dışarıdan hazır alır'], d: 0,
+    a: 'Oksidasyonlarını hidrojenle gerçekleştirir, oksijen kullanmadan kemosentez yapar ve metan üretir (s. 101).' },
+  { gor: ['onem', '#yarar-kart'], s: 'Kemosentetik canlılarla ilgili hangisi <u>yanlıştır</u>?', c: ['Azot döngüsüne katkı sağlar', 'Kirlenmiş suların temizlenmesinde kullanılabilir', 'Dirençli enzimleri endüstride kullanılır', 'Bitkilerin havadaki azot gazını doğrudan almasını sağlar'], d: 3,
+    a: 'Bitkiler havadaki azot gazını doğrudan kullanamaz; azotu topraktan bileşikler hâlinde alır (s. 102).' }
+]; sikKaristir(TEST);
+var testCevap = TEST.map(function () { return null; });
+TEST.forEach(function (q, i) {
+  $('#test').appendChild(soruBlok(q, i + 1, function (dm) {
+    testCevap[i] = dm;
+    var cev = testCevap.filter(function (x) { return x != null; }).length, dg = testCevap.filter(function (x) { return x === true; }).length;
+    $('#test-puan').textContent = cev === TEST.length ? 'Sonuç: ' + dg + ' / ' + TEST.length + ' doğru' : '';
+  }));
+});
+(function () {
+  var b = decodeURIComponent(location.hash).match(/bolum=(\w+)/);
+  if (b && document.getElementById('b-' + b[1])) adimaGit(b[1], true);
+})();
+</script>
+</body>
+</html>

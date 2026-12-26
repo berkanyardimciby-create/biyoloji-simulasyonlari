@@ -131,8 +131,6 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
 .durum{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;background:#E6F4E6;color:#1B5326}
 .durum.dur{background:#FBE9E7;color:#7A1F14}
 @media (max-width:620px){.zaman{grid-template-columns:1fr}}
-.k12-alan{border-left:4px solid var(--s12);padding:0 0 0 12px;margin:12px 0 0}
-.k12-bas{display:inline-block;background:var(--s12);color:#fff;font-weight:700;font-size:13.5px;line-height:1.35;border-radius:999px;padding:5px 12px;margin:0 0 8px}
 .denklem{background:var(--kart-acik);border:1px solid var(--cizgi);border-radius:12px;padding:10px 14px;font-size:17px;font-weight:600;text-align:center;margin:10px 0;overflow-wrap:anywhere}
 .denklem small{display:block;font-weight:500;font-size:14px;color:var(--metin-3)}
 </style>
@@ -155,9 +153,8 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
     <button data-adim="isiksiz"><span class="no">2</span>Işıksız yaşam</button>
     <button data-adim="nasil"><span class="no">3</span>Kemosentez nasıl olur?</button>
     <button data-adim="fark"><span class="no">4</span>Fotosentezle karşılaştır</button>
-    <button data-adim="oniki"><span class="no">5</span>Doğada kemosentez</button>
-    <button data-adim="sonuc"><span class="no">6</span>Sonuç</button>
-    <button data-adim="test"><span class="no">7</span>Kontrol testi</button>
+    <button data-adim="sonuc"><span class="no">5</span>Sonuç</button>
+    <button data-adim="test"><span class="no">6</span>Kontrol testi</button>
   </nav>
 
   <section class="bolum on" id="b-tahmin">
@@ -255,42 +252,6 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
       <p class="ince">Gelen özelliği doğru gruba yerleştir.</p>
       <div id="fark-oyun"><div class="sinif-kart">—</div><div class="sinif-dugmeler" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><button class="dugme" data-grup="F">Yalnız fotosentez</button><button class="dugme" data-grup="K">Yalnız kemosentez</button><button class="dugme" data-grup="I">İkisi de</button></div><div class="sinif-geri" aria-live="polite"></div><div class="satir" style="margin-top:8px"><button class="dugme ana sinif-sonraki" hidden>Sonraki →</button><button class="dugme sinif-yeniden">Yeniden başlat</button><span class="puan"></span></div></div>
     </div>
-    <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="oniki">Sonraki adım: Doğada kemosentez →</button></div>
-  </section>
-
-  <section class="bolum" id="b-oniki">
-    <div class="kart">
-      <h2>Doğada kemosentez</h2>
-      <p class="metin" style="margin:0">Bu bölümdeki ayrıntılar <b>12. sınıf</b> kitabındandır. 10. sınıf öğrencisi okuyup geçebilir.</p>
-      <div class="k12-alan" id="nitri-kart">
-        <span class="k12-bas">12. sınıf kitabı · s. 100–102</span>
-        <h3>Nitrifikasyon: topraktaki kemosentez</h3>
-        <p class="metin" style="margin:0">Azotlu bileşiklerin bakteriler aracılığıyla <b>oksidasyona</b> uğramasıdır. Bakteri açığa çıkan enerjiyle kendi besinini sentezler, bitki de kullanabileceği azotu bulur. Basamaklara dokun.</p>
-        <ol class="evreler" id="nit-ev"><li><button data-n="1"><b>Ayrıştırıcılar</b> organik atıklardaki azotlu maddeleri <b>amonyağa (NH₃)</b> dönüştürür. <i>Bu basamak kemosentez değildir.</i></button></li><li><button data-n="2"><b>Nitrosomonas</b> amonyağı <b>nitrite</b> dönüştürür.</button></li><li><button data-n="3"><b>Nitrobacter</b> nitriti <b>nitrata</b> dönüştürür.</button></li><li><button data-n="4"><b>Bitkiler</b> nitratı kökleriyle topraktan alır.</button></li></ol>
-        <div class="denklem" id="nit-denklem" aria-live="polite"></div>
-      </div>
-      <div class="k12-alan" id="ets-kart">
-        <span class="k12-bas">12. sınıf kitabı · s. 100–101</span>
-        <h3>Biraz daha ayrıntı</h3>
-        <ul style="margin:0;padding-left:20px;font-size:16px;color:var(--metin-2)">
-          <li>Ayrılan elektronlar <b>ETS’den</b> geçirilir ve <b>ATP</b> üretilir. Bu, <a href="../atp/#bolum=cesit&amp;fs=oks">oksidatif fosforilasyondur</a>.</li>
-          <li>Kemosentezde ETS ve <b>NADP⁺</b> kullanılır; bazı canlılar <b>NAD⁺</b> kullanır.</li>
-          <li>Organik madde sentezi, fotosentezde olduğu gibi <b>Calvin döngüsüyle</b> gerçekleşir.</li>
-          <li><b>Oksijen bulunması zorunlu değildir.</b> Metanojenik arkeler oksijen kullanmadan kemosentez yapar ve metan üretir.</li>
-          <li>Kükürt bakterileri hidrojen sülfürü oksitler: <b>2 H₂S + O₂ → 2 H₂O + 2 S + enerji</b></li>
-          <li>Örnekler: nitrifikasyon bakterileri, bazı kükürt bakterileri, hidrojen bakterileri, bazı arkeler. Kemoototrofun diğer adı <b>kemolitotroftur</b>.</li>
-        </ul>
-      </div>
-      <div class="k12-alan" id="yarar-kart">
-        <span class="k12-bas">12. sınıf kitabı · s. 102–103</span>
-        <h3>Neden önemli?</h3>
-        <div class="uc">
-          <div class="oz"><b>Madde döngüsü</b><span>Azot döngüsüne katkısı çok fazladır; bazı elementlerin doğada devirli kullanımına yardım eder.</span></div>
-          <div class="oz"><b>Çevre temizliği</b><span>Atık maddeleri parçalayıp işe yarar hâle getirir. Metal karışmış suların ve boya endüstrisi atık sularının temizlenmesinde kullanılır.</span></div>
-          <div class="oz"><b>Endüstri</b><span>Zor koşullarda bozulmayan dirençli enzimleri, atık metallerin zehirli özelliklerinin azaltılması gibi işlerde kullanılır.</span></div>
-        </div>
-      </div>
-    </div>
     <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="sonuc">Sonraki adım: Sonuç →</button></div>
   </section>
 
@@ -307,7 +268,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
         <li>Işığın ulaşmadığı ekosistemlerin <b>üreticileridir</b>; enerji akışı onlarla başlar.</li>
         <li>Metan üreten arkeler çöplüklerde, bataklık çamurunda ve bazı memelilerin sindirim sisteminde yaşar.</li>
       </ul>
-      <div class="yonlendir"><span>🌿 <a href="../fotosentez/">Fotosentez</a> · <a href="../fotosentez-deneyleri/">Fotosentez Deneyleri</a></span><span>⚡ <a href="../atp/">ATP ve Enerji</a></span><span>➡️ Sonraki konu: <a href="../hayvanlarda-sindirim/">Hayvanlarda Sindirim Yapıları</a></span></div>
+      <div class="yonlendir"><span>🌿 <a href="../fotosentez/">Fotosentez</a> · <a href="../fotosentez-deneyleri/">Fotosentez Deneyleri</a></span><span>⚡ <a href="../atp/">ATP ve Enerji</a></span><span>🔎 Daha ayrıntılısı: <a href="../kemosentez-12/">Kemosentez (12. sınıf)</a></span><span>➡️ Sonraki konu: <a href="../hayvanlarda-sindirim/">Hayvanlarda Sindirim Yapıları</a></span></div>
       <button class="btn btn-ana" data-git="test" style="margin-top:14px">Kontrol testine geç</button>
     </div>
   </section>
@@ -320,7 +281,7 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
     </div>
   </section>
 
-  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.4 Işık Enerjisi Kullanılmadan Besin Sentezi (Kemosentez) (s. 37–39); “Doğada kemosentez” bölümü 12. sınıf 2.3.1 (s. 100–103). Kavramlar ve sayfa numaraları MEB Biyoloji ders kitaplarına göredir. Fotoğraf benzeri görseller yapay zekâ (Google Gemini) ile üretilmiş temsilî çizimlerdir; oklar ve yazılar kodla eklenmiştir.</p>
+  <p class="ince" style="margin-top:18px">10. Sınıf Biyoloji · 1. Tema: Enerji · 1.4 Işık Enerjisi Kullanılmadan Besin Sentezi (Kemosentez) (s. 37–39). Kavramlar ve sayfa numaraları MEB Biyoloji ders kitabına göredir. Fotoğraf benzeri görseller yapay zekâ (Google Gemini) ile üretilmiş temsilî çizimlerdir; oklar ve yazılar kodla eklenmiştir.</p>
 </div>
 
 <script>
@@ -384,8 +345,7 @@ var BACA = [
   [38, 88, 'Midyeler', 'Bacaların çevresinde yaşayan canlılardandır; kemosentez yapan bakterilerin ürettiği besine bağlıdır.'],
   [76, 92, 'Yengeç', 'Bacaların çevresinde rastlanan canlılardandır. Besinini kendi üretemez.'],
   [66, 57, 'Karidesler', 'Bacaların çevresinde rastlanan canlılardandır. Besinini kendi üretemez.'],
-  [57.5, 84, 'Denizyıldızı', 'Bacaların çevresinde rastlanan canlılardandır. Besinini kendi üretemez.'],
-  [78, 66, 'Dev deniz solucanları', 'Uzunluğu bir metreye varabilir, kayalara yapışık yaşar. <span class="k12">(12. sınıf s. 100)</span>']
+  [57.5, 84, 'Denizyıldızı', 'Bacaların çevresinde rastlanan canlılardandır. Besinini kendi üretemez.']
 ];
 BACA.forEach(function (n, i) {
   var b = document.createElement('button'); b.className = 'nokta'; b.style.left = n[0] + '%'; b.style.top = n[1] + '%'; b.innerHTML = '<i>' + (i + 1) + '</i>'; b.setAttribute('aria-label', n[2]);
@@ -438,10 +398,6 @@ sinifla('#fark-oyun', [
   ['Yapan canlılar ekosistemin üreticisidir.', 'I', 'Fotoototroflar da kemoototroflar da üreticidir.'],
   ['Yalnızca bazı prokaryotlar yapar.', 'K', 'Fotosentezi bitkiler ve algler gibi ökaryotlar da yapar.']
 ]);
-
-/* ---------- nitrifikasyon ---------- */
-var NIT = ['Organik atıklar → NH₃ (amonyak)<small>Ayrıştırıcılar</small>', '2 NH₃ + 3 O₂ → 2 HNO₂ + 2 H₂O + enerji<small>Nitrosomonas · amonyak → nitrit</small>', '2 HNO₂ + O₂ → 2 HNO₃ + enerji<small>Nitrobacter · nitrit → nitrat</small>', 'Topraktaki nitrat → bitki kökü<small>Bitki havadaki azot gazını (N₂) doğrudan kullanamaz.</small>'];
-evreBagla('#nit-ev', function (i) { $('#nit-denklem').innerHTML = NIT[i]; });
 
 /* ---------- tahmin, sonuç, test ---------- */
 function soruBlok(q, no, sonucFn) {
@@ -549,9 +505,7 @@ var TEST = [
   { gor: ['isiksiz', '#zincir-kart'], s: 'Hidrotermal baca çevresindeki kemosentetik bakteriler yok olursa ne beklenir?', c: ['Hiçbir şey değişmez', 'Yalnızca suyun sıcaklığı düşer', 'Bitkiler onların yerini alır', 'Üretici kalmadığı için diğer canlılar da zamanla yok olur'], d: 3,
     a: 'Bu ekosistemin üreticisi kemosentetik bakterilerdir; enerji akışı onlarla başlar.' },
   { gor: ['isiksiz', '#metan-kart'], s: 'Metan gazı ile ilgili hangisi <u>yanlıştır</u>?', c: ['Çöplüklerde birikebilir', 'Patlayıcıdır', 'Keskin kokusuyla hemen fark edilir', 'Bazı arkeler tarafından üretilir'], d: 2,
-    a: 'Metan renksiz, kokusuz ve patlayıcı bir gazdır (s. 38).' },
-  { gor: ['oniki', '#nitri-kart'], s: 'Nitrosomonas ve Nitrobacter bakterileri sırasıyla hangi dönüşümleri yapar? <span class="k12">12. sınıf</span>', c: ['Amonyak → nitrit, nitrit → nitrat', 'Nitrat → nitrit, nitrit → amonyak', 'Azot gazı → amonyak, amonyak → nitrat', 'Nitrit → nitrat, nitrat → azot gazı'], d: 0,
-    a: 'Nitrosomonas amonyağı nitrite, Nitrobacter nitriti nitrata dönüştürür (12. sınıf s. 101).' }
+    a: 'Metan renksiz, kokusuz ve patlayıcı bir gazdır (s. 38).' }
 ]; sikKaristir(TEST);
 var testCevap = TEST.map(function () { return null; });
 TEST.forEach(function (q, i) {

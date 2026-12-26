@@ -143,6 +143,8 @@
   }
   function donusGuncelle() {
     if (!donBtn) return;
+    // soru ikinci kez cevaplandıysa dönülecek iş kalmaz: düğme bir daha çıkmaz
+    if (donus && donus.el.getAttribute('data-tg-hak') === 'bitti') donus = null;
     var goster = donus && donus.el.isConnected && donus.el.offsetParent === null;
     donBtn.classList.toggle('acik', !!goster);
     if (goster) donBtn.textContent = '← Teste dön (' + donus.no + '. soru)';
