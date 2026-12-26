@@ -137,6 +137,8 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
 .denklem small{display:block;font-weight:500;font-size:14px;color:var(--metin-3)}
 .dongu-iki{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
 @media (max-width:900px){.dongu-iki{grid-template-columns:1fr}}
+.ok-et{background:#FFF4D6;border-color:#D9B45A;color:#4A3300}
+@media (max-width:640px){.ok-et.genis{display:none}}
 /* akış satırları ve etiketli görseller */
 .akis{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}
 .akis button{width:100%;display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:center;text-align:left;border:2px solid var(--cizgi);border-radius:14px;background:#fff;padding:8px 14px 8px 8px;cursor:pointer;color:var(--metin);font:inherit}
@@ -153,6 +155,35 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
 .dort img{display:block;width:100%;height:auto;margin-bottom:6px}
 @media (max-width:860px){.dort{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.dort{gap:8px}}
+@media (max-width:640px){#dongu .nokta i{width:24px;height:24px;font-size:13px}}
+#dongu .etk,#deni-kart .etk{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.45);color:#1A1A1A;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+#dongu .etk,#deni-kart .etk{transition:background .2s,border-color .2s;cursor:default}
+#dongu .etk.parlak,#deni-kart .etk.parlak{background:#fff;border-color:var(--s12);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+#dongu .nokta i{opacity:.62;transition:opacity .2s,box-shadow .2s}
+#dongu .nokta.parlak i,#dongu .nokta:focus-visible i{opacity:1;box-shadow:0 0 0 3px #fff,0 1px 6px rgba(0,0,0,.6)}
+@media (max-width:640px){#dongu .nokta i{width:20px;height:20px;font-size:12px;border-width:1px}#dongu .etk.nitrat-sol{left:20%!important}#dongu .etk.nitrat-sag{left:69%!important}}
+#ets-yazi small.yer-farki{font-size:16.5px;font-weight:600;line-height:1.5;color:#1F2937;margin:8px auto;max-width:860px}
+#ets-yazi small.yer-farki b{font-weight:800;color:var(--s12-yazi)}
+#ets-yazi small a{font-size:15.5px;font-weight:700}
+#ortak-sec .btn[aria-pressed="true"]{background:var(--s12);color:#fff;border-color:var(--s12)}
+.ok-uc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.ok-kutu{position:relative;display:grid;gap:3px;justify-items:center;text-align:center;padding:12px 10px;border:2px solid var(--cizgi-2);border-radius:14px;background:#fff;font-size:15px;transition:background .25s,border-color .25s,opacity .25s}
+.ok-kutu>b{font-size:17px}.ok-em{font-size:28px;line-height:1.2}
+.ok-kutu.var{background:#FCE7EE;border-color:var(--s12);box-shadow:0 0 0 3px rgba(178,45,104,.18)}
+.ok-kutu.yok{opacity:.55}
+.ok-durum{position:absolute;top:8px;right:10px;font-weight:800;font-size:15px;color:var(--s12-yazi)}
+.ok-kutu.var .ok-durum::before{content:"✔ var"}.ok-kutu.yok .ok-durum::before{content:"✘ yok"}
+.ok-yer{display:block;line-height:1.6;min-height:52px;margin-top:2px}
+.ok-neden{margin:0;font-size:16.5px;font-weight:600;line-height:1.5;color:#1F2937;min-height:3em}
+.ok-neden b{font-weight:800;color:var(--s12-yazi)}
+@media (max-width:640px){.ok-uc{grid-template-columns:1fr;gap:8px}.ok-kutu{justify-items:start;text-align:left;padding:8px 12px 8px 52px;gap:0}.ok-yer{min-height:0}.ok-em{position:absolute;left:12px;top:50%;transform:translateY(-50%)}}
+.kemo-iki{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:18px;align-items:start}
+.kemo-sahne{margin-top:10px;border:1px solid var(--cizgi-2);border-radius:14px;overflow:hidden;background:#FAF9F4}
+#kemo-svg .hale,#kemo-svg .hale text,#kemo-svg text.hale{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#kemo-svg{display:block;width:100%;height:auto;font-family:var(--yazi-govde)}
+#kemo-svg .k{opacity:.22;transition:opacity .4s}#kemo-svg .k.gec{opacity:.6}#kemo-svg .k.on{opacity:1}
+@media (max-width:900px){.kemo-iki{grid-template-columns:1fr;gap:4px}.kemo-sahne{order:-1}}
+@media (max-width:640px){#kemo-svg{aspect-ratio:2/1.02}}
 </style>
 </head>
 <body>
@@ -194,13 +225,13 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
   <section class="bolum" id="b-dongu">
     <div class="kart" id="dongu-kart">
       <h2>Azot döngüsü</h2>
-      <p class="metin" style="margin:0 0 10px">Azot; hava, toprak ve canlılar arasında dolaşır. Numaralara dokun ve azotun yolunu izle. Kemosentez bu döngünün <b>5. basamağında</b> karşına çıkacak. <span class="ince">(s. 102)</span></p>
+      <p class="metin" style="margin:0 0 10px">Azot; hava, toprak ve canlılar arasında dolaşır. Numaralara dokun ve azotun yolunu izle. Kemosentez bu döngünün <b>5. ve 6. basamaklarında</b> karşına çıkacak. <span class="ince">(s. 102)</span></p>
       <div class="dongu-iki">
-      <div class="gorsel" id="dongu"><img src="azot-dongusu.webp" width="1600" height="900" loading="lazy" alt="Azot döngüsü: yıldırım, baklagil kökleri, otlayan hayvan, ayrıştırıcılar, topraktaki bakteriler ve atmosfere dönen azot"><span class="etk" style="left:50%;top:9%">Atmosfer azotu (N₂)</span></div>
+      <div class="gorsel" id="dongu"><img src="azot-dongusu.webp?v=3" width="1600" height="900" loading="lazy" alt="Azot döngüsü: yıldırım, baklagil kökleri, otlayan hayvan, ayrıştırıcılar, topraktaki bakteriler ve atmosfere dönen azot"><span class="etk" data-b="1 8" style="left:50%;top:9%">Atmosfer azotu (N₂)</span><span class="etk ok-et nitrat-sol" data-b="6" style="left:26.5%;top:95%">Nitrat</span><span class="etk ok-et nitrat-sag" data-b="6" style="left:64%;top:93.5%">Nitrat</span><span class="etk ok-et genis" data-b="4" style="left:73%;top:77.8%">Amonyum</span><span class="etk ok-et genis" data-b="5" style="left:44.5%;top:80.5%">Nitrit</span><span class="etk ok-et" data-b="8" style="left:91%;top:40%">N₂</span></div>
       <div><div class="oz" id="dongu-yazi" aria-live="polite" style="min-height:170px;font-size:16.5px"></div>
         <div class="satir" style="margin-top:10px"><button class="dugme ana" id="dongu-ileri">Sonraki basamak →</button></div></div>
       </div>
-      <p class="gorsel-not">Görseller yapay zekâ (Google Gemini) ile üretilmiştir; bazı oklar düzeltildi, numaralar sonradan eklendi.</p>
+      <p class="gorsel-not">Görseller yapay zekâ (Google Gemini) ile üretilmiştir; bazı oklar ve bakteri grupları düzenlendi, numaralar sonradan eklendi.</p>
     </div>
     <div class="satir" style="margin-top:14px"><button class="btn btn-ana" data-git="nitri">Sonraki adım: Nitrifikasyon →</button></div>
   </section>
@@ -230,8 +261,30 @@ table.ozet tbody th{background:var(--kart-acik);font-weight:700}
     <div class="kart" id="ets-kart">
       <h2>Oksidasyondan besine</h2>
       <p class="metin" style="margin:0">Klorofili olmayan bazı prokaryot ototroflar, güneş enerjisi yerine <b>inorganik maddelerin oksidasyonundan</b> elde ettikleri enerjiyi kullanır. <span class="ince">(s. 100)</span></p>
-      <ol class="evreler" id="ets-ev"><li><button data-n="1"><b>Oksidasyon:</b> inorganik maddeden elektronlar ayrılır.</button></li><li><button data-n="2"><b>ETS:</b> elektronlar elektron taşıma sisteminden geçirilir.</button></li><li><button data-n="3"><b>ATP üretimi:</b> açığa çıkan enerjiyle ATP sentezlenir.</button></li><li><button data-n="4"><b>Calvin döngüsü:</b> CO₂’den organik madde sentezlenir.</button></li></ol>
+      <div class="kemo-iki"><div><ol class="evreler" id="ets-ev"><li><button data-n="1"><b>Oksidasyon:</b> inorganik maddeden elektronlar ayrılır.</button></li><li><button data-n="2"><b>ETS:</b> elektronlar elektron taşıma sisteminden geçirilir.</button></li><li><button data-n="3"><b>ATP üretimi:</b> açığa çıkan enerjiyle ATP sentezlenir.</button></li><li><button data-n="4"><b>Calvin döngüsü:</b> CO₂’den organik madde sentezlenir.</button></li></ol>
       <div class="denklem" id="ets-yazi" aria-live="polite"></div>
+      <div class="satir" style="margin-top:10px"><button class="btn btn-ana" id="kemo-izle">▶ Baştan sona izle</button></div></div>
+      <div class="kemo-sahne"><svg id="kemo-svg" viewBox="0 0 640 480" role="img" aria-label="Kemosentez yapan bakteri: inorganik maddeden ayrılan elektronlar hücre zarındaki ETS’den geçer, ATP ve NADPH oluşur; bunlar sitoplazmadaki Calvin döngüsünde CO₂’den organik madde yapımında kullanılır">
+<defs><marker id="km-t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#E8590C"/></marker><marker id="km-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#3F4A3C"/></marker></defs>
+<image href="ets-calvin.webp" width="640" height="480"/>
+<g class="hale" font-size="16" font-weight="700"><text x="22" y="52" fill="#2B5F80">Hücre dışı</text><text x="622" y="105" text-anchor="end" fill="#7A4A00">Hücre zarı</text><text x="22" y="250" fill="#3F6217">Sitoplazma</text></g>
+<g class="k" data-k="1"><path d="M150,121 H272" stroke="#E8590C" stroke-width="4" marker-end="url(#km-t)"/><rect x="14" y="92" width="138" height="58" rx="12" fill="#fff" stroke="#B0306A" stroke-width="2"/><text x="83" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#7A1A43">İnorganik madde</text><text x="83" y="139" text-anchor="middle" font-size="16" fill="#333">NH₃, H₂S, H₂…</text>
+<g class="hale" font-size="15" font-weight="700" fill="#7A1A43"><text x="16" y="173">Klorofil yok,</text><text x="16" y="193">ışık gerekmez.</text></g><g><circle r="9" fill="#FFD43B" stroke="#8A5A00"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#4A3300" stroke="none">e⁻</text><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M162,121 H272"/></g><g><circle r="9" fill="#FFD43B" stroke="#8A5A00"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#4A3300" stroke="none">e⁻</text><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M162,121 H272"/></g></g>
+<g class="k" data-k="2"><path d="M306,121 H384 V144 H463 V170 H543 V200" fill="none" stroke="#E8590C" stroke-width="4"/><path d="M543,200 L566,230" stroke="#E8590C" stroke-width="4" marker-end="url(#km-t)"/><text class="hale" transform="translate(322,86) rotate(18.4)" font-size="16" font-weight="700" fill="#A33B00">Elektron taşıma sistemi (ETS)</text><g><circle r="9" fill="#FFD43B" stroke="#8A5A00"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#4A3300" stroke="none">e⁻</text><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M306,121 H384 V144 H463 V170 H543 V200 L566,230"/></g><g><circle r="9" fill="#FFD43B" stroke="#8A5A00"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#4A3300" stroke="none">e⁻</text><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" path="M306,121 H384 V144 H463 V170 H543 V200 L566,230"/></g><ellipse cx="588" cy="252" rx="44" ry="18" fill="#D9CCF2" stroke="#7A5CC0" stroke-width="1.5"/><text x="588" y="258" text-anchor="middle" font-size="17" font-weight="700" fill="#3D2A78">NADPH</text></g>
+<g class="k" data-k="3"><g><path d="M0,-9 L3,-3 9,0 3,3 0,9 -3,3 -9,0 -3,-3Z" fill="#FF8C00" stroke="#fff" stroke-width=".8"/><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M306,150 Q164,178 160,268"/></g><g><path d="M0,-9 L3,-3 9,0 3,3 0,9 -3,3 -9,0 -3,-3Z" fill="#FF8C00" stroke="#fff" stroke-width=".8"/><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M384,173 Q164,201 160,268"/></g><g><path d="M0,-9 L3,-3 9,0 3,3 0,9 -3,3 -9,0 -3,-3Z" fill="#FF8C00" stroke="#fff" stroke-width=".8"/><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M463,200 Q164,228 160,268"/></g><text class="hale" x="38" y="300" font-size="16" fill="#333">ADP + P</text><path d="M102,295 H218" stroke="#3F4A3C" stroke-width="2" marker-end="url(#km-g)"/><text class="hale" x="160" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#A34A00">enerji</text><g transform="translate(254,295)"><path d="M0,-27 L7,-15 19,-19 17,-6 29,0 17,6 19,19 7,15 0,27 -7,15 -19,19 -17,6 -29,0 -17,-6 -19,-19 -7,-15Z" fill="#FFE83B" stroke="#C99700"/><text y="5" text-anchor="middle" font-size="15" font-weight="700">ATP</text></g></g>
+<g class="k" data-k="4"><g><path d="M497,267 l16,9.5 -16,9.5Z" fill="#0F5F59"/><path d="M509,414 l-16,9.5 16,9.5Z" fill="#0F5F59"/><animateTransform attributeName="transform" type="rotate" from="0 503 350" to="360 503 350" dur="9s" repeatCount="indefinite"/></g><g font-size="19" font-weight="700" fill="#0E4A45" text-anchor="middle"><text x="503" y="345">Calvin</text><text x="503" y="368">döngüsü</text></g>
+<g fill="none" stroke="#3F4A3C" stroke-width="2" marker-end="url(#km-g)"><path d="M288,298 L424,320"/><path d="M420,342 L340,342"/><path d="M342,374 L421,366"/><path d="M342,405 L430,389"/><path d="M582,270 L563,290"/><path d="M584,342 L600,332"/><path d="M444,410 L388,434"/></g>
+<g class="hale" font-size="16" fill="#333"><text x="334" y="347" text-anchor="end">ADP + P</text><text x="610" y="324" text-anchor="middle">NADP⁺</text></g><g class="hale" font-size="18" font-weight="700" text-anchor="end"><text x="334" y="380" fill="#333">CO₂</text><text x="334" y="411" fill="#1C6FA8">H₂O</text></g>
+<rect x="158" y="428" width="226" height="42" rx="12" fill="#fff" stroke="#4B7F1F" stroke-width="2"/><text x="271" y="455" text-anchor="middle" font-size="16" font-weight="700" fill="#2F5A10">Organik madde (C₆H₁₂O₆)</text><g><circle r="7" fill="#444" stroke="#fff"/><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M342,374 L421,366"/></g><g><circle r="7" fill="#3B9BD9" stroke="#fff"/><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M342,405 L430,389"/></g><g><circle r="7" fill="#5BA02A" stroke="#fff"/><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M444,410 L388,434"/></g></g>
+</svg></div></div>
+      <p class="gorsel-not">Arka plan yapay zekâ (Google Gemini) ile üretilmiştir; yazılar, oklar ve hareketler sonradan eklendi.</p>
+    </div>
+    <div class="kart" id="ortak-kart">
+      <h2>Hangisi ortak?</h2>
+      <p class="metin" style="margin:0 0 10px">Önce tahmin et, sonra bir olaya bas: hangi kutular yanacak?</p>
+      <div class="satir" id="ortak-sec"><button class="btn" data-o="ets" aria-pressed="false">ETS</button><button class="btn" data-o="calvin" aria-pressed="false">Calvin döngüsü</button></div>
+      <div class="ok-uc"><div class="ok-kutu" data-o="ets calvin"><span class="ok-durum" aria-hidden="true"></span><span class="ok-em">🌿</span><b>Fotosentez</b><span>Enerji kaynağı: <b>ışık</b></span><span>ATP ile: <b>besin yapılır</b></span><span class="ok-yer"></span></div><div class="ok-kutu" data-o="ets calvin"><span class="ok-durum" aria-hidden="true"></span><span class="ok-em">🦠</span><b>Kemosentez</b><span>Enerji kaynağı: <b>inorganik madde</b></span><span>ATP ile: <b>besin yapılır</b></span><span class="ok-yer"></span></div><div class="ok-kutu" data-o="ets"><span class="ok-durum" aria-hidden="true"></span><span class="ok-em">🫁</span><b>Oksijenli solunum</b><span>Enerji kaynağı: <b>besin</b></span><span>ATP ile: <b>hücrenin işleri yapılır</b></span><span class="ok-yer"></span></div></div>
+      <p class="ok-neden" id="ortak-yazi" aria-live="polite">Yukarıdaki düğmelerden birine bas.</p>
     </div>
     <div class="kart" id="oksijen-kart">
       <h2>Kimler, neyi oksitler?</h2>
@@ -321,24 +374,75 @@ var NIT = ['<b>Hazırlık:</b> Ayrıştırıcılar organik atıkları parçalar,
 evreBagla('#nit-ev', function (i) { $('#nit-denklem').innerHTML = '<span>' + NIT[i] + '</span>'; });
 // azot döngüsü noktaları: [x%, y%, ad, açıklama]
 var DONGU = [
-  [12.5, 17, 'Yıldırım ve şimşek', 'Havadaki azot, yıldırım ve şimşek etkisiyle bileşik oluşturur ve yağmurla toprağa geçer.'],
-  [20, 78, 'Azot bağlayan bakteriler', 'Havadaki azot gazını (N₂) bitkinin kullanabileceği bileşiklere çevirir. <span class="kd-etiket">Kitapta yok</span> Görselde bu bakteriler baklagil kökündeki yumruların içindedir.'],
-  [35, 42, 'Azotun hayvanlara geçişi', 'Bitki azotu protein yapımında kullanır; bitkiyi yiyen hayvan da azotu besinle alır.'],
-  [58, 77, 'Ayrıştırma', 'Ölü canlılardaki ve atıklardaki azotlu organik maddeleri çürükçüller <b>amonyağa (NH₃)</b> dönüştürür. Amonyağa topraktan H⁺ katılınca <b>amonyum (NH₄⁺)</b> oluşur.'],
-  [48.5, 90, 'Nitrifikasyon', 'Kemosentetik bakteriler amonyumu önce <b>nitrite</b>, sonra <b>nitrata</b> dönüştürür. <a href="#" data-git="nitri">Bu basamağı yakından incele →</a>'],
-  [31, 75, 'Bitkinin nitratı alması', 'Bitkiler nitratı kökleriyle topraktan alır.'],
-  [80, 84, 'Denitrifikasyon', 'Denitrifikasyon bakterileri nitratı parçalar; azot, gaz hâlinde (N₂) atmosfere döner ve döngü tamamlanır.']
+  [17, 14, 'Yıldırım ve şimşek', 'Havadaki azot, yıldırım ve şimşek etkisiyle bileşik oluşturur ve yağmurla toprağa geçer.'],
+  [13.4, 82.8, 'Azot bağlayan bakteriler', 'Havadaki azot gazını (N₂) bitkinin kullanabileceği bileşiklere çevirir. Görselde bu bakteriler baklagil kökündeki yumruların (nodül) içindedir (10. sınıf s. 136).'],
+  [34.8, 39.5, 'Azotun hayvanlara geçişi', 'Bitki azotu protein yapımında kullanır; bitkiyi yiyen hayvan da azotu besinle alır.'],
+  [65.3, 77.8, 'Ayrıştırma', 'Ölü canlılardaki ve atıklardaki azotlu organik maddeleri çürükçüller <b>amonyağa (NH₃)</b> dönüştürür. Amonyağa topraktan H⁺ katılınca <b>amonyum (NH₄⁺)</b> oluşur.'],
+  [56.6, 90.2, 'Nitrit oluşumu (Nitrosomonas)', 'Nitrifikasyonun ilk basamağıdır. <b>Nitrosomonas</b> bakterileri amonyumu oksitleyip <b>nitrite</b> dönüştürür; açığa çıkan enerjiyle kendi besinini üretir. <a href="#" data-git="nitri">Yakından incele →</a>'],
+  [34.7, 95.8, 'Nitrat oluşumu (Nitrobacter)', 'Nitrifikasyonun ikinci basamağıdır. Ayrı bir bakteri grubu olan <b>Nitrobacter</b>, nitriti oksitleyip <b>nitrata</b> dönüştürür. Nitratın bir kısmını bitkiler alır (7), bir kısmını denitrifikasyon bakterileri parçalar (8).'],
+  [34, 82, 'Bitkinin nitratı alması', 'Bitkiler, 6. basamakta oluşan <b>nitratı</b> kökleriyle topraktan alır.'],
+  [80.6, 93.3, 'Denitrifikasyon', 'Denitrifikasyon bakterileri, 6. basamakta oluşan <b>nitratı</b> parçalar; azot, gaz hâlinde (N₂) atmosfere döner ve döngü tamamlanır.']
 ];
 var donguNo = 0;
+// numara ve etiketleri birlikte parlar; fare çekilince ya da dokunuştan 2,5 sn sonra söner
+var parlakSaat = 0;
+function sondur() { clearTimeout(parlakSaat); hepsi('#dongu .parlak, #deni-kart .parlak', function (e) { e.classList.remove('parlak'); }); }
+function parlat(nolar, etiket, sureli) {
+  sondur();
+  hepsi('#dongu .nokta', function (b, j) { if (nolar.indexOf(String(j + 1)) >= 0) b.classList.add('parlak'); });
+  if (etiket) etiket.classList.add('parlak');
+  else hepsi('#dongu .etk', function (e) { if (e.dataset.b.split(' ').indexOf(nolar[0]) >= 0) e.classList.add('parlak'); });
+  if (sureli) parlakSaat = setTimeout(sondur, 2500);
+}
+function parlakBagla(e, nolar, etiket) {
+  e.addEventListener('pointerenter', function (o) { if (o.pointerType === 'mouse') parlat(nolar, etiket, false); });
+  e.addEventListener('pointerleave', function (o) { if (o.pointerType === 'mouse') sondur(); });
+  e.addEventListener('click', function () { if (!e.matches(':hover') || !matchMedia('(hover:hover)').matches) parlat(nolar, etiket, true); });
+}
 function donguSec(i) { donguNo = i; $('#dongu-ileri').textContent = i === DONGU.length - 1 ? 'Baştan izle' : 'Sonraki basamak →'; hepsi('#dongu .nokta', function (b, j) { b.classList.toggle('on', j === i); }); $('#dongu-yazi').innerHTML = '<b style="font-size:18px">' + (i + 1) + '. ' + DONGU[i][2] + '</b><span>' + DONGU[i][3] + '</span>'; }
 DONGU.forEach(function (n, i) {
   var b = document.createElement('button'); b.className = 'nokta'; b.style.left = n[0] + '%'; b.style.top = n[1] + '%'; b.innerHTML = '<i>' + (i + 1) + '</i>'; b.setAttribute('aria-label', n[2]);
-  b.addEventListener('click', function () { donguSec(i); }); $('#dongu').appendChild(b);
+  b.addEventListener('click', function () { donguSec(i); }); parlakBagla(b, [String(i + 1)], null); $('#dongu').appendChild(b);
 });
-$('#dongu-ileri').addEventListener('click', function () { donguSec((donguNo + 1) % DONGU.length); });
+$('#dongu-ileri').addEventListener('click', function () { donguSec((donguNo + 1) % DONGU.length); parlat([String(donguNo + 1)], null, true); });
 donguSec(0);
-var ETS = ['H₂S, H₂, NH₃ gibi maddeler elektron kaynağıdır<small>Oksidasyon: elektronların atomdan ya da molekülden ayrılması</small>', 'Kemosentezde ETS ve NADP⁺ kullanılır<small>Bazı canlılar NAD⁺ kullanır.</small>', 'Bu, oksidatif fosforilasyondur<small><a href="../atp/#bolum=cesit&amp;fs=oks">Fosforilasyon çeşitlerine bak</a></small>', 'CO₂ → organik madde (C₆H₁₂O₆)<small>ATP harcanır. Calvin döngüsü fotosentezde de vardır.</small>'];
-evreBagla('#ets-ev', function (i) { $('#ets-yazi').innerHTML = ETS[i]; });
+hepsi('#dongu .etk', function (e) { parlakBagla(e, e.dataset.b.split(' '), null); });
+hepsi('#deni-kart .etk', function (e) { parlakBagla(e, [], e); });
+var ETS = ['H₂S, H₂, NH₃ gibi maddeler elektron kaynağıdır<small>Oksidasyon: elektronların atomdan ya da molekülden ayrılması</small><small class="yer-farki">Elektronlar <b>klorofilden değil, inorganik maddeden</b> gelir.</small>',
+  'Kemosentezde ETS ve NADP⁺ kullanılır<small>Bazı canlılar NAD⁺ kullanır.</small><small class="yer-farki">📍 ETS <b>hücre zarındadır</b>; bu canlıların kloroplastı ve mitokondrisi yoktur. <span class="ince">(s. 117)</span></small>',
+  'Bu, oksidatif fosforilasyondur<small class="yer-farki">ATP’nin enerjisi ışıktan değil, <b>oksidasyondan</b> gelir.</small><small><a href="../atp/index.html#bolum=cesit&amp;fs=oks">Fosforilasyon çeşitlerine bak</a></small>',
+  '6 CO₂ + 6 H₂O → C₆H₁₂O₆ (organik madde)<small>ATP ve NADPH harcanır (kitap s. 101’de NADH).</small><small class="yer-farki">💧 Su besin yapımına katılır; ama fotosentezdeki gibi <b>elektron kaynağı değildir</b>.</small><small class="yer-farki">📍 Döngü <b>sitoplazmada</b> gerçekleşir; bu canlıların kloroplastı yoktur. <span class="ince">(s. 88)</span></small>'];
+// telefonda sahnenin o basamakla ilgili bölümü yakınlaşır
+var KEMO_YAKIN = ['0 62 340 173', '250 75 390 199', '0 112 430 219', '150 231 490 249'], etsNo = 0, kemoSaat = 0;
+function kemoCiz() {
+  hepsi('#kemo-svg .k', function (g) { var n = +g.dataset.k - 1; g.classList.toggle('on', n === etsNo); g.classList.toggle('gec', n < etsNo); });
+  $('#kemo-svg').setAttribute('viewBox', matchMedia('(max-width:640px)').matches ? KEMO_YAKIN[etsNo] : '0 0 640 480');
+}
+var etsSec = evreBagla('#ets-ev', function (i) { etsNo = i; $('#ets-yazi').innerHTML = ETS[i]; kemoCiz(); });
+window.addEventListener('resize', kemoCiz);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('#kemo-svg').pauseAnimations();
+function kemoDur() { clearTimeout(kemoSaat); kemoSaat = 0; $('#kemo-izle').textContent = '▶ Baştan sona izle'; }
+$('#kemo-izle').addEventListener('click', function () {
+  if (kemoSaat) { kemoDur(); return; }
+  this.textContent = '⏸ Durdur'; etsSec(0);
+  (function ilerle() { kemoSaat = setTimeout(function () { if (etsNo < 3) { etsSec(etsNo + 1); ilerle(); } else kemoDur(); }, 5000); })();
+});
+$('#ets-ev').addEventListener('click', kemoDur);
+// Hangisi ortak? kartı: tek seferde tek olay
+var ORTAK = { ets: '<b>ETS üçünde de var.</b> Çünkü üçünde de elektronlar taşınırken açığa çıkan enerjiyle ATP üretilir. <b>Benzer ama aynı değil:</b> elektronun kaynağı ve ETS’nin yeri farklıdır.',
+  calvin: '<b>Calvin döngüsü yalnız fotosentez ve kemosentezde var.</b> Çünkü yalnız bu ikisi CO₂’den besin yapar; solunum besini parçalar. Bitkide ve bakteride yeri farklıdır.' };
+// elektron kaynağı ve olayın yeri: sırayla fotosentez, kemosentez, solunum
+var YER = {
+  ets: ['Elektron kaynağı: <b>su</b><br>Yeri: <b>tilakoit zarı</b>', 'Elektron kaynağı: <b>inorganik madde</b><br>Yeri: <b>hücre zarı</b>', 'Elektron kaynağı: <b>besin</b><br>Yeri: <b>mitokondri</b>'],
+  calvin: ['Yeri: <b>kloroplastın stroması</b>', 'Yeri: <b>sitoplazma</b>', '']
+};
+hepsi('#ortak-sec button', function (b) { b.addEventListener('click', function () {
+  var o = b.dataset.o;
+  hepsi('#ortak-sec button', function (x) { x.setAttribute('aria-pressed', x === b); });
+  hepsi('#ortak-kart .ok-kutu', function (k) { var v = k.dataset.o.split(' ').indexOf(o) >= 0; k.classList.toggle('var', v); k.classList.toggle('yok', !v); });
+  hepsi('#ortak-kart .ok-yer', function (y, j) { y.innerHTML = YER[o][j]; });
+  $('#ortak-yazi').innerHTML = ORTAK[o];
+}); });
 
 function soruBlok(q, no, sonucFn) {
   var d = document.createElement('div'); d.className = 'soru';

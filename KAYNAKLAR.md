@@ -240,6 +240,7 @@ simülasyon | dosya | kaynak | yazar | lisans | durum.
 | dosya | kaynak | yazar | lisans | durum |
 |---|---|---|---|---|
 | `azot-dongusu.webp`, `nitrifikasyon.webp`, `denitrifikasyon.webp`, `akis-*.webp`, `*-bakterileri.webp`, `metanojenik-arkeler.webp` | Kullanıcının Google Gemini görselleri (`Masaüstü/KULAK GEMİNİ/AZOT DÖNDÜSÜ/`, 2688x1512, 2026-12-26); kırpılıp webp'ye çevrildi. Azot döngüsünden yanıltıcı 4 ok silindi (azot gazının doğrudan bitkiye gitmesi vb.). Akış şemasının yalnız 3 resmi alındı, denklemler HTML ile yazıldı | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sayfada yapay zekâ notu var, korunmalı |
+| `ets-calvin.webp` | Kullanıcının Google Gemini görseli (hücre zarı, dört protein ve halka arka planı, 1152x864, 2026-12-26); webp'ye çevrildi. Yazılar, oklar ve hareketler SVG ile eklendi | Yapay zekâ üretimi (Google Gemini) | Telif koruması beklenmiyor | 🟢 Sayfada yapay zekâ notu var, korunmalı |
 
 ## goz (göze yardımcı yapılar)
 | dosya | kaynak | yazar | lisans | durum |
